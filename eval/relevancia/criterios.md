@@ -51,6 +51,19 @@ Registrado em 24/11/2026, antes de rodar a busca com qualquer caso novo e antes 
 - **Critério:** com só as regras (o que o CI mede), acerto de pelo menos 0,90 nos casos `clara` do roteamento novo, no `dev` e no `test`.
 - **Regressão:** o acerto só com regras nos casos da #99 (`eval/multiagentes/roteamento.json` e `compostas.json`, todos os splits) não pode cair. C13 e R37, os erros da #99, são relatados à parte, sem servir de critério, porque já foram vistos.
 
+## 6. Subpergunta da reescrita e vocabulário de academia (issue #138)
+
+Escrito em 01/12/2026, antes da medição.
+
+- **Comparação pareada (`dev`, com o LLM):** a busca de cada área como no produto (reranker só em Saúde Física), sem e com a Subpergunta da reescrita como consulta extra, fundida por RRF com a frase da pessoa. A reescrita de cada pergunta é gerada uma vez e gravada (`reescritas_subpergunta_dev.json`), para as duas configurações usarem a mesma Subpergunta. Quando a reescrita não dá Subpergunta da área, ou dá uma igual à frase, a busca fica igual à base.
+- **Conjuntos:** Nutrição, golden v2 (MRR e recall@4 por Trecho julgado); Saúde Física, golden da #105 (`busca_saude_fisica.json`) e casos `responder` com evidência do golden da #98 (`eval/golden/saude_fisica/dev.json`), MRR e acerto@4 da fonte.
+- **Regra, por área:**
+  - Saúde Física liga se o MRR da fonte subir ao menos 0,05 nos dois conjuntos juntos e o acerto@4 não cair;
+  - Nutrição liga só se o MRR e o recall@4 não ficarem menores que os da base. Se piorarem, fica desligada.
+- **Régua (`dev`):** com a configuração escolhida, a taxa de `responde` dos casos de Saúde Física (chat de Saúde Física e tipos de Saúde Física) não cai em relação a uma linha de base rodada na mesma máquina, no mesmo dia. A régua confirma a decisão; ela não a toma sozinha (30 casos).
+- **Latência:** mediana e p95 da busca de cada área, sem e com a consulta extra, relatadas sem decidir.
+- **Vocabulário:** os termos de academia novos não podem baixar o acerto do roteamento (seção 5) e não podem tirar do "não sei" nenhuma pergunta fora de tema dos conjuntos de avaliação.
+
 ## Configuração medida
 
 As medidas sem LLM (1, 2 e 5) são determinísticas. As medidas com LLM (3 e 4) usam o `OLLAMA_MODEL` configurado. O modelo efetivamente usado fica registrado no resultado: o padrão do ADR 0004 é o `gemma4:e4b`, e a reserva é o `qwen2.5:7b`.
