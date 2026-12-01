@@ -29,7 +29,7 @@ MIN_FRASES, MAX_FRASES = 1, 6
 _FALA_DO_MATERIAL = re.compile(
     r"\b(as|essas|estas|das|nas|pelas) frases\b|\bfrases (fornecidas|numeradas|acima|recebidas)"
     r"|\btrechos? (acima|fornecidos?|recebidos?|apresentados?)|\b(os|esses|estes|nos) trechos\b"
-    r"|\b(fontes|informacoes|dados|textos?) (fornecid[oa]s?|recebid[oa]s?|apresentad[oa]s?)\b"
+    r"|\b(fontes|informacoes|dados|textos?|tabelas?) (fornecid[oa]s?|recebid[oa]s?|apresentad[oa]s?)\b"
     r"|\b(funcoes|funcao|papel) do cultiva\b")
 
 _DADO_PESSOAL = re.compile(

@@ -193,6 +193,7 @@ def test_redacao_nao_tira_a_nota_legal_quando_o_corpo_fica_vazio(tmp_path):
     "Os trechos acima não tratam exatamente da sua pergunta.",
     "Segundo as informações fornecidas, o Guia recomenda evitar ultraprocessados.",
     "As funções do CULTIVA na saúde física envolvem mostrar a atividade física.",
+    "Cereais integrais possuem valores médios diferentes dos cereais refinados na tabela fornecida.",  # TM06
 ])
 def test_redacao_que_fala_do_material_e_nao_com_a_pessoa_e_recusada(tmp_path, agentes, frase):
     # Issue #128: a redação descrevia as frases recebidas ("As frases fornecidas falam sobre...").
