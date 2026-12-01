@@ -389,6 +389,17 @@ def test_extrativa_em_ingles_depois_de_falha_do_llm_vira_aviso_em_portugues():
     assert "profissional" in texto and "Tente de novo" in texto
 
 
+def test_aviso_de_falha_em_ingles_sai_sem_citacao_da_taco_nem_do_grafo(tmp_path, agentes):
+    from src.chat.servico import MENSAGEM_SEM_RESPOSTA_EM_PORTUGUES
+    ingles = "Dietary fiber intake is associated with lower cardiovascular risk in adults [T1]."
+    falha = _resposta_extrativa("extrativa_apos_falha_do_llm", ingles)
+    falha.citations = ["[TACO_1] Tabela TACO", "[KG_1] Grafo causal"]
+    agentes[AREA_NUTRICAO].responder = lambda *args, **kwargs: falha
+    resposta = _servico(tmp_path, agentes).enviar(AREA_NUTRICAO, "u1", "c1", "Fibra faz bem ao coração?")
+    assert resposta.texto == MENSAGEM_SEM_RESPOSTA_EM_PORTUGUES
+    assert resposta.citacoes == []  # issue #132: o aviso não cita fonte nenhuma
+
+
 def test_extrativa_em_portugues_ou_sem_llm_configurado_nao_muda():
     from src.chat.servico import texto_da_resposta
     portugues = "O consumo de fibras é recomendado para a saúde do intestino [T1]."

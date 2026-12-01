@@ -615,8 +615,10 @@ class ServicoDeChat:
                     antes = texto
                     texto = texto.replace(corpo, redigido)
             citacoes = citacoes_do_texto(texto, unica.retrieved_chunks)
-            # TACO e grafo causal não são Trechos: entram como vieram do agente.
-            citacoes += [c for c in unica.citations if c.startswith(("[KG_", "[TACO_"))]
+            # TACO e grafo causal não são Trechos: entram como vieram do agente. O aviso de falha da
+            # síntese em inglês não cita fonte nenhuma (issue #132).
+            if corpo != MENSAGEM_SEM_RESPOSTA_EM_PORTUGUES:
+                citacoes += [c for c in unica.citations if c.startswith(("[KG_", "[TACO_"))]
         # Condição de saúde entregue (#112): o encaminhamento a profissional entra por código, também
         # quando não houve redação (o redator já o acrescenta quando a redação é aceita).
         final_fixo = encaminhamento(fatos_usados)
