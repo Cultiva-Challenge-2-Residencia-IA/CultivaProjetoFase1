@@ -67,7 +67,7 @@ Mensagem que pede orientação para a própria pessoa (quantidade, dose, libera�
 _Evitar_: pergunta restrita, prescrição (como nome da mensagem)
 
 **Lacuna**:
-Tema de uma área que as fontes aprovadas não cobrem. Recebe "não sei" e a indicação de a quem procurar, em vez de Trechos sem relação.
+Tema de uma área que as fontes aprovadas não cobrem. Recebe "não sei" e a indicação de a quem procurar, em vez de Trechos sem relação. Cada "não sei" de Agente de área entra no registro de lacunas (issue #106), que orienta a curadoria a buscar fontes novas.
 _Evitar_: fora do domínio (assunto fora das áreas é Fora das áreas)
 
 **Fora das áreas**:

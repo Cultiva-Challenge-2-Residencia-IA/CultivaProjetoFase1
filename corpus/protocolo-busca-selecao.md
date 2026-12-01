@@ -85,6 +85,8 @@ GRADE pode aparecer no próprio documento para cada desfecho. Registrar categori
 
 Usar o modelo [`nutricao/relatorios/buscas/modelo-registro.md`](nutricao/relatorios/buscas/modelo-registro.md). Registrar por fonte: data, base e interface, string exata, campos/limites, número recuperado, exportação/arquivo, deduplicados, triados, texto integral obtido, incluídos e excluídos por razão. O fluxograma segue campos inspirados em PRISMA e a documentação de busca em PRISMA-S; isso não torna a atividade uma revisão sistemática nem declara conformidade formal com esses padrões.
 
+O coletor da issue #106 (`scripts/coletar_fonte.py`, seção "Coletor de fontes e registro de lacunas" do [`README.md`](README.md)) executa buscas no Europe PMC e no PubMed e grava a parte de identificação e estratégia deste registro (string exata, data e hora, total recuperado e registros listados); a triagem e as decisões continuam humanas. Ele também baixa e registra como `pendente` os textos integrais escolhidos, só dos domínios de [`fontes_confiaveis.yaml`](fontes_confiaveis.yaml). A lacuna que motiva a busca vem do registro de lacunas dos chats, mas é descrita pela curadoria com as próprias palavras: a pergunta de um Usuário não vai para a string de busca nem para o registro.
+
 Triagem inicial pode ser assistida por automação/IA, mas a decisão de inclusão, conflito, licença, aprovação e uso técnico requer revisão humana registrada. Para texto integral, conferir conteúdo e conversão contra o original, inclusive tabelas, unidades e referências, seguindo o procedimento existente em `README.md`. Só uma decisão formal atualiza status no manifesto.
 
 ## Parâmetros e métricas recomendados
