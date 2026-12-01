@@ -11,9 +11,22 @@ import pymupdf
 import verify_trechos
 
 
+def verificar_registro_da_coleta(source: dict) -> None:
+    """Fonte trazida pelo coletor (issue #106): o registro da coleta existe e descreve o mesmo original."""
+    if not source.get("acquisition_log"):
+        return
+    caminho = repo_path(source["acquisition_log"])
+    if not caminho.is_file():
+        raise ValueError(f"Registro da coleta ausente: {source['id']} ({source['acquisition_log']})")
+    registro = json.loads(caminho.read_text(encoding="utf-8"))
+    if registro.get("id") != source["id"] or registro.get("sha256") != source.get("sha256"):
+        raise ValueError(f"Registro da coleta não corresponde à fonte ou ao original: {source['id']}")
+
+
 def verify() -> None:
     manifest = read_yaml(ROOT / "corpus/manifest.yaml")
     for source in manifest["sources"]:
+        verificar_registro_da_coleta(source)
         if source.get("kind") == "original_only":
             if source.get("acquisition_status") != "original_obtido":
                 print(f"PENDENTE {source['id']}: original não obtido; {source.get('acquisition_note', '')}".rstrip())
@@ -27,6 +40,11 @@ def verify() -> None:
                 content = original.read_bytes().removeprefix(b"\xef\xbb\xbf").lstrip().lower()  # BOM UTF-8 é válido
                 if not (content.startswith(b"<!doctype html") or content.startswith(b"<html")):
                     raise ValueError(f"Original HTML inválido: {source['id']}")
+            elif original.suffix.lower() == ".xml":
+                # JATS XML do Europe PMC ainda não aprovado (coletor da issue #106).
+                inicio = original.read_bytes().lstrip()[:2048]
+                if not ((inicio.startswith(b"<?xml") or inicio.startswith(b"<article")) and b"<article" in inicio):
+                    raise ValueError(f"Original JATS inválido: {source['id']}")
             else:
                 raise ValueError(f"Formato original não reconhecido: {source['id']}")
             if source.get("markdown_path") or source.get("report_path"):
