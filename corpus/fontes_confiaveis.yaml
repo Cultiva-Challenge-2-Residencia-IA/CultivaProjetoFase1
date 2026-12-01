@@ -1,0 +1,54 @@
+# Domínios dos quais o coletor de fontes (corpus/scripts/coletar_fonte.py, issue #106) pode baixar.
+#
+# O coletor recusa qualquer URL fora desta lista, inclusive no meio de um redirecionamento: um
+# doi.org que leva para uma editora fora da lista é recusado. Só HTTPS, na porta padrão.
+#
+# Regras de cada entrada:
+#   host: nome exato do servidor.
+#   subdominios: true aceita também qualquer servidor terminado em ".<host>" (iris.who.int para who.int).
+#   caminhos: quando presente, a URL precisa começar por um destes caminhos (www.gov.br hospeda o
+#     governo federal inteiro; só /saude/ é do Ministério da Saúde).
+#
+# Mudar esta lista é decisão da equipe: registre-a no PR. O RN16 cita SciELO, PubMed e portais do
+# Ministério da Saúde; o SciELO ainda não está aqui (pendência do protocolo da issue #47).
+version: 1
+dominios:
+  - host: who.int
+    subdominios: true
+    instituicao: Organização Mundial da Saúde (OMS)
+    observacao: Inclui o repositório IRIS (iris.who.int), cuja API DSpace entrega os PDFs.
+  - host: saude.gov.br
+    subdominios: true
+    instituicao: Ministério da Saúde
+    observacao: Inclui a Biblioteca Virtual em Saúde do MS (bvsms.saude.gov.br).
+  - host: www.gov.br
+    caminhos: [/saude/]
+    instituicao: Ministério da Saúde
+  - host: nice.org.uk
+    subdominios: true
+    instituicao: National Institute for Health and Care Excellence (NICE)
+  - host: www.nhs.uk
+    instituicao: National Health Service (NHS)
+    observacao: Só o portal nacional; os subdomínios de nhs.uk são de hospitais e trusts locais.
+  - host: acsm.org
+    subdominios: true
+    instituicao: American College of Sports Medicine (ACSM)
+    observacao: Os artigos da ACSM ficam no site da editora (LWW), fora da lista; use o Europe PMC.
+  - host: pubmed.ncbi.nlm.nih.gov
+    instituicao: PubMed (NCBI/NLM)
+  - host: pmc.ncbi.nlm.nih.gov
+    instituicao: PubMed Central (NCBI/NLM)
+  - host: eutils.ncbi.nlm.nih.gov
+    instituicao: E-utilities do NCBI (API do PubMed)
+  - host: www.ncbi.nlm.nih.gov
+    caminhos: [/pmc/]
+    instituicao: PubMed Central (endereço antigo)
+  - host: www.ebi.ac.uk
+    caminhos: [/europepmc/]
+    instituicao: Europe PMC (API REST)
+  - host: europepmc.org
+    subdominios: true
+    instituicao: Europe PMC
+  - host: cdc.gov
+    subdominios: true
+    instituicao: Centers for Disease Control and Prevention (CDC)

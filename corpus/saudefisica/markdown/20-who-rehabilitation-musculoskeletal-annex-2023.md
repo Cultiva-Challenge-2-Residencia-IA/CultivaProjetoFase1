@@ -1,15 +1,15 @@
 ---
 source_id: who-rehabilitation-musculoskeletal-annex-2023
-title: 'Package of Interventions for Rehabilitation: Module 2 — Musculoskeletal Conditions:
-  Web Annex (Evidence Tables)'
+title: 'Package of Interventions for Rehabilitation: Module 2 — Musculoskeletal Conditions.
+  Web Annex: Literature Reviews and Evidence Tables'
 source: https://iris.who.int/handle/10665/370393
 license: CC-BY-NC-SA-3.0-IGO
 source_sha256: 97569ce2547759a52c3bbc5d9a9ef10e13d3ff3591f5795025b2f29aa5d00157
 ---
 
-# Package of Interventions for Rehabilitation: Module 2 — Musculoskeletal Conditions: Web Annex (Evidence Tables)
+# Package of Interventions for Rehabilitation: Module 2 — Musculoskeletal Conditions. Web Annex: Literature Reviews and Evidence Tables
 
-Instituição(ões): World Health Organization. Edição: 2023-annex-en.
+Instituição(ões): World Health Organization. Edição: 2023-web-annex-en.
 
 [PDF original preservado](../originais/20-who-rehabilitation-musculoskeletal-annex-2023.pdf) · [Relatório por página](../relatorios/20-who-rehabilitation-musculoskeletal-annex-2023.json)
 
@@ -271,7 +271,7 @@ lumbago 1 lumbar disc 2 lumbar disk 0 lumboischialgia 0 lumboischialgia 0 lumbos
 
 [Conferir no original](../originais/20-who-rehabilitation-musculoskeletal-annex-2023.pdf#page=11)
 
-> **Nota de conversão — página 11:** Cobertura lexical inferior a 98%: conferir formatação e possíveis perdas.
+> **Nota de conversão — página 11:** Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa.
 
 **Fig. A1.1. Flow chart for the search and selection of clinical practice guidelines for rehabilitation for low back pain**
 
@@ -303,7 +303,7 @@ AGREE: Appraisal of Guidelines for Research and Evaluation; No: number; PIR: pac
 
 [Conferir no original](../originais/20-who-rehabilitation-musculoskeletal-annex-2023.pdf#page=12)
 
-> **Nota de conversão — página 12:** Cobertura lexical inferior a 98%: conferir formatação e possíveis perdas.
+> **Nota de conversão — página 12:** Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa.
 
 |**Guidelines included for AGREE evaluation**|**Av**|**erage**<br>**item**|**of k**<br>**s**<sup>**b**</sup>|**ey**|**Average of**<br>**summary value of**|**Selection**<br>**criteria**|
 |---|---|---|---|---|---|---|
@@ -343,7 +343,7 @@ mhGAP Intervention guide for mental, neurological and substance use disorders in
 
 [Conferir no original](../originais/20-who-rehabilitation-musculoskeletal-annex-2023.pdf#page=13)
 
-> **Nota de conversão — página 13:** Cobertura lexical inferior a 98%: conferir formatação e possíveis perdas.
+> **Nota de conversão — página 13:** Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa.
 
 **Table A1.5. Information on the included clinical practice guidelines**
 
@@ -390,7 +390,7 @@ APS: American Pain Society _(2)_ ; CCGI: Canadian Chiropractic Guideline Initiat
 
 [Conferir no original](../originais/20-who-rehabilitation-musculoskeletal-annex-2023.pdf#page=15)
 
-> **Nota de conversão — página 15:** Cobertura lexical inferior a 98%: conferir formatação e possíveis perdas.
+> **Nota de conversão — página 15:** Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa.
 
 ### **Table A1.7. Classification of the quality of the evidence in the included clinical practice guidelines**
 
@@ -415,7 +415,7 @@ APS: American Pain Society _(2)_ ; CCGI: Canadian Chiropractic Guideline Initiat
 
 [Conferir no original](../originais/20-who-rehabilitation-musculoskeletal-annex-2023.pdf#page=16)
 
-> **Nota de conversão — página 16:** Cobertura lexical inferior a 98%: conferir formatação e possíveis perdas.
+> **Nota de conversão — página 16:** Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa.
 
 ## **1.3 Cochrane systematic reviews included for low back pain**
 
@@ -505,7 +505,7 @@ APS: American Pain Society _(2)_ ; CCGI: Canadian Chiropractic Guideline Initiat
 
 [Conferir no original](../originais/20-who-rehabilitation-musculoskeletal-annex-2023.pdf#page=19)
 
-> **Nota de conversão — página 19:** Cobertura lexical inferior a 98%: conferir formatação e possíveis perdas.
+> **Nota de conversão — página 19:** Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa.
 
 |**Mental health(depressio**|**n, anxiety, emotional distress)**||||
 |---|---|---|---|---|
@@ -533,7 +533,7 @@ a See Table A1.6 for explanation of the strength of recommendation categories. b
 
 [Conferir no original](../originais/20-who-rehabilitation-musculoskeletal-annex-2023.pdf#page=20)
 
-> **Nota de conversão — página 20:** Cobertura lexical inferior a 98%: conferir formatação e possíveis perdas.
+> **Nota de conversão — página 20:** Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa.
 
 **Table A1.10. Evidence table for evidence from Cochrane systematic reviews for assessments and interventions included in the** **_Package of Interventions for Rehabilitation for Low Back Pain_**
 
@@ -574,7 +574,7 @@ a See Table A1.6 for explanation of the strength of recommendation categories. b
 
 [Conferir no original](../originais/20-who-rehabilitation-musculoskeletal-annex-2023.pdf#page=21)
 
-> **Nota de conversão — página 21:** Cobertura lexical inferior a 98%: conferir formatação e possíveis perdas.
+> **Nota de conversão — página 21:** Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa.
 
 |||Adverse events|3|314|-<br>RD 1% (‐4%to 6%)|_I_<sup>_2_</sup>= 0%;_P_= 0.84|Low||
 |---|---|---|---|---|---|---|---|---|
@@ -757,7 +757,7 @@ AGREE: Appraisal of Guidelines for Research and Evaluation; No: number; PIR: pac
 
 [Conferir no original](../originais/20-who-rehabilitation-musculoskeletal-annex-2023.pdf#page=25)
 
-> **Nota de conversão — página 25:** Cobertura lexical inferior a 98%: conferir formatação e possíveis perdas.
+> **Nota de conversão — página 25:** Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa.
 
 |**Guidelines included for AGREE evaluation**|**Avera**<br>**7**|**ge of**<br>**8**|**key ite**<br>**12**|**ms**<sup>**b**</sup><br>**22**|**Average of**<br>**summary value of**<br>**items 4,7,8,10,**<br>**12,13, 15, 22,23**<sup>**b**</sup>|**Selection**<br>**criteria**<br>**fulfilled**|
 |---|---|---|---|---|---|---|
@@ -787,7 +787,7 @@ AGREE: Appraisal of Guidelines for Research and Evaluation; No: number; PIR: pac
 
 [Conferir no original](../originais/20-who-rehabilitation-musculoskeletal-annex-2023.pdf#page=26)
 
-> **Nota de conversão — página 26:** Cobertura lexical inferior a 98%: conferir formatação e possíveis perdas.
+> **Nota de conversão — página 26:** Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa.
 
 |**Guidelines included for AGREE evaluation**|**Aver**|**age of**|**key it**|**ems**<sup>**b**</sup>|**Average of**<br>**l**|**Selection**<br>**iti**|
 |---|---|---|---|---|---|---|
@@ -818,7 +818,7 @@ AGREE: Appraisal of Guidelines for Research and Evaluation; No: number; PIR: pac
 
 [Conferir no original](../originais/20-who-rehabilitation-musculoskeletal-annex-2023.pdf#page=27)
 
-> **Nota de conversão — página 27:** Cobertura lexical inferior a 98%: conferir formatação e possíveis perdas.
+> **Nota de conversão — página 27:** Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa.
 
 |**Guidelines included for AGREE evaluation**|**Avera**|**ge of**|**key ite**|**ms**<sup>**b**</sup>|**Average of**<br>**summary value of**|**Selection**<br>**criteria**|
 |---|---|---|---|---|---|---|
@@ -859,7 +859,7 @@ AGREE: Appraisal of Guidelines for Research and Evaluation; No: number; PIR: pac
 
 [Conferir no original](../originais/20-who-rehabilitation-musculoskeletal-annex-2023.pdf#page=28)
 
-> **Nota de conversão — página 28:** Cobertura lexical inferior a 98%: conferir formatação e possíveis perdas.
+> **Nota de conversão — página 28:** Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa.
 
 |**Guidelines included after AGREE evaluation**||**Selection criteria**||**Finally**<br>|
 |---|---|---|---|---|
@@ -890,7 +890,7 @@ AGREE: Appraisal of Guidelines for Research and Evaluation; No: number; PIR: pac
 
 [Conferir no original](../originais/20-who-rehabilitation-musculoskeletal-annex-2023.pdf#page=29)
 
-> **Nota de conversão — página 29:** Cobertura lexical inferior a 98%: conferir formatação e possíveis perdas.
+> **Nota de conversão — página 29:** Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa.
 
 #### **Additional WHO guideline on mental health interventions**
 
@@ -984,7 +984,7 @@ ACR: American College of Rheumatology/Arthritis Foundation _(20)_ ; EULAR-a: Eur
 
 [Conferir no original](../originais/20-who-rehabilitation-musculoskeletal-annex-2023.pdf#page=33)
 
-> **Nota de conversão — página 33:** Cobertura lexical inferior a 98%: conferir formatação e possíveis perdas.
+> **Nota de conversão — página 33:** Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa.
 
 ## **2.3 Cochrane systematic reviews included for osteoarthritis**
 
@@ -1018,7 +1018,7 @@ No Cochrane systematic review for osteoarthritis was included in this Web Annex.
 
 [Conferir no original](../originais/20-who-rehabilitation-musculoskeletal-annex-2023.pdf#page=34)
 
-> **Nota de conversão — página 34:** Cobertura lexical inferior a 98%: conferir formatação e possíveis perdas.
+> **Nota de conversão — página 34:** Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa.
 
 ||Oral analgesics, particularly NSAIDs, should be considered for a limited duration for relief of symptoms.|A|1a|EULAR-b<br>_(10)_: p. 17;<br>table 1.|
 |---|---|---|---|---|
@@ -1050,7 +1050,7 @@ No Cochrane systematic review for osteoarthritis was included in this Web Annex.
 
 [Conferir no original](../originais/20-who-rehabilitation-musculoskeletal-annex-2023.pdf#page=35)
 
-> **Nota de conversão — página 35:** Cobertura lexical inferior a 98%: conferir formatação e possíveis perdas.
+> **Nota de conversão — página 35:** Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa.
 
 |Manual therapy|Manipulation and stretching should be considered as an adjunct to core treatments, particularly for OA of the hip.|Conditional for|n.a.|NICE_(13)_: p.<br>145;8.1.12.|
 |---|---|---|---|---|
@@ -1079,7 +1079,7 @@ No Cochrane systematic review for osteoarthritis was included in this Web Annex.
 
 [Conferir no original](../originais/20-who-rehabilitation-musculoskeletal-annex-2023.pdf#page=36)
 
-> **Nota de conversão — página 36:** Cobertura lexical inferior a 98%: conferir formatação e possíveis perdas.
+> **Nota de conversão — página 36:** Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa.
 
 ||(…)|||1127; table<br>2|
 |---|---|---|---|---|
@@ -1108,7 +1108,7 @@ No Cochrane systematic review for osteoarthritis was included in this Web Annex.
 
 [Conferir no original](../originais/20-who-rehabilitation-musculoskeletal-annex-2023.pdf#page=37)
 
-> **Nota de conversão — página 37:** Cobertura lexical inferior a 98%: conferir formatação e possíveis perdas.
+> **Nota de conversão — página 37:** Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa.
 
 ||Cane use is strongly recommended for patients with knee and/or hip OA in whom disease in 1 or more joints is causing a<br>sufficientlylarge impact on ambulation, joint stability,orpain to warrant use of an assistive device.|Strong for|Low to<br>moderate|ACR_(20)_: p.<br>155.|
 |---|---|---|---|---|
@@ -1134,7 +1134,7 @@ No Cochrane systematic review for osteoarthritis was included in this Web Annex.
 
 [Conferir no original](../originais/20-who-rehabilitation-musculoskeletal-annex-2023.pdf#page=38)
 
-> **Nota de conversão — página 38:** Cobertura lexical inferior a 98%: conferir formatação e possíveis perdas.
+> **Nota de conversão — página 38:** Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa.
 
 ||e)change to car with high seat level,easyaccess and automaticgear change.||||
 |---|---|---|---|---|
@@ -1164,7 +1164,7 @@ No Cochrane systematic review for osteoarthritis was included in this Web Annex.
 
 [Conferir no original](../originais/20-who-rehabilitation-musculoskeletal-annex-2023.pdf#page=39)
 
-> **Nota de conversão — página 39:** Cobertura lexical inferior a 98%: conferir formatação e possíveis perdas.
+> **Nota de conversão — página 39:** Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa.
 
 ||The use of local heat or cold should be considered as an adjunct to core treatments.|Conditional for|Expert<br>opinion|NICE_(13)_: p.<br>103; 7.5.5.|
 |---|---|---|---|---|
@@ -1190,7 +1190,7 @@ No Cochrane systematic review for osteoarthritis was included in this Web Annex.
 
 [Conferir no original](../originais/20-who-rehabilitation-musculoskeletal-annex-2023.pdf#page=40)
 
-> **Nota de conversão — página 40:** Cobertura lexical inferior a 98%: conferir formatação e possíveis perdas.
+> **Nota de conversão — página 40:** Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa.
 
 |**Mental health(depressi**|**on, anxiety, emotional distress)**||||
 |---|---|---|---|---|
@@ -1399,7 +1399,7 @@ a See Table A2.6 for explanation of the strength of recommendation categories. b
 
 [Conferir no original](../originais/20-who-rehabilitation-musculoskeletal-annex-2023.pdf#page=46)
 
-> **Nota de conversão — página 46:** Cobertura lexical inferior a 98%: conferir formatação e possíveis perdas.
+> **Nota de conversão — página 46:** Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa.
 
 **Fig. A3.1. Flow chart for the selection of clinical practice guidelines for rehabilitation for rheumatoid arthritis**
 
@@ -1431,7 +1431,7 @@ AGREE: Appraisal of Guidelines for Research and Evaluation; No: number; PIR: pac
 
 [Conferir no original](../originais/20-who-rehabilitation-musculoskeletal-annex-2023.pdf#page=47)
 
-> **Nota de conversão — página 47:** Cobertura lexical inferior a 98%: conferir formatação e possíveis perdas.
+> **Nota de conversão — página 47:** Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa.
 
 |**Guidelines included for AGREE evaluation**|**Av**<br>**7**|**erage**<br>**ite**<br>**8**|**of k**<br>**ms**<sup>**b**</sup><br>**12**|**ey**<br>**22**|**Average of**<br>**summary value of**<br>**items 4,7,8,10,**<br>**12,13,15, 22,23**<sup>**b**</sup>|**Selectio**<br>**n criteria**<br>**fulfilled**|
 |---|---|---|---|---|---|---|
@@ -1471,7 +1471,7 @@ mhGAP Intervention guide for mental, neurological and substance use disorders in
 
 [Conferir no original](../originais/20-who-rehabilitation-musculoskeletal-annex-2023.pdf#page=48)
 
-> **Nota de conversão — página 48:** Cobertura lexical inferior a 98%: conferir formatação e possíveis perdas.
+> **Nota de conversão — página 48:** Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa.
 
 ### **Table A3.5. Information on the included clinical practice guidelines**
 
@@ -1581,7 +1581,7 @@ EULAR: European Alliance of Associations for Rheumatology _(2)_ ; HAS: Haute Aut
 
 [Conferir no original](../originais/20-who-rehabilitation-musculoskeletal-annex-2023.pdf#page=52)
 
-> **Nota de conversão — página 52:** Cobertura lexical inferior a 98%: conferir formatação e possíveis perdas.
+> **Nota de conversão — página 52:** Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa.
 
 |Non-steroidal anti-<br>inflammatory drugs|All non-steroidal anti-inflammatory drugs (NSAIDs) should be used at the full dose for at least 1 week before considering<br>the treatment to have failed. Once symptoms have been controlled,the minimum effective dose should be used.|D|5|SPANISH<br>_(4)_: p. 161.|
 |---|---|---|---|---|
@@ -1640,7 +1640,7 @@ EULAR: European Alliance of Associations for Rheumatology _(2)_ ; HAS: Haute Aut
 
 [Conferir no original](../originais/20-who-rehabilitation-musculoskeletal-annex-2023.pdf#page=54)
 
-> **Nota de conversão — página 54:** Cobertura lexical inferior a 98%: conferir formatação e possíveis perdas.
+> **Nota de conversão — página 54:** Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa.
 
 ||● problems with hand function.<br>The GDG considered that evidence supported joint protection training and hand exercises (strength and flexibility) for<br>people with hand function difficulties.||||
 |---|---|---|---|---|
@@ -1669,7 +1669,7 @@ EULAR: European Alliance of Associations for Rheumatology _(2)_ ; HAS: Haute Aut
 
 [Conferir no original](../originais/20-who-rehabilitation-musculoskeletal-annex-2023.pdf#page=55)
 
-> **Nota de conversão — página 55:** Cobertura lexical inferior a 98%: conferir formatação e possíveis perdas.
+> **Nota de conversão — página 55:** Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa.
 
 |ADL training|Performing ADL is often limited in people with RA. Therefore, the development group considers ADL training as essential.<br>To the knowledge of the development group, no severe harms are associated with ADL training. The cost-benefit ratio in<br>relation to the clinical benefits justifies the inclusion of this intervention in the Package of interventions for<br>rehabilitation. Furthermore,the intervention is considered as feasible and accepted by people with RA.|n.a.|n.a.|DG expert<br>opinion|
 |---|---|---|---|---|
@@ -1697,7 +1697,7 @@ EULAR: European Alliance of Associations for Rheumatology _(2)_ ; HAS: Haute Aut
 
 [Conferir no original](../originais/20-who-rehabilitation-musculoskeletal-annex-2023.pdf#page=56)
 
-> **Nota de conversão — página 56:** Cobertura lexical inferior a 98%: conferir formatação e possíveis perdas.
+> **Nota de conversão — página 56:** Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa.
 
 ||Patient education in inflammatory arthritis should include individual and/or group sessions, which can be provided<br>through face-to-face or online interactions,and supplemented by phone calls,written or multimedia material.|A|1a-b|EULAR_(2)_:<br>p. 956; 5.|
 |---|---|---|---|---|
@@ -1730,7 +1730,7 @@ EULAR: European Alliance of Associations for Rheumatology _(2)_ ; HAS: Haute Aut
 
 [Conferir no original](../originais/20-who-rehabilitation-musculoskeletal-annex-2023.pdf#page=57)
 
-> **Nota de conversão — página 57:** Cobertura lexical inferior a 98%: conferir formatação e possíveis perdas.
+> **Nota de conversão — página 57:** Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa.
 
 ||needs. To the knowledge of the development group, no severe harms are associated with the assessment. The cost-<br>benefit ratio in relation to the clinical benefits justifies the inclusion of the assessment in the Package of interventions for<br>rehabilitation. Furthermore,the assessment is considered as feasible and accepted by people with RA.||||
 |---|---|---|---|---|
@@ -1786,7 +1786,7 @@ a See Table A3.6 for explanation of the strength of recommendation categories. b
 
 [Conferir no original](../originais/20-who-rehabilitation-musculoskeletal-annex-2023.pdf#page=59)
 
-> **Nota de conversão — página 59:** Cobertura lexical inferior a 98%: conferir formatação e possíveis perdas.
+> **Nota de conversão — página 59:** Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa.
 
 |**Sensation ofpain**||||||||
 |---|---|---|---|---|---|---|---|
@@ -1977,7 +1977,7 @@ AGREE: Appraisal of Guidelines for Research and Evaluation; No: number; PIR: pac
 
 [Conferir no original](../originais/20-who-rehabilitation-musculoskeletal-annex-2023.pdf#page=64)
 
-> **Nota de conversão — página 64:** Cobertura lexical inferior a 98%: conferir formatação e possíveis perdas.
+> **Nota de conversão — página 64:** Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa.
 
 ### **Table A4.4. Final selection of clinical practice guidelines**
 
@@ -2045,7 +2045,7 @@ No Cochrane systematic review for sarcopenia was included in this Web Annex.
 
 [Conferir no original](../originais/20-who-rehabilitation-musculoskeletal-annex-2023.pdf#page=66)
 
-> **Nota de conversão — página 66:** Cobertura lexical inferior a 98%: conferir formatação e possíveis perdas.
+> **Nota de conversão — página 66:** Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa.
 
 ## **4.4 Evidence table for sarcopenia**
 
@@ -2251,7 +2251,7 @@ AGREE: Appraisal of Guidelines for Research and Evaluation; No: number; PIR: pac
 
 [Conferir no original](../originais/20-who-rehabilitation-musculoskeletal-annex-2023.pdf#page=73)
 
-> **Nota de conversão — página 73:** Cobertura lexical inferior a 98%: conferir formatação e possíveis perdas.
+> **Nota de conversão — página 73:** Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa.
 
 ## **5.2 Selection of clinical practice guidelines for fractures**
 
@@ -2288,7 +2288,7 @@ AGREE: Appraisal of Guidelines for Research and Evaluation; No: number; PIR: pac
 
 [Conferir no original](../originais/20-who-rehabilitation-musculoskeletal-annex-2023.pdf#page=74)
 
-> **Nota de conversão — página 74:** Cobertura lexical inferior a 98%: conferir formatação e possíveis perdas.
+> **Nota de conversão — página 74:** Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa.
 
 |**Guidelines included for AGREE evaluation**|**Ave**<br>**7**|**rage o**<br>**8**|**f key ite**<br>**12**|**ms**<sup>**b**</sup><br>**22**|**Average of**<br>**summary value**<br>**of items 4,7,8,10,**<br>**12,13,15, 22,23**<sup>**b**</sup>|**Quality**<br>**criteria**<br>**fulfilled**|
 |---|---|---|---|---|---|---|
@@ -2328,7 +2328,7 @@ AGREE: Appraisal of Guidelines for Research and Evaluation; No: number; PIR: pac
 
 [Conferir no original](../originais/20-who-rehabilitation-musculoskeletal-annex-2023.pdf#page=75)
 
-> **Nota de conversão — página 75:** Cobertura lexical inferior a 98%: conferir formatação e possíveis perdas.
+> **Nota de conversão — página 75:** Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa.
 
 |**Guidelines included after AGREE evaluation**||**Selection criteria**||**Finally**|
 |---|---|---|---|---|
@@ -2407,7 +2407,7 @@ AAOS-a: American Academy of Orthopaedic Surgeons _(1)_ ; AAOS-b: American Academ
 
 [Conferir no original](../originais/20-who-rehabilitation-musculoskeletal-annex-2023.pdf#page=78)
 
-> **Nota de conversão — página 78:** Cobertura lexical inferior a 98%: conferir formatação e possíveis perdas.
+> **Nota de conversão — página 78:** Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa.
 
 ## **5.3 Cochrane systematic reviews included for fractures**
 
@@ -2622,7 +2622,7 @@ a See Table A5.6 for explanation of the strength of recommendation categories. b
 
 [Conferir no original](../originais/20-who-rehabilitation-musculoskeletal-annex-2023.pdf#page=85)
 
-> **Nota de conversão — página 85:** Cobertura lexical inferior a 98%: conferir formatação e possíveis perdas.
+> **Nota de conversão — página 85:** Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa.
 
 ||orthopaedic||Walking speed - end of|139|MD 0.0 (-0.12 to 0.12)|**-**|||
 |---|---|---|---|---|---|---|---|---|
@@ -2659,7 +2659,7 @@ a See Table A5.6 for explanation of the strength of recommendation categories. b
 
 [Conferir no original](../originais/20-who-rehabilitation-musculoskeletal-annex-2023.pdf#page=86)
 
-> **Nota de conversão — página 86:** Cobertura lexical inferior a 98%: conferir formatação e possíveis perdas.
+> **Nota de conversão — página 86:** Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa.
 
 |Education and|programme (+/-||Activity levels (hours of exercise|76|MD 2.18 (0.83 to 3.53)|-||
 |---|---|---|---|---|---|---|---|
@@ -2873,7 +2873,7 @@ CI: confidence interval; MD: mean difference; No: number; PIR: package of interv
 
 [Conferir no original](../originais/20-who-rehabilitation-musculoskeletal-annex-2023.pdf#page=92)
 
-> **Nota de conversão — página 92:** Cobertura lexical inferior a 98%: conferir formatação e possíveis perdas.
+> **Nota de conversão — página 92:** Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa.
 
 # **<mark>6 Package of interventions for rehabilitation for amputation</mark>**
 
@@ -2985,7 +2985,7 @@ AGREE: Appraisal of Guidelines for Research and Evaluation; No: number; PIR: pac
 
 [Conferir no original](../originais/20-who-rehabilitation-musculoskeletal-annex-2023.pdf#page=95)
 
-> **Nota de conversão — página 95:** Cobertura lexical inferior a 98%: conferir formatação e possíveis perdas.
+> **Nota de conversão — página 95:** Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa.
 
 ### **Table A6.4. Final selection of clinical practice guidelines**
 
@@ -3018,7 +3018,7 @@ AGREE: Appraisal of Guidelines for Research and Evaluation; No: number; PIR: pac
 
 [Conferir no original](../originais/20-who-rehabilitation-musculoskeletal-annex-2023.pdf#page=96)
 
-> **Nota de conversão — página 96:** Cobertura lexical inferior a 98%: conferir formatação e possíveis perdas.
+> **Nota de conversão — página 96:** Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa.
 
 |**Guideline included**|**Abbreviations**<sup>**a**</sup>|**Targetpopulation**|**Topic of theguideline**|
 |---|---|---|---|
@@ -3085,7 +3085,7 @@ BACPAR: British Association of Chartered Physiotherapists in Amputee Rehabilitat
 
 [Conferir no original](../originais/20-who-rehabilitation-musculoskeletal-annex-2023.pdf#page=99)
 
-> **Nota de conversão — página 99:** Cobertura lexical inferior a 98%: conferir formatação e possíveis perdas.
+> **Nota de conversão — página 99:** Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa.
 
 |**Clinical practice**||**Quality of the**|**evidence**||||
 |---|---|---|---|---|---|---|
@@ -3111,7 +3111,7 @@ No Cochrane systematic review for amputation was included in this Web Annex
 
 [Conferir no original](../originais/20-who-rehabilitation-musculoskeletal-annex-2023.pdf#page=100)
 
-> **Nota de conversão — página 100:** Cobertura lexical inferior a 98%: conferir formatação e possíveis perdas.
+> **Nota de conversão — página 100:** Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa.
 
 ## **6.3 Evidence table for amputation**
 
@@ -3146,7 +3146,7 @@ No Cochrane systematic review for amputation was included in this Web Annex
 
 [Conferir no original](../originais/20-who-rehabilitation-musculoskeletal-annex-2023.pdf#page=101)
 
-> **Nota de conversão — página 101:** Cobertura lexical inferior a 98%: conferir formatação e possíveis perdas.
+> **Nota de conversão — página 101:** Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa.
 
 ||The working group is of the opinion that current postoperative management regarding stump dressing in trans-femoral<br>amputationpatients can be maintained. RDs are not recommended.|4 Against|D|DUTCH_(3)_|
 |---|---|---|---|---|
@@ -3178,7 +3178,7 @@ No Cochrane systematic review for amputation was included in this Web Annex
 
 [Conferir no original](../originais/20-who-rehabilitation-musculoskeletal-annex-2023.pdf#page=102)
 
-> **Nota de conversão — página 102:** Cobertura lexical inferior a 98%: conferir formatação e possíveis perdas.
+> **Nota de conversão — página 102:** Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa.
 
 |Muscle-<br>strengthening<br>exercises|The GDG recommends instituting rehabilitation training interventions, using both open and closed chain exercises and<br>progressive resistance to improve gait, mobility, strength, cardiovascular fitness, and activities of daily living performance<br>in order to maximize function.|Strong for|n.a.|DVA/DoD<br>LowLimb_(2)_|
 |---|---|---|---|---|
@@ -3215,7 +3215,7 @@ No Cochrane systematic review for amputation was included in this Web Annex
 
 [Conferir no original](../originais/20-who-rehabilitation-musculoskeletal-annex-2023.pdf#page=103)
 
-> **Nota de conversão — página 103:** Cobertura lexical inferior a 98%: conferir formatação e possíveis perdas.
+> **Nota de conversão — página 103:** Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa.
 
 |assistive products<br>for mobility|Mobility post-operatively should be in a wheelchair unless there are specified reasons to teach a patient to use<br>crutches/zimmer frame/rollator.|C|n.a.|BACPAR_(1)_|
 |---|---|---|---|---|
@@ -3292,7 +3292,7 @@ No Cochrane systematic review for amputation was included in this Web Annex
 
 [Conferir no original](../originais/20-who-rehabilitation-musculoskeletal-annex-2023.pdf#page=106)
 
-> **Nota de conversão — página 106:** Cobertura lexical inferior a 98%: conferir formatação e possíveis perdas.
+> **Nota de conversão — página 106:** Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa.
 
 |Education, advice and|Techniques for the self-management of phantom sensation and/or pain should be taught.|C|Not|BACPAR_(1)_|
 |---|---|---|---|---|
@@ -3327,7 +3327,7 @@ No Cochrane systematic review for amputation was included in this Web Annex
 
 [Conferir no original](../originais/20-who-rehabilitation-musculoskeletal-annex-2023.pdf#page=107)
 
-> **Nota de conversão — página 107:** Cobertura lexical inferior a 98%: conferir formatação e possíveis perdas.
+> **Nota de conversão — página 107:** Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa.
 
 ||clinical benefits justifies the inclusion of this intervention in the Package of interventions for rehabilitation. Furthermore,<br>carer and family training and support is considered as feasible and accepted by carers and family members of people with<br>amputation.||||
 |---|---|---|---|---|
@@ -3397,8 +3397,14 @@ a See Table A6.6 for explanation of the strength of recommendation categories. b
 
 [Conferir no original](../originais/20-who-rehabilitation-musculoskeletal-annex-2023.pdf#page=110)
 
-> **Nota de conversão — página 110:** Página com pouco texto nativo; verificar imagens ou conteúdo visual no PDF original.
+> **Nota de conversão — página 110:** OCR automático: conferir integralmente; pode haver fotografia ou página sem texto.
 
+.
 
+<!-- Start of picture text -->
+. 0<br>.ºe<br>. º<br>)<br>º0<br>oo<br>.,00<br>. (.00<br>1..000<br>...00<br>ne co”<br>o a) O<br>o o: º0<br>e O) “e. .,0<br>0º“o O (O)<br>0000"0009 o00 00 00<br>,0 49000<br>0004090200<br>00095049<br>0000990<br>0000<br><!-- End of picture text -->
+
+<!-- Start of picture text -->
+9789240071124<br>9 | 189240 | 0/1124 |<br><!-- End of picture text -->
 
 ---

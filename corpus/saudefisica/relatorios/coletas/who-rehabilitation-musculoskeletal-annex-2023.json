@@ -1,0 +1,45 @@
+{
+  "id": "who-rehabilitation-musculoskeletal-annex-2023",
+  "modo": "catalogar",
+  "script": "corpus/scripts/coletar_fonte.py",
+  "script_sha256": "1ba05bdc925a8bd05680d240a9c4e8b9f97bfba8428b12a15dc87c39ffb1edbc",
+  "lista_de_dominios": {
+    "caminho": "corpus/fontes_confiaveis.yaml",
+    "version": 1,
+    "sha256": "de24eecc2e35e1c2469ef3d19beefcbeae8ce9055bcea6b32c03253a9f8f0aef"
+  },
+  "regra": {
+    "host": "who.int",
+    "instituicao": "Organização Mundial da Saúde (OMS)"
+  },
+  "url_solicitada": "https://iris.who.int/server/api/core/bitstreams/1be6c67f-fb5e-4710-9ed9-95be172f6532/content",
+  "url_final": "https://iris.who.int/server/api/core/bitstreams/1be6c67f-fb5e-4710-9ed9-95be172f6532/content",
+  "saltos": [
+    {
+      "url": "https://iris.who.int/server/api/core/bitstreams/1be6c67f-fb5e-4710-9ed9-95be172f6532/content",
+      "status": 200
+    }
+  ],
+  "cabecalhos": {
+    "last-modified": "Thu, 18 Sep 2025 16:42:37 GMT",
+    "etag": "\"aac2c3127d1d9f56a4f62f95f9c935af\"",
+    "content-type": "application/pdf;charset=UTF-8"
+  },
+  "obtido_em": "2026-12-01T12:11:24+00:00",
+  "formato": "pdf",
+  "tamanho_bytes": 3360144,
+  "sha256": "97569ce2547759a52c3bbc5d9a9ef10e13d3ff3591f5795025b2f29aa5d00157",
+  "metadados_da_api": {
+    "title": "Package of interventions for rehabilitation: module 2: musculoskeletal conditions: web annex: literature reviews and evidence tables",
+    "institutions": [
+      "World Health Organization"
+    ],
+    "year": 2023,
+    "source": "https://iris.who.int/handle/10665/370393",
+    "isbn": "9789240071124 (electronic version)",
+    "arquivo_no_repositorio": "9789240071124-eng.pdf",
+    "md5_no_repositorio": "aac2c3127d1d9f56a4f62f95f9c935af",
+    "license": "CC-BY-NC-SA-3.0-IGO"
+  },
+  "motivo": "Anexo de tabelas de evidência do Módulo 2 já presente na pasta e não catalogado (issue #106)."
+}

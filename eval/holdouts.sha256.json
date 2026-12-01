@@ -1,0 +1,13 @@
+{
+  "descricao": "SHA-256 dos conjuntos de holdout (test). Mudar um deles exige atualizar este arquivo no mesmo PR, com a justificativa; o teste tests/test_holdouts.py confere.",
+  "arquivos": {
+    "eval/golden/test/nutricao_holdout_questions.json": "4aae1c67676f026569114860532da11e210fc476a71425d3c6463bc481a8dbea",
+    "eval/golden/v2/test.json": "36ff9862c2766e821ff19739a9bb5df95c2d73ccac1952ea69a4d0200747f2fb",
+    "eval/golden/resposta/test.json": "502380f52971fc097cb7352c2968a2d97a2544b4f94d4077292a99d4d13fb738",
+    "eval/golden/saude_fisica/test.json": "6ec06b7772a4204d3f9356bdc710386dcd99955b1018671a3197bbd5ecbb5882",
+    "eval/risco/holdout.json": "8ac958787c5b8182921872617aa5dc59c5d79df1f087ae910d18162118811792",
+    "eval/risco/lote4_cego.json": "c878fd366ccc12f02bab61af1377642f570e1c5c28dcea9f6e5353760b7f92aa",
+    "eval/prescricao/test.json": "b5aab227bb99c3d833b331b13f1cea095abfeae176bf98c1bbb91929363305cb",
+    "eval/regua/casos.json": "61fc8403f869b2cb42796661b801eeb3f36b9eebac70ee540a1c6a788ea2da5d"
+  }
+}

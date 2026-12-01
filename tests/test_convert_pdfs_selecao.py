@@ -36,10 +36,12 @@ CANDIDATO_PDF = {"id": "candidato-pdf", "kind": "original_only", "acquisition_st
 
 
 def test_candidatos_seleciona_os_original_only_em_pdf_com_markdown(convert_pdfs):
-    # Desde a issue #99 as fontes de Saúde Física com Markdown entraram no RAG; o caso vem sintético.
+    # O manifesto pode ter candidatos reais (os catalogados pelo coletor da issue #106) ou nenhum,
+    # depois da aprovação: o caso sintético garante que a seleção seja exercitada.
     fontes = FONTES + [CANDIDATO_PDF]
     escolhidas = convert_pdfs.selecionar_fontes(fontes, candidatos=True)
-    assert _ids(escolhidas) == {"candidato-pdf"}
+    assert "candidato-pdf" in _ids(escolhidas)
+    assert all(convert_pdfs.candidato_pdf(s) for s in escolhidas)
     assert not _ids(escolhidas) & _ids(convert_pdfs.selecionar_fontes(fontes))
 
 

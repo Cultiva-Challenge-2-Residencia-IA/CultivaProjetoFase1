@@ -1811,6 +1811,59 @@ sources:
     acquisition_note: PDF recebido da equipe em 26/11/2026 (issue #115); título, DOI e licença conferidos no próprio PDF.
     approval_status: aprovado
     intended_use_license_review: risco_aceito_uso_academico_sem_fins_lucrativos
+  - id: who-rehabilitation-musculoskeletal-annex-2023
+    area: saude_fisica
+    kind: original_only
+    title: 'Package of Interventions for Rehabilitation: Module 2 — Musculoskeletal Conditions. Web Annex: Literature Reviews and Evidence Tables'
+    institutions:
+    - World Health Organization
+    year: 2023
+    version: 2023-web-annex-en
+    source_type: diretriz
+    source: https://iris.who.int/handle/10665/370393
+    download_url: https://iris.who.int/server/api/core/bitstreams/1be6c67f-fb5e-4710-9ed9-95be172f6532/content
+    license: CC-BY-NC-SA-3.0-IGO
+    license_evidence:
+      pdf_page: 2
+      description: 'Página 2: "This work is available under the Creative Commons Attribution-NonCommercial-ShareAlike 3.0 IGO licence (CC BY-NC-SA 3.0 IGO)". O registro do IRIS (dc.rights) declara a mesma licença.'
+    original_path: corpus/saudefisica/originais/20-who-rehabilitation-musculoskeletal-annex-2023.pdf
+    markdown_path: corpus/saudefisica/markdown/20-who-rehabilitation-musculoskeletal-annex-2023.md
+    report_path: corpus/saudefisica/relatorios/20-who-rehabilitation-musculoskeletal-annex-2023.json
+    sha256: 97569ce2547759a52c3bbc5d9a9ef10e13d3ff3591f5795025b2f29aa5d00157
+    pdf_pages: 110
+    retrieved_on: '2026-12-01'
+    acquisition_status: original_obtido
+    acquisition_note: 'Coletado por corpus/scripts/coletar_fonte.py (catalogar) de https://iris.who.int/server/api/core/bitstreams/1be6c67f-fb5e-4710-9ed9-95be172f6532/content; domínio permitido: who.int — Organização Mundial da Saúde (OMS). O arquivo já estava na pasta; o SHA-256 do download coincide com o do arquivo local. Motivo: Anexo de tabelas de evidência do Módulo 2 já presente na pasta e não catalogado (issue #106).'
+    acquisition_log: corpus/saudefisica/relatorios/coletas/who-rehabilitation-musculoskeletal-annex-2023.json
+    approval_status: pendente
+    intended_use_license_review: pendente
+  - id: ms-guia-atividade-fisica-gestores-profissionais-2021
+    area: saude_fisica
+    kind: original_only
+    title: 'Guia de Atividade Física para a População Brasileira: Recomendações para Gestores e Profissionais de Saúde'
+    institutions:
+    - Ministério da Saúde
+    year: 2021
+    version: 2021-1ed
+    source_type: diretriz
+    source: https://bvsms.saude.gov.br/bvs/publicacoes/guia_atividade_fisica_recomendacoes_gestores_profissionais.pdf
+    download_url: https://bvsms.saude.gov.br/bvs/publicacoes/guia_atividade_fisica_recomendacoes_gestores_profissionais.pdf
+    license: CC-BY-NC-SA-4.0
+    license_evidence:
+      pdf_page: 4
+      description: 'Página 4: "Esta obra é disponibilizada nos termos da Licença Creative Commons – Atribuição – Não Comercial – Compartilhamento pela mesma licença 4.0 Internacional."'
+    original_path: corpus/saudefisica/originais/21-ms-guia-atividade-fisica-gestores-profissionais-2021.pdf
+    conversion_config: corpus/scripts/config/ms-guia-atividade-fisica-gestores-profissionais-2021.yaml
+    markdown_path: corpus/saudefisica/markdown/21-ms-guia-atividade-fisica-gestores-profissionais-2021.md
+    report_path: corpus/saudefisica/relatorios/21-ms-guia-atividade-fisica-gestores-profissionais-2021.json
+    sha256: 2fc0e130090b1269d35e0478ebfa84698ca8af59413c2f2135770c1d0c33b483
+    pdf_pages: 20
+    retrieved_on: '2026-12-01'
+    acquisition_status: original_obtido
+    acquisition_note: 'Coletado por corpus/scripts/coletar_fonte.py (catalogar) de https://bvsms.saude.gov.br/bvs/publicacoes/guia_atividade_fisica_recomendacoes_gestores_profissionais.pdf; domínio permitido: saude.gov.br — Ministério da Saúde. O arquivo já estava na pasta; o SHA-256 do download coincide com o do arquivo local. Motivo: Guia para gestores e profissionais já presente na pasta e não catalogado (issue #106).'
+    acquisition_log: corpus/saudefisica/relatorios/coletas/ms-guia-atividade-fisica-gestores-profissionais-2021.json
+    approval_status: pendente
+    intended_use_license_review: pendente
 
 # intended_use_license_review (decisão de 06/11/2026, ver corpus/README.md, seção "Decisão sobre licenças e uso das fontes"):
 #   compativel_cc_by: licença CC BY, que permite o uso com atribuição.

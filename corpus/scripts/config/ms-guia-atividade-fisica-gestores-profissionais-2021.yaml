@@ -1,0 +1,7 @@
+# Configuração de conversão do candidato ms-guia-atividade-fisica-gestores-profissionais-2021 (issue #106).
+# Vinculada ao SHA-256 do PDF. Nas páginas 1 e 2 o texto nativo é pouco, mas completo; o OCR
+# automático trocava o título por caracteres espúrios da ilustração da capa.
+sha256: 2fc0e130090b1269d35e0478ebfa84698ca8af59413c2f2135770c1d0c33b483
+sparse_page_decisions:
+  1: 'Capa: texto nativo com o título completo; o OCR só lia a ilustração; OCR desligado.'
+  2: 'Folha de rosto: texto nativo com o título completo; OCR desligado.'

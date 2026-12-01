@@ -3,7 +3,7 @@
   "source_sha256": "97569ce2547759a52c3bbc5d9a9ef10e13d3ff3591f5795025b2f29aa5d00157",
   "pdf_pages": 110,
   "conversion_status": "concluida_com_ressalvas",
-  "script_sha256": "99da34315c612f2c47c791d267a1433a35f6753607bec4c7ade32ab91e3ea954",
+  "script_sha256": "24bf426a3bd7927fc21ad34252418d0d1b024ec5bc46da082ab4a3960caca55c",
   "config_sha256": null,
   "versions": {
     "PyMuPDF": "2.1",
@@ -11,13 +11,13 @@
     "PyYAML": "6.0.3",
     "Pillow": "13.0.0",
     "onnxruntime": "1.31.1",
-    "numpy": "2.5.4"
+    "numpy": "2.4.6"
   },
-  "method": "PyMuPDF Layout local; texto nativo, sem imagens exportadas; consulta no PDF",
+  "method": "PyMuPDF Layout local; texto nativo, OCR pontual e ajustes explícitos; imagens consultadas no PDF",
   "sparse_threshold_characters": 150,
-  "ocr_model": null,
-  "summary": {
-    "pages_converted": 110
+  "ocr_model": {
+    "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/main/por.traineddata",
+    "sha256": "c4932b937207a9514b7514d518b931a99938c02a28a5a5a553f8599ed58b7deb"
   },
   "limitations": [
     "Cobertura lexical não prova fidelidade, ordem, semântica ou ausência de erros.",
@@ -29,872 +29,2537 @@
   "pages": [
     {
       "pdf_page": 1,
-      "characters_native": 252,
-      "characters_markdown": 258,
-      "lexical_coverage": 1.0,
-      "notes": []
+      "native_characters": 252,
+      "method": "native",
+      "tables_detected": 0,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 1.0,
+      "missing_native_tokens": {},
+      "markdown_characters": 258
     },
     {
       "pdf_page": 2,
-      "characters_native": 3807,
-      "characters_markdown": 3831,
-      "lexical_coverage": 1.0,
-      "notes": []
+      "native_characters": 3807,
+      "method": "native",
+      "tables_detected": 0,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 1.0,
+      "missing_native_tokens": {},
+      "markdown_characters": 3831
     },
     {
       "pdf_page": 3,
-      "characters_native": 2229,
-      "characters_markdown": 2286,
-      "lexical_coverage": 0.994,
-      "notes": []
+      "native_characters": 2229,
+      "method": "native",
+      "tables_detected": 1,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 0.99396,
+      "missing_native_tokens": {
+        "introduction": 1,
+        "references": 1
+      },
+      "markdown_characters": 2286
     },
     {
       "pdf_page": 4,
-      "characters_native": 997,
-      "characters_markdown": 992,
-      "lexical_coverage": 1.0,
-      "notes": []
+      "native_characters": 997,
+      "method": "native",
+      "tables_detected": 0,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 1.0,
+      "missing_native_tokens": {},
+      "markdown_characters": 992
     },
     {
       "pdf_page": 5,
-      "characters_native": 2297,
-      "characters_markdown": 2262,
-      "lexical_coverage": 1.0,
-      "notes": []
+      "native_characters": 2297,
+      "method": "native",
+      "tables_detected": 0,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 1.0,
+      "missing_native_tokens": {},
+      "markdown_characters": 2262
     },
     {
       "pdf_page": 6,
-      "characters_native": 2266,
-      "characters_markdown": 2201,
-      "lexical_coverage": 1.0,
-      "notes": []
+      "native_characters": 2266,
+      "method": "native",
+      "tables_detected": 0,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 1.0,
+      "missing_native_tokens": {},
+      "markdown_characters": 2201
     },
     {
       "pdf_page": 7,
-      "characters_native": 2616,
-      "characters_markdown": 2561,
-      "lexical_coverage": 1.0,
-      "notes": []
+      "native_characters": 2616,
+      "method": "native",
+      "tables_detected": 0,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 1.0,
+      "missing_native_tokens": {},
+      "markdown_characters": 2561
     },
     {
       "pdf_page": 8,
-      "characters_native": 2472,
-      "characters_markdown": 2407,
-      "lexical_coverage": 1.0,
-      "notes": []
+      "native_characters": 2472,
+      "method": "native",
+      "tables_detected": 0,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 1.0,
+      "missing_native_tokens": {},
+      "markdown_characters": 2407
     },
     {
       "pdf_page": 9,
-      "characters_native": 2434,
-      "characters_markdown": 2368,
-      "lexical_coverage": 1.0,
-      "notes": []
+      "native_characters": 2434,
+      "method": "native",
+      "tables_detected": 0,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 1.0,
+      "missing_native_tokens": {},
+      "markdown_characters": 2368
     },
     {
       "pdf_page": 10,
-      "characters_native": 1317,
-      "characters_markdown": 1324,
-      "lexical_coverage": 0.9935,
-      "notes": []
+      "native_characters": 1317,
+      "method": "native",
+      "tables_detected": 0,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 0.99355,
+      "missing_native_tokens": {
+        "government": 1
+      },
+      "markdown_characters": 1324
     },
     {
       "pdf_page": 11,
-      "characters_native": 2273,
-      "characters_markdown": 2554,
-      "lexical_coverage": 0.965,
-      "notes": [
-        "Cobertura lexical inferior a 98%: conferir formatação e possíveis perdas."
-      ]
+      "native_characters": 2273,
+      "method": "native",
+      "tables_detected": 1,
+      "warnings": [
+        "Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa."
+      ],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 0.96501,
+      "missing_native_tokens": {
+        "23b": 1,
+        "agreea": 1,
+        "average": 1,
+        "back": 1,
+        "chronic": 1,
+        "clinical": 1,
+        "evidencebased": 1,
+        "guideline": 1,
+        "itemsb": 1,
+        "key": 1,
+        "pain": 2
+      },
+      "markdown_characters": 2554
     },
     {
       "pdf_page": 12,
-      "characters_native": 2671,
-      "characters_markdown": 2946,
-      "lexical_coverage": 0.9688,
-      "notes": [
-        "Cobertura lexical inferior a 98%: conferir formatação e possíveis perdas."
-      ]
+      "native_characters": 2671,
+      "method": "native",
+      "tables_detected": 2,
+      "warnings": [
+        "Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa."
+      ],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 0.96882,
+      "missing_native_tokens": {
+        "23b": 1,
+        "association": 1,
+        "average": 1,
+        "back": 3,
+        "itemsb": 1,
+        "key": 1,
+        "multiprofessional": 1,
+        "pain": 3,
+        "therapy": 1
+      },
+      "markdown_characters": 2946
     },
     {
       "pdf_page": 13,
-      "characters_native": 2135,
-      "characters_markdown": 2286,
-      "lexical_coverage": 0.9732,
-      "notes": [
-        "Cobertura lexical inferior a 98%: conferir formatação e possíveis perdas."
-      ]
+      "native_characters": 2135,
+      "method": "native",
+      "tables_detected": 1,
+      "warnings": [
+        "Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa."
+      ],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 0.97315,
+      "missing_native_tokens": {
+        "abbreviationa": 1,
+        "backrelated": 1,
+        "evidencebased": 1,
+        "guideline": 1,
+        "nonspecialized": 1,
+        "population": 1,
+        "target": 1,
+        "the": 1
+      },
+      "markdown_characters": 2286
     },
     {
       "pdf_page": 14,
-      "characters_native": 3965,
-      "characters_markdown": 4240,
-      "lexical_coverage": 0.9801,
-      "notes": []
+      "native_characters": 3965,
+      "method": "native",
+      "tables_detected": 1,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 0.98011,
+      "missing_native_tokens": {
+        "a": 1,
+        "discussing": 1,
+        "general": 1,
+        "good": 1,
+        "justify": 1,
+        "patient": 1,
+        "population": 1,
+        "target": 1,
+        "than": 1,
+        "the": 2
+      },
+      "markdown_characters": 4240
     },
     {
       "pdf_page": 15,
-      "characters_native": 3384,
-      "characters_markdown": 3650,
-      "lexical_coverage": 0.9749,
-      "notes": [
-        "Cobertura lexical inferior a 98%: conferir formatação e possíveis perdas."
-      ]
+      "native_characters": 3384,
+      "method": "native",
+      "tables_detected": 1,
+      "warnings": [
+        "Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa."
+      ],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 0.97485,
+      "missing_native_tokens": {
+        "change": 3,
+        "likely": 3,
+        "may": 3,
+        "the": 1,
+        "to": 3
+      },
+      "markdown_characters": 3650
     },
     {
       "pdf_page": 16,
-      "characters_native": 3898,
-      "characters_markdown": 4084,
-      "lexical_coverage": 0.9706,
-      "notes": [
-        "Cobertura lexical inferior a 98%: conferir formatação e possíveis perdas."
-      ]
+      "native_characters": 3898,
+      "method": "native",
+      "tables_detected": 1,
+      "warnings": [
+        "Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa."
+      ],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 0.97064,
+      "missing_native_tokens": {
+        "antiinflammatory": 1,
+        "catastrophizing": 1,
+        "choosing": 1,
+        "evidenceb": 1,
+        "is": 1,
+        "lbp": 1,
+        "non": 1,
+        "of": 1,
+        "on": 1,
+        "oral": 1,
+        "pain": 1,
+        "potential": 1,
+        "recommendationa": 1,
+        "referencec": 1,
+        "the": 1,
+        "therapy": 1,
+        "with": 1
+      },
+      "markdown_characters": 4084
     },
     {
       "pdf_page": 17,
-      "characters_native": 4535,
-      "characters_markdown": 4645,
-      "lexical_coverage": 0.9819,
-      "notes": []
+      "native_characters": 4535,
+      "method": "native",
+      "tables_detected": 1,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 0.98187,
+      "missing_native_tokens": {
+        "adl": 1,
+        "and": 1,
+        "capacity": 1,
+        "functions": 2,
+        "is": 1,
+        "joint": 1,
+        "of": 1,
+        "on": 1,
+        "patient": 1,
+        "practitioner": 1,
+        "preference": 1
+      },
+      "markdown_characters": 4645
     },
     {
       "pdf_page": 18,
-      "characters_native": 4363,
-      "characters_markdown": 4465,
-      "lexical_coverage": 0.9922,
-      "notes": []
+      "native_characters": 4363,
+      "method": "native",
+      "tables_detected": 1,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 0.99215,
+      "missing_native_tokens": {
+        "back": 1,
+        "costbenefit": 2,
+        "pain": 1,
+        "selfmanagement": 1
+      },
+      "markdown_characters": 4465
     },
     {
       "pdf_page": 19,
-      "characters_native": 5201,
-      "characters_markdown": 5297,
-      "lexical_coverage": 0.9666,
-      "notes": [
-        "Cobertura lexical inferior a 98%: conferir formatação e possíveis perdas."
-      ]
+      "native_characters": 5201,
+      "method": "native",
+      "tables_detected": 1,
+      "warnings": [
+        "Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa."
+      ],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 0.96657,
+      "missing_native_tokens": {
+        "cognitivebehavioural": 1,
+        "conditional": 2,
+        "depression": 1,
+        "different": 1,
+        "for": 1,
+        "individual": 1,
+        "laboratory": 1,
+        "offer": 1,
+        "people": 1,
+        "person": 1,
+        "post": 1,
+        "preferences": 1,
+        "psychological": 1,
+        "recently": 1,
+        "should": 1,
+        "structured": 1,
+        "tests": 1,
+        "the": 1,
+        "therapy": 1,
+        "to": 2,
+        "willing": 1,
+        "with": 1
+      },
+      "markdown_characters": 5297
     },
     {
       "pdf_page": 20,
-      "characters_native": 2844,
-      "characters_markdown": 3297,
-      "lexical_coverage": 0.9481,
-      "notes": [
-        "Cobertura lexical inferior a 98%: conferir formatação e possíveis perdas."
-      ]
+      "native_characters": 2844,
+      "method": "native",
+      "tables_detected": 1,
+      "warnings": [
+        "Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa."
+      ],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 0.94812,
+      "missing_native_tokens": {
+        "16": 1,
+        "71": 1,
+        "function": 1,
+        "i2": 18,
+        "of": 2,
+        "pain": 1,
+        "participants": 1,
+        "per": 1,
+        "specific": 1,
+        "studies": 1,
+        "weeks": 1
+      },
+      "markdown_characters": 3297
     },
     {
       "pdf_page": 21,
-      "characters_native": 1674,
-      "characters_markdown": 1781,
-      "lexical_coverage": 0.9719,
-      "notes": [
-        "Cobertura lexical inferior a 98%: conferir formatação e possíveis perdas."
-      ]
+      "native_characters": 1674,
+      "method": "native",
+      "tables_detected": 1,
+      "warnings": [
+        "Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa."
+      ],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 0.97188,
+      "missing_native_tokens": {
+        "73": 1,
+        "i2": 7,
+        "to": 1
+      },
+      "markdown_characters": 1781
     },
     {
       "pdf_page": 22,
-      "characters_native": 4010,
-      "characters_markdown": 3976,
-      "lexical_coverage": 0.9953,
-      "notes": []
+      "native_characters": 4010,
+      "method": "native",
+      "tables_detected": 0,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 0.99533,
+      "missing_native_tokens": {
+        "19": 1,
+        "agreeii": 1,
+        "chronic": 1
+      },
+      "markdown_characters": 3976
     },
     {
       "pdf_page": 23,
-      "characters_native": 3509,
-      "characters_markdown": 3578,
-      "lexical_coverage": 0.991,
-      "notes": []
+      "native_characters": 3509,
+      "method": "native",
+      "tables_detected": 1,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 0.99095,
+      "missing_native_tokens": {
+        "guideline": 1,
+        "practice": 1,
+        "published": 1,
+        "since": 1
+      },
+      "markdown_characters": 3578
     },
     {
       "pdf_page": 24,
-      "characters_native": 2095,
-      "characters_markdown": 2371,
-      "lexical_coverage": 0.99,
-      "notes": []
+      "native_characters": 2095,
+      "method": "native",
+      "tables_detected": 1,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 0.99,
+      "missing_native_tokens": {
+        "23b": 1,
+        "agreea": 1,
+        "itemsb": 1
+      },
+      "markdown_characters": 2371
     },
     {
       "pdf_page": 25,
-      "characters_native": 3006,
-      "characters_markdown": 3156,
-      "lexical_coverage": 0.9682,
-      "notes": [
-        "Cobertura lexical inferior a 98%: conferir formatação e possíveis perdas."
-      ]
+      "native_characters": 3006,
+      "method": "native",
+      "tables_detected": 1,
+      "warnings": [
+        "Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa."
+      ],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 0.96815,
+      "missing_native_tokens": {
+        "23b": 1,
+        "and": 1,
+        "arthritis": 1,
+        "average": 1,
+        "clinical": 1,
+        "evidencebased": 1,
+        "exercise": 1,
+        "glenohumeral": 1,
+        "guideline": 1,
+        "inflammatory": 1,
+        "itemsb": 1,
+        "joint": 1,
+        "polyarticular": 1,
+        "practice": 1,
+        "programs": 1
+      },
+      "markdown_characters": 3156
     },
     {
       "pdf_page": 26,
-      "characters_native": 3041,
-      "characters_markdown": 3229,
-      "lexical_coverage": 0.9796,
-      "notes": [
-        "Cobertura lexical inferior a 98%: conferir formatação e possíveis perdas."
-      ]
+      "native_characters": 3041,
+      "method": "native",
+      "tables_detected": 1,
+      "warnings": [
+        "Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa."
+      ],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 0.97963,
+      "missing_native_tokens": {
+        "23b": 1,
+        "and": 1,
+        "average": 1,
+        "criteria": 1,
+        "evidencebased": 1,
+        "evidencesupported": 1,
+        "hip": 1,
+        "itemsb": 1,
+        "nonsurgical": 1,
+        "value": 1
+      },
+      "markdown_characters": 3229
     },
     {
       "pdf_page": 27,
-      "characters_native": 2940,
-      "characters_markdown": 3182,
-      "lexical_coverage": 0.9698,
-      "notes": [
-        "Cobertura lexical inferior a 98%: conferir formatação e possíveis perdas."
-      ]
+      "native_characters": 2940,
+      "method": "native",
+      "tables_detected": 2,
+      "warnings": [
+        "Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa."
+      ],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 0.96977,
+      "missing_native_tokens": {
+        "23b": 1,
+        "and": 1,
+        "average": 1,
+        "evidencebased": 1,
+        "exercise": 1,
+        "glenohumeral": 1,
+        "guidelines": 1,
+        "itemsb": 1,
+        "joint": 1,
+        "multiprofessional": 1,
+        "polyarticular": 1,
+        "practice": 1,
+        "programs": 1
+      },
+      "markdown_characters": 3182
     },
     {
       "pdf_page": 28,
-      "characters_native": 3013,
-      "characters_markdown": 3110,
-      "lexical_coverage": 0.9762,
-      "notes": [
-        "Cobertura lexical inferior a 98%: conferir formatação e possíveis perdas."
-      ]
+      "native_characters": 3013,
+      "method": "native",
+      "tables_detected": 1,
+      "warnings": [
+        "Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa."
+      ],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 0.97625,
+      "missing_native_tokens": {
+        "and": 1,
+        "arthritis": 1,
+        "clinical": 1,
+        "evidencesupported": 1,
+        "guideline": 1,
+        "hip": 1,
+        "inflammatory": 1,
+        "multiprofessional": 1,
+        "nonsurgical": 1,
+        "practice": 1
+      },
+      "markdown_characters": 3110
     },
     {
       "pdf_page": 29,
-      "characters_native": 2610,
-      "characters_markdown": 2774,
-      "lexical_coverage": 0.9761,
-      "notes": [
-        "Cobertura lexical inferior a 98%: conferir formatação e possíveis perdas."
-      ]
+      "native_characters": 2610,
+      "method": "native",
+      "tables_detected": 1,
+      "warnings": [
+        "Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa."
+      ],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 0.97612,
+      "missing_native_tokens": {
+        "abbreviationa": 1,
+        "guideline": 1,
+        "nonpharmacological": 1,
+        "nonsurgical": 1,
+        "polyarticular": 1,
+        "population": 1,
+        "target": 1,
+        "the": 1
+      },
+      "markdown_characters": 2774
     },
     {
       "pdf_page": 30,
-      "characters_native": 2754,
-      "characters_markdown": 2978,
-      "lexical_coverage": 0.9886,
-      "notes": []
+      "native_characters": 2754,
+      "method": "native",
+      "tables_detected": 1,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 0.98861,
+      "missing_native_tokens": {
+        "agree": 2,
+        "fully": 2,
+        "recommendation": 1
+      },
+      "markdown_characters": 2978
     },
     {
       "pdf_page": 31,
-      "characters_native": 2844,
-      "characters_markdown": 3028,
-      "lexical_coverage": 0.9823,
-      "notes": []
+      "native_characters": 2844,
+      "method": "native",
+      "tables_detected": 1,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 0.98228,
+      "missing_native_tokens": {
+        "good": 1,
+        "patient": 1,
+        "recommendation": 1,
+        "s": 1,
+        "than": 1,
+        "the": 1,
+        "values": 1
+      },
+      "markdown_characters": 3028
     },
     {
       "pdf_page": 32,
-      "characters_native": 4282,
-      "characters_markdown": 4663,
-      "lexical_coverage": 0.9892,
-      "notes": []
+      "native_characters": 4282,
+      "method": "native",
+      "tables_detected": 1,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 0.9892,
+      "missing_native_tokens": {
+        "80": 1,
+        "casecontrol": 1,
+        "first": 1,
+        "principles": 1,
+        "quasiexperimental": 1,
+        "rheumatology": 1,
+        "the": 1
+      },
+      "markdown_characters": 4663
     },
     {
       "pdf_page": 33,
-      "characters_native": 4144,
-      "characters_markdown": 4359,
-      "lexical_coverage": 0.9768,
-      "notes": [
-        "Cobertura lexical inferior a 98%: conferir formatação e possíveis perdas."
-      ]
+      "native_characters": 4144,
+      "method": "native",
+      "tables_detected": 1,
+      "warnings": [
+        "Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa."
+      ],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 0.97682,
+      "missing_native_tokens": {
+        "antiinflammatory": 1,
+        "be": 2,
+        "catastrophizing": 1,
+        "evidenceb": 1,
+        "may": 2,
+        "nonsteroidal": 1,
+        "of": 1,
+        "pain": 1,
+        "recommendationa": 1,
+        "referencec": 1,
+        "the": 1,
+        "topical": 1
+      },
+      "markdown_characters": 4359
     },
     {
       "pdf_page": 34,
-      "characters_native": 3728,
-      "characters_markdown": 3815,
-      "lexical_coverage": 0.9706,
-      "notes": [
-        "Cobertura lexical inferior a 98%: conferir formatação e possíveis perdas."
-      ]
+      "native_characters": 3728,
+      "method": "native",
+      "tables_detected": 1,
+      "warnings": [
+        "Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa."
+      ],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 0.97059,
+      "missing_native_tokens": {
+        "along": 1,
+        "be": 1,
+        "in": 1,
+        "may": 1,
+        "online": 1,
+        "or": 1,
+        "pain": 2,
+        "paracetamol": 2,
+        "people": 1,
+        "potential": 1,
+        "programs": 1,
+        "severe": 1,
+        "term": 1,
+        "the": 1,
+        "to": 1,
+        "with": 1
+      },
+      "markdown_characters": 3815
     },
     {
       "pdf_page": 35,
-      "characters_native": 4689,
-      "characters_markdown": 4794,
-      "lexical_coverage": 0.969,
-      "notes": [
-        "Cobertura lexical inferior a 98%: conferir formatação e possíveis perdas."
-      ]
+      "native_characters": 4689,
+      "method": "native",
+      "tables_detected": 1,
+      "warnings": [
+        "Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa."
+      ],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 0.96904,
+      "missing_native_tokens": {
+        "and": 2,
+        "availability": 1,
+        "be": 1,
+        "cycling": 1,
+        "functions": 1,
+        "hatha": 1,
+        "including": 1,
+        "joint": 1,
+        "may": 1,
+        "muscle": 1,
+        "of": 2,
+        "people": 1,
+        "person": 1,
+        "power": 1,
+        "proximal": 1,
+        "quadriceps": 1,
+        "some": 1,
+        "stationary": 1,
+        "the": 2,
+        "yoga": 1
+      },
+      "markdown_characters": 4794
     },
     {
       "pdf_page": 36,
-      "characters_native": 4063,
-      "characters_markdown": 4198,
-      "lexical_coverage": 0.9624,
-      "notes": [
-        "Cobertura lexical inferior a 98%: conferir formatação e possíveis perdas."
-      ]
+      "native_characters": 4063,
+      "method": "native",
+      "tables_detected": 1,
+      "warnings": [
+        "Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa."
+      ],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 0.96244,
+      "missing_native_tokens": {
+        "a": 1,
+        "and": 2,
+        "be": 1,
+        "costbenefit": 1,
+        "cycling": 1,
+        "depending": 1,
+        "gait": 1,
+        "hatha": 1,
+        "low": 1,
+        "may": 1,
+        "on": 1,
+        "pattern": 1,
+        "people": 2,
+        "person": 1,
+        "preference": 1,
+        "reaction": 1,
+        "s": 1,
+        "some": 2,
+        "stationary": 1,
+        "very": 1,
+        "yoga": 1
+      },
+      "markdown_characters": 4198
     },
     {
       "pdf_page": 37,
-      "characters_native": 4475,
-      "characters_markdown": 4605,
-      "lexical_coverage": 0.9776,
-      "notes": [
-        "Cobertura lexical inferior a 98%: conferir formatação e possíveis perdas."
-      ]
+      "native_characters": 4475,
+      "method": "native",
+      "tables_detected": 1,
+      "warnings": [
+        "Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa."
+      ],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 0.97762,
+      "missing_native_tokens": {
+        "adl": 1,
+        "availability": 1,
+        "capacity": 1,
+        "disability": 1,
+        "equipment": 1,
+        "functions": 1,
+        "is": 2,
+        "large": 1,
+        "of": 1,
+        "or": 1,
+        "pain": 1,
+        "person": 1,
+        "sufficiently": 1,
+        "the": 1,
+        "training": 1
+      },
+      "markdown_characters": 4605
     },
     {
       "pdf_page": 38,
-      "characters_native": 4239,
-      "characters_markdown": 4365,
-      "lexical_coverage": 0.9757,
-      "notes": [
-        "Cobertura lexical inferior a 98%: conferir formatação e possíveis perdas."
-      ]
+      "native_characters": 4239,
+      "method": "native",
+      "tables_detected": 1,
+      "warnings": [
+        "Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa."
+      ],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 0.97568,
+      "missing_native_tokens": {
+        "access": 1,
+        "and": 1,
+        "appropriately": 1,
+        "as": 1,
+        "automatic": 1,
+        "easy": 1,
+        "gear": 1,
+        "hip": 1,
+        "include": 1,
+        "oa": 1,
+        "only": 1,
+        "pacing": 1,
+        "partners": 1,
+        "selfmanagement": 2,
+        "targeted": 1
+      },
+      "markdown_characters": 4365
     },
     {
       "pdf_page": 39,
-      "characters_native": 2973,
-      "characters_markdown": 3041,
-      "lexical_coverage": 0.9684,
-      "notes": [
-        "Cobertura lexical inferior a 98%: conferir formatação e possíveis perdas."
-      ]
+      "native_characters": 2973,
+      "method": "native",
+      "tables_detected": 1,
+      "warnings": [
+        "Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa."
+      ],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 0.96842,
+      "missing_native_tokens": {
+        "and": 1,
+        "appropriately": 1,
+        "body": 2,
+        "guideline": 1,
+        "healthy": 2,
+        "maintaining": 1,
+        "nice": 1,
+        "pacing": 1,
+        "person": 1,
+        "targeted": 1,
+        "the": 1,
+        "weight": 2
+      },
+      "markdown_characters": 3041
     },
     {
       "pdf_page": 40,
-      "characters_native": 4475,
-      "characters_markdown": 4576,
-      "lexical_coverage": 0.9768,
-      "notes": [
-        "Cobertura lexical inferior a 98%: conferir formatação e possíveis perdas."
-      ]
+      "native_characters": 4475,
+      "method": "native",
+      "tables_detected": 1,
+      "warnings": [
+        "Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa."
+      ],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 0.97682,
+      "missing_native_tokens": {
+        "conditional": 2,
+        "depression": 1,
+        "laboratory": 1,
+        "online": 1,
+        "person": 1,
+        "post": 1,
+        "programs": 1,
+        "recently": 1,
+        "should": 1,
+        "tests": 1,
+        "the": 1,
+        "therapy": 1,
+        "to": 1,
+        "with": 1
+      },
+      "markdown_characters": 4576
     },
     {
       "pdf_page": 41,
-      "characters_native": 1785,
-      "characters_markdown": 1816,
-      "lexical_coverage": 0.9841,
-      "notes": []
+      "native_characters": 1785,
+      "method": "native",
+      "tables_detected": 1,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 0.98413,
+      "missing_native_tokens": {
+        "for": 1,
+        "people": 1,
+        "psychological": 1,
+        "structured": 1
+      },
+      "markdown_characters": 1816
     },
     {
       "pdf_page": 42,
-      "characters_native": 3779,
-      "characters_markdown": 3759,
-      "lexical_coverage": 0.9965,
-      "notes": []
+      "native_characters": 3779,
+      "method": "native",
+      "tables_detected": 0,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 0.99647,
+      "missing_native_tokens": {
+        "arthritis": 1,
+        "practiceresources": 1
+      },
+      "markdown_characters": 3759
     },
     {
       "pdf_page": 43,
-      "characters_native": 3891,
-      "characters_markdown": 3877,
-      "lexical_coverage": 0.9968,
-      "notes": []
+      "native_characters": 3891,
+      "method": "native",
+      "tables_detected": 0,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 0.99676,
+      "missing_native_tokens": {
+        "2nd": 1,
+        "osteoarthritisof": 1
+      },
+      "markdown_characters": 3877
     },
     {
       "pdf_page": 44,
-      "characters_native": 1436,
-      "characters_markdown": 1427,
-      "lexical_coverage": 0.9956,
-      "notes": []
+      "native_characters": 1436,
+      "method": "native",
+      "tables_detected": 0,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 0.99561,
+      "missing_native_tokens": {
+        "wpcontent": 1
+      },
+      "markdown_characters": 1427
     },
     {
       "pdf_page": 45,
-      "characters_native": 1960,
-      "characters_markdown": 2006,
-      "lexical_coverage": 0.9828,
-      "notes": []
+      "native_characters": 1960,
+      "method": "native",
+      "tables_detected": 1,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 0.98283,
+      "missing_native_tokens": {
+        "guidance": 1,
+        "guideline": 1,
+        "or": 1,
+        "practice": 1
+      },
+      "markdown_characters": 2006
     },
     {
       "pdf_page": 46,
-      "characters_native": 2328,
-      "characters_markdown": 2611,
-      "lexical_coverage": 0.9711,
-      "notes": [
-        "Cobertura lexical inferior a 98%: conferir formatação e possíveis perdas."
-      ]
+      "native_characters": 2328,
+      "method": "native",
+      "tables_detected": 1,
+      "warnings": [
+        "Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa."
+      ],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 0.9711,
+      "missing_native_tokens": {
+        "23b": 1,
+        "agreea": 1,
+        "arthritis": 1,
+        "average": 1,
+        "guideline": 1,
+        "inflammatory": 1,
+        "itemsb": 1,
+        "key": 1,
+        "practice": 1,
+        "spain": 1
+      },
+      "markdown_characters": 2611
     },
     {
       "pdf_page": 47,
-      "characters_native": 2874,
-      "characters_markdown": 3172,
-      "lexical_coverage": 0.9569,
-      "notes": [
-        "Cobertura lexical inferior a 98%: conferir formatação e possíveis perdas."
-      ]
+      "native_characters": 2874,
+      "method": "native",
+      "tables_detected": 2,
+      "warnings": [
+        "Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa."
+      ],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 0.95694,
+      "missing_native_tokens": {
+        "2": 1,
+        "23b": 1,
+        "arthritis": 1,
+        "average": 1,
+        "clinical": 1,
+        "eular": 1,
+        "guideline": 2,
+        "guidelines": 1,
+        "inflammatory": 1,
+        "itemsb": 1,
+        "key": 1,
+        "multiprofessional": 1,
+        "nonrheumatologists": 1,
+        "practice": 2,
+        "spain": 1,
+        "years": 1
+      },
+      "markdown_characters": 3172
     },
     {
       "pdf_page": 48,
-      "characters_native": 1891,
-      "characters_markdown": 2015,
-      "lexical_coverage": 0.9787,
-      "notes": [
-        "Cobertura lexical inferior a 98%: conferir formatação e possíveis perdas."
-      ]
+      "native_characters": 1891,
+      "method": "native",
+      "tables_detected": 1,
+      "warnings": [
+        "Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa."
+      ],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 0.97872,
+      "missing_native_tokens": {
+        "abbreviationa": 1,
+        "guideline": 1,
+        "population": 1,
+        "target": 1,
+        "the": 1
+      },
+      "markdown_characters": 2015
     },
     {
       "pdf_page": 49,
-      "characters_native": 4098,
-      "characters_markdown": 4390,
-      "lexical_coverage": 0.9867,
-      "notes": []
+      "native_characters": 4098,
+      "method": "native",
+      "tables_detected": 1,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 0.98671,
+      "missing_native_tokens": {
+        "2": 1,
+        "category": 1,
+        "discussing": 1,
+        "good": 1,
+        "patient": 1,
+        "than": 1,
+        "the": 2
+      },
+      "markdown_characters": 4390
     },
     {
       "pdf_page": 50,
-      "characters_native": 3954,
-      "characters_markdown": 4319,
-      "lexical_coverage": 0.9838,
-      "notes": []
+      "native_characters": 3954,
+      "method": "native",
+      "tables_detected": 1,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 0.98382,
+      "missing_native_tokens": {
+        "80": 1,
+        "casecontrol": 2,
+        "evidence": 1,
+        "is": 2,
+        "metaanalyses": 1,
+        "nonrandomized": 1,
+        "relationship": 2
+      },
+      "markdown_characters": 4319
     },
     {
       "pdf_page": 51,
-      "characters_native": 3321,
-      "characters_markdown": 3611,
-      "lexical_coverage": 0.9834,
-      "notes": []
+      "native_characters": 3321,
+      "method": "native",
+      "tables_detected": 2,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 0.98344,
+      "missing_native_tokens": {
+        "evidenceb": 1,
+        "group": 1,
+        "members": 1,
+        "of": 1,
+        "pain": 1,
+        "recommendationa": 1,
+        "referencec": 1,
+        "the": 1
+      },
+      "markdown_characters": 3611
     },
     {
       "pdf_page": 52,
-      "characters_native": 4217,
-      "characters_markdown": 4312,
-      "lexical_coverage": 0.9588,
-      "notes": [
-        "Cobertura lexical inferior a 98%: conferir formatação e possíveis perdas."
-      ]
+      "native_characters": 4217,
+      "method": "native",
+      "tables_detected": 1,
+      "warnings": [
+        "Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa."
+      ],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 0.95882,
+      "missing_native_tokens": {
+        "ability": 1,
+        "age": 1,
+        "and": 2,
+        "antiinflammatory": 1,
+        "be": 1,
+        "behavioural": 1,
+        "including": 1,
+        "interfering": 1,
+        "joints": 1,
+        "living": 1,
+        "local": 1,
+        "may": 1,
+        "of": 1,
+        "patient": 1,
+        "perception": 1,
+        "pregnancy": 1,
+        "presence": 1,
+        "reasonably": 1,
+        "ruled": 1,
+        "s": 1,
+        "starting": 1,
+        "the": 2,
+        "therapies": 1,
+        "to": 1,
+        "with": 2
+      },
+      "markdown_characters": 4312
     },
     {
       "pdf_page": 53,
-      "characters_native": 3761,
-      "characters_markdown": 3861,
-      "lexical_coverage": 0.9864,
-      "notes": []
+      "native_characters": 3761,
+      "method": "native",
+      "tables_detected": 1,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 0.98642,
+      "missing_native_tokens": {
+        "activities": 1,
+        "any": 1,
+        "everyday": 1,
+        "joints": 1,
+        "muscle": 1,
+        "of": 2,
+        "power": 1
+      },
+      "markdown_characters": 3861
     },
     {
       "pdf_page": 54,
-      "characters_native": 4512,
-      "characters_markdown": 4639,
-      "lexical_coverage": 0.9781,
-      "notes": [
-        "Cobertura lexical inferior a 98%: conferir formatação e possíveis perdas."
-      ]
+      "native_characters": 4512,
+      "method": "native",
+      "tables_detected": 1,
+      "warnings": [
+        "Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa."
+      ],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 0.97808,
+      "missing_native_tokens": {
+        "adl": 1,
+        "capacity": 1,
+        "examined": 1,
+        "for": 2,
+        "from": 1,
+        "functions": 1,
+        "is": 1,
+        "or": 2,
+        "patients": 2,
+        "podologist": 1,
+        "regularly": 1,
+        "stemming": 1,
+        "therapeutic": 1
+      },
+      "markdown_characters": 4639
     },
     {
       "pdf_page": 55,
-      "characters_native": 4917,
-      "characters_markdown": 5010,
-      "lexical_coverage": 0.9776,
-      "notes": [
-        "Cobertura lexical inferior a 98%: conferir formatação e possíveis perdas."
-      ]
+      "native_characters": 4917,
+      "method": "native",
+      "tables_detected": 1,
+      "warnings": [
+        "Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa."
+      ],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 0.97763,
+      "missing_native_tokens": {
+        "educational": 1,
+        "exercise": 1,
+        "existing": 1,
+        "health": 1,
+        "including": 1,
+        "increase": 1,
+        "or": 1,
+        "pain": 1,
+        "part": 1,
+        "patient": 1,
+        "programme": 1,
+        "programs": 1,
+        "promotion": 1,
+        "selfmanagement": 1,
+        "take": 1,
+        "therapy": 1,
+        "to": 1
+      },
+      "markdown_characters": 5010
     },
     {
       "pdf_page": 56,
-      "characters_native": 4272,
-      "characters_markdown": 4354,
-      "lexical_coverage": 0.962,
-      "notes": [
-        "Cobertura lexical inferior a 98%: conferir formatação e possíveis perdas."
-      ]
+      "native_characters": 4272,
+      "method": "native",
+      "tables_detected": 1,
+      "warnings": [
+        "Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa."
+      ],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 0.96204,
+      "missing_native_tokens": {
+        "adapt": 1,
+        "any": 1,
+        "considers": 1,
+        "development": 1,
+        "examined": 1,
+        "for": 1,
+        "group": 1,
+        "handling": 1,
+        "have": 1,
+        "make": 1,
+        "may": 1,
+        "misconceptions": 1,
+        "of": 1,
+        "or": 3,
+        "patient": 1,
+        "people": 1,
+        "physical": 1,
+        "podologist": 1,
+        "psychological": 1,
+        "regularly": 1,
+        "s": 1,
+        "therapy": 1,
+        "they": 2
+      },
+      "markdown_characters": 4354
     },
     {
       "pdf_page": 57,
-      "characters_native": 4924,
-      "characters_markdown": 5033,
-      "lexical_coverage": 0.9714,
-      "notes": [
-        "Cobertura lexical inferior a 98%: conferir formatação e possíveis perdas."
-      ]
+      "native_characters": 4924,
+      "method": "native",
+      "tables_detected": 1,
+      "warnings": [
+        "Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa."
+      ],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 0.97143,
+      "missing_native_tokens": {
+        "and": 1,
+        "conditional": 2,
+        "costbenefit": 1,
+        "depression": 1,
+        "individual": 1,
+        "laboratory": 1,
+        "person": 1,
+        "plant": 1,
+        "post": 1,
+        "preferences": 1,
+        "products": 1,
+        "psychological": 1,
+        "recently": 1,
+        "structured": 1,
+        "tests": 1,
+        "the": 1,
+        "to": 1,
+        "with": 2
+      },
+      "markdown_characters": 5033
     },
     {
       "pdf_page": 58,
-      "characters_native": 3064,
-      "characters_markdown": 3274,
-      "lexical_coverage": 0.9882,
-      "notes": []
+      "native_characters": 3064,
+      "method": "native",
+      "tables_detected": 2,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 0.98821,
+      "missing_native_tokens": {
+        "fatigue": 1,
+        "i2": 2,
+        "nonpharmacological": 2
+      },
+      "markdown_characters": 3274
     },
     {
       "pdf_page": 59,
-      "characters_native": 761,
-      "characters_markdown": 854,
-      "lexical_coverage": 0.9528,
-      "notes": [
-        "Cobertura lexical inferior a 98%: conferir formatação e possíveis perdas."
-      ]
+      "native_characters": 761,
+      "method": "native",
+      "tables_detected": 1,
+      "warnings": [
+        "Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa."
+      ],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 0.95276,
+      "missing_native_tokens": {
+        "capacity": 2,
+        "of": 1,
+        "pain": 1,
+        "training": 2
+      },
+      "markdown_characters": 854
     },
     {
       "pdf_page": 60,
-      "characters_native": 3931,
-      "characters_markdown": 3912,
-      "lexical_coverage": 0.9932,
-      "notes": []
+      "native_characters": 3931,
+      "method": "native",
+      "tables_detected": 0,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 0.99316,
+      "missing_native_tokens": {
+        "earlyrheumatoid": 1,
+        "themanagement": 1,
+        "turkish": 1,
+        "wpcontent": 1
+      },
+      "markdown_characters": 3912
     },
     {
       "pdf_page": 61,
-      "characters_native": 196,
-      "characters_markdown": 190,
-      "lexical_coverage": 1.0,
-      "notes": []
+      "native_characters": 196,
+      "method": "native",
+      "tables_detected": 0,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 1.0,
+      "missing_native_tokens": {},
+      "markdown_characters": 190
     },
     {
       "pdf_page": 62,
-      "characters_native": 1806,
-      "characters_markdown": 1856,
-      "lexical_coverage": 0.9804,
-      "notes": []
+      "native_characters": 1806,
+      "method": "native",
+      "tables_detected": 1,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 0.98039,
+      "missing_native_tokens": {
+        "and": 1,
+        "guideline": 1,
+        "guidelines": 1,
+        "rehabilitation": 1
+      },
+      "markdown_characters": 1856
     },
     {
       "pdf_page": 63,
-      "characters_native": 2322,
-      "characters_markdown": 2654,
-      "lexical_coverage": 0.9863,
-      "notes": []
+      "native_characters": 2322,
+      "method": "native",
+      "tables_detected": 1,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 0.98626,
+      "missing_native_tokens": {
+        "23b": 1,
+        "agreea": 1,
+        "average": 1,
+        "itemsb": 1,
+        "key": 1
+      },
+      "markdown_characters": 2654
     },
     {
       "pdf_page": 64,
-      "characters_native": 1290,
-      "characters_markdown": 1423,
-      "lexical_coverage": 0.9655,
-      "notes": [
-        "Cobertura lexical inferior a 98%: conferir formatação e possíveis perdas."
-      ]
+      "native_characters": 1290,
+      "method": "native",
+      "tables_detected": 2,
+      "warnings": [
+        "Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa."
+      ],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 0.96552,
+      "missing_native_tokens": {
+        "abbreviationa": 1,
+        "guideline": 1,
+        "multiprofessional": 1,
+        "population": 1,
+        "target": 1,
+        "the": 1
+      },
+      "markdown_characters": 1423
     },
     {
       "pdf_page": 65,
-      "characters_native": 2519,
-      "characters_markdown": 2744,
-      "lexical_coverage": 0.989,
-      "notes": []
+      "native_characters": 2519,
+      "method": "native",
+      "tables_detected": 2,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 0.98901,
+      "missing_native_tokens": {
+        "any": 2,
+        "many": 1,
+        "would": 1
+      },
+      "markdown_characters": 2744
     },
     {
       "pdf_page": 66,
-      "characters_native": 4196,
-      "characters_markdown": 4367,
-      "lexical_coverage": 0.9618,
-      "notes": [
-        "Cobertura lexical inferior a 98%: conferir formatação e possíveis perdas."
-      ]
+      "native_characters": 4196,
+      "method": "native",
+      "tables_detected": 1,
+      "warnings": [
+        "Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa."
+      ],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 0.96179,
+      "missing_native_tokens": {
+        "and": 1,
+        "benefits": 1,
+        "evidenceb": 1,
+        "gait": 4,
+        "in": 3,
+        "justifies": 1,
+        "maximum": 2,
+        "normal": 2,
+        "original": 1,
+        "patients": 2,
+        "physical": 1,
+        "recommendation": 1,
+        "recommendationa": 1,
+        "referencec": 1,
+        "walking": 1
+      },
+      "markdown_characters": 4367
     },
     {
       "pdf_page": 67,
-      "characters_native": 4781,
-      "characters_markdown": 4896,
-      "lexical_coverage": 0.9958,
-      "notes": []
+      "native_characters": 4781,
+      "method": "native",
+      "tables_detected": 1,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 0.99577,
+      "missing_native_tokens": {
+        "adl": 1,
+        "benefits": 1,
+        "justifies": 1
+      },
+      "markdown_characters": 4896
     },
     {
       "pdf_page": 68,
-      "characters_native": 1514,
-      "characters_markdown": 1578,
-      "lexical_coverage": 0.9954,
-      "notes": []
+      "native_characters": 1514,
+      "method": "native",
+      "tables_detected": 1,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 0.99541,
+      "missing_native_tokens": {
+        "selfmanagement": 1
+      },
+      "markdown_characters": 1578
     },
     {
       "pdf_page": 69,
-      "characters_native": 1399,
-      "characters_markdown": 1395,
-      "lexical_coverage": 0.9957,
-      "notes": []
+      "native_characters": 1399,
+      "method": "native",
+      "tables_detected": 0,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 0.99567,
+      "missing_native_tokens": {
+        "wpcontent": 1
+      },
+      "markdown_characters": 1395
     },
     {
       "pdf_page": 70,
-      "characters_native": 3568,
-      "characters_markdown": 3711,
-      "lexical_coverage": 1.0,
-      "notes": []
+      "native_characters": 3568,
+      "method": "native",
+      "tables_detected": 1,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 1.0,
+      "missing_native_tokens": {},
+      "markdown_characters": 3711
     },
     {
       "pdf_page": 71,
-      "characters_native": 3370,
-      "characters_markdown": 3339,
-      "lexical_coverage": 1.0,
-      "notes": []
+      "native_characters": 3370,
+      "method": "native",
+      "tables_detected": 0,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 1.0,
+      "missing_native_tokens": {},
+      "markdown_characters": 3339
     },
     {
       "pdf_page": 72,
-      "characters_native": 1458,
-      "characters_markdown": 1565,
-      "lexical_coverage": 1.0,
-      "notes": []
+      "native_characters": 1458,
+      "method": "native",
+      "tables_detected": 0,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 1.0,
+      "missing_native_tokens": {},
+      "markdown_characters": 1565
     },
     {
       "pdf_page": 73,
-      "characters_native": 2909,
-      "characters_markdown": 3078,
-      "lexical_coverage": 0.9746,
-      "notes": [
-        "Cobertura lexical inferior a 98%: conferir formatação e possíveis perdas."
-      ]
+      "native_characters": 2909,
+      "method": "native",
+      "tables_detected": 1,
+      "warnings": [
+        "Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa."
+      ],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 0.97458,
+      "missing_native_tokens": {
+        "23b": 1,
+        "agreea": 1,
+        "average": 1,
+        "clinical": 1,
+        "fracture": 2,
+        "fractures": 1,
+        "guideline": 1,
+        "hip": 3,
+        "itemsb": 1
+      },
+      "markdown_characters": 3078
     },
     {
       "pdf_page": 74,
-      "characters_native": 2957,
-      "characters_markdown": 3277,
-      "lexical_coverage": 0.9721,
-      "notes": [
-        "Cobertura lexical inferior a 98%: conferir formatação e possíveis perdas."
-      ]
+      "native_characters": 2957,
+      "method": "native",
+      "tables_detected": 2,
+      "warnings": [
+        "Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa."
+      ],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 0.9721,
+      "missing_native_tokens": {
+        "23b": 1,
+        "average": 1,
+        "fracture": 2,
+        "fractures": 1,
+        "hip": 3,
+        "interdisciplinary": 1,
+        "itemsb": 1,
+        "management": 1,
+        "multiprofessional": 1,
+        "of": 1
+      },
+      "markdown_characters": 3277
     },
     {
       "pdf_page": 75,
-      "characters_native": 1957,
-      "characters_markdown": 2115,
-      "lexical_coverage": 0.9714,
-      "notes": [
-        "Cobertura lexical inferior a 98%: conferir formatação e possíveis perdas."
-      ]
+      "native_characters": 1957,
+      "method": "native",
+      "tables_detected": 2,
+      "warnings": [
+        "Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa."
+      ],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 0.97143,
+      "missing_native_tokens": {
+        "abbreviationsa": 1,
+        "clinical": 1,
+        "guideline": 2,
+        "multiprofessional": 1,
+        "population": 1,
+        "target": 1,
+        "the": 1
+      },
+      "markdown_characters": 2115
     },
     {
       "pdf_page": 76,
-      "characters_native": 3953,
-      "characters_markdown": 4166,
-      "lexical_coverage": 0.9912,
-      "notes": []
+      "native_characters": 3953,
+      "method": "native",
+      "tables_detected": 1,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 0.99117,
+      "missing_native_tokens": {
+        "and": 1,
+        "good": 1,
+        "lowquality": 1,
+        "potential": 1,
+        "than": 1
+      },
+      "markdown_characters": 4166
     },
     {
       "pdf_page": 77,
-      "characters_native": 3170,
-      "characters_markdown": 3475,
-      "lexical_coverage": 0.9979,
-      "notes": []
+      "native_characters": 3170,
+      "method": "native",
+      "tables_detected": 2,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 0.9979,
+      "missing_native_tokens": {
+        "the": 1
+      },
+      "markdown_characters": 3475
     },
     {
       "pdf_page": 78,
-      "characters_native": 3600,
-      "characters_markdown": 3797,
-      "lexical_coverage": 0.9795,
-      "notes": [
-        "Cobertura lexical inferior a 98%: conferir formatação e possíveis perdas."
-      ]
+      "native_characters": 3600,
+      "method": "native",
+      "tables_detected": 1,
+      "warnings": [
+        "Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa."
+      ],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 0.97948,
+      "missing_native_tokens": {
+        "antiinflammatory": 1,
+        "development": 1,
+        "evidenceb": 1,
+        "group": 1,
+        "non": 1,
+        "of": 1,
+        "oral": 1,
+        "pain": 1,
+        "recommendationa": 1,
+        "referencec": 1,
+        "the": 1
+      },
+      "markdown_characters": 3797
     },
     {
       "pdf_page": 79,
-      "characters_native": 4940,
-      "characters_markdown": 5036,
-      "lexical_coverage": 0.988,
-      "notes": []
+      "native_characters": 4940,
+      "method": "native",
+      "tables_detected": 1,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 0.98802,
+      "missing_native_tokens": {
+        "bandage": 1,
+        "benefits": 1,
+        "costbenefit": 1,
+        "immobilizing": 1,
+        "is": 1,
+        "joint": 1,
+        "justifies": 1,
+        "of": 1,
+        "therapy": 1
+      },
+      "markdown_characters": 5036
     },
     {
       "pdf_page": 80,
-      "characters_native": 4587,
-      "characters_markdown": 4691,
-      "lexical_coverage": 0.981,
-      "notes": []
+      "native_characters": 4587,
+      "method": "native",
+      "tables_detected": 1,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 0.98099,
+      "missing_native_tokens": {
+        "assistive": 1,
+        "benefits": 1,
+        "diagnosis": 1,
+        "following": 1,
+        "gait": 1,
+        "justifies": 1,
+        "muscle": 1,
+        "pattern": 1,
+        "power": 1,
+        "products": 1,
+        "reaction": 1,
+        "standing": 1,
+        "training": 1
+      },
+      "markdown_characters": 4691
     },
     {
       "pdf_page": 81,
-      "characters_native": 4714,
-      "characters_markdown": 4828,
-      "lexical_coverage": 0.9944,
-      "notes": []
+      "native_characters": 4714,
+      "method": "native",
+      "tables_detected": 1,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 0.99437,
+      "missing_native_tokens": {
+        "adl": 1,
+        "costbenefit": 1,
+        "development": 1,
+        "group": 1
+      },
+      "markdown_characters": 4828
     },
     {
       "pdf_page": 82,
-      "characters_native": 4568,
-      "characters_markdown": 4681,
-      "lexical_coverage": 0.9881,
-      "notes": []
+      "native_characters": 4568,
+      "method": "native",
+      "tables_detected": 1,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 0.98808,
+      "missing_native_tokens": {
+        "and": 1,
+        "caring": 1,
+        "family": 1,
+        "for": 1,
+        "of": 1,
+        "people": 1,
+        "pneumonia": 1,
+        "training": 1
+      },
+      "markdown_characters": 4681
     },
     {
       "pdf_page": 83,
-      "characters_native": 3273,
-      "characters_markdown": 3521,
-      "lexical_coverage": 0.988,
-      "notes": []
+      "native_characters": 3273,
+      "method": "native",
+      "tables_detected": 2,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 0.98797,
+      "missing_native_tokens": {
+        "3": 1,
+        "cast": 1,
+        "functions": 1,
+        "group": 1,
+        "joint": 1,
+        "of": 1,
+        "years": 1
+      },
+      "markdown_characters": 3521
     },
     {
       "pdf_page": 84,
-      "characters_native": 2170,
-      "characters_markdown": 2373,
-      "lexical_coverage": 0.9952,
-      "notes": []
+      "native_characters": 2170,
+      "method": "native",
+      "tables_detected": 1,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 0.9952,
+      "missing_native_tokens": {
+        "postimmobilization": 2
+      },
+      "markdown_characters": 2373
     },
     {
       "pdf_page": 85,
-      "characters_native": 2656,
-      "characters_markdown": 2895,
-      "lexical_coverage": 0.9619,
-      "notes": [
-        "Cobertura lexical inferior a 98%: conferir formatação e possíveis perdas."
-      ]
+      "native_characters": 2656,
+      "method": "native",
+      "tables_detected": 1,
+      "warnings": [
+        "Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa."
+      ],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 0.96195,
+      "missing_native_tokens": {
+        "200": 1,
+        "at": 1,
+        "comorbidity": 1,
+        "followup": 3,
+        "functions": 3,
+        "gait": 1,
+        "movement": 1,
+        "musclestrengthening": 1,
+        "pattern": 1,
+        "per": 1,
+        "power": 1,
+        "speed": 1,
+        "walking": 1,
+        "weightbearing": 1
+      },
+      "markdown_characters": 2895
     },
     {
       "pdf_page": 86,
-      "characters_native": 2631,
-      "characters_markdown": 2752,
-      "lexical_coverage": 0.9794,
-      "notes": [
-        "Cobertura lexical inferior a 98%: conferir formatação e possíveis perdas."
-      ]
+      "native_characters": 2631,
+      "method": "native",
+      "tables_detected": 1,
+      "warnings": [
+        "Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa."
+      ],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 0.97938,
+      "missing_native_tokens": {
+        "distance": 1,
+        "intervention": 2,
+        "nonfractured": 2,
+        "nonweight": 1,
+        "period": 2,
+        "selfdirected": 1,
+        "sway": 1
+      },
+      "markdown_characters": 2752
     },
     {
       "pdf_page": 87,
-      "characters_native": 2101,
-      "characters_markdown": 2255,
-      "lexical_coverage": 0.9845,
-      "notes": []
+      "native_characters": 2101,
+      "method": "native",
+      "tables_detected": 1,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 0.98454,
+      "missing_native_tokens": {
+        "distance": 1,
+        "nonfractured": 2,
+        "pain": 1,
+        "sway": 1,
+        "worse": 1
+      },
+      "markdown_characters": 2255
     },
     {
       "pdf_page": 88,
-      "characters_native": 2339,
-      "characters_markdown": 2487,
-      "lexical_coverage": 0.982,
-      "notes": []
+      "native_characters": 2339,
+      "method": "native",
+      "tables_detected": 1,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 0.98198,
+      "missing_native_tokens": {
+        "intervention": 2,
+        "nonfractured": 2,
+        "pain": 1,
+        "period": 2,
+        "worse": 1
+      },
+      "markdown_characters": 2487
     },
     {
       "pdf_page": 89,
-      "characters_native": 735,
-      "characters_markdown": 830,
-      "lexical_coverage": 0.9924,
-      "notes": []
+      "native_characters": 735,
+      "method": "native",
+      "tables_detected": 1,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 0.99237,
+      "missing_native_tokens": {
+        "highintensity": 1
+      },
+      "markdown_characters": 830
     },
     {
       "pdf_page": 90,
-      "characters_native": 3574,
-      "characters_markdown": 3578,
-      "lexical_coverage": 0.9963,
-      "notes": []
+      "native_characters": 3574,
+      "method": "native",
+      "tables_detected": 0,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 0.99632,
+      "missing_native_tokens": {
+        "distalradius": 1,
+        "improvementscotland": 1
+      },
+      "markdown_characters": 3578
     },
     {
       "pdf_page": 91,
-      "characters_native": 1790,
-      "characters_markdown": 1768,
-      "lexical_coverage": 0.9965,
-      "notes": []
+      "native_characters": 1790,
+      "method": "native",
+      "tables_detected": 0,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 0.9965,
+      "missing_native_tokens": {
+        "wpcontent": 1
+      },
+      "markdown_characters": 1768
     },
     {
       "pdf_page": 92,
-      "characters_native": 3226,
-      "characters_markdown": 3331,
-      "lexical_coverage": 0.9782,
-      "notes": [
-        "Cobertura lexical inferior a 98%: conferir formatação e possíveis perdas."
-      ]
+      "native_characters": 3226,
+      "method": "native",
+      "tables_detected": 1,
+      "warnings": [
+        "Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa."
+      ],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 0.97821,
+      "missing_native_tokens": {
+        "10": 1,
+        "amputee": 1,
+        "clinical": 1,
+        "guideline": 2,
+        "or": 1,
+        "practice": 2,
+        "years": 1
+      },
+      "markdown_characters": 3331
     },
     {
       "pdf_page": 93,
-      "characters_native": 3228,
-      "characters_markdown": 3268,
-      "lexical_coverage": 0.9952,
-      "notes": []
+      "native_characters": 3228,
+      "method": "native",
+      "tables_detected": 1,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 0.99519,
+      "missing_native_tokens": {
+        "and": 1,
+        "guideline": 1
+      },
+      "markdown_characters": 3268
     },
     {
       "pdf_page": 94,
-      "characters_native": 2913,
-      "characters_markdown": 3249,
-      "lexical_coverage": 0.9818,
-      "notes": []
+      "native_characters": 2913,
+      "method": "native",
+      "tables_detected": 1,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 0.98182,
+      "missing_native_tokens": {
+        "23b": 1,
+        "2c": 1,
+        "2nd": 1,
+        "43c": 1,
+        "agreea": 1,
+        "average": 1,
+        "itemsb": 1,
+        "key": 1
+      },
+      "markdown_characters": 3249
     },
     {
       "pdf_page": 95,
-      "characters_native": 2569,
-      "characters_markdown": 2770,
-      "lexical_coverage": 0.9751,
-      "notes": [
-        "Cobertura lexical inferior a 98%: conferir formatação e possíveis perdas."
-      ]
+      "native_characters": 2569,
+      "method": "native",
+      "tables_detected": 2,
+      "warnings": [
+        "Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa."
+      ],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 0.97508,
+      "missing_native_tokens": {
+        "2nd": 2,
+        "abbreviationsa": 1,
+        "guideline": 1,
+        "multiprofessional": 1,
+        "population": 1,
+        "target": 1,
+        "the": 1
+      },
+      "markdown_characters": 2770
     },
     {
       "pdf_page": 96,
-      "characters_native": 651,
-      "characters_markdown": 698,
-      "lexical_coverage": 0.9277,
-      "notes": [
-        "Cobertura lexical inferior a 98%: conferir formatação e possíveis perdas."
-      ]
+      "native_characters": 651,
+      "method": "native",
+      "tables_detected": 1,
+      "warnings": [
+        "Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa."
+      ],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 0.92771,
+      "missing_native_tokens": {
+        "abbreviationsa": 1,
+        "guideline": 1,
+        "nonspecialized": 1,
+        "population": 1,
+        "target": 1,
+        "the": 1
+      },
+      "markdown_characters": 698
     },
     {
       "pdf_page": 97,
-      "characters_native": 2858,
-      "characters_markdown": 3115,
-      "lexical_coverage": 0.9837,
-      "notes": []
+      "native_characters": 2858,
+      "method": "native",
+      "tables_detected": 1,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 0.98368,
+      "missing_native_tokens": {
+        "certainty": 1,
+        "has": 1,
+        "of": 1,
+        "recommendation": 1,
+        "recommendations": 1,
+        "service": 1,
+        "study": 1
+      },
+      "markdown_characters": 3115
     },
     {
       "pdf_page": 98,
-      "characters_native": 2985,
-      "characters_markdown": 3294,
-      "lexical_coverage": 0.9953,
-      "notes": []
+      "native_characters": 2985,
+      "method": "native",
+      "tables_detected": 2,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 0.99533,
+      "missing_native_tokens": {
+        "recommendation": 1,
+        "welldesigned": 1
+      },
+      "markdown_characters": 3294
     },
     {
       "pdf_page": 99,
-      "characters_native": 3609,
-      "characters_markdown": 3962,
-      "lexical_coverage": 0.9796,
-      "notes": [
-        "Cobertura lexical inferior a 98%: conferir formatação e possíveis perdas."
-      ]
+      "native_characters": 3609,
+      "method": "native",
+      "tables_detected": 1,
+      "warnings": [
+        "Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa."
+      ],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 0.97959,
+      "missing_native_tokens": {
+        "and": 1,
+        "ii3": 1,
+        "individual": 2,
+        "information": 1,
+        "magnitude": 1,
+        "net": 1,
+        "of": 1,
+        "patient": 2,
+        "quality": 1
+      },
+      "markdown_characters": 3962
     },
     {
       "pdf_page": 100,
-      "characters_native": 4108,
-      "characters_markdown": 4255,
-      "lexical_coverage": 0.9387,
-      "notes": [
-        "Cobertura lexical inferior a 98%: conferir formatação e possíveis perdas."
-      ]
+      "native_characters": 4108,
+      "method": "native",
+      "tables_detected": 1,
+      "warnings": [
+        "Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa."
+      ],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 0.93874,
+      "missing_native_tokens": {
+        "and": 3,
+        "assessed": 1,
+        "costbenefit": 1,
+        "each": 1,
+        "evidenceb": 1,
+        "for": 2,
+        "gabapentin": 1,
+        "indicating": 2,
+        "of": 2,
+        "pain": 5,
+        "patients": 2,
+        "phantom": 2,
+        "phase": 1,
+        "postoperative": 1,
+        "priority": 1,
+        "recommendationa": 1,
+        "referencec": 1,
+        "separately": 1,
+        "standardized": 1,
+        "that": 2,
+        "therapy": 2,
+        "using": 1,
+        "with": 2
+      },
+      "markdown_characters": 4255
     },
     {
       "pdf_page": 101,
-      "characters_native": 4123,
-      "characters_markdown": 4229,
-      "lexical_coverage": 0.9692,
-      "notes": [
-        "Cobertura lexical inferior a 98%: conferir formatação e possíveis perdas."
-      ]
+      "native_characters": 4123,
+      "method": "native",
+      "tables_detected": 1,
+      "warnings": [
+        "Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa."
+      ],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 0.96916,
+      "missing_native_tokens": {
+        "amputation": 1,
+        "be": 1,
+        "by": 1,
+        "education": 1,
+        "exercises": 1,
+        "functions": 3,
+        "in": 1,
+        "joint": 1,
+        "limb": 1,
+        "muscle": 1,
+        "of": 1,
+        "patients": 1,
+        "power": 1,
+        "preference": 1,
+        "prevented": 1,
+        "reducing": 1,
+        "stretching": 1
+      },
+      "markdown_characters": 4229
     },
     {
       "pdf_page": 102,
-      "characters_native": 4500,
-      "characters_markdown": 4565,
-      "lexical_coverage": 0.9129,
-      "notes": [
-        "Cobertura lexical inferior a 98%: conferir formatação e possíveis perdas."
-      ]
+      "native_characters": 4500,
+      "method": "native",
+      "tables_detected": 1,
+      "warnings": [
+        "Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa."
+      ],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 0.91285,
+      "missing_native_tokens": {
+        "6minute": 1,
+        "a": 3,
+        "ambulation": 2,
+        "amputation": 1,
+        "and": 3,
+        "appropriate": 1,
+        "as": 1,
+        "balance": 2,
+        "bearing": 2,
+        "early": 1,
+        "first": 1,
+        "gait": 3,
+        "improve": 2,
+        "in": 1,
+        "include": 2,
+        "interim": 1,
+        "may": 2,
+        "mobility": 3,
+        "movement": 1,
+        "musclestrengthening": 1,
+        "parameters": 2,
+        "pattern": 1,
+        "physical": 2,
+        "possible": 3,
+        "pre": 1,
+        "prefab": 1,
+        "pressure": 1,
+        "prostheses": 1,
+        "prosthesis": 1,
+        "provision": 1,
+        "pylon": 2,
+        "should": 2,
+        "sitting": 1,
+        "standing": 1,
+        "subscale": 1,
+        "taught": 1,
+        "training": 1,
+        "trinity": 1,
+        "where": 1
+      },
+      "markdown_characters": 4565
     },
     {
       "pdf_page": 103,
-      "characters_native": 4374,
-      "characters_markdown": 4478,
-      "lexical_coverage": 0.9528,
-      "notes": [
-        "Cobertura lexical inferior a 98%: conferir formatação e possíveis perdas."
-      ]
+      "native_characters": 4374,
+      "method": "native",
+      "tables_detected": 1,
+      "warnings": [
+        "Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa."
+      ],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 0.95282,
+      "missing_native_tokens": {
+        "activity": 1,
+        "all": 1,
+        "and": 3,
+        "as": 1,
+        "capacity": 1,
+        "components": 1,
+        "costbenefit": 1,
+        "functional": 1,
+        "functions": 1,
+        "goals": 2,
+        "in": 1,
+        "including": 1,
+        "is": 1,
+        "living": 1,
+        "modify": 1,
+        "necessary": 1,
+        "of": 1,
+        "patient": 2,
+        "possible": 1,
+        "pre": 1,
+        "prosthetic": 2,
+        "the": 3,
+        "training": 1,
+        "use": 1
+      },
+      "markdown_characters": 4478
     },
     {
       "pdf_page": 104,
-      "characters_native": 4420,
-      "characters_markdown": 4533,
-      "lexical_coverage": 0.9887,
-      "notes": []
+      "native_characters": 4420,
+      "method": "native",
+      "tables_detected": 1,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 0.98875,
+      "missing_native_tokens": {
+        "considers": 1,
+        "costbenefit": 1,
+        "development": 1,
+        "group": 1,
+        "interactions": 1,
+        "process": 1,
+        "rehabilitation": 1
+      },
+      "markdown_characters": 4533
     },
     {
       "pdf_page": 105,
-      "characters_native": 4732,
-      "characters_markdown": 4873,
-      "lexical_coverage": 0.997,
-      "notes": []
+      "native_characters": 4732,
+      "method": "native",
+      "tables_detected": 1,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 0.99705,
+      "missing_native_tokens": {
+        "community": 1,
+        "employment": 1
+      },
+      "markdown_characters": 4873
     },
     {
       "pdf_page": 106,
-      "characters_native": 3980,
-      "characters_markdown": 4051,
-      "lexical_coverage": 0.9533,
-      "notes": [
-        "Cobertura lexical inferior a 98%: conferir formatação e possíveis perdas."
-      ]
+      "native_characters": 3980,
+      "method": "native",
+      "tables_detected": 1,
+      "warnings": [
+        "Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa."
+      ],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 0.95333,
+      "missing_native_tokens": {
+        "2bacpar": 2,
+        "affecting": 1,
+        "and": 2,
+        "be": 1,
+        "by": 1,
+        "can": 1,
+        "falls": 1,
+        "family": 1,
+        "given": 1,
+        "limb": 1,
+        "on": 1,
+        "pain": 1,
+        "patient": 2,
+        "preventing": 1,
+        "programmes": 1,
+        "rehabilitation": 1,
+        "remaining": 1,
+        "selfmanagement": 1,
+        "support": 1,
+        "the": 3,
+        "they": 1,
+        "training": 1,
+        "wound": 1
+      },
+      "markdown_characters": 4051
     },
     {
       "pdf_page": 107,
-      "characters_native": 4945,
-      "characters_markdown": 5040,
-      "lexical_coverage": 0.9697,
-      "notes": [
-        "Cobertura lexical inferior a 98%: conferir formatação e possíveis perdas."
-      ]
+      "native_characters": 4945,
+      "method": "native",
+      "tables_detected": 1,
+      "warnings": [
+        "Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa."
+      ],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 0.9697,
+      "missing_native_tokens": {
+        "adaptation": 1,
+        "conditional": 2,
+        "depression": 1,
+        "for": 1,
+        "individual": 1,
+        "laboratory": 1,
+        "people": 1,
+        "person": 1,
+        "post": 1,
+        "preferences": 1,
+        "process": 1,
+        "psychological": 2,
+        "recently": 1,
+        "structured": 1,
+        "tests": 1,
+        "the": 2,
+        "to": 1,
+        "with": 1
+      },
+      "markdown_characters": 5040
     },
     {
       "pdf_page": 108,
-      "characters_native": 761,
-      "characters_markdown": 778,
-      "lexical_coverage": 1.0,
-      "notes": []
+      "native_characters": 761,
+      "method": "native",
+      "tables_detected": 1,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 1.0,
+      "missing_native_tokens": {},
+      "markdown_characters": 778
     },
     {
       "pdf_page": 109,
-      "characters_native": 2098,
-      "characters_markdown": 2100,
-      "lexical_coverage": 0.9965,
-      "notes": []
+      "native_characters": 2098,
+      "method": "native",
+      "tables_detected": 0,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 0.99653,
+      "missing_native_tokens": {
+        "wpcontent": 1
+      },
+      "markdown_characters": 2100
     },
     {
       "pdf_page": 110,
-      "characters_native": 0,
-      "characters_markdown": 0,
-      "lexical_coverage": 1.0,
-      "notes": [
-        "Página com pouco texto nativo; verificar imagens ou conteúdo visual no PDF original."
-      ]
+      "native_characters": 0,
+      "method": "ocr_full_page",
+      "tables_detected": 0,
+      "warnings": [
+        "OCR automático: conferir integralmente; pode haver fotografia ou página sem texto."
+      ],
+      "adjustments": [],
+      "ocr": [
+        {
+          "label": "Página inteira",
+          "raw_text": ".\n. 0\n.ºe\n.\nº\n)\nº0\noo\n.,00\n. (.00\n1..000\n...00\nne co”\no\na)\nO\no o: º0\ne “e. .,0\nO)\n“o O (O)\n0º\no\n0000\" 00 00 00\n0009\n,0 49000\n0004090200\n00095049\n0000990\n0000\n9789240071124\n9 | 189240 | 0/1124 |\n"
+        }
+      ],
+      "sparse_page_decision": "OCR automático por pouco texto nativo",
+      "native_word_coverage": 1.0,
+      "missing_native_tokens": {},
+      "markdown_characters": 381
     }
   ],
-  "markdown_sha256": "e64898c2a200906b8f15ad2afe0a24f37f408ede4573c29592842c004054bd8d"
+  "markdown_sha256": "015764e7359ea0f31b56d9fb45b151f6c54ebc3ad7ac7a1356797b20e5cccae0",
+  "summary": {
+    "pages_converted": 110,
+    "sparse_pages": [
+      110
+    ],
+    "ocr_pages": [
+      110
+    ],
+    "pages_with_tables_detected": [
+      3,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      70,
+      73,
+      74,
+      75,
+      76,
+      77,
+      78,
+      79,
+      80,
+      81,
+      82,
+      83,
+      84,
+      85,
+      86,
+      87,
+      88,
+      89,
+      92,
+      93,
+      94,
+      95,
+      96,
+      97,
+      98,
+      99,
+      100,
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108
+    ],
+    "pages_with_warnings": [
+      11,
+      12,
+      13,
+      15,
+      16,
+      19,
+      20,
+      21,
+      25,
+      26,
+      27,
+      28,
+      29,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      46,
+      47,
+      48,
+      52,
+      54,
+      55,
+      56,
+      57,
+      59,
+      64,
+      66,
+      73,
+      74,
+      75,
+      78,
+      85,
+      86,
+      92,
+      95,
+      96,
+      99,
+      100,
+      101,
+      102,
+      103,
+      106,
+      107,
+      110
+    ],
+    "pages_with_adjustments": []
+  }
 }
