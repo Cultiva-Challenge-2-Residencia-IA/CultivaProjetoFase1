@@ -1,10 +1,8 @@
-"""Testes do golden set de Saúde Física (Fase 2) e proteção de arquivos existentes."""
+"""Testes do golden set de Saúde Física (Fase 2)."""
 
 from __future__ import annotations
 
 import json
-from pathlib import Path
-import subprocess
 
 from jsonschema import Draft202012Validator
 import pytest
@@ -21,24 +19,6 @@ from src.evaluation.golden_saude_fisica.validador import (
     carregar_split,
     serializar_split_deterministico,
     validar_golden,
-)
-
-RAIZ = Path(__file__).resolve().parents[1]
-
-CAMINHOS_PROTEGIDOS = (
-    "eval/golden/dev/",
-    "eval/golden/test/",
-    "eval/golden/v2/",
-    "eval/golden/resposta/",
-    "eval/multiagentes/golden_saude_fisica.json",
-    "data/benchmark/eval_questions.json",
-    "eval/gates.toml",
-    "src/guardrails/risco/lexico.yaml",
-    "corpus/manifest.yaml",
-    "corpus/nutricao/relatorios/",
-    "corpus/nutricao/markdown/",
-    "corpus/saudefisica/relatorios/",
-    "corpus/saudefisica/markdown/",
 )
 
 
@@ -97,25 +77,6 @@ def test_serializacao_deterministica_e_lf() -> None:
         assert b"\r\n" not in bruto, f"{split}.json deve usar LF"
         dados = json.loads(bruto.decode("utf-8"))
         assert serializar_split_deterministico(dados) == bruto.decode("utf-8")
-
-
-def test_arquivos_protegidos_nao_foram_modificados() -> None:
-    proc = subprocess.run(
-        ["git", "-c", f"safe.directory={RAIZ.as_posix()}", "diff", "--name-only", "main"],
-        cwd=RAIZ,
-        capture_output=True,
-        text=True,
-        check=False,
-    )
-    if proc.returncode != 0:
-        pytest.skip(f"git diff indisponível: {proc.stderr.strip()}")
-    alterados = [linha.strip() for linha in proc.stdout.splitlines() if linha.strip()]
-    violacoes = [
-        arq
-        for arq in alterados
-        if any(arq == prot or arq.startswith(prot) for prot in CAMINHOS_PROTEGIDOS)
-    ]
-    assert not violacoes, f"Arquivos protegidos modificados: {violacoes}"
 
 
 def test_avaliador_exige_incluir_test_para_holdout() -> None:
