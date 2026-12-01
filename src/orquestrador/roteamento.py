@@ -48,7 +48,18 @@ TERMOS_DE_ROTA_SAUDE_FISICA = re.compile(
     # Termos ambíguos só com contexto (revisão do PR da #105): "canela" é também tempero, "coxa" é
     # também corte de frango, e "torci" é também torcer por um time.
     r"|canelite|dor\w* (?:na|nas|no|nos|da|das|de) (?:canela|coxa)s?|(?:canela|coxa)s? (?:doi|doem|doendo|dolorid\w*)"
-    r"|torcao|torc(?:i|eu|er) (?:o|a|os|meu|minha|meus) (?:pe|pes|dedo\w*|mao|maos))\b"
+    r"|torcao|torc(?:i|eu|er) (?:o|a|os|meu|minha|meus) (?:pe|pes|dedo\w*|mao|maos)"
+    # Issue #138: exercícios e aparelhos de academia, como as pessoas escrevem. Só nomes que não têm
+    # outro sentido comum; os ambíguos entram com o complemento que os torna exercício ("rosca" é também
+    # pão, "crucifixo" é também objeto, "terra" e "puxada" são palavras comuns). "Burrinho" fica de fora
+    # (é também xingamento); a elevação de panturrilha já entra por "panturrilha".
+    r"|stiff|supino|leg ?press|levantamento (?:de )?terra|terra romeno|remada\w*|halter\w*|anilhas?"
+    r"|kettlebells?|burpees?|polichinelos?|crossfit|calistenia|barra fixa|elevacao (?:lateral|pelvica)"
+    r"|cadeira (?:abdutora|adutora|extensora|flexora)|mesa flexora|abdutora|adutora|extensora|flexora"
+    r"|panturrilheira|biceps|triceps|quadriceps|isquiotibia\w*|deltoides?|peitora(?:l|is)"
+    r"|rosca (?:direta|scott|martelo|alternada|concentrada|inversa)"
+    r"|crucifixo (?:inverso|reto|inclinado|na maquina|com halter\w*)"
+    r"|puxada (?:alta|baixa|frontal|aberta|fechada|na polia|pela frente|por tras))\b"
 )
 
 TERMOS_DE_ESTUDOS = re.compile(

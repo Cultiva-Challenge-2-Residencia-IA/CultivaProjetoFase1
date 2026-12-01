@@ -221,6 +221,41 @@ def test_termos_ambiguos_com_contexto_vao_para_saude_fisica(mensagem):
     assert rotear_por_regras(mensagem).areas == [AREA_SAUDE_FISICA]
 
 
+@pytest.mark.parametrize("mensagem", [
+    "não quero fazer cadeira abdutora, posso fazer stiff?",
+    "Supino reto ou inclinado?",
+    "Levantamento terra machuca a lombar?",
+    "Leg press é seguro?",
+    "Rosca direta com halteres",
+    "Quantos polichinelos no aquecimento?",
+    "Puxada alta ou remada?",
+])
+def test_termos_de_academia_vao_para_saude_fisica(mensagem):
+    """Issue #138: nomes de exercícios e aparelhos de academia entram no vocabulário de Saúde Física."""
+    assert rotear_por_regras(mensagem).areas == [AREA_SAUDE_FISICA]
+
+
+@pytest.mark.parametrize("mensagem", [
+    "Rosca de padaria engorda?",
+    "Comprei um crucifixo para a sala",
+    "Voltei para a terra dos meus avós",
+    "Levei uma puxada de orelha",
+    "Sou meio burrinho para essas coisas",
+])
+def test_termos_de_academia_ambiguos_sem_contexto_nao_vao_para_saude_fisica(mensagem):
+    """Issue #138: "rosca", "crucifixo", "terra", "puxada" e "burrinho" sozinhos não são exercício."""
+    assert AREA_SAUDE_FISICA not in rotear_por_regras(mensagem).areas
+
+
+def test_termo_de_academia_tira_a_pergunta_do_nao_sei_fora_do_dominio():
+    """Issue #138 (TM02): o vocabulário de rota é também o do "não sei" do Agente de Saúde Física."""
+    from src.agents.fisica.consultor import ConsultorSaudeFisica
+    from src.rag.abstencao import fora_do_dominio
+
+    termos = ConsultorSaudeFisica.termos_dominio
+    assert not fora_do_dominio("não quero fazer cadeira abdutora, posso fazer stiff?", 0.0, 0.845, termos)
+
+
 @pytest.mark.parametrize("split", ["dev", "test"])
 def test_regras_acertam_os_casos_claros_novos(split):
     """Só regras, casos `clara` do roteamento novo, acerto >= 0,90."""
