@@ -39,7 +39,12 @@ from src.guardrails.pii import mascarar_dados_pessoais
 from src.guardrails.risco import MENSAGEM_ACOLHIMENTO, detectar_risco
 from src.models.schemas import ConsultantResponse
 from src.observabilidade import atributos_do_trace, observacao, ocultar_fatos
-from src.orquestrador.conversa import resposta_social, resposta_social_valida, tipo_social
+from src.orquestrador.conversa import (
+    pergunta_sobre_o_assistente,
+    resposta_social,
+    resposta_social_valida,
+    tipo_social,
+)
 from src.orquestrador.fatos import (CATEGORIA_CONDICAO_SAUDE, FatoDoUsuario, candidatos_em_texto, escolhidos,
                                     extrair_fatos)
 from src.orquestrador.redator import encaminhamento, esclarecimento_valido, redigir
@@ -108,6 +113,9 @@ def _chave_da_frase(frase: str) -> str:
 
 
 MARCA_ESCLARECIMENTO = "esclarecimento"  # nas áreas da mensagem do assistente, no Histórico
+# Resposta de agente sem base ("não sei" ou lacuna), nas áreas da mensagem do assistente (issue #128): ela
+# não vai para a reescrita, que a lia como contexto e perdia o assunto da pessoa.
+MARCA_SEM_BASE = "sem_base"
 
 
 # Síntese extrativa depois de uma falha do LLM: com fontes em inglês (artigos de Saúde Física), o
@@ -434,7 +442,11 @@ class ServicoDeChat:
     def _rotear(self, chat: str, mensagem: str, historico: Sequence[Mensagem],
                 candidatos: Sequence[FatoDoUsuario] = ()):
         if self.llm is not None and self.reescrita_com_llm:
-            mascarado = [Mensagem(m.papel, mascarar_dados_pessoais(m.texto), m.area) for m in historico]
+            # Só as perguntas da pessoa e as respostas de verdade do assistente (issue #128): a mensagem fixa
+            # (conversa, risco, alerta, recusa) não tem área, e a resposta sem base leva MARCA_SEM_BASE.
+            util = [m for m in historico if m.papel == "usuario"
+                    or (m.areas and MARCA_SEM_BASE not in m.areas)]
+            mascarado = [Mensagem(m.papel, mascarar_dados_pessoais(m.texto), m.area) for m in util]
             reescrita = reescrever(mascarar_dados_pessoais(mensagem), mascarado, self.llm,
                                    fatos_candidatos=candidatos_em_texto(candidatos))
         else:
@@ -459,9 +471,13 @@ class ServicoDeChat:
         # Conversa social: as regras respondem na hora na primeira mensagem da Conversa (a saudação
         # inicial não espera o LLM) e sempre que a reescrita não usa LLM; nas demais, a reescrita decide.
         social_pelas_regras = tipo_social(mensagem)
+        if pergunta_sobre_o_assistente(mensagem):
+            # Pergunta sobre o próprio assistente (issue #128), mesmo com termo de área: apresentação fixa,
+            # sem busca. Antes, "quais são suas funções na área de saúde física" ia aos Trechos.
+            social_pelas_regras = "apresentacao"
         primeira = not self.historico.recentes(usuario_id, conversa_id, 1)
         com_llm = self.llm is not None and self.reescrita_com_llm
-        if social_pelas_regras and (primeira or not com_llm):
+        if social_pelas_regras and (primeira or not com_llm or social_pelas_regras == "apresentacao"):
             return self._fixa(chat, usuario_id, conversa_id, "conversa", mensagem,
                               resposta_social(chat, social_pelas_regras, primeira))
         historico = self._historico(chat, usuario_id, conversa_id)
@@ -557,7 +573,8 @@ class ServicoDeChat:
         areas = list(respostas)
         self.historico.adicionar(usuario_id, conversa_id, chat, "usuario", mensagem, areas)
         for area, resposta in respostas.items():
-            self.historico.adicionar(usuario_id, conversa_id, chat, "assistente", texto_da_resposta(resposta), [area])
+            marcas = [area, MARCA_SEM_BASE] if resposta.abstencao else [area]
+            self.historico.adicionar(usuario_id, conversa_id, chat, "assistente", texto_da_resposta(resposta), marcas)
 
         motivo, detalhes = None, []
         if len(respostas) > 1:

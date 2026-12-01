@@ -24,6 +24,14 @@ from src.rag.verificador.citacoes import MARCADOR, dividir_frases
 
 MIN_FRASES, MAX_FRASES = 1, 6
 
+# A redação descreve o material em vez de responder (issue #128): "As frases fornecidas falam sobre...",
+# "Os trechos acima...", "As funções do CULTIVA envolvem...". A frase assim recusa a redação inteira.
+_FALA_DO_MATERIAL = re.compile(
+    r"\b(as|essas|estas|das|nas|pelas) frases\b|\bfrases (fornecidas|numeradas|acima|recebidas)"
+    r"|\btrechos? (acima|fornecidos?|recebidos?|apresentados?)|\b(os|esses|estes|nos) trechos\b"
+    r"|\b(fontes|informacoes|dados|textos?) (fornecid[oa]s?|recebid[oa]s?|apresentad[oa]s?)\b"
+    r"|\b(funcoes|funcao|papel) do cultiva\b")
+
 _DADO_PESSOAL = re.compile(
     r"\b(pes[ao]s?|peso|idade|quantos anos|altura|imc|exames?|medicament\w*|remedios?|"
     r"nivel de atividade|quanto voce (treina|come|bebe)|quantas vezes voce|sua rotina|"
@@ -39,7 +47,10 @@ Guia de voz e tom:
 - Fale com a pessoa ("você"), sem julgamento, sem culpa e sem pressão.
 - Não acrescente fato, número, alimento, exercício ou recomendação que não esteja nas frases.
 - Não dê ordem individual ("você deve", "tome", "coma 30 g"): diga o que as fontes recomendam em geral.
-- Se as frases não respondem exatamente a pergunta, diga isso com honestidade e mostre o que elas dizem.
+- Nunca fale das frases, dos trechos, das fontes fornecidas ou do próprio CULTIVA ("as frases falam sobre",
+  "segundo as informações fornecidas"): fale do assunto, direto com a pessoa.
+- Se as frases não respondem exatamente a pergunta, diga com honestidade que o CULTIVA não tem informação
+  sobre esse ponto e conte o que se sabe sobre o assunto mais próximo.
 - Em cada frase, informe em "origem" os números das frases que a sustentam.
 - Se houver "fatos_da_pessoa" (o que a própria pessoa contou), você pode usar um deles para relacionar a
   resposta à situação dela, na mesma frase de uma informação das frases numeradas: informe em "contexto"
@@ -121,6 +132,8 @@ def redigir(pergunta: str, texto: str, llm, fatos: Sequence[Any] = ()) -> Option
         except (KeyError, TypeError, ValueError):
             return None  # fato que não foi entregue
         corpo = _sem_marcadores(frase)
+        if _FALA_DO_MATERIAL.search(normalize_text(corpo)):
+            return None
         if any(f.condicao_de_saude for f in usados) and re.search(r"\d", corpo):
             return None
         base = " ".join(_sem_marcadores(f) for f in fontes) + " " + " ".join(f.texto for f in usados)

@@ -406,3 +406,27 @@ def test_nota_legal_curta_vem_no_fim_sem_citar_a_lei():
                                            "legal_compliance_notice": LAW_8234_COMPLIANCE_NOTICE})
     texto = texto_da_resposta(resposta)
     assert texto.startswith("O consumo de fibras") and texto.endswith(LAW_8234_COMPLIANCE_NOTICE)
+
+
+def test_reescrita_nao_usa_o_nao_sei_do_assistente_como_contexto(tmp_path):
+    # Issue #128: depois da lacuna em "treinar em jejum", "posso fazer então?" virou uma pergunta sobre
+    # "a impossibilidade de responder", porque a reescrita leu a mensagem fixa do assistente.
+    class AgenteSemBase(AgenteFalso):
+        def responder(self, *args, **kwargs):
+            resposta = super().responder(*args, **kwargs)
+            return resposta.model_copy(update={"abstencao": True, "evidence_summary": "As fontes não tratam disso."})
+
+    pedidos = []
+
+    def llm(sistema, usuario):
+        if "prepara buscas" in sistema:
+            pedidos.append(usuario)
+        return None
+
+    agentes = {AREA_NUTRICAO: AgenteFalso(AREA_NUTRICAO), AREA_SAUDE_FISICA: AgenteSemBase(AREA_SAUDE_FISICA)}
+    servico = ServicoDeChat(agentes=agentes, historico=HistoricoSQLite(tmp_path / "h.sqlite3"), llm=llm)
+    servico.enviar(AREA_SAUDE_FISICA, "u1", "c1", "tem algum benefício em treinar em jejum?")
+    servico.enviar(AREA_SAUDE_FISICA, "u1", "c1", "tá mas eu posso fazer então?")
+    contexto = pedidos[-1]
+    assert "treinar em jejum" in contexto
+    assert "As fontes não tratam disso" not in contexto

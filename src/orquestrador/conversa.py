@@ -79,6 +79,33 @@ def tipo_social(mensagem: str) -> Optional[str]:
     return None
 
 
+# Pergunta sobre o próprio assistente (issue #128): vale com termo de área e em frase longa ("quais são
+# suas principais funções na área de saúde física"), que a regra de conversa social não pega. O sujeito
+# precisa ser o assistente ("você", "suas", "esse chat"), e a frase não pode seguir para um assunto
+# ("o que você sabe sobre creatina", "me ajudar a montar um treino").
+_VOCE = r"(voce|vc|ce|tu|o cultiva|esse chat|este chat|esse app|este app|esse assistente|este assistente)"
+_AREA_OPCIONAL = (r"(\s+(na|em|no|para|pra|com|sobre)\s+(a\s+)?(area|parte|assunto)?\s*(de|da|do)?\s*"
+                  r"(saude fisica|atividade fisica|exercicios?|treinos?|nutricao|alimentacao|saude))?")
+_SOBRE_O_ASSISTENTE = (
+    rf"(quais|qual) (sao|e) (as )?(suas|tuas|sua) (principais )?(funcoes|funcao|funcionalidades|capacidades|especialidades)"
+    rf"|(quais|qual) (sao|e) (as )?(principais )?(funcoes|funcionalidades) d(o|e|esse|este) {_VOCE}"
+    rf"|o que {_VOCE} (faz|pode fazer|sabe fazer|oferece|responde|consegue fazer)( por mim| pra mim| para mim)?"
+    rf"|(como|em que|no que|com o que) {_VOCE} (pode|consegue) me ajudar"
+    rf"|(pra|para) que (serve )?{_VOCE}( serve)?|(pra|para) que serve {_VOCE}"
+    rf"|que tipo de (pergunta|duvida|coisa|assunto)s? {_VOCE} (responde|faz|sabe|trata)"
+    rf"|quem (e|eh) {_VOCE}|como {_VOCE} funciona"
+)
+_MAX_PALAVRAS_SOBRE_O_ASSISTENTE = 16
+
+
+def pergunta_sobre_o_assistente(mensagem: str) -> bool:
+    """A pessoa pergunta o que o assistente faz, e não sobre um assunto (issue #128)."""
+    texto = " ".join(re.sub(r"[^\w\s]", " ", normalize_text(mensagem)).split())
+    if not texto or len(texto.split()) > _MAX_PALAVRAS_SOBRE_O_ASSISTENTE:
+        return False
+    return bool(re.fullmatch(rf"(\w+\s+){{0,3}}({_SOBRE_O_ASSISTENTE}){_AREA_OPCIONAL}", texto))
+
+
 def e_conversa_social(mensagem: str) -> bool:
     return tipo_social(mensagem) is not None
 

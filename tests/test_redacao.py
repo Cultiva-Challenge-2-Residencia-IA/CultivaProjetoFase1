@@ -186,3 +186,21 @@ def test_redacao_nao_tira_a_nota_legal_quando_o_corpo_fica_vazio(tmp_path):
     llm = LLMFalso(redacao=_redacao(("Qualquer texto.", [1])))
     r = _servico(tmp_path, agentes, llm).enviar(AREA_NUTRICAO, "u1", "c1", "Quantas calorias eu devo comer?")
     assert r.texto.startswith("NOTA LEGAL.")
+
+
+@pytest.mark.parametrize("frase", [
+    "As frases fornecidas falam sobre como o comportamento sedentário causa problemas.",  # teste manual 01/12
+    "Os trechos acima não tratam exatamente da sua pergunta.",
+    "Segundo as informações fornecidas, o Guia recomenda evitar ultraprocessados.",
+    "As funções do CULTIVA na saúde física envolvem mostrar a atividade física.",
+])
+def test_redacao_que_fala_do_material_e_nao_com_a_pessoa_e_recusada(tmp_path, agentes, frase):
+    # Issue #128: a redação descrevia as frases recebidas ("As frases fornecidas falam sobre...").
+    r = _servico(tmp_path, agentes, LLMFalso(redacao=_redacao((frase, [1])))).enviar(
+        AREA_NUTRICAO, "u1", "c1", "Chocolate faz mal?")
+    assert r.redacao == "recusada" and r.texto_com_marcadores.startswith("O Guia recomenda evitar")
+
+
+def test_prompt_da_redacao_proibe_falar_das_frases():
+    from src.orquestrador.redator import SISTEMA_REDACAO
+    assert "Nunca fale das frases" in SISTEMA_REDACAO
