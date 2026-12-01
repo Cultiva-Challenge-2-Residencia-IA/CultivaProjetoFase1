@@ -7,6 +7,10 @@ que o corpus não cobre:
 - `lacuna_de_relevancia`: nenhum Trecho passou no filtro de relevância (issue #105);
 - `llm_sem_base`: o LLM disse que os Trechos recuperados não respondem.
 
+"Relevância baixa" (proposta da issue) é a lacuna de relevância acima: só a resposta que o filtro
+da #105 transformou em lacuna é registrada. Resposta dada com relevância baixa, mas acima do
+limiar do filtro, não vira linha; a `relevancia_maxima` gravada serve para a curadoria ordenar.
+
 Fica no mesmo arquivo SQLite do Histórico, numa tabela própria, com a pergunta que o Agente recebeu
 **mascarada** (`src/guardrails/pii`), a área, o tipo, a nota de relevância mais alta e a data. O
 Usuário fica só como pseudônimo (hash), para que apagar a Conversa ou o Usuário apague também as
@@ -52,6 +56,9 @@ TIPOS = ("nao_sei", "lacuna_de_relevancia", "llm_sem_base")
 
 
 def pseudonimo(usuario_id: str) -> str:
+    """Hash do id, sem sal: tira o id da exportação, mas não é anonimização (um id previsível pode ser
+    descoberto por dicionário, e o Histórico do mesmo arquivo guarda o id em claro). Serve para a
+    exclusão (LGPD, art. 18) achar as linhas do Usuário."""
     return hashlib.sha256(usuario_id.encode("utf-8")).hexdigest()[:16]
 
 

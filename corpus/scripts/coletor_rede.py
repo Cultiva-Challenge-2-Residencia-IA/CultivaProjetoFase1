@@ -16,6 +16,7 @@ import json
 import os
 from pathlib import Path
 import ssl
+import time
 from typing import Callable, Dict, List, Tuple
 import urllib.error
 import urllib.request
@@ -30,6 +31,10 @@ USER_AGENT = "CULTIVA-coletor/1 (projeto academico; corpus com curadoria)"
 LIMITE_BYTES = 300 * 1024 * 1024
 MAX_SALTOS = 5
 TEMPO_LIMITE = 60.0
+# O TEMPO_LIMITE vale para cada leitura do socket; um servidor que manda poucos bytes por vez
+# prenderia a coleta até o limite de tamanho. O download inteiro tem este prazo.
+TEMPO_TOTAL = 600.0
+BLOCO = 1024 * 1024
 REDIRECIONAMENTOS = {301, 302, 303, 307, 308}
 BOM = b"\xef\xbb\xbf"
 
@@ -95,7 +100,8 @@ class ListaDeDominios:
         host = (partes.hostname or "").rstrip(".").lower()
         caminho = partes.path or "/"
         # "/saude/../educacao" passaria no prefixo e seria normalizado pelo servidor.
-        if ".." in unquote(caminho).split("/"):
+        # A barra invertida também vale: alguns servidores a normalizam para "/" ("..%5c").
+        if ".." in unquote(caminho).replace("\\", "/").split("/"):
             raise DominioNaoPermitido(f"Caminho com '..': {url}")
         for dominio in self.dominios:
             if dominio.aceita(host, caminho):
@@ -143,13 +149,29 @@ def contexto_tls() -> ssl.SSLContext:
     return contexto
 
 
+def ler_com_prazo(resposta, limite: int, prazo: float, relogio: Callable[[], float] = time.monotonic) -> bytes:
+    """Lê em blocos até `limite + 1` bytes (para detectar o excesso), dentro do prazo total."""
+    inicio = relogio()
+    partes: List[bytes] = []
+    lidos = 0
+    while lidos <= limite:
+        bloco = resposta.read(min(BLOCO, limite + 1 - lidos))
+        if not bloco:
+            break
+        partes.append(bloco)
+        lidos += len(bloco)
+        if relogio() - inicio > prazo:
+            raise ColetaFalhou(f"Download passou do tempo total de {prazo:.0f} s.")
+    return b"".join(partes)
+
+
 def transporte_urllib(url: str, tempo_limite: float, limite: int) -> Resposta:
     opener = urllib.request.build_opener(_SemRedirecionamento, urllib.request.HTTPSHandler(context=contexto_tls()))
     requisicao = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": "*/*"})
     try:
         with opener.open(requisicao, timeout=tempo_limite) as resposta:
             status, headers = resposta.status, resposta.headers
-            corpo = resposta.read(limite + 1)
+            corpo = ler_com_prazo(resposta, limite, TEMPO_TOTAL)
     except urllib.error.HTTPError as erro:
         status, headers, corpo = erro.code, erro.headers, b""
     except urllib.error.URLError as erro:

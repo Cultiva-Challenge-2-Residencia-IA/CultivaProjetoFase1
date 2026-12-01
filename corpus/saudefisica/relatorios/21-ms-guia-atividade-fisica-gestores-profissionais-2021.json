@@ -4,7 +4,7 @@
   "pdf_pages": 20,
   "conversion_status": "concluida_com_ressalvas",
   "script_sha256": "24bf426a3bd7927fc21ad34252418d0d1b024ec5bc46da082ab4a3960caca55c",
-  "config_sha256": null,
+  "config_sha256": "1c1bc442411a4a7d33a919f726e7cad64b243d5ad19d7cacfaa9c080e23e78e2",
   "versions": {
     "PyMuPDF": "2.1",
     "pymupdf4llm": "2.1",
@@ -30,60 +30,28 @@
     {
       "pdf_page": 1,
       "native_characters": 147,
-      "method": "ocr_full_page",
+      "method": "native",
       "tables_detected": 0,
-      "warnings": [
-        "OCR automático: conferir integralmente; pode haver fotografia ou página sem texto.",
-        "Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa."
-      ],
+      "warnings": [],
       "adjustments": [],
-      "ocr": [
-        {
-          "label": "Página inteira",
-          "raw_text": "GUIA DE\nl\nATIVIDADE FISICA\nPARA A POPULAÇÃO BRASILEIRA\nRECOMENDAÇÕES PARA GESTORES E\nAS\nSRA\ntis\n|)\nMR\n"
-        }
-      ],
-      "sparse_page_decision": "OCR automático por pouco texto nativo",
-      "native_word_coverage": 0.52381,
-      "missing_native_tokens": {
-        "2021": 1,
-        "brasília": 1,
-        "da": 1,
-        "de": 1,
-        "df": 1,
-        "física": 1,
-        "ministério": 1,
-        "profissionais": 1,
-        "saúde": 2
-      },
-      "markdown_characters": 102
+      "ocr": [],
+      "sparse_page_decision": "Capa: texto nativo com o título completo; o OCR só lia a ilustração; OCR desligado.",
+      "native_word_coverage": 1.0,
+      "missing_native_tokens": {},
+      "markdown_characters": 162
     },
     {
       "pdf_page": 2,
       "native_characters": 147,
-      "method": "ocr_full_page",
+      "method": "native",
       "tables_detected": 0,
-      "warnings": [
-        "OCR automático: conferir integralmente; pode haver fotografia ou página sem texto.",
-        "Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa."
-      ],
+      "warnings": [],
       "adjustments": [],
-      "ocr": [
-        {
-          "label": "Página inteira",
-          "raw_text": "MINISTÉRIO DA SAÚDE\nGUIA DE\nATIVIDADE FISICA\nPARA A POPULAÇÃO BRASILEIRA\nRECOMENDAÇÕES PARA GESTORES E PROFISSIONAIS DE SAUDE\n"
-        }
-      ],
-      "sparse_page_decision": "OCR automático por pouco texto nativo",
-      "native_word_coverage": 0.7619,
-      "missing_native_tokens": {
-        "2021": 1,
-        "brasília": 1,
-        "df": 1,
-        "física": 1,
-        "saúde": 1
-      },
-      "markdown_characters": 128
+      "ocr": [],
+      "sparse_page_decision": "Folha de rosto: texto nativo com o título completo; OCR desligado.",
+      "native_word_coverage": 1.0,
+      "missing_native_tokens": {},
+      "markdown_characters": 162
     },
     {
       "pdf_page": 3,
@@ -325,7 +293,7 @@
       "markdown_characters": 129
     }
   ],
-  "markdown_sha256": "ff3394f4dd7737744676e40803dd76a604b048c91ed34521e076ed2884c2920c",
+  "markdown_sha256": "413b48fc2ee340250dc1d4c10f2502df609cd17b8c8798d40564eaef4cb652a8",
   "summary": {
     "pages_converted": 20,
     "sparse_pages": [
@@ -334,16 +302,12 @@
       20
     ],
     "ocr_pages": [
-      1,
-      2,
       20
     ],
     "pages_with_tables_detected": [
       5
     ],
     "pages_with_warnings": [
-      1,
-      2,
       7,
       20
     ],

@@ -284,10 +284,13 @@ class ServicoDeChat:
         if fatos is None and getattr(historico, "caminho", None) is not None:
             fatos = FatosSQLite(historico.caminho)
         self.fatos = fatos
-        # Registro de lacunas do corpus (issue #106): mesmo arquivo do Histórico, tabela própria.
-        if lacunas is None and registro_de_lacunas and getattr(historico, "caminho", None) is not None:
+        # Registro de lacunas do corpus (issue #106): mesmo arquivo do Histórico, tabela própria. A
+        # tabela existe mesmo com o registro desligado, para a exclusão (LGPD, art. 18) apagar o que
+        # foi gravado enquanto ele estava ligado; a chave só decide se novas lacunas são gravadas.
+        if lacunas is None and getattr(historico, "caminho", None) is not None:
             lacunas = LacunasSQLite(historico.caminho)
-        self.lacunas = lacunas if registro_de_lacunas else None
+        self.lacunas = lacunas
+        self.registro_de_lacunas = registro_de_lacunas
         self.relogio = relogio
         self.prazo_fatos_dias = prazo_fatos_dias
         self.memoria_padrao = memoria_padrao
@@ -636,7 +639,7 @@ class ServicoDeChat:
     def _registrar_lacunas(self, chat: str, usuario_id: str, conversa_id: str, subperguntas: Sequence[Subpergunta],
                            respostas: Mapping[str, ConsultantResponse]) -> None:
         """Cada "não sei" de Agente de área vira lacuna do corpus (issue #106); falha aqui não derruba a resposta."""
-        if self.lacunas is None:
+        if self.lacunas is None or not self.registro_de_lacunas:
             return
         textos = {sub.area: sub.texto for sub in subperguntas}
         for area, resposta in respostas.items():

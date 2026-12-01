@@ -23,13 +23,11 @@ Marcadores usam a posição física no PDF, começando em 1; a numeração impre
 
 [Conferir no original](../originais/21-ms-guia-atividade-fisica-gestores-profissionais-2021.pdf#page=1)
 
-> **Nota de conversão — página 1:** OCR automático: conferir integralmente; pode haver fotografia ou página sem texto.
+**MINISTÉRIO DA SAÚDE**
 
-> **Nota de conversão — página 1:** Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa.
+**GUIA DE ATIVIDADE FÍSICA** PARA A POPULAÇÃO BRASILEIRA **RECOMENDAÇÕES PARA GESTORES E PROFISSIONAIS DE SAÚDE**
 
-GUIA DE l ATIVIDADE FISICA PARA A POPULAÇÃO BRASILEIRA RECOMENDAÇÕES PARA GESTORES E
-
-AS SRA tis |) MR
+**Brasília – DF 2021**
 
 ---
 
@@ -39,13 +37,11 @@ AS SRA tis |) MR
 
 [Conferir no original](../originais/21-ms-guia-atividade-fisica-gestores-profissionais-2021.pdf#page=2)
 
-> **Nota de conversão — página 2:** OCR automático: conferir integralmente; pode haver fotografia ou página sem texto.
+**MINISTÉRIO DA SAÚDE**
 
-> **Nota de conversão — página 2:** Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa.
+# **GUIA DE ATIVIDADE FÍSICA** PARA A POPULAÇÃO BRASILEIRA _RECOMENDAÇÕES PARA GESTORES E PROFISSIONAIS DE SAÚDE_
 
-MINISTÉRIO DA SAÚDE
-
-# GUIA DE ATIVIDADE FISICA PARA A POPULAÇÃO BRASILEIRA RECOMENDAÇÕES PARA GESTORES E PROFISSIONAIS DE SAUDE
+**Brasília – DF 2021**
 
 ---
 

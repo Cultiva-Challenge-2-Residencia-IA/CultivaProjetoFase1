@@ -83,10 +83,21 @@ def test_apagar_conversa_e_usuario_apagam_as_lacunas(tmp_path):
     assert [item["pergunta"] for item in servico.lacunas.listar()] == ["Hibisco emagrece?"]
 
 
-def test_registro_desligado_nao_cria_a_tabela(tmp_path):
+def test_registro_desligado_nao_grava(tmp_path):
     servico = _servico(tmp_path, {AREA_NUTRICAO: AgenteSemBase()}, registro_de_lacunas=False)
     servico.enviar(AREA_NUTRICAO, "u1", "c1", "Kombucha faz bem?")
-    assert servico.lacunas is None
+    assert servico.lacunas.listar() == []
+
+
+def test_exclusao_apaga_as_lacunas_mesmo_com_o_registro_desligado_depois(tmp_path):
+    """LGPD, art. 18: lacunas gravadas com o registro ligado somem na exclusão, mesmo que a chave
+    CULTIVA_REGISTRO_LACUNAS tenha sido desligada depois."""
+    agentes = {AREA_NUTRICAO: AgenteSemBase()}
+    _servico(tmp_path, agentes).enviar(AREA_NUTRICAO, "u1", "c1", "Kombucha faz bem?")
+    desligado = _servico(tmp_path, agentes, registro_de_lacunas=False)
+    assert len(desligado.lacunas.listar()) == 1
+    desligado.apagar_usuario("u1")
+    assert desligado.lacunas.listar() == []
 
 
 def test_falha_no_registro_nao_derruba_a_resposta(tmp_path):

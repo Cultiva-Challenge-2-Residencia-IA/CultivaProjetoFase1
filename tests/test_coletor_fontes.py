@@ -118,6 +118,8 @@ def test_lista_aceita_dominios_confiaveis(lista, url):
     "https://www.ebi.ac.uk/outra-coisa/x",
     "https://doi.org/10.1/abc",
     "https://scielo.br/x.pdf",                       # pendente de decisão (RN16, issue #47)
+    "https://www.gov.br/saude/..%5ceducacao/x.pdf",  # barra invertida codificada, normalizada pelo servidor
+    "https://www.gov.br/saude/..\\educacao/x.pdf",
 ])
 def test_lista_recusa_o_resto(lista, url):
     assert not lista.permitido(url)
@@ -301,3 +303,32 @@ def test_manifesto_real_continua_aceitando_a_insercao(tmp_path):
     assert fontes[-1]["id"] == "teste-insercao"
     with pytest.raises(ValueError):
         coletar_fonte.acrescentar_ao_manifesto(copia, {**entrada, "id": "outra", "approval_status": "aprovado"})
+
+
+@pytest.mark.parametrize("identificador", ["../../fora", "Nova-Fonte", "nova_fonte", "nova fonte", "-nova", "nova-"])
+def test_id_fora_do_kebab_case_e_recusado_antes_de_gravar(raiz, identificador):
+    url = "https://bvsms.saude.gov.br/a.pdf"
+    argv = _args_coletar("--url", url, "--formato", "pdf")
+    argv[argv.index("nova-fonte")] = identificador
+    manifesto = (raiz / "corpus/manifest.yaml").read_text(encoding="utf-8")
+    with pytest.raises(SystemExit):
+        coletar_fonte.main(argv, raiz, TransporteFalso({url: _ok(PDF)}))
+    assert (raiz / "corpus/manifest.yaml").read_text(encoding="utf-8") == manifesto
+
+
+def test_download_lento_demais_e_interrompido_pelo_tempo_total():
+    import coletor_rede
+
+    class RespostaLenta:
+        status, headers = 200, {}
+
+        def __init__(self):
+            self.lidos = 0
+
+        def read(self, n):
+            self.lidos += 1
+            return b"x" if self.lidos < 1000 else b""
+
+    relogio = iter(range(0, 10_000, 5))  # cada leitura "leva" 5 s
+    with pytest.raises(coletor_rede.ColetaFalhou, match="tempo total"):
+        coletor_rede.ler_com_prazo(RespostaLenta(), limite=10_000, prazo=60.0, relogio=lambda: next(relogio))

@@ -530,6 +530,9 @@ def main(argv: Optional[Sequence[str]] = None, raiz: Path = ROOT, transporte: Tr
     p_catalogar.add_argument("--arquivo", required=True, help="Original em corpus/<área>/originais/")
     _argumentos_de_metadados(p_catalogar)
     args = parser.parse_args(argv)
+    # O id vira nome de arquivo (registro da coleta, original): só kebab-case, sem caminho.
+    if getattr(args, "id", None) is not None and not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", args.id):
+        parser.error(f"--id precisa ser kebab-case (letras minúsculas, números e hífens): {args.id!r}")
 
     lista = ListaDeDominios.carregar(raiz / "corpus/fontes_confiaveis.yaml")
     if args.comando == "dominios":
