@@ -48,6 +48,7 @@ from src.orquestrador.redator import encaminhamento, esclarecimento_valido, redi
 from src.orquestrador.reescrita import LLMJson, Mensagem, Subpergunta, reescrever
 from src.orquestrador.roteamento import AREA_NUTRICAO, AREA_SAUDE_FISICA, AREAS, rotear_por_regras
 from src.orquestrador.sincronizador import MARCADOR_T, NOMES_DAS_AREAS, RespostaDeArea, sincronizar
+from src.rag.abstencao import MENSAGEM_NAO_SEI
 from src.rag.verificador.citacoes import FRASE_SEM_BASE, MARCADOR, dividir_frases
 
 logger = logging.getLogger(__name__)
@@ -132,6 +133,14 @@ def parece_ingles(texto: str) -> bool:
     return ingles > portugues
 
 
+def _so_grafo(frase: str) -> bool:
+    """Frase que só o grafo causal sustenta, sem Trecho (issue #133): no chat, ela sai. O grafo é derivado
+    pelo sistema, não é uma fonte que a pessoa possa conferir, e foi a causa citada da queda de
+    fidelidade no `test` da régua (#118): "3 a 5 g/dia [GRAFO]", "tapioca para quem tem diabetes"."""
+    marcadores = MARCADOR.findall(frase)
+    return "GRAFO" in marcadores and not any(m.startswith("T") and m[1:].isdigit() for m in marcadores)
+
+
 def texto_da_resposta(resposta: ConsultantResponse, com_nota_legal: bool = True) -> str:
     """Texto do Agente de área, com os marcadores [T#], sem a frase fixa de campo sem base.
 
@@ -148,6 +157,8 @@ def texto_da_resposta(resposta: ConsultantResponse, com_nota_legal: bool = True)
             # no mesmo item), e não só entre campos.
             novas = []
             for frase in dividir_frases(bloco):
+                if _so_grafo(frase):
+                    continue
                 chave = _chave_da_frase(frase)
                 if chave and chave not in vistas:
                     vistas.add(chave)
@@ -155,6 +166,8 @@ def texto_da_resposta(resposta: ConsultantResponse, com_nota_legal: bool = True)
             if novas:
                 paragrafos.append(" ".join(novas))
     texto = "\n\n".join(paragrafos)
+    if not texto and resposta.evidence_summary and resposta.evidence_summary.strip() not in ("", FRASE_SEM_BASE):
+        texto = MENSAGEM_NAO_SEI  # só havia frases do grafo, sem Trecho (issue #133)
     if resposta.fundamentacao_status in STATUS_EXTRATIVA_APOS_FALHA and parece_ingles(texto):
         marcadores = []
         for marcador in re.findall(r"\[T\d+\]", texto):
@@ -616,8 +629,10 @@ class ServicoDeChat:
                     antes = texto
                     texto = texto.replace(corpo, redigido)
             citacoes = citacoes_do_texto(texto, unica.retrieved_chunks)
-            # TACO e grafo causal não são Trechos: entram como vieram do agente.
-            citacoes += [c for c in unica.citations if c.startswith(("[KG_", "[TACO_"))]
+            # A TACO não é Trecho: entra como veio do agente, só quando o texto a cita. O grafo causal não
+            # aparece nas fontes: é derivado pelo sistema, e o rótulo interno não diz nada à pessoa (#133).
+            if "[TACO]" in texto:
+                citacoes += [c for c in unica.citations if c.startswith("[TACO_")]
         # Condição de saúde entregue (#112): o encaminhamento a profissional entra por código, também
         # quando não houve redação (o redator já o acrescenta quando a redação é aceita).
         final_fixo = encaminhamento(fatos_usados)

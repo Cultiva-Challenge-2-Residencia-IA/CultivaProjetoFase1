@@ -406,3 +406,39 @@ def test_nota_legal_curta_vem_no_fim_sem_citar_a_lei():
                                            "legal_compliance_notice": LAW_8234_COMPLIANCE_NOTICE})
     texto = texto_da_resposta(resposta)
     assert texto.startswith("O consumo de fibras") and texto.endswith(LAW_8234_COMPLIANCE_NOTICE)
+
+
+# --- Grafo causal no chat (issue #133) ------------------------------------------------------------
+
+def test_frase_so_com_grafo_sai_do_texto_do_chat():
+    # Na régua (#118), "3 a 5 g/dia [GRAFO]" e "tapioca para quem tem diabetes" vinham só do grafo.
+    from src.chat.servico import texto_da_resposta
+    texto = ("A creatina aumenta a força em treinos de alta intensidade [T1]. "
+             "Recomenda-se de 3 a 5 g por dia [GRAFO]. "
+             "O efeito aparece em adultos jovens [T2][GRAFO].")
+    saida = texto_da_resposta(_resposta_extrativa("llm_citacoes_validas", texto))
+    assert "3 a 5 g" not in saida
+    assert "[T1]" in saida and "[T2][GRAFO]" in saida  # com Trecho, a frase fica
+
+
+def test_resposta_so_com_grafo_vira_o_nao_sei():
+    from src.chat.servico import texto_da_resposta
+    from src.rag.abstencao import MENSAGEM_NAO_SEI
+    saida = texto_da_resposta(_resposta_extrativa("llm_citacoes_validas", "A tapioca é indicada para quem tem diabetes [GRAFO]."))
+    assert saida == MENSAGEM_NAO_SEI
+
+
+def test_rotulo_interno_do_grafo_nao_aparece_nas_fontes_do_chat(tmp_path):
+    class AgenteComGrafo(AgenteFalso):
+        def responder(self, *args, **kwargs):
+            r = super().responder(*args, **kwargs)
+            return r.model_copy(update={
+                "evidence_summary": "O Guia recomenda evitar ultraprocessados [T1].",
+                "citations": ["[KG_4LAYER_PICO_GRADE] Grafo de Conhecimento de 4 Camadas (NetworkX: 2 cadeias)",
+                              "[TACO_4ED_UNICAMP] Tabela Brasileira de Composição de Alimentos"]})
+
+    agentes = {AREA_NUTRICAO: AgenteComGrafo(AREA_NUTRICAO), AREA_SAUDE_FISICA: AgenteFalso(AREA_SAUDE_FISICA)}
+    servico = ServicoDeChat(agentes=agentes, historico=HistoricoSQLite(tmp_path / "h.sqlite3"), llm=None)
+    r = servico.enviar(AREA_NUTRICAO, "u1", "c1", "Ultraprocessados fazem mal?")
+    assert not any(c.startswith("[KG_") for c in r.citacoes)
+    assert not any(c.startswith("[TACO_") for c in r.citacoes)  # o texto não cita [TACO]
