@@ -380,9 +380,13 @@ def test_extrativa_em_ingles_depois_de_falha_do_llm_vira_aviso_em_portugues():
     ingles = ("Significant hypertrophy can be achieved when training a muscle group once per week [T1]. "
               "It may be advantageous to spread out the volume over more sessions [T2].")
     texto = texto_da_resposta(_resposta_extrativa("extrativa_apos_falha_do_llm", ingles))
-    assert texto.startswith(MENSAGEM_SEM_RESPOSTA_EM_PORTUGUES[:40])
+    assert texto == MENSAGEM_SEM_RESPOSTA_EM_PORTUGUES
     assert "hypertrophy" not in texto
-    assert "[T1]" in texto and "[T2]" in texto  # as fontes continuam citadas
+    # Issue #132: com a falha, não se sabe se os Trechos tratam da pergunta (na régua, "grávida pode comer
+    # sushi?", tema sem cobertura, recebia "as fontes que tratam da sua pergunta estão listadas abaixo").
+    # A mensagem não afirma nada sobre as fontes, não cita Trecho e encaminha a um profissional.
+    assert "[T" not in texto and "fontes" not in texto.lower()
+    assert "profissional" in texto and "Tente de novo" in texto
 
 
 def test_extrativa_em_portugues_ou_sem_llm_configurado_nao_muda():

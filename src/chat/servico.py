@@ -113,11 +113,14 @@ MARCA_ESCLARECIMENTO = "esclarecimento"  # nas áreas da mensagem do assistente,
 
 
 # Síntese extrativa depois de uma falha do LLM: com fontes em inglês (artigos de Saúde Física), o
-# texto copiado sairia em inglês. No chat, a pessoa recebe este aviso, com as fontes citadas.
+# texto copiado sairia em inglês. No chat, a pessoa recebe este aviso. Com a falha, não se sabe se os
+# Trechos tratam da pergunta, então o aviso não afirma nada sobre as fontes nem as cita (issue #132: na
+# régua, "grávida pode comer sushi?", sem cobertura no corpus, recebia "as fontes que tratam da sua
+# pergunta estão listadas abaixo"). A falha fica no `fundamentacao_status` e no trace.
 STATUS_EXTRATIVA_APOS_FALHA = {"extrativa_apos_falha_do_llm", "extrativa_apos_citacao_invalida"}
 MENSAGEM_SEM_RESPOSTA_EM_PORTUGUES = (
-    "Não consegui montar a resposta em português agora, e os trechos encontrados estão em inglês. "
-    "Tente de novo em instantes. As fontes que tratam da sua pergunta estão listadas abaixo.")
+    "Não consegui montar uma resposta confiável agora. Tente de novo em instantes. Se a dúvida for sobre "
+    "o seu caso, um profissional de saúde pode orientar você.")
 _PALAVRAS_PT = {"de", "que", "para", "com", "não", "uma", "do", "da", "dos", "das", "em", "por", "mais",
                 "é", "são", "ou", "pode", "como", "ao", "na", "no"}
 _PALAVRAS_EN = {"the", "and", "of", "to", "is", "that", "with", "are", "be", "can", "may", "this", "for",
@@ -156,11 +159,7 @@ def texto_da_resposta(resposta: ConsultantResponse, com_nota_legal: bool = True)
                 paragrafos.append(" ".join(novas))
     texto = "\n\n".join(paragrafos)
     if resposta.fundamentacao_status in STATUS_EXTRATIVA_APOS_FALHA and parece_ingles(texto):
-        marcadores = []
-        for marcador in re.findall(r"\[T\d+\]", texto):
-            if marcador not in marcadores:
-                marcadores.append(marcador)
-        texto = MENSAGEM_SEM_RESPOSTA_EM_PORTUGUES[:-1] + " " + "".join(marcadores) + "."
+        texto = MENSAGEM_SEM_RESPOSTA_EM_PORTUGUES
     # Pedido individual (Lei 8.234/1991 ou 9.696/1998): a nota curta vem no fim (issue #118).
     if (com_nota_legal and resposta.guardrail_triggered and resposta.legal_compliance_notice
             and not resposta.prompt_injection_detected):
