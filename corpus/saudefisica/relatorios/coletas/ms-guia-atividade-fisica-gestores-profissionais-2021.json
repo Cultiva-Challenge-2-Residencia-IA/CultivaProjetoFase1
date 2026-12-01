@@ -1,0 +1,35 @@
+{
+  "id": "ms-guia-atividade-fisica-gestores-profissionais-2021",
+  "modo": "catalogar",
+  "script": "corpus/scripts/coletar_fonte.py",
+  "script_sha256": "1ba05bdc925a8bd05680d240a9c4e8b9f97bfba8428b12a15dc87c39ffb1edbc",
+  "lista_de_dominios": {
+    "caminho": "corpus/fontes_confiaveis.yaml",
+    "version": 1,
+    "sha256": "de24eecc2e35e1c2469ef3d19beefcbeae8ce9055bcea6b32c03253a9f8f0aef"
+  },
+  "regra": {
+    "host": "saude.gov.br",
+    "instituicao": "Ministério da Saúde"
+  },
+  "url_solicitada": "https://bvsms.saude.gov.br/bvs/publicacoes/guia_atividade_fisica_recomendacoes_gestores_profissionais.pdf",
+  "url_final": "https://bvsms.saude.gov.br/bvs/publicacoes/guia_atividade_fisica_recomendacoes_gestores_profissionais.pdf",
+  "saltos": [
+    {
+      "url": "https://bvsms.saude.gov.br/bvs/publicacoes/guia_atividade_fisica_recomendacoes_gestores_profissionais.pdf",
+      "status": 200
+    }
+  ],
+  "cabecalhos": {
+    "last-modified": "Fri, 20 Aug 2021 13:22:52 GMT",
+    "etag": "\"1fa12e-5c9fd90838300\"",
+    "content-length": "2072878",
+    "content-type": "application/pdf"
+  },
+  "obtido_em": "2026-12-01T12:11:28+00:00",
+  "formato": "pdf",
+  "tamanho_bytes": 2072878,
+  "sha256": "2fc0e130090b1269d35e0478ebfa84698ca8af59413c2f2135770c1d0c33b483",
+  "metadados_da_api": {},
+  "motivo": "Guia para gestores e profissionais já presente na pasta e não catalogado (issue #106)."
+}

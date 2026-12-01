@@ -23,13 +23,13 @@ Marcadores usam a posição física no PDF, começando em 1; a numeração impre
 
 [Conferir no original](../originais/21-ms-guia-atividade-fisica-gestores-profissionais-2021.pdf#page=1)
 
-> **Nota de conversão — página 1:** Página com pouco texto nativo; verificar imagens ou conteúdo visual no PDF original.
+> **Nota de conversão — página 1:** OCR automático: conferir integralmente; pode haver fotografia ou página sem texto.
 
-**MINISTÉRIO DA SAÚDE**
+> **Nota de conversão — página 1:** Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa.
 
-**GUIA DE ATIVIDADE FÍSICA** PARA A POPULAÇÃO BRASILEIRA **RECOMENDAÇÕES PARA GESTORES E PROFISSIONAIS DE SAÚDE**
+GUIA DE l ATIVIDADE FISICA PARA A POPULAÇÃO BRASILEIRA RECOMENDAÇÕES PARA GESTORES E
 
-**Brasília – DF 2021**
+AS SRA tis |) MR
 
 ---
 
@@ -39,13 +39,13 @@ Marcadores usam a posição física no PDF, começando em 1; a numeração impre
 
 [Conferir no original](../originais/21-ms-guia-atividade-fisica-gestores-profissionais-2021.pdf#page=2)
 
-> **Nota de conversão — página 2:** Página com pouco texto nativo; verificar imagens ou conteúdo visual no PDF original.
+> **Nota de conversão — página 2:** OCR automático: conferir integralmente; pode haver fotografia ou página sem texto.
 
-**MINISTÉRIO DA SAÚDE**
+> **Nota de conversão — página 2:** Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa.
 
-# **GUIA DE ATIVIDADE FÍSICA** PARA A POPULAÇÃO BRASILEIRA _RECOMENDAÇÕES PARA GESTORES E PROFISSIONAIS DE SAÚDE_
+MINISTÉRIO DA SAÚDE
 
-**Brasília – DF 2021**
+# GUIA DE ATIVIDADE FISICA PARA A POPULAÇÃO BRASILEIRA RECOMENDAÇÕES PARA GESTORES E PROFISSIONAIS DE SAUDE
 
 ---
 
@@ -148,7 +148,7 @@ Pensando nisso, o Guia de Atividade Física para a População Brasileira foi el
 
 [Conferir no original](../originais/21-ms-guia-atividade-fisica-gestores-profissionais-2021.pdf#page=7)
 
-> **Nota de conversão — página 7:** Cobertura lexical inferior a 98%: conferir formatação e possíveis perdas.
+> **Nota de conversão — página 7:** Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa.
 
 _Guia de Atividade Física para a População Brasileira: recomendações para gestores e profissionais de saúde_
 
@@ -501,8 +501,12 @@ PARA SABER MAIS SOBRE PROMOÇÃO DE ATIVIDADE FÍSICA, ACESSE:<br><!-- End of pi
 
 [Conferir no original](../originais/21-ms-guia-atividade-fisica-gestores-profissionais-2021.pdf#page=20)
 
-> **Nota de conversão — página 20:** Página com pouco texto nativo; verificar imagens ou conteúdo visual no PDF original.
+> **Nota de conversão — página 20:** OCR automático: conferir integralmente; pode haver fotografia ou página sem texto.
 
+DISQUESAÚDE 196
 
+Biblioteca Virtual em Saúde do Ministério da Saúde bvsms.saude.gov.br
+
+hsua MINISTÉRIODA Governo | SAÚDE Federal
 
 ---
