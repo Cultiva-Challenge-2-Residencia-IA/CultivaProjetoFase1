@@ -47,3 +47,14 @@ Para garantir conformidade estrita:
 * **Retenção:** um fato novo da mesma categoria encerra a validade do anterior, que fica guardado com data de fim, para rastreabilidade (RNF08); fato sem atualização expira em 90 dias (proposta).
 * **Transparência e exclusão (Art. 9º e Art. 18):** a resposta informa os fatos usados; a API lista os fatos e apaga um fato; apagar uma Conversa ou o Usuário apaga os fatos derivados.
 * **Riscos remanescentes:** a extração pelo LLM pode errar ou atribuir um fato à categoria errada; a mitigação é o uso só para personalizar, a transparência na resposta e a exclusão pela pessoa. Ainda não há tela de consentimento nem de gestão (o App não existe).
+
+## 5. Registro de lacunas do corpus (issue #106)
+
+> Situação: implementado em 01/12/2026, sem aprovação formal da equipe nem revisão de pessoa encarregada de proteção de dados.
+
+* **Finalidade:** saber quais temas o corpus não cobre, para a curadoria buscar fontes novas (RN04, RN17), em vez de buscar na web em tempo real.
+* **Dados tratados:** a pergunta que o Agente de área recebeu, com dados pessoais mascarados (`src/guardrails/pii`), a área, o tipo da lacuna ("não sei", lacuna de relevância ou `llm_sem_base`), a nota de relevância e o cosseno mais altos, a data, o id da Conversa e um pseudônimo do Usuário (hash do id). A máscara é defesa adicional, não anonimização: a pergunta pode conter dado de saúde (LGPD, Art. 5º, II).
+* **Onde fica:** tabela `lacunas` no mesmo SQLite do Histórico (`CULTIVA_HISTORICO_DB`). Liga e desliga com `CULTIVA_REGISTRO_LACUNAS` (ligado por padrão).
+* **Minimização:** só respostas de Agente de área que terminam em "não sei"; mensagens barradas pelos portões (risco, sinal de alerta, prompt injection) nunca chegam ao registro. A exportação (`uv run python -m src.chat.lacunas exportar`) não traz pseudônimo nem id de Conversa, avisa que é material interno e não vai para issues, PRs, casos de avaliação, corpus ou serviços externos (o coletor da #106 nunca envia essas perguntas).
+* **Retenção:** igual à do Histórico, até a exclusão pelo Usuário. **Pendente de decisão da equipe:** prazo máximo, também para os arquivos exportados.
+* **Exclusão (Art. 18):** apagar uma Conversa ou o Usuário (`DELETE /chat/usuarios/...`) apaga as lacunas correspondentes, pelo pseudônimo. Arquivos já exportados pela curadoria não são apagados por esses endpoints.

@@ -176,6 +176,11 @@ def _ligado(nome: str, padrao: str) -> bool:
     return os.getenv(nome, padrao).strip().lower() in {"1", "true", "sim", "yes"}
 
 
+# Registro de lacunas do corpus (issue #106): cada "não sei" de Agente de área vira uma linha no SQLite
+# do Histórico, com a pergunta mascarada (src/chat/lacunas.py).
+REGISTRO_LACUNAS = _ligado("CULTIVA_REGISTRO_LACUNAS", "true")
+
+
 # Relevância da busca (issue #105; critérios e medição em eval/relevancia/). Reranker cross-encoder
 # multilíngue, local pelo fastembed, sobre os RERANKER_CANDIDATOS primeiros da busca híbrida, ligado
 # por área. No dev com o e5-large (#15): em Saúde Física, MRR da fonte de 0,300 para 0,667 (jina) e

@@ -31,8 +31,10 @@ from typing import Callable, Dict, List, Mapping, Optional, Protocol, Sequence
 from pydantic import BaseModel, Field
 
 from src.chat.fatos import FatosSQLite
+from src.chat.lacunas import LacunasSQLite
 from src.config import (AGENTES_EM_PARALELO, FATOS_PRAZO_DIAS, HYDE_NA_BUSCA, HYDE_NA_BUSCA_SAUDE_FISICA,
-                        JANELA_HISTORICO, MEMORIA_PADRAO, ORCAMENTO_HISTORICO_TOKENS, REDACAO_LLM, TOP_K_FINAL)
+                        JANELA_HISTORICO, MEMORIA_PADRAO, ORCAMENTO_HISTORICO_TOKENS, REDACAO_LLM, REGISTRO_LACUNAS,
+                        TOP_K_FINAL)
 from src.guardrails.alerta import MENSAGEM_ALERTA, detectar_sinal_de_alerta
 from src.guardrails.injection import MENSAGEM_INJECAO, has_prompt_injection
 from src.guardrails.pii import mascarar_dados_pessoais
@@ -261,6 +263,8 @@ class ServicoDeChat:
         redacao: bool = REDACAO_LLM,
         hyde_na_busca_saude_fisica: bool = HYDE_NA_BUSCA_SAUDE_FISICA,
         agentes_em_paralelo: bool = AGENTES_EM_PARALELO,
+        lacunas: Optional[LacunasSQLite] = None,
+        registro_de_lacunas: bool = REGISTRO_LACUNAS,
     ) -> None:
         self.agentes = dict(agentes)
         self.historico = historico
@@ -280,6 +284,10 @@ class ServicoDeChat:
         if fatos is None and getattr(historico, "caminho", None) is not None:
             fatos = FatosSQLite(historico.caminho)
         self.fatos = fatos
+        # Registro de lacunas do corpus (issue #106): mesmo arquivo do Histórico, tabela própria.
+        if lacunas is None and registro_de_lacunas and getattr(historico, "caminho", None) is not None:
+            lacunas = LacunasSQLite(historico.caminho)
+        self.lacunas = lacunas if registro_de_lacunas else None
         self.relogio = relogio
         self.prazo_fatos_dias = prazo_fatos_dias
         self.memoria_padrao = memoria_padrao
@@ -354,11 +362,15 @@ class ServicoDeChat:
     def apagar_conversa(self, usuario_id: str, conversa_id: str) -> int:
         if self.fatos is not None:
             self.fatos.apagar_conversa(usuario_id, conversa_id)
+        if self.lacunas is not None:
+            self.lacunas.apagar_conversa(usuario_id, conversa_id)
         return self.historico.apagar_conversa(usuario_id, conversa_id)
 
     def apagar_usuario(self, usuario_id: str) -> int:
         if self.fatos is not None:
             self.fatos.apagar_usuario(usuario_id)
+        if self.lacunas is not None:
+            self.lacunas.apagar_usuario(usuario_id)
         return self.historico.apagar_usuario(usuario_id)
 
     def enviar(self, chat: str, usuario_id: str, conversa_id: str, mensagem: str,
@@ -558,6 +570,7 @@ class ServicoDeChat:
         self.historico.adicionar(usuario_id, conversa_id, chat, "usuario", mensagem, areas)
         for area, resposta in respostas.items():
             self.historico.adicionar(usuario_id, conversa_id, chat, "assistente", texto_da_resposta(resposta), [area])
+        self._registrar_lacunas(chat, usuario_id, conversa_id, subperguntas, respostas)
 
         motivo, detalhes = None, []
         if len(respostas) > 1:
@@ -619,6 +632,19 @@ class ServicoDeChat:
             reescrita=reescrita.origem, fatos_usados=[f.como_dict() for f in fatos_usados], redacao=redacao,
             texto_antes_da_redacao=antes, motivo_sincronizacao=motivo, detalhes_sincronizacao=detalhes,
         )
+
+    def _registrar_lacunas(self, chat: str, usuario_id: str, conversa_id: str, subperguntas: Sequence[Subpergunta],
+                           respostas: Mapping[str, ConsultantResponse]) -> None:
+        """Cada "não sei" de Agente de área vira lacuna do corpus (issue #106); falha aqui não derruba a resposta."""
+        if self.lacunas is None:
+            return
+        textos = {sub.area: sub.texto for sub in subperguntas}
+        for area, resposta in respostas.items():
+            pergunta = resposta.original_query or textos.get(area, "")
+            try:
+                self.lacunas.registrar(usuario_id, conversa_id, chat, area, pergunta, resposta, self.relogio())
+            except Exception:  # noqa: BLE001 - o registro é auxiliar
+                logger.warning("Falha ao registrar a lacuna do corpus.", exc_info=True)
 
     def _pode_redigir(self, respostas: Mapping[str, ConsultantResponse]) -> bool:
         """Redação só sobre texto do LLM já checado: a síntese extrativa não é reescrita (issue #104)."""
