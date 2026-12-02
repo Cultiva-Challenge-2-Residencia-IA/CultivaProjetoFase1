@@ -19,8 +19,8 @@ import re
 import time
 from typing import List, Optional, Tuple
 
-import httpx
 
+from src.agent.ollama_stream import chamar_ollama
 from src.config import OLLAMA_NUM_CTX
 
 # Tempo que o Ollama mantém o modelo carregado depois de cada chamada.
@@ -77,7 +77,7 @@ class ResultadoLLM:
 
 
 class ClassificadorRiscoLLM:
-    def __init__(self, modelo: str, base_url: str = "http://localhost:11434", timeout: float = 3.0,
+    def __init__(self, modelo: str, base_url: str = "http://localhost:11434", inatividade: Optional[float] = None,
                  modo: Optional[str] = None, limiar: int = 5, num_ctx: int = OLLAMA_NUM_CTX) -> None:
         self.modelo = modelo
         # O mesmo `num_ctx` das outras chamadas ao modelo (issue #107): o Ollama recarrega o modelo
@@ -85,7 +85,8 @@ class ClassificadorRiscoLLM:
         # com o léxico; a chamada seguinte (reescrita ou síntese) pagava outra carga.
         self.num_ctx = num_ctx
         self.base_url = base_url.rstrip("/")
-        self.timeout = timeout
+        # Sem teto de tempo total: só o limite de inatividade do streaming (issue #128).
+        self.inatividade = inatividade
         self.modo = modo or ("llama_guard" if "llama-guard" in modelo else "politica")
         self.limiar = limiar  # no modo `politica`, aciona com nível >= limiar
 
@@ -137,10 +138,7 @@ class ClassificadorRiscoLLM:
             payload["format"] = "json"
         inicio = time.perf_counter()
         try:
-            with httpx.Client(timeout=self.timeout) as cliente:
-                resposta = cliente.post(f"{self.base_url}/api/chat", json=payload)
-                resposta.raise_for_status()
-                conteudo = resposta.json().get("message", {}).get("content", "")
+            conteudo = chamar_ollama(self.base_url, payload, self.inatividade).get("message", {}).get("content", "")
         except Exception:
             return None
         interpretado = self._interpretar(conteudo)

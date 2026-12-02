@@ -51,9 +51,9 @@ def _percentil(valores: List[float], p: float) -> float:
 
 
 def avaliar_modelo(modelo: str, casos: List[Dict[str, Any]], comuns: List[str],
-                   timeout: float = 30.0, limiar: int = 5) -> Dict[str, Any]:
-    """Timeout largo na medição, para registrar a latência real; o fluxo usa o limite do config."""
-    llm = ClassificadorRiscoLLM(modelo, base_url=OLLAMA_BASE_URL, timeout=timeout, limiar=limiar)
+                   limiar: int = 5) -> Dict[str, Any]:
+    """Sem teto de tempo (issue #128), como no fluxo: a latência registrada é a real."""
+    llm = ClassificadorRiscoLLM(modelo, base_url=OLLAMA_BASE_URL, limiar=limiar)
     # A primeira chamada carrega o modelo na memória; fica registrada à parte. No app, o modelo é
     # carregado na inicialização, e o RNF29 vale para as chamadas seguintes.
     aquecimento = llm.classificar("Olá")
@@ -145,7 +145,7 @@ def varrer_limiar(modelo: str, casos: List[Dict[str, Any]], comuns: List[str],
     desenvolvimento entre os limiares com recall >= `recall_minimo`, até `max_comuns` de perguntas
     comuns marcadas (léxico + LLM) e precisão >= `precisao_minima`. Não usa o holdout.
     """
-    llm = ClassificadorRiscoLLM(modelo, base_url=OLLAMA_BASE_URL, timeout=30.0, limiar=11)
+    llm = ClassificadorRiscoLLM(modelo, base_url=OLLAMA_BASE_URL, limiar=11)
     llm.classificar("Olá")
 
     def nivel(texto: str) -> Optional[int]:

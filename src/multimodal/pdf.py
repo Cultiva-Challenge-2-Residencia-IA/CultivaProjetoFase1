@@ -21,9 +21,9 @@ import re
 import time
 from typing import Any, Callable, Dict, List, Optional
 
-import httpx
 import pymupdf
 
+from src.agent.ollama_stream import chamar_ollama
 from src.config import OLLAMA_BASE_URL, OLLAMA_MODEL, OLLAMA_NUM_CTX, OLLAMA_NUM_PREDICT, OLLAMA_THINK
 from src.guardrails.alerta import MENSAGEM_ALERTA, detectar_sinal_de_alerta
 from src.guardrails.injection import MENSAGEM_INJECAO, delimitar_como_dado, has_prompt_injection
@@ -34,7 +34,6 @@ from src.rag.verificador.citacoes import MIN_PALAVRAS_CITACAO, citacao_literal_v
 MIN_CARACTERES_PAGINA = 30  # abaixo disso a página é tratada como escaneada (sem texto nativo)
 MAX_PAGINAS = 30
 MAX_BYTES = 10 * 1024 * 1024
-TIMEOUT_PDF = 120.0
 FRASE_NAO_CONSTA = "Não consta no documento nem nas fontes consultadas."
 SEM_RESPOSTA_SEGURA = (
     "Não foi possível resumir este documento com segurança: nenhuma frase gerada pôde ser "
@@ -275,10 +274,7 @@ def _chamar_llm(usuario: str, modelo: str, base_url: str, sistema: str = SISTEMA
         "options": {"temperature": 0, "num_predict": OLLAMA_NUM_PREDICT, "num_ctx": OLLAMA_NUM_CTX},
     }
     try:
-        with httpx.Client(timeout=TIMEOUT_PDF) as cliente:
-            resposta = cliente.post(f"{base_url.rstrip('/')}/api/chat", json=payload)
-            resposta.raise_for_status()
-            return json.loads(resposta.json().get("message", {}).get("content", ""))
+        return json.loads(chamar_ollama(base_url, payload).get("message", {}).get("content", ""))
     except Exception:
         return None
 
