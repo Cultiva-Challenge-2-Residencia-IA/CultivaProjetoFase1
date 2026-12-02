@@ -499,8 +499,12 @@ class ServicoDeChat:
         primeira = not self.historico.recentes(usuario_id, conversa_id, 1)
         com_llm = self.llm is not None and self.reescrita_com_llm
         if social_pelas_regras and (primeira or not com_llm):
+            # Com a intenção ligada (issue #129), as regras também registram a intenção que reconheceram.
+            pelas_regras = None
+            if self.intencao and com_llm:
+                pelas_regras = "sobre_o_assistente" if social_pelas_regras == "apresentacao" else "social"
             return self._fixa(chat, usuario_id, conversa_id, "conversa", mensagem,
-                              resposta_social(chat, social_pelas_regras, primeira))
+                              resposta_social(chat, social_pelas_regras, primeira), pelas_regras)
         historico = self._historico(chat, usuario_id, conversa_id)
         historico_proprio = self.historico.recentes(usuario_id, conversa_id, self.janela)
         # Projetor de contexto (issue #112): os candidatos vão à reescrita, que escolhe por Subpergunta.
