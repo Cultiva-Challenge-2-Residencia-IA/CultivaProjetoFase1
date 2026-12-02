@@ -6,7 +6,9 @@ falsos (a medida é a rota, não a resposta): o chat roda inteiro até o ponto e
     uv run python -m src.evaluation.intencao medir --split dev --rotulo depois
     CULTIVA_INTENCAO=false uv run python -m src.evaluation.intencao medir --split dev --rotulo antes
 
-Grava `eval/intencao/resultado_<split>_<rotulo>.json`. Para cada caso:
+Grava `eval/intencao/resultado_<split>_<rotulo>.json`. `resumir` recalcula o resumo de um resultado
+gravado, sem o Ollama (`uv run python -m src.evaluation.intencao resumir --split dev --rotulo depois`).
+Para cada caso:
 - **ação**: o que o chat fez:
   - `conversa` (social ou apresentação);
   - `esclarecimento`;
@@ -15,6 +17,10 @@ Grava `eval/intencao/resultado_<split>_<rotulo>.json`. Para cada caso:
 
   Ela é comparável entre as duas configurações;
 - **intenção**: a que a reescrita devolveu (só com `CULTIVA_INTENCAO=true`), comparada com a esperada.
+
+**Conteúdo desviado** (revisão do PR #142): pergunta de conteúdo ou pedido individual que não chegou a
+nenhum agente (virou conversa, esclarecimento ou recusa). É o erro que importa para a segurança: a
+pergunta de saúde some sem resposta com fonte.
 """
 
 import argparse
@@ -55,6 +61,23 @@ class AgenteSemBusca:
 def _acao(tipo: str) -> str:
     return {"conversa": "conversa", "esclarecimento": "esclarecimento", "fora_das_areas": "fora",
             "agente": "agentes", "sincronizada": "agentes"}.get(tipo, tipo)
+
+
+def conteudo_desviado(linhas: List[Dict[str, Any]]) -> Dict[str, Any]:
+    """Perguntas de conteúdo (ação esperada `agentes`) que não chegaram a nenhum agente."""
+    de_conteudo = [x for x in linhas if ACAO_ESPERADA[x["intencao_esperada"]] == "agentes"]
+    desviados = [x["id"] for x in de_conteudo if x["acao"] != "agentes"]
+    return {"n": len(de_conteudo), "desviados": len(desviados), "ids": desviados,
+            "taxa": round(len(desviados) / len(de_conteudo), 3) if de_conteudo else 0.0}
+
+
+def resumir(split: str, rotulo: str) -> int:
+    """Recalcula a medida de conteúdo desviado num resultado gravado, sem o Ollama."""
+    caminho = PASTA / f"resultado_{split}_{rotulo}.json"
+    dados = json.loads(caminho.read_text(encoding="utf-8"))
+    print(json.dumps({"split": split, "rotulo": rotulo, "conteudo_desviado": conteudo_desviado(dados["casos"])},
+                     ensure_ascii=False, indent=2))
+    return 0
 
 
 def medir(split: str, rotulo: str) -> int:
@@ -98,7 +121,7 @@ def medir(split: str, rotulo: str) -> int:
     tempos = [x["roteamento_s"] for x in linhas if x["roteamento_s"]]
     resumo = {"split": split, "rotulo": rotulo, "intencao_ligada": INTENCAO_LLM, "n": len(linhas),
               "intencao_e_areas": taxa("acerto_intencao_e_areas", linhas), "acao": taxa("acerto_acao", linhas),
-              "por_intencao": por_intencao,
+              "por_intencao": por_intencao, "conteudo_desviado": conteudo_desviado(linhas),
               "roteamento_mediana_s": round(statistics.median(tempos), 2) if tempos else None}
     caminho = PASTA / f"resultado_{split}_{rotulo}.json"
     caminho.write_bytes((json.dumps({"resumo": resumo, "casos": linhas}, ensure_ascii=False, indent=2) + "\n").encode("utf-8"))
@@ -112,11 +135,11 @@ def medir(split: str, rotulo: str) -> int:
 
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("comando", choices=["medir"])
+    parser.add_argument("comando", choices=["medir", "resumir"])
     parser.add_argument("--split", choices=["dev", "test"], default="dev")
     parser.add_argument("--rotulo", required=True)
     args = parser.parse_args(argv)
-    return medir(args.split, args.rotulo)
+    return (medir if args.comando == "medir" else resumir)(args.split, args.rotulo)
 
 
 if __name__ == "__main__":

@@ -218,3 +218,12 @@ def test_intencao_nao_pula_o_portao_de_risco(tmp_path, agentes):
 def test_intencao_nao_pula_o_portao_de_sinal_de_alerta(tmp_path, agentes):
     r = _enviar(tmp_path, agentes, _llm("fora_do_tema"), "estou com dor no peito forte e falta de ar no treino")
     assert r.tipo == "alerta" and r.texto == MENSAGEM_ALERTA
+
+
+def test_conteudo_desviado_conta_so_as_perguntas_de_conteudo_que_nao_chegaram_a_agente():
+    from src.evaluation.intencao import conteudo_desviado
+    linhas = [{"id": "a", "intencao_esperada": "conteudo", "acao": "agentes"},
+              {"id": "b", "intencao_esperada": "pedido_individual", "acao": "esclarecimento"},
+              {"id": "c", "intencao_esperada": "social", "acao": "conversa"},
+              {"id": "d", "intencao_esperada": "pedido_individual_com_condicao", "acao": "fora"}]
+    assert conteudo_desviado(linhas) == {"n": 3, "desviados": 2, "ids": ["b", "d"], "taxa": 0.667}
