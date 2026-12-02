@@ -82,3 +82,15 @@ def test_chamar_ollama_usa_o_limite_de_inatividade_pedido(monkeypatch):
                  enviados)
     chamar_ollama("http://ollama:11434/", {"model": "m", "stream": False}, inatividade=15)
     assert enviados[0].read == 15 and enviados[1]["stream"] is True
+
+
+def test_nenhum_codigo_usa_os_tetos_de_tempo_removidos():
+    """Os tetos antigos saíram do config na #128; um import tardio (dentro de função) só quebraria
+    com o Ollama ligado, fora do alcance dos outros testes."""
+    from pathlib import Path
+
+    removidos = ("OLLAMA_TIMEOUT", "RISCO_LLM_TIMEOUT", "PRESCRICAO_LLM_TIMEOUT", "TIMEOUT_PDF", "TIMEOUT_VISAO")
+    raiz = Path(__file__).resolve().parent.parent / "src"
+    usos = [f"{arquivo.relative_to(raiz)}: {nome}" for arquivo in raiz.rglob("*.py")
+            for nome in removidos if nome in arquivo.read_text(encoding="utf-8")]
+    assert not usos
