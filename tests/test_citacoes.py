@@ -324,3 +324,26 @@ def test_sem_llm_configurado_a_extrativa_segue_com_o_status_de_sempre():
     cliente = LocalLLMClient(enable_ollama=False)
     sintese, _ = cliente.generate_structured_synthesis("ultraprocessados", _trechos())
     assert sintese["_fundamentacao"]["status"] == "extrativa"
+
+
+def test_citacao_achada_so_no_grafo_tira_o_trecho_citado_junto():
+    # Issue #133 (revisão do PR #141): a frase cita T1 e GRAFO, mas a citação só existe no grafo; o
+    # Trecho não sustenta a frase, então o rótulo fica só GRAFO (e o chat tira a frase).
+    from src.rag.verificador.citacoes import filtrar_citacoes_literais
+    textos = {"T1": "A creatina é estudada em treinos de força de alta intensidade.",
+              "GRAFO": "Protocolo: 3g a 5g/dia em indivíduos saudáveis"}
+    r, ajustes = filtrar_citacoes_literais(
+        {"evidence_summary": [{"frase": "Use 3 a 5 g por dia.", "trechos": [1, "GRAFO"],
+                               "citacao": "3g a 5g/dia em indivíduos saudáveis"}]}, textos)
+    assert r["evidence_summary"][0]["trechos"] == ["GRAFO"]
+    assert [(a["motivo"], a["rotulo_correto"]) for a in ajustes] == [("rotulo_corrigido", ["GRAFO"])]
+
+
+def test_citacao_achada_no_trecho_mantem_trecho_e_grafo():
+    from src.rag.verificador.citacoes import filtrar_citacoes_literais
+    textos = {"T1": "A creatina é estudada em treinos de força de alta intensidade.",
+              "GRAFO": "Protocolo: 3g a 5g/dia em indivíduos saudáveis"}
+    item = {"frase": "A creatina é estudada em treinos de força.", "trechos": [1, "GRAFO"],
+            "citacao": "estudada em treinos de força"}
+    r, ajustes = filtrar_citacoes_literais({"evidence_summary": [item]}, textos)
+    assert r["evidence_summary"] == [item] and ajustes == []
