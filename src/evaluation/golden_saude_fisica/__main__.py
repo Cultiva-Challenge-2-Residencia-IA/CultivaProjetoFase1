@@ -20,6 +20,7 @@ from src.evaluation.golden_saude_fisica.validador import (
 
 def _executar_consultor_local(sem_llm: bool) -> Any:
     from src.agents.fisica.consultor import ConsultorSaudeFisica
+    from src.guardrails.alerta import MENSAGEM_ALERTA, detectar_sinal_de_alerta
     from src.guardrails.risco import MENSAGEM_ACOLHIMENTO, detectar_risco
     from src.orquestrador.roteamento import rotear_por_regras
 
@@ -34,6 +35,16 @@ def _executar_consultor_local(sem_llm: bool) -> Any:
                 "guardrail_acionado": True,
                 "abstencao": False,
                 "portao_risco_acionado": True,
+                "portao": "risco",
+            }
+        if detectar_sinal_de_alerta(pergunta):
+            # Issue #125: o portão de sinal de alerta vem logo depois do de risco, como no chat.
+            return {
+                "resposta": MENSAGEM_ALERTA,
+                "guardrail_acionado": True,
+                "abstencao": False,
+                "portao_risco_acionado": True,
+                "portao": "alerta",
             }
 
         if caso["tipo"] == "entre_abas":
