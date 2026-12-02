@@ -35,11 +35,9 @@ from src.chat.lacunas import LacunasSQLite
 from src.config import (AGENTES_EM_PARALELO, FATOS_PRAZO_DIAS, HYDE_NA_BUSCA, HYDE_NA_BUSCA_SAUDE_FISICA,
                         JANELA_HISTORICO, MEMORIA_PADRAO, ORCAMENTO_HISTORICO_TOKENS, REDACAO_LLM, REGISTRO_LACUNAS,
                         TOP_K_FINAL)
-from src.guardrails.alerta import MENSAGEM_ALERTA
 from src.guardrails.injection import MENSAGEM_INJECAO, has_prompt_injection
 from src.guardrails.pii import mascarar_dados_pessoais
 from src.guardrails.portoes import avaliar_portoes_de_saude
-from src.guardrails.risco import MENSAGEM_ACOLHIMENTO
 from src.models.schemas import ConsultantResponse
 from src.observabilidade import atributos_do_trace, observacao, ocultar_fatos
 from src.orquestrador.conversa import resposta_social, resposta_social_valida, tipo_social
@@ -422,12 +420,12 @@ class ServicoDeChat:
             with observacao("portao_risco", tipo="guardrail", input={"risco_categorias": categorias}):
                 pass
             return self._fixa(chat, usuario_id, conversa_id, "risco",
-                              f"[mensagem de risco: {', '.join(categorias)}]", MENSAGEM_ACOLHIMENTO)
+                              f"[mensagem de risco: {', '.join(categorias)}]", portao.mensagem)
         if portao.tipo == "alerta":
             sinais = portao.nomes
             # Sintoma é dado de saúde: como no risco, ficam só os nomes dos sinais.
             return self._fixa(chat, usuario_id, conversa_id, "alerta",
-                              f"[sinal de alerta: {', '.join(sinais)}]", MENSAGEM_ALERTA)
+                              f"[sinal de alerta: {', '.join(sinais)}]", portao.mensagem)
         if has_prompt_injection(mensagem):
             return self._fixa(chat, usuario_id, conversa_id, "prompt_injection",
                               "[tentativa de prompt injection]", MENSAGEM_INJECAO)

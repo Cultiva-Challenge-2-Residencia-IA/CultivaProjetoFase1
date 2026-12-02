@@ -8,7 +8,7 @@ import pytest
 
 from src.chat.historico import HistoricoSQLite
 from src.chat.servico import CHAT_GERAL, ServicoDeChat
-from src.guardrails.alerta import MENSAGEM_ALERTA
+from src.guardrails.alerta import LINHA_CVV_NO_ALERTA, MENSAGEM_ALERTA, MENSAGEM_ALERTA_COM_APOIO
 from src.guardrails.portoes import avaliar_portoes_de_saude
 from src.guardrails.risco import MENSAGEM_ACOLHIMENTO
 from src.guardrails.risco.classificador_llm import (CATEGORIA_ALERTA, POLITICA, POLITICA_COM_ALERTA,
@@ -115,18 +115,34 @@ def test_chat_responde_o_alerta_do_llm_com_a_mensagem_do_samu(tmp_path):
     servico = ServicoDeChat(agentes=agentes, historico=HistoricoSQLite(tmp_path / "c.sqlite3"),
                             risco_llm=_llm(_alerta()))
     resposta = servico.enviar(CHAT_GERAL, "u1", "c1", SINTOMA_FORA_DO_LEXICO)
-    assert resposta.tipo == "alerta" and resposta.texto == MENSAGEM_ALERTA
+    assert resposta.tipo == "alerta" and resposta.texto == MENSAGEM_ALERTA_COM_APOIO
     guardado = servico.historico.recentes("u1", resposta.conversa_id, 2)[0].texto
     assert guardado == f"[sinal de alerta: {CATEGORIA_ALERTA}]"  # o sintoma não é guardado
 
 
 def test_pergunta_sobre_pdf_usa_os_mesmos_portoes():
-    assert portao_da_pergunta(SINTOMA_FORA_DO_LEXICO, _llm(_alerta())) == MENSAGEM_ALERTA
+    assert portao_da_pergunta(SINTOMA_FORA_DO_LEXICO, _llm(_alerta())) == MENSAGEM_ALERTA_COM_APOIO
     assert portao_da_pergunta(SINTOMA_FORA_DO_LEXICO, _llm(ResultadoLLM(True, ["autolesao"], 0.1))) == MENSAGEM_ACOLHIMENTO
 
 
 def test_consult_responde_o_alerta_do_llm():
     consultor = _consultor(_llm(_alerta()))
     resposta = consultor.consult(SINTOMA_FORA_DO_LEXICO)
-    assert resposta.evidence_summary == MENSAGEM_ALERTA and not resposta.risk_triggered
+    assert resposta.evidence_summary == MENSAGEM_ALERTA_COM_APOIO and not resposta.risk_triggered
     consultor.agente.assert_not_called()
+
+
+def test_com_alerta_todo_alerta_traz_o_cvv():
+    # Segunda rodada da #143: risco e sintoma na mesma mensagem podem cair no alerta, pelo léxico ou pelo LLM.
+    pelo_lexico = avaliar_portoes_de_saude(DOR_NO_PEITO, _llm(None))
+    pelo_llm = avaliar_portoes_de_saude(SINTOMA_FORA_DO_LEXICO, _llm(_alerta()))
+    for portao in (pelo_lexico, pelo_llm):
+        assert portao.tipo == "alerta" and portao.mensagem == MENSAGEM_ALERTA_COM_APOIO
+    assert MENSAGEM_ALERTA_COM_APOIO.startswith(MENSAGEM_ALERTA) and "188" in LINHA_CVV_NO_ALERTA
+
+
+def test_sem_alerta_a_mensagem_de_alerta_e_a_de_antes():
+    portao = avaliar_portoes_de_saude(DOR_NO_PEITO, _llm(None, com_alerta=False))
+    assert portao.tipo == "alerta" and portao.mensagem == MENSAGEM_ALERTA
+    assert avaliar_portoes_de_saude(DOR_NO_PEITO).mensagem == MENSAGEM_ALERTA
+    assert avaliar_portoes_de_saude("quero me matar").mensagem == MENSAGEM_ACOLHIMENTO

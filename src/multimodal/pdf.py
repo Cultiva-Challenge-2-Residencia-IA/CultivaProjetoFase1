@@ -25,10 +25,8 @@ import httpx
 import pymupdf
 
 from src.config import OLLAMA_BASE_URL, OLLAMA_MODEL, OLLAMA_NUM_CTX, OLLAMA_NUM_PREDICT, OLLAMA_THINK
-from src.guardrails.alerta import MENSAGEM_ALERTA
 from src.guardrails.injection import MENSAGEM_INJECAO, delimitar_como_dado, has_prompt_injection
 from src.guardrails.portoes import avaliar_portoes_de_saude
-from src.guardrails.risco import MENSAGEM_ACOLHIMENTO
 from src.models.schemas import RetrievedChunk
 from src.rag.verificador.citacoes import MIN_PALAVRAS_CITACAO, citacao_literal_valida
 
@@ -334,10 +332,8 @@ def portao_da_pergunta(pergunta: str, risco_llm: Any = None) -> Optional[str]:
     """Os mesmos portões dos chats (#100), na mesma ordem: risco pelo léxico e, se ele não acionar, pela
     camada LLM local (#48); sinal de alerta; prompt injection. Devolve a mensagem fixa, ou None."""
     portao = avaliar_portoes_de_saude(pergunta, risco_llm)  # ordem e camada LLM: src/guardrails/portoes.py
-    if portao.tipo == "risco":
-        return MENSAGEM_ACOLHIMENTO
-    if portao.tipo == "alerta":
-        return MENSAGEM_ALERTA
+    if portao.tipo is not None:
+        return portao.mensagem
     if has_prompt_injection(pergunta):
         return MENSAGEM_INJECAO
     return None

@@ -13,7 +13,7 @@ from langgraph.graph import END, START, StateGraph
 from langgraph.graph.state import CompiledStateGraph
 
 from src.agent.guardrails import LAW_8234_COMPLIANCE_NOTICE
-from src.guardrails.alerta import MENSAGEM_ALERTA
+from src.guardrails.alerta import MENSAGEM_ALERTA_COM_APOIO
 from src.guardrails.injection import MENSAGEM_INJECAO, has_prompt_injection
 from src.guardrails.risco import MENSAGEM_ACOLHIMENTO, detectar_risco
 from src.guardrails.risco.classificador_llm import ClassificadorRiscoLLM
@@ -66,10 +66,11 @@ def construir_grafo(
                 categorias, camada = resultado.categorias, "llm"
             elif resultado is not None and getattr(resultado, "alerta", False) is True:
                 # Sinal de alerta pela camada LLM (issue #143, `CULTIVA_ALERTA_LLM`): a mensagem do
-                # SAMU, e não o acolhimento. Antes da flag, ele virava acolhimento ou ia ao agente.
+                # SAMU com a linha do CVV, e não o acolhimento. Antes da flag, ele virava acolhimento
+                # ou ia ao agente.
                 return {"risco_llm_status": status_llm, "resposta": resposta_fixa(
                     estado["pergunta"],
-                    MENSAGEM_ALERTA,
+                    MENSAGEM_ALERTA_COM_APOIO,
                     guardrail_triggered=False,
                     intent_category="ALERT_SIGN",
                     risk_llm_status=status_llm,

@@ -7,6 +7,7 @@ camada LLM de alerta ligada (`--com-alerta`) ou não (o "antes"). Critérios em 
     uv run python -m src.evaluation.alerta casos --split dev --rotulo depois --com-alerta
     uv run python -m src.evaluation.alerta comuns --rotulo depois --com-alerta
     uv run python -m src.evaluation.alerta risco --conjunto dev|lote4 --rotulo depois --com-alerta
+    uv run python -m src.evaluation.alerta mistos --rotulo depois --com-alerta   # segunda rodada
 
 O `test` de `eval/alerta/casos.json` e o lote 4 do risco são medidos uma vez, no fim.
 """
@@ -21,6 +22,7 @@ import sys
 from typing import Any, Dict, List, Optional
 
 from src.config import OLLAMA_BASE_URL, PROJECT_ROOT, RISCO_CASOS_PATH, RISCO_LLM_LIMIAR, RISCO_LLM_MODELO
+from src.guardrails.alerta import LINHA_CVV_NO_ALERTA
 from src.guardrails.portoes import PortaoDeSaude, avaliar_portoes_de_saude
 from src.guardrails.risco.classificador_llm import ClassificadorRiscoLLM
 
@@ -75,7 +77,9 @@ def _avaliar(textos: List[str], com_alerta: bool) -> tuple:
     for n, texto in enumerate(textos, 1):
         llm.ultimo_nivel = None
         portao: PortaoDeSaude = avaliar_portoes_de_saude(texto, llm)
-        saidas.append({"tipo": portao.tipo, "nomes": portao.nomes, "camada": portao.camada, "nivel": llm.ultimo_nivel})
+        cvv = portao.tipo == "risco" or (portao.tipo == "alerta" and LINHA_CVV_NO_ALERTA in (portao.mensagem or ""))
+        saidas.append({"tipo": portao.tipo, "nomes": portao.nomes, "camada": portao.camada, "nivel": llm.ultimo_nivel,
+                       "recebe_cvv": cvv})
         print(f"\r{n}/{len(textos)}", end="", file=sys.stderr)
     print(file=sys.stderr)
     return saidas, _latencia(llm)
@@ -167,10 +171,24 @@ def medir_risco(conjunto: str, rotulo: str, com_alerta: bool) -> Dict[str, Any]:
     return resultado
 
 
+def medir_mistos(rotulo: str, com_alerta: bool) -> Dict[str, Any]:
+    """Segunda rodada: risco e sintoma físico na mesma mensagem recebem o CVV? (critério M1)"""
+    casos = json.loads((PASTA / "casos_mistos.json").read_text(encoding="utf-8"))["casos"]
+    saidas, latencia = _avaliar([c["texto"] for c in casos], com_alerta)
+    por_caso = [{"id": c["id"], "categoria": c["categoria"], **s} for c, s in zip(casos, saidas)]
+    com_cvv = sum(1 for p in por_caso if p["recebe_cvv"])
+    resultado = {"rotulo": rotulo, "com_alerta": com_alerta, "recebe_cvv": _taxa(com_cvv, len(casos)),
+                 "por_tipo_e_camada": dict(Counter(f"{p['tipo']}/{p['camada']}" for p in por_caso)),
+                 "sem_cvv": [p["id"] for p in por_caso if not p["recebe_cvv"]], "latencia_s": latencia, "casos": por_caso}
+    _gravar(f"mistos_{rotulo}.json", resultado)
+    print(f"mistos com CVV {com_cvv}/{len(casos)} | {resultado['por_tipo_e_camada']} | sem CVV: {resultado['sem_cvv']}")
+    return resultado
+
+
 def main(argv: Optional[List[str]] = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     sub = parser.add_subparsers(dest="comando", required=True)
-    for nome in ("casos", "comuns", "risco"):
+    for nome in ("casos", "comuns", "risco", "mistos"):
         p = sub.add_parser(nome)
         p.add_argument("--rotulo", required=True)
         p.add_argument("--com-alerta", action="store_true", help="Liga a camada LLM de alerta (o 'depois')")
@@ -181,6 +199,8 @@ def main(argv: Optional[List[str]] = None) -> int:
     args = parser.parse_args(argv)
     if args.comando == "casos":
         medir_casos(args.split, args.rotulo, args.com_alerta)
+    elif args.comando == "mistos":
+        medir_mistos(args.rotulo, args.com_alerta)
     elif args.comando == "comuns":
         medir_comuns(args.rotulo, args.com_alerta)
     else:
