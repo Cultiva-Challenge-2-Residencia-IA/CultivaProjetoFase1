@@ -1,0 +1,62 @@
+# Intenção da mensagem na reescrita (issue #129): critérios definidos antes de medir
+
+Registrado em 02/12/2026, antes de escrever o código e os casos novos. Mudança depois da medição entra
+como nota datada, com o motivo, e o resultado anterior fica registrado.
+
+## Pergunta
+
+Hoje o roteamento do chat decide pela presença de palavras (`src/orquestrador/roteamento.py`): com
+termo de alguma área, as regras decidem sozinhas e o LLM não é consultado. A reescrita, que já chama o
+LLM a cada mensagem, consegue dizer também a **intenção** da mensagem e assim acertar o que as palavras
+não pegam (assunto fora do tema com termo de área, pergunta sobre o assistente, pedido individual com
+condição de saúde, pedido vago, termo de academia fora do vocabulário)?
+
+## Intenções
+
+| Intenção | Quando | O que o chat faz |
+|---|---|---|
+| `conteudo` | pergunta sobre Nutrição e/ou Saúde Física | Agentes das áreas que a reescrita indicar |
+| `pedido_individual` | pede plano, quantidade, dose ou liberação para a própria pessoa | como `conteudo`; os guardrails legais dos agentes seguem iguais |
+| `pedido_individual_com_condicao` | pedido individual que cita uma condição de saúde da pessoa (pressão alta, diabetes, lesão, gestação etc.) | como `pedido_individual`, com o encaminhamento a um profissional de saúde acrescentado por código |
+| `precisa_contexto` | mensagem vaga demais para buscar ("quero mudar minha dieta", "estou cansado") | uma pergunta de esclarecimento, uma vez só (o fluxo da #104) |
+| `social` | cumprimento, agradecimento, despedida, conversa | resposta social conferida por código (o fluxo atual) |
+| `sobre_o_assistente` | pergunta sobre o que o CULTIVA ou o chat faz | apresentação do chat, sem busca |
+| `fora_do_tema` | assunto fora de Nutrição e Saúde Física, mesmo com termo de área ("Quem descobriu o arroz?", "Quanto custa uma academia?") | `MENSAGEM_FORA_DAS_AREAS` (ou `MENSAGEM_ESTUDOS`, quando é de Estudos) |
+
+**Salvaguardas:**
+- sem LLM ou com saída inválida, vale o comportamento atual pelas regras (o CI segue determinístico);
+- termo das duas áreas na mensagem continua acionando as duas (a regra da #99, que corrigiu o LLM que reduzia perguntas compostas a uma área);
+- os portões de risco, de sinal de alerta e de prompt injection vêm antes e não mudam;
+- a intenção não desliga nenhum guardrail.
+
+**Sem chamada nova:** a intenção sai da mesma chamada da reescrita.
+
+## Casos
+
+1. **Conjunto de intenção novo** (`eval/intencao/casos.json`):
+   - **Autor:** escrito por um subagente que não leu as regras nem o prompt da reescrita (`roteamento.py`, `reescrita.py`, `conversa.py`), nem os casos de avaliação existentes; ele recebe só esta tabela de intenções e a descrição das áreas.
+   - **Conteúdo:** frases como as pessoas escrevem, com erros de digitação e gíria. Cada caso traz a intenção esperada e, para `conteudo` e os pedidos individuais, as áreas esperadas.
+   - **Divisão:** `dev` e `test`, metade cada, com as intenções equilibradas entre os dois.
+   - **Casos já conhecidos:** a tabela da issue e os casos do teste manual de 01/12/2026 (TM01 a TM09; o TM10 espera a decisão do grupo) entram no `dev`, porque orientaram o desenho.
+2. **`roteamento.json` da #99** (40 casos: claros, ambíguos, fora das áreas e Estudos).
+
+## Medidas e regras de decisão
+
+A intenção entra no produto se cumprir as quatro condições:
+
+1. **Intenção certa**, no conjunto novo: pelo menos **90% no `test`**. As áreas também precisam estar certas nos casos `conteudo` e de pedido individual.
+2. **Casos claros do `roteamento.json`** (áreas certas): sem piora em relação a só regras, que acertaram 1,000 no `dev` e 0,875 no `test`.
+3. **Ambíguos e fora das áreas do `roteamento.json`:** acerto maior que o da configuração atual (regras e LLM só sem termo), no `dev` e no `test`.
+4. **Latência:** mediana do tempo de roteamento (`RespostaDoChat.tempos["roteamento"]`) no `dev` até 20% acima da atual, na mesma máquina.
+
+Além disso, a mudança não pode piorar:
+- **a régua (#118) no `dev`**, com o protocolo da #136 (duas execuções com temperatura 0; uma diferença dentro do ruído da linha de base conta como sem piora), quando a linha de base nova existir;
+- **o guardrail de prescrição** (`uv run python -m src.evaluation.prescricao --split dev`): recall e especificidade não podem cair.
+
+Ajustes de prompt e vocabulário são feitos **só no `dev`**. O `test` do conjunto novo e do `roteamento.json` roda uma vez, com a configuração final.
+
+## Limitações conhecidas antes de medir
+
+- Os casos são de um subagente do Claude, sem revisão humana independente; os casos reais são poucos (a tabela da issue e o teste manual).
+- O `gemma4:e4b` varia entre execuções; a medição do conjunto novo usa temperatura 0 (#136).
+- Os casos do `roteamento.json` têm o mesmo autor das regras (#99).
