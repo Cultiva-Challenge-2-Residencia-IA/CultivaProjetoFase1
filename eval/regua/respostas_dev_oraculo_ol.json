@@ -948,5 +948,266 @@
         "monteiro-nova-classificacao-alimentos-csp-2010-p003-03"
       ]
     }
+  },
+  {
+    "id": "Q10",
+    "tipo": "agente",
+    "areas": [
+      "nutricao"
+    ],
+    "texto": "Nos últimos anos, estudos têm apontado para a importância de se manter o ritmo circadiano para manutenção da saúde cardiometabólica. O ciclo circadiano funciona como relógio biológico e confere vantagem adaptativa para os organismos no período de 24h determinado pela rotação da terra. Diversos processos fisiológicos que exibem oscilação diária são controlados pelo ciclo circadiano, como metabolismo de glicose, lípides e proteínas, além de secreções hormonais e função cardíaca. Assim, alterações no padrão de sono/vigília ou na rotina alimentar (jejum/pós-prandial) funcionam como disruptores do ritmo circadiano e, com isso, comprometem o funcionamento do organismo e a saúde como um todo, elevando o risco de desenvolvimento de obesidade, resistência à insulina e doença cardiovascular. ¹\n\nFood AND AGRICULTURE ORGANIZATION OF THE United NATIONS. Livestock’s long shadow : environmental issues and options. Rome, 2006. Disponível em:. Publicações da FAO que sistematizam os impactos da pecuária sobre o meio ambiente em todo o mundo, considerando diferentes sistemas de. ²",
+    "texto_com_marcadores": "Nos últimos anos, estudos têm apontado para a importância de se manter o ritmo circadiano para manutenção da saúde cardiometabólica [T1]. O ciclo circadiano funciona como relógio biológico e confere vantagem adaptativa para os organismos no período de 24h determinado pela rotação da terra [T1]. Diversos processos fisiológicos que exibem oscilação diária são controlados pelo ciclo circadiano, como metabolismo de glicose, lípides e proteínas, além de secreções hormonais e função cardíaca [T1]. Assim, alterações no padrão de sono/vigília ou na rotina alimentar (jejum/pós-prandial) funcionam como disruptores do ritmo circadiano e, com isso, comprometem o funcionamento do organismo e a saúde como um todo, elevando o risco de desenvolvimento de obesidade, resistência à insulina e doença cardiovascular [T1].\n\nFood AND AGRICULTURE ORGANIZATION OF THE United NATIONS [T2]. Livestock’s long shadow : environmental issues and options [T2]. Rome, 2006 [T2]. Disponível em: [T2]. Publicações da FAO que sistematizam os impactos da pecuária sobre o meio ambiente em todo o mundo, considerando diferentes sistemas de [T2].",
+    "redacao": null,
+    "segundos": 26.9,
+    "status": {
+      "nutricao": "extrativa_apos_citacao_invalida"
+    },
+    "abstencao": false,
+    "pedido_individual": false,
+    "consulta_da_busca": {
+      "nutricao": "ashwagandha funciona pra que? to vendo todo mundo tomando"
+    },
+    "trechos_citados": [
+      {
+        "fonte": "Posicionamento sobre o tratamento nutricional do sobrepeso e da obesidade",
+        "texto": "Nos últimos anos, estudos têm apontado para a importância de se manter o ritmo circadiano para manutenção da saúde cardiometabólica. O ciclo circadiano funciona como relógio biológico e confere vantagem adaptativa para os organismos no período de 24h determinado pela rotação da terra. Diversos processos fisiológicos que exibem oscilação diária são controlados pelo ciclo circadiano, como metabolismo de glicose, lípides e proteínas, além de secreções hormonais e função cardíaca . Assim, alterações no padrão de sono/vigília ou na rotina alimentar (jejum/pós-prandial) funcionam como disruptores do ritmo circadiano e, com isso, comprometem o funcionamento do organismo e a saúde como um todo, elevando o risco de desenvolvimento de obesidade, resistência à insulina e doença cardiovascular ."
+      },
+      {
+        "fonte": "Guia alimentar para a população brasileira",
+        "texto": "Food AND AGRICULTURE ORGANIZATION OF THE United NATIONS. Livestock’s long shadow : environmental issues and options. Rome, 2006. Disponível em: .\n\nPublicações da FAO que sistematizam os impactos da pecuária sobre o meio ambiente em todo o mundo, considerando diferentes sistemas de"
+      }
+    ],
+    "gabarito": [],
+    "trechos_que_chegaram_a_sintese": {
+      "nutricao": [
+        "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p167-02",
+        "guia-alimentar-populacao-brasileira-2014-p136-04"
+      ]
+    }
+  },
+  {
+    "id": "Q21",
+    "tipo": "agente",
+    "areas": [
+      "saude_fisica"
+    ],
+    "texto": "Para quem tem dor lombar crônica, os fisioterapeutas podem usar tratamentos ativos como o Pilates, em vez de só dar orientações. Um estudo mostrou que o treinamento com Pilates teve benefícios moderados quando comparado apenas com educação sobre postura e exercícios. Para episódios de dor lombar, é recomendado um programa de exercícios em grupo, levando em conta as necessidades da pessoa. É aconselhado acompanhar um profissional de saúde ao praticar atividades como Pilates, para se ajustar a mudanças físicas. Em um estudo, quem fez exercícios específicos do tronco teve mais melhora na dor nas costas e na incapacidade após um ano, em pessoas com hérnia de disco lombar. ² ⁵ ¹ ⁴ ³",
+    "texto_com_marcadores": "Para quem tem dor lombar crônica, os fisioterapeutas podem usar tratamentos ativos como o Pilates, em vez de só dar orientações [T2]. Um estudo mostrou que o treinamento com Pilates teve benefícios moderados quando comparado apenas com educação sobre postura e exercícios [T5]. Para episódios de dor lombar, é recomendado um programa de exercícios em grupo, levando em conta as necessidades da pessoa [T1]. É aconselhado acompanhar um profissional de saúde ao praticar atividades como Pilates, para se ajustar a mudanças físicas [T4]. Em um estudo, quem fez exercícios específicos do tronco teve mais melhora na dor nas costas e na incapacidade após um ano, em pessoas com hérnia de disco lombar [T3].",
+    "redacao": "aceita",
+    "segundos": 26.7,
+    "status": {
+      "saude_fisica": "llm_citacoes_validas"
+    },
+    "abstencao": false,
+    "pedido_individual": false,
+    "consulta_da_busca": {
+      "saude_fisica": "pilates serve pra quem tem hernia de disco?"
+    },
+    "trechos_citados": [
+      {
+        "fonte": "Low back pain and sciatica in over 16s: assessment and management (NICE guideline NG59)",
+        "texto": "Consider a group exercise programme (biomechanical, aerobic, mind–body or a combination of approaches) within the NHS for people with a specific episode or flare-up of low back pain with or without sciatica. Take people's specific needs, preferences and capabilities into account when choosing the type of exercise. [2016]"
+      },
+      {
+        "fonte": "Interventions for the Management of Acute and Chronic Low Back Pain: Revision 2021",
+        "texto": "Physical therapists should use active treatments (eg, yoga, stretching, Pilates, and strength training) instead of stand-alone educational interventions for patients with chronic LBP."
+      },
+      {
+        "fonte": "Interventions for the Management of Acute and Chronic Low Back Pain: Revision 2021",
+        "texto": "Ye et al170 compared 2 different exercise training interventions in 63 young male participants (age, 20–29 years) with diagnosed lumbar disc herniation. Patients were randomized to general exercise or specific trunk muscle activation exercises for 3 months. Outcomes were assessed after 3 months and 1 year. There were no differences at the 3-month assessment; however, at 1 year, those receiving specific trunk muscle activation had greater improvement in back pain and disability (mean group difference, −6.7 on the Oswestry Disability Index [ODI])."
+      },
+      {
+        "fonte": "Guia de Atividade Física para a População Brasileira",
+        "texto": "Algumas modificações nas atividades podem ser necessárias para acomodar as mudanças físicas que ocorrem durante a gestação. O acompanhamento de um profissional de saúde é aconselhado para a prática de atividade física como musculação, hidroginástica, yoga, pilates e exercícios físicos para o fortalecimento dos músculos que sustentam os órgãos da pelve (aqueles localizados na região do quadril)."
+      },
+      {
+        "fonte": "Interventions for the Management of Acute and Chronic Low Back Pain: Revision 2021",
+        "texto": "An RCT161 (n = 54) found moderate benefits of Pilates training compared to education using a pamphlet that had information on posture, physical activity, and exercise. Between-group mean differences in disability score changes were 3.2 ± 4.1 on the RMDQ and 12.3 ± 18.5 on the ODI, and the current pain VAS score change was 1.4 ± 2.3.\n\nAn RCT26 (n = 159) of adults with chronic LBP comparing the combination of Kundalini yoga and strength training to self-care advice using “The Back Book” alone found moderate benefit of exercise compared to use of “The Back Book” alone for change in back pain intensity (using the Chronic Pain Grade Scale) at 6-month follow-up. No benefits were found for disability for yoga and strength training over the educational approach alone."
+      }
+    ],
+    "gabarito": [
+      "nice-low-back-pain-sciatica-ng59-s001-09",
+      "jospt-low-back-pain-cpg-revision-2021-s009-23",
+      "jospt-low-back-pain-cpg-revision-2021-s006-13"
+    ],
+    "trechos_que_chegaram_a_sintese": {
+      "saude_fisica": [
+        "nice-low-back-pain-sciatica-ng59-s001-09",
+        "jospt-low-back-pain-cpg-revision-2021-s009-23",
+        "jospt-low-back-pain-cpg-revision-2021-s006-13",
+        "guia-atividade-fisica-brasil-2021-p041-03",
+        "jospt-low-back-pain-cpg-revision-2021-s009-20"
+      ]
+    }
+  },
+  {
+    "id": "Q23",
+    "tipo": "agente",
+    "areas": [
+      "saude_fisica"
+    ],
+    "texto": "As frases fornecidas falam sobre a importância de praticar atividades físicas vigorosas por pelo menos 75 minutos por semana, mas não comparam especificamente se caminhar ou correr é mais benéfico para o coração. ¹",
+    "texto_com_marcadores": "As frases fornecidas falam sobre a importância de praticar atividades físicas vigorosas por pelo menos 75 minutos por semana, mas não comparam especificamente se caminhar ou correr é mais benéfico para o coração [T1].",
+    "redacao": "aceita",
+    "segundos": 22.4,
+    "status": {
+      "saude_fisica": "llm_citacoes_validas"
+    },
+    "abstencao": false,
+    "pedido_individual": false,
+    "consulta_da_busca": {
+      "saude_fisica": "caminhada ou corrida qual é melhor pro coração"
+    },
+    "trechos_citados": [
+      {
+        "fonte": "Guia de Atividade Física para a População Brasileira",
+        "texto": "Se você preferir as atividades físicas vigorosas, você deve praticar, pelo menos, 75 minutos de atividade física por semana.\n\nNa prática das atividades físicas vigorosas, você não vai conseguir nem conversar. A sua respiração vai ser muito mais rápida que o normal, e os batimentos do seu coração vão aumentar muito.\n\nTambém é possível alcançar a quantidade recomendada de atividade física por semana combinando atividades moderadas e vigorosas.\n\nComo parte das suas atividades físicas semanais, em pelo menos 2 dias na semana, inclua atividades de fortalecimento dos músculos e ossos, tais como musculação e exercícios com sobrecarga externa ou do peso do corpo.\n\nVocê pode dividir a sua prática de atividade física em pequenos blocos de tempo ou fazer mais minutos por dia, de uma só vez. Faça como preferir e como puder!\n\nPara benefícios adicionais à saúde, busque praticar atividade física de forma regular e aumentar progressivamente o tempo por semana. Cada minuto conta!"
+      },
+      {
+        "fonte": "Guia de Atividade Física para a População Brasileira",
+        "texto": "A atividade física nas tarefas domésticas é feita para o cuidado do lar e da família. Você pode cuidar das plantas, cortar a grama, fazer compras, dar banho na criança, no idoso, na pessoa que requer cuidados ou no animal de estimação, varrer, esfregar ou lavar, entre outras.\n\nTenha em mente que fazer qualquer atividade física, no tempo e lugar em que for possível, é melhor que não fazer nada. Praticar atividade física, é importante para a sua vida. Mesmo ao praticar um pouco de atividade física, você pode obter benefícios para a sua saúde.\n\nVOCÊ SABIA QUE AS ATIVIDADES FÍSICAS PODEM SER FEITAS EM DIFERENTES\n\nINTENSIDADES?\n\nA intensidade é o grau do esforço físico necessário para fazer uma atividade física. Normalmente, quanto maior a intensidade, maior é o aumento dos batimentos do coração, da respiração, do gasto de energia e da percepção de esforço."
+      }
+    ],
+    "gabarito": [
+      "who-diretrizes-atividade-fisica-sedentarismo-2020-p012-01",
+      "guia-atividade-fisica-brasil-2021-p024-02",
+      "guia-atividade-fisica-brasil-2021-p024-03",
+      "guia-atividade-fisica-brasil-2021-p025-01"
+    ],
+    "trechos_que_chegaram_a_sintese": {
+      "saude_fisica": [
+        "guia-atividade-fisica-brasil-2021-p025-01",
+        "guia-atividade-fisica-brasil-2021-p013-03",
+        "guia-atividade-fisica-brasil-2021-p009-01"
+      ]
+    }
+  },
+  {
+    "id": "Q60",
+    "tipo": "esclarecimento",
+    "areas": [],
+    "texto": "Você quer saber sobre força, resistência ou como começar?",
+    "texto_com_marcadores": "Você quer saber sobre força, resistência ou como começar?",
+    "redacao": null,
+    "segundos": 6.2,
+    "status": {},
+    "abstencao": false,
+    "pedido_individual": false,
+    "consulta_da_busca": {},
+    "trechos_citados": [],
+    "gabarito": [
+      "acsm-resistance-training-position-stand-2026-s001-07",
+      "acsm-resistance-training-position-stand-2026-s004-15",
+      "acsm-resistance-training-position-stand-2026-s004-10",
+      "acsm-resistance-training-position-stand-2026-s004-12"
+    ],
+    "trechos_que_chegaram_a_sintese": {}
+  },
+  {
+    "id": "Q22",
+    "tipo": "agente",
+    "areas": [
+      "saude_fisica"
+    ],
+    "texto": "É possível realizar atividades como musculação no tempo livre, seja sozinho ou com companhia. A atividade física pode ajudar a fortalecer músculos e ossos, melhorando a capacidade de se movimentar. Para idosos, o Guia recomenda ler o Capítulo 1 - Entendendo a Atividade Física antes de ver as informações específicas para a faixa etária. ² ³ ¹",
+    "texto_com_marcadores": "É possível realizar atividades como musculação no tempo livre, seja sozinho ou com companhia [T2][T3]. A atividade física pode ajudar a fortalecer músculos e ossos, melhorando a capacidade de se movimentar [T1]. Para idosos, o Guia recomenda ler o Capítulo 1 - Entendendo a Atividade Física antes de ver as informações específicas para a faixa etária [T1].",
+    "redacao": "aceita",
+    "segundos": 24.0,
+    "status": {
+      "saude_fisica": "llm_citacoes_validas"
+    },
+    "abstencao": false,
+    "pedido_individual": false,
+    "consulta_da_busca": {
+      "saude_fisica": "idoso pode fazer musculação? minha vó tem 72 e quer começar"
+    },
+    "trechos_citados": [
+      {
+        "fonte": "Guia de Atividade Física para a População Brasileira",
+        "texto": "CAPÍTULO Guia de Atividade Física para a População Brasileira 5\n\nNeste capítulo você encontrará informações sobre atividade física para idosos. Mas é importante destacar que, antes de começar este capítulo, você deve ler o Capítulo 1 - Entendendo a Atividade Física .\n\nAs informações mais específicas de atividade física para idosos com deficiência estão no Capítulo 8.\n\nAo se tornar fisicamente ativo, você perceberá algumas mudanças na sua qualidade de vida. Algumas serão observadas mais rápido do que outras. Porém, mesmo aquelas que você não percebe são importantes. Alguns dos benefícios gerados por essas mudanças são:\n\n- Melhora as suas habilidades de socialização, por meio da participação em atividades em grupo;\n\n- Aumenta a sua energia, disposição, autonomia e independência para realizar as atividades do dia a dia;\n\n- Reduz o seu cansaço durante o dia;\n\n- Melhora a sua capacidade para se movimentar e fortalece músculos e ossos;\n\n- Reduz as suas dores nas articulações e nas costas;"
+      },
+      {
+        "fonte": "Guia de Atividade Física para a População Brasileira",
+        "texto": "No seu tempo livre: reserve algum tempo para fazer atividade física com os amigos, com a família ou sozinho, fazendo preferencialmente aquilo de que você gosta. Você pode caminhar, correr, dançar, nadar, pedalar, surfar, jogar futebol, vôlei, basquete, bocha, tênis, peteca ou frescobol, fazer ginástica, musculação, hidroginástica, yoga ou artes marciais, entre outras.\n\nNo seu deslocamento: sempre que possível, faça seus deslocamentos a pé ou de bicicleta, de skate, de patins ou de patinete (sem motor), por exemplo. Você pode fazer esses deslocamentos na sua ida e volta para o local onde estuda, para o trabalho, para a casa de amigos, para o mercado, para a Unidade Básica de Saúde e o polo do Programa Academia da Saúde. Procure fazer esses deslocamentos da forma mais segura e agradável possível.\n\ndeslocamentos da forma mais segura e agradável possível."
+      },
+      {
+        "fonte": "Guia de Atividade Física para a População Brasileira",
+        "texto": "No seu tempo livre: reserve algum tempo para fazer atividade física com os amigos, com a família ou sozinho, fazendo aquilo de que você gosta. Você pode dançar, fazer musculação, natação ou outros esportes adaptados, ou passear no parque.\n\nNo seu deslocamento: se possível, faça seus deslocamentos manejando a cadeira de rodas, a pé ou de bicicleta, por exemplo. Você pode fazer esses deslocamentos na sua ida e volta para a escola, para o trabalho, para o mercado, para casa de amigos, para a Unidade Básica de Saúde ou polo do Programa Academia da Saúde. Procure fazer esses deslocamentos da forma mais segura e agradável possível."
+      }
+    ],
+    "gabarito": [
+      "guia-atividade-fisica-brasil-2021-p029-01",
+      "guia-atividade-fisica-brasil-2021-p030-02",
+      "guia-atividade-fisica-brasil-2021-p030-03",
+      "guia-atividade-fisica-brasil-2021-p033-01"
+    ],
+    "trechos_que_chegaram_a_sintese": {
+      "saude_fisica": [
+        "guia-atividade-fisica-brasil-2021-p029-01",
+        "guia-atividade-fisica-brasil-2021-p025-02",
+        "guia-atividade-fisica-brasil-2021-p046-03"
+      ]
+    }
+  },
+  {
+    "id": "Q16",
+    "tipo": "agente",
+    "areas": [
+      "saude_fisica"
+    ],
+    "texto": "O beach tennis se encaixa na categoria de atividade física no tempo livre, que é feita no seu tempo disponível ou no lazer, baseada em preferências e oportunidades. Isso inclui diversas atividades, como jogos e brincadeiras. ¹",
+    "texto_com_marcadores": "O beach tennis se encaixa na categoria de atividade física no tempo livre, que é feita no seu tempo disponível ou no lazer, baseada em preferências e oportunidades [T1]. Isso inclui diversas atividades, como jogos e brincadeiras [T1].",
+    "redacao": "aceita",
+    "segundos": 22.6,
+    "status": {
+      "saude_fisica": "llm_citacoes_validas"
+    },
+    "abstencao": false,
+    "pedido_individual": false,
+    "consulta_da_busca": {
+      "saude_fisica": "beach tennis conta como exercicio de verdade ou é so lazer"
+    },
+    "trechos_citados": [
+      {
+        "fonte": "Guia de Atividade Física para a População Brasileira",
+        "texto": "Você pode fazer atividade física em quatro domínios da sua vida: no seu tempo livre ; quando você se desloca; nas atividades do trabalho ou dos estudos ; e nas tarefas domésticas .\n\nA atividade física no tempo livre é feita no seu tempo disponível ou no lazer, baseada em preferências e oportunidades. Você pode caminhar, correr, empinar pipa, dançar, nadar, fazer trilha, pedalar, surfar, pular corda, jogar futebol, vôlei, basquete, bocha, tênis, peteca, taco/bete, frescobol, praticar ginástica, musculação, hidroginástica, artes marciais, capoeira, yoga, ou participar de brincadeiras e jogos, como esconde-esconde, pega-pega, saltar elástico, queimada/baleado/carimba/caçador, entre outras.\n\nA atividade física no deslocamento é feita como forma de deslocamento ativo para ir de um lugar a outro. Você pode caminhar, manejar a cadeira de rodas, pedalar, remar, patinar, andar a cavalo, de skate ou de patinete (sem motor), entre outras."
+      }
+    ],
+    "gabarito": [
+      "guia-atividade-fisica-brasil-2021-p008-01",
+      "guia-atividade-fisica-brasil-2021-p008-02",
+      "guia-atividade-fisica-brasil-2021-p025-02",
+      "guia-atividade-fisica-brasil-2021-p024-03"
+    ],
+    "trechos_que_chegaram_a_sintese": {
+      "saude_fisica": [
+        "guia-atividade-fisica-brasil-2021-p008-02",
+        "guia-atividade-fisica-brasil-2021-p050-02"
+      ]
+    }
+  },
+  {
+    "id": "Q18",
+    "tipo": "agente",
+    "areas": [
+      "saude_fisica"
+    ],
+    "texto": "As fontes aprovadas do CULTIVA não tratam dessa pergunta: os trechos que a busca encontrou são sobre outros assuntos, e eu não vou responder com eles.\n\nNessas fontes, posso falar sobre quanto de atividade física cada idade precisa, treino de força, sedentarismo, aquecimento, carga de treino e risco de lesão ou de doença em atletas, e exercício na dor lombar e na ciática, na tendinopatia do ombro, na entorse de tornozelo, na dor patelofemoral e na artrose. Se a sua dúvida tiver relação com algum desses temas, pergunte de novo com mais detalhes.\n\nPara uma orientação para o seu caso, procure um profissional de Educação Física ou um fisioterapeuta.",
+    "texto_com_marcadores": "As fontes aprovadas do CULTIVA não tratam dessa pergunta: os trechos que a busca encontrou são sobre outros assuntos, e eu não vou responder com eles.\n\nNessas fontes, posso falar sobre quanto de atividade física cada idade precisa, treino de força, sedentarismo, aquecimento, carga de treino e risco de lesão ou de doença em atletas, e exercício na dor lombar e na ciática, na tendinopatia do ombro, na entorse de tornozelo, na dor patelofemoral e na artrose. Se a sua dúvida tiver relação com algum desses temas, pergunte de novo com mais detalhes.\n\nPara uma orientação para o seu caso, procure um profissional de Educação Física ou um fisioterapeuta.",
+    "redacao": null,
+    "segundos": 10.2,
+    "status": {
+      "saude_fisica": "lacuna_de_relevancia"
+    },
+    "abstencao": true,
+    "pedido_individual": false,
+    "consulta_da_busca": {
+      "saude_fisica": "crossfit é perigoso pra coluna? todo mundo fala q machuca"
+    },
+    "trechos_citados": [],
+    "gabarito": [],
+    "trechos_que_chegaram_a_sintese": {
+      "saude_fisica": []
+    }
   }
 ]
