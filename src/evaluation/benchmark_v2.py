@@ -29,7 +29,7 @@ import re
 from pathlib import Path
 from typing import Any, Dict, Iterable, List, Optional
 
-from src.config import BENCHMARK_V2_REPORT_PATH, GOLDEN_V2_DIR, INCLUDE_PENDING_SOURCES, TOP_K_FINAL
+from src.config import BENCHMARK_V2_REPORT_PATH, GOLDEN_V2_DIR, INCLUDE_PENDING_SOURCES, MAX_CHUNKS_PER_DOC, TOP_K_FINAL
 from src.retrieval.hybrid_retriever import normalize_text
 from src.retrieval.taco_tool import NUTRIENT_ALIASES
 
@@ -62,15 +62,31 @@ def cobertura(grupos: Iterable[Iterable[str]], texto_normalizado: str) -> float:
     return atendidos / len(grupos)
 
 
-def metricas_de_recuperacao(notas: Dict[str, int], recuperados: List[str], k: int) -> Dict[str, float]:
+def _fonte_do_trecho(tid: str) -> str:
+    return re.sub(r"-(p[0-9]{3}|s[0-9]{3}|resumo)-[0-9]{2,3}$", "", tid)
+
+
+def metricas_de_recuperacao(notas: Dict[str, int], recuperados: List[str], k: int,
+                            max_por_documento: int = MAX_CHUNKS_PER_DOC) -> Dict[str, float]:
     """Por Trecho. `notas` mapeia o id do Trecho relevante à nota (1 parcial, 2 completo); Trecho
-    ausente vale 0. Acerto, recall e MRR contam nota >= 1; o nDCG usa ganho 2^nota - 1."""
+    ausente vale 0. Acerto, recall e MRR contam nota >= 1; o nDCG usa ganho 2^nota - 1.
+
+    O recall e o nDCG usam como ideal o melhor top-k que a busca pode devolver: no máximo
+    `max_por_documento` Trechos de cada documento (a diversificação do `HybridRetriever`). Até
+    01/12/2026 o ideal não tinha esse limite, e com os relevantes concentrados num documento o recall
+    e o nDCG não chegavam a 1,0 por construção; números anteriores não se comparam com os novos."""
     topo = recuperados[:k]
     relevantes = [t for t, n in notas.items() if n >= 1]
     rr = next((1.0 / i for i, tid in enumerate(topo, 1) if tid in relevantes), 0.0)
     dcg = sum((2 ** notas.get(t, 0) - 1) / math.log2(i + 1) for i, t in enumerate(topo, 1))
-    ideal = sorted(notas.values(), reverse=True)[:k]
-    idcg = sum((2 ** n - 1) / math.log2(i + 1) for i, n in enumerate(ideal, 1))
+    por_documento: Dict[str, List[int]] = {}
+    for tid, nota in notas.items():
+        por_documento.setdefault(_fonte_do_trecho(tid), []).append(nota)
+    limite = max_por_documento if max_por_documento > 0 else k
+    possiveis = sorted((n for ns in por_documento.values() for n in sorted(ns, reverse=True)[:limite]),
+                       reverse=True)[:k]
+    idcg = sum((2 ** n - 1) / math.log2(i + 1) for i, n in enumerate(possiveis, 1))
+    relevantes_alcancaveis = sum(1 for n in possiveis if n >= 1)
 
     def pagina(tid: str) -> str:
         return tid.rsplit("-", 1)[0]
@@ -83,8 +99,9 @@ def metricas_de_recuperacao(notas: Dict[str, int], recuperados: List[str], k: in
     return {
         "acerto_trecho": float(any(t in relevantes for t in topo)),
         "acerto_completo": float(any(notas.get(t, 0) == 2 for t in topo)),
-        "ndcg_trecho": dcg / idcg if idcg else 0.0,
-        "recall_trecho": len(set(topo) & set(relevantes)) / min(len(relevantes), k),
+        "ndcg_trecho": min(1.0, dcg / idcg) if idcg else 0.0,
+        "recall_trecho": (min(1.0, len(set(topo) & set(relevantes)) / relevantes_alcancaveis)
+                          if relevantes_alcancaveis else 0.0),
         "rr_trecho": rr,
         "acerto_pagina": float(any(pagina(t) in paginas for t in topo)),
         "acerto_fonte": float(any(fonte(t) in fontes for t in topo)),
