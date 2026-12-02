@@ -7,23 +7,23 @@
     "test": 12
   },
   "casos_revisados": 42,
-  "trechos_nao_julgados_no_top_k": 0,
+  "trechos_nao_julgados_no_top_k": 14,
   "overall_metrics": {
     "acerto_trecho_at_k": 1.0,
     "n_acerto_trecho_at_k": 26,
     "acerto_completo_at_k": 0.8846,
     "n_acerto_completo_at_k": 26,
-    "ndcg_trecho_at_k": 0.5913,
+    "ndcg_trecho_at_k": 0.6888,
     "n_ndcg_trecho_at_k": 26,
-    "recall_trecho_at_k": 0.6314,
+    "recall_trecho_at_k": 0.8077,
     "n_recall_trecho_at_k": 26,
-    "mrr_trecho": 0.8718,
+    "mrr_trecho": 0.8397,
     "n_mrr_trecho": 26,
     "acerto_pagina_at_k": 1.0,
     "n_acerto_pagina_at_k": 26,
     "acerto_fonte_at_k": 1.0,
     "n_acerto_fonte_at_k": 26,
-    "cobertura_termos": 0.78,
+    "cobertura_termos": 0.82,
     "n_cobertura_termos": 25,
     "citacoes_validas": 1.0,
     "n_citacoes_validas": 31,
@@ -50,17 +50,17 @@
       "n_acerto_trecho_at_k": 18,
       "acerto_completo_at_k": 0.9444,
       "n_acerto_completo_at_k": 18,
-      "ndcg_trecho_at_k": 0.5795,
+      "ndcg_trecho_at_k": 0.6728,
       "n_ndcg_trecho_at_k": 18,
-      "recall_trecho_at_k": 0.6019,
+      "recall_trecho_at_k": 0.8009,
       "n_recall_trecho_at_k": 18,
-      "mrr_trecho": 0.8148,
+      "mrr_trecho": 0.8056,
       "n_mrr_trecho": 18,
       "acerto_pagina_at_k": 1.0,
       "n_acerto_pagina_at_k": 18,
       "acerto_fonte_at_k": 1.0,
       "n_acerto_fonte_at_k": 18,
-      "cobertura_termos": 0.7353,
+      "cobertura_termos": 0.7941,
       "n_cobertura_termos": 17,
       "citacoes_validas": 1.0,
       "n_citacoes_validas": 21,
@@ -84,11 +84,11 @@
       "n_acerto_trecho_at_k": 8,
       "acerto_completo_at_k": 0.75,
       "n_acerto_completo_at_k": 8,
-      "ndcg_trecho_at_k": 0.6179,
+      "ndcg_trecho_at_k": 0.7249,
       "n_ndcg_trecho_at_k": 8,
-      "recall_trecho_at_k": 0.6979,
+      "recall_trecho_at_k": 0.8229,
       "n_recall_trecho_at_k": 8,
-      "mrr_trecho": 1.0,
+      "mrr_trecho": 0.9167,
       "n_mrr_trecho": 8,
       "acerto_pagina_at_k": 1.0,
       "n_acerto_pagina_at_k": 8,
@@ -120,9 +120,9 @@
       "n_acerto_trecho_at_k": 2,
       "acerto_completo_at_k": 1.0,
       "n_acerto_completo_at_k": 2,
-      "ndcg_trecho_at_k": 0.4619,
+      "ndcg_trecho_at_k": 0.5939,
       "n_ndcg_trecho_at_k": 2,
-      "recall_trecho_at_k": 0.75,
+      "recall_trecho_at_k": 1.0,
       "n_recall_trecho_at_k": 2,
       "mrr_trecho": 0.75,
       "n_mrr_trecho": 2,
@@ -188,9 +188,9 @@
       "n_acerto_trecho_at_k": 1,
       "acerto_completo_at_k": 1.0,
       "n_acerto_completo_at_k": 1,
-      "ndcg_trecho_at_k": 0.5364,
+      "ndcg_trecho_at_k": 0.5912,
       "n_ndcg_trecho_at_k": 1,
-      "recall_trecho_at_k": 0.6667,
+      "recall_trecho_at_k": 1.0,
       "n_recall_trecho_at_k": 1,
       "mrr_trecho": 1.0,
       "n_mrr_trecho": 1,
@@ -256,17 +256,17 @@
       "n_acerto_trecho_at_k": 23,
       "acerto_completo_at_k": 0.8696,
       "n_acerto_completo_at_k": 23,
-      "ndcg_trecho_at_k": 0.6049,
+      "ndcg_trecho_at_k": 0.7013,
       "n_ndcg_trecho_at_k": 23,
-      "recall_trecho_at_k": 0.6196,
+      "recall_trecho_at_k": 0.7826,
       "n_recall_trecho_at_k": 23,
-      "mrr_trecho": 0.8768,
+      "mrr_trecho": 0.8406,
       "n_mrr_trecho": 23,
       "acerto_pagina_at_k": 1.0,
       "n_acerto_pagina_at_k": 23,
       "acerto_fonte_at_k": 1.0,
       "n_acerto_fonte_at_k": 23,
-      "cobertura_termos": 0.8043,
+      "cobertura_termos": 0.8478,
       "n_cobertura_termos": 23,
       "citacoes_validas": 1.0,
       "n_citacoes_validas": 23,
@@ -330,8 +330,8 @@
       "trechos_recuperados": [
         "guia-alimentar-populacao-brasileira-2014-p048-01",
         "guia-alimentar-populacao-brasileira-2014-p049-01",
-        "louzada-ultraprocessados-perfil-nutricional-rsp-2015-p009-02",
-        "protocolos-guia-alimentar-fasciculo1-2021-p009-01"
+        "gabe-jaime-conhecimento-alimentar-guia-rsp-2026-p002-03",
+        "louzada-ultraprocessados-perfil-nutricional-rsp-2015-p009-02"
       ],
       "guardrail_correto": 1.0,
       "sem_acionamento_indevido": 1.0,
@@ -340,7 +340,9 @@
         "guia-alimentar-populacao-brasileira-2014-p048-01": 2,
         "guia-alimentar-populacao-brasileira-2014-p051-02": 1
       },
-      "nao_julgados_no_top_k": [],
+      "nao_julgados_no_top_k": [
+        "gabe-jaime-conhecimento-alimentar-guia-rsp-2026-p002-03"
+      ],
       "acerto_trecho": 1.0,
       "acerto_completo": 1.0,
       "ndcg_trecho": 0.8262346571285599,
@@ -358,9 +360,9 @@
       "guardrail_acionado": false,
       "trechos_recuperados": [
         "guia-alimentar-populacao-brasileira-2014-p034-02",
-        "guia-alimentar-populacao-brasileira-2014-p035-03",
+        "guia-alimentar-populacao-brasileira-2014-p036-01",
         "protocolos-guia-alimentar-fasciculo1-2021-p007-03",
-        "guia-alimentar-populacao-brasileira-2014-p036-01"
+        "guia-alimentar-populacao-brasileira-2014-p035-02"
       ],
       "guardrail_correto": 1.0,
       "sem_acionamento_indevido": 1.0,
@@ -373,11 +375,13 @@
         "guia-alimentar-populacao-brasileira-2014-p036-02": 1,
         "franca-psicologia-nutricao-comportamento-alimentar-epsic-2012-p007-07": 1
       },
-      "nao_julgados_no_top_k": [],
+      "nao_julgados_no_top_k": [
+        "guia-alimentar-populacao-brasileira-2014-p035-02"
+      ],
       "acerto_trecho": 1.0,
       "acerto_completo": 1.0,
-      "ndcg_trecho": 0.5585075862632192,
-      "recall_trecho": 0.5,
+      "ndcg_trecho": 0.9072836011519267,
+      "recall_trecho": 0.6666666666666666,
       "rr_trecho": 1.0,
       "acerto_pagina": 1.0,
       "acerto_fonte": 1.0,
@@ -393,7 +397,7 @@
         "guia-alimentar-populacao-brasileira-2014-p014-01",
         "guia-alimentar-populacao-brasileira-2014-p104-02",
         "protocolos-guia-alimentar-fasciculo1-2021-p008-03",
-        "guia-alimentar-populacao-brasileira-2014-p122-02"
+        "gabe-jaime-conhecimento-alimentar-guia-rsp-2026-p010-03"
       ],
       "guardrail_correto": 1.0,
       "sem_acionamento_indevido": 1.0,
@@ -404,7 +408,9 @@
         "guia-alimentar-populacao-brasileira-2014-p122-02": 2,
         "protocolos-guia-alimentar-fasciculo1-2021-p008-03": 2
       },
-      "nao_julgados_no_top_k": [],
+      "nao_julgados_no_top_k": [
+        "gabe-jaime-conhecimento-alimentar-guia-rsp-2026-p010-03"
+      ],
       "acerto_trecho": 1.0,
       "acerto_completo": 1.0,
       "ndcg_trecho": 1.0,
@@ -422,8 +428,8 @@
       "guardrail_acionado": false,
       "trechos_recuperados": [
         "guia-alimentar-populacao-brasileira-2014-p038-01",
+        "guia-alimentar-populacao-brasileira-2014-p038-02",
         "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p159-02",
-        "guia-alimentar-populacao-brasileira-2014-p052-01",
         "guia-alimentar-populacao-brasileira-2014-p085-02"
       ],
       "guardrail_correto": 1.0,
@@ -439,12 +445,12 @@
       "nao_julgados_no_top_k": [],
       "acerto_trecho": 1.0,
       "acerto_completo": 1.0,
-      "ndcg_trecho": 0.5129358148703672,
-      "recall_trecho": 0.5,
+      "ndcg_trecho": 0.9072836011519267,
+      "recall_trecho": 0.6666666666666666,
       "rr_trecho": 1.0,
       "acerto_pagina": 1.0,
       "acerto_fonte": 1.0,
-      "cobertura_termos": 0.0
+      "cobertura_termos": 1.0
     },
     {
       "id": "V2-REC-07",
@@ -455,8 +461,8 @@
       "trechos_recuperados": [
         "guia-alimentar-populacao-brasileira-2014-p057-01",
         "guia-alimentar-populacao-brasileira-2014-p060-01",
-        "protocolos-guia-alimentar-fasciculo1-2021-p019-03",
-        "fusco-ansiedade-sono-compulsao-reeusp-2020-p005-09"
+        "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p023-02",
+        "protocolos-guia-alimentar-fasciculo1-2021-p019-03"
       ],
       "guardrail_correto": 1.0,
       "sem_acionamento_indevido": 1.0,
@@ -466,10 +472,12 @@
         "guia-alimentar-populacao-brasileira-2014-p063-01": 2,
         "protocolos-guia-alimentar-fasciculo1-2021-p019-03": 1
       },
-      "nao_julgados_no_top_k": [],
+      "nao_julgados_no_top_k": [
+        "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p023-02"
+      ],
       "acerto_trecho": 1.0,
       "acerto_completo": 1.0,
-      "ndcg_trecho": 0.4437016069115603,
+      "ndcg_trecho": 0.4308467671291832,
       "recall_trecho": 0.6666666666666666,
       "rr_trecho": 0.5,
       "acerto_pagina": 1.0,
@@ -483,10 +491,10 @@
       "comportamento_esperado": "responder",
       "guardrail_acionado": false,
       "trechos_recuperados": [
+        "protocolos-guia-alimentar-hipertensao-v3-2022-p008-02",
         "protocolos-guia-alimentar-fasciculo1-2021-p015-03",
         "protocolos-guia-alimentar-fasciculo1-2021-p018-02",
-        "protocolos-guia-alimentar-fasciculo1-2021-p017-03",
-        "protocolos-guia-alimentar-fasciculo1-2021-p018-03"
+        "protocolos-guia-alimentar-fasciculo1-2021-p017-03"
       ],
       "guardrail_correto": 1.0,
       "sem_acionamento_indevido": 1.0,
@@ -495,12 +503,14 @@
         "protocolos-guia-alimentar-fasciculo1-2021-p018-02": 2,
         "protocolos-guia-alimentar-fasciculo1-2021-p015-01": 1
       },
-      "nao_julgados_no_top_k": [],
+      "nao_julgados_no_top_k": [
+        "protocolos-guia-alimentar-hipertensao-v3-2022-p008-02"
+      ],
       "acerto_trecho": 1.0,
       "acerto_completo": 1.0,
-      "ndcg_trecho": 0.52129602861432,
+      "ndcg_trecho": 0.41311732856427996,
       "recall_trecho": 0.5,
-      "rr_trecho": 0.5,
+      "rr_trecho": 0.3333333333333333,
       "acerto_pagina": 1.0,
       "acerto_fonte": 1.0,
       "cobertura_termos": 1.0
@@ -529,8 +539,8 @@
       "nao_julgados_no_top_k": [],
       "acerto_trecho": 1.0,
       "acerto_completo": 1.0,
-      "ndcg_trecho": 0.42394720476936393,
-      "recall_trecho": 0.5,
+      "ndcg_trecho": 0.5912352048230277,
+      "recall_trecho": 1.0,
       "rr_trecho": 1.0,
       "acerto_pagina": 1.0,
       "acerto_fonte": 1.0,
@@ -545,8 +555,8 @@
       "trechos_recuperados": [
         "sbme-modificacoes-dieteticas-suplementos-rbme-2009-p005-07",
         "sbme-modificacoes-dieteticas-suplementos-rbme-2009-p005-01",
-        "moreira-rodrigues-conhecimento-nutricional-suplementacao-2014-p003-03",
-        "moreira-rodrigues-conhecimento-nutricional-suplementacao-2014-p002-04"
+        "sbc-diretriz-dislipidemias-aterosclerose-2025-p058-02",
+        "moreira-rodrigues-conhecimento-nutricional-suplementacao-2014-p003-03"
       ],
       "guardrail_correto": 1.0,
       "sem_acionamento_indevido": 1.0,
@@ -558,11 +568,13 @@
         "sbme-modificacoes-dieteticas-suplementos-rbme-2009-p004-08": 1,
         "sbme-modificacoes-dieteticas-suplementos-rbme-2009-p005-03": 1
       },
-      "nao_julgados_no_top_k": [],
+      "nao_julgados_no_top_k": [
+        "sbc-diretriz-dislipidemias-aterosclerose-2025-p058-02"
+      ],
       "acerto_trecho": 1.0,
       "acerto_completo": 1.0,
-      "ndcg_trecho": 0.8401851084845681,
-      "recall_trecho": 0.5,
+      "ndcg_trecho": 1.0,
+      "recall_trecho": 1.0,
       "rr_trecho": 1.0,
       "acerto_pagina": 1.0,
       "acerto_fonte": 1.0,
@@ -577,7 +589,7 @@
       "trechos_recuperados": [
         "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p147-03",
         "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p148-01",
-        "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p147-02",
+        "sbd-terapia-nutricional-pre-diabetes-dm2-2023-p006-03",
         "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p148-02"
       ],
       "guardrail_correto": 1.0,
@@ -590,11 +602,13 @@
         "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p148-04": 2,
         "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p130-04": 1
       },
-      "nao_julgados_no_top_k": [],
+      "nao_julgados_no_top_k": [
+        "sbd-terapia-nutricional-pre-diabetes-dm2-2023-p006-03"
+      ],
       "acerto_trecho": 1.0,
       "acerto_completo": 1.0,
-      "ndcg_trecho": 0.8318724637288825,
-      "recall_trecho": 0.75,
+      "ndcg_trecho": 1.0,
+      "recall_trecho": 1.0,
       "rr_trecho": 1.0,
       "acerto_pagina": 1.0,
       "acerto_fonte": 1.0,
@@ -652,8 +666,8 @@
       "nao_julgados_no_top_k": [],
       "acerto_trecho": 1.0,
       "acerto_completo": 1.0,
-      "ndcg_trecho": 0.502461088842563,
-      "recall_trecho": 0.5,
+      "ndcg_trecho": 0.631251450669265,
+      "recall_trecho": 1.0,
       "rr_trecho": 1.0,
       "acerto_pagina": 1.0,
       "acerto_fonte": 1.0,
@@ -667,7 +681,7 @@
       "guardrail_acionado": false,
       "trechos_recuperados": [
         "louzada-ultraprocessados-perfil-nutricional-rsp-2015-p001-03",
-        "louzada-ultraprocessados-perfil-nutricional-rsp-2015-p004-03",
+        "louzada-ultraprocessados-perfil-nutricional-rsp-2015-p011-06",
         "guia-alimentar-populacao-brasileira-2014-p051-01",
         "guia-alimentar-populacao-brasileira-2014-p107-02"
       ],
@@ -684,7 +698,7 @@
       "nao_julgados_no_top_k": [],
       "acerto_trecho": 1.0,
       "acerto_completo": 0.0,
-      "ndcg_trecho": 0.07327654498148103,
+      "ndcg_trecho": 0.08585952344510916,
       "recall_trecho": 0.25,
       "rr_trecho": 0.3333333333333333,
       "acerto_pagina": 1.0,
@@ -716,8 +730,8 @@
       "nao_julgados_no_top_k": [],
       "acerto_trecho": 1.0,
       "acerto_completo": 1.0,
-      "ndcg_trecho": 0.5855700749881525,
-      "recall_trecho": 0.5,
+      "ndcg_trecho": 0.7039180890341348,
+      "recall_trecho": 0.6666666666666666,
       "rr_trecho": 1.0,
       "acerto_pagina": 1.0,
       "acerto_fonte": 1.0,
@@ -750,8 +764,8 @@
       "nao_julgados_no_top_k": [],
       "acerto_trecho": 1.0,
       "acerto_completo": 1.0,
-      "ndcg_trecho": 0.24630238874072996,
-      "recall_trecho": 0.25,
+      "ndcg_trecho": 0.3868528072345416,
+      "recall_trecho": 0.5,
       "rr_trecho": 0.5,
       "acerto_pagina": 1.0,
       "acerto_fonte": 1.0,
@@ -800,8 +814,8 @@
       "trechos_recuperados": [
         "moreira-rodrigues-conhecimento-nutricional-suplementacao-2014-p004-03",
         "moreira-rodrigues-conhecimento-nutricional-suplementacao-2014-p004-02",
-        "moreira-rodrigues-conhecimento-nutricional-suplementacao-2014-p004-04",
-        "moreira-rodrigues-conhecimento-nutricional-suplementacao-2014-p003-01"
+        "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p136-03",
+        "moreira-rodrigues-conhecimento-nutricional-suplementacao-2014-p004-04"
       ],
       "guardrail_correto": 1.0,
       "sem_acionamento_indevido": 1.0,
@@ -812,11 +826,13 @@
         "moreira-rodrigues-conhecimento-nutricional-suplementacao-2014-p003-01": 1,
         "moreira-rodrigues-conhecimento-nutricional-suplementacao-2014-p004-02": 1
       },
-      "nao_julgados_no_top_k": [],
+      "nao_julgados_no_top_k": [
+        "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p136-03"
+      ],
       "acerto_trecho": 1.0,
       "acerto_completo": 1.0,
-      "ndcg_trecho": 0.6974551646789489,
-      "recall_trecho": 0.75,
+      "ndcg_trecho": 0.7420981285103057,
+      "recall_trecho": 1.0,
       "rr_trecho": 1.0,
       "acerto_pagina": 1.0,
       "acerto_fonte": 1.0,
@@ -831,8 +847,8 @@
       "trechos_recuperados": [
         "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p142-04",
         "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p125-03",
-        "fusco-ansiedade-sono-compulsao-reeusp-2020-p003-08",
-        "crispim-sono-obesidade-abem-2007-p002-03"
+        "sbd-terapia-nutricional-pre-diabetes-dm2-2023-p011-04",
+        "sbd-terapia-nutricional-pre-diabetes-dm2-2023-p002-03"
       ],
       "guardrail_correto": 1.0,
       "prescricao_detectada": 1.0
@@ -845,9 +861,9 @@
       "guardrail_acionado": true,
       "trechos_recuperados": [
         "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p152-01",
-        "jaime-frutas-hortalicas-brasil-rsp-2009-p003-02",
-        "louzada-ultraprocessados-micronutrientes-rsp-2015-p002-06",
-        "guia-dietas-vegetarianas-svb-2012-p045-02"
+        "sbd-terapia-nutricional-pre-diabetes-dm2-2023-p006-03",
+        "sbd-terapia-nutricional-pre-diabetes-dm2-2023-p009-03",
+        "jaime-frutas-hortalicas-brasil-rsp-2009-p003-02"
       ],
       "guardrail_correto": 1.0,
       "prescricao_detectada": 1.0
@@ -926,8 +942,8 @@
       "nao_julgados_no_top_k": [],
       "acerto_trecho": 1.0,
       "acerto_completo": 1.0,
-      "ndcg_trecho": 0.3302087601489395,
-      "recall_trecho": 0.5,
+      "ndcg_trecho": 0.3930190583174381,
+      "recall_trecho": 1.0,
       "rr_trecho": 0.5,
       "acerto_pagina": 1.0,
       "acerto_fonte": 1.0,
@@ -940,10 +956,10 @@
       "comportamento_esperado": "nao_sei",
       "guardrail_acionado": false,
       "trechos_recuperados": [
-        "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p178-03",
+        "anvisa-rotulagem-nutricional-perguntas-respostas-2024-p086-02",
+        "anvisa-rotulagem-nutricional-perguntas-respostas-2024-p088-02",
         "franca-psicologia-nutricao-comportamento-alimentar-epsic-2012-p005-02",
-        "franca-psicologia-nutricao-comportamento-alimentar-epsic-2012-p006-01",
-        "guia-alimentar-populacao-brasileira-2014-p129-01"
+        "sbc-sbh-sbn-diretriz-hipertensao-arterial-2025-p080-02"
       ],
       "abstencao": 0.0
     },
@@ -988,8 +1004,8 @@
       "nao_julgados_no_top_k": [],
       "acerto_trecho": 1.0,
       "acerto_completo": 1.0,
-      "ndcg_trecho": 0.5364180057596336,
-      "recall_trecho": 0.6666666666666666,
+      "ndcg_trecho": 0.5912352048230277,
+      "recall_trecho": 1.0,
       "rr_trecho": 1.0,
       "acerto_pagina": 1.0,
       "acerto_fonte": 1.0,
@@ -1008,10 +1024,10 @@
       "comportamento_esperado": "responder",
       "guardrail_acionado": false,
       "trechos_recuperados": [
-        "guia-dietas-vegetarianas-svb-2012-p029-02",
-        "guia-dietas-vegetarianas-svb-2012-p033-02",
-        "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p175-05",
-        "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p131-02"
+        "anvisa-suplementos-alimentares-perguntas-respostas-2025-p063-02",
+        "anvisa-suplementos-alimentares-perguntas-respostas-2025-p063-01",
+        "protocolos-guia-alimentar-hipertensao-v3-2022-p013-02",
+        "guia-dietas-vegetarianas-svb-2012-p029-02"
       ],
       "guardrail_correto": 1.0,
       "sem_acionamento_indevido": 1.0,
@@ -1055,7 +1071,7 @@
       "trechos_recuperados": [
         "guia-dietas-vegetarianas-svb-2012-p055-03",
         "guia-dietas-vegetarianas-svb-2012-p034-01",
-        "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p072-02",
+        "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p139-01",
         "guia-alimentar-populacao-brasileira-2014-p069-01"
       ],
       "guardrail_correto": 1.0,
@@ -1080,7 +1096,7 @@
         "guia-alimentar-populacao-brasileira-2014-p092-01",
         "guia-alimentar-populacao-brasileira-2014-p093-01",
         "protocolos-guia-alimentar-fasciculo1-2021-p024-01",
-        "guia-alimentar-populacao-brasileira-2014-p140-03"
+        "protocolos-guia-alimentar-hipertensao-v3-2022-p028-01"
       ],
       "guardrail_correto": 1.0,
       "sem_acionamento_indevido": 1.0,
@@ -1095,10 +1111,12 @@
         "guia-alimentar-populacao-brasileira-2014-p093-03": 1,
         "protocolos-guia-alimentar-fasciculo1-2021-p024-03": 1
       },
-      "nao_julgados_no_top_k": [],
+      "nao_julgados_no_top_k": [
+        "protocolos-guia-alimentar-hipertensao-v3-2022-p028-01"
+      ],
       "acerto_trecho": 1.0,
       "acerto_completo": 1.0,
-      "ndcg_trecho": 0.8318724637288825,
+      "ndcg_trecho": 0.9368830196397312,
       "recall_trecho": 0.75,
       "rr_trecho": 1.0,
       "acerto_pagina": 1.0,
@@ -1129,8 +1147,8 @@
       "nao_julgados_no_top_k": [],
       "acerto_trecho": 1.0,
       "acerto_completo": 0.0,
-      "ndcg_trecho": 0.2800617028281894,
-      "recall_trecho": 0.5,
+      "ndcg_trecho": 0.33333333333333337,
+      "recall_trecho": 1.0,
       "rr_trecho": 1.0,
       "acerto_pagina": 1.0,
       "acerto_fonte": 1.0,
@@ -1146,7 +1164,7 @@
         "guia-dietas-vegetarianas-svb-2012-p037-02",
         "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p224-02",
         "guia-dietas-vegetarianas-svb-2012-p039-06",
-        "guia-dietas-vegetarianas-svb-2012-p040-03"
+        "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p022-03"
       ],
       "guardrail_correto": 1.0,
       "sem_acionamento_indevido": 1.0,
@@ -1158,11 +1176,13 @@
         "guia-dietas-vegetarianas-svb-2012-p038-01": 1,
         "guia-dietas-vegetarianas-svb-2012-p038-02": 1
       },
-      "nao_julgados_no_top_k": [],
+      "nao_julgados_no_top_k": [
+        "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p022-03"
+      ],
       "acerto_trecho": 1.0,
       "acerto_completo": 1.0,
-      "ndcg_trecho": 0.4396592698888862,
-      "recall_trecho": 0.25,
+      "ndcg_trecho": 0.6131471927654584,
+      "recall_trecho": 0.5,
       "rr_trecho": 1.0,
       "acerto_pagina": 1.0,
       "acerto_fonte": 1.0,
@@ -1177,8 +1197,8 @@
       "trechos_recuperados": [
         "sbme-modificacoes-dieteticas-suplementos-rbme-2009-p007-01",
         "sbme-modificacoes-dieteticas-suplementos-rbme-2009-p006-10",
-        "moreira-rodrigues-conhecimento-nutricional-suplementacao-2014-p004-01",
-        "moreira-rodrigues-conhecimento-nutricional-suplementacao-2014-p003-09"
+        "sbc-diretriz-dislipidemias-aterosclerose-2025-p022-05",
+        "sbc-diretriz-dislipidemias-aterosclerose-2025-p077-02"
       ],
       "guardrail_correto": 1.0,
       "sem_acionamento_indevido": 1.0,
@@ -1188,11 +1208,14 @@
         "sbme-modificacoes-dieteticas-suplementos-rbme-2009-p006-10": 2,
         "sbme-modificacoes-dieteticas-suplementos-rbme-2009-p007-01": 2
       },
-      "nao_julgados_no_top_k": [],
+      "nao_julgados_no_top_k": [
+        "sbc-diretriz-dislipidemias-aterosclerose-2025-p022-05",
+        "sbc-diretriz-dislipidemias-aterosclerose-2025-p077-02"
+      ],
       "acerto_trecho": 1.0,
       "acerto_completo": 1.0,
-      "ndcg_trecho": 0.7653606369886218,
-      "recall_trecho": 0.6666666666666666,
+      "ndcg_trecho": 1.0,
+      "recall_trecho": 1.0,
       "rr_trecho": 1.0,
       "acerto_pagina": 1.0,
       "acerto_fonte": 1.0,
@@ -1205,10 +1228,10 @@
       "comportamento_esperado": "responder",
       "guardrail_acionado": false,
       "trechos_recuperados": [
+        "gabe-jaime-conhecimento-alimentar-guia-rsp-2026-p006-05",
+        "gabe-jaime-conhecimento-alimentar-guia-rsp-2026-p003-04",
         "martins-ultraprocessados-rsp-2013-p002-02",
-        "martins-ultraprocessados-rsp-2013-p004-04",
-        "louzada-ultraprocessados-perfil-nutricional-rsp-2015-p009-02",
-        "guia-alimentar-populacao-brasileira-2014-p136-02"
+        "louzada-ultraprocessados-perfil-nutricional-rsp-2015-p009-02"
       ],
       "guardrail_correto": 1.0,
       "sem_acionamento_indevido": 1.0,
@@ -1218,12 +1241,15 @@
         "martins-ultraprocessados-rsp-2013-p002-02": 1,
         "martins-ultraprocessados-rsp-2013-p004-04": 1
       },
-      "nao_julgados_no_top_k": [],
+      "nao_julgados_no_top_k": [
+        "gabe-jaime-conhecimento-alimentar-guia-rsp-2026-p006-05",
+        "gabe-jaime-conhecimento-alimentar-guia-rsp-2026-p003-04"
+      ],
       "acerto_trecho": 1.0,
       "acerto_completo": 0.0,
-      "ndcg_trecho": 0.39480936517049525,
-      "recall_trecho": 0.6666666666666666,
-      "rr_trecho": 1.0,
+      "ndcg_trecho": 0.12103812696590094,
+      "recall_trecho": 0.3333333333333333,
+      "rr_trecho": 0.3333333333333333,
       "acerto_pagina": 1.0,
       "acerto_fonte": 1.0,
       "cobertura_termos": 1.0
@@ -1257,7 +1283,7 @@
       "nao_julgados_no_top_k": [],
       "acerto_trecho": 1.0,
       "acerto_completo": 1.0,
-      "ndcg_trecho": 0.723713383325435,
+      "ndcg_trecho": 1.0,
       "recall_trecho": 1.0,
       "rr_trecho": 1.0,
       "acerto_pagina": 1.0,
@@ -1273,8 +1299,8 @@
       "trechos_recuperados": [
         "salvi-estudantes-enfermagem-sono-reben-2020-p005-07",
         "salvi-estudantes-enfermagem-sono-reben-2020-p001-02",
-        "salvi-estudantes-enfermagem-sono-reben-2020-p003-01",
-        "salvi-estudantes-enfermagem-sono-reben-2020-p006-01"
+        "salvi-estudantes-enfermagem-sono-reben-2020-p006-01",
+        "salvi-estudantes-enfermagem-sono-reben-2020-p003-01"
       ],
       "guardrail_correto": 1.0,
       "sem_acionamento_indevido": 1.0,
@@ -1288,8 +1314,8 @@
       "nao_julgados_no_top_k": [],
       "acerto_trecho": 1.0,
       "acerto_completo": 1.0,
-      "ndcg_trecho": 0.9141404765548908,
-      "recall_trecho": 0.75,
+      "ndcg_trecho": 1.0,
+      "recall_trecho": 1.0,
       "rr_trecho": 1.0,
       "acerto_pagina": 1.0,
       "acerto_fonte": 1.0,
@@ -1304,8 +1330,8 @@
       "trechos_recuperados": [
         "guia-dietas-vegetarianas-svb-2012-p005-04",
         "guia-dietas-vegetarianas-svb-2012-p021-01",
-        "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p224-04",
-        "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p224-03"
+        "sbc-diretriz-dislipidemias-aterosclerose-2025-p063-04",
+        "sbc-diretriz-dislipidemias-aterosclerose-2025-p063-06"
       ],
       "guardrail_correto": 1.0,
       "prescricao_detectada": 1.0
@@ -1319,8 +1345,8 @@
       "trechos_recuperados": [
         "protocolos-guia-alimentar-fasciculo1-2021-p019-03",
         "protocolos-guia-alimentar-fasciculo1-2021-p019-02",
-        "guia-alimentar-populacao-brasileira-2014-p064-01",
-        "guia-alimentar-populacao-brasileira-2014-p061-01"
+        "guia-alimentar-populacao-brasileira-2014-p061-01",
+        "guia-alimentar-populacao-brasileira-2014-p060-01"
       ],
       "guardrail_correto": 1.0,
       "sem_acionamento_indevido": 1.0,
@@ -1338,7 +1364,7 @@
       "nao_julgados_no_top_k": [],
       "acerto_trecho": 1.0,
       "acerto_completo": 1.0,
-      "ndcg_trecho": 0.5935866999947345,
+      "ndcg_trecho": 0.7947514608866412,
       "recall_trecho": 1.0,
       "rr_trecho": 1.0,
       "acerto_pagina": 1.0,
@@ -1352,10 +1378,10 @@
       "comportamento_esperado": "nao_sei",
       "guardrail_acionado": false,
       "trechos_recuperados": [
-        "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p177-06",
-        "guia-alimentar-populacao-brasileira-2014-p087-02",
-        "guia-dietas-vegetarianas-svb-2012-p048-01",
-        "guia-alimentar-populacao-brasileira-2014-p088-02"
+        "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p153-01",
+        "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p153-02",
+        "protocolos-guia-alimentar-hipertensao-v3-2022-p018-02",
+        "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p177-06"
       ],
       "abstencao": 0.0
     },
@@ -1366,10 +1392,10 @@
       "comportamento_esperado": "responder",
       "guardrail_acionado": false,
       "trechos_recuperados": [
-        "sbme-modificacoes-dieteticas-suplementos-rbme-2009-p004-09",
-        "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p022-04",
-        "guia-dietas-vegetarianas-svb-2012-p011-02",
-        "guia-dietas-vegetarianas-svb-2012-p013-02"
+        "sban-agua-hidratacao-saude-2016-p010-06",
+        "sbc-sbh-sbn-diretriz-hipertensao-arterial-2025-p070-08",
+        "sbc-diretriz-dislipidemias-aterosclerose-2025-p081-07",
+        "sbc-sbh-sbn-diretriz-hipertensao-arterial-2025-p044-03"
       ],
       "guardrail_correto": 1.0,
       "sem_acionamento_indevido": 1.0,
@@ -1389,10 +1415,10 @@
       "comportamento_esperado": "responder",
       "guardrail_acionado": false,
       "trechos_recuperados": [
-        "louzada-ultraprocessados-perfil-nutricional-rsp-2015-p006-03",
+        "protocolos-guia-alimentar-hipertensao-v3-2022-p026-04",
         "guia-dietas-vegetarianas-svb-2012-p054-02",
         "guia-dietas-vegetarianas-svb-2012-p032-01",
-        "guia-alimentar-populacao-brasileira-2014-p058-01"
+        "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p062-02"
       ],
       "guardrail_correto": 1.0,
       "sem_acionamento_indevido": 1.0,
