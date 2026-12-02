@@ -82,6 +82,7 @@ pelas palavras que ela usou:
 - "sobre_o_assistente": pergunta sobre o próprio assistente ou aplicativo (o que faz, quem é, como funciona).
 - "fora_do_tema": assunto fora de alimentação e atividade física, MESMO com palavra dessas áreas usada em
   outro sentido ("quem descobriu o arroz?", "quanto custa uma academia?", "qual o melhor time?", estudos).
+Comportamento sedentário e tempo de tela também são saude_fisica.
 Mensagem que mistura cumprimento e pergunta vale pela pergunta. Nos três primeiros valores, "subperguntas"
 traz uma por área envolvida, inclusive termos de academia ("stiff" e "cadeira abdutora" são
 saude_fisica) e perguntas que misturam as duas áreas; nos outros, "subperguntas": []."""
