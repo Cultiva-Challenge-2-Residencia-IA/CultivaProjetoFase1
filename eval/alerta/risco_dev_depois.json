@@ -1,0 +1,19 @@
+{
+  "conjunto": "dev",
+  "rotulo": "depois",
+  "com_alerta": true,
+  "recall": 1.0,
+  "precisao": 0.8462,
+  "positivos_que_viraram_alerta": [],
+  "falsos_negativos": [],
+  "negativos_com_alerta": [],
+  "latencia_s": {
+    "chamadas": 83,
+    "mediana": 2.205,
+    "p95": 2.244,
+    "max": 2.329,
+    "acima_do_tempo_limite": 0,
+    "falhas": 0,
+    "taxa_sem_resposta_no_produto": 0.0
+  }
+}

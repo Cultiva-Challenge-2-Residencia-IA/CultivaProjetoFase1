@@ -38,6 +38,12 @@ RISCO_LLM_TIMEOUT = float(os.getenv("RISCO_LLM_TIMEOUT", "3.0"))
 # Nível de preocupação (0 a 10) a partir do qual a camada LLM aciona. 1 = qualquer sinal; escolhido
 # só com o desenvolvimento e as perguntas comuns (eval/risco/llm_criterios.md, adendo 2).
 RISCO_LLM_LIMIAR = int(os.getenv("RISCO_LLM_LIMIAR", "1"))
+# Sinal de alerta na camada LLM do risco (issue #143): a mesma chamada reconhece também o sintoma
+# físico agudo, e o léxico de alerta passa a valer antes dela. Critérios em eval/alerta/criterios.md.
+ALERTA_LLM = os.getenv("CULTIVA_ALERTA_LLM", "false").strip().lower() in {"1", "true", "yes", "sim"}
+# Nível mínimo (0 a 10) para a categoria `sinal_de_alerta` acionar. No dev de eval/alerta/, os alertas
+# vieram de 5 a 9 e os alarmes falsos com 3 (eval/alerta/resultados.md).
+ALERTA_LLM_LIMIAR = int(os.getenv("CULTIVA_ALERTA_LLM_LIMIAR", "4"))
 CORPUS_RAG_DIR = PROJECT_ROOT / "corpus" / "nutricao" / "rag"
 # Trechos do Agente de Saúde Física (issue #99).
 CORPUS_RAG_DIR_SAUDE_FISICA = PROJECT_ROOT / "corpus" / "saudefisica" / "rag"
