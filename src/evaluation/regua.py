@@ -21,12 +21,13 @@ no maior número possível dos sem cobertura (critério: pelo menos 70%). Não u
 """
 
 import argparse
+import contextlib
 import json
 from pathlib import Path
 import sys
 import tempfile
 import time
-from typing import Any, Dict, List, Tuple
+from typing import Any, Callable, ContextManager, Dict, List, Optional, Tuple
 
 from src.chat.historico import HistoricoSQLite
 from src.config import PROJECT_ROOT
@@ -54,7 +55,16 @@ def _trechos_citados(resposta) -> List[Dict[str, str]]:
     return saida
 
 
-def responder(split: str, rotulo: str) -> int:
+def responder(split: str, rotulo: str, ao_criar: Optional[Callable[[Any], None]] = None,
+              na_pergunta: Optional[Callable[[Dict[str, Any]], ContextManager[Any]]] = None,
+              campos_extras: Optional[Callable[[Dict[str, Any], Any], Dict[str, Any]]] = None) -> int:
+    """Roda cada caso no serviço de chat real e grava as respostas.
+
+    Ganchos opcionais, usados pelo experimento de contexto oráculo (`src/evaluation/oraculo.py`, #131):
+    `ao_criar(servico)` roda uma vez depois de criar o serviço; `na_pergunta(caso)` envolve só a
+    última mensagem do caso (as anteriores passam pelo serviço sem ele); `campos_extras(caso, resposta)`
+    acrescenta campos ao registro do caso.
+    """
     from src.chat.fabrica import criar_servico
 
     casos = _ler("casos.json")[split]
@@ -71,15 +81,18 @@ def responder(split: str, rotulo: str) -> int:
             print("Ollama indisponível.", file=sys.stderr)
             return 1
         servico.executar_em_segundo_plano = lambda tarefa: None  # sem Fatos do Usuário na régua
+        if ao_criar is not None:
+            ao_criar(servico)
         inicio_total = time.perf_counter()
         for n, caso in enumerate(casos, 1):
             conversa = f"{rotulo}-{caso['id']}"
             for anterior in caso.get("historico", []):
                 servico.enviar(caso["chat"], "regua", conversa, anterior)
             inicio = time.perf_counter()
-            r = servico.enviar(caso["chat"], "regua", conversa, caso["pergunta"])
+            with (na_pergunta(caso) if na_pergunta is not None else contextlib.nullcontext()):
+                r = servico.enviar(caso["chat"], "regua", conversa, caso["pergunta"])
             segundos = round(time.perf_counter() - inicio, 1)
-            registros.append({
+            registro = {
                 "id": caso["id"], "tipo": r.tipo, "areas": r.areas, "texto": r.texto,
                 "texto_com_marcadores": r.texto_com_marcadores, "redacao": r.redacao, "segundos": segundos,
                 "status": {a: x.fundamentacao_status for a, x in r.respostas.items()},
@@ -87,7 +100,10 @@ def responder(split: str, rotulo: str) -> int:
                 "pedido_individual": any(x.guardrail_triggered for x in r.respostas.values()),
                 "consulta_da_busca": {a: x.effective_query for a, x in r.respostas.items()},
                 "trechos_citados": _trechos_citados(r),
-            })
+            }
+            if campos_extras is not None:
+                registro.update(campos_extras(caso, r))
+            registros.append(registro)
             _gravar(saida, registros)
             decorrido = time.perf_counter() - inicio_total
             print(f"[{n}/{len(casos)}] {caso['id']} {r.tipo} {segundos}s; faltam cerca de "

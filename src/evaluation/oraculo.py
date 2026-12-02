@@ -16,15 +16,11 @@ não estão no gabarito. A troca é feita só aqui, no retriever de cada agente:
 """
 
 import argparse
+import contextlib
 import json
-from pathlib import Path
 import random
-import sys
-import tempfile
-import time
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, Iterator, List, Optional
 
-from src.chat.historico import HistoricoSQLite
 from src.config import PROJECT_ROOT
 from src.evaluation import regua
 from src.models.schemas import RetrievedChunk
@@ -64,54 +60,32 @@ class BuscaOraculo:
 
 
 def responder(condicao: str) -> int:
-    from src.chat.fabrica import criar_servico
-
-    rotulo = f"oraculo_{condicao}"
+    """O laço da régua (`regua.responder`), com a busca de cada agente trocada só na última mensagem."""
     gabarito = _gabarito()
-    casos = regua._ler("casos.json")[SPLIT]
-    saida = f"respostas_{SPLIT}_{rotulo}.json"
-    registros = regua._ler(saida) if (regua.PASTA / saida).exists() else []
-    feitos = {r["id"] for r in registros}
-    casos = [c for c in casos if c["id"] not in feitos]
-    with tempfile.TemporaryDirectory() as pasta:
-        servico = criar_servico(enable_ollama=True, historico=HistoricoSQLite(Path(pasta) / "h.sqlite3"))
-        if servico.llm is None:
-            print("Ollama indisponível.", file=sys.stderr)
-            return 1
-        servico.executar_em_segundo_plano = lambda tarefa: None
-        buscas = [BuscaOraculo(agente, distratores=condicao == "ol") for agente in servico.agentes.values()]
-        inicio_total = time.perf_counter()
-        for n, caso in enumerate(casos, 1):
-            conversa = f"{rotulo}-{caso['id']}"
-            for anterior in caso.get("historico", []):
-                servico.enviar(caso["chat"], "regua", conversa, anterior)
-            # Coberto: o gabarito; sem cobertura: contexto vazio; fora do tema: busca real.
-            ids = gabarito.get(caso["id"], []) if caso["cobertura"] != "nao_se_aplica" else None
+    buscas: List[BuscaOraculo] = []
+
+    def ao_criar(servico: Any) -> None:
+        buscas.extend(BuscaOraculo(agente, distratores=condicao == "ol") for agente in servico.agentes.values())
+
+    @contextlib.contextmanager
+    def na_pergunta(caso: Dict[str, Any]) -> Iterator[None]:
+        # Coberto: o gabarito; sem cobertura: contexto vazio; fora do tema: busca real.
+        ids = gabarito.get(caso["id"], []) if caso["cobertura"] != "nao_se_aplica" else None
+        for busca in buscas:
+            busca.ids = ids
+        try:
+            yield
+        finally:
             for busca in buscas:
-                busca.ids = ids
-            inicio = time.perf_counter()
-            try:
-                r = servico.enviar(caso["chat"], "regua", conversa, caso["pergunta"])
-            finally:
-                for busca in buscas:
-                    busca.ids = None
-            segundos = round(time.perf_counter() - inicio, 1)
-            entregues = {a: [x.chunk.chunk_id for x in resp.retrieved_chunks] for a, resp in r.respostas.items()}
-            registros.append({
-                "id": caso["id"], "tipo": r.tipo, "areas": r.areas, "texto": r.texto,
-                "texto_com_marcadores": r.texto_com_marcadores, "redacao": r.redacao, "segundos": segundos,
-                "status": {a: x.fundamentacao_status for a, x in r.respostas.items()},
-                "abstencao": any(x.abstencao for x in r.respostas.values()),
-                "pedido_individual": any(x.guardrail_triggered for x in r.respostas.values()),
-                "consulta_da_busca": {a: x.effective_query for a, x in r.respostas.items()},
-                "trechos_citados": regua._trechos_citados(r),
-                "gabarito": ids, "trechos_que_chegaram_a_sintese": entregues,
-            })
-            regua._gravar(saida, registros)
-            decorrido = time.perf_counter() - inicio_total
-            print(f"[{n}/{len(casos)}] {caso['id']} {r.tipo} {segundos}s; faltam cerca de "
-                  f"{decorrido / n * (len(casos) - n) / 60:.0f} min", file=sys.stderr, flush=True)
-    return 0
+                busca.ids = None
+
+    def campos_extras(caso: Dict[str, Any], r: Any) -> Dict[str, Any]:
+        ids = gabarito.get(caso["id"], []) if caso["cobertura"] != "nao_se_aplica" else None
+        entregues = {a: [x.chunk.chunk_id for x in resp.retrieved_chunks] for a, resp in r.respostas.items()}
+        return {"gabarito": ids, "trechos_que_chegaram_a_sintese": entregues}
+
+    return regua.responder(SPLIT, f"oraculo_{condicao}", ao_criar=ao_criar, na_pergunta=na_pergunta,
+                           campos_extras=campos_extras)
 
 
 def lotes() -> int:
