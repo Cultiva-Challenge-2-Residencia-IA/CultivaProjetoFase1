@@ -83,6 +83,10 @@ uv run python -m src.chat.autenticacao emitir --usuario usuario-teste
 # Régua de perguntas reais (issue #118; eval/regua/criterios.md; responder exige o Ollama e grava a cada resposta)
 uv run python -m src.evaluation.regua responder|exportar|importar|resultado|calibrar --split dev --rotulo <nome>  # juízes: eval/regua/prompt_juiz.md
 
+# Contexto oráculo (issue #131; eval/oraculo/criterios.md; responder exige o Ollama; os juízes não leem eval/oraculo/mapa_dos_lotes.json)
+uv run python -m src.evaluation.oraculo responder --condicao o|ol
+uv run python -m src.evaluation.oraculo lotes|importar|decompor
+
 # Relevância da busca (issue #105; eval/relevancia/; reformulacao e hyde exigem o Ollama)
 uv run python -m src.evaluation.relevancia busca|filtro|reformulacao|hyde|roteamento|latencia --split dev
 
