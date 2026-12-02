@@ -77,3 +77,13 @@ juízes não saibam a condição. Dois juízes às cegas; critério em que diver
 - **01/12/2026:** os 7 últimos casos de O+L (Q10, Q16, Q18, Q21, Q22, Q23, Q60) rodaram numa AMD RX
   9060 XT, e não no Apple M4, com o mesmo código (`68905b2`) e o mesmo `gemma4:e4b`. As regras de
   decisão não mudaram. Resultado em [`resultado.md`](resultado.md).
+- **02/12/2026 (revisão do PR #140):** as regras de decisão e os números não mudaram; mudou a leitura.
+  - **Condição O nos `nao_coberto`:** a `BuscaOraculo` troca só a busca de Trechos. A TACO e o grafo
+    causal seguiram ligados e entraram na síntese, então o contexto de O não ficou vazio em Nutrição
+    (Q47 e Q05 responderam só com o grafo; Q09 caiu na síntese extrativa). O "não sei" da medida 4
+    fica registrado como estava (0,625), com a separação desses casos em `resultado.md`. Na próxima
+    rodada, a condição O dos casos `nao_coberto` deve desligar também a TACO e o grafo.
+  - **Regra 3:** os distratores são resultados reais da busca, e não ruído; a leitura passou a ser
+    inconclusiva (detalhes em `resultado.md`).
+  - **Lotes dos juízes:** nesta rodada, o mesmo caso apareceu em mais de uma condição no mesmo lote.
+    Nas próximas, no máximo uma versão de cada caso por lote.
