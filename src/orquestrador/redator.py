@@ -39,7 +39,9 @@ Guia de voz e tom:
 - Fale com a pessoa ("você"), sem julgamento, sem culpa e sem pressão.
 - Não acrescente fato, número, alimento, exercício ou recomendação que não esteja nas frases.
 - Não dê ordem individual ("você deve", "tome", "coma 30 g"): diga o que as fontes recomendam em geral.
-- Se as frases não respondem exatamente a pergunta, diga isso com honestidade e mostre o que elas dizem.
+- Se as frases não respondem exatamente a pergunta, diga com honestidade o que se sabe sobre o tema, falando
+  com a pessoa. Nunca fale do material que você recebeu: nada de "as frases", "os trechos", "as fontes
+  fornecidas", "as informações apresentadas".
 - Em cada frase, informe em "origem" os números das frases que a sustentam.
 - Se houver "fatos_da_pessoa" (o que a própria pessoa contou), você pode usar um deles para relacionar a
   resposta à situação dela, na mesma frase de uma informação das frases numeradas: informe em "contexto"
@@ -55,6 +57,18 @@ Resposta: {"frases": [
   {"frase": "O que o Guia pede para evitar de verdade são os ultraprocessados.", "origem": [2]}]}
 
 Responda só com JSON: {"frases": [{"frase": "...", "origem": [1, 2], "contexto": []}]}"""
+
+
+# Redação que fala do material recebido, e não com a pessoa (issue #128): "As frases fornecidas falam
+# sobre...". Reprova a redação inteira; fica o texto checado de antes.
+_FALA_DO_MATERIAL = re.compile(
+    r"\b(frases?|trechos?|textos?|informac\w+|fontes?|materia(l|is))\s+"
+    r"(fornecid|apresentad|recebid|numerad|disponibilizad|disponive|disponiv|enviad|citad|acima|que tenho)\w*"
+    r"|\b(as|nas|das|essas|estas|dessas|destas|nessas|nestas) frases\b|\btrechos?\b")
+
+
+def fala_do_material(frase: str) -> bool:
+    return bool(_FALA_DO_MATERIAL.search(normalize_text(frase)))
 
 
 def encaminhamento(fatos: Sequence[Any]) -> Optional[str]:
@@ -121,6 +135,8 @@ def redigir(pergunta: str, texto: str, llm, fatos: Sequence[Any] = ()) -> Option
         except (KeyError, TypeError, ValueError):
             return None  # fato que não foi entregue
         corpo = _sem_marcadores(frase)
+        if fala_do_material(corpo):
+            return None
         if any(f.condicao_de_saude for f in usados) and re.search(r"\d", corpo):
             return None
         base = " ".join(_sem_marcadores(f) for f in fontes) + " " + " ".join(f.texto for f in usados)
