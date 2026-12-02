@@ -161,3 +161,14 @@ def test_abstencao_so_conta_com_o_campo_da_resposta():
     assert b.avaliar_caso(caso, resposta, k=4)["abstencao"] == 0.0
     resposta.abstencao = True
     assert b.avaliar_caso(caso, resposta, k=4)["abstencao"] == 1.0
+
+
+def test_modo_estrito_falha_com_trecho_nao_julgado(monkeypatch):
+    relatorio = {"casos": 1, "casos_por_split": {}, "top_k": 4, "casos_revisados": 1,
+                 "trechos_nao_julgados_no_top_k": 2, "overall_metrics": {}, "metricas_informativas": {},
+                 "por_split": {}}
+    monkeypatch.setattr(b, "executar", lambda enable_ollama: relatorio)
+    b.main(["--no-ollama"])  # sem --estrito, só avisa
+    with pytest.raises(SystemExit) as saida:
+        b.main(["--no-ollama", "--estrito"])
+    assert saida.value.code == 3

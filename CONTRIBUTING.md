@@ -30,7 +30,7 @@ O LLM padrão é o Ollama local (ADR 0003, `docs/adrs/0003-provedor-llm-e-dados-
 3. **Commits em [Conventional Commits](https://www.conventionalcommits.org/pt-br/), em português:** `feat(rag): …`, `fix(corpus): …`, `docs: …`, `eval(risco): …`. O corpo explica o porquê, não só o quê.
 4. **Pull request com o modelo do repositório.** Use `Closes #N` quando o PR fecha a issue e `Refs #N` quando fecha só uma parte, dizendo o que falta.
 5. **CI.** Ruff, pytest e integridade do corpus são obrigatórios. O job "Gates de avaliação" é informativo, mas uma falha nova nele precisa de explicação no PR.
-6. **Revisão.** Peça revisão de pelo menos uma pessoa que não escreveu o código. Quem revisa pode pedir mudanças; responda a cada ponto no próprio PR.
+6. **Revisão.** Peça revisão de pelo menos uma pessoa que não escreveu o código. Quem revisa usa o [`CODING_STANDARDS.md`](CODING_STANDARDS.md) e pode pedir mudanças; responda a cada ponto no próprio PR.
 7. **Documentação junto com o código.** Se o PR muda comportamento, arquitetura, comandos, fluxo ou uma decisão da equipe, atualize `AGENTS.md` e `CLAUDE.md` no mesmo PR. Eles orientam pessoas e agentes de IA, e ficam enganosos quando desatualizados.
 
 ## Regras por área

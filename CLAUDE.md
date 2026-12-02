@@ -55,7 +55,7 @@ uv run python -m src.retrieval.precalcular_vetores [--todas]
 uv run python -m src.evaluation.run_benchmark --no-ollama
 
 # Benchmark v2 (Trecho e página esperados; regrava data/benchmark/benchmark_v2_report.json)
-uv run python -m src.evaluation.benchmark_v2 --no-ollama
+uv run python -m src.evaluation.benchmark_v2 --no-ollama [--estrito]   # --estrito: falha com Trecho não julgado no top-k
 uv run python -m src.evaluation.gate --report data/benchmark/baseline_report.json \
   --baseline eval/baselines/benchmark_offline.json --config eval/gates.toml
 
@@ -90,7 +90,7 @@ uv run python -m src.chat.autenticacao gerar-segredo
 uv run python -m src.chat.autenticacao emitir --usuario usuario-teste
 
 # Régua de perguntas reais (issue #118; eval/regua/criterios.md; responder exige o Ollama e grava a cada resposta)
-uv run python -m src.evaluation.regua responder|exportar|resultado|calibrar --split dev --rotulo <nome>
+uv run python -m src.evaluation.regua responder|exportar|importar|resultado|calibrar --split dev --rotulo <nome>  # juízes: eval/regua/prompt_juiz.md
 
 # Relevância da busca (issue #105; eval/relevancia/; reformulacao e hyde exigem o Ollama)
 uv run python -m src.evaluation.relevancia busca|filtro|reformulacao|hyde|roteamento|latencia --split dev
