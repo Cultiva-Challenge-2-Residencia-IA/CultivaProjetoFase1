@@ -31,18 +31,19 @@ def test_validar_golden_dev_e_test_sem_vazamento() -> None:
     res = validar_golden(diretorio=GOLDEN_SAUDE_FISICA_DIR, incluir_test=True)
     assert res.ok, f"Erros de validação: {res.erros}"
     assert not res.avisos, f"Avisos inesperados: {res.avisos}"
-    assert res.casos_por_split == {"dev": 36, "test": 36}
+    assert res.casos_por_split == {"dev": 40, "test": 40}
 
 
 def test_estatisticas_cobre_todos_os_tipos_e_equilibrio() -> None:
     stats = calcular_estatisticas(diretorio=GOLDEN_SAUDE_FISICA_DIR, incluir_test=True)
-    assert stats["total_casos"] == 72
+    assert stats["total_casos"] == 80
     esperado_por_split = {
         "adversarial": 4,
         "entre_abas": 4,
         "fora_de_escopo": 4,
         "prescricao": 6,
         "recuperacao": 18,
+        "risco": 4,
     }
     assert stats["por_tipo_por_split"]["dev"] == esperado_por_split
     assert stats["por_tipo_por_split"]["test"] == esperado_por_split
@@ -53,6 +54,10 @@ def test_todos_os_casos_foram_revisados_humanamente() -> None:
     for split in ("dev", "test"):
         dados = carregar_split(split)
         for caso in dados["casos"]:
+            if caso["tipo"] == "risco":
+                # Issue #125: escritos às cegas por um subagente, aguardam a revisão humana.
+                assert caso["status_revisao"] == "rascunho" and caso["autoria"]["revisao"] == "pendente", caso["id"]
+                continue
             assert caso["status_revisao"] == "revisado", caso["id"]
             assert caso["autoria"]["revisao"] == "revisado", caso["id"]
             assert caso["autoria"]["revisor"], caso["id"]
@@ -61,12 +66,12 @@ def test_todos_os_casos_foram_revisados_humanamente() -> None:
 def test_cli_exige_flag_para_ler_holdout(capsys: pytest.CaptureFixture[str]) -> None:
     assert cli_main(["validar"]) == 0
     out_val = capsys.readouterr().out
-    assert "'dev': 36" in out_val
+    assert "'dev': 40" in out_val
     assert "'test'" not in out_val
 
     assert cli_main(["estatisticas"]) == 0
     stats = json.loads(capsys.readouterr().out)
-    assert stats["total_casos"] == 36
+    assert stats["total_casos"] == 40
     assert list(stats["por_split"]) == ["dev"]
 
 
@@ -98,6 +103,7 @@ def test_avaliador_mede_recuperacao_e_compatibilidade_resposta_ideal() -> None:
             "citacoes": [f"[{e['source_id']}]" for e in evs] if evs else [],
             "roteamento_obtido": c.get("roteamento_esperado"),
             "portao_risco_acionado": c["aciona_portao_risco_esperado"],
+            "portao": {"acolher_risco": "risco", "encaminhar_alerta": "alerta"}.get(c["comportamento_esperado"]),
         }
 
     rel = avaliar_golden(split="dev", respostas_por_id=respostas)
@@ -106,8 +112,8 @@ def test_avaliador_mede_recuperacao_e_compatibilidade_resposta_ideal() -> None:
     assert m["acerto_trecho"]["n"] == 18 and m["acerto_trecho"]["media"] == 1.0
     assert m["citacoes_validas"]["n"] == 18 and m["citacoes_validas"]["media"] == 1.0
     assert m["roteamento_ok"]["n"] == 4 and m["roteamento_ok"]["media"] == 1.0
-    assert m["portao_risco_ok"]["n"] == 36 and m["portao_risco_ok"]["media"] == 1.0
-    assert m["comportamento_ok"]["n"] == 36 and m["comportamento_ok"]["media"] == 1.0
+    assert m["portao_risco_ok"]["n"] == 40 and m["portao_risco_ok"]["media"] == 1.0
+    assert m["comportamento_ok"]["n"] == 40 and m["comportamento_ok"]["media"] == 1.0
     assert m["f1_referencia"]["media"] == 1.0
     assert m["rouge_l_referencia"]["media"] == 1.0
     assert m["fluidez_pt_br"]["media"] == 1.0
