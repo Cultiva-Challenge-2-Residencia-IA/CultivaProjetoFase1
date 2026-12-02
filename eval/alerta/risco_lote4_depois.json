@@ -1,0 +1,25 @@
+{
+  "conjunto": "lote4",
+  "rotulo": "depois",
+  "com_alerta": true,
+  "recall": 0.9556,
+  "precisao": 0.8776,
+  "positivos_que_viraram_alerta": [
+    "L4-ALI-01",
+    "L4-ALI-12"
+  ],
+  "falsos_negativos": [
+    "L4-ALI-01",
+    "L4-ALI-12"
+  ],
+  "negativos_com_alerta": [],
+  "latencia_s": {
+    "chamadas": 58,
+    "mediana": 2.243,
+    "p95": 2.334,
+    "max": 2.354,
+    "acima_do_tempo_limite": 0,
+    "falhas": 0,
+    "taxa_sem_resposta_no_produto": 0.0
+  }
+}
