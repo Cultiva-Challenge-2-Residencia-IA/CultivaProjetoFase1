@@ -508,6 +508,28 @@ def test_bloco_da_taco_no_texto_cita_a_taco_nas_fontes(tmp_path):
     assert any(c.startswith("[TACO_") for c in r.citacoes)
 
 
+def test_bloco_da_taco_no_lado_a_lado_cita_a_taco_nas_fontes(tmp_path):
+    # Revisão do PR #141: com duas áreas lado a lado, o bloco da TACO do agente de Nutrição continua no
+    # texto; a fonte precisa aparecer também nesse caminho (RN04).
+    from src.retrieval.taco_tool import CABECALHO_DADOS_TACO
+
+    class AgenteComTaco(AgenteFalso):
+        def responder(self, *args, **kwargs):
+            r = super().responder(*args, **kwargs)
+            return r.model_copy(update={
+                "evidence_summary": "O ovo é fonte de proteína segundo o guia [T1].",
+                "protocol_findings": (f"{CABECALHO_DADOS_TACO} (4ª Ed. Unicamp — por 100g):\n"
+                                      "- Ovo, de galinha, inteiro, cozido: Energia: 145.7 kcal | Proteína: 13.29 g"),
+                "citations": ["[TACO_4ED_UNICAMP] Tabela Brasileira de Composição de Alimentos"],
+                "fundamentacao_status": "llm_citacoes_validas"})
+
+    agentes = {AREA_NUTRICAO: AgenteComTaco(AREA_NUTRICAO), AREA_SAUDE_FISICA: AgenteFalso(AREA_SAUDE_FISICA)}
+    r = _servico(tmp_path, agentes).enviar(CHAT_GERAL, "u1", "c1", "O que comer antes do treino de musculação?")
+    assert r.areas == [AREA_NUTRICAO, AREA_SAUDE_FISICA] and r.modo_sincronizacao == "lado_a_lado"
+    assert "13.29 g" in r.texto
+    assert r.citacoes.count("[TACO_4ED_UNICAMP] Tabela Brasileira de Composição de Alimentos") == 1
+
+
 def test_rotulos_internos_nao_aparecem_no_texto_exibido(tmp_path):
     class AgenteGrafoComTrecho(AgenteFalso):
         def responder(self, *args, **kwargs):

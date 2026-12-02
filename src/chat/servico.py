@@ -26,7 +26,7 @@ import hashlib
 import logging
 import re
 import time
-from typing import Callable, Dict, List, Mapping, Optional, Protocol, Sequence
+from typing import Callable, Dict, Iterable, List, Mapping, Optional, Protocol, Sequence
 
 from pydantic import BaseModel, Field
 
@@ -168,6 +168,17 @@ def _sem_bloco_do_grafo(campo: str) -> str:
 def _so_frases_do_grafo(resposta: ConsultantResponse) -> bool:
     """O texto do chat virou o "não sei" porque só havia frases do grafo, sem Trecho (issue #133)."""
     return texto_da_resposta(resposta, com_nota_legal=False) == MENSAGEM_NAO_SEI and not resposta.abstencao
+
+
+def citacoes_da_taco(texto: str, respostas: Iterable[ConsultantResponse]) -> List[str]:
+    """Fonte da TACO quando o texto exibido usa a tabela, pelo marcador [TACO] ou pelo bloco com os dados,
+    que a síntese acrescenta sem marcador (RN04, issue #133). Vale para uma área e para duas."""
+    if "[TACO]" not in texto and CABECALHO_DADOS_TACO not in texto:
+        return []
+    citacoes: List[str] = []
+    for resposta in respostas:
+        citacoes += [c for c in resposta.citations if c.startswith("[TACO_") and c not in citacoes]
+    return citacoes
 
 
 def texto_da_resposta(resposta: ConsultantResponse, com_nota_legal: bool = True) -> str:
@@ -637,8 +648,9 @@ class ServicoDeChat:
                 antes = texto if redigido else None
                 texto = redigido or texto
             # Os marcadores do texto sincronizado contam os Trechos das duas áreas num só intervalo:
-            # as citações saem da mesma lista (RN04).
-            citacoes = citacoes_do_texto(texto, sinc.trechos)
+            # as citações saem da mesma lista (RN04). No lado a lado, o bloco da TACO do agente de
+            # Nutrição continua no texto, e a fonte entra como numa área só (issue #133).
+            citacoes = citacoes_do_texto(texto, sinc.trechos) + citacoes_da_taco(texto, respostas.values())
         else:
             unica = next(iter(respostas.values()))
             tipo, modo = "agente", None
@@ -656,12 +668,11 @@ class ServicoDeChat:
                     antes = texto
                     texto = texto.replace(corpo, redigido)
             citacoes = citacoes_do_texto(texto, unica.retrieved_chunks)
-            # A TACO não é Trecho: entra como veio do agente quando o texto a usa, pelo marcador [TACO] ou
-            # pelo bloco com os dados da tabela, que a síntese acrescenta sem marcador (RN04). O aviso de
-            # falha da síntese em inglês não cita fonte nenhuma (issue #132). O grafo causal não aparece
-            # nas fontes: é derivado pelo sistema, e o rótulo interno não diz nada à pessoa (#133).
-            if corpo != MENSAGEM_SEM_RESPOSTA_EM_PORTUGUES and ("[TACO]" in texto or CABECALHO_DADOS_TACO in texto):
-                citacoes += [c for c in unica.citations if c.startswith("[TACO_")]
+            # A TACO não é Trecho: entra como veio do agente quando o texto a usa (`citacoes_da_taco`). O
+            # aviso de falha da síntese em inglês não cita fonte nenhuma (issue #132). O grafo causal não
+            # aparece nas fontes: é derivado pelo sistema, e o rótulo interno não diz nada à pessoa (#133).
+            if corpo != MENSAGEM_SEM_RESPOSTA_EM_PORTUGUES:
+                citacoes += citacoes_da_taco(texto, [unica])
         # Condição de saúde entregue (#112): o encaminhamento a profissional entra por código, também
         # quando não houve redação (o redator já o acrescenta quando a redação é aceita).
         final_fixo = encaminhamento(fatos_usados)
