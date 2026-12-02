@@ -23,6 +23,7 @@ confunde a abstenção com Trechos citados que dizem isso. A métrica fica em
 from __future__ import annotations
 
 import argparse
+import sys
 import json
 import math
 import re
@@ -273,6 +274,8 @@ def main(argv: Optional[List[str]] = None) -> None:
     parser = argparse.ArgumentParser(description="Benchmark v2 de Nutrição (issue #13).")
     parser.add_argument("--no-ollama", action="store_true",
                         help="Síntese extrativa determinística local, sem chamar LLM.")
+    parser.add_argument("--estrito", action="store_true",
+                        help="Sai com código 3 se houver Trecho não julgado no top-k (comparações de configuração).")
     args = parser.parse_args(argv)
     relatorio = executar(enable_ollama=not args.no_ollama)
     print("=" * 78)
@@ -290,6 +293,13 @@ def main(argv: Optional[List[str]] = None) -> None:
               f"MRR {_formatar(metricas['mrr_trecho'], metricas['n_mrr_trecho'])} | "
               f"termos {_formatar(metricas['cobertura_termos'], metricas['n_cobertura_termos'])}")
     print(f"Relatório: {BENCHMARK_V2_REPORT_PATH}")
+    nao_julgados = relatorio["trechos_nao_julgados_no_top_k"]
+    if nao_julgados:
+        # Trecho não julgado conta como irrelevante: comparar configurações assim mede o pool, não a busca.
+        print(f"AVISO: {nao_julgados} Trecho(s) não julgado(s) no top-k contam como irrelevantes. Julgue-os "
+              "(campo pool dos casos, README do v2) antes de comparar configurações.", file=sys.stderr)
+        if args.estrito:
+            raise SystemExit(3)
 
 
 if __name__ == "__main__":
