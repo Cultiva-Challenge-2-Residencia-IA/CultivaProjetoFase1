@@ -42,14 +42,16 @@ São 42 casos de Nutrição, acima do mínimo de 30 do RNF28.
 
 ## Métricas
 
+**Mudança de definição (01/12/2026):** o recall e o nDCG passaram a usar como ideal o top-k que a busca consegue devolver, com no máximo 2 Trechos por documento (a diversificação do `HybridRetriever`). Antes, o ideal não tinha esse limite, e em 18 dos 26 casos (relevantes concentrados num documento só, como o Guia Alimentar) o recall e o nDCG não chegavam a 1,0 por construção. Com a `main` de 01/12/2026, o recall foi de 0,631 para 0,821 e o nDCG de 0,591 para 0,688 só pela troca de definição, sem mudança no sistema. Números de antes dessa data (inclusive os das atualizações abaixo e de `eval/runs/`, `eval/relevancia/` e `eval/multiagentes/`) usam a definição antiga e não se comparam diretamente com os novos.
+
 `overall_metrics` reúne o que um gate pode comparar. Cada métrica é a média sobre os casos que a têm, e o relatório traz o `n` ao lado.
 
 | Métrica | Definição |
 |---|---|
 | `acerto_trecho_at_k` | Algum Trecho com nota 1 ou 2 no top-k |
 | `acerto_completo_at_k` | Algum Trecho com nota 2 no top-k |
-| `ndcg_trecho_at_k` | nDCG com ganho `2^nota - 1`: premia a nota alta nas primeiras posições |
-| `recall_trecho_at_k` | Trechos relevantes no top-k, sobre `min(relevantes, k)` |
+| `ndcg_trecho_at_k` | nDCG com ganho `2^nota - 1`: premia a nota alta nas primeiras posições. O ideal é o melhor top-k que a busca pode devolver, com no máximo `MAX_CHUNKS_PER_DOC` (2) Trechos por documento |
+| `recall_trecho_at_k` | Trechos relevantes no top-k, sobre os relevantes que cabem no top-k com o mesmo limite por documento |
 | `mrr_trecho` | Inverso da posição do primeiro Trecho com nota 1 ou 2 |
 | `acerto_pagina_at_k` | Algum Trecho da mesma página de um esperado no top-k |
 | `acerto_fonte_at_k` | Alguma fonte esperada no top-k (equivale ao recall do v1) |
