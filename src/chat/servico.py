@@ -419,10 +419,11 @@ class ServicoDeChat:
                 return resposta
 
     def _fixa(self, chat: str, usuario_id: str, conversa_id: str, tipo: str, guardada: str,
-              texto: str) -> RespostaDoChat:
+              texto: str, intencao: Optional[str] = None) -> RespostaDoChat:
         self.historico.adicionar(usuario_id, conversa_id, chat, "usuario", guardada)
         self.historico.adicionar(usuario_id, conversa_id, chat, "assistente", texto)
-        return RespostaDoChat(chat=chat, conversa_id=conversa_id, tipo=tipo, texto=texto, texto_com_marcadores=texto)
+        return RespostaDoChat(chat=chat, conversa_id=conversa_id, tipo=tipo, texto=texto, texto_com_marcadores=texto,
+                              intencao=intencao)
 
     def _portoes(self, chat: str, usuario_id: str, conversa_id: str, mensagem: str) -> Optional[RespostaDoChat]:
         risco = detectar_risco(mensagem)
@@ -514,7 +515,7 @@ class ServicoDeChat:
         intencao = reescrita.intencao
         if intencao == "sobre_o_assistente":
             return self._fixa(chat, usuario_id, conversa_id, "conversa", mensagem,
-                              resposta_social(chat, "apresentacao", primeira))
+                              resposta_social(chat, "apresentacao", primeira), intencao)
         social = reescrita.social
         if social is None and social_pelas_regras:
             social = (social_pelas_regras, None)  # o LLM não marcou (ou falhou): valem as regras
@@ -524,7 +525,7 @@ class ServicoDeChat:
         if social and (intencao == "social" or sem_intencao_social):
             tipo = social_pelas_regras if social[0] == "outro" and social_pelas_regras else social[0]
             texto = resposta_social(chat, tipo, primeira, resposta_social_valida(social[1]))
-            return self._fixa(chat, usuario_id, conversa_id, "conversa", mensagem, texto)
+            return self._fixa(chat, usuario_id, conversa_id, "conversa", mensagem, texto, intencao)
 
         # Pedido vago ou individual (issue #104): uma pergunta de esclarecimento antes dos agentes, uma
         # vez só; a mensagem seguinte segue o fluxo, com a pergunta de esclarecimento no Histórico.
@@ -543,15 +544,16 @@ class ServicoDeChat:
             self.historico.adicionar(usuario_id, conversa_id, chat, "assistente", esclarecimento,
                                      [MARCA_ESCLARECIMENTO])
             return RespostaDoChat(chat=chat, conversa_id=conversa_id, tipo="esclarecimento", texto=esclarecimento,
-                                  texto_com_marcadores=esclarecimento, reescrita=reescrita.origem)
+                                  texto_com_marcadores=esclarecimento, reescrita=reescrita.origem,
+                                  intencao=intencao)
 
         if not subperguntas:
             sem_llm = reescrita.origem == "regras"
             if regras.estudos:
-                return self._fixa(chat, usuario_id, conversa_id, "fora_das_areas", mensagem, MENSAGEM_ESTUDOS)
+                return self._fixa(chat, usuario_id, conversa_id, "fora_das_areas", mensagem, MENSAGEM_ESTUDOS, intencao)
             if (chat == CHAT_GERAL and not sem_llm) or intencao is not None:
                 return self._fixa(chat, usuario_id, conversa_id, "fora_das_areas", mensagem,
-                                  MENSAGEM_FORA_DAS_AREAS)
+                                  MENSAGEM_FORA_DAS_AREAS, intencao)
             # Sem termo de área e sem LLM: o agente do chat (no geral, o de Nutrição) responde ou dá o
             # "não sei" fora do domínio, como antes da issue #99.
             area = chat if chat != CHAT_GERAL else AREA_NUTRICAO
@@ -563,7 +565,7 @@ class ServicoDeChat:
             outras = [s.area for s in subperguntas if s.area != chat]
             if not proprias:
                 texto = mensagem_outra_area(outras[0])
-                return self._fixa(chat, usuario_id, conversa_id, "outra_area", mensagem, texto)
+                return self._fixa(chat, usuario_id, conversa_id, "outra_area", mensagem, texto, intencao)
             if outras:
                 redirecionamento = mensagem_outra_area(outras[0])
             subperguntas = proprias

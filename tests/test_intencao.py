@@ -113,3 +113,14 @@ def test_pedido_com_condicao_recebe_o_encaminhamento(tmp_path, agentes):
     r = _enviar(tmp_path, agentes, _llm("pedido_individual_com_condicao", [AREA_SAUDE_FISICA]),
                 "tenho pressao alta posso correr duas horas na esteira?")
     assert r.texto.endswith(ENCAMINHAMENTO_CONDICAO)
+
+
+def test_pedido_de_estudos_nao_e_conversa_social_pelas_regras():
+    from src.orquestrador.conversa import tipo_social
+    assert tipo_social("me ajuda a estudar pra prova de matematica") is None
+    assert tipo_social("me ajuda") == "apresentacao"
+
+
+def test_resposta_fixa_leva_a_intencao(tmp_path, agentes):
+    r = _enviar(tmp_path, agentes, _llm("fora_do_tema"), "Quem descobriu o arroz?")
+    assert r.intencao == "fora_do_tema"
