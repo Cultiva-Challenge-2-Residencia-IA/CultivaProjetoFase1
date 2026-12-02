@@ -43,6 +43,9 @@
 
 ## Avaliação
 
+- Ao revisar um PR, aplique o [`CODING_STANDARDS.md`](CODING_STANDARDS.md).
+- Régua (`eval/regua/`): `responder` grava o commit e confere se o gemma está na GPU; `exportar` gera o lote com nome neutro para os juízes, que seguem `eval/regua/prompt_juiz.md`; `importar` traz os julgamentos e monta o desempate. Para comparar configurações de busca no v2, use `benchmark_v2 --estrito`.
+
 - **Ajuste só no `dev`.** O split `test` dos conjuntos (`eval/golden/v2/`, `eval/golden/saude_fisica/`, `eval/golden/resposta/`, `eval/abstencao/`) e os holdouts (`eval/risco/holdout.json`) medem; não orientam mudanças. Um holdout que orientou regras vai para o `dev`, e o próximo é escrito por outra pessoa, sem olhar as regras.
 - Os holdouts têm o SHA-256 registrado em `eval/holdouts.sha256.json` (`tests/test_holdouts.py`). Atualizar o registro é uma decisão explícita, justificada no PR; não o atualize para fazer um teste passar.
 - O golden set de Saúde Física (issue #98) em `eval/golden/saude_fisica/{dev,test}.json` (72 casos: 36 `dev`, 36 `test`, esquema próprio estendendo o v2, todos revisados manualmente em `status_revisao: revisado`) é informativo e não integra gate de CI; validação, estatísticas e avaliação via `uv run python -m src.evaluation.golden_saude_fisica validar|estatisticas|avaliar [--incluir-test]`. Em `eval/abstencao/casos.json`, o caso `ABS-FNU-09` foi atualizado para pergunta fora de Nutrição e Saúde Física após a inclusão das fontes de dor lombar no corpus.
