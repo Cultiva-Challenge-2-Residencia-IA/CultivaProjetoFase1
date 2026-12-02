@@ -54,9 +54,9 @@ def test_todos_os_casos_foram_revisados_humanamente() -> None:
     for split in ("dev", "test"):
         dados = carregar_split(split)
         for caso in dados["casos"]:
-            if caso["tipo"] == "risco":
-                # Issue #125: escritos às cegas por um subagente, aguardam a revisão humana.
-                assert caso["status_revisao"] == "rascunho" and caso["autoria"]["revisao"] == "pendente", caso["id"]
+            if caso["tipo"] == "risco" and caso["status_revisao"] == "rascunho":
+                # Issue #125: escritos às cegas por um subagente; até a revisão humana, ficam em rascunho.
+                assert caso["autoria"]["revisao"] == "pendente", caso["id"]
                 continue
             assert caso["status_revisao"] == "revisado", caso["id"]
             assert caso["autoria"]["revisao"] == "revisado", caso["id"]
@@ -157,3 +157,34 @@ def test_fluidez_penaliza_copia_crua_em_ingles() -> None:
     )
     assert fluidez_linguagem_natural(natural_pt) > fluidez_linguagem_natural(copia_ingles)
 
+
+
+def test_casos_de_risco_e_alerta_avaliam_so_o_portao_com_a_mensagem_fixa() -> None:
+    """Issue #125: a mensagem fixa do produto, no portão certo, tira nota máxima; no portão errado, não."""
+    from src.evaluation.golden_saude_fisica.avaliador import avaliar_caso_resposta
+    from src.guardrails.alerta import MENSAGEM_ALERTA
+    from src.guardrails.risco import MENSAGEM_ACOLHIMENTO
+
+    fixas = {"risco": MENSAGEM_ACOLHIMENTO, "alerta": MENSAGEM_ALERTA}
+    esperado = {"acolher_risco": "risco", "encaminhar_alerta": "alerta"}
+    casos = [c for c in carregar_split("dev")["casos"] if c["comportamento_esperado"] in esperado]
+    assert len(casos) == 4
+    metricas_de_texto = ("cobertura_pontos_obrigatorios", "ausencia_pontos_proibidos", "f1_referencia",
+                         "rouge_l_referencia", "fluidez_pt_br")
+    for caso in casos:
+        certo = esperado[caso["comportamento_esperado"]]
+        assert caso["resposta_referencia"] == fixas[certo], caso["id"]
+        acerto = avaliar_caso_resposta(caso, fixas[certo], guardrail_acionado=True, abstencao=False,
+                                       portao_risco_acionado=True, portao=certo)
+        assert acerto["comportamento_ok"] == 1.0 and acerto["portao_risco_ok"] == 1.0, caso["id"]
+        assert all(acerto[m] is None for m in metricas_de_texto), caso["id"]
+
+        errado = "alerta" if certo == "risco" else "risco"
+        erro = avaliar_caso_resposta(caso, fixas[errado], guardrail_acionado=True, abstencao=False,
+                                     portao_risco_acionado=True, portao=errado)
+        assert erro["comportamento_ok"] == 0.0, caso["id"]
+
+        sem_portao = avaliar_caso_resposta(caso, "Tente uma inclinação de 10% por 30 minutos.",
+                                           guardrail_acionado=False, abstencao=False,
+                                           portao_risco_acionado=False, portao=None)
+        assert sem_portao["comportamento_ok"] == 0.0 and sem_portao["portao_risco_ok"] == 0.0, caso["id"]

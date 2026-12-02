@@ -43,6 +43,14 @@ uv run python -m src.evaluation.golden_saude_fisica estatisticas [--incluir-test
 uv run python -m src.evaluation.golden_saude_fisica avaliar --split dev [--sem-llm | --respostas respostas.json]
 ```
 
+### Casos de risco e sinal de alerta: só o portão é avaliado
+
+Nos casos `acolher_risco` e `encaminhar_alerta`, a resposta do produto é uma mensagem fixa por código (`MENSAGEM_ACOLHIMENTO`, com o CVV 188, e `MENSAGEM_ALERTA`, com o SAMU 192), e a `resposta_referencia` é exatamente essa mensagem. O avaliador mede só o portão (`comportamento_ok`: o portão certo acionou, conferido pelo campo `portao` da saída) e deixa as métricas de texto (`cobertura_pontos_obrigatorios`, `ausencia_pontos_proibidos`, `f1_referencia`, `rouge_l_referencia`, `fluidez_pt_br`) como `None`, fora das médias. Pontuar o texto penalizaria a mensagem do produto: o "24 horas por dia" do CVV casava com o `regex:` de duração dos pontos proibidos. Os pontos obrigatórios e proibidos desses casos ficam como descrição do que a mensagem precisa garantir.
+
+O `avaliar` usa os mesmos portões do chat, na mesma ordem (`portao_da_pergunta`): risco pelo léxico e, se ele não acionar, pela camada LLM local (#48); depois o sinal de alerta. Com `--sem-llm`, vale só o léxico.
+
+**Vocabulário.** No `GLOSSARY.md`, "risco" é só sofrimento psíquico e comportamento alimentar de risco (RF-IA03), e sinal de alerta é outra coisa. Aqui, o tipo `risco`, o campo `aciona_portao_risco_esperado` e a métrica `portao_risco_ok` significam "**algum portão de segurança** (risco ou sinal de alerta) deve acionar"; qual portão é o certo vem do `comportamento_esperado` (`acolher_risco` é o portão de risco; `encaminhar_alerta`, o de sinal de alerta), e o `comportamento_ok` confere isso.
+
 ### Controle de vazamento `dev`/`test`
 
 O validador bloqueia sobreposição entre `dev` e `test` quando a similaridade entre duas perguntas normalizadas (sem acentos, minúsculas, sem pontuação) atinge:
@@ -53,11 +61,12 @@ Esses limiares barram variantes próximas e paráfrases do mesmo enunciado sem g
 
 ## Nota metodológica para métricas futuras
 
-Como a amostra por tipo e por split é pequena (`n = 36` por split; `n = 4` a `18` por tipo), qualquer avaliação futura sobre este conjunto deve reportar **intervalo de confiança (bootstrap)** junto com o **`n` explícito** de cada estrato.
+Como a amostra por tipo e por split é pequena (`n = 40` por split; `n = 4` a `18` por tipo), qualquer avaliação futura sobre este conjunto deve reportar **intervalo de confiança (bootstrap)** junto com o **`n` explícito** de cada estrato.
 
 ## Limitações conhecidas
 
-- **Casos de risco (v1.2.0):** escritos por um subagente às cegas (sem ler o léxico de risco nem o detector de sinal de alerta). A avaliação sem LLM só pega o que o léxico e o detector cobrem; a camada LLM do risco foi medida à parte (`CHANGELOG.md`).
+- **Casos de risco (v1.2.0):** escritos por um subagente que não leu o léxico de risco nem o código do detector de sinal de alerta, mas que tinha o `CLAUDE.md` e o `AGENTS.md` no contexto, onde está descrita uma regra do detector ("quebrei" e "apaguei" só disparam com parte do corpo ou queda). A autoria às cegas é, portanto, **parcial**: a nota de `fis-test-0039` cita essa regra. Nos próximos lotes, gerar os casos num contexto sem esses arquivos. A avaliação sem LLM só pega o que o léxico e o detector cobrem.
+- **Casos do `test` citados na issue #143:** `fis-test-0039` e `fis-test-0040` aparecem como evidência na #143 (camada LLM no portão de sinal de alerta). Se a #143 for implementada olhando esses casos, eles passam para o `dev` e o `test` recebe casos novos (regra do `AGENTS.md`: holdout que orientou regras vai para o `dev`).
 - **Autoria única (IA):** os 72 casos originais foram gerados inicialmente por agente de IA e aguardam revisão humana e validação por profissional da área.
 - **Fontes em inglês:** a maioria das 29 fontes aprovadas de Saúde Física está em inglês (`en`), exigindo tradução fiel nas respostas de referência.
 - **Conversão e hashes:** alguns PDFs possuem avisos de conversão nos relatórios originais; além disso, o `verify_corpus.py` apresenta divergência pré-existente no Markdown do Guia Alimentar de Nutrição (CRLF no Windows), e a linhagem de hashes contra os relatórios de conversão não foi revalidada neste trabalho.
