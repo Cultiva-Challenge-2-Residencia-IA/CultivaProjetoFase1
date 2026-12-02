@@ -71,3 +71,9 @@ juízes não saibam a condição. Dois juízes às cegas; critério em que diver
 - 20 casos cobertos: cada caso vale 5 p.p.; diferença de 1 ou 2 casos está no ruído.
 - O gabarito e os juízes são subagentes do Claude, sem avaliação humana.
 - O gemma varia entre execuções; as três condições rodam uma vez cada.
+
+## Notas depois da medição
+
+- **01/12/2026:** os 7 últimos casos de O+L (Q10, Q16, Q18, Q21, Q22, Q23, Q60) rodaram numa AMD RX
+  9060 XT, e não no Apple M4, com o mesmo código (`68905b2`) e o mesmo `gemma4:e4b`. As regras de
+  decisão não mudaram. Resultado em [`resultado.md`](resultado.md).

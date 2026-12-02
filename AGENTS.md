@@ -55,6 +55,7 @@
 - Números medidos só no que orientou a solução indicam cobertura, não generalização; diga isso quando apresentá-los.
 - Gate com falha conhecida (`falha_conhecida` em `eval/gates.toml`) continua sendo falha: ele só deixa de pintar o job de vermelho. Remova a marcação quando a issue citada resolver.
 - Régua de perguntas reais (issue #118, `eval/regua/`): mede o chat inteiro com 60 perguntas como as pessoas escrevem (30 `dev`, 30 `test`), dois juízes às cegas e rubrica 0/1. Mudança que afeta as respostas deve ser medida no `dev` da régua; o `test` só é rodado no fim de um ciclo, uma vez. Não ajuste prompt, limiar ou vocabulário a partir do `test`.
+- Contexto oráculo (issue #131, `eval/oraculo/`): no `dev` da régua, troca a busca pelos Trechos de um gabarito às cegas para separar erro de busca de erro de geração. Resultado de 01/12/2026: 4 erros de busca e 2 de geração (os 2 com Trechos do gabarito descartados pelo filtro de relevância de Saúde Física), então a busca com a subpergunta (#138) vem antes do prompt v6 (#134).
 
 ## Verificação
 
