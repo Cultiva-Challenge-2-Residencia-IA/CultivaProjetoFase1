@@ -144,6 +144,26 @@ def _so_grafo(frase: str) -> bool:
     return "GRAFO" in marcadores and not any(m.startswith("T") and m[1:].isdigit() for m in marcadores)
 
 
+# Início do bloco com os caminhos do grafo causal (`traverse_for_query` em src/retrieval/graph_engine.py).
+CABECALHO_CAMINHOS_DO_GRAFO = "CAMINHOS DO GRAFO CAUSAL DE 4 CAMADAS"
+
+
+def _sem_bloco_do_grafo(campo: str) -> str:
+    """Tira do campo o bloco cru com os caminhos do grafo causal (issue #133).
+
+    A síntese extrativa acrescenta esse bloco no fim do mecanismo, e a mistura com a resposta do LLM o
+    põe entre parênteses depois do mecanismo do LLM: sem marcador [GRAFO], ele escapava de `_so_grafo`
+    e chegava ao chat com doses ("3g a 5g/dia") e temas sem relação com a pergunta.
+    """
+    inicio = campo.find(CABECALHO_CAMINHOS_DO_GRAFO)
+    if inicio < 0:
+        return campo
+    antes = campo[:inicio].rstrip()
+    if campo.rstrip().endswith(")") and antes.count("(") > antes.count(")"):
+        antes += ")"  # fecha o parêntese da mistura, que terminava depois do bloco
+    return antes
+
+
 def texto_da_resposta(resposta: ConsultantResponse, com_nota_legal: bool = True) -> str:
     """Texto do Agente de área, com os marcadores [T#], sem a frase fixa de campo sem base.
 
@@ -153,7 +173,8 @@ def texto_da_resposta(resposta: ConsultantResponse, com_nota_legal: bool = True)
     vistas: set = set()
     paragrafos = []
     for campo in (resposta.evidence_summary, resposta.physiological_mechanism, resposta.protocol_findings):
-        if not campo or not campo.strip() or campo.strip() == FRASE_SEM_BASE:
+        campo = _sem_bloco_do_grafo(campo or "")
+        if not campo.strip() or campo.strip() in (FRASE_SEM_BASE, "()"):
             continue
         for bloco in campo.strip().split("\n\n"):
             # Frase a frase: a repetição pode estar dentro do próprio bloco (o LLM repete uma frase

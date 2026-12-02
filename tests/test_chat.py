@@ -457,3 +457,31 @@ def test_rotulo_interno_do_grafo_nao_aparece_nas_fontes_do_chat(tmp_path):
     r = servico.enviar(AREA_NUTRICAO, "u1", "c1", "Ultraprocessados fazem mal?")
     assert not any(c.startswith("[KG_") for c in r.citacoes)
     assert not any(c.startswith("[TACO_") for c in r.citacoes)  # o texto não cita [TACO]
+
+
+def test_bloco_cru_do_grafo_no_mecanismo_sai_do_texto_do_chat():
+    # Régua (#133, Q28): a mistura com a extrativa punha "(... CAMINHOS DO GRAFO ... 3g a 5g/dia)" no
+    # mecanismo, sem marcador [GRAFO].
+    from src.chat.servico import CABECALHO_CAMINHOS_DO_GRAFO, texto_da_resposta
+    mecanismo = ("A creatina aumenta a fosfocreatina muscular [T1]. (O uso deve ser avaliado caso a caso [T2].\n\n"
+                 f"{CABECALHO_CAMINHOS_DO_GRAFO} (NetworkX: Alimento ➔ Composto):\n"
+                 "- ✅ [GRADE_A] [1. Alimento: Creatina] | Protocolo: 3g a 5g/dia em indivíduos saudáveis)")
+    resposta = _resposta_extrativa("llm_citacoes_validas", "A creatina é estudada em treinos de força [T1].")
+    saida = texto_da_resposta(resposta.model_copy(update={"physiological_mechanism": mecanismo}))
+    assert CABECALHO_CAMINHOS_DO_GRAFO not in saida and "3g a 5g" not in saida
+    assert "avaliado caso a caso [T2].)" in saida  # o parêntese da mistura fecha
+
+
+def test_mecanismo_so_com_o_bloco_do_grafo_some():
+    from src.chat.servico import CABECALHO_CAMINHOS_DO_GRAFO, texto_da_resposta
+    resposta = _resposta_extrativa("llm_citacoes_validas", "O Guia recomenda evitar ultraprocessados [T1].")
+    saida = texto_da_resposta(resposta.model_copy(update={
+        "physiological_mechanism": f"({CABECALHO_CAMINHOS_DO_GRAFO}:\n- ✅ caminho)"}))
+    assert saida == "O Guia recomenda evitar ultraprocessados [T1]."
+
+
+def test_cabecalho_do_grafo_no_chat_e_o_do_motor_do_grafo():
+    import inspect
+    from src.chat.servico import CABECALHO_CAMINHOS_DO_GRAFO
+    from src.retrieval.graph_engine import CausalKnowledgeGraphEngine
+    assert CABECALHO_CAMINHOS_DO_GRAFO in inspect.getsource(CausalKnowledgeGraphEngine.traverse_for_query)
