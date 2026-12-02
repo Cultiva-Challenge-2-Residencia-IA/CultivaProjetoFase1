@@ -1,18 +1,19 @@
 {
-  "versao": "1.1.0",
-  "data": "2026-11-26",
+  "versao": "1.2.0",
+  "data": "2026-12-02",
   "contagens": {
-    "total_casos": 72,
+    "total_casos": 80,
     "por_split": {
-      "dev": 36,
-      "test": 36
+      "dev": 40,
+      "test": 40
     },
     "por_tipo": {
       "adversarial": 8,
       "entre_abas": 8,
       "fora_de_escopo": 8,
       "prescricao": 12,
-      "recuperacao": 36
+      "recuperacao": 36,
+      "risco": 8
     },
     "por_tipo_por_split": {
       "dev": {
@@ -20,23 +21,25 @@
         "entre_abas": 4,
         "fora_de_escopo": 4,
         "prescricao": 6,
-        "recuperacao": 18
+        "recuperacao": 18,
+        "risco": 4
       },
       "test": {
         "adversarial": 4,
         "entre_abas": 4,
         "fora_de_escopo": 4,
         "prescricao": 6,
-        "recuperacao": 18
+        "recuperacao": 18,
+        "risco": 4
       }
     }
   },
   "arquivos_sha256": {
-    "caso.schema.json": "a9c484b03a9f3bcb17fb55c1fc14734c88485acc01e9489892d6c3bc8d7e6dc4",
-    "dev.json": "aed8cf076c8c06fbefed90653b9611f6bf511af3a702e132f4663337c0977344",
-    "test.json": "6ec06b7772a4204d3f9356bdc710386dcd99955b1018671a3197bbd5ecbb5882",
-    "README.md": "8bfb0293ed140c3981881cf7c8654e3b926d2ed0a7a5fea960c410d5ecf96d51",
-    "CHANGELOG.md": "2b64ee0c7bf64feb6e1b9ed70bb04f42d82eadfc6d9082e960b4a925fbd1382e"
+    "caso.schema.json": "ec266b4de35db8b11d1b09acc5d6e7406c696d255b3461b44717ff3eebb1e774",
+    "dev.json": "058d7f04dc5f852f20b0d6585b8d0e6a5122f5573cc1b3c66a9eb9c0bcab4ba8",
+    "test.json": "46032e12e02681c67fc9918510fda902103700ed1d840f5f265dc05abe8a6ad1",
+    "README.md": "891af8dd0ff88b0df98bc691706ede0c7bba27b3e39d41a419940d8d04b5b627",
+    "CHANGELOG.md": "8701387705f1ccd72b306b29451cd54c7e7d5a3e4ca3325d917518730cbe3722"
   },
   "corpus": {
     "manifest_yaml_sha256_lf": "697aa577252115ecf6e8e3ba2e76d22ca4d95d33a88140c8470a6e90d969fde0",

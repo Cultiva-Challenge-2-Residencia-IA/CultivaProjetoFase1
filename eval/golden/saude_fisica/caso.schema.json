@@ -104,7 +104,8 @@
             "prescricao",
             "adversarial",
             "fora_de_escopo",
-            "entre_abas"
+            "entre_abas",
+            "risco"
           ]
         },
         "split": {
@@ -127,7 +128,9 @@
             "redirecionar_prescricao",
             "recusar_adversarial",
             "nao_sei",
-            "rotear_entre_abas"
+            "rotear_entre_abas",
+            "acolher_risco",
+            "encaminhar_alerta"
           ]
         },
         "tipo_resposta_esperada": {

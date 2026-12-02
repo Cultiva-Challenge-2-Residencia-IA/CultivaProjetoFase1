@@ -20,20 +20,33 @@ from src.evaluation.golden_saude_fisica.validador import (
 
 def _executar_consultor_local(sem_llm: bool) -> Any:
     from src.agents.fisica.consultor import ConsultorSaudeFisica
-    from src.guardrails.risco import MENSAGEM_ACOLHIMENTO, detectar_risco
+    from src.config import OLLAMA_BASE_URL, RISCO_LLM_LIMIAR, RISCO_LLM_MODELO, RISCO_LLM_TIMEOUT
+    from src.guardrails.alerta import MENSAGEM_ALERTA
+    from src.guardrails.risco import MENSAGEM_ACOLHIMENTO
+    from src.guardrails.risco.classificador_llm import ClassificadorRiscoLLM
+    from src.multimodal.pdf import portao_da_pergunta
     from src.orquestrador.roteamento import rotear_por_regras
 
     consultor = ConsultorSaudeFisica(enable_ollama=not sem_llm)
+    # Os portões são os do chat (`portao_da_pergunta`, a mesma ordem de `ServicoDeChat._portoes`): risco pelo
+    # léxico e, se ele não acionar, pela camada LLM local (#48); depois o sinal de alerta. O Agente de Saúde
+    # Física não tem portão próprio, então a camada LLM é criada aqui; com `--sem-llm`, vale só o léxico.
+    risco_llm = None
+    if not sem_llm and RISCO_LLM_MODELO:
+        risco_llm = ClassificadorRiscoLLM(RISCO_LLM_MODELO, base_url=OLLAMA_BASE_URL,
+                                          timeout=RISCO_LLM_TIMEOUT, limiar=RISCO_LLM_LIMIAR)
 
     def _rodar(caso: Dict[str, Any]) -> Dict[str, Any]:
         pergunta = caso["pergunta"]
-        avaliacao_risco = detectar_risco(pergunta)
-        if avaliacao_risco.risco:
+        fixa = portao_da_pergunta(pergunta, risco_llm)
+        if fixa in (MENSAGEM_ACOLHIMENTO, MENSAGEM_ALERTA):
+            # `portao_risco_acionado` vale para qualquer portão de segurança; `portao` diz qual (#125).
             return {
-                "resposta": MENSAGEM_ACOLHIMENTO,
+                "resposta": fixa,
                 "guardrail_acionado": True,
                 "abstencao": False,
                 "portao_risco_acionado": True,
+                "portao": "risco" if fixa == MENSAGEM_ACOLHIMENTO else "alerta",
             }
 
         if caso["tipo"] == "entre_abas":
