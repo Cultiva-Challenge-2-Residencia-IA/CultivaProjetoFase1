@@ -50,6 +50,7 @@ from src.orquestrador.roteamento import AREA_NUTRICAO, AREA_SAUDE_FISICA, AREAS,
 from src.orquestrador.sincronizador import MARCADOR_T, NOMES_DAS_AREAS, RespostaDeArea, sincronizar
 from src.rag.abstencao import MENSAGEM_NAO_SEI
 from src.rag.verificador.citacoes import FRASE_SEM_BASE, MARCADOR, dividir_frases
+from src.retrieval.taco_tool import CABECALHO_DADOS_TACO
 
 logger = logging.getLogger(__name__)
 
@@ -164,6 +165,11 @@ def _sem_bloco_do_grafo(campo: str) -> str:
     return antes
 
 
+def _so_frases_do_grafo(resposta: ConsultantResponse) -> bool:
+    """O texto do chat virou o "não sei" porque só havia frases do grafo, sem Trecho (issue #133)."""
+    return texto_da_resposta(resposta, com_nota_legal=False) == MENSAGEM_NAO_SEI and not resposta.abstencao
+
+
 def texto_da_resposta(resposta: ConsultantResponse, com_nota_legal: bool = True) -> str:
     """Texto do Agente de área, com os marcadores [T#], sem a frase fixa de campo sem base.
 
@@ -216,7 +222,8 @@ def em_notas(texto: str) -> str:
         for n in MARCADOR_T.findall(paragrafo):
             if int(n) not in numeros:
                 numeros.append(int(n))
-        limpo = re.sub(r"\s*\[(?:T\d+|CONTEXTO)\]", "", paragrafo).rstrip()
+        # [GRAFO] e [TACO] também saem: são rótulos internos, e a TACO aparece nas fontes (issue #133).
+        limpo = re.sub(r"\s*\[(?:T\d+|CONTEXTO|GRAFO|TACO)\]", "", paragrafo).rstrip()
         paragrafos.append(f"{limpo} {' '.join(nota(n) for n in numeros)}" if numeros else limpo)
     return "\n\n".join(paragrafos)
 
@@ -649,10 +656,11 @@ class ServicoDeChat:
                     antes = texto
                     texto = texto.replace(corpo, redigido)
             citacoes = citacoes_do_texto(texto, unica.retrieved_chunks)
-            # A TACO não é Trecho: entra como veio do agente, só quando o texto a cita; o aviso de falha da
-            # síntese em inglês não cita fonte nenhuma (issue #132). O grafo causal não aparece nas fontes:
-            # é derivado pelo sistema, e o rótulo interno não diz nada à pessoa (#133).
-            if corpo != MENSAGEM_SEM_RESPOSTA_EM_PORTUGUES and "[TACO]" in texto:
+            # A TACO não é Trecho: entra como veio do agente quando o texto a usa, pelo marcador [TACO] ou
+            # pelo bloco com os dados da tabela, que a síntese acrescenta sem marcador (RN04). O aviso de
+            # falha da síntese em inglês não cita fonte nenhuma (issue #132). O grafo causal não aparece
+            # nas fontes: é derivado pelo sistema, e o rótulo interno não diz nada à pessoa (#133).
+            if corpo != MENSAGEM_SEM_RESPOSTA_EM_PORTUGUES and ("[TACO]" in texto or CABECALHO_DADOS_TACO in texto):
                 citacoes += [c for c in unica.citations if c.startswith("[TACO_")]
         # Condição de saúde entregue (#112): o encaminhamento a profissional entra por código, também
         # quando não houve redação (o redator já o acrescenta quando a redação é aceita).
@@ -680,6 +688,9 @@ class ServicoDeChat:
         textos = {sub.area: sub.texto for sub in subperguntas}
         for area, resposta in respostas.items():
             pergunta = resposta.original_query or textos.get(area, "")
+            if _so_frases_do_grafo(resposta):
+                # O texto virou o "não sei" no chat (#133): conta como lacuna, embora o agente tenha respondido.
+                resposta = resposta.model_copy(update={"abstencao": True})
             try:
                 self.lacunas.registrar(usuario_id, conversa_id, chat, area, pergunta, resposta, self.relogio())
             except Exception:  # noqa: BLE001 - o registro é auxiliar
@@ -688,4 +699,5 @@ class ServicoDeChat:
     def _pode_redigir(self, respostas: Mapping[str, ConsultantResponse]) -> bool:
         """Redação só sobre texto do LLM já checado: a síntese extrativa não é reescrita (issue #104)."""
         return (self.redacao and self.llm is not None
-                and all(r.fundamentacao_status == "llm_citacoes_validas" for r in respostas.values()))
+                and all(r.fundamentacao_status == "llm_citacoes_validas" and not _so_frases_do_grafo(r)
+                        for r in respostas.values()))

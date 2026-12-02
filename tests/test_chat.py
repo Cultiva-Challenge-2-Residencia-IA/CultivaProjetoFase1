@@ -485,3 +485,55 @@ def test_cabecalho_do_grafo_no_chat_e_o_do_motor_do_grafo():
     from src.chat.servico import CABECALHO_CAMINHOS_DO_GRAFO
     from src.retrieval.graph_engine import CausalKnowledgeGraphEngine
     assert CABECALHO_CAMINHOS_DO_GRAFO in inspect.getsource(CausalKnowledgeGraphEngine.traverse_for_query)
+
+
+def test_bloco_da_taco_no_texto_cita_a_taco_nas_fontes(tmp_path):
+    # Revisão do PR #141: a síntese acrescenta o bloco da TACO sem o marcador [TACO]; com os valores no
+    # texto, a fonte precisa aparecer (RN04).
+    from src.retrieval.taco_tool import CABECALHO_DADOS_TACO
+
+    class AgenteComTaco(AgenteFalso):
+        def responder(self, *args, **kwargs):
+            r = super().responder(*args, **kwargs)
+            return r.model_copy(update={
+                "evidence_summary": "O ovo é fonte de proteína segundo o guia [T1].",
+                "protocol_findings": (f"{CABECALHO_DADOS_TACO} (4ª Ed. Unicamp — por 100g):\n"
+                                      "- Ovo, de galinha, inteiro, cozido: Energia: 145.7 kcal | Proteína: 13.29 g"),
+                "citations": ["[TACO_4ED_UNICAMP] Tabela Brasileira de Composição de Alimentos"],
+                "fundamentacao_status": "llm_citacoes_validas"})
+
+    agentes = {AREA_NUTRICAO: AgenteComTaco(AREA_NUTRICAO), AREA_SAUDE_FISICA: AgenteFalso(AREA_SAUDE_FISICA)}
+    r = _servico(tmp_path, agentes).enviar(AREA_NUTRICAO, "u1", "c1", "O ovo tem quanta proteína?")
+    assert "13.29 g" in r.texto
+    assert any(c.startswith("[TACO_") for c in r.citacoes)
+
+
+def test_rotulos_internos_nao_aparecem_no_texto_exibido(tmp_path):
+    class AgenteGrafoComTrecho(AgenteFalso):
+        def responder(self, *args, **kwargs):
+            r = super().responder(*args, **kwargs)
+            return r.model_copy(update={
+                "evidence_summary": ("A creatina aumenta a força em treinos intensos segundo os ensaios [T1][GRAFO]. "
+                                     "O feijão tem proteína [TACO]."),
+                "fundamentacao_status": "llm_citacoes_validas"})
+
+    agentes = {AREA_NUTRICAO: AgenteGrafoComTrecho(AREA_NUTRICAO), AREA_SAUDE_FISICA: AgenteFalso(AREA_SAUDE_FISICA)}
+    r = _servico(tmp_path, agentes).enviar(AREA_NUTRICAO, "u1", "c1", "Creatina funciona?")
+    assert "[GRAFO]" not in r.texto and "[TACO]" not in r.texto
+    assert "segundo os ensaios. O feijão tem proteína. ¹" in r.texto  # sem espaço sobrando antes do ponto
+
+
+def test_nao_sei_por_so_haver_frase_do_grafo_vira_lacuna(tmp_path):
+    from src.rag.abstencao import MENSAGEM_NAO_SEI
+
+    class AgenteSoGrafo(AgenteFalso):
+        def responder(self, *args, **kwargs):
+            r = super().responder(*args, **kwargs)
+            return r.model_copy(update={"evidence_summary": "A tapioca é indicada para quem tem diabetes [GRAFO].",
+                                        "fundamentacao_status": "llm_citacoes_validas"})
+
+    agentes = {AREA_NUTRICAO: AgenteSoGrafo(AREA_NUTRICAO), AREA_SAUDE_FISICA: AgenteFalso(AREA_SAUDE_FISICA)}
+    servico = _servico(tmp_path, agentes)
+    r = servico.enviar(AREA_NUTRICAO, "u1", "c1", "Tapioca serve para quem tem diabetes?")
+    assert r.texto == MENSAGEM_NAO_SEI
+    assert [lacuna["tipo"] for lacuna in servico.lacunas.listar()] == ["nao_sei"]
