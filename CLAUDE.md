@@ -73,7 +73,7 @@ uv run python -m src.evaluation.multiagentes latencia --split dev --rotulo <nome
 uv run python -m src.evaluation.projetor extracao|selecao|resposta --split dev
 
 # Camada LLM do portão de sinal de alerta (issue #143; eval/alerta/criterios.md; exige o Ollama)
-uv run python -m src.evaluation.alerta casos|comuns|risco --rotulo <nome> [--com-alerta] [--split dev | --conjunto dev]
+uv run python -m src.evaluation.alerta casos|comuns|risco|mistos --rotulo <nome> [--com-alerta] [--split dev | --conjunto dev]
 
 # Guardrail de prescrição (issue #39) e redação final (issue #104); critérios em eval/prescricao/ e eval/redacao/
 uv run python -m src.evaluation.prescricao --split dev [--sem-llm]
