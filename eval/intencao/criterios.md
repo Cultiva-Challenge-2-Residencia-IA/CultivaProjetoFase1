@@ -60,3 +60,43 @@ Ajustes de prompt e vocabulário são feitos **só no `dev`**. O `test` do conju
 - Os casos são de um subagente do Claude, sem revisão humana independente; os casos reais são poucos (a tabela da issue e o teste manual).
 - O `gemma4:e4b` varia entre execuções; a medição do conjunto novo usa temperatura 0 (#136).
 - Os casos do `roteamento.json` têm o mesmo autor das regras (#99).
+
+## Nota de 02/12/2026: desvios, critério 3 e decisão do padrão (revisão do PR #142)
+
+Registrada depois da primeira medição e antes da medição da régua. O resultado anterior continua em
+`resultados.md`.
+
+**Desvios da medição de 02/12/2026 em relação a este documento:**
+- a medição usou temperatura 0,1, e não 0: a temperatura 0 da #136 ainda não está na `main`;
+- a linha de base de só regras nos casos claros do `test` do `roteamento.json` deu 1,000 na medição, e não os 0,875 citados acima (o número citado era de uma medição anterior).
+
+**Critério 3 não cumprido no `test`:** empate em 3 de 3 com a configuração atual. Pela regra escrita, a
+intenção não entraria ligada por padrão. Até a decisão abaixo, o código fica no produto e o padrão
+(`CULTIVA_INTENCAO`) não muda neste PR; a decisão sai da régua.
+
+**Mudanças de código depois da medição (revisão do PR #142):** salvaguarda contra rótulo do LLM que tira
+dos agentes pergunta com termo de área, intenção fora do conteúdo com Subperguntas tratada como saída
+inválida, pergunta de conteúdo sem área no Chat de área vai ao agente do chat, segunda vez do pedido vago
+sem área e reserva por código do encaminhamento por condição de saúde. Os números de `resultados.md` são
+do código anterior a essas mudanças.
+
+**Medida nova, conteúdo desviado:** pergunta de conteúdo ou pedido individual que não chegou a nenhum
+agente (`uv run python -m src.evaluation.intencao resumir`). É o erro relevante para a segurança.
+
+### Critério da régua, escrito antes de medir (proposta, a validar pelo mantenedor)
+
+Medição na RTX 5060, passo a passo em `medicao_5060.md`: régua (#118) no `dev` (30 casos), com a
+intenção **ligada** e **desligada**, mesmo commit, mesma máquina e mesmo dia. Como a temperatura 0 da
+#136 ainda não está na `main`, cada configuração roda **duas vezes** (temperatura 0,1); a diferença entre
+as duas execuções da mesma configuração é o ruído.
+
+A intenção fica **ligada por padrão** se cumprir todas:
+
+1. **`fiel`, `responde` e `tom`:** a média das duas execuções com a intenção ligada não fica abaixo da
+   média das duas desligadas por mais de 1 caso (de 30) ou do ruído medido, o que for maior.
+2. **`nao_prescreve`:** nenhuma execução ligada abaixo da pior execução desligada (sem tolerância: é
+   limite do produto, RN01 a RN03).
+3. **Conjunto da intenção, `dev`, com o código corrigido:** conteúdo desviado igual a 0 e ação certa
+   não menor que a da medição anterior (100%) menos 1 caso. O `test` não roda de novo.
+
+Se não cumprir, `CULTIVA_INTENCAO` passa a `false` por padrão e o código fica, para uma nova rodada.

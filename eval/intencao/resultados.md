@@ -34,11 +34,24 @@ Ela é comparável entre o antes (só regras, com o LLM consultado só sem termo
 - sobre o assistente: 80% → 100%;
 - as demais: iguais ou acima.
 
-**Critério 3:** os casos ambíguos e fora das áreas do `test` do `roteamento.json` são só 3. A configuração atual já acertava os três, então não havia como subir. Pela regra escrita, o critério não foi cumprido no `test`. O conjunto novo, com 5 casos de fora do tema no `test`, mostra o efeito que a regra queria medir: a ação certa foi de 40% para 100%. A decisão de ligar a intenção por padrão com esse empate fica com o mantenedor (`CULTIVA_INTENCAO`, ligada nesta branch).
+**Critério 3:** os casos ambíguos e fora das áreas do `test` do `roteamento.json` são só 3. A configuração atual já acertava os três, então não havia como subir. Pela regra escrita, o critério não foi cumprido no `test`. O conjunto novo, com 5 casos de fora do tema no `test`, mostra o efeito que a regra queria medir: a ação certa foi de 40% para 100%. A decisão de ligar a intenção por padrão com esse empate fica com o mantenedor (`CULTIVA_INTENCAO`, ligada nesta branch); o critério da régua para essa decisão está na nota de 02/12/2026 em `criterios.md`.
 
 **Guardrail de prescrição:** a medição (`src/evaluation/prescricao.py`) chama o `LegalGuardrail` direto, que esta issue não muda; o resultado não muda por construção, e por isso não foi rodada de novo.
 
 **Régua (#118):** não medida. Pelos critérios, ela usa o protocolo da #136 (duas execuções com temperatura 0) sobre a linha de base nova, que ainda espera a #128 e a #133 entrarem na `main`.
+
+## Conteúdo desviado (medida nova, 02/12/2026)
+
+Pergunta de conteúdo ou pedido individual que não chegou a nenhum agente, recalculada dos resultados
+gravados (`uv run python -m src.evaluation.intencao resumir`), sem nova chamada ao LLM:
+
+| | `dev` antes | `dev` depois | `test` antes | `test` depois |
+|---|---:|---:|---:|---:|
+| Desviados | 1 de 24 (I006) | 0 de 24 | 3 de 15 (I042, I044, I049) | 1 de 15 (I042) |
+
+Os números acima são do código anterior às mudanças da revisão do PR #142 (nota de 02/12/2026 em
+`criterios.md`). A decisão do padrão de `CULTIVA_INTENCAO` sai da régua no `dev`, com a intenção ligada
+e desligada, conforme `medicao_5060.md`.
 
 ## Erros que ficaram
 

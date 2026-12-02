@@ -81,7 +81,7 @@ uv run python -m src.chat.autenticacao gerar-segredo
 uv run python -m src.chat.autenticacao emitir --usuario usuario-teste
 
 # Intenção da mensagem (issue #129; eval/intencao/criterios.md; exige o Ollama; CULTIVA_INTENCAO=false mede o antes)
-uv run python -m src.evaluation.intencao medir --split dev --rotulo <nome>
+uv run python -m src.evaluation.intencao medir|resumir --split dev --rotulo <nome>   # resumir: conteúdo desviado, sem o Ollama
 
 # Régua de perguntas reais (issue #118; eval/regua/criterios.md; responder exige o Ollama e grava a cada resposta)
 uv run python -m src.evaluation.regua responder|exportar|importar|resultado|calibrar --split dev --rotulo <nome>  # juízes: eval/regua/prompt_juiz.md
