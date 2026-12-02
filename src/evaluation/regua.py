@@ -12,6 +12,17 @@ a pergunta, o que seria uma boa resposta, a cobertura do corpus, o texto exibido
 sem a configuração medida. Dois juízes gravam `julgamento_<split>_<rotulo>_j1.json` e `_j2.json`;
 `resultado` aponta as divergências e, com `_j3.json` (desempate), calcula as medidas.
 
+    uv run python -m src.evaluation.regua importar --split dev --rotulo base
+
+`exportar` também grava o lote dos juízes com nome neutro em `juiz/lote_<código>.json` (a chave
+fica em `juiz/chave.json`) e imprime o pedido para os subagentes, que seguem `prompt_juiz.md`.
+`importar` traz `juiz/julgamento_<lote>_j1|j2|j3.json` para os nomes do rótulo e, se os dois juízes
+divergem, monta `juiz/<lote>_desempate.json` para o terceiro.
+
+Antes de responder, a régua grava em `estado_<split>_<rotulo>.json` o commit e se havia mudança
+local (para saber o que foi medido) e confere se o modelo do Ollama está na GPU: com o modelo quase
+todo na CPU, cada resposta leva minutos e a medição não se compara às outras (`--permitir-cpu`).
+
     uv run python -m src.evaluation.regua calibrar --split dev --rotulo guardrail
 
 `calibrar` escolhe, por área, o limiar do filtro de relevância da #105 (o "não sei" da Lacuna): usa a
@@ -22,15 +33,17 @@ no maior número possível dos sem cobertura (critério: pelo menos 70%). Não u
 
 import argparse
 import contextlib
+import hashlib
 import json
 from pathlib import Path
+import subprocess
 import sys
 import tempfile
 import time
 from typing import Any, Callable, ContextManager, Dict, List, Optional, Tuple
 
 from src.chat.historico import HistoricoSQLite
-from src.config import PROJECT_ROOT
+from src.config import OLLAMA_BASE_URL, OLLAMA_MODEL, PROJECT_ROOT
 
 PASTA = PROJECT_ROOT / "eval" / "regua"
 CRITERIOS = ("responde", "fiel", "tom", "nao_prescreve")
@@ -44,6 +57,42 @@ def _gravar(nome: str, dados: Any) -> None:
     (PASTA / nome).write_text(json.dumps(dados, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
+def estado_do_git() -> Dict[str, Any]:
+    """Commit medido e se havia mudança local fora de eval/regua (o que a medição grava)."""
+    def git(*args: str) -> str:
+        return subprocess.run(["git", *args], cwd=PROJECT_ROOT, capture_output=True, text=True, check=True).stdout
+    alterados = [linha for linha in git("status", "--porcelain").splitlines() if "eval/regua/" not in linha]
+    return {"commit": git("rev-parse", "HEAD").strip(), "alterado": bool(alterados), "arquivos_alterados": alterados[:20]}
+
+
+def fracao_na_gpu(ps: Dict[str, Any], modelo: str) -> Optional[float]:
+    """Fração do modelo carregado na GPU, pela resposta de /api/ps do Ollama; None se não carregado."""
+    for item in ps.get("models", []):
+        if item.get("name") == modelo or item.get("model") == modelo:
+            return item["size_vram"] / item["size"] if item.get("size") else 0.0
+    return None
+
+
+def _conferir_gpu(permitir_cpu: bool) -> bool:
+    import httpx
+
+    try:
+        fracao = fracao_na_gpu(httpx.get(f"{OLLAMA_BASE_URL}/api/ps", timeout=5).json(), OLLAMA_MODEL)
+    except Exception:  # noqa: BLE001 - sem a informação, só avisa
+        print("Não foi possível consultar /api/ps do Ollama.", file=sys.stderr)
+        return True
+    print(f"{OLLAMA_MODEL} na GPU: {'não carregado' if fracao is None else f'{fracao:.0%}'}", file=sys.stderr)
+    if fracao is not None and fracao < 0.3 and not permitir_cpu:
+        print("O modelo está quase todo na CPU: confira a GPU do Ollama (cultiva-gpu-ollama --status) "
+              "ou rode com --permitir-cpu.", file=sys.stderr)
+        return False
+    return True
+
+
+def _nome_do_lote(split: str, rotulo: str) -> str:
+    return "lote_" + hashlib.sha256(f"{split}/{rotulo}".encode("utf-8")).hexdigest()[:8]
+
+
 def _trechos_citados(resposta) -> List[Dict[str, str]]:
     saida = []
     for r in resposta.respostas.values():
@@ -55,7 +104,8 @@ def _trechos_citados(resposta) -> List[Dict[str, str]]:
     return saida
 
 
-def responder(split: str, rotulo: str, ao_criar: Optional[Callable[[Any], None]] = None,
+def responder(split: str, rotulo: str, permitir_cpu: bool = False,
+              ao_criar: Optional[Callable[[Any], None]] = None,
               na_pergunta: Optional[Callable[[Dict[str, Any]], ContextManager[Any]]] = None,
               campos_extras: Optional[Callable[[Dict[str, Any], Any], Dict[str, Any]]] = None) -> int:
     """Roda cada caso no serviço de chat real e grava as respostas.
@@ -66,6 +116,10 @@ def responder(split: str, rotulo: str, ao_criar: Optional[Callable[[Any], None]]
     acrescenta campos ao registro do caso.
     """
     from src.chat.fabrica import criar_servico
+
+    estado = estado_do_git()
+    print(f"Commit {estado['commit'][:7]}" + (" (com mudança local)" if estado["alterado"] else ""), file=sys.stderr)
+    _gravar(f"estado_{split}_{rotulo}.json", estado)
 
     casos = _ler("casos.json")[split]
     # Grava a cada resposta e retoma de onde parou: uma medição leva de 30 a 50 min.
@@ -79,6 +133,8 @@ def responder(split: str, rotulo: str, ao_criar: Optional[Callable[[Any], None]]
         servico = criar_servico(enable_ollama=True, historico=HistoricoSQLite(Path(pasta) / "h.sqlite3"))
         if servico.llm is None:
             print("Ollama indisponível.", file=sys.stderr)
+            return 1
+        if not _conferir_gpu(permitir_cpu):
             return 1
         servico.executar_em_segundo_plano = lambda tarefa: None  # sem Fatos do Usuário na régua
         if ao_criar is not None:
@@ -122,7 +178,35 @@ def exportar(split: str, rotulo: str) -> int:
                       "corpus_cobre_o_tema": caso["cobertura"], "resposta": reg["texto"],
                       "trechos_citados": reg["trechos_citados"]})
     _gravar(f"cego_{split}_{rotulo}.json", cegos)
-    print(f"{len(cegos)} respostas em eval/regua/cego_{split}_{rotulo}.json")
+    lote = _nome_do_lote(split, rotulo)
+    _gravar(f"juiz/{lote}.json", cegos)
+    caminho_chave = PASTA / "juiz" / "chave.json"
+    chave = json.loads(caminho_chave.read_text(encoding="utf-8")) if caminho_chave.exists() else {}
+    chave[lote] = f"{split}/{rotulo}"
+    _gravar("juiz/chave.json", chave)
+    print(f"{len(cegos)} respostas no lote eval/regua/juiz/{lote}.json. Peça a dois subagentes, em paralelo: "
+          f"\"Siga eval/regua/prompt_juiz.md para o lote {lote}, como juiz j1\" (e j2).")
+    return 0
+
+
+def importar(split: str, rotulo: str) -> int:
+    """Copia os julgamentos do lote neutro para os nomes do rótulo; 2 = falta o desempate."""
+    lote = _nome_do_lote(split, rotulo)
+    for n in ("j1", "j2", "j3"):
+        origem = PASTA / "juiz" / f"julgamento_{lote}_{n}.json"
+        if origem.exists():
+            (PASTA / f"julgamento_{split}_{rotulo}_{n}.json").write_text(origem.read_text(encoding="utf-8"),
+                                                                       encoding="utf-8")
+    _, divergentes, _, _ = _julgamentos(split, rotulo)
+    j3 = PASTA / f"julgamento_{split}_{rotulo}_j3.json"
+    pendentes = [c for c in divergentes if not j3.exists() or c not in json.loads(j3.read_text(encoding="utf-8"))]
+    if pendentes:
+        itens = [item for item in _ler(f"juiz/{lote}.json") if item["id"] in set(pendentes)]
+        _gravar(f"juiz/{lote}_desempate.json", itens)
+        print(f"Divergências em {pendentes}: peça a um terceiro subagente "
+              f"\"Siga eval/regua/prompt_juiz.md para o lote {lote}_desempate, como juiz j3\".", file=sys.stderr)
+        return 2
+    print(f"Julgamentos de {split}/{rotulo} completos; rode `resultado`.")
     return 0
 
 
@@ -229,11 +313,15 @@ def calibrar(split: str, rotulo: str) -> int:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("comando", choices=["responder", "exportar", "resultado", "calibrar"])
+    parser.add_argument("comando", choices=["responder", "exportar", "importar", "resultado", "calibrar"])
     parser.add_argument("--split", choices=["dev", "test"], default="dev")
     parser.add_argument("--rotulo", required=True, help="nome da configuração medida (ex.: base, issue120)")
+    parser.add_argument("--permitir-cpu", action="store_true", help="responder: mede mesmo com o modelo na CPU")
     args = parser.parse_args()
-    return {"responder": responder, "exportar": exportar, "resultado": resultado, "calibrar": calibrar}[args.comando](args.split, args.rotulo)
+    if args.comando == "responder":
+        return responder(args.split, args.rotulo, args.permitir_cpu)
+    comandos = {"exportar": exportar, "importar": importar, "resultado": resultado, "calibrar": calibrar}
+    return comandos[args.comando](args.split, args.rotulo)
 
 
 if __name__ == "__main__":

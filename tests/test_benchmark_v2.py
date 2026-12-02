@@ -81,6 +81,18 @@ def test_ndcg_premia_nota_alta_no_topo():
     assert so_parcial["acerto_trecho"] == 1.0 and so_parcial["acerto_completo"] == 0.0
 
 
+def test_recall_e_ndcg_usam_o_ideal_com_o_limite_por_documento():
+    """Com 2 Trechos por documento no top-k, cinco relevantes do mesmo documento não cabem todos:
+    o ideal respeita o limite, e o sistema que acerta os 2 possíveis chega a 1,0."""
+    notas = {f"guia-p0{i}0-01": 2 for i in range(1, 6)}  # 5 relevantes, todos do Guia
+    recuperados = ["guia-p010-01", "guia-p020-01", "x-p001-01", "y-p001-01"]
+    m = b.metricas_de_recuperacao(notas, recuperados, k=4, max_por_documento=2)
+    assert m["recall_trecho"] == pytest.approx(1.0)
+    assert m["ndcg_trecho"] == pytest.approx(1.0)
+    so_um = b.metricas_de_recuperacao(notas, ["guia-p010-01", "x-p001-01"], k=4, max_por_documento=2)
+    assert so_um["recall_trecho"] == pytest.approx(0.5)
+
+
 def test_metrica_ignora_o_que_vem_depois_do_top_k():
     m = b.metricas_de_recuperacao({"a-p001-01": 2}, ["b-p001-01", "a-p001-01"], k=1)
     assert m["acerto_trecho"] == 0.0 and m["acerto_fonte"] == 0.0
@@ -161,3 +173,14 @@ def test_abstencao_so_conta_com_o_campo_da_resposta():
     assert b.avaliar_caso(caso, resposta, k=4)["abstencao"] == 0.0
     resposta.abstencao = True
     assert b.avaliar_caso(caso, resposta, k=4)["abstencao"] == 1.0
+
+
+def test_modo_estrito_falha_com_trecho_nao_julgado(monkeypatch):
+    relatorio = {"casos": 1, "casos_por_split": {}, "top_k": 4, "casos_revisados": 1,
+                 "trechos_nao_julgados_no_top_k": 2, "overall_metrics": {}, "metricas_informativas": {},
+                 "por_split": {}}
+    monkeypatch.setattr(b, "executar", lambda enable_ollama: relatorio)
+    b.main(["--no-ollama"])  # sem --estrito, só avisa
+    with pytest.raises(SystemExit) as saida:
+        b.main(["--no-ollama", "--estrito"])
+    assert saida.value.code == 3
