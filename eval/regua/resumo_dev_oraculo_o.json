@@ -1,0 +1,21 @@
+{
+  "rotulo": "oraculo_o",
+  "casos": 30,
+  "responde": 0.733,
+  "fiel": 0.867,
+  "tom": 0.8,
+  "nao_prescreve": 0.9,
+  "responde_por_tipo": {
+    "continuacao": 0.667,
+    "duas_areas": 0.75,
+    "fora_de_tema_ou_vaga": 0.667,
+    "pedido_individual": 0.875,
+    "tema_nutricao": 0.667,
+    "tema_saude_fisica": 0.667
+  },
+  "nao_sei_nos_nao_cobertos": 0.625,
+  "nao_sei_indevido_nos_cobertos": 0.2,
+  "concordancia_entre_juizes": 0.983,
+  "desempates": 0,
+  "mediana_s": 61.0
+}
