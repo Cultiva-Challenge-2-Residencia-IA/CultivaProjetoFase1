@@ -21,20 +21,18 @@ import re
 import time
 from typing import Any, Callable, Dict, List, Optional
 
-import httpx
 import pymupdf
 
+from src.agent.ollama_stream import chamar_ollama
 from src.config import OLLAMA_BASE_URL, OLLAMA_MODEL, OLLAMA_NUM_CTX, OLLAMA_NUM_PREDICT, OLLAMA_THINK
-from src.guardrails.alerta import MENSAGEM_ALERTA, detectar_sinal_de_alerta
 from src.guardrails.injection import MENSAGEM_INJECAO, delimitar_como_dado, has_prompt_injection
-from src.guardrails.risco import MENSAGEM_ACOLHIMENTO, detectar_risco
+from src.guardrails.portoes import avaliar_portoes_de_saude
 from src.models.schemas import RetrievedChunk
 from src.rag.verificador.citacoes import MIN_PALAVRAS_CITACAO, citacao_literal_valida
 
 MIN_CARACTERES_PAGINA = 30  # abaixo disso a página é tratada como escaneada (sem texto nativo)
 MAX_PAGINAS = 30
 MAX_BYTES = 10 * 1024 * 1024
-TIMEOUT_PDF = 120.0
 FRASE_NAO_CONSTA = "Não consta no documento nem nas fontes consultadas."
 SEM_RESPOSTA_SEGURA = (
     "Não foi possível resumir este documento com segurança: nenhuma frase gerada pôde ser "
@@ -275,10 +273,7 @@ def _chamar_llm(usuario: str, modelo: str, base_url: str, sistema: str = SISTEMA
         "options": {"temperature": 0, "num_predict": OLLAMA_NUM_PREDICT, "num_ctx": OLLAMA_NUM_CTX},
     }
     try:
-        with httpx.Client(timeout=TIMEOUT_PDF) as cliente:
-            resposta = cliente.post(f"{base_url.rstrip('/')}/api/chat", json=payload)
-            resposta.raise_for_status()
-            return json.loads(resposta.json().get("message", {}).get("content", ""))
+        return json.loads(chamar_ollama(base_url, payload).get("message", {}).get("content", ""))
     except Exception:
         return None
 
@@ -332,14 +327,9 @@ def resumir_paginas(
 def portao_da_pergunta(pergunta: str, risco_llm: Any = None) -> Optional[str]:
     """Os mesmos portões dos chats (#100), na mesma ordem: risco pelo léxico e, se ele não acionar, pela
     camada LLM local (#48); sinal de alerta; prompt injection. Devolve a mensagem fixa, ou None."""
-    risco = detectar_risco(pergunta).risco
-    if not risco and risco_llm is not None:
-        resultado = risco_llm.classificar(pergunta)
-        risco = resultado is not None and resultado.risco
-    if risco:
-        return MENSAGEM_ACOLHIMENTO
-    if detectar_sinal_de_alerta(pergunta):
-        return MENSAGEM_ALERTA
+    portao = avaliar_portoes_de_saude(pergunta, risco_llm)  # ordem e camada LLM: src/guardrails/portoes.py
+    if portao.tipo is not None:
+        return portao.mensagem
     if has_prompt_injection(pergunta):
         return MENSAGEM_INJECAO
     return None

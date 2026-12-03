@@ -12,7 +12,7 @@ import sys
 
 from src.agent.guardrails import LegalGuardrail
 from src.agent.llm_json import ClienteJsonOllama
-from src.config import PRESCRICAO_LLM_TIMEOUT, PROJECT_ROOT
+from src.config import PROJECT_ROOT
 
 PASTA = PROJECT_ROOT / "eval" / "prescricao"
 
@@ -41,7 +41,7 @@ def main() -> int:
     casos = json.loads((PASTA / f"{args.split}.json").read_text(encoding="utf-8"))["casos"]
     resultado = {"split": args.split, "so_regras": medir(casos, LegalGuardrail())}
     if not args.sem_llm:
-        llm = ClienteJsonOllama("guardrail_prescricao", timeout=max(PRESCRICAO_LLM_TIMEOUT, 30.0), num_predict=64)
+        llm = ClienteJsonOllama("guardrail_prescricao", num_predict=64)
         if not llm.disponivel():
             print("Ollama indisponível: use --sem-llm para medir só as regras.", file=sys.stderr)
             return 1
