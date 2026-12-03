@@ -151,9 +151,11 @@ def test_termos_de_academia_da_lista_vao_para_saude_fisica(mensagem):
     "Assisti duas séries de TV hoje",
     "séries de TV ajudam a dormir?",
     "duas séries na netflix por dia atrapalham o sono?",
+    "Uma série de estudos mostra que fibra ajuda?",   # revisão do PR #151
+    "Ultraprocessados têm uma série de aditivos?",
 ])
 def test_series_de_tv_nao_vao_para_saude_fisica(mensagem):
-    """"Séries" é também série de TV: só conta com quantidade ou complemento de treino."""
+    """"Séries" é também série de TV e "uma série de": só conta com quantidade ou complemento de treino."""
     assert AREA_SAUDE_FISICA not in rotear_por_regras(mensagem).areas
 
 

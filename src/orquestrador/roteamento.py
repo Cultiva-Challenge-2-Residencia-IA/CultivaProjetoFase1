@@ -61,14 +61,18 @@ TERMOS_DE_ROTA_SAUDE_FISICA = re.compile(
     r"|crucifixo (?:inverso|reto|inclinado|na maquina|com halter\w*)"
     r"|puxada (?:alta|baixa|frontal|aberta|fechada|na polia|pela frente|por tras)"
     # Lista da issue #138 (glossário de academia): os nomes sem outro sentido comum. Os ambíguos
-    # ("voador", "burrinho", "barra", "esteira", "coice", "serrote", "avanço", "abdominal" sozinho) só
-    # entram na expansão da busca de Saúde Física (src/retrieval/glossario_academia.py).
+    # ("voador", "burrinho", "esteira", "coice", "serrote", "avanço") só entram na expansão da busca de
+    # Saúde Física (src/retrieval/glossario_academia.py); "barra" e "abdominal" sozinhos não entram em
+    # nenhum dos dois, só com complemento ("barra fixa", "barra W", "abdominal tradicional").
     r"|crossover|elevacao frontal|terra sumo|maquina smith|maquina de polias?|gaiola de agachamento"
     r"|simulador de escada|bicicleta ergometrica|sobrecarga progressiva|amplitude de movimento"
     r"|falha muscular|divisao de treino"
     # "Séries" é também série de TV (revisão da #138): só com quantidade ou complemento de treino.
     r"|(?:quantas|\d+|duas|tres|quatro|cinco|seis) series?(?! (?:de |da |na )?(?:tv|televisao|netflix|filmes?|animes?|novelas?)\b)"
-    r"|series? (?:por|ate|com|semanais|e repetic\w*)|series? de (?!(?:tv|televisao|netflix|filmes?|animes?|novelas?)\b)\w+)\b"
+    r"|series? (?:por|ate|com|semanais|e repetic\w*)"
+    # "Uma série de estudos" e "uma série de aditivos" são português comum (revisão do PR #151): depois
+    # de "séries de", só número ou complemento de treino.
+    r"|series? de (?:\d+|exercicios?|treino\w*|musculacao|forca|repetic\w*|agachament\w*|supino\w*|aquecimento))\b"
 )
 
 TERMOS_DE_ESTUDOS = re.compile(

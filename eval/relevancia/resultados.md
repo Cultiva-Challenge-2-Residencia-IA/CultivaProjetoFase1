@@ -114,7 +114,7 @@ As reescritas das 56 perguntas foram geradas uma vez e gravadas (`reescritas_sub
 
 **Decisão (03/12/2026):** a Subpergunta não entra na busca em nenhuma das áreas (`CULTIVA_SUBPERGUNTA_NA_BUSCA_NUTRICAO=false`, `CULTIVA_SUBPERGUNTA_NA_BUSCA_SAUDE_FISICA=false`). O código e os testes ficam, como o HyDE. A base de Saúde Física do #105 (0,575) é menor que a da seção 6 (0,667), porque o índice mudou depois daquela medição (pelo menos o cabeçalho por área da #120). A comparação aqui é pareada, no mesmo índice.
 
-**Régua:** não foi rodada. A configuração escolhida é igual à base, e nenhuma pergunta da régua casa com o vocabulário novo (abaixo), então as respostas da régua não mudam com este PR.
+**Régua:** não foi rodada. A configuração escolhida é igual à base, e nenhuma pergunta da régua casa com o vocabulário novo (abaixo), então as respostas da régua não mudam com este PR. A Subpergunta age em toda pergunta de uma área só: ligada, mudaria as respostas da régua. Ela não foi medida na régua porque a medida de busca já a desligou (revisão do PR #151).
 
 **Vocabulário de academia:** o roteamento só com regras não mudou (casos novos do `dev` 0,944 e do `test` 0,875, casos `clara` 1,000 nos dois; regressão da #99 0,800 e compostas 1,000, os mesmos números da seção 5), porque nenhum caso de roteamento tem termo de academia. Das 1.562 perguntas e mensagens de `eval/` e `data/benchmark/`, só uma passou a casar com o vocabulário de Saúde Física: "Meu marido faz crossfit todo dia." (`eval/projetor/extracao.json`, E17), um caso de extração de fatos, e não uma pergunta fora de tema. Nenhuma pergunta fora de tema saiu do "não sei". O exemplo da issue, "não quero fazer cadeira abdutora, posso fazer stiff?", vai agora para Saúde Física. A busca desse exemplo não foi medida, porque ele não está em nenhum conjunto.
 
@@ -148,7 +148,10 @@ uv run python -m src.evaluation.relevancia glossario
 - **Piora na gíria:** GA02 ("hj faço 3x4 no supino"), com MRR de 1,0 para 0,33.
 - **Bug achado na medição:** "desenvolvimento com halter" não ganhava "shoulder press", porque o padrão aceitava só "haltere(s)". Foi corrigido depois, com teste. Os números acima são da versão medida.
 - **Régua:** não rodada. Nenhuma pergunta do `dev` da régua tem termo do glossário, e a mudança de "séries" não alcança nenhuma delas (checagem de todas as perguntas de `eval/`), então as respostas são as mesmas.
-- **Para ligar,** é preciso a decisão do mantenedor contra a regra, como na #118, ou um novo ciclo, com gabarito revisado para volume de treino e casos novos.
+- **Para ligar,** é preciso a decisão do mantenedor contra a regra, como na #118, ou um novo ciclo, com gabarito revisado para volume de treino e casos novos. Nesse ciclo, além do filtro de relevância, o "não sei" pelo cosseno (`similaridade_maxima`) também julga a pergunta sem a expansão (revisão do PR #151).
+- **Mecanismo:** a issue propunha a expansão pelo mecanismo do `CLINICAL_SYNONYMS`. Entrou um gancho próprio (`expansao_consulta` no `HybridRetriever.retrieve`), porque o `CLINICAL_SYNONYMS` também expande o texto dos Trechos no BM25 e nos embeddings (`vector_store.py`) e vale para as duas áreas. O gancho vale só para a consulta, no BM25, no vetor e no cross-encoder, e só no Agente de Saúde Física.
+- **"Barra" sozinha** não entra no glossário nem na rota, porque é também barra de cereal. Entram só "barra fixa" (pull-up) e "barra W" (EZ bar).
+- **"Séries de"** (revisão do PR #151): "uma série de estudos" e "uma série de aditivos" iam para Saúde Física. Agora, depois de "séries de", só número ou complemento de treino. O roteamento da #99 e da #105 e as rotas das perguntas de `eval/` não mudaram.
 
 ## Exemplo da issue
 
