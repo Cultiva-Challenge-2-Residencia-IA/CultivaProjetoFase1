@@ -169,6 +169,7 @@ class ConsultantResponse(BaseModel):
     similaridade_maxima: Optional[float] = None
     retrieval_mode: Literal[
         "RISK_FIXED_MESSAGE",
+        "ALERT_FIXED_MESSAGE",  # sinal de alerta pela camada LLM (issue #143)
         "PROMPT_INJECTION_FIXED_MESSAGE",
         "ABSTENTION_FIXED_MESSAGE",
         "HYBRID_RAG_BASELINE",

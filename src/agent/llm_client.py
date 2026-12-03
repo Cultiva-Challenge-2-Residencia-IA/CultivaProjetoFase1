@@ -6,6 +6,7 @@ from typing import Any, Dict, List, Optional, Tuple
 
 import httpx
 
+from src.agent.ollama_stream import chamar_ollama
 from src.config import (
     ALLOW_EXTERNAL_LLM,
     GROQ_API_KEY,
@@ -17,10 +18,10 @@ from src.config import (
     OLLAMA_BASE_URL,
     OLLAMA_FALLBACK_MODEL,
     OLLAMA_MODEL,
+    OLLAMA_INATIVIDADE,
     OLLAMA_NUM_CTX,
     OLLAMA_NUM_PREDICT,
     OLLAMA_THINK,
-    OLLAMA_TIMEOUT,
     amostragem_llm,
 )
 from src.guardrails.injection import delimitar_como_dado
@@ -96,7 +97,7 @@ class LocalLLMClient:
         base_url: str = OLLAMA_BASE_URL,
         primary_model: str = OLLAMA_MODEL,
         fallback_model: str = OLLAMA_FALLBACK_MODEL,
-        timeout: float = OLLAMA_TIMEOUT,
+        inatividade: Optional[float] = None,
         enable_ollama: bool = True,
         provider: str = LLM_PROVIDER,
         groq_api_key: str = GROQ_API_KEY,
@@ -115,7 +116,8 @@ class LocalLLMClient:
         self.base_url = base_url.rstrip("/")
         self.primary_model = primary_model
         self.fallback_model = fallback_model
-        self.timeout = timeout
+        # Sem teto de tempo total: só o limite de inatividade do streaming (issue #128).
+        self.inatividade = inatividade
         self.enable_ollama = enable_ollama
 
         self.provider = provider.lower()
@@ -333,27 +335,24 @@ class LocalLLMClient:
                               "num_predict": OLLAMA_NUM_PREDICT, "think": OLLAMA_THINK},
         ) as obs:
             try:
-                with httpx.Client(timeout=self.timeout) as client:
-                    response = client.post(f"{self.base_url}/api/chat", json=payload)
-                    response.raise_for_status()
-                    data = response.json()
-                    obs.update(
-                        usage_details={
-                            "input": int(data.get("prompt_eval_count") or 0),
-                            "output": int(data.get("eval_count") or 0),
-                        }
-                    )
-                    content = data.get("message", {}).get("content", "")
-                    obs.update(output=content)
-                    parsed = json.loads(content)
-                    if isinstance(parsed, dict) and "evidence_summary" in parsed:
-                        return parsed
-                    obs.update(level="WARNING", status_message="JSON fora do esquema esperado")
+                data = chamar_ollama(self.base_url, payload, self.inatividade)
+                obs.update(
+                    usage_details={
+                        "input": int(data.get("prompt_eval_count") or 0),
+                        "output": int(data.get("eval_count") or 0),
+                    }
+                )
+                content = data.get("message", {}).get("content", "")
+                obs.update(output=content)
+                parsed = json.loads(content)
+                if isinstance(parsed, dict) and "evidence_summary" in parsed:
+                    return parsed
+                obs.update(level="WARNING", status_message="JSON fora do esquema esperado")
             except Exception as exc:
                 obs.update(level="ERROR", status_message=f"{type(exc).__name__}: {exc}")
                 # Sem o texto da pergunta no log (dados pessoais).
-                logger.warning("Ollama (%s) falhou na síntese: %s; tempo limite de %.0f s",
-                               model_name, type(exc).__name__, self.timeout)
+                logger.warning("Ollama (%s) falhou na síntese: %s (inatividade máxima de %.0f s)",
+                               model_name, type(exc).__name__, self.inatividade or OLLAMA_INATIVIDADE)
                 return None
         return None
 

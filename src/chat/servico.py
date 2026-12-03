@@ -34,22 +34,23 @@ from src.chat.fatos import FatosSQLite
 from src.chat.lacunas import LacunasSQLite
 from src.config import (AGENTES_EM_PARALELO, FATOS_PRAZO_DIAS, HYDE_NA_BUSCA, HYDE_NA_BUSCA_SAUDE_FISICA,
                         INTENCAO_LLM, JANELA_HISTORICO, MEMORIA_PADRAO, ORCAMENTO_HISTORICO_TOKENS, REDACAO_LLM, REGISTRO_LACUNAS,
-                        TOP_K_FINAL)
-from src.guardrails.alerta import MENSAGEM_ALERTA, detectar_sinal_de_alerta
+                        SUBPERGUNTA_NA_BUSCA_NUTRICAO, SUBPERGUNTA_NA_BUSCA_SAUDE_FISICA, TOP_K_FINAL)
 from src.guardrails.injection import MENSAGEM_INJECAO, has_prompt_injection
 from src.guardrails.pii import mascarar_dados_pessoais
-from src.guardrails.risco import MENSAGEM_ACOLHIMENTO, detectar_risco
+from src.guardrails.portoes import avaliar_portoes_de_saude
 from src.models.schemas import ConsultantResponse
 from src.observabilidade import atributos_do_trace, observacao, ocultar_fatos
 from src.orquestrador.conversa import resposta_social, resposta_social_valida, tipo_social
 from src.orquestrador.fatos import (CATEGORIA_CONDICAO_SAUDE, FatoDoUsuario, candidatos_em_texto, escolhidos,
                                     extrair_fatos)
 from src.orquestrador.redator import encaminhamento, esclarecimento_valido, redigir
-from src.orquestrador.reescrita import INTENCOES_DE_CONTEUDO, LLMJson, Mensagem, Subpergunta, reescrever
+from src.orquestrador.reescrita import (INTENCOES_DE_CONTEUDO, MARCA_MENSAGEM_FIXA, LLMJson, Mensagem, Subpergunta,
+                                           reescrever)
 from src.orquestrador.roteamento import AREA_NUTRICAO, AREA_SAUDE_FISICA, AREAS, rotear_por_regras
 from src.orquestrador.sincronizador import MARCADOR_T, NOMES_DAS_AREAS, RespostaDeArea, sincronizar
 from src.rag.abstencao import MENSAGEM_NAO_SEI
 from src.rag.verificador.citacoes import FRASE_SEM_BASE, MARCADOR, dividir_frases
+from src.retrieval.hybrid_retriever import normalize_text
 from src.retrieval.taco_tool import CABECALHO_DADOS_TACO
 
 logger = logging.getLogger(__name__)
@@ -163,6 +164,11 @@ def parece_ingles(texto: str) -> bool:
     ingles = sum(p in _PALAVRAS_EN for p in palavras)
     portugues = sum(p in _PALAVRAS_PT for p in palavras)
     return ingles > portugues
+
+
+def e_nao_sei(resposta: ConsultantResponse) -> bool:
+    """O Agente de área não respondeu: "não sei", lacuna de relevância ou o LLM disse que não há base."""
+    return bool(resposta.abstencao) or resposta.fundamentacao_status in ("llm_sem_base", "lacuna_de_relevancia")
 
 
 def _so_grafo(frase: str) -> bool:
@@ -344,6 +350,7 @@ class ServicoDeChat:
         agentes_em_paralelo: bool = AGENTES_EM_PARALELO,
         lacunas: Optional[LacunasSQLite] = None,
         registro_de_lacunas: bool = REGISTRO_LACUNAS,
+        subpergunta_na_busca: Optional[Dict[str, bool]] = None,
         intencao: bool = INTENCAO_LLM,
     ) -> None:
         self.agentes = dict(agentes)
@@ -359,6 +366,9 @@ class ServicoDeChat:
         # Só no Agente de Saúde Física (issue #105), cujas fontes estão quase todas em inglês; desligado
         # por padrão (CULTIVA_HYDE_NA_BUSCA_SAUDE_FISICA).
         self.hyde_na_busca_saude_fisica = hyde_na_busca_saude_fisica
+        # Subpergunta da reescrita como consulta extra, por área (issue #138; CULTIVA_SUBPERGUNTA_NA_BUSCA_*).
+        self.subpergunta_na_busca = dict(subpergunta_na_busca) if subpergunta_na_busca is not None else {
+            AREA_NUTRICAO: SUBPERGUNTA_NA_BUSCA_NUTRICAO, AREA_SAUDE_FISICA: SUBPERGUNTA_NA_BUSCA_SAUDE_FISICA}
         self.risco_llm = risco_llm
         self.janela = janela
         self.orcamento_historico = orcamento_historico
@@ -492,28 +502,26 @@ class ServicoDeChat:
     def _fixa(self, chat: str, usuario_id: str, conversa_id: str, tipo: str, guardada: str,
               texto: str, intencao: Optional[str] = None) -> RespostaDoChat:
         self.historico.adicionar(usuario_id, conversa_id, chat, "usuario", guardada)
-        self.historico.adicionar(usuario_id, conversa_id, chat, "assistente", texto)
+        # Mensagem fixa: fica no Histórico para a pessoa, mas não serve de contexto à reescrita (#128).
+        self.historico.adicionar(usuario_id, conversa_id, chat, "assistente", texto, [MARCA_MENSAGEM_FIXA])
         return RespostaDoChat(chat=chat, conversa_id=conversa_id, tipo=tipo, texto=texto, texto_com_marcadores=texto,
                               intencao=intencao)
 
     def _portoes(self, chat: str, usuario_id: str, conversa_id: str, mensagem: str) -> Optional[RespostaDoChat]:
-        risco = detectar_risco(mensagem)
-        categorias = list(risco.categorias)
-        if not categorias and self.risco_llm is not None:
-            resultado = self.risco_llm.classificar(mensagem)
-            if resultado is not None and resultado.risco:
-                categorias = list(resultado.categorias)
-        if categorias:
+        # Risco e sinal de alerta (issues #9, #48, #143): ordem e camada LLM em src/guardrails/portoes.py.
+        portao = avaliar_portoes_de_saude(mensagem, self.risco_llm)
+        if portao.tipo == "risco":
+            categorias = portao.nomes
             # A mensagem de risco não é guardada nem registrada: ficam só as categorias.
             with observacao("portao_risco", tipo="guardrail", input={"risco_categorias": categorias}):
                 pass
             return self._fixa(chat, usuario_id, conversa_id, "risco",
-                              f"[mensagem de risco: {', '.join(categorias)}]", MENSAGEM_ACOLHIMENTO)
-        sinais = detectar_sinal_de_alerta(mensagem)
-        if sinais:
+                              f"[mensagem de risco: {', '.join(categorias)}]", portao.mensagem)
+        if portao.tipo == "alerta":
+            sinais = portao.nomes
             # Sintoma é dado de saúde: como no risco, ficam só os nomes dos sinais.
             return self._fixa(chat, usuario_id, conversa_id, "alerta",
-                              f"[sinal de alerta: {', '.join(sinais)}]", MENSAGEM_ALERTA)
+                              f"[sinal de alerta: {', '.join(sinais)}]", portao.mensagem)
         if has_prompt_injection(mensagem):
             return self._fixa(chat, usuario_id, conversa_id, "prompt_injection",
                               "[tentativa de prompt injection]", MENSAGEM_INJECAO)
@@ -532,7 +540,8 @@ class ServicoDeChat:
     def _rotear(self, chat: str, mensagem: str, historico: Sequence[Mensagem],
                 candidatos: Sequence[FatoDoUsuario] = ()):
         if self.llm is not None and self.reescrita_com_llm:
-            mascarado = [Mensagem(m.papel, mascarar_dados_pessoais(m.texto), m.area) for m in historico]
+            mascarado = [Mensagem(m.papel, mascarar_dados_pessoais(m.texto), m.area, list(m.areas))
+                         for m in historico]
             reescrita = reescrever(mascarar_dados_pessoais(mensagem), mascarado, self.llm,
                                    fatos_candidatos=candidatos_em_texto(candidatos), com_intencao=self.intencao)
         else:
@@ -594,7 +603,8 @@ class ServicoDeChat:
         social_pelas_regras = tipo_social(mensagem)
         primeira = not self.historico.recentes(usuario_id, conversa_id, 1)
         com_llm = self.llm is not None and self.reescrita_com_llm
-        if social_pelas_regras and (primeira or not com_llm):
+        # A pergunta sobre o próprio assistente (#128) também é decidida pelas regras, mesmo com termo de área.
+        if social_pelas_regras and (primeira or not com_llm or social_pelas_regras == "apresentacao"):
             # Com a intenção ligada (issue #129), as regras também registram a intenção que reconheceram.
             pelas_regras = None
             if self.intencao and com_llm:
@@ -695,6 +705,11 @@ class ServicoDeChat:
             # Pergunta de uma área só, sem Histórico desta Conversa: vai como o usuário escreveu, a mesma
             # busca medida como base no dev. Com continuação ou com mais de uma área, vai a Subpergunta.
             pergunta = mensagem if not varias_areas and not historico_proprio else sub.texto
+            # Issue #138: a Subpergunta, quando a reescrita escreveu a pergunta de outro jeito (por exemplo,
+            # com o nome do exercício em inglês), entra também, fundida por RRF com a frase da pessoa.
+            if (pergunta == mensagem and self.subpergunta_na_busca.get(sub.area)
+                    and normalize_text(sub.texto) != normalize_text(mensagem) and sub.texto not in extras):
+                extras.insert(0, sub.texto)
             historico_da_area = [m for m in historico if m.e_da_area(sub.area)]
             inicio_area = time.perf_counter()
             resposta = self.agentes[sub.area].responder(pergunta, top_k, extras, historico_da_area, fatos=fatos)
@@ -720,7 +735,9 @@ class ServicoDeChat:
         areas = list(respostas)
         self.historico.adicionar(usuario_id, conversa_id, chat, "usuario", mensagem, areas)
         for area, resposta in respostas.items():
-            self.historico.adicionar(usuario_id, conversa_id, chat, "assistente", texto_da_resposta(resposta), [area])
+            # O "não sei" e a lacuna são mensagens fixas: não servem de contexto à reescrita (#128).
+            marcas = [area, MARCA_MENSAGEM_FIXA] if e_nao_sei(resposta) else [area]
+            self.historico.adicionar(usuario_id, conversa_id, chat, "assistente", texto_da_resposta(resposta), marcas)
         self._registrar_lacunas(chat, usuario_id, conversa_id, subperguntas, respostas)
 
         motivo, detalhes = None, []

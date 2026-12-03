@@ -10,15 +10,17 @@ from typing import Any, Dict, Optional
 
 import httpx
 
+from src.agent.ollama_stream import chamar_ollama
 from src.config import OLLAMA_BASE_URL, OLLAMA_MODEL, OLLAMA_NUM_CTX, OLLAMA_THINK, amostragem_llm
 from src.observabilidade import observacao
 
 
 class ClienteJsonOllama:
     def __init__(self, nome: str, base_url: str = OLLAMA_BASE_URL, modelo: str = OLLAMA_MODEL,
-                 timeout: float = 30.0, num_predict: int = 1024) -> None:
+                 inatividade: Optional[float] = None, num_predict: int = 1024) -> None:
         self.nome, self.base_url, self.modelo = nome, base_url.rstrip("/"), modelo
-        self.timeout, self.num_predict = timeout, num_predict
+        # Sem teto de tempo total: só o limite de inatividade do streaming (issue #128).
+        self.inatividade, self.num_predict = inatividade, num_predict
         # Tipo do erro da última chamada que devolveu None (diagnóstico do Sincronizador, issue #107).
         self.ultimo_erro: Optional[str] = None
 
@@ -39,10 +41,7 @@ class ClienteJsonOllama:
         self.ultimo_erro = None
         with observacao(self.nome, tipo="generation", model=self.modelo, input=payload["messages"]) as obs:
             try:
-                with httpx.Client(timeout=self.timeout) as cliente:
-                    resposta = cliente.post(f"{self.base_url}/api/chat", json=payload)
-                    resposta.raise_for_status()
-                    dados = resposta.json()
+                dados = chamar_ollama(self.base_url, payload, self.inatividade)
                 conteudo = dados.get("message", {}).get("content", "")
                 obs.update(output=conteudo, usage_details={
                     "input": int(dados.get("prompt_eval_count") or 0), "output": int(dados.get("eval_count") or 0)})
