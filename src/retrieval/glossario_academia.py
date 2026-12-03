@@ -43,7 +43,7 @@ GLOSSARIO_ACADEMIA: List[Tuple[Pattern[str], str]] = [
     (_termo(r"remada"), "row"),
     (_termo(r"barra fixa"), "pull-up"),
     # "desenvolvimento" sozinho é também desenvolvimento motor (o Guia trata de crianças).
-    (_termo(r"desenvolvimento (?:de ombros?|militar|com halteres?|na maquina|sentado)"), "shoulder press overhead press"),
+    (_termo(r"desenvolvimento (?:de ombros?|militar|com halter(?:es)?|na maquina|sentado)"), "shoulder press overhead press"),
     (_termo(r"elevacao lateral"), "lateral raise"),
     (_termo(r"elevacao frontal"), "front raise"),
     (_termo(r"crucifixo inverso|voador invertido"), "reverse fly"),

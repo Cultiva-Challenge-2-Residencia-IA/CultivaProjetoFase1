@@ -29,6 +29,7 @@ def _chunk(i: int, texto: str) -> DocumentChunk:
     ("serrote com halter", "one-arm dumbbell row"),
     ("quantas barra fixa por dia", "pull-up"),
     ("desenvolvimento de ombros sentado", "shoulder press overhead press"),
+    ("desenvolvimento com halter", "shoulder press overhead press"),  # bug achado na medição (#138)
     ("elevação lateral até onde?", "lateral raise"),
     ("elevação frontal", "front raise"),
     ("crucifixo inverso", "reverse fly"),
