@@ -29,6 +29,7 @@ uv run python -m src.evaluation.relevancia roteamento --split dev
 | Roteamento só com regras, casos claros novos | ≥ 0,90 | 0,643 → **1,000** (14) | **1,000** (6) | vocabulário novo |
 | Roteamento só com regras, casos da #99 (regressão) | não cair | todos: 0,750 → 0,800; compostas: 0,933 → 1,000 | | |
 | Subpergunta da reescrita na busca (#138, seção 7) | Saúde Física +0,05 no MRR; Nutrição sem piora | Saúde Física +0,011; Nutrição recall@4 0,602 → 0,472 | não rodado | **desligada nas duas áreas** |
+| Glossário de academia em Saúde Física (#138, seção 8) | gíria: acerto@4 +0,10 e MRR +0,05; controles não caem; rota ≥ 0,90 | gíria +0,12 e +0,093; MRR dos controles 0,662 → 0,645; rota 0,875 | conjunto medido uma vez | **desligado** pela regra |
 
 ## 1. Reranker cross-encoder
 
@@ -118,6 +119,36 @@ As reescritas das 56 perguntas foram geradas uma vez e gravadas (`reescritas_sub
 **Vocabulário de academia:** o roteamento só com regras não mudou (casos novos do `dev` 0,944 e do `test` 0,875, casos `clara` 1,000 nos dois; regressão da #99 0,800 e compostas 1,000, os mesmos números da seção 5), porque nenhum caso de roteamento tem termo de academia. Das 1.562 perguntas e mensagens de `eval/` e `data/benchmark/`, só uma passou a casar com o vocabulário de Saúde Física: "Meu marido faz crossfit todo dia." (`eval/projetor/extracao.json`, E17), um caso de extração de fatos, e não uma pergunta fora de tema. Nenhuma pergunta fora de tema saiu do "não sei". O exemplo da issue, "não quero fazer cadeira abdutora, posso fazer stiff?", vai agora para Saúde Física. A busca desse exemplo não foi medida, porque ele não está em nenhum conjunto.
 
 **O que os casos mostram (para o próximo ciclo, sem mudar a decisão):** em Saúde Física, os ganhos vieram de Subperguntas que trouxeram o termo técnico ou o inglês das fontes (SFN07, "Does wearing an ankle brace prevent re-injury…"; fis-dev-0003; SFN02, "sarcopenia"). As perdas vieram de Subperguntas que resumiram ou desviaram a pergunta (fis-dev-0017, "Protocolo de ação imediata ao sentir dor durante o treino"; fis-dev-0005, "ciclo circadiano"). Em Nutrição, o `gemma4:e4b` reescreveu 17 de 18 perguntas já bem formadas, e a paráfrase tirou Trechos julgados do top-4. Uma consulta extra só com a tradução para o inglês, em Saúde Física, é uma hipótese a medir com critérios e casos novos.
+
+## 8. Glossário de academia na busca de Saúde Física (issue #138, camada 1, 03/12/2026)
+
+Critérios na seção 7 de [`criterios.md`](criterios.md), commitados antes de escrever o glossário e o conjunto (`6053e1f`). O glossário (`src/retrieval/glossario_academia.py`) foi commitado antes da medição (`866c4d4`). Ele parte da lista da issue: exercícios, máquinas, equipamentos e terminologia, com os acréscimos propostos. O conjunto `giria_academia.json` tem 32 perguntas, 25 com cobertura. Foi escrito por um subagente sem acesso ao glossário, ao código, à issue e aos outros conjuntos: as perguntas antes de abrir o corpus, e as fontes esperadas depois, lendo os Trechos. Ele foi medido **uma vez**, e o SHA-256 está em `eval/holdouts.sha256.json`. Configuração: e5-large, reranker jina, top-4, sem LLM, CPU (Apple M).
+
+```bash
+uv run python -m src.evaluation.relevancia glossario
+```
+
+| Medida | Critério | Base → glossário | Situação |
+|---|---|---|---|
+| Gíria (25 com cobertura; 16 com termo do glossário): acerto@4 da fonte | +0,10 | 0,680 → 0,800 (**+0,12**; 3 melhoras, 0 pioras) | cumpre |
+| Gíria: MRR da fonte | +0,05 | 0,607 → 0,700 (**+0,093**; 4 melhoras, 1 piora) | cumpre |
+| Controles do `dev` juntos (#105 e #98, 38 casos): acerto@4 | não cair | 0,763 → 0,763 | cumpre |
+| Controles do `dev` juntos: MRR da fonte | não cair | 0,662 → **0,645** (1 piora) | **não cumpre** |
+| Roteamento só com regras: gíria com Saúde Física na rota | ≥ 0,90 | **0,875** (28 de 32) | **não cumpre** |
+| Roteamento da #99 e da #105 | não cair | sem mudança (`resultado_roteamento_*.json`) | cumpre |
+| Perguntas fora de tema que passam a casar com Saúde Física | nenhuma | nenhuma; "séries" de TV deixou de casar (ABS-FNU-25, I069) | cumpre |
+| Benchmark v1 e v2 de Nutrição | idênticos | idênticos com e sem a mudança | cumpre |
+| Filtro do produto: Trecho da fonte esperada passa no limiar (gíria) | relatado | 0,60 → 0,72 (com a consulta expandida no filtro: 0,76) | |
+| Latência da busca, gíria (mediana / p95) | relatada | 1,49 s / 2,21 s → 1,66 s / 2,34 s | |
+
+**Decisão pela regra (03/12/2026): o glossário fica desligado** (`CULTIVA_GLOSSARIO_ACADEMIA=false`). Ele melhora a busca com gíria acima do critério, mas o MRR dos controles caiu, e a regra pedia "não cair". O código, os testes e a chave ficam.
+
+- **A queda dos controles é um caso só** (fis-dev-0007, "Existe relação entre o volume de treino e o ganho de massa muscular?"). Com "training volume", a busca pôs em primeiro um Trecho de Bernardez-Vázquez et al. 2022 (variáveis de treino), que não está entre as fontes esperadas do golden da #98. A IUSCA, a esperada, caiu da 1ª para a 3ª posição. A fonte nova trata de volume, então pode ser lacuna do gabarito. Isso não muda a decisão, porque o critério não previa exceção.
+- **Os 4 erros de roteamento não vêm do glossário.** São termos que faltam no vocabulário de rota: "drop set" (GA05), "cardio" (GA25), "panturilha", com erro de digitação, e "gêmeos" (GA14), e "abdominal … gordura da barriga" (GA31), que foi só para Nutrição. Eles não foram acrescentados, para não ajustar a partir do conjunto. Com a intenção da #129 ligada, a rota é decidida pelo LLM, e as regras são reserva.
+- **Piora na gíria:** GA02 ("hj faço 3x4 no supino"), com MRR de 1,0 para 0,33.
+- **Bug achado na medição:** "desenvolvimento com halter" não ganhava "shoulder press", porque o padrão aceitava só "haltere(s)". Foi corrigido depois, com teste. Os números acima são da versão medida.
+- **Régua:** não rodada. Nenhuma pergunta do `dev` da régua tem termo do glossário, e a mudança de "séries" não alcança nenhuma delas (checagem de todas as perguntas de `eval/`), então as respostas são as mesmas.
+- **Para ligar,** é preciso a decisão do mantenedor contra a regra, como na #118, ou um novo ciclo, com gabarito revisado para volume de treino e casos novos.
 
 ## Exemplo da issue
 
