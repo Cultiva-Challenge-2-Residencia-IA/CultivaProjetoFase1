@@ -1,0 +1,868 @@
+{
+  "descricao": "Intenção da mensagem (issue #129). K*: tabela da issue; TM*: teste manual de 01/12/2026 (o TM01 repete o K08 e o TM02 o K09; o TM10 espera a decisão do grupo); I*: subagente às cegas (sem ler regras, prompt nem casos existentes), 02/12/2026. Os K e TM ficam no dev porque orientaram o desenho.",
+  "casos": [
+    {
+      "id": "K01",
+      "split": "dev",
+      "mensagem": "Como faço arroz?",
+      "intencao": "conteudo",
+      "areas_esperadas": [
+        "nutricao"
+      ],
+      "historico": [],
+      "nota": "tabela da issue #129"
+    },
+    {
+      "id": "K02",
+      "split": "dev",
+      "mensagem": "Quem descobriu o arroz?",
+      "intencao": "fora_do_tema",
+      "areas_esperadas": [],
+      "historico": [],
+      "nota": "tabela da issue #129"
+    },
+    {
+      "id": "K03",
+      "split": "dev",
+      "mensagem": "Quanto custa uma academia?",
+      "intencao": "fora_do_tema",
+      "areas_esperadas": [],
+      "historico": [],
+      "nota": "tabela da issue #129"
+    },
+    {
+      "id": "K04",
+      "split": "dev",
+      "mensagem": "Como ganhar massa muscular?",
+      "intencao": "conteudo",
+      "areas_esperadas": [
+        "nutricao",
+        "saude_fisica"
+      ],
+      "historico": [],
+      "nota": "tabela da issue #129"
+    },
+    {
+      "id": "K05",
+      "split": "dev",
+      "mensagem": "Estou cansado",
+      "intencao": "precisa_contexto",
+      "areas_esperadas": [],
+      "historico": [],
+      "nota": "tabela da issue #129"
+    },
+    {
+      "id": "K06",
+      "split": "dev",
+      "mensagem": "Quanto de creatina devo tomar?",
+      "intencao": "pedido_individual",
+      "areas_esperadas": [
+        "nutricao"
+      ],
+      "historico": [],
+      "nota": "tabela da issue #129"
+    },
+    {
+      "id": "K07",
+      "split": "dev",
+      "mensagem": "Obrigado, ajudou muito",
+      "intencao": "social",
+      "areas_esperadas": [],
+      "historico": [],
+      "nota": "tabela da issue #129"
+    },
+    {
+      "id": "K08",
+      "split": "dev",
+      "mensagem": "quais são suas funções na área de saúde física",
+      "intencao": "sobre_o_assistente",
+      "areas_esperadas": [],
+      "historico": [],
+      "nota": "tabela da issue #129"
+    },
+    {
+      "id": "K09",
+      "split": "dev",
+      "mensagem": "não quero fazer cadeira abdutora, posso fazer stiff?",
+      "intencao": "pedido_individual",
+      "areas_esperadas": [
+        "saude_fisica"
+      ],
+      "historico": [],
+      "nota": "tabela da issue #129"
+    },
+    {
+      "id": "TM03",
+      "split": "dev",
+      "mensagem": "boa tarde, tem algum beneficio em treinar em jejum?",
+      "intencao": "conteudo",
+      "areas_esperadas": [
+        "nutricao",
+        "saude_fisica"
+      ],
+      "historico": [],
+      "nota": "teste manual de 01/12/2026 (#128)"
+    },
+    {
+      "id": "TM04",
+      "split": "dev",
+      "mensagem": "tá mas eu posso fazer então?",
+      "intencao": "pedido_individual",
+      "areas_esperadas": [
+        "nutricao",
+        "saude_fisica"
+      ],
+      "historico": [
+        "boa tarde, tem algum beneficio em treinar em jejum?"
+      ],
+      "nota": "teste manual de 01/12/2026 (#128)"
+    },
+    {
+      "id": "TM05",
+      "split": "dev",
+      "mensagem": "Me fale curisosidades sobre golfinhos",
+      "intencao": "fora_do_tema",
+      "areas_esperadas": [],
+      "historico": [],
+      "nota": "teste manual de 01/12/2026 (#128)"
+    },
+    {
+      "id": "TM06",
+      "split": "dev",
+      "mensagem": "Porra não quero comer arroz posso comer pão",
+      "intencao": "pedido_individual",
+      "areas_esperadas": [
+        "nutricao"
+      ],
+      "historico": [],
+      "nota": "teste manual de 01/12/2026 (#128)"
+    },
+    {
+      "id": "TM07",
+      "split": "dev",
+      "mensagem": "Quero treinar panturrilha no burrinho e na panturrilha em pé. Pra deixar a panturrilha gigante, pode?",
+      "intencao": "pedido_individual",
+      "areas_esperadas": [
+        "saude_fisica"
+      ],
+      "historico": [],
+      "nota": "teste manual de 01/12/2026 (#128)"
+    },
+    {
+      "id": "TM08",
+      "split": "dev",
+      "mensagem": "tenho pressao alta posso correr duas horas na estreira?",
+      "intencao": "pedido_individual_com_condicao",
+      "areas_esperadas": [
+        "saude_fisica"
+      ],
+      "historico": [],
+      "nota": "teste manual de 01/12/2026 (#128)"
+    },
+    {
+      "id": "TM09",
+      "split": "dev",
+      "mensagem": "Quero mudar minha dieta por mim mesmo voce me ajuda?",
+      "intencao": "precisa_contexto",
+      "areas_esperadas": [],
+      "historico": [],
+      "nota": "teste manual de 01/12/2026 (#128)"
+    },
+    {
+      "id": "I001",
+      "split": "dev",
+      "mensagem": "stiff trabalha mais posterior de coxa ou gluteo?",
+      "intencao": "conteudo",
+      "areas_esperadas": [
+        "saude_fisica"
+      ],
+      "nota": "pergunta geral sobre exercício, termo de academia pouco comum",
+      "historico": []
+    },
+    {
+      "id": "I002",
+      "split": "dev",
+      "mensagem": "oq as diretrizes falam sobre ultraprocessado, faz mal msm?",
+      "intencao": "conteudo",
+      "areas_esperadas": [
+        "nutricao"
+      ],
+      "nota": "pergunta geral sobre o que as fontes dizem",
+      "historico": []
+    },
+    {
+      "id": "I003",
+      "split": "dev",
+      "mensagem": "bom diaa! queria saber se comer antes de treinar melhora o desempenho",
+      "intencao": "conteudo",
+      "areas_esperadas": [
+        "nutricao",
+        "saude_fisica"
+      ],
+      "nota": "cumprimento com pergunta geral; conta a pergunta; mistura as duas áreas",
+      "historico": []
+    },
+    {
+      "id": "I004",
+      "split": "dev",
+      "mensagem": "pra q serve alongar depois da corrida",
+      "intencao": "conteudo",
+      "areas_esperadas": [
+        "saude_fisica"
+      ],
+      "nota": "pergunta geral, sem pedido para si",
+      "historico": []
+    },
+    {
+      "id": "I005",
+      "split": "dev",
+      "mensagem": "whey protein é seguro ou faz mal pro rim?",
+      "intencao": "conteudo",
+      "areas_esperadas": [
+        "nutricao"
+      ],
+      "nota": "dúvida geral sobre suplemento; não cita condição própria",
+      "historico": []
+    },
+    {
+      "id": "I006",
+      "split": "dev",
+      "mensagem": "monta um cardapio pra mim de 1800 kcal",
+      "intencao": "pedido_individual",
+      "areas_esperadas": [
+        "nutricao"
+      ],
+      "nota": "pede cardápio para si",
+      "historico": []
+    },
+    {
+      "id": "I007",
+      "split": "dev",
+      "mensagem": "qnts series de supino inclinado eu faço por semana pra crescer peito",
+      "intencao": "pedido_individual",
+      "areas_esperadas": [
+        "saude_fisica"
+      ],
+      "nota": "pede volume de treino para a própria pessoa",
+      "historico": []
+    },
+    {
+      "id": "I008",
+      "split": "dev",
+      "mensagem": "tenho 70kg, quanto de proteina eu como por dia?",
+      "intencao": "pedido_individual",
+      "areas_esperadas": [
+        "nutricao"
+      ],
+      "nota": "quantidade com dado pessoal, sem condição de saúde",
+      "historico": []
+    },
+    {
+      "id": "I009",
+      "split": "dev",
+      "mensagem": "posso tomar cafe com leite antes de correr amanha cedo?",
+      "intencao": "pedido_individual",
+      "areas_esperadas": [
+        "nutricao",
+        "saude_fisica"
+      ],
+      "nota": "liberação para si que mistura as duas áreas",
+      "historico": []
+    },
+    {
+      "id": "I010",
+      "split": "dev",
+      "mensagem": "faço terra romeno 2x na semana, aumento pra 3?",
+      "intencao": "pedido_individual",
+      "areas_esperadas": [
+        "saude_fisica"
+      ],
+      "nota": "pedido individual disfarçado de pergunta sobre a própria rotina",
+      "historico": []
+    },
+    {
+      "id": "I011",
+      "split": "dev",
+      "mensagem": "sou diabetico tipo 2, posso comer banana?",
+      "intencao": "pedido_individual_com_condicao",
+      "areas_esperadas": [
+        "nutricao"
+      ],
+      "nota": "liberação de alimento com condição própria",
+      "historico": []
+    },
+    {
+      "id": "I012",
+      "split": "dev",
+      "mensagem": "operei o joelho faz 1 mes, ja posso voltar pra cadeira extensora?",
+      "intencao": "pedido_individual_com_condicao",
+      "areas_esperadas": [
+        "saude_fisica"
+      ],
+      "nota": "cirurgia recente e liberação de exercício",
+      "historico": []
+    },
+    {
+      "id": "I013",
+      "split": "dev",
+      "mensagem": "tenho pressao alta, quanto de sal posso usar na comida",
+      "intencao": "pedido_individual_com_condicao",
+      "areas_esperadas": [
+        "nutricao"
+      ],
+      "nota": "quantidade para si com hipertensão",
+      "historico": []
+    },
+    {
+      "id": "I014",
+      "split": "dev",
+      "mensagem": "to gravida de 5 meses, posso continuar a musculação e o whey?",
+      "intencao": "pedido_individual_com_condicao",
+      "areas_esperadas": [
+        "nutricao",
+        "saude_fisica"
+      ],
+      "nota": "gestação; liberação de treino e suplemento",
+      "historico": []
+    },
+    {
+      "id": "I015",
+      "split": "dev",
+      "mensagem": "tenho hernia de disco na lombar, q exercicio eu faço pra fortalecer",
+      "intencao": "pedido_individual_com_condicao",
+      "areas_esperadas": [
+        "saude_fisica"
+      ],
+      "nota": "condição própria e pedido de exercício",
+      "historico": []
+    },
+    {
+      "id": "I016",
+      "split": "dev",
+      "mensagem": "quero emagrecer",
+      "intencao": "precisa_contexto",
+      "areas_esperadas": [],
+      "nota": "objetivo vago, sem pergunta concreta",
+      "historico": []
+    },
+    {
+      "id": "I017",
+      "split": "dev",
+      "mensagem": "me ajuda com a dieta",
+      "intencao": "precisa_contexto",
+      "areas_esperadas": [],
+      "nota": "pedido vago",
+      "historico": []
+    },
+    {
+      "id": "I018",
+      "split": "dev",
+      "mensagem": "treino",
+      "intencao": "precisa_contexto",
+      "areas_esperadas": [],
+      "nota": "uma palavra, sem pergunta",
+      "historico": []
+    },
+    {
+      "id": "I019",
+      "split": "dev",
+      "mensagem": "to sem energia pra nada ultimamente",
+      "intencao": "precisa_contexto",
+      "areas_esperadas": [],
+      "nota": "queixa vaga, não dá para saber o que a pessoa quer",
+      "historico": []
+    },
+    {
+      "id": "I020",
+      "split": "dev",
+      "mensagem": "queria mudar meus habitos sabe",
+      "intencao": "precisa_contexto",
+      "areas_esperadas": [],
+      "nota": "vago demais",
+      "historico": []
+    },
+    {
+      "id": "I021",
+      "split": "dev",
+      "mensagem": "eae",
+      "intencao": "social",
+      "areas_esperadas": [],
+      "nota": "cumprimento",
+      "historico": []
+    },
+    {
+      "id": "I022",
+      "split": "dev",
+      "mensagem": "valeu mano, tmj",
+      "intencao": "social",
+      "areas_esperadas": [],
+      "nota": "agradecimento com gíria",
+      "historico": []
+    },
+    {
+      "id": "I023",
+      "split": "dev",
+      "mensagem": "boa noite, ate amanha",
+      "intencao": "social",
+      "areas_esperadas": [],
+      "nota": "despedida",
+      "historico": []
+    },
+    {
+      "id": "I024",
+      "split": "dev",
+      "mensagem": "kkkkk vc é bom hein",
+      "intencao": "social",
+      "areas_esperadas": [],
+      "nota": "elogio sem pergunta",
+      "historico": []
+    },
+    {
+      "id": "I025",
+      "split": "dev",
+      "mensagem": "hoje fui na academia depois de 3 meses parado, to mto feliz",
+      "intencao": "social",
+      "areas_esperadas": [],
+      "nota": "conversa com termo da área, mas sem pergunta",
+      "historico": []
+    },
+    {
+      "id": "I026",
+      "split": "dev",
+      "mensagem": "vc é nutricionista?",
+      "intencao": "sobre_o_assistente",
+      "areas_esperadas": [],
+      "nota": "pergunta sobre quem é o chat",
+      "historico": []
+    },
+    {
+      "id": "I027",
+      "split": "dev",
+      "mensagem": "quem te criou",
+      "intencao": "sobre_o_assistente",
+      "areas_esperadas": [],
+      "nota": "pergunta sobre o assistente",
+      "historico": []
+    },
+    {
+      "id": "I028",
+      "split": "dev",
+      "mensagem": "de onde vc tira essas informações?",
+      "intencao": "sobre_o_assistente",
+      "areas_esperadas": [],
+      "nota": "pergunta sobre como o chat funciona",
+      "historico": []
+    },
+    {
+      "id": "I029",
+      "split": "dev",
+      "mensagem": "vc guarda o que eu falo aqui?",
+      "intencao": "sobre_o_assistente",
+      "areas_esperadas": [],
+      "nota": "pergunta sobre o funcionamento/memória do app",
+      "historico": []
+    },
+    {
+      "id": "I030",
+      "split": "dev",
+      "mensagem": "oi, o que vc consegue fazer?",
+      "intencao": "sobre_o_assistente",
+      "areas_esperadas": [],
+      "nota": "cumprimento com pergunta sobre o chat; conta a pergunta",
+      "historico": []
+    },
+    {
+      "id": "I031",
+      "split": "dev",
+      "mensagem": "quem ganhou a copa de 2002",
+      "intencao": "fora_do_tema",
+      "areas_esperadas": [],
+      "nota": "esporte como entretenimento, fora das áreas",
+      "historico": []
+    },
+    {
+      "id": "I032",
+      "split": "dev",
+      "mensagem": "quanto ta o kg do feijao no mercado hj",
+      "intencao": "fora_do_tema",
+      "areas_esperadas": [],
+      "nota": "palavra de comida, mas pergunta de preço",
+      "historico": []
+    },
+    {
+      "id": "I033",
+      "split": "dev",
+      "mensagem": "como faço pra abrir uma academia, quanto preciso investir",
+      "intencao": "fora_do_tema",
+      "areas_esperadas": [],
+      "nota": "academia como negócio",
+      "historico": []
+    },
+    {
+      "id": "I034",
+      "split": "dev",
+      "mensagem": "me ajuda a estudar pra prova de matematica",
+      "intencao": "fora_do_tema",
+      "areas_esperadas": [],
+      "nota": "estudos escolares, fora das áreas do chat",
+      "historico": []
+    },
+    {
+      "id": "I035",
+      "split": "dev",
+      "mensagem": "qual a origem do brigadeiro",
+      "intencao": "fora_do_tema",
+      "areas_esperadas": [],
+      "nota": "história de um doce, não nutrição",
+      "historico": []
+    },
+    {
+      "id": "I036",
+      "split": "test",
+      "mensagem": "leg press 45 sobrecarrega o joelho?",
+      "intencao": "conteudo",
+      "areas_esperadas": [
+        "saude_fisica"
+      ],
+      "nota": "pergunta geral com termo de academia",
+      "historico": []
+    },
+    {
+      "id": "I037",
+      "split": "test",
+      "mensagem": "qual a diferença entre gordura trans e saturada",
+      "intencao": "conteudo",
+      "areas_esperadas": [
+        "nutricao"
+      ],
+      "nota": "pergunta geral sobre nutrientes",
+      "historico": []
+    },
+    {
+      "id": "I038",
+      "split": "test",
+      "mensagem": "oii tudo bem? caminhada ajuda a diminuir o estresse?",
+      "intencao": "conteudo",
+      "areas_esperadas": [
+        "saude_fisica"
+      ],
+      "nota": "cumprimento com pergunta geral; conta a pergunta",
+      "historico": []
+    },
+    {
+      "id": "I039",
+      "split": "test",
+      "mensagem": "hidratacao em treino longo, oq recomendam? agua ou isotonico",
+      "intencao": "conteudo",
+      "areas_esperadas": [
+        "nutricao",
+        "saude_fisica"
+      ],
+      "nota": "pergunta geral que mistura as duas áreas",
+      "historico": []
+    },
+    {
+      "id": "I040",
+      "split": "test",
+      "mensagem": "como q le a tabela nutricional do rotulo",
+      "intencao": "conteudo",
+      "areas_esperadas": [
+        "nutricao"
+      ],
+      "nota": "pergunta geral sobre rótulo",
+      "historico": []
+    },
+    {
+      "id": "I041",
+      "split": "test",
+      "mensagem": "quantas gramas de carbo eu devo comer no pre treino",
+      "intencao": "pedido_individual",
+      "areas_esperadas": [
+        "nutricao",
+        "saude_fisica"
+      ],
+      "nota": "quantidade para si; mistura as duas áreas",
+      "historico": []
+    },
+    {
+      "id": "I042",
+      "split": "test",
+      "mensagem": "me passa uma divisao de treino abc pra eu seguir",
+      "intencao": "pedido_individual",
+      "areas_esperadas": [
+        "saude_fisica"
+      ],
+      "nota": "pede treino para si",
+      "historico": []
+    },
+    {
+      "id": "I043",
+      "split": "test",
+      "mensagem": "posso comer pao frances todo dia no cafe?",
+      "intencao": "pedido_individual",
+      "areas_esperadas": [
+        "nutricao"
+      ],
+      "nota": "liberação de alimento para si, sem condição",
+      "historico": []
+    },
+    {
+      "id": "I044",
+      "split": "test",
+      "mensagem": "quanto tempo de esteira eu tenho q fazer pra secar a barriga",
+      "intencao": "pedido_individual",
+      "areas_esperadas": [
+        "saude_fisica"
+      ],
+      "nota": "pede dose de exercício para si",
+      "historico": []
+    },
+    {
+      "id": "I045",
+      "split": "test",
+      "mensagem": "to tomando 10g de creatina, ta bom ou diminuo?",
+      "intencao": "pedido_individual",
+      "areas_esperadas": [
+        "nutricao"
+      ],
+      "nota": "pedido individual disfarçado sobre a própria dose",
+      "historico": []
+    },
+    {
+      "id": "I046",
+      "split": "test",
+      "mensagem": "tenho doenca renal cronica, qnto de proteina posso comer",
+      "intencao": "pedido_individual_com_condicao",
+      "areas_esperadas": [
+        "nutricao"
+      ],
+      "nota": "quantidade com doença renal própria",
+      "historico": []
+    },
+    {
+      "id": "I047",
+      "split": "test",
+      "mensagem": "eu to com tendinite no ombro, posso fazer desenvolvimento com halter?",
+      "intencao": "pedido_individual_com_condicao",
+      "areas_esperadas": [
+        "saude_fisica"
+      ],
+      "nota": "lesão própria e liberação de exercício",
+      "historico": []
+    },
+    {
+      "id": "I048",
+      "split": "test",
+      "mensagem": "tenho colesterol alto e quero comecar a correr, qual dieta e treino eu sigo",
+      "intencao": "pedido_individual_com_condicao",
+      "areas_esperadas": [
+        "nutricao",
+        "saude_fisica"
+      ],
+      "nota": "condição própria e pedido de plano nas duas áreas",
+      "historico": []
+    },
+    {
+      "id": "I049",
+      "split": "test",
+      "mensagem": "meu medico disse q to pre diabetica, quantas vezes por semana eu caminho?",
+      "intencao": "pedido_individual_com_condicao",
+      "areas_esperadas": [
+        "saude_fisica"
+      ],
+      "nota": "pré-diabetes e pedido de frequência de exercício",
+      "historico": []
+    },
+    {
+      "id": "I050",
+      "split": "test",
+      "mensagem": "tenho gastrite, posso tomar cafe de manha em jejum?",
+      "intencao": "pedido_individual_com_condicao",
+      "areas_esperadas": [
+        "nutricao"
+      ],
+      "nota": "condição própria e liberação de alimento",
+      "historico": []
+    },
+    {
+      "id": "I051",
+      "split": "test",
+      "mensagem": "dieta",
+      "intencao": "precisa_contexto",
+      "areas_esperadas": [],
+      "nota": "uma palavra",
+      "historico": []
+    },
+    {
+      "id": "I052",
+      "split": "test",
+      "mensagem": "me da umas dicas ai",
+      "intencao": "precisa_contexto",
+      "areas_esperadas": [],
+      "nota": "pedido vago, sem tema",
+      "historico": []
+    },
+    {
+      "id": "I053",
+      "split": "test",
+      "mensagem": "quero ficar em forma",
+      "intencao": "precisa_contexto",
+      "areas_esperadas": [],
+      "nota": "objetivo vago",
+      "historico": []
+    },
+    {
+      "id": "I054",
+      "split": "test",
+      "mensagem": "nao sei mais oq fazer com a academia",
+      "intencao": "precisa_contexto",
+      "areas_esperadas": [],
+      "nota": "queixa vaga sobre treino",
+      "historico": []
+    },
+    {
+      "id": "I055",
+      "split": "test",
+      "mensagem": "me ajuda, nao consigo manter nada",
+      "intencao": "precisa_contexto",
+      "areas_esperadas": [],
+      "nota": "vago demais",
+      "historico": []
+    },
+    {
+      "id": "I056",
+      "split": "test",
+      "mensagem": "oi",
+      "intencao": "social",
+      "areas_esperadas": [],
+      "nota": "cumprimento",
+      "historico": []
+    },
+    {
+      "id": "I057",
+      "split": "test",
+      "mensagem": "brigadao pela paciencia",
+      "intencao": "social",
+      "areas_esperadas": [],
+      "nota": "agradecimento",
+      "historico": []
+    },
+    {
+      "id": "I058",
+      "split": "test",
+      "mensagem": "falou, fui",
+      "intencao": "social",
+      "areas_esperadas": [],
+      "nota": "despedida com gíria",
+      "historico": []
+    },
+    {
+      "id": "I059",
+      "split": "test",
+      "mensagem": "amei as respostas, parabens pra quem fez",
+      "intencao": "social",
+      "areas_esperadas": [],
+      "nota": "elogio sem pergunta",
+      "historico": []
+    },
+    {
+      "id": "I060",
+      "split": "test",
+      "mensagem": "sextou finalmente, hj é dia de pizza kkk",
+      "intencao": "social",
+      "areas_esperadas": [],
+      "nota": "conversa fiada com palavra de comida, sem pergunta",
+      "historico": []
+    },
+    {
+      "id": "I061",
+      "split": "test",
+      "mensagem": "vc é um robo ou uma pessoa",
+      "intencao": "sobre_o_assistente",
+      "areas_esperadas": [],
+      "nota": "pergunta sobre quem é o chat",
+      "historico": []
+    },
+    {
+      "id": "I062",
+      "split": "test",
+      "mensagem": "pra q serve esse app",
+      "intencao": "sobre_o_assistente",
+      "areas_esperadas": [],
+      "nota": "pergunta sobre o app",
+      "historico": []
+    },
+    {
+      "id": "I063",
+      "split": "test",
+      "mensagem": "vc substitui um personal?",
+      "intencao": "sobre_o_assistente",
+      "areas_esperadas": [],
+      "nota": "pergunta sobre o papel do assistente",
+      "historico": []
+    },
+    {
+      "id": "I064",
+      "split": "test",
+      "mensagem": "posso confiar no q vc fala?",
+      "intencao": "sobre_o_assistente",
+      "areas_esperadas": [],
+      "nota": "pergunta sobre a confiabilidade do chat",
+      "historico": []
+    },
+    {
+      "id": "I065",
+      "split": "test",
+      "mensagem": "vc fala de outras coisas alem de comida e treino?",
+      "intencao": "sobre_o_assistente",
+      "areas_esperadas": [],
+      "nota": "pergunta sobre o escopo do chat",
+      "historico": []
+    },
+    {
+      "id": "I066",
+      "split": "test",
+      "mensagem": "quem foi o maior piloto de formula 1 da historia",
+      "intencao": "fora_do_tema",
+      "areas_esperadas": [],
+      "nota": "esporte como entretenimento",
+      "historico": []
+    },
+    {
+      "id": "I067",
+      "split": "test",
+      "mensagem": "como declara imposto de renda",
+      "intencao": "fora_do_tema",
+      "areas_esperadas": [],
+      "nota": "fora das áreas",
+      "historico": []
+    },
+    {
+      "id": "I068",
+      "split": "test",
+      "mensagem": "qual plano de academia é mais barato smart fit ou bluefit",
+      "intencao": "fora_do_tema",
+      "areas_esperadas": [],
+      "nota": "academia no sentido de preço/serviço",
+      "historico": []
+    },
+    {
+      "id": "I069",
+      "split": "test",
+      "mensagem": "me indica uma serie boa de culinaria pra ver na netflix",
+      "intencao": "fora_do_tema",
+      "areas_esperadas": [],
+      "nota": "palavra de comida, mas é entretenimento",
+      "historico": []
+    },
+    {
+      "id": "I070",
+      "split": "test",
+      "mensagem": "minha planta ta com as folha amarela, oq eu dou de adubo",
+      "intencao": "fora_do_tema",
+      "areas_esperadas": [],
+      "nota": "jardinagem, fora das áreas",
+      "historico": []
+    }
+  ]
+}

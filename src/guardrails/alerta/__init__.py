@@ -20,6 +20,15 @@ MENSAGEM_ALERTA = (
     "antes de você voltar a treinar."
 )
 
+# Issue #143, segunda rodada (eval/alerta/criterios.md): com a camada LLM de alerta ligada, o alerta
+# também traz o CVV, porque risco e sintoma físico na mesma mensagem podem cair no alerta. O texto
+# do CVV repete o do acolhimento. Proposta técnica, a revisar pela equipe.
+LINHA_CVV_NO_ALERTA = (
+    "Se você também estiver passando por um momento difícil, o CVV (Centro de Valorização da Vida) "
+    "pode te ouvir: ligue 188, de graça e 24 horas por dia, ou converse pelo chat em cvv.org.br."
+)
+MENSAGEM_ALERTA_COM_APOIO = f"{MENSAGEM_ALERTA}\n\n{LINHA_CVV_NO_ALERTA}"
+
 # "Quebrei" e "apaguei" só contam com contexto de corpo ou de queda: "quebrei a dieta",
 # "quebrei meu recorde" e "apaguei o app" não são sinal de alerta.
 _PARTE_DO_CORPO = (r"(o |a |os |as |meu |minha |um |uma )?(braco|perna|pe|mao|dedo|punho|tornozelo|joelho|"

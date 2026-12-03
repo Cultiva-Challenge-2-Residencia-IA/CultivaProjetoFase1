@@ -10,7 +10,9 @@ Não é pergunta de conteúdo: não passa por busca nem por Agente de área. Doi
 - **Regras (reserva):** sem LLM, com resposta inválida, ou na primeira mensagem da Conversa (para a
   saudação inicial não esperar o LLM), as regras abaixo reconhecem as formas comuns e a resposta é fixa.
 
-Só vale para mensagem sem termo de nenhuma área ("Olá, quero treinar perna" é pergunta).
+Só vale para mensagem sem termo de nenhuma área ("Olá, quero treinar perna" é pergunta). A exceção é a
+pergunta sobre o próprio assistente ("quais são suas funções na área de saúde física?", issue #128): ela
+é reconhecida pelas regras mesmo com termo de área e recebe a apresentação fixa do chat.
 """
 
 import re
@@ -32,6 +34,17 @@ _REGRAS = (
                      r"|como (voce|vc) pode me ajudar|me ajuda|pode me ajudar|ajuda"),
 )
 _MAX_PALAVRAS = 8
+
+# Pergunta sobre o próprio assistente (issue #128): até 4 palavras antes ("quais são", "me fala") e,
+# depois, nada ou só o recorte do tema ("na área de saúde física", "com a dieta"), com até 5 palavras.
+_SOBRE_O_ASSISTENTE = re.compile(
+    r"^(?:\w+ ){0,4}?"
+    r"(?:(?:suas?|tuas?) (?:principais )?(?:funcoes|funcionalidades|capacidades|habilidades|atribuicoes)"
+    r"|o que (?:voce|vc|ce|tu) (?:faz|fazes|sabe fazer|consegue fazer|pode fazer)"
+    r"|(?:pra|para) (?:que|q) (?:voce|vc|ce|tu) serve|(?:pra|para) (?:que|q) serve (?:o|esse|este) "
+    r"(?:app|aplicativo|assistente|chat|cultiva)"
+    r"|como (?:voce |vc |ce |tu )?(?:pode|consegue|poderia) me ajudar|quem e (?:voce|vc|ce|tu))"
+    r"(?: (?:na|no|em|sobre|com|quanto a|para|pra)(?: \w+){1,5})?$")
 MAX_CARACTERES_RESPOSTA = 200
 
 APRESENTACOES = {
@@ -67,12 +80,23 @@ _DADO_PESSOAL = re.compile(
     r"\b(peso|idade|quantos anos|altura|imc|exames?|medicament\w*|remedios?|diagnostic\w*|doenca|dor)\b")
 
 
+def pergunta_sobre_o_assistente(mensagem: str) -> bool:
+    """Pergunta sobre o que o assistente faz, mesmo com termo de área (issue #128)."""
+    texto = " ".join(re.sub(r"[^\w\s]", " ", normalize_text(mensagem)).split())
+    return bool(texto) and bool(_SOBRE_O_ASSISTENTE.match(texto))
+
+
 def tipo_social(mensagem: str) -> Optional[str]:
-    """Tipo de conversa social reconhecido pelas regras, ou None (inclusive com termo de área)."""
+    """Tipo de conversa social reconhecido pelas regras, ou None (inclusive com termo de área, salvo
+    a pergunta sobre o próprio assistente, que é `apresentacao`)."""
+    if pergunta_sobre_o_assistente(mensagem):
+        return "apresentacao"
     texto = re.sub(r"[^\w\s]", " ", normalize_text(mensagem))
     texto = " ".join(texto.split())
     if not texto or len(texto.split()) > _MAX_PALAVRAS or rotear_por_regras(mensagem).areas:
         return None
+    if TERMOS_DE_ESTUDOS.search(texto):
+        return None  # "me ajuda a estudar pra prova" é pedido de Estudos, não conversa (issue #129, dev)
     for tipo, padrao in _REGRAS:
         if re.match(rf"^({padrao})\b", texto):
             return tipo
