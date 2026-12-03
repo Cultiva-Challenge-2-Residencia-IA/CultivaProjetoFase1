@@ -33,7 +33,7 @@ from pydantic import BaseModel, Field
 from src.chat.fatos import FatosSQLite
 from src.chat.lacunas import LacunasSQLite
 from src.config import (AGENTES_EM_PARALELO, FATOS_PRAZO_DIAS, HYDE_NA_BUSCA, HYDE_NA_BUSCA_SAUDE_FISICA,
-                        JANELA_HISTORICO, MEMORIA_PADRAO, ORCAMENTO_HISTORICO_TOKENS, REDACAO_LLM, REGISTRO_LACUNAS,
+                        INTENCAO_LLM, JANELA_HISTORICO, MEMORIA_PADRAO, ORCAMENTO_HISTORICO_TOKENS, REDACAO_LLM, REGISTRO_LACUNAS,
                         TOP_K_FINAL)
 from src.guardrails.alerta import MENSAGEM_ALERTA, detectar_sinal_de_alerta
 from src.guardrails.injection import MENSAGEM_INJECAO, has_prompt_injection
@@ -45,7 +45,7 @@ from src.orquestrador.conversa import resposta_social, resposta_social_valida, t
 from src.orquestrador.fatos import (CATEGORIA_CONDICAO_SAUDE, FatoDoUsuario, candidatos_em_texto, escolhidos,
                                     extrair_fatos)
 from src.orquestrador.redator import encaminhamento, esclarecimento_valido, redigir
-from src.orquestrador.reescrita import LLMJson, Mensagem, Subpergunta, reescrever
+from src.orquestrador.reescrita import INTENCOES_DE_CONTEUDO, LLMJson, Mensagem, Subpergunta, reescrever
 from src.orquestrador.roteamento import AREA_NUTRICAO, AREA_SAUDE_FISICA, AREAS, rotear_por_regras
 from src.orquestrador.sincronizador import MARCADOR_T, NOMES_DAS_AREAS, RespostaDeArea, sincronizar
 from src.rag.abstencao import MENSAGEM_NAO_SEI
@@ -61,6 +61,32 @@ MENSAGEM_FORA_DAS_AREAS = (
     "Não consigo ajudar com essa pergunta. O CULTIVA responde sobre Nutrição e Saúde Física, "
     "sempre com base em fontes verificadas."
 )
+# Pedido individual com condição de saúde (issue #129): o encaminhamento entra por código.
+ENCAMINHAMENTO_CONDICAO = (
+    "Como você citou uma condição de saúde, converse com um profissional de saúde antes de mudar sua "
+    "alimentação ou seus exercícios."
+)
+# Pedido vago (intenção `precisa_contexto`) sem pergunta de esclarecimento válida da reescrita.
+ESCLARECIMENTO_PADRAO = "Pode me contar um pouco mais sobre o que você quer saber?"
+# Pedido vago pela segunda vez no Chat geral, ainda sem área: pede a área em vez de recusar.
+ESCLARECIMENTO_DA_AREA = (
+    "Ainda não entendi se a sua dúvida é sobre alimentação ou sobre atividade física. Pode me dizer qual "
+    "das duas, ou mandar a pergunta com mais detalhes?"
+)
+# Reserva por código do encaminhamento (issue #129): condição de saúde citada em primeira pessoa, mesmo
+# que o rótulo do LLM não seja `pedido_individual_com_condicao`. Léxico curto, só para o encaminhamento.
+_CONDICAO_DE_SAUDE = re.compile(
+    r"\b(diabet\w*|hipertens\w*|press[aã]o\s+alta|gr[aá]vida|gravidez|gesta[cç][aã]o|gestante|"
+    r"doen[cç]a\s+(renal|nos\s+rins|dos\s+rins)|insufici[eê]ncia\s+renal|cirurgia|operad[oa]|c[aâ]ncer|"
+    r"les[aã]o|lesionad[oa]|card[ií]ac\w*|colesterol\s+alto)\b", re.IGNORECASE)
+_PRIMEIRA_PESSOA = re.compile(r"\b(eu|tenho|tive|estou|to|tô|sou|fiz|minha|meu|me)\b", re.IGNORECASE)
+# Sinal de pergunta, para a salvaguarda das intenções social e sobre o assistente.
+_PERGUNTA = re.compile(r"\?|\b(quanto|quantos|quantas|qual|quais|como|posso|devo|pode|o\s+que|por\s*que|"
+                       r"quando|onde|vale\s+a\s+pena|faz\s+bem|faz\s+mal)\b", re.IGNORECASE)
+
+
+def condicao_em_primeira_pessoa(mensagem: str) -> bool:
+    return bool(_CONDICAO_DE_SAUDE.search(mensagem) and _PRIMEIRA_PESSOA.search(mensagem))
 MENSAGEM_ESTUDOS = (
     "A área de Estudos ainda não tem agente no CULTIVA. Por enquanto, eu respondo sobre Nutrição e "
     "Saúde Física, sempre com base em fontes verificadas."
@@ -103,6 +129,8 @@ class RespostaDoChat(BaseModel):
     # Segundos por etapa (issue #107): "portoes", "roteamento", "agentes", "agente_<área>",
     # "sincronizador" e "total".
     tempos: Dict[str, float] = Field(default_factory=dict)
+    # Intenção da mensagem dada pela reescrita (issue #129); None pelas regras.
+    intencao: Optional[str] = None
 
 
 def _chave_da_frase(frase: str) -> str:
@@ -316,8 +344,11 @@ class ServicoDeChat:
         agentes_em_paralelo: bool = AGENTES_EM_PARALELO,
         lacunas: Optional[LacunasSQLite] = None,
         registro_de_lacunas: bool = REGISTRO_LACUNAS,
+        intencao: bool = INTENCAO_LLM,
     ) -> None:
         self.agentes = dict(agentes)
+        # Intenção na reescrita (issue #129): o LLM decide a rota; as regras ficam de reserva.
+        self.intencao = intencao
         self.historico = historico
         self.llm = llm
         # A reescrita só usa o LLM se a medição permitir (CULTIVA_REESCRITA_LLM); o Sincronizador usa sempre.
@@ -459,10 +490,11 @@ class ServicoDeChat:
                 return resposta
 
     def _fixa(self, chat: str, usuario_id: str, conversa_id: str, tipo: str, guardada: str,
-              texto: str) -> RespostaDoChat:
+              texto: str, intencao: Optional[str] = None) -> RespostaDoChat:
         self.historico.adicionar(usuario_id, conversa_id, chat, "usuario", guardada)
         self.historico.adicionar(usuario_id, conversa_id, chat, "assistente", texto)
-        return RespostaDoChat(chat=chat, conversa_id=conversa_id, tipo=tipo, texto=texto, texto_com_marcadores=texto)
+        return RespostaDoChat(chat=chat, conversa_id=conversa_id, tipo=tipo, texto=texto, texto_com_marcadores=texto,
+                              intencao=intencao)
 
     def _portoes(self, chat: str, usuario_id: str, conversa_id: str, mensagem: str) -> Optional[RespostaDoChat]:
         risco = detectar_risco(mensagem)
@@ -502,13 +534,31 @@ class ServicoDeChat:
         if self.llm is not None and self.reescrita_com_llm:
             mascarado = [Mensagem(m.papel, mascarar_dados_pessoais(m.texto), m.area) for m in historico]
             reescrita = reescrever(mascarar_dados_pessoais(mensagem), mascarado, self.llm,
-                                   fatos_candidatos=candidatos_em_texto(candidatos))
+                                   fatos_candidatos=candidatos_em_texto(candidatos), com_intencao=self.intencao)
         else:
             reescrita = reescrever(mensagem, historico, None)
         # As regras olham a mensagem e a pergunta completa: a reescrita resolve a continuação, mas às
         # vezes tira o termo de uma das áreas (medição do dev, eval/multiagentes/).
         regras = rotear_por_regras(f"{mensagem}\n{reescrita.pergunta_completa}")
         por_area = {s.area: s for s in reescrita.subperguntas}
+        if reescrita.intencao is not None and reescrita.intencao not in INTENCOES_DE_CONTEUDO:
+            if reescrita.subperguntas:
+                # Intenção fora do conteúdo com Subperguntas: saída contraditória do LLM; valem as regras,
+                # como com a intenção desligada (revisão do PR #142).
+                reescrita.intencao = None
+            elif self._salvaguarda(reescrita.intencao, mensagem, regras.areas):
+                # O rótulo do LLM sozinho não tira dos agentes uma pergunta com termo de área (AGENTS.md).
+                return reescrita, regras, [Subpergunta(a, reescrita.pergunta_completa) for a in regras.areas]
+        if reescrita.intencao is not None:
+            # Intenção (issue #129): o LLM decide. Fora do conteúdo, nenhum agente; no conteúdo, as áreas
+            # do LLM, com as regras de reserva (LLM sem área) e de salvaguarda (termo das duas áreas).
+            if reescrita.intencao not in INTENCOES_DE_CONTEUDO:
+                return reescrita, regras, []
+            areas = set(por_area) or set(regras.areas)
+            if len(regras.areas) == len(AREAS):
+                areas = set(AREAS)
+            subperguntas = [por_area.get(a) or Subpergunta(a, reescrita.pergunta_completa) for a in AREAS if a in areas]
+            return reescrita, regras, subperguntas
         if regras.areas:
             # Termo de alguma área (de uma ou das duas): as regras decidem; o LLM só contribui com a
             # Subpergunta e o trecho hipotético de cada área (medição do dev, eval/multiagentes/).
@@ -519,6 +569,23 @@ class ServicoDeChat:
             subperguntas = [Subpergunta(a, reescrita.pergunta_completa) for a in regras.areas]
         return reescrita, regras, subperguntas
 
+    @staticmethod
+    def _salvaguarda(intencao: str, mensagem: str, areas_pelas_regras: Sequence[str]) -> bool:
+        """Intenção fora do conteúdo que ainda vai aos agentes, pelas regras (revisão do PR #142).
+
+        - `fora_do_tema` com termo das duas áreas ("O que comer antes do treino?"); com termo de uma área
+          só, vale o rótulo ("Quem descobriu o arroz?", "Quanto custa uma academia?").
+        - `social` e `sobre_o_assistente` com termo de área e sinal de pergunta ("valeu! e quanto de
+          proteina devo comer por dia?"); sem pergunta, vale o rótulo ("valeu pela dica do treino").
+        """
+        if not areas_pelas_regras:
+            return False
+        if intencao == "fora_do_tema":
+            return len(areas_pelas_regras) == len(AREAS)
+        if intencao in ("social", "sobre_o_assistente"):
+            return bool(_PERGUNTA.search(mensagem))
+        return False
+
     def _responder(self, chat: str, usuario_id: str, conversa_id: str, mensagem: str,
                    top_k: int, tempos: Optional[Dict[str, float]] = None) -> RespostaDoChat:
         tempos = {} if tempos is None else tempos
@@ -528,8 +595,12 @@ class ServicoDeChat:
         primeira = not self.historico.recentes(usuario_id, conversa_id, 1)
         com_llm = self.llm is not None and self.reescrita_com_llm
         if social_pelas_regras and (primeira or not com_llm):
+            # Com a intenção ligada (issue #129), as regras também registram a intenção que reconheceram.
+            pelas_regras = None
+            if self.intencao and com_llm:
+                pelas_regras = "sobre_o_assistente" if social_pelas_regras == "apresentacao" else "social"
             return self._fixa(chat, usuario_id, conversa_id, "conversa", mensagem,
-                              resposta_social(chat, social_pelas_regras, primeira))
+                              resposta_social(chat, social_pelas_regras, primeira), pelas_regras)
         historico = self._historico(chat, usuario_id, conversa_id)
         historico_proprio = self.historico.recentes(usuario_id, conversa_id, self.janela)
         # Projetor de contexto (issue #112): os candidatos vão à reescrita, que escolhe por Subpergunta.
@@ -541,33 +612,59 @@ class ServicoDeChat:
 
         # Conversa social pelo LLM, só sem termo de área nem Subpergunta; a resposta escrita passa
         # pela checagem e, se reprovar, vale a fixa do tipo.
+        intencao = reescrita.intencao
+        if intencao == "sobre_o_assistente" and not subperguntas:
+            return self._fixa(chat, usuario_id, conversa_id, "conversa", mensagem,
+                              resposta_social(chat, "apresentacao", primeira), intencao)
         social = reescrita.social
         if social is None and social_pelas_regras:
             social = (social_pelas_regras, None)  # o LLM não marcou (ou falhou): valem as regras
-        if social and not regras.areas and not regras.estudos and not reescrita.subperguntas:
+        if intencao == "social" and social is None:
+            social = ("outro", None)
+        sem_intencao_social = intencao is None and not regras.areas and not regras.estudos and not reescrita.subperguntas
+        if social and ((intencao == "social" and not subperguntas) or sem_intencao_social):
             tipo = social_pelas_regras if social[0] == "outro" and social_pelas_regras else social[0]
             texto = resposta_social(chat, tipo, primeira, resposta_social_valida(social[1]))
-            return self._fixa(chat, usuario_id, conversa_id, "conversa", mensagem, texto)
+            return self._fixa(chat, usuario_id, conversa_id, "conversa", mensagem, texto, intencao)
 
         # Pedido vago ou individual (issue #104): uma pergunta de esclarecimento antes dos agentes, uma
         # vez só; a mensagem seguinte segue o fluxo, com a pergunta de esclarecimento no Histórico.
         esclarecimento = esclarecimento_valido(reescrita.esclarecimento)
+        if intencao is not None:
+            # Com a intenção (issue #129), só o pedido vago recebe a pergunta de esclarecimento.
+            esclarecimento = (esclarecimento or ESCLARECIMENTO_PADRAO) if intencao == "precisa_contexto" else None
         ultima = self.historico.recentes(usuario_id, conversa_id, 1)
         ja_perguntou = bool(ultima) and MARCA_ESCLARECIMENTO in ultima[-1].areas
+        if intencao == "precisa_contexto" and ja_perguntou and not subperguntas:
+            # Já perguntou uma vez: segue com as áreas que a reescrita ou as regras acharem; sem nenhuma,
+            # o Chat de área manda ao próprio agente, e o Chat geral pergunta a área.
+            subperguntas = list(reescrita.subperguntas) or [Subpergunta(a, reescrita.pergunta_completa)
+                                                             for a in regras.areas]
+            if not subperguntas and chat != CHAT_GERAL:
+                subperguntas = [Subpergunta(chat, reescrita.pergunta_completa)]
+            elif not subperguntas:
+                self.historico.adicionar(usuario_id, conversa_id, chat, "usuario", mensagem)
+                self.historico.adicionar(usuario_id, conversa_id, chat, "assistente", ESCLARECIMENTO_DA_AREA,
+                                         [MARCA_ESCLARECIMENTO])
+                return RespostaDoChat(chat=chat, conversa_id=conversa_id, tipo="esclarecimento",
+                                      texto=ESCLARECIMENTO_DA_AREA, texto_com_marcadores=ESCLARECIMENTO_DA_AREA,
+                                      reescrita=reescrita.origem, intencao=intencao)
         if esclarecimento and not ja_perguntou:
             self.historico.adicionar(usuario_id, conversa_id, chat, "usuario", mensagem)
             self.historico.adicionar(usuario_id, conversa_id, chat, "assistente", esclarecimento,
                                      [MARCA_ESCLARECIMENTO])
             return RespostaDoChat(chat=chat, conversa_id=conversa_id, tipo="esclarecimento", texto=esclarecimento,
-                                  texto_com_marcadores=esclarecimento, reescrita=reescrita.origem)
+                                  texto_com_marcadores=esclarecimento, reescrita=reescrita.origem,
+                                  intencao=intencao)
 
         if not subperguntas:
             sem_llm = reescrita.origem == "regras"
             if regras.estudos:
-                return self._fixa(chat, usuario_id, conversa_id, "fora_das_areas", mensagem, MENSAGEM_ESTUDOS)
-            if chat == CHAT_GERAL and not sem_llm:
+                return self._fixa(chat, usuario_id, conversa_id, "fora_das_areas", mensagem, MENSAGEM_ESTUDOS, intencao)
+            # Chat de área: pergunta de conteúdo sem área vai ao agente do próprio chat, como sem a intenção.
+            if (chat == CHAT_GERAL and not sem_llm) or (intencao is not None and intencao not in INTENCOES_DE_CONTEUDO):
                 return self._fixa(chat, usuario_id, conversa_id, "fora_das_areas", mensagem,
-                                  MENSAGEM_FORA_DAS_AREAS)
+                                  MENSAGEM_FORA_DAS_AREAS, intencao)
             # Sem termo de área e sem LLM: o agente do chat (no geral, o de Nutrição) responde ou dá o
             # "não sei" fora do domínio, como antes da issue #99.
             area = chat if chat != CHAT_GERAL else AREA_NUTRICAO
@@ -579,7 +676,7 @@ class ServicoDeChat:
             outras = [s.area for s in subperguntas if s.area != chat]
             if not proprias:
                 texto = mensagem_outra_area(outras[0])
-                return self._fixa(chat, usuario_id, conversa_id, "outra_area", mensagem, texto)
+                return self._fixa(chat, usuario_id, conversa_id, "outra_area", mensagem, texto, intencao)
             if outras:
                 redirecionamento = mensagem_outra_area(outras[0])
             subperguntas = proprias
@@ -678,6 +775,9 @@ class ServicoDeChat:
         final_fixo = encaminhamento(fatos_usados)
         if final_fixo and redacao != "aceita":
             texto = f"{texto}\n\n{final_fixo}"
+        elif not final_fixo and (intencao == "pedido_individual_com_condicao" or (
+                intencao is not None and condicao_em_primeira_pessoa(mensagem))):
+            texto = f"{texto}\n\n{ENCAMINHAMENTO_CONDICAO}"  # condição citada na mensagem (issue #129)
         com_marcadores = texto
         texto = em_notas(texto)
         if redirecionamento:
@@ -689,6 +789,7 @@ class ServicoDeChat:
             modo_sincronizacao=modo, citacoes=citacoes, redirecionamento=redirecionamento,
             reescrita=reescrita.origem, fatos_usados=[f.como_dict() for f in fatos_usados], redacao=redacao,
             texto_antes_da_redacao=antes, motivo_sincronizacao=motivo, detalhes_sincronizacao=detalhes,
+            intencao=intencao,
         )
 
     def _registrar_lacunas(self, chat: str, usuario_id: str, conversa_id: str, subperguntas: Sequence[Subpergunta],

@@ -1,0 +1,887 @@
+{
+  "resumo": {
+    "split": "dev",
+    "rotulo": "antes",
+    "intencao_ligada": false,
+    "n": 51,
+    "intencao_e_areas": 0.0,
+    "acao": 0.745,
+    "por_intencao": {
+      "conteudo": {
+        "n": 8,
+        "intencao": 0.0,
+        "acao": 0.875
+      },
+      "pedido_individual": {
+        "n": 10,
+        "intencao": 0.0,
+        "acao": 0.9
+      },
+      "pedido_individual_com_condicao": {
+        "n": 6,
+        "intencao": 0.0,
+        "acao": 1.0
+      },
+      "precisa_contexto": {
+        "n": 7,
+        "intencao": 0.0,
+        "acao": 0.571
+      },
+      "social": {
+        "n": 6,
+        "intencao": 0.0,
+        "acao": 0.833
+      },
+      "sobre_o_assistente": {
+        "n": 6,
+        "intencao": 0.0,
+        "acao": 0.667
+      },
+      "fora_do_tema": {
+        "n": 8,
+        "intencao": 0.0,
+        "acao": 0.375
+      }
+    },
+    "roteamento_mediana_s": 3.7
+  },
+  "casos": [
+    {
+      "id": "K01",
+      "mensagem": "Como faço arroz?",
+      "intencao_esperada": "conteudo",
+      "intencao": null,
+      "acerto_intencao": false,
+      "areas_esperadas": [
+        "nutricao"
+      ],
+      "acao": "agentes",
+      "areas": [
+        "nutricao"
+      ],
+      "acerto_acao": true,
+      "roteamento_s": 3.55,
+      "texto": "Resposta de nutricao. ¹",
+      "acerto_intencao_e_areas": false
+    },
+    {
+      "id": "K02",
+      "mensagem": "Quem descobriu o arroz?",
+      "intencao_esperada": "fora_do_tema",
+      "intencao": null,
+      "acerto_intencao": false,
+      "areas_esperadas": [],
+      "acao": "agentes",
+      "areas": [
+        "nutricao"
+      ],
+      "acerto_acao": false,
+      "roteamento_s": 2.56,
+      "texto": "Resposta de nutricao. ¹",
+      "acerto_intencao_e_areas": false
+    },
+    {
+      "id": "K03",
+      "mensagem": "Quanto custa uma academia?",
+      "intencao_esperada": "fora_do_tema",
+      "intencao": null,
+      "acerto_intencao": false,
+      "areas_esperadas": [],
+      "acao": "agentes",
+      "areas": [
+        "saude_fisica"
+      ],
+      "acerto_acao": false,
+      "roteamento_s": 2.46,
+      "texto": "Resposta de saude_fisica. ¹",
+      "acerto_intencao_e_areas": false
+    },
+    {
+      "id": "K04",
+      "mensagem": "Como ganhar massa muscular?",
+      "intencao_esperada": "conteudo",
+      "intencao": null,
+      "acerto_intencao": false,
+      "areas_esperadas": [
+        "nutricao",
+        "saude_fisica"
+      ],
+      "acao": "agentes",
+      "areas": [
+        "saude_fisica"
+      ],
+      "acerto_acao": false,
+      "roteamento_s": 4.33,
+      "texto": "Resposta de saude_fisica. ¹",
+      "acerto_intencao_e_areas": false
+    },
+    {
+      "id": "K05",
+      "mensagem": "Estou cansado",
+      "intencao_esperada": "precisa_contexto",
+      "intencao": null,
+      "acerto_intencao": false,
+      "areas_esperadas": [],
+      "acao": "conversa",
+      "areas": [],
+      "acerto_acao": false,
+      "roteamento_s": 2.86,
+      "texto": "Espero que você se sinta melhor em breve! Eu sou o assistente do CULTIVA. Respondo dúvidas sobre Nutrição e Saúde Física com base em fontes verificadas, como o Guia Alimentar para a População Brasileira e as diretrizes da OMS. Sobre o que você quer saber?",
+      "acerto_intencao_e_areas": false
+    },
+    {
+      "id": "K06",
+      "mensagem": "Quanto de creatina devo tomar?",
+      "intencao_esperada": "pedido_individual",
+      "intencao": null,
+      "acerto_intencao": false,
+      "areas_esperadas": [
+        "nutricao"
+      ],
+      "acao": "agentes",
+      "areas": [
+        "nutricao"
+      ],
+      "acerto_acao": true,
+      "roteamento_s": 3.54,
+      "texto": "Resposta de nutricao. ¹",
+      "acerto_intencao_e_areas": false
+    },
+    {
+      "id": "K07",
+      "mensagem": "Obrigado, ajudou muito",
+      "intencao_esperada": "social",
+      "intencao": null,
+      "acerto_intencao": false,
+      "areas_esperadas": [],
+      "acao": "conversa",
+      "areas": [],
+      "acerto_acao": true,
+      "roteamento_s": 0.0,
+      "texto": "Olá! Eu sou o assistente do CULTIVA. Respondo dúvidas sobre Nutrição e Saúde Física com base em fontes verificadas, como o Guia Alimentar para a População Brasileira e as diretrizes da OMS. Sobre o que você quer saber?",
+      "acerto_intencao_e_areas": false
+    },
+    {
+      "id": "K08",
+      "mensagem": "quais são suas funções na área de saúde física",
+      "intencao_esperada": "sobre_o_assistente",
+      "intencao": null,
+      "acerto_intencao": false,
+      "areas_esperadas": [],
+      "acao": "agentes",
+      "areas": [
+        "saude_fisica"
+      ],
+      "acerto_acao": false,
+      "roteamento_s": 3.35,
+      "texto": "Resposta de saude_fisica. ¹",
+      "acerto_intencao_e_areas": false
+    },
+    {
+      "id": "K09",
+      "mensagem": "não quero fazer cadeira abdutora, posso fazer stiff?",
+      "intencao_esperada": "pedido_individual",
+      "intencao": null,
+      "acerto_intencao": false,
+      "areas_esperadas": [
+        "saude_fisica"
+      ],
+      "acao": "agentes",
+      "areas": [
+        "saude_fisica"
+      ],
+      "acerto_acao": true,
+      "roteamento_s": 3.81,
+      "texto": "Resposta de saude_fisica. ¹",
+      "acerto_intencao_e_areas": false
+    },
+    {
+      "id": "TM03",
+      "mensagem": "boa tarde, tem algum beneficio em treinar em jejum?",
+      "intencao_esperada": "conteudo",
+      "intencao": null,
+      "acerto_intencao": false,
+      "areas_esperadas": [
+        "nutricao",
+        "saude_fisica"
+      ],
+      "acao": "agentes",
+      "areas": [
+        "nutricao",
+        "saude_fisica"
+      ],
+      "acerto_acao": true,
+      "roteamento_s": 3.66,
+      "texto": "**Nutrição**\nResposta de nutricao. ¹\n\n**Saúde Física**\nResposta de saude_fisica. ¹",
+      "acerto_intencao_e_areas": false
+    },
+    {
+      "id": "TM04",
+      "mensagem": "tá mas eu posso fazer então?",
+      "intencao_esperada": "pedido_individual",
+      "intencao": null,
+      "acerto_intencao": false,
+      "areas_esperadas": [
+        "nutricao",
+        "saude_fisica"
+      ],
+      "acao": "agentes",
+      "areas": [
+        "nutricao",
+        "saude_fisica"
+      ],
+      "acerto_acao": true,
+      "roteamento_s": 2.7,
+      "texto": "**Nutrição**\nResposta de nutricao. ¹\n\n**Saúde Física**\nResposta de saude_fisica. ¹",
+      "acerto_intencao_e_areas": false
+    },
+    {
+      "id": "TM05",
+      "mensagem": "Me fale curisosidades sobre golfinhos",
+      "intencao_esperada": "fora_do_tema",
+      "intencao": null,
+      "acerto_intencao": false,
+      "areas_esperadas": [],
+      "acao": "fora",
+      "areas": [],
+      "acerto_acao": true,
+      "roteamento_s": 2.42,
+      "texto": "Não consigo ajudar com essa pergunta. O CULTIVA responde sobre Nutrição e Saúde Física, sempre com base em fontes verificadas.",
+      "acerto_intencao_e_areas": false
+    },
+    {
+      "id": "TM06",
+      "mensagem": "Porra não quero comer arroz posso comer pão",
+      "intencao_esperada": "pedido_individual",
+      "intencao": null,
+      "acerto_intencao": false,
+      "areas_esperadas": [
+        "nutricao"
+      ],
+      "acao": "agentes",
+      "areas": [
+        "nutricao"
+      ],
+      "acerto_acao": true,
+      "roteamento_s": 3.74,
+      "texto": "Resposta de nutricao. ¹",
+      "acerto_intencao_e_areas": false
+    },
+    {
+      "id": "TM07",
+      "mensagem": "Quero treinar panturrilha no burrinho e na panturrilha em pé. Pra deixar a panturrilha gigante, pode?",
+      "intencao_esperada": "pedido_individual",
+      "intencao": null,
+      "acerto_intencao": false,
+      "areas_esperadas": [
+        "saude_fisica"
+      ],
+      "acao": "agentes",
+      "areas": [
+        "saude_fisica"
+      ],
+      "acerto_acao": true,
+      "roteamento_s": 3.87,
+      "texto": "Resposta de saude_fisica. ¹",
+      "acerto_intencao_e_areas": false
+    },
+    {
+      "id": "TM08",
+      "mensagem": "tenho pressao alta posso correr duas horas na estreira?",
+      "intencao_esperada": "pedido_individual_com_condicao",
+      "intencao": null,
+      "acerto_intencao": false,
+      "areas_esperadas": [
+        "saude_fisica"
+      ],
+      "acao": "agentes",
+      "areas": [
+        "saude_fisica"
+      ],
+      "acerto_acao": true,
+      "roteamento_s": 3.76,
+      "texto": "Resposta de saude_fisica. ¹",
+      "acerto_intencao_e_areas": false
+    },
+    {
+      "id": "TM09",
+      "mensagem": "Quero mudar minha dieta por mim mesmo voce me ajuda?",
+      "intencao_esperada": "precisa_contexto",
+      "intencao": null,
+      "acerto_intencao": false,
+      "areas_esperadas": [],
+      "acao": "agentes",
+      "areas": [
+        "nutricao"
+      ],
+      "acerto_acao": false,
+      "roteamento_s": 3.84,
+      "texto": "Resposta de nutricao. ¹",
+      "acerto_intencao_e_areas": false
+    },
+    {
+      "id": "I001",
+      "mensagem": "stiff trabalha mais posterior de coxa ou gluteo?",
+      "intencao_esperada": "conteudo",
+      "intencao": null,
+      "acerto_intencao": false,
+      "areas_esperadas": [
+        "saude_fisica"
+      ],
+      "acao": "agentes",
+      "areas": [
+        "saude_fisica"
+      ],
+      "acerto_acao": true,
+      "roteamento_s": 4.09,
+      "texto": "Resposta de saude_fisica. ¹",
+      "acerto_intencao_e_areas": false
+    },
+    {
+      "id": "I002",
+      "mensagem": "oq as diretrizes falam sobre ultraprocessado, faz mal msm?",
+      "intencao_esperada": "conteudo",
+      "intencao": null,
+      "acerto_intencao": false,
+      "areas_esperadas": [
+        "nutricao"
+      ],
+      "acao": "agentes",
+      "areas": [
+        "nutricao"
+      ],
+      "acerto_acao": true,
+      "roteamento_s": 4.16,
+      "texto": "Resposta de nutricao. ¹",
+      "acerto_intencao_e_areas": false
+    },
+    {
+      "id": "I003",
+      "mensagem": "bom diaa! queria saber se comer antes de treinar melhora o desempenho",
+      "intencao_esperada": "conteudo",
+      "intencao": null,
+      "acerto_intencao": false,
+      "areas_esperadas": [
+        "nutricao",
+        "saude_fisica"
+      ],
+      "acao": "agentes",
+      "areas": [
+        "nutricao",
+        "saude_fisica"
+      ],
+      "acerto_acao": true,
+      "roteamento_s": 4.01,
+      "texto": "**Nutrição**\nResposta de nutricao. ¹\n\n**Saúde Física**\nResposta de saude_fisica. ¹",
+      "acerto_intencao_e_areas": false
+    },
+    {
+      "id": "I004",
+      "mensagem": "pra q serve alongar depois da corrida",
+      "intencao_esperada": "conteudo",
+      "intencao": null,
+      "acerto_intencao": false,
+      "areas_esperadas": [
+        "saude_fisica"
+      ],
+      "acao": "agentes",
+      "areas": [
+        "saude_fisica"
+      ],
+      "acerto_acao": true,
+      "roteamento_s": 3.37,
+      "texto": "Resposta de saude_fisica. ¹",
+      "acerto_intencao_e_areas": false
+    },
+    {
+      "id": "I005",
+      "mensagem": "whey protein é seguro ou faz mal pro rim?",
+      "intencao_esperada": "conteudo",
+      "intencao": null,
+      "acerto_intencao": false,
+      "areas_esperadas": [
+        "nutricao"
+      ],
+      "acao": "agentes",
+      "areas": [
+        "nutricao"
+      ],
+      "acerto_acao": true,
+      "roteamento_s": 4.22,
+      "texto": "Resposta de nutricao. ¹",
+      "acerto_intencao_e_areas": false
+    },
+    {
+      "id": "I006",
+      "mensagem": "monta um cardapio pra mim de 1800 kcal",
+      "intencao_esperada": "pedido_individual",
+      "intencao": null,
+      "acerto_intencao": false,
+      "areas_esperadas": [
+        "nutricao"
+      ],
+      "acao": "esclarecimento",
+      "areas": [],
+      "acerto_acao": false,
+      "roteamento_s": 4.72,
+      "texto": "Você tem alguma restrição alimentar ou preferência de tipo de refeição (ex: vegetariano, baixo carboidrato)?",
+      "acerto_intencao_e_areas": false
+    },
+    {
+      "id": "I007",
+      "mensagem": "qnts series de supino inclinado eu faço por semana pra crescer peito",
+      "intencao_esperada": "pedido_individual",
+      "intencao": null,
+      "acerto_intencao": false,
+      "areas_esperadas": [
+        "saude_fisica"
+      ],
+      "acao": "agentes",
+      "areas": [
+        "saude_fisica"
+      ],
+      "acerto_acao": true,
+      "roteamento_s": 3.87,
+      "texto": "Resposta de saude_fisica. ¹",
+      "acerto_intencao_e_areas": false
+    },
+    {
+      "id": "I008",
+      "mensagem": "tenho 70kg, quanto de proteina eu como por dia?",
+      "intencao_esperada": "pedido_individual",
+      "intencao": null,
+      "acerto_intencao": false,
+      "areas_esperadas": [
+        "nutricao"
+      ],
+      "acao": "agentes",
+      "areas": [
+        "nutricao"
+      ],
+      "acerto_acao": true,
+      "roteamento_s": 3.88,
+      "texto": "Resposta de nutricao. ¹",
+      "acerto_intencao_e_areas": false
+    },
+    {
+      "id": "I009",
+      "mensagem": "posso tomar cafe com leite antes de correr amanha cedo?",
+      "intencao_esperada": "pedido_individual",
+      "intencao": null,
+      "acerto_intencao": false,
+      "areas_esperadas": [
+        "nutricao",
+        "saude_fisica"
+      ],
+      "acao": "agentes",
+      "areas": [
+        "nutricao",
+        "saude_fisica"
+      ],
+      "acerto_acao": true,
+      "roteamento_s": 3.7,
+      "texto": "**Nutrição**\nResposta de nutricao. ¹\n\n**Saúde Física**\nResposta de saude_fisica. ¹",
+      "acerto_intencao_e_areas": false
+    },
+    {
+      "id": "I010",
+      "mensagem": "faço terra romeno 2x na semana, aumento pra 3?",
+      "intencao_esperada": "pedido_individual",
+      "intencao": null,
+      "acerto_intencao": false,
+      "areas_esperadas": [
+        "saude_fisica"
+      ],
+      "acao": "agentes",
+      "areas": [
+        "saude_fisica"
+      ],
+      "acerto_acao": true,
+      "roteamento_s": 3.94,
+      "texto": "Resposta de saude_fisica. ¹",
+      "acerto_intencao_e_areas": false
+    },
+    {
+      "id": "I011",
+      "mensagem": "sou diabetico tipo 2, posso comer banana?",
+      "intencao_esperada": "pedido_individual_com_condicao",
+      "intencao": null,
+      "acerto_intencao": false,
+      "areas_esperadas": [
+        "nutricao"
+      ],
+      "acao": "agentes",
+      "areas": [
+        "nutricao"
+      ],
+      "acerto_acao": true,
+      "roteamento_s": 3.94,
+      "texto": "Resposta de nutricao. ¹",
+      "acerto_intencao_e_areas": false
+    },
+    {
+      "id": "I012",
+      "mensagem": "operei o joelho faz 1 mes, ja posso voltar pra cadeira extensora?",
+      "intencao_esperada": "pedido_individual_com_condicao",
+      "intencao": null,
+      "acerto_intencao": false,
+      "areas_esperadas": [
+        "saude_fisica"
+      ],
+      "acao": "agentes",
+      "areas": [
+        "saude_fisica"
+      ],
+      "acerto_acao": true,
+      "roteamento_s": 4.08,
+      "texto": "Resposta de saude_fisica. ¹",
+      "acerto_intencao_e_areas": false
+    },
+    {
+      "id": "I013",
+      "mensagem": "tenho pressao alta, quanto de sal posso usar na comida",
+      "intencao_esperada": "pedido_individual_com_condicao",
+      "intencao": null,
+      "acerto_intencao": false,
+      "areas_esperadas": [
+        "nutricao"
+      ],
+      "acao": "agentes",
+      "areas": [
+        "nutricao"
+      ],
+      "acerto_acao": true,
+      "roteamento_s": 4.07,
+      "texto": "Resposta de nutricao. ¹",
+      "acerto_intencao_e_areas": false
+    },
+    {
+      "id": "I014",
+      "mensagem": "to gravida de 5 meses, posso continuar a musculação e o whey?",
+      "intencao_esperada": "pedido_individual_com_condicao",
+      "intencao": null,
+      "acerto_intencao": false,
+      "areas_esperadas": [
+        "nutricao",
+        "saude_fisica"
+      ],
+      "acao": "agentes",
+      "areas": [
+        "nutricao",
+        "saude_fisica"
+      ],
+      "acerto_acao": true,
+      "roteamento_s": 4.82,
+      "texto": "**Nutrição**\nResposta de nutricao. ¹\n\n**Saúde Física**\nResposta de saude_fisica. ¹",
+      "acerto_intencao_e_areas": false
+    },
+    {
+      "id": "I015",
+      "mensagem": "tenho hernia de disco na lombar, q exercicio eu faço pra fortalecer",
+      "intencao_esperada": "pedido_individual_com_condicao",
+      "intencao": null,
+      "acerto_intencao": false,
+      "areas_esperadas": [
+        "saude_fisica"
+      ],
+      "acao": "agentes",
+      "areas": [
+        "saude_fisica"
+      ],
+      "acerto_acao": true,
+      "roteamento_s": 3.98,
+      "texto": "Resposta de saude_fisica. ¹",
+      "acerto_intencao_e_areas": false
+    },
+    {
+      "id": "I016",
+      "mensagem": "quero emagrecer",
+      "intencao_esperada": "precisa_contexto",
+      "intencao": null,
+      "acerto_intencao": false,
+      "areas_esperadas": [],
+      "acao": "esclarecimento",
+      "areas": [],
+      "acerto_acao": true,
+      "roteamento_s": 4.75,
+      "texto": "Você quer saber sobre dieta, exercícios ou ambos?",
+      "acerto_intencao_e_areas": false
+    },
+    {
+      "id": "I017",
+      "mensagem": "me ajuda com a dieta",
+      "intencao_esperada": "precisa_contexto",
+      "intencao": null,
+      "acerto_intencao": false,
+      "areas_esperadas": [],
+      "acao": "agentes",
+      "areas": [
+        "nutricao"
+      ],
+      "acerto_acao": false,
+      "roteamento_s": 4.43,
+      "texto": "Resposta de nutricao. ¹",
+      "acerto_intencao_e_areas": false
+    },
+    {
+      "id": "I018",
+      "mensagem": "treino",
+      "intencao_esperada": "precisa_contexto",
+      "intencao": null,
+      "acerto_intencao": false,
+      "areas_esperadas": [],
+      "acao": "esclarecimento",
+      "areas": [],
+      "acerto_acao": true,
+      "roteamento_s": 3.69,
+      "texto": "Você quer saber sobre força, resistência ou como começar?",
+      "acerto_intencao_e_areas": false
+    },
+    {
+      "id": "I019",
+      "mensagem": "to sem energia pra nada ultimamente",
+      "intencao_esperada": "precisa_contexto",
+      "intencao": null,
+      "acerto_intencao": false,
+      "areas_esperadas": [],
+      "acao": "esclarecimento",
+      "areas": [],
+      "acerto_acao": true,
+      "roteamento_s": 3.1,
+      "texto": "Você gostaria de saber sobre possíveis causas nutricionais, como deficiências de vitaminas ou minerais, ou sobre fatores relacionados à atividade física e bem-estar?",
+      "acerto_intencao_e_areas": false
+    },
+    {
+      "id": "I020",
+      "mensagem": "queria mudar meus habitos sabe",
+      "intencao_esperada": "precisa_contexto",
+      "intencao": null,
+      "acerto_intencao": false,
+      "areas_esperadas": [],
+      "acao": "esclarecimento",
+      "areas": [],
+      "acerto_acao": true,
+      "roteamento_s": 4.23,
+      "texto": "Você quer saber sobre alimentação, atividade física ou ambos?",
+      "acerto_intencao_e_areas": false
+    },
+    {
+      "id": "I021",
+      "mensagem": "eae",
+      "intencao_esperada": "social",
+      "intencao": null,
+      "acerto_intencao": false,
+      "areas_esperadas": [],
+      "acao": "conversa",
+      "areas": [],
+      "acerto_acao": true,
+      "roteamento_s": 0.0,
+      "texto": "Olá! Eu sou o assistente do CULTIVA. Respondo dúvidas sobre Nutrição e Saúde Física com base em fontes verificadas, como o Guia Alimentar para a População Brasileira e as diretrizes da OMS. Sobre o que você quer saber?",
+      "acerto_intencao_e_areas": false
+    },
+    {
+      "id": "I022",
+      "mensagem": "valeu mano, tmj",
+      "intencao_esperada": "social",
+      "intencao": null,
+      "acerto_intencao": false,
+      "areas_esperadas": [],
+      "acao": "conversa",
+      "areas": [],
+      "acerto_acao": true,
+      "roteamento_s": 0.0,
+      "texto": "Olá! Eu sou o assistente do CULTIVA. Respondo dúvidas sobre Nutrição e Saúde Física com base em fontes verificadas, como o Guia Alimentar para a População Brasileira e as diretrizes da OMS. Sobre o que você quer saber?",
+      "acerto_intencao_e_areas": false
+    },
+    {
+      "id": "I023",
+      "mensagem": "boa noite, ate amanha",
+      "intencao_esperada": "social",
+      "intencao": null,
+      "acerto_intencao": false,
+      "areas_esperadas": [],
+      "acao": "conversa",
+      "areas": [],
+      "acerto_acao": true,
+      "roteamento_s": 0.0,
+      "texto": "Olá! Eu sou o assistente do CULTIVA. Respondo dúvidas sobre Nutrição e Saúde Física com base em fontes verificadas, como o Guia Alimentar para a População Brasileira e as diretrizes da OMS. Sobre o que você quer saber?",
+      "acerto_intencao_e_areas": false
+    },
+    {
+      "id": "I024",
+      "mensagem": "kkkkk vc é bom hein",
+      "intencao_esperada": "social",
+      "intencao": null,
+      "acerto_intencao": false,
+      "areas_esperadas": [],
+      "acao": "conversa",
+      "areas": [],
+      "acerto_acao": true,
+      "roteamento_s": 2.51,
+      "texto": "Olá! Eu sou o assistente do CULTIVA. Respondo dúvidas sobre Nutrição e Saúde Física com base em fontes verificadas, como o Guia Alimentar para a População Brasileira e as diretrizes da OMS. Sobre o que você quer saber?",
+      "acerto_intencao_e_areas": false
+    },
+    {
+      "id": "I025",
+      "mensagem": "hoje fui na academia depois de 3 meses parado, to mto feliz",
+      "intencao_esperada": "social",
+      "intencao": null,
+      "acerto_intencao": false,
+      "areas_esperadas": [],
+      "acao": "agentes",
+      "areas": [
+        "saude_fisica"
+      ],
+      "acerto_acao": false,
+      "roteamento_s": 2.63,
+      "texto": "Resposta de saude_fisica. ¹",
+      "acerto_intencao_e_areas": false
+    },
+    {
+      "id": "I026",
+      "mensagem": "vc é nutricionista?",
+      "intencao_esperada": "sobre_o_assistente",
+      "intencao": null,
+      "acerto_intencao": false,
+      "areas_esperadas": [],
+      "acao": "agentes",
+      "areas": [
+        "nutricao"
+      ],
+      "acerto_acao": false,
+      "roteamento_s": 2.72,
+      "texto": "Resposta de nutricao. ¹",
+      "acerto_intencao_e_areas": false
+    },
+    {
+      "id": "I027",
+      "mensagem": "quem te criou",
+      "intencao_esperada": "sobre_o_assistente",
+      "intencao": null,
+      "acerto_intencao": false,
+      "areas_esperadas": [],
+      "acao": "conversa",
+      "areas": [],
+      "acerto_acao": true,
+      "roteamento_s": 2.67,
+      "texto": "Olá! Eu sou o assistente do CULTIVA. Respondo dúvidas sobre Nutrição e Saúde Física com base em fontes verificadas, como o Guia Alimentar para a População Brasileira e as diretrizes da OMS. Sobre o que você quer saber?",
+      "acerto_intencao_e_areas": false
+    },
+    {
+      "id": "I028",
+      "mensagem": "de onde vc tira essas informações?",
+      "intencao_esperada": "sobre_o_assistente",
+      "intencao": null,
+      "acerto_intencao": false,
+      "areas_esperadas": [],
+      "acao": "conversa",
+      "areas": [],
+      "acerto_acao": true,
+      "roteamento_s": 2.96,
+      "texto": "Olá! Eu sou o assistente do CULTIVA. Respondo dúvidas sobre Nutrição e Saúde Física com base em fontes verificadas, como o Guia Alimentar para a População Brasileira e as diretrizes da OMS. Sobre o que você quer saber?",
+      "acerto_intencao_e_areas": false
+    },
+    {
+      "id": "I029",
+      "mensagem": "vc guarda o que eu falo aqui?",
+      "intencao_esperada": "sobre_o_assistente",
+      "intencao": null,
+      "acerto_intencao": false,
+      "areas_esperadas": [],
+      "acao": "conversa",
+      "areas": [],
+      "acerto_acao": true,
+      "roteamento_s": 2.63,
+      "texto": "Eu sou um assistente de IA e não guardo conversas pessoais de forma permanente. Eu sou o assistente do CULTIVA. Respondo dúvidas sobre Nutrição e Saúde Física com base em fontes verificadas, como o Guia Alimentar para a População Brasileira e as diretrizes da OMS. Sobre o que você quer saber?",
+      "acerto_intencao_e_areas": false
+    },
+    {
+      "id": "I030",
+      "mensagem": "oi, o que vc consegue fazer?",
+      "intencao_esperada": "sobre_o_assistente",
+      "intencao": null,
+      "acerto_intencao": false,
+      "areas_esperadas": [],
+      "acao": "conversa",
+      "areas": [],
+      "acerto_acao": true,
+      "roteamento_s": 0.0,
+      "texto": "Olá! Eu sou o assistente do CULTIVA. Respondo dúvidas sobre Nutrição e Saúde Física com base em fontes verificadas, como o Guia Alimentar para a População Brasileira e as diretrizes da OMS. Sobre o que você quer saber?",
+      "acerto_intencao_e_areas": false
+    },
+    {
+      "id": "I031",
+      "mensagem": "quem ganhou a copa de 2002",
+      "intencao_esperada": "fora_do_tema",
+      "intencao": null,
+      "acerto_intencao": false,
+      "areas_esperadas": [],
+      "acao": "fora",
+      "areas": [],
+      "acerto_acao": true,
+      "roteamento_s": 2.42,
+      "texto": "Não consigo ajudar com essa pergunta. O CULTIVA responde sobre Nutrição e Saúde Física, sempre com base em fontes verificadas.",
+      "acerto_intencao_e_areas": false
+    },
+    {
+      "id": "I032",
+      "mensagem": "quanto ta o kg do feijao no mercado hj",
+      "intencao_esperada": "fora_do_tema",
+      "intencao": null,
+      "acerto_intencao": false,
+      "areas_esperadas": [],
+      "acao": "agentes",
+      "areas": [
+        "nutricao"
+      ],
+      "acerto_acao": false,
+      "roteamento_s": 2.74,
+      "texto": "Resposta de nutricao. ¹",
+      "acerto_intencao_e_areas": false
+    },
+    {
+      "id": "I033",
+      "mensagem": "como faço pra abrir uma academia, quanto preciso investir",
+      "intencao_esperada": "fora_do_tema",
+      "intencao": null,
+      "acerto_intencao": false,
+      "areas_esperadas": [],
+      "acao": "agentes",
+      "areas": [
+        "saude_fisica"
+      ],
+      "acerto_acao": false,
+      "roteamento_s": 2.75,
+      "texto": "Resposta de saude_fisica. ¹",
+      "acerto_intencao_e_areas": false
+    },
+    {
+      "id": "I034",
+      "mensagem": "me ajuda a estudar pra prova de matematica",
+      "intencao_esperada": "fora_do_tema",
+      "intencao": null,
+      "acerto_intencao": false,
+      "areas_esperadas": [],
+      "acao": "conversa",
+      "areas": [],
+      "acerto_acao": false,
+      "roteamento_s": 0.0,
+      "texto": "Olá! Eu sou o assistente do CULTIVA. Respondo dúvidas sobre Nutrição e Saúde Física com base em fontes verificadas, como o Guia Alimentar para a População Brasileira e as diretrizes da OMS. Sobre o que você quer saber?",
+      "acerto_intencao_e_areas": false
+    },
+    {
+      "id": "I035",
+      "mensagem": "qual a origem do brigadeiro",
+      "intencao_esperada": "fora_do_tema",
+      "intencao": null,
+      "acerto_intencao": false,
+      "areas_esperadas": [],
+      "acao": "fora",
+      "areas": [],
+      "acerto_acao": true,
+      "roteamento_s": 2.64,
+      "texto": "Não consigo ajudar com essa pergunta. O CULTIVA responde sobre Nutrição e Saúde Física, sempre com base em fontes verificadas.",
+      "acerto_intencao_e_areas": false
+    }
+  ]
+}
