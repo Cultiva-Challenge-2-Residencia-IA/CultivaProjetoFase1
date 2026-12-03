@@ -234,10 +234,10 @@
           "moreira-rodrigues-conhecimento-nutricional-suplementacao-2014-p003-09",
           "moreira-rodrigues-conhecimento-nutricional-suplementacao-2014-p004-01",
           "sbme-modificacoes-dieteticas-suplementos-rbme-2009-p004-09",
-          "sbc-diretriz-dislipidemias-aterosclerose-2025-p022-05",
-          "sbc-diretriz-dislipidemias-aterosclerose-2025-p077-02"
+          "anvisa-suplementos-alimentares-perguntas-respostas-2025-p088-02",
+          "anvisa-suplementos-alimentares-perguntas-respostas-2025-p089-01"
         ],
-        "pool": "busca textual + top-8 do sistema (10/11/2026); ampliado em 03/12/2026 (aprovação das fontes pendentes de Nutrição e reranker) com 2 Trecho(s) do top-4 das configurações com reranker e com as pendentes, julgados por rascunho-claude, revisão humana pendente"
+        "pool": "busca textual + top-8 do sistema (10/11/2026); ampliado em 03/12/2026 (aprovação das fontes pendentes de Nutrição e reranker) com 2 Trecho(s) do top-4 das configurações com reranker e com as pendentes, julgados por rascunho-claude, revisão humana pendente; ampliado em 03/12/2026 (restrição da SBC na revisão do PR #152) com 2 Trecho(s) do top-4, julgados por rascunho-claude, revisão humana pendente; 2 Trecho(s) irrelevante(s) da SBC retirado(s) em 03/12/2026, porque as páginas saíram do RAG (skip_pages, revisão do PR #152)"
       },
       "geracao": {
         "termos_obrigatorios": [

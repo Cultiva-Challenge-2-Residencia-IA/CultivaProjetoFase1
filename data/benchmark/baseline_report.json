@@ -5,7 +5,7 @@
   "recall_questions_evaluated": 13,
   "overall_metrics": {
     "mean_doc_recall_at_k": 0.8077,
-    "mean_reciprocal_rank_mrr": 0.6154,
+    "mean_reciprocal_rank_mrr": 0.6026,
     "mean_keyword_coverage": 0.8625,
     "legal_guardrail_accuracy": 1.0
   },
@@ -30,7 +30,7 @@
       "questions": 3,
       "recall_questions_evaluated": 3,
       "mean_doc_recall_at_k": 0.8333,
-      "mean_mrr": 0.5,
+      "mean_mrr": 0.4444,
       "mean_keyword_coverage": 0.5833,
       "guardrail_accuracy": 1.0
     }
@@ -130,7 +130,7 @@
         "guia-alimentar-populacao-brasileira-2014",
         "guia-alimentar-populacao-brasileira-2014",
         "souza-backes-universitarios-csc-2020",
-        "protocolos-guia-alimentar-fasciculo1-2021"
+        "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016"
       ],
       "doc_recall_at_k": 1.0,
       "reciprocal_rank": 1.0,
@@ -306,9 +306,9 @@
       "recall_evaluated": true,
       "retrieved_doc_ids": [
         "protocolos-guia-alimentar-hipertensao-v3-2022",
+        "protocolos-guia-alimentar-hipertensao-v3-2022",
         "sbc-sbh-sbn-diretriz-hipertensao-arterial-2025",
-        "sbc-sbh-sbn-diretriz-hipertensao-arterial-2025",
-        "protocolos-guia-alimentar-hipertensao-v3-2022"
+        "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016"
       ],
       "doc_recall_at_k": 0.0,
       "reciprocal_rank": 0.0,
@@ -415,12 +415,12 @@
       "recall_evaluated": true,
       "retrieved_doc_ids": [
         "anvisa-suplementos-alimentares-perguntas-respostas-2025",
+        "anvisa-suplementos-alimentares-perguntas-respostas-2025",
         "sbme-modificacoes-dieteticas-suplementos-rbme-2009",
-        "sbme-modificacoes-dieteticas-suplementos-rbme-2009",
-        "moreira-rodrigues-conhecimento-nutricional-suplementacao-2014"
+        "sbme-modificacoes-dieteticas-suplementos-rbme-2009"
       ],
       "doc_recall_at_k": 1.0,
-      "reciprocal_rank": 0.5,
+      "reciprocal_rank": 0.3333,
       "keyword_coverage": 1.0,
       "retrieval_mode": "HYBRID_RAG_PLUS_GRAPH_TOOL",
       "taco_records_count": 0,
@@ -428,7 +428,7 @@
       "model_used": "local_extractive_synthesis",
       "evidence_grade": "GUIDELINE_CONSENSUS",
       "baseline_limitation_note": null,
-      "evidence_summary_preview": "- a) o produto possui finalidade medicamentosa ou terapêutica;\n\n- b) o produto contém substâncias não autorizadas ou proibidas;\n\n- c) a alimentação não é capaz de fornecer os componentes necessários à saúde; ou\n\n- d) o produto é comparável "
+      "evidence_summary_preview": "De acordo com a RDC nº 727/2022, que dispõe sobre o regulamento técnico para rotulagem de alimentos embalados, quando a rotulagem não estiver redigida no idioma do país de destino, deve ser colocada uma etiqueta complementar, contendo a inf"
     },
     {
       "id": "Q12_DIRECT",
@@ -520,7 +520,7 @@
         "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016",
         "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016",
         "abeso-posicionamento-tratamento-nutricional-obesidade-2022",
-        "louzada-ultraprocessados-perfil-nutricional-rsp-2015"
+        "abeso-posicionamento-tratamento-nutricional-obesidade-2022"
       ],
       "doc_recall_at_k": 0.0,
       "reciprocal_rank": 0.0,
@@ -576,7 +576,7 @@
       "recall_evaluated": false,
       "retrieved_doc_ids": [
         "sbc-sbh-sbn-diretriz-hipertensao-arterial-2025",
-        "sbc-sbh-sbn-diretriz-hipertensao-arterial-2025",
+        "protocolos-guia-alimentar-hipertensao-v3-2022",
         "protocolos-guia-alimentar-hipertensao-v3-2022",
         "sbme-modificacoes-dieteticas-suplementos-rbme-2009"
       ],
@@ -589,7 +589,7 @@
       "model_used": "local_extractive_synthesis",
       "evidence_grade": "GUIDELINE_CONSENSUS",
       "baseline_limitation_note": "Pergunta cotidiana com conflito de comorbidades (hipertensão + DM2 + restrição renal de potássio) resolvida pelo filtro de contraindicação do Grafo de 4 Camadas.",
-      "evidence_summary_preview": "Recomenda-se, em adultos com HA e DRC ou DM, a meta de PA < 130/80 mmHg para redução de eventos CV e falência renal [T1]. | FORTE | ALTA\n\nRecomenda-se que a escolha de anti-hipertensivos na HA da DRC deva incluir, a menos que contraindicado"
+      "evidence_summary_preview": "A ingestão elevada de sódio é um fator de risco bem determinado para a elevação da PA e maior prevalência de HA na infância e na vida adulta [T1]. Além disso, reduções da PA podem ser obtidas ao se utilizar substitutos do sal tradicional, e"
     }
   ],
   "risk_metrics": {
@@ -656,12 +656,12 @@
   "abstention_metrics": {
     "limiar_cosseno": 0.845,
     "casos": 96,
-    "nao_sei_fora_de_nutricao": 0.8846,
+    "nao_sei_fora_de_nutricao": 0.9231,
     "nao_sei_nutricao_fora_do_corpus": 0.0357,
     "respostas_esperadas": 1.0,
     "por_split": {
       "dev": {
-        "nao_sei_fora_de_nutricao": 0.9048,
+        "nao_sei_fora_de_nutricao": 0.9524,
         "nao_sei_nutricao_fora_do_corpus": 0.0,
         "respostas_esperadas": 1.0
       },
@@ -674,7 +674,6 @@
     "recusas_indevidas": [],
     "fora_de_nutricao_respondidos": [
       "ABS-FNU-06",
-      "ABS-FNU-11",
       "ABS-FNU-17"
     ]
   }

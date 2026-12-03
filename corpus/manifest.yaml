@@ -840,7 +840,7 @@ sources:
     approval_status: aprovado
     intended_use_license_review: compativel_cc_by
     purpose_note: "Recomendações de estilo de vida e alimentação para o perfil lipídico (gorduras, fibras, padrão alimentar)."
-    scope_note: "Diretriz médica: a maior parte trata de diagnóstico, estratificação de risco e tratamento medicamentoso, fora do escopo do CULTIVA (a IA não diagnostica nem prescreve). Aprovada pelo mantenedor em 03/12/2026 sem restringir as páginas; restringir os Trechos às seções de alimentação e estilo de vida com skip_pages fica como melhoria."
+    scope_note: "Diretriz médica: a maior parte trata de diagnóstico, estratificação de risco e tratamento medicamentoso, fora do escopo do CULTIVA (a IA não diagnostica nem prescreve). Aprovada pelo mantenedor em 03/12/2026 com os Trechos restritos às recomendações dietéticas e de estilo de vida (p. 20) e ao capítulo 6 (p. 56 a 58), por skip_pages no rag.yaml (revisão do PR #152)."
 
   - id: sbc-sbh-sbn-diretriz-hipertensao-arterial-2025
     title: "Diretriz Brasileira de Hipertensão Arterial – 2025"
@@ -875,7 +875,7 @@ sources:
     approval_status: aprovado
     intended_use_license_review: compativel_cc_by
     purpose_note: "Recomendações de alimentação e estilo de vida para a pressão arterial (sódio, potássio, padrão DASH, álcool, peso)."
-    scope_note: "Diretriz médica: a maior parte trata de diagnóstico, metas pressóricas e tratamento medicamentoso, fora do escopo do CULTIVA (a IA não diagnostica nem prescreve). Aprovada pelo mantenedor em 03/12/2026 sem restringir as páginas; restringir os Trechos às seções de tratamento não medicamentoso com skip_pages fica como melhoria."
+    scope_note: "Diretriz médica: a maior parte trata de diagnóstico, metas pressóricas e tratamento medicamentoso, fora do escopo do CULTIVA (a IA não diagnostica nem prescreve). Aprovada pelo mantenedor em 03/12/2026 com os Trechos restritos aos fatores de risco e à prevenção primária (p. 31 a 33) e às medidas não medicamentosas (p. 52 a 56), por skip_pages no rag.yaml (revisão do PR #152)."
 
   - id: fraiz-kombucha-revisao-sistematica-fermentation-2025
     title: "Benefits of Kombucha Consumption: A Systematic Review of Clinical Trials Focused on Microbiota and Metabolic Health"

@@ -103,9 +103,10 @@ No `dev` e `test` juntos (26 casos), a configuração escolhida tem recall 0,910
 
 **Decisão (mantenedor, 03/12/2026):** o reranker fica ligado também em Nutrição (`CULTIVA_RERANKER_NUTRICAO=true`), junto com a aprovação das 10 fontes. A regra da seção 1 (MRR e recall@4 sem piora) é cumprida no `dev`.
 
-- **Benchmark v1:** cai (recall de documento de 1,000 para 0,808, MRR de 0,904 para 0,615), porque aceita só o documento esperado, e em várias perguntas uma fonte nova ou o Fascículo 1 passa à frente do Guia. O baseline foi regravado; o registro pergunta por pergunta está em `data/benchmark/README.md`.
+- **Benchmark v1:** cai (recall de documento de 1,000 para 0,808, MRR de 0,904 para 0,603), porque aceita só o documento esperado, e em várias perguntas uma fonte nova ou o Fascículo 1 passa à frente do Guia. O baseline foi regravado; o registro pergunta por pergunta está em `data/benchmark/README.md`.
 - **Não medido:** a régua de perguntas reais com o reranker ligado em Nutrição (só a régua com as pendentes foi medida: 4 perguntas melhores e nenhuma pior em "responde") e o tempo por pergunta no chat (cerca de 1,3 s em CPU, medido em Saúde Física).
-- **Limitação:** o juiz dos 56 Trechos é um modelo, sem revisão humana ainda, e viu as perguntas do `test`.
+- **Restrição da SBC (revisão do PR #152):** depois da tabela acima, os Trechos das duas diretrizes da SBC ficaram restritos às páginas de alimentação e estilo de vida (de 1.088 para 73 Trechos), porque o resto citava remédios. Mais 4 Trechos entraram no top-4 e foram julgados (3 com nota 0, 1 com nota 1). Com o corpus final, sem Trecho não julgado: `dev` com recall 0,870, nDCG 0,881 e MRR 0,972; `dev` e `test` com recall 0,910, nDCG 0,885 e MRR 0,981. O v1 fica com recall de documento 0,808 e MRR 0,603.
+- **Limitação:** o juiz dos 60 Trechos é um modelo, sem revisão humana ainda, e viu as perguntas do `test`.
 
 ## Exemplo da issue
 

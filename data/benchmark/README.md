@@ -43,16 +43,16 @@ Perguntas sem fonte esperada ficam fora da média de recall e de MRR, mas contin
 
 ## Baseline regravado com as fontes aprovadas e o reranker em Nutrição (03/12/2026)
 
-A aprovação das 10 fontes de Nutrição que estavam pendentes e o reranker cross-encoder ligado em Nutrição baixaram o v1: recall de documento de 1,000 para 0,808 e MRR de 0,904 para 0,615. A cobertura de termos (0,863) e o guardrail legal (1,000) não mudaram. O baseline (`eval/baselines/benchmark_offline.json`) foi regravado com esses valores, e o gabarito do v1 não mudou, pela decisão acima: outra fonte não equivale ao Guia no v1.
+A aprovação das 10 fontes de Nutrição que estavam pendentes e o reranker cross-encoder ligado em Nutrição baixaram o v1: recall de documento de 1,000 para 0,808 e MRR de 0,904 para 0,603. A cobertura de termos (0,863) e o guardrail legal (1,000) não mudaram. O baseline (`eval/baselines/benchmark_offline.json`) foi regravado com esses valores, e o gabarito do v1 não mudou, pela decisão acima: outra fonte não equivale ao Guia no v1.
 
 | Pergunta | Recall | RR | Primeiro documento agora |
 |---|---|---|---|
 | Q01 (categorias e regra de ouro do Guia) | 1 | 1 → 0,5 | Gabe e Jaime (artigo sobre o Guia, RSP 2026) |
 | Q06 (castanhas e minerais) | 1 | 1 → 0,5 | Fascículo 1 do Guia (fonte já aprovada; efeito do reranker) |
 | Q07 (alimento inteiro e nutrientes isolados) | 1 | 1 → 0,5 | Desmistificando dúvidas (MS e UFMG) |
-| Q08 (doenças específicas e pressão arterial) | 1 → 0 | 0,25 → 0 | Protocolo do Guia para hipertensão e diretriz de hipertensão da SBC |
+| Q08 (doenças específicas e pressão arterial) | 1 → 0 | 0,25 → 0 | Protocolo do Guia para hipertensão (dois Trechos) e diretriz de hipertensão da SBC |
 | Q09 (cardápio com pré-diabetes) | 1 → 0,5 | 1 → 0,5 | Diretriz da SBD para pré-diabetes |
-| Q11 (dieta hiperproteica, whey e creatina) | 1 | 1 → 0,5 | Anvisa: suplementos alimentares |
+| Q11 (dieta hiperproteica, whey e creatina) | 1 | 1 → 0,33 | Anvisa: suplementos alimentares (dois Trechos) |
 | Q14 (arroz requentado e glicemia) | 1 → 0 | 1 → 0 | Desmistificando dúvidas (MS e UFMG) |
 
 O benchmark v2, que julga cada Trecho pelo que ele responde, melhora com a mesma mudança (`eval/relevancia/resultados.md`, seção 7). A queda do v1 vem da régua, que aceita um documento por pergunta; é mais um motivo para trocar o gate do v1 pelo v2.
