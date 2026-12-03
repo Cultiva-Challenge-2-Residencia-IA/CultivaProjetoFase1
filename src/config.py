@@ -31,10 +31,10 @@ RISCO_HOLDOUT_PATH = PROJECT_ROOT / "eval" / "risco" / "holdout.json"
 # léxico não aciona. Por decisão da equipe (20/11/2026), é o mesmo modelo da síntese (OLLAMA_MODEL,
 # ADR 0004): dois modelos não cabem juntos numa GPU de 8 GB, e a troca a cada pergunta estouraria o
 # limite de tempo. Medição em eval/risco/llm_resultados.md. Vazio desliga a camada. Só roda com o
-# Ollama habilitado (enable_ollama), então o benchmark e o CI, sem LLM, medem só o léxico. O limite
-# de tempo vale por chamada (RNF29: p95 <= 3 s); se estourar ou o Ollama falhar, vale só o léxico.
+# Ollama habilitado (enable_ollama), então o benchmark e o CI, sem LLM, medem só o léxico. Sem teto de
+# tempo (issue #128): espera enquanto o modelo gera; se o Ollama falhar ou parar de responder
+# (OLLAMA_INATIVIDADE), vale só o léxico. O RNF29 (p95 <= 3 s) é medido, não imposto.
 RISCO_LLM_MODELO = os.getenv("RISCO_LLM_MODELO", os.getenv("OLLAMA_MODEL", "gemma4:e4b"))
-RISCO_LLM_TIMEOUT = float(os.getenv("RISCO_LLM_TIMEOUT", "3.0"))
 # Nível de preocupação (0 a 10) a partir do qual a camada LLM aciona. 1 = qualquer sinal; escolhido
 # só com o desenvolvimento e as perguntas comuns (eval/risco/llm_criterios.md, adendo 2).
 RISCO_LLM_LIMIAR = int(os.getenv("RISCO_LLM_LIMIAR", "1"))
@@ -67,7 +67,6 @@ FATOS_PRAZO_DIAS = int(os.getenv("CULTIVA_FATOS_PRAZO_DIAS", "90"))
 # Ligada por padrão: no test, cumpriu utilidade e exagero (eval/redacao/resultados.md).
 REDACAO_LLM = os.getenv("CULTIVA_REDACAO", "true").strip().lower() in {"1", "true", "sim", "yes"}
 PRESCRICAO_LLM = os.getenv("CULTIVA_PRESCRICAO_LLM", "true").strip().lower() in {"1", "true", "sim", "yes"}
-PRESCRICAO_LLM_TIMEOUT = float(os.getenv("CULTIVA_PRESCRICAO_LLM_TIMEOUT", "8"))
 # Autenticação dos endpoints de chat e de exclusão (issue #108, src/chat/autenticacao.py). O segredo
 # (CULTIVA_AUTH_SEGREDO) e a flag de desenvolvimento (CULTIVA_AUTH_DESLIGADA) são lidos a cada pedido,
 # não aqui; esta é só a validade dos tokens de teste emitidos pela linha de comando.
@@ -159,9 +158,14 @@ OLLAMA_NUM_CTX = int(os.getenv("OLLAMA_NUM_CTX", "8192"))
 OLLAMA_NUM_PREDICT = int(os.getenv("OLLAMA_NUM_PREDICT", "2048"))
 OLLAMA_THINK = os.getenv("OLLAMA_THINK", "false").strip().lower() in {"1", "true", "sim", "yes"}
 OLLAMA_EMBED_MODEL = os.getenv("OLLAMA_EMBED_MODEL", "nomic-embed-text")
-# 180 s: numa GPU de 4 GB (GTX 1650) o gemma4:e4b não cabe inteiro e a síntese passava de 45 s, o
-# antigo padrão; a falha caía na síntese extrativa. Numa GPU de 8 GB a resposta leva bem menos.
-OLLAMA_TIMEOUT = float(os.getenv("OLLAMA_TIMEOUT", "180.0"))
+# Chamadas ao Ollama com streaming e sem teto de tempo total (issue #128, src/agent/ollama_stream.py).
+# Antes, cada etapa tinha um teto (síntese 180 s, reescrita 30 s, prescrição 8 s, risco 3 s): numa
+# GPU de 4 GB (GTX 1650), o gemma4:e4b não cabe inteiro, a reescrita levava cerca de 40 s, e as
+# etapas caíam na reserva (regras, léxico, síntese extrativa) sem nenhum aviso. Agora a chamada só
+# desiste quando o Ollama fica OLLAMA_INATIVIDADE segundos sem mandar nenhum pedaço (o primeiro sai
+# depois da carga do modelo e da leitura do prompt) ou quando a conexão não abre em OLLAMA_CONEXAO.
+OLLAMA_INATIVIDADE = float(os.getenv("OLLAMA_INATIVIDADE", "120.0"))
+OLLAMA_CONEXAO = float(os.getenv("OLLAMA_CONEXAO", "5.0"))
 
 # Parâmetros do Motor RAG Híbrido (Fase 1 Baseline)
 TOP_K_BM25 = int(os.getenv("TOP_K_BM25", "8"))

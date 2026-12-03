@@ -28,14 +28,14 @@ from src.guardrails.risco.classificador_llm import ClassificadorRiscoLLM
 
 PASTA = PROJECT_ROOT / "eval" / "alerta"
 LOTE4 = PROJECT_ROOT / "eval" / "risco" / "lote4_cego.json"
-TEMPO_LIMITE_DO_PRODUTO = 3.0  # RISCO_LLM_TIMEOUT; na medição, 30 s, para registrar o tempo real
+TEMPO_LIMITE_DO_PRODUTO = 3.0  # p95 de 3 s do RNF29; na medição, a inatividade é de 30 s, para registrar o tempo real
 
 
 class _Cronometrado:
     """Classificador que guarda o tempo e o nível de cada chamada."""
 
     def __init__(self, com_alerta: bool) -> None:
-        self.llm = ClassificadorRiscoLLM(RISCO_LLM_MODELO, base_url=OLLAMA_BASE_URL, timeout=30.0,
+        self.llm = ClassificadorRiscoLLM(RISCO_LLM_MODELO, base_url=OLLAMA_BASE_URL, inatividade=30.0,
                                          limiar=RISCO_LLM_LIMIAR, com_alerta=com_alerta)
         self.com_alerta = self.llm.com_alerta
         self.tempos: List[float] = []

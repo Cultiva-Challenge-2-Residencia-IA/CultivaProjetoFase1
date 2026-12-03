@@ -1,0 +1,26 @@
+{
+  "commit": "0ffd7894cfd365206197908a555875a59adf0cd7",
+  "alterado": true,
+  "arquivos_alterados": [
+    "M  .env.example",
+    " M AGENTS.md",
+    " M docs/agentes/estado-do-codigo.md",
+    "M  src/agent/consultant_baseline.py",
+    "M  src/agent/llm_client.py",
+    "M  src/agent/llm_json.py",
+    "M  src/chat/servico.py",
+    "M  src/config.py",
+    "M  src/evaluation/prescricao.py",
+    "M  src/evaluation/projetor.py",
+    "M  src/evaluation/risco_llm.py",
+    "M  src/guardrails/risco/classificador_llm.py",
+    "M  src/interface/gradio_app.py",
+    "M  src/multimodal/imagem.py",
+    "M  src/multimodal/pdf.py",
+    "M  src/orquestrador/conversa.py",
+    "M  src/orquestrador/redator.py",
+    "MM src/orquestrador/reescrita.py",
+    "?? src/agent/ollama_stream.py",
+    "?? tests/test_chat_issue128.py"
+  ]
+}

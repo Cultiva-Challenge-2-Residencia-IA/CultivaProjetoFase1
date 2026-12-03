@@ -44,7 +44,8 @@ from src.orquestrador.conversa import resposta_social, resposta_social_valida, t
 from src.orquestrador.fatos import (CATEGORIA_CONDICAO_SAUDE, FatoDoUsuario, candidatos_em_texto, escolhidos,
                                     extrair_fatos)
 from src.orquestrador.redator import encaminhamento, esclarecimento_valido, redigir
-from src.orquestrador.reescrita import INTENCOES_DE_CONTEUDO, LLMJson, Mensagem, Subpergunta, reescrever
+from src.orquestrador.reescrita import (INTENCOES_DE_CONTEUDO, MARCA_MENSAGEM_FIXA, LLMJson, Mensagem, Subpergunta,
+                                           reescrever)
 from src.orquestrador.roteamento import AREA_NUTRICAO, AREA_SAUDE_FISICA, AREAS, rotear_por_regras
 from src.orquestrador.sincronizador import MARCADOR_T, NOMES_DAS_AREAS, RespostaDeArea, sincronizar
 from src.rag.abstencao import MENSAGEM_NAO_SEI
@@ -162,6 +163,11 @@ def parece_ingles(texto: str) -> bool:
     ingles = sum(p in _PALAVRAS_EN for p in palavras)
     portugues = sum(p in _PALAVRAS_PT for p in palavras)
     return ingles > portugues
+
+
+def e_nao_sei(resposta: ConsultantResponse) -> bool:
+    """O Agente de área não respondeu: "não sei", lacuna de relevância ou o LLM disse que não há base."""
+    return bool(resposta.abstencao) or resposta.fundamentacao_status in ("llm_sem_base", "lacuna_de_relevancia")
 
 
 def _so_grafo(frase: str) -> bool:
@@ -491,7 +497,8 @@ class ServicoDeChat:
     def _fixa(self, chat: str, usuario_id: str, conversa_id: str, tipo: str, guardada: str,
               texto: str, intencao: Optional[str] = None) -> RespostaDoChat:
         self.historico.adicionar(usuario_id, conversa_id, chat, "usuario", guardada)
-        self.historico.adicionar(usuario_id, conversa_id, chat, "assistente", texto)
+        # Mensagem fixa: fica no Histórico para a pessoa, mas não serve de contexto à reescrita (#128).
+        self.historico.adicionar(usuario_id, conversa_id, chat, "assistente", texto, [MARCA_MENSAGEM_FIXA])
         return RespostaDoChat(chat=chat, conversa_id=conversa_id, tipo=tipo, texto=texto, texto_com_marcadores=texto,
                               intencao=intencao)
 
@@ -528,7 +535,8 @@ class ServicoDeChat:
     def _rotear(self, chat: str, mensagem: str, historico: Sequence[Mensagem],
                 candidatos: Sequence[FatoDoUsuario] = ()):
         if self.llm is not None and self.reescrita_com_llm:
-            mascarado = [Mensagem(m.papel, mascarar_dados_pessoais(m.texto), m.area) for m in historico]
+            mascarado = [Mensagem(m.papel, mascarar_dados_pessoais(m.texto), m.area, list(m.areas))
+                         for m in historico]
             reescrita = reescrever(mascarar_dados_pessoais(mensagem), mascarado, self.llm,
                                    fatos_candidatos=candidatos_em_texto(candidatos), com_intencao=self.intencao)
         else:
@@ -590,7 +598,8 @@ class ServicoDeChat:
         social_pelas_regras = tipo_social(mensagem)
         primeira = not self.historico.recentes(usuario_id, conversa_id, 1)
         com_llm = self.llm is not None and self.reescrita_com_llm
-        if social_pelas_regras and (primeira or not com_llm):
+        # A pergunta sobre o próprio assistente (#128) também é decidida pelas regras, mesmo com termo de área.
+        if social_pelas_regras and (primeira or not com_llm or social_pelas_regras == "apresentacao"):
             # Com a intenção ligada (issue #129), as regras também registram a intenção que reconheceram.
             pelas_regras = None
             if self.intencao and com_llm:
@@ -716,7 +725,9 @@ class ServicoDeChat:
         areas = list(respostas)
         self.historico.adicionar(usuario_id, conversa_id, chat, "usuario", mensagem, areas)
         for area, resposta in respostas.items():
-            self.historico.adicionar(usuario_id, conversa_id, chat, "assistente", texto_da_resposta(resposta), [area])
+            # O "não sei" e a lacuna são mensagens fixas: não servem de contexto à reescrita (#128).
+            marcas = [area, MARCA_MENSAGEM_FIXA] if e_nao_sei(resposta) else [area]
+            self.historico.adicionar(usuario_id, conversa_id, chat, "assistente", texto_da_resposta(resposta), marcas)
         self._registrar_lacunas(chat, usuario_id, conversa_id, subperguntas, respostas)
 
         motivo, detalhes = None, []

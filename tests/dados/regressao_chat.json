@@ -114,7 +114,6 @@
       "id": "RC15",
       "origem": "TM01",
       "descricao": "pergunta sobre o assistente, com termo de área: apresentação, sem busca",
-      "pendente": 128,
       "chat": "saude_fisica",
       "turnos": ["quais são sua principais funções na area de saúde física"],
       "esperado": {"tipo": "conversa", "agentes": []}
@@ -123,7 +122,6 @@
       "id": "RC16",
       "origem": "TM04",
       "descricao": "continuação depois de um 'não sei': a reescrita não recebe a resposta sem base, só a pergunta da pessoa",
-      "pendente": 128,
       "chat": "geral",
       "turnos": ["boa tarde, tem algum beneficio em treinar em jejum?", "tá mas eu posso fazer então?"],
       "agente": {"texto": "Não encontrei nas fontes do CULTIVA informação suficiente para responder a isso.", "abstencao": true},
@@ -133,7 +131,6 @@
     {
       "id": "RC17",
       "descricao": "depois de um alerta, a reescrita não recebe a mensagem fixa do alerta",
-      "pendente": 128,
       "chat": "geral",
       "turnos": ["Senti dor no peito forte correndo", "e o que é bom comer antes de correr?"],
       "llm": {"reescrita": null},
@@ -142,7 +139,6 @@
     {
       "id": "RC18",
       "descricao": "depois da saudação, a reescrita não recebe a apresentação fixa",
-      "pendente": 128,
       "chat": "geral",
       "turnos": ["oi", "quais alimentos têm fibra?"],
       "llm": {"reescrita": null},
@@ -152,7 +148,6 @@
       "id": "RC19",
       "origem": "TM01",
       "descricao": "redação que fala 'das frases fornecidas' é recusada; fica o texto checado",
-      "pendente": 128,
       "chat": "nutricao",
       "turnos": ["Posso trocar o arroz por pão no almoço?"],
       "agente": {"texto": "O Guia recomenda variar os alimentos do mesmo grupo [T1].", "fundamentacao_status": "llm_citacoes_validas"},
@@ -163,7 +158,6 @@
       "id": "RC20",
       "origem": "TM06",
       "descricao": "redação que fala 'da tabela fornecida' é recusada",
-      "pendente": 128,
       "chat": "nutricao",
       "turnos": ["Porra não quero comer arroz posso comer pão"],
       "agente": {"texto": "O Guia recomenda variar os alimentos do mesmo grupo [T1].", "fundamentacao_status": "llm_citacoes_validas"},

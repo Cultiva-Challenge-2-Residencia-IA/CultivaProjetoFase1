@@ -31,10 +31,10 @@ import time
 from typing import Any, Callable, Dict, List, Optional
 import unicodedata
 
-import httpx
 from PIL import Image, ImageOps
 import pymupdf
 
+from src.agent.ollama_stream import chamar_ollama
 from src.config import OLLAMA_BASE_URL, OLLAMA_MODEL, OLLAMA_NUM_CTX, OLLAMA_THINK
 from src.models.schemas import RetrievedChunk
 from src.multimodal import pdf
@@ -46,7 +46,6 @@ MAX_FOTOS = 5
 # comprimido) pode virar gigabytes de memória ao ser descomprimido: as dimensões são conferidas pelo
 # cabeçalho, antes de descomprimir.
 MAX_PIXELS = 60_000_000
-TIMEOUT_VISAO = 180.0
 TESSDATA = Path(os.getenv("CULTIVA_TESSDATA", "corpus/.cache/tessdata"))
 OCR_SHA256 = "c4932b937207a9514b7514d518b931a99938c02a28a5a5a553f8599ed58b7deb"  # o mesmo do corpus
 
@@ -329,10 +328,7 @@ def ler_com_visao(dados: bytes, modelo: str, base_url: str) -> Optional[Dict[str
         "options": {"temperature": 0, "num_predict": 1024, "num_ctx": OLLAMA_NUM_CTX},
     }
     try:
-        with httpx.Client(timeout=TIMEOUT_VISAO) as cliente:
-            resposta = cliente.post(f"{base_url.rstrip('/')}/api/chat", json=payload)
-            resposta.raise_for_status()
-            return json.loads(resposta.json().get("message", {}).get("content", ""))
+        return json.loads(chamar_ollama(base_url, payload).get("message", {}).get("content", ""))
     except Exception:
         return None
 

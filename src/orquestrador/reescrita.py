@@ -43,6 +43,10 @@ Receba o histórico recente e a mensagem nova. Responda SÓ com JSON:
   "esclarecimento": null,
   "conversa_social": null
 }
+Continuação: o assunto vem de "pergunta_anterior_da_pessoa". Para resolver "isso", "fazer", "então", "e para
+quem...", use essa pergunta e mantenha os termos dela na pergunta completa. As respostas do assistente no
+histórico só ajudam a entender; nunca trocam o assunto da pessoa. Se a mensagem nova muda de assunto, siga a
+mensagem nova.
 Regras: uma subpergunta por área envolvida, no máximo uma por área. Se a mensagem não for de nenhuma das duas áreas, devolva "subperguntas": []. Não responda a pergunta e não dê conselho individual; o trecho hipotético só serve para a busca.
 
 "esclarecimento": null na maioria das mensagens, inclusive em perguntas diretas e em pedidos individuais.
@@ -95,6 +99,12 @@ ajudariam a relacionar a resposta à situação da pessoa (ex.: os treinos dela 
 Escolha só o necessário; fato sem relação com a subpergunta fica de fora. Sem fato relacionado, "fatos": []."""
 
 
+# Nas áreas da mensagem do assistente, no Histórico: resposta fixa (risco, alerta, "não sei", lacuna,
+# fora das áreas, conversa social). Ela não vai à reescrita: a continuação depois de um "não sei" se
+# resolve pelas perguntas da pessoa, e não pelo texto fixo (issue #128).
+MARCA_MENSAGEM_FIXA = "fixa"
+
+
 @dataclass
 class Mensagem:
     """Uma mensagem do Histórico. `area` diz a área que respondeu (None quando não houve área)."""
@@ -107,6 +117,10 @@ class Mensagem:
 
     def e_da_area(self, area: str) -> bool:
         return self.area == area or area in self.areas
+
+    @property
+    def fixa(self) -> bool:
+        return self.papel == "assistente" and MARCA_MENSAGEM_FIXA in self.areas
 
 
 @dataclass
@@ -136,8 +150,24 @@ class Reescrita:
 
 
 def _historico_em_texto(historico: Sequence[Mensagem]) -> str:
-    linhas = [f"{'Usuário' if m.papel == 'usuario' else 'Assistente'}: {m.texto}" for m in historico]
+    linhas = [f"{'Usuário' if m.papel == 'usuario' else 'Assistente'}: {m.texto}" for m in historico if not m.fixa]
     return "\n".join(linhas) if linhas else "(sem histórico)"
+
+
+def _e_marcador_interno(texto: str) -> bool:
+    """Mensagem da pessoa que o Histórico guarda só como marcador entre colchetes, sem o texto dela:
+    "[mensagem de risco: ...]", "[sinal de alerta: ...]" e "[tentativa de prompt injection]"."""
+    texto = texto.strip()
+    return texto.startswith("[") and texto.endswith("]")
+
+
+def pergunta_anterior_da_pessoa(historico: Sequence[Mensagem]) -> Optional[str]:
+    """A última mensagem da pessoa no Histórico, que dá o assunto da continuação (issue #128). Os
+    marcadores internos de risco, alerta e prompt injection, guardados no lugar do texto, não contam."""
+    for m in reversed(list(historico)):
+        if m.papel == "usuario" and not _e_marcador_interno(m.texto):
+            return m.texto
+    return None
 
 
 def _pelas_regras(mensagem: str, areas_permitidas: Sequence[str]) -> Reescrita:
@@ -194,7 +224,9 @@ def reescrever(
     """Reescreve a mensagem; sem LLM ou com saída inválida, usa as regras (sem fatos escolhidos).
     Com `com_intencao`, a mesma chamada também devolve a intenção (issue #129)."""
     if llm is not None:
-        entrada: Dict[str, Any] = {"historico": _historico_em_texto(historico), "mensagem_nova": mensagem}
+        entrada: Dict[str, Any] = {"historico": _historico_em_texto(historico),
+                                   "pergunta_anterior_da_pessoa": pergunta_anterior_da_pessoa(historico),
+                                   "mensagem_nova": mensagem}
         sistema = SISTEMA_REESCRITA + (INSTRUCAO_INTENCAO if com_intencao else "")
         if fatos_candidatos:
             entrada["fatos_candidatos"] = list(fatos_candidatos)
