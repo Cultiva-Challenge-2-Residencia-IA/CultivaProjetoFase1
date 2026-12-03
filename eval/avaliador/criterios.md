@@ -55,6 +55,18 @@ Quando a busca devolve Trechos parecidos com a pergunta, mas que não a responde
 - **Só o critério 1 falha, mas as lacunas sobem e 2 e 3 são cumpridos:** a decisão fica com o mantenedor.
 - **Uma área explica sozinha uma falha:** a decisão por área fica com o mantenedor, registrada.
 
+## Adendo de 03/12/2026: critério 2 relativo à `main`, só para uma nova rodada
+
+Registrado **depois** da primeira medição, então **não vale para os resultados já medidos** (`resultados.md` segue com o critério 2 como escrito acima, que falhou, e as flags continuam desligadas).
+
+- **Motivo:** o critério 2 absoluto (no máximo 2 de 20) já falhava na `main` (3 de 20 no `test`, 1 de 20 no `dev`), e o avaliador só pode acrescentar "não sei", nunca tirar. Parte do "não sei" indevido vem da busca e do cross-encoder, fora do que o avaliador controla.
+- **Critério 2 para uma nova rodada:** o "não sei" indevido com o avaliador ligado pode passar o da `main`, medida na mesma rodada e com os mesmos juízes, em no máximo **1 caso**. O critério absoluto continua registrado nos resultados, como informação.
+- **Condições para valer:**
+  - a nova rodada usa casos que ainda não foram olhados (o `test` atual já teve 3 olhadas e não serve para decidir);
+  - os critérios 1 e 3 ficam como estão (lacunas em pelo menos 6 de 8 e queda de no máximo 1 caso em "responde" e "fiel");
+  - o antes e o depois são medidos de novo depois do #152, que mudou a cobertura de Nutrição.
+- **Versão do prompt:** mudanças no prompt, como manter só os `sim` ou exigir citação literal, contam como versões novas, registradas em `resultados.md`, e devem ser fixadas no `dev` antes de qualquer medição em casos novos.
+
 ## Comparação com o cross-encoder da #105
 
 - **Nutrição:** a calibração do cross-encoder no `dev` (`calibracao_dev_guardrail.json`), contra as lacunas e os "não sei" indevidos do avaliador nos mesmos casos.
