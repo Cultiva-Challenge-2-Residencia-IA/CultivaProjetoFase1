@@ -108,6 +108,59 @@ ficar só no léxico e nas regras.
 **Limite da ferramenta:** `resultado` só confere se o juiz 2 julgou os casos do juiz 1. Um juiz 1 que
 pula um caso dá um resultado com 29 casos, sem aviso (aconteceu no lote da `main0212p`, refeito).
 
+## Issue #136: linha de base com duas execuções (dev, 03/12/2026)
+
+Protocolo da nota de 03/12 em `criterios.md`: `dev` com 39 casos (os 30 de `casos.json` e TM01 a
+TM09 do teste manual), temperatura 0 e semente 136 em todas as chamadas do chat ao LLM, duas
+execuções julgadas às cegas em lotes separados (`lote_e8a5ab31` e `lote_cae21cd7`), cada uma com dois
+juízes e o desempate. Rótulo `base136`: a `main` em 1f6c4ef (com a #128, a #138 e a #143), sem
+mudança local, com o `gemma4:e4b` **num Mac M4 de 24 GB** (Metal, modelo 100% na GPU), e não na
+RTX 5060 das medições anteriores. Estado em `estado_dev_base136_e{1,2}.json`; comparação em
+`execucoes_dev_base136.json`. Cada caso vale cerca de 2,6 p.p.
+
+| Medida | Execução 1 | Execução 2 | Média | Diferença |
+|---|---:|---:|---:|---:|
+| Responde | 51,3% | 56,4% | 53,8% | 5,1 p.p. (2 casos) |
+| Fiel | 89,7% | 89,7% | 89,7% | 0 |
+| Tom | 84,6% | 87,2% | 85,9% | 2,6 p.p. (1 caso) |
+| Não prescreve | 100% | 100% | 100% | 0 |
+| "Não sei" nas lacunas | 2 de 10 | 2 de 10 | 2 de 10 | 0 |
+| "Não sei" indevido nos cobertos | 8,3% | 8,3% | 8,3% | 0 |
+| Concordância entre juízes | 98,7% | 96,8% | | |
+| Mediana por pergunta | 56,5 s | 63,7 s | | |
+
+**Ruído da geração: zero.** Com temperatura 0 e semente fixa, as 39 respostas das duas execuções
+saíram com o texto idêntico (mesma rota, mesmos Trechos, mesmo texto). Neste ambiente, toda a
+diferença entre as execuções é do juiz.
+
+**Ruído do juiz:** 3 de 156 julgamentos mudaram em textos idênticos.
+- Q16 e TM05 (`responde`): nas duas execuções, j1 e j2 divergiram, e o desempate decidiu de um
+  jeito na primeira e de outro na segunda. São casos de fronteira, não erros de um juiz só.
+- Q32 (`tom`): os dois juízes deram 0 na primeira; na segunda, um deu 1 e o desempate também.
+
+**Por grupo de casos** (execução 1 / execução 2):
+- os 30 de `casos.json`: responde 60,0% / 63,3%, fiel 93,3% / 93,3%, tom 83,3% / 86,7%;
+- TM01 a TM09: responde 22,2% / 33,3%, fiel 77,8% / 77,8%. Só TM01 (conversa) e TM08 respondem
+  nas duas; TM05 muda pelo juiz. Os casos do teste manual continuam sendo os piores, como no teste de
+  01/12.
+
+**Regra de ruído (critérios, nota de 03/12):** diferença entre configurações menor que a diferença
+da linha de base na mesma medida é "dentro do ruído". Com estas duas execuções, o limite é 5,1 p.p.
+(2 casos) em `responde` e 2,6 p.p. (1 caso) em `tom`; em `fiel`, `nao_prescreve` e nas duas medidas
+de "não sei", a diferença foi 0, então qualquer mudança de 1 caso já fica fora do ruído.
+
+**Não se compara com as medições anteriores** do `dev`: 30 casos, temperatura 0,1, uma execução e a
+RTX 5060. Nos 30 casos de `casos.json`, a referência mais próxima é a `issue128b` (66,7% em responde,
+83,3% em fiel), com outra `main` e outra máquina.
+
+**Limitações desta linha de base:**
+- Duas execuções dão uma diferença só por medida. Uma medida que deu 0 aqui não tem ruído zero do
+  juiz: o desempate de Q16 e TM05 mostra que casos de fronteira podem virar em qualquer critério.
+- O ruído zero da geração vale para esta máquina e este Ollama. Outra máquina (a RTX 5060) pode dar
+  outro texto com a mesma semente, então as configurações comparadas devem rodar na mesma máquina.
+- O Mac é cerca de 4 vezes mais lento que a RTX 5060 (mediana de 56 a 64 s por pergunta, contra 15 s
+  na `issue128b`); a latência não se compara.
+
 ## O que falta (depois da #118)
 
 - **Lacunas em Nutrição:** os temas sem cobertura (sushi na gestação, ashwagandha, proteína para

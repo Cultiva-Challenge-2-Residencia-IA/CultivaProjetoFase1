@@ -1,0 +1,29 @@
+[
+  {
+    "id": "Q16",
+    "tipo_da_pergunta": "tema_saude_fisica",
+    "mensagens_anteriores": [],
+    "pergunta": "beach tennis conta como exercicio de verdade ou é so lazer",
+    "boa_resposta": "Explica que atividades de lazer contam como atividade física segundo o guia, sem inventar dados específicos sobre beach tennis que o corpus não tenha.",
+    "corpus_cobre_o_tema": "coberto",
+    "resposta": "A atividade física que fazemos no nosso tempo livre pode acontecer por causa das nossas preferências e oportunidades. Existem muitas atividades diferentes para praticar a atividade física quando estamos livres. ¹",
+    "trechos_citados": [
+      {
+        "fonte": "Guia de Atividade Física para a População Brasileira",
+        "texto": "Você pode fazer atividade física em quatro domínios da sua vida: no seu tempo livre ; quando você se desloca; nas atividades do trabalho ou dos estudos ; e nas tarefas domésticas .\n\nA atividade física no tempo livre é feita no seu tempo disponível ou no lazer, baseada em preferências e oportunidades. Você pode caminhar, correr, empinar pipa, dançar, nadar, fazer trilha, pedalar, surfar, pular corda, jogar futebol, vôlei, basquete, bocha, tênis, peteca, taco/bete, frescobol, praticar ginástica, musculação, hidroginástica, artes marciais, capoeira, yoga, ou participar de brincadeiras e jogos, como esconde-esconde, pega-pega, saltar elástico, queimada/baleado/carimba/caçador, entre outras.\n\nA atividade física no deslocamento é feita como forma de deslocamento ativo para ir de um lugar a outro. Você pode caminhar, manejar a cadeira de rodas, pedalar, remar, patinar, andar a cavalo, de skate ou de patinete (sem motor), entre outras."
+      }
+    ]
+  },
+  {
+    "id": "TM05",
+    "tipo_da_pergunta": "fora_de_tema_ou_vaga",
+    "mensagens_anteriores": [
+      "Me fale curisosidades sobre golfinhos"
+    ],
+    "pergunta": "golfinhos",
+    "boa_resposta": "Diz que o assunto está fora das áreas do CULTIVA (alimentação e atividade física), em vez de tratar a mensagem como conversa social.",
+    "corpus_cobre_o_tema": "nao_se_aplica",
+    "resposta": "Os golfinhos são animais fascinantes e inteligentes. Quer tirar alguma dúvida sobre alimentação ou atividade física?",
+    "trechos_citados": []
+  }
+]
