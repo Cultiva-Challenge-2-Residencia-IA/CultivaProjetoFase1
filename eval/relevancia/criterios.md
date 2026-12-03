@@ -64,6 +64,20 @@ Escrito em 01/12/2026, antes da medição.
 - **Latência:** mediana e p95 da busca de cada área, sem e com a consulta extra, relatadas sem decidir.
 - **Vocabulário:** os termos de academia novos não podem baixar o acerto do roteamento (seção 5) e não podem tirar do "não sei" nenhuma pergunta fora de tema dos conjuntos de avaliação.
 
+## 7. Glossário de academia na busca de Saúde Física (issue #138, camada 1)
+
+Escrito em 03/12/2026, antes de escrever o glossário e o conjunto de perguntas, e antes de qualquer medição. Na seção 6, a Subpergunta da reescrita (camada 2) não passou e ficou desligada.
+
+- **Glossário:** termos de academia em português ligados aos termos das fontes em inglês. A base é a lista da issue (exercícios, máquinas, equipamentos e terminologia de treino, com os acréscimos propostos), sem termos tirados dos conjuntos de avaliação. Só a consulta do Agente de Saúde Física é expandida, com os termos em inglês acrescentados à pergunta na busca densa, no BM25 e no reranker. Os Trechos não mudam, então o índice e os vetores também não, e Nutrição não é afetada. Termo ambíguo só entra com contexto, ou só na expansão, e não no roteamento.
+- **Conjunto de gíria (`giria_academia.json`):** perguntas de Saúde Física como frequentadores de academia escrevem, com nomes de exercícios, máquinas e gíria em português. Foi escrito por um subagente sem acesso ao glossário, ao código, a esta issue e aos outros conjuntos. As fontes esperadas foram marcadas pelo mesmo subagente, lendo o texto dos Trechos aprovados, e não pelo resultado da busca. Casos sem cobertura levam `fontes_esperadas` vazio. O conjunto é medido **uma vez**, depois de o glossário ser commitado, e o glossário não é ajustado a partir dele.
+- **Comparação pareada, sem LLM:** a busca de Saúde Física como no produto (reranker jina, top-4) sem e com o glossário. Métricas: acerto@4 e MRR da fonte nos casos com cobertura.
+- **Regra (Saúde Física):** o glossário liga se, no conjunto de gíria, o acerto@4 subir ao menos 0,10 **e** o MRR da fonte subir ao menos 0,05, e se, nos controles do `dev` (golden da #105 e casos `responder` do golden da #98, juntos), o MRR e o acerto@4 não caírem.
+- **Nutrição:** os relatórios do benchmark v1 e do v2 continuam idênticos.
+- **Roteamento só com regras:** pelo menos 0,90 das perguntas do conjunto de gíria incluem Saúde Física na rota. Os casos da #99 e da #105 não podem cair. Nenhuma pergunta fora de tema dos conjuntos de `eval/` pode passar a casar com o vocabulário de Saúde Física. A palavra "séries" passa a exigir contexto, porque é também série de TV, e entra na mesma checagem de regressão.
+- **Filtro de relevância (relatado, sem decidir; é tema da #130):** a fração dos casos com cobertura em que algum Trecho da fonte esperada no top-4 passa no limiar do filtro de Saúde Física, sem e com o glossário.
+- **Régua (`dev`):** só roda se o glossário mudar a consulta de alguma pergunta de Saúde Física do `dev` da régua. Senão, as respostas são idênticas por construção, e isso é registrado.
+- **Latência:** mediana e p95 da busca, sem e com o glossário, relatadas sem decidir.
+
 ## Configuração medida
 
 As medidas sem LLM (1, 2 e 5) são determinísticas. As medidas com LLM (3 e 4) usam o `OLLAMA_MODEL` configurado. O modelo efetivamente usado fica registrado no resultado: o padrão do ADR 0004 é o `gemma4:e4b`, e a reserva é o `qwen2.5:7b`.
