@@ -15,6 +15,7 @@ import uuid
 
 from src.chat.fabrica import criar_servico
 from src.chat.servico import CHAT_GERAL
+from src.interface.multimodal import montar_abas
 from src.orquestrador.roteamento import AREA_NUTRICAO, AREA_SAUDE_FISICA
 
 ABAS = ((CHAT_GERAL, "Chat geral"), (AREA_NUTRICAO, "Nutrição"), (AREA_SAUDE_FISICA, "Saúde Física"))
@@ -73,6 +74,7 @@ def criar_interface():
         for chat, titulo in ABAS:
             with gr.Tab(titulo):
                 gr.ChatInterface(responder_em(chat))  # Gradio 6: mensagens já é o formato padrão
+        montar_abas(gr, servico)
         with gr.Tab("Memória"):
             gr.Markdown(
                 "Fatos do Usuário: o que você conta sobre a sua rotina, guardado só com o seu aceite e usado "
