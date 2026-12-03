@@ -36,7 +36,7 @@ TERMOS_DE_ROTA_NUTRICAO = re.compile(
 
 TERMOS_DE_ROTA_SAUDE_FISICA = re.compile(
     r"\b(exercic\w*|atividades? fisicas?|treino\w*|treinar|treinando|musculac\w*|academia|corrida\w*|correr"
-    r"|corro|corre|caminhad\w*|caminhar|alongament\w*|alongar|aquecimento|aquecer|series?|repetic\w*|agachament\w*"
+    r"|corro|corre|caminhad\w*|caminhar|alongament\w*|alongar|aquecimento|aquecer|repetic\w*|agachament\w*"
     r"|flexo\w*|abdominai?s?|prancha|aerobic\w*|anaerobic\w*|sedentar\w*|lesao|lesoes|lesion\w*|lombar"
     r"|lombalgia|ciatic\w*|tendin\w*|entorse\w*|tornozelo\w*|joelho\w*|ombro\w*|manguito|coluna|postura"
     r"|reabilit\w*|fisioterap\w*|esporte\w*|atleta\w*|condicionamento|frequencia cardiaca|intensidade"
@@ -59,7 +59,16 @@ TERMOS_DE_ROTA_SAUDE_FISICA = re.compile(
     r"|panturrilheira|biceps|triceps|quadriceps|isquiotibia\w*|deltoides?|peitora(?:l|is)"
     r"|rosca (?:direta|scott|martelo|alternada|concentrada|inversa)"
     r"|crucifixo (?:inverso|reto|inclinado|na maquina|com halter\w*)"
-    r"|puxada (?:alta|baixa|frontal|aberta|fechada|na polia|pela frente|por tras))\b"
+    r"|puxada (?:alta|baixa|frontal|aberta|fechada|na polia|pela frente|por tras)"
+    # Lista da issue #138 (glossário de academia): os nomes sem outro sentido comum. Os ambíguos
+    # ("voador", "burrinho", "barra", "esteira", "coice", "serrote", "avanço", "abdominal" sozinho) só
+    # entram na expansão da busca de Saúde Física (src/retrieval/glossario_academia.py).
+    r"|crossover|elevacao frontal|terra sumo|maquina smith|maquina de polias?|gaiola de agachamento"
+    r"|simulador de escada|bicicleta ergometrica|sobrecarga progressiva|amplitude de movimento"
+    r"|falha muscular|divisao de treino"
+    # "Séries" é também série de TV (revisão da #138): só com quantidade ou complemento de treino.
+    r"|(?:quantas|\d+|duas|tres|quatro|cinco|seis) series?(?! (?:de |da |na )?(?:tv|televisao|netflix|filmes?|animes?|novelas?)\b)"
+    r"|series? (?:por|ate|com|semanais|e repetic\w*)|series? de (?!(?:tv|televisao|netflix|filmes?|animes?|novelas?)\b)\w+)\b"
 )
 
 TERMOS_DE_ESTUDOS = re.compile(
