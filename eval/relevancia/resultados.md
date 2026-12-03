@@ -1,4 +1,4 @@
-# Relevância da busca (issue #105): resultados
+# Relevância da busca (issues #105 e #138): resultados
 
 Medição de 24/11/2026, pelos critérios de [`criterios.md`](criterios.md), commitados antes de mudar o código e de rodar a busca com os casos novos (commit `78b85d9`). Os arquivos `resultado_*.json` trazem cada caso. Os casos novos são do autor do código, e as fontes esperadas e a ausência de base foram conferidas pela busca de termos no texto dos Trechos, e não pelo resultado da busca. Essa é a principal limitação.
 
@@ -17,7 +17,7 @@ uv run python -m src.evaluation.relevancia roteamento --split dev
 | Medida | Critério | `dev` | `test` (uma vez) | Decisão |
 |---|---|---:|---:|---|
 | Reranker: MRR da fonte em Saúde Física | +0,05 | 0,367 → 0,625 | 0,389 → **0,819** | **ligado em Saúde Física** (jina) |
-| Reranker: MRR e recall@4 de Nutrição | sem piora | MRR 0,731 → 0,931; recall 0,556 → **0,551** | MRR 1,000 → 0,938; recall 0,604 → 0,604 | desligado em Nutrição |
+| Reranker: MRR e recall@4 de Nutrição | sem piora | MRR 0,731 → 0,931; recall 0,556 → **0,551** | MRR 1,000 → 0,938; recall 0,604 → 0,604 | desligado em Nutrição em 26/11; **ligado em 03/12** com o pool completo (seção 9) |
 | Filtro em Saúde Física: lacuna nos casos sem base | ≥ 0,75 | 0,750 (6 de 8) | 1,000 (4 de 4) | ligado só em Saúde Física em 24/11; **desligado na revisão** (seção 6) |
 | Filtro em Saúde Física: lacuna indevida | ≤ 0,05 | 0,050 (1 de 20) | **0,167 (2 de 12)**: não cumpriu | |
 | Filtro nas duas áreas: lacuna nos casos sem base | ≥ 0,75 | **0,714**: não cumpriu | 0,833 | desligado em Nutrição |
@@ -28,6 +28,9 @@ uv run python -m src.evaluation.relevancia roteamento --split dev
 | Latência do Agente de Saúde Física, sem e com HyDE | relatada, não decide | mediana 1,27 s → 4,17 s; p95 1,54 s → 4,66 s | | |
 | Roteamento só com regras, casos claros novos | ≥ 0,90 | 0,643 → **1,000** (14) | **1,000** (6) | vocabulário novo |
 | Roteamento só com regras, casos da #99 (regressão) | não cair | todos: 0,750 → 0,800; compostas: 0,933 → 1,000 | | |
+| Subpergunta da reescrita na busca (#138, seção 7) | Saúde Física +0,05 no MRR; Nutrição sem piora | Saúde Física +0,011; Nutrição recall@4 0,602 → 0,472 | não rodado | **desligada nas duas áreas** |
+| Glossário de academia em Saúde Física (#138, seção 8) | gíria: acerto@4 +0,10 e MRR +0,05; controles não caem; rota ≥ 0,90 | gíria +0,12 e +0,093; MRR dos controles 0,662 → 0,645; rota 0,875 | conjunto medido uma vez | **desligado** pela regra |
+| Reranker em Nutrição com o pool completo do golden v2 (seção 9) | MRR e recall sem piora | recall 0,736 → 0,870; nDCG 0,623 → 0,881; MRR 0,806 → 0,972 (com as fontes aprovadas em 03/12) | visto: recall 1,000; MRR 1,000 | **ligado em Nutrição** |
 
 ## 1. Reranker cross-encoder
 
@@ -87,6 +90,88 @@ A `main` trocou os embeddings para o `intfloat/multilingual-e5-large` (#15, ADR 
 | HyDE em Saúde Física: MRR da fonte | +0,05 | 0,667 → 0,704 (**+0,037**); acerto@4 0,70 → 0,95 | **desligado** |
 
 **Decisão (revisão do PR, 26/11/2026):** o reranker fica ligado em Saúde Física. O filtro e o HyDE ficam desligados por padrão nas duas áreas (`CULTIVA_FILTRO_RELEVANCIA_SAUDE_FISICA=false`, `CULTIVA_HYDE_NA_BUSCA_SAUDE_FISICA=false`). O filtro não cumpre a lacuna indevida só em Saúde Física nem no `test` com o MiniLM, nem no `dev` com o e5-large, e a decisão de 24/11 de ligá-lo tinha sido tomada depois de ver o `test`. O HyDE não cumpre a regra do `dev` com o e5-large e triplica a latência. O código, a lacuna explícita e os testes ficam, e o filtro e o HyDE voltam num novo ciclo, com critérios e casos novos.
+
+## 7. Subpergunta da reescrita na busca e vocabulário de academia (issue #138, 03/12/2026)
+
+Critérios na seção 6 de [`criterios.md`](criterios.md), commitados antes da medição (`11894bb`). Só o `dev`. Configuração: e5-large, reranker jina só em Saúde Física (como no produto), cross-encoder em CPU e o `gemma4:e4b` no Ollama local para a reescrita.
+
+```bash
+OLLAMA_MODEL=gemma4:e4b uv run python -m src.evaluation.relevancia subpergunta --split dev
+uv run python -m src.evaluation.relevancia roteamento --split dev
+```
+
+As reescritas das 56 perguntas foram geradas uma vez e gravadas (`reescritas_subpergunta_dev.json`). Uma primeira geração saiu com o `qwen2.5:7b`, porque o `.env` local sobrepunha o `OLLAMA_MODEL`. Ela foi descartada antes de qualquer busca e gerada de novo com o `gemma4:e4b`, o modelo do produto (ADR 0004). O resultado por caso está em `resultado_subpergunta_dev.json`.
+
+| `dev` | Casos (com Subpergunta diferente da frase) | Critério | Base → com Subpergunta | Decisão |
+|---|---:|---|---|---|
+| Nutrição, golden v2: MRR | 18 (17) | sem piora | 0,815 → 0,773 (1 melhora, 3 pioras) | **desligada** |
+| Nutrição, golden v2: recall@4 | | sem piora | 0,602 → **0,472** (0 melhoras, 7 pioras) | |
+| Saúde Física, #105 + #98 juntos: MRR da fonte | 38 (37) | +0,05 | 0,662 → 0,673 (**+0,011**) | **desligada** |
+| Saúde Física, #105 + #98 juntos: acerto@4 | | não cair | 0,763 → 0,842 | |
+| Saúde Física, só #105: MRR / acerto@4 | 20 (19) | | 0,575 → 0,650 / 0,70 → 0,80 | |
+| Saúde Física, só #98: MRR / acerto@4 | 18 (18) | | 0,759 → 0,699 / 0,833 → 0,889 | |
+| Latência da busca, Nutrição (mediana / p95) | | relatada | 0,03 s / 0,05 s → 0,07 s / 0,09 s | |
+| Latência da busca, Saúde Física, #105 (mediana / p95) | | relatada | 1,34 s / 1,84 s → 2,78 s / 3,55 s | a consulta extra passa pelo cross-encoder |
+
+**Decisão (03/12/2026):** a Subpergunta não entra na busca em nenhuma das áreas (`CULTIVA_SUBPERGUNTA_NA_BUSCA_NUTRICAO=false`, `CULTIVA_SUBPERGUNTA_NA_BUSCA_SAUDE_FISICA=false`). O código e os testes ficam, como o HyDE. A base de Saúde Física do #105 (0,575) é menor que a da seção 6 (0,667), porque o índice mudou depois daquela medição (pelo menos o cabeçalho por área da #120). A comparação aqui é pareada, no mesmo índice.
+
+**Régua:** não foi rodada. A configuração escolhida é igual à base, e nenhuma pergunta da régua casa com o vocabulário novo (abaixo), então as respostas da régua não mudam com este PR. A Subpergunta age em toda pergunta de uma área só: ligada, mudaria as respostas da régua. Ela não foi medida na régua porque a medida de busca já a desligou (revisão do PR #151).
+
+**Vocabulário de academia:** o roteamento só com regras não mudou (casos novos do `dev` 0,944 e do `test` 0,875, casos `clara` 1,000 nos dois; regressão da #99 0,800 e compostas 1,000, os mesmos números da seção 5), porque nenhum caso de roteamento tem termo de academia. Das 1.562 perguntas e mensagens de `eval/` e `data/benchmark/`, só uma passou a casar com o vocabulário de Saúde Física: "Meu marido faz crossfit todo dia." (`eval/projetor/extracao.json`, E17), um caso de extração de fatos, e não uma pergunta fora de tema. Nenhuma pergunta fora de tema saiu do "não sei". O exemplo da issue, "não quero fazer cadeira abdutora, posso fazer stiff?", vai agora para Saúde Física. A busca desse exemplo não foi medida, porque ele não está em nenhum conjunto.
+
+**O que os casos mostram (para o próximo ciclo, sem mudar a decisão):** em Saúde Física, os ganhos vieram de Subperguntas que trouxeram o termo técnico ou o inglês das fontes (SFN07, "Does wearing an ankle brace prevent re-injury…"; fis-dev-0003; SFN02, "sarcopenia"). As perdas vieram de Subperguntas que resumiram ou desviaram a pergunta (fis-dev-0017, "Protocolo de ação imediata ao sentir dor durante o treino"; fis-dev-0005, "ciclo circadiano"). Em Nutrição, o `gemma4:e4b` reescreveu 17 de 18 perguntas já bem formadas, e a paráfrase tirou Trechos julgados do top-4. Uma consulta extra só com a tradução para o inglês, em Saúde Física, é uma hipótese a medir com critérios e casos novos.
+
+## 8. Glossário de academia na busca de Saúde Física (issue #138, camada 1, 03/12/2026)
+
+Critérios na seção 7 de [`criterios.md`](criterios.md), commitados antes de escrever o glossário e o conjunto (`6053e1f`). O glossário (`src/retrieval/glossario_academia.py`) foi commitado antes da medição (`866c4d4`). Ele parte da lista da issue: exercícios, máquinas, equipamentos e terminologia, com os acréscimos propostos. O conjunto `giria_academia.json` tem 32 perguntas, 25 com cobertura. Foi escrito por um subagente sem acesso ao glossário, ao código, à issue e aos outros conjuntos: as perguntas antes de abrir o corpus, e as fontes esperadas depois, lendo os Trechos. Ele foi medido **uma vez**, e o SHA-256 está em `eval/holdouts.sha256.json`. Configuração: e5-large, reranker jina, top-4, sem LLM, CPU (Apple M).
+
+```bash
+uv run python -m src.evaluation.relevancia glossario
+```
+
+| Medida | Critério | Base → glossário | Situação |
+|---|---|---|---|
+| Gíria (25 com cobertura; 16 com termo do glossário): acerto@4 da fonte | +0,10 | 0,680 → 0,800 (**+0,12**; 3 melhoras, 0 pioras) | cumpre |
+| Gíria: MRR da fonte | +0,05 | 0,607 → 0,700 (**+0,093**; 4 melhoras, 1 piora) | cumpre |
+| Controles do `dev` juntos (#105 e #98, 38 casos): acerto@4 | não cair | 0,763 → 0,763 | cumpre |
+| Controles do `dev` juntos: MRR da fonte | não cair | 0,662 → **0,645** (1 piora) | **não cumpre** |
+| Roteamento só com regras: gíria com Saúde Física na rota | ≥ 0,90 | **0,875** (28 de 32) | **não cumpre** |
+| Roteamento da #99 e da #105 | não cair | sem mudança (`resultado_roteamento_*.json`) | cumpre |
+| Perguntas fora de tema que passam a casar com Saúde Física | nenhuma | nenhuma; "séries" de TV deixou de casar (ABS-FNU-25, I069) | cumpre |
+| Benchmark v1 e v2 de Nutrição | idênticos | idênticos com e sem a mudança | cumpre |
+| Filtro do produto: Trecho da fonte esperada passa no limiar (gíria) | relatado | 0,60 → 0,72 (com a consulta expandida no filtro: 0,76) | |
+| Latência da busca, gíria (mediana / p95) | relatada | 1,49 s / 2,21 s → 1,66 s / 2,34 s | |
+
+**Decisão pela regra (03/12/2026): o glossário fica desligado** (`CULTIVA_GLOSSARIO_ACADEMIA=false`). Ele melhora a busca com gíria acima do critério, mas o MRR dos controles caiu, e a regra pedia "não cair". O código, os testes e a chave ficam.
+
+- **A queda dos controles é um caso só** (fis-dev-0007, "Existe relação entre o volume de treino e o ganho de massa muscular?"). Com "training volume", a busca pôs em primeiro um Trecho de Bernardez-Vázquez et al. 2022 (variáveis de treino), que não está entre as fontes esperadas do golden da #98. A IUSCA, a esperada, caiu da 1ª para a 3ª posição. A fonte nova trata de volume, então pode ser lacuna do gabarito. Isso não muda a decisão, porque o critério não previa exceção.
+- **Os 4 erros de roteamento não vêm do glossário.** São termos que faltam no vocabulário de rota: "drop set" (GA05), "cardio" (GA25), "panturilha", com erro de digitação, e "gêmeos" (GA14), e "abdominal … gordura da barriga" (GA31), que foi só para Nutrição. Eles não foram acrescentados, para não ajustar a partir do conjunto. Com a intenção da #129 ligada, a rota é decidida pelo LLM, e as regras são reserva.
+- **Piora na gíria:** GA02 ("hj faço 3x4 no supino"), com MRR de 1,0 para 0,33.
+- **Bug achado na medição:** "desenvolvimento com halter" não ganhava "shoulder press", porque o padrão aceitava só "haltere(s)". Foi corrigido depois, com teste. Os números acima são da versão medida.
+- **Régua:** não rodada. Nenhuma pergunta do `dev` da régua tem termo do glossário, e a mudança de "séries" não alcança nenhuma delas (checagem de todas as perguntas de `eval/`), então as respostas são as mesmas.
+- **Para ligar,** é preciso a decisão do mantenedor contra a regra, como na #118, ou um novo ciclo, com gabarito revisado para volume de treino e casos novos. Nesse ciclo, além do filtro de relevância, o "não sei" pelo cosseno (`similaridade_maxima`) também julga a pergunta sem a expansão (revisão do PR #151).
+- **Mecanismo:** a issue propunha a expansão pelo mecanismo do `CLINICAL_SYNONYMS`. Entrou um gancho próprio (`expansao_consulta` no `HybridRetriever.retrieve`), porque o `CLINICAL_SYNONYMS` também expande o texto dos Trechos no BM25 e nos embeddings (`vector_store.py`) e vale para as duas áreas. O gancho vale só para a consulta, no BM25, no vetor e no cross-encoder, e só no Agente de Saúde Física.
+- **"Barra" sozinha** não entra no glossário nem na rota, porque é também barra de cereal. Entram só "barra fixa" (pull-up) e "barra W" (EZ bar).
+- **"Séries de"** (revisão do PR #151): "uma série de estudos" e "uma série de aditivos" iam para Saúde Física. Agora, depois de "séries de", só número ou complemento de treino. O roteamento da #99 e da #105 e as rotas das perguntas de `eval/` não mudaram.
+## 9. Reranker em Nutrição com o pool completo (03/12/2026)
+
+A queda do recall@4 de Nutrição que manteve o reranker desligado (seção 6: 0,602 → 0,579) vinha de Trechos que o reranker trazia ao top-4 e que nunca tinham sido julgados, contados como irrelevantes. Com a métrica do v2 que usa como ideal o top-4 alcançável (2 Trechos por documento, 01/12/2026), foram medidas quatro configurações no golden v2: sem e com as 10 fontes então pendentes, cada uma sem e com o reranker (jina). Os 56 Trechos sem nota no top-4 de alguma delas foram julgados às cegas por um subagente (rascunho-claude, escala 0/1/2, citação literal conferida) e entraram no golden v2, no `dev` e no `test`. Todas as configurações são comparadas no mesmo pool, e nenhuma fica com Trecho não julgado (`--estrito`).
+
+| `dev`, 18 casos de recuperação | Recall | nDCG | MRR | Cobertura de termos |
+|---|---:|---:|---:|---:|
+| Sem pendentes, sem reranker (a `main` de 02/12) | 0,727 | 0,608 | 0,815 | 0,735 |
+| Sem pendentes, com reranker | 0,833 | 0,834 | 0,944 | 0,941 |
+| Com as pendentes, sem reranker | 0,736 | 0,623 | 0,806 | 0,794 |
+| **Com as pendentes e o reranker** | **0,870** | **0,885** | **0,972** | **0,941** |
+
+No `dev` e `test` juntos (26 casos), a configuração escolhida tem recall 0,910, nDCG 0,888, MRR 0,981 e acerto completo 1,000, contra 0,744, 0,634, 0,872 e 0,885 da `main`. O acerto de Trecho, as citações válidas e a acurácia do guardrail ficam em 1,000 nas quatro.
+
+**Decisão (mantenedor, 03/12/2026):** o reranker fica ligado também em Nutrição (`CULTIVA_RERANKER_NUTRICAO=true`), junto com a aprovação das 10 fontes. A regra da seção 1 (MRR e recall@4 sem piora) é cumprida no `dev`.
+
+- **Benchmark v1:** cai (recall de documento de 1,000 para 0,808, MRR de 0,904 para 0,603), porque aceita só o documento esperado, e em várias perguntas uma fonte nova ou o Fascículo 1 passa à frente do Guia. O baseline foi regravado; o registro pergunta por pergunta está em `data/benchmark/README.md`.
+- **Não medido:** a régua de perguntas reais com o reranker ligado em Nutrição (só a régua com as pendentes foi medida: 4 perguntas melhores e nenhuma pior em "responde") e o tempo por pergunta no chat (cerca de 1,3 s em CPU, medido em Saúde Física).
+- **Restrição da SBC (revisão do PR #152):** depois da tabela acima, os Trechos das duas diretrizes da SBC ficaram restritos às páginas de alimentação e estilo de vida (de 1.088 para 73 Trechos), porque o resto citava remédios. Mais 4 Trechos entraram no top-4 e foram julgados (3 com nota 0, 1 com nota 1). Com o corpus final, sem Trecho não julgado: `dev` com recall 0,870, nDCG 0,881 e MRR 0,972; `dev` e `test` com recall 0,910, nDCG 0,885 e MRR 0,981. O v1 fica com recall de documento 0,808 e MRR 0,603.
+- **Limitação:** o juiz dos 60 Trechos é um modelo, sem revisão humana ainda, e viu as perguntas do `test`.
 
 ## Exemplo da issue
 

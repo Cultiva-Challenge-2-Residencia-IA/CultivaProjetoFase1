@@ -198,12 +198,14 @@ REGISTRO_LACUNAS = _ligado("CULTIVA_REGISTRO_LACUNAS", "true")
 # Relevância da busca (issue #105; critérios e medição em eval/relevancia/). Reranker cross-encoder
 # multilíngue, local pelo fastembed, sobre os RERANKER_CANDIDATOS primeiros da busca híbrida, ligado
 # por área. No dev com o e5-large (#15): em Saúde Física, MRR da fonte de 0,300 para 0,667 (jina) e
-# 0,600 (bge); em Nutrição, recall@4 de 0,602 para 0,579, e a regra registrada não deixa ligar com piora.
+# 0,600 (bge). Em Nutrição, o recall@4 tinha caído de 0,602 para 0,579, mas a queda era de Trechos não
+# julgados contados como irrelevantes; com o pool completo do golden v2 (03/12/2026), o reranker melhora
+# recall, nDCG e MRR no dev, e fica ligado também em Nutrição (eval/relevancia/resultados.md, seção 9).
 # Licença do jina: CC BY-NC 4.0 (pesquisa e avaliação; projeto acadêmico). O bge-reranker-v2-m3 é
 # Apache-2.0 e cerca de 2,7 vezes mais lento.
 RERANKER_MODELO = os.getenv("RERANKER_MODELO", "jinaai/jina-reranker-v2-base-multilingual")
 RERANKER_CANDIDATOS = int(os.getenv("RERANKER_CANDIDATOS", "20"))
-RERANKER_NUTRICAO = _ligado("CULTIVA_RERANKER_NUTRICAO", "false")
+RERANKER_NUTRICAO = _ligado("CULTIVA_RERANKER_NUTRICAO", "true")
 RERANKER_SAUDE_FISICA = _ligado("CULTIVA_RERANKER_SAUDE_FISICA", "true")
 # Filtro de relevância antes da síntese, por área: Trecho com nota do cross-encoder abaixo do limiar
 # não vai para a síntese; sem nenhum, a resposta é a lacuna explícita (src/rag/relevancia.py). Limiar
@@ -234,6 +236,18 @@ AVALIADOR_EVIDENCIA_SAUDE_FISICA = _ligado("CULTIVA_AVALIADOR_EVIDENCIA_SAUDE_FI
 # duas). Desligado pela regra do dev: com o e5-large, MRR da fonte +0,037 (a regra pede +0,05), e as
 # duas consultas extras levam o agente de cerca de 1,3 s para 4,2 s. Com o MiniLM: +0,075 no dev, −0,042 no test.
 HYDE_NA_BUSCA_SAUDE_FISICA = _ligado("CULTIVA_HYDE_NA_BUSCA_SAUDE_FISICA", "false")
+# Subpergunta da reescrita como consulta extra na busca, por área (issue #138): na pergunta de uma área
+# só, sem Histórico, a busca usa a frase da pessoa e, quando a reescrita a escreveu de outro jeito,
+# também a Subpergunta, fundidas por RRF. Desligada nas duas áreas pela regra do dev (03/12/2026,
+# eval/relevancia/resultados.md, seção 7): em Nutrição, recall@4 0,602 → 0,472; em Saúde Física, MRR da
+# fonte +0,011 (a regra pede +0,05), com a busca de cerca de 1,3 s para 2,8 s.
+SUBPERGUNTA_NA_BUSCA_NUTRICAO = _ligado("CULTIVA_SUBPERGUNTA_NA_BUSCA_NUTRICAO", "false")
+SUBPERGUNTA_NA_BUSCA_SAUDE_FISICA = _ligado("CULTIVA_SUBPERGUNTA_NA_BUSCA_SAUDE_FISICA", "false")
+# Glossário de academia na consulta do Agente de Saúde Física (issue #138, camada 1;
+# src/retrieval/glossario_academia.py): acrescenta os termos das fontes em inglês à pergunta. Desligado
+# pela regra (eval/relevancia/resultados.md, seção 8): na gíria, acerto@4 +0,12 e MRR +0,093, mas o MRR
+# dos controles do dev caiu de 0,662 para 0,645 (um caso) e a rota só com regras ficou em 0,875.
+GLOSSARIO_ACADEMIA = _ligado("CULTIVA_GLOSSARIO_ACADEMIA", "false")
 
 # Observabilidade (proposta técnica, ainda não documentada na Documentacao-Cultiva; ADR 0003).
 # Desligada por padrão: só envia traces ao Langfuse com CULTIVA_LANGFUSE=true e as chaves

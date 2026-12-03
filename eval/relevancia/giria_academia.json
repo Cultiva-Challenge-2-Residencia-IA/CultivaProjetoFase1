@@ -1,0 +1,445 @@
+{
+  "descricao": "Perguntas de Saúde Física com gíria de academia (issue #138), escritas por um subagente sem acesso ao glossário, ao código e aos outros conjuntos. Fontes esperadas marcadas lendo os Trechos aprovados, não pelo resultado da busca. Medido uma vez.",
+  "autor": "subagente do Claude, sem acesso ao glossário",
+  "data": "2026-12-03",
+  "casos": [
+    {
+      "id": "GA01",
+      "pergunta": "leg press 45 ou agaxamento livre, qual cresce mais a perna?",
+      "cobertura": "coberto",
+      "fontes_esperadas": [
+        "kassiano-exercise-variation-2022",
+        "iusca-hypertrophy-position-stand-2021",
+        "acsm-resistance-training-position-stand-2026"
+      ],
+      "evidencias": [
+        "kassiano-exercise-variation-2022-p003-05",
+        "iusca-hypertrophy-position-stand-2021-p011-06",
+        "acsm-resistance-training-position-stand-2026-s003-12"
+      ],
+      "nota": "Rossi et al. (na revisão de Kassiano) comparou leg press e agachamento livre com efeito parecido na massa magra; a IUSCA sugere combinar exercícios de perna; o ACSM diz que faltam dados sobre máquina versus peso livre para hipertrofia."
+    },
+    {
+      "id": "GA02",
+      "pergunta": "quantas series por semana pra crescer o peito? hj faço 3x4 no supino",
+      "cobertura": "coberto",
+      "fontes_esperadas": [
+        "acsm-resistance-training-position-stand-2026",
+        "iusca-hypertrophy-position-stand-2021",
+        "bernardez-vazquez-training-variables-2022"
+      ],
+      "evidencias": [
+        "acsm-resistance-training-position-stand-2026-s003-13",
+        "iusca-hypertrophy-position-stand-2021-p008-03",
+        "bernardez-vazquez-training-variables-2022-p010-03"
+      ],
+      "nota": "Volume semanal por grupo muscular (pelo menos 10 séries por semana) para hipertrofia."
+    },
+    {
+      "id": "GA03",
+      "pergunta": "descanso entre as series de 1 min ou 3 min, qual melhor pra hipertrofia?",
+      "cobertura": "coberto",
+      "fontes_esperadas": [
+        "singer-rest-interval-2024",
+        "iusca-hypertrophy-position-stand-2021"
+      ],
+      "evidencias": [
+        "singer-rest-interval-2024-p001-08",
+        "singer-rest-interval-2024-p001-07",
+        "iusca-hypertrophy-position-stand-2021-p011-03"
+      ],
+      "nota": "Intervalo entre séries e hipertrofia: meta-análise de Singer (sem diferença acima de 90 s) e recomendação da IUSCA (pelo menos 2 min nos multiarticulares)."
+    },
+    {
+      "id": "GA04",
+      "pergunta": "treinar ate a falha em toda serie é melhor ou nao precisa?",
+      "cobertura": "coberto",
+      "fontes_esperadas": [
+        "refalo-proximity-to-failure-2023",
+        "robinson-proximity-to-failure-2024",
+        "acsm-resistance-training-position-stand-2026"
+      ],
+      "evidencias": [
+        "refalo-proximity-to-failure-2023-p002-01",
+        "robinson-proximity-to-failure-2024-p002-03",
+        "acsm-resistance-training-position-stand-2026-s003-13"
+      ],
+      "nota": "Proximidade da falha e hipertrofia; o ACSM diz que treinar até a falha não mudou a hipertrofia."
+    },
+    {
+      "id": "GA05",
+      "pergunta": "drop set vale a pena ou é perda de tempo?",
+      "cobertura": "coberto",
+      "fontes_esperadas": [
+        "iusca-hypertrophy-position-stand-2021",
+        "acsm-resistance-training-position-stand-2026"
+      ],
+      "evidencias": [
+        "iusca-hypertrophy-position-stand-2021-p015-06",
+        "iusca-hypertrophy-position-stand-2021-p016-01",
+        "acsm-resistance-training-position-stand-2026-s003-12"
+      ],
+      "nota": "A IUSCA discute drop set entre os métodos avançados, sem vantagem clara sobre séries tradicionais; o ACSM define drop set e diz que faltam dados sobre estrutura de série para hipertrofia."
+    },
+    {
+      "id": "GA06",
+      "pergunta": "agachamento até embaixo ou meio agacho? a amplitude faz diferença pro gluteo?",
+      "cobertura": "coberto",
+      "fontes_esperadas": [
+        "schoenfeld-grgic-range-of-motion-2020",
+        "acsm-resistance-training-position-stand-2026"
+      ],
+      "evidencias": [
+        "schoenfeld-grgic-range-of-motion-2020-p005-08",
+        "schoenfeld-grgic-range-of-motion-2020-p006-01",
+        "acsm-resistance-training-position-stand-2026-s003-12"
+      ],
+      "nota": "Revisão sobre amplitude de movimento: agachamento completo deu mais hipertrofia de glúteo máximo que o parcial (um estudo); o ACSM diz que faltam dados sobre amplitude para hipertrofia."
+    },
+    {
+      "id": "GA07",
+      "pergunta": "melhor divisao de treino: ABC ou fullbody 3x na semana?",
+      "cobertura": "coberto",
+      "fontes_esperadas": [
+        "iusca-hypertrophy-position-stand-2021",
+        "acsm-resistance-training-position-stand-2026",
+        "bernardez-vazquez-training-variables-2022"
+      ],
+      "evidencias": [
+        "iusca-hypertrophy-position-stand-2021-p009-06",
+        "acsm-resistance-training-position-stand-2026-s004-11",
+        "bernardez-vazquez-training-variables-2022-p010-03"
+      ],
+      "nota": "Frequência semanal por músculo e distribuição do volume (sessões de corpo inteiro versus divisão), sem efeito da frequência isolada com volume igualado."
+    },
+    {
+      "id": "GA08",
+      "pergunta": "treinar cada musculo 1x ou 2x na semana muda alguma coisa?",
+      "cobertura": "coberto",
+      "fontes_esperadas": [
+        "iusca-hypertrophy-position-stand-2021",
+        "acsm-resistance-training-position-stand-2026",
+        "bernardez-vazquez-training-variables-2022"
+      ],
+      "evidencias": [
+        "iusca-hypertrophy-position-stand-2021-p009-06",
+        "acsm-resistance-training-position-stand-2026-s003-13",
+        "bernardez-vazquez-training-variables-2022-p010-03"
+      ],
+      "nota": "Treinar o músculo 1 ou mais vezes por semana dá hipertrofia parecida com volume igualado."
+    },
+    {
+      "id": "GA09",
+      "pergunta": "doi o joelho qnd faço cadeira extensora, oq eu faço?",
+      "cobertura": "coberto",
+      "fontes_esperadas": [
+        "jospt-patellofemoral-pain-infographic-2019"
+      ],
+      "evidencias": [
+        "jospt-patellofemoral-pain-infographic-2019-p001-02"
+      ],
+      "nota": "Dor na frente do joelho (patelofemoral): exercícios de quadril e joelho e aumento gradual da carga; não fala da cadeira extensora pelo nome."
+    },
+    {
+      "id": "GA10",
+      "pergunta": "sinto dor no ombro no supino reto, troco por qual exercicio?",
+      "cobertura": "coberto",
+      "fontes_esperadas": [
+        "jospt-rotator-cuff-tendinopathy-cpg-2025"
+      ],
+      "evidencias": [
+        "jospt-rotator-cuff-tendinopathy-cpg-2025-p003-04",
+        "jospt-rotator-cuff-tendinopathy-cpg-2025-p024-05"
+      ],
+      "nota": "Dor no ombro (manguito rotador): educação, modificação da atividade e programa de exercício ativo; não indica um exercício substituto do supino."
+    },
+    {
+      "id": "GA11",
+      "pergunta": "stiff ou mesa flexora, qual melhor pra posterior de coxa?",
+      "cobertura": "coberto",
+      "fontes_esperadas": [
+        "iusca-hypertrophy-position-stand-2021"
+      ],
+      "evidencias": [
+        "iusca-hypertrophy-position-stand-2021-p011-07",
+        "iusca-hypertrophy-position-stand-2021-p012-01"
+      ],
+      "nota": "A IUSCA diz que posterior de coxa precisa de exercício monoarticular e cita a flexora sentada melhor que a deitada; não compara diretamente com o stiff."
+    },
+    {
+      "id": "GA12",
+      "pergunta": "puxada frente ou remada curvada pra deixar as costas largas?",
+      "cobertura": "nao_coberto",
+      "fontes_esperadas": [],
+      "evidencias": [],
+      "nota": "Nenhuma fonte compara puxada e remada para o dorsal; os exercícios só aparecem em listas de protocolos."
+    },
+    {
+      "id": "GA13",
+      "pergunta": "rosca direta com barra W ou com halter, tem diferença pro biceps?",
+      "cobertura": "nao_coberto",
+      "fontes_esperadas": [],
+      "evidencias": [],
+      "nota": "Nenhuma fonte compara barra e halter na rosca; Kassiano só cita barra versus halter como forma de variar."
+    },
+    {
+      "id": "GA14",
+      "pergunta": "panturilha nao cresce de jeito nenhum, faço gemeos em pé, quantas reps?",
+      "cobertura": "coberto",
+      "fontes_esperadas": [
+        "iusca-hypertrophy-position-stand-2021",
+        "acsm-resistance-training-position-stand-2026"
+      ],
+      "evidencias": [
+        "iusca-hypertrophy-position-stand-2021-p006-08",
+        "iusca-hypertrophy-position-stand-2021-p007-06",
+        "acsm-resistance-training-position-stand-2026-s003-13"
+      ],
+      "nota": "Nada específico de panturrilha, mas as fontes tratam da faixa de cargas e repetições para hipertrofia (cargas leves e pesadas dão resultado parecido)."
+    },
+    {
+      "id": "GA15",
+      "pergunta": "elevação pélvica é melhor q agachamento pra crescer o bumbum?",
+      "cobertura": "nao_coberto",
+      "fontes_esperadas": [],
+      "evidencias": [],
+      "nota": "Nenhuma fonte compara elevação pélvica e agachamento para glúteo; a elevação pélvica só aparece numa lista de exercícios."
+    },
+    {
+      "id": "GA16",
+      "pergunta": "fazer o aerobico antes ou depois da musculação atrapalha o ganho?",
+      "cobertura": "coberto",
+      "fontes_esperadas": [
+        "schumann-concurrent-training-2022"
+      ],
+      "evidencias": [
+        "schumann-concurrent-training-2022-p002-01",
+        "schumann-concurrent-training-2022-p008-01"
+      ],
+      "nota": "Treino concorrente: o aeróbico não atrapalhou força máxima nem hipertrofia, sem efeito claro da ordem; atrapalha a força explosiva."
+    },
+    {
+      "id": "GA17",
+      "pergunta": "ordem dos exercicios importa? começo pelo multiarticular ou pelo isolado?",
+      "cobertura": "coberto",
+      "fontes_esperadas": [
+        "acsm-resistance-training-position-stand-2026",
+        "bernardez-vazquez-training-variables-2022"
+      ],
+      "evidencias": [
+        "acsm-resistance-training-position-stand-2026-s003-13",
+        "acsm-resistance-training-position-stand-2026-s003-03",
+        "bernardez-vazquez-training-variables-2022-p001-03"
+      ],
+      "nota": "Ordem dos exercícios: não muda a hipertrofia; a força melhora no exercício feito no começo da sessão."
+    },
+    {
+      "id": "GA18",
+      "pergunta": "treino pesado com poucas reps ou leve com muitas reps pra hipertrofia?",
+      "cobertura": "coberto",
+      "fontes_esperadas": [
+        "iusca-hypertrophy-position-stand-2021",
+        "acsm-resistance-training-position-stand-2026",
+        "currier-resistance-training-prescription-2023",
+        "bernardez-vazquez-training-variables-2022"
+      ],
+      "evidencias": [
+        "iusca-hypertrophy-position-stand-2021-p006-08",
+        "acsm-resistance-training-position-stand-2026-s003-13",
+        "currier-resistance-training-prescription-2023-p001-05",
+        "bernardez-vazquez-training-variables-2022-p005-03"
+      ],
+      "nota": "Cargas altas e baixas dão hipertrofia parecida; carga alta favorece a força."
+    },
+    {
+      "id": "GA19",
+      "pergunta": "levantamento terra ta dando dor nas costas, é normal?",
+      "cobertura": "coberto",
+      "fontes_esperadas": [
+        "nice-low-back-pain-sciatica-ng59",
+        "jospt-low-back-pain-cpg-revision-2021"
+      ],
+      "evidencias": [
+        "nice-low-back-pain-sciatica-ng59-s001-02",
+        "nice-low-back-pain-sciatica-ng59-s001-08",
+        "jospt-low-back-pain-cpg-revision-2021-s003-13"
+      ],
+      "nota": "Diretrizes de dor lombar: excluir causas graves, manter atividade e autocuidado; não falam do levantamento terra."
+    },
+    {
+      "id": "GA20",
+      "pergunta": "quantos dias de descanso preciso entre um treino de perna e outro?",
+      "cobertura": "coberto",
+      "fontes_esperadas": [
+        "iusca-hypertrophy-position-stand-2021",
+        "ioc-load-sport-injury-2016"
+      ],
+      "evidencias": [
+        "iusca-hypertrophy-position-stand-2021-p009-04",
+        "iusca-hypertrophy-position-stand-2021-p014-02",
+        "ioc-load-sport-injury-2016-p001-04"
+      ],
+      "nota": "Recuperação entre sessões: síntese proteica elevada por cerca de 48 h, recuperação mais lenta em exercícios compostos levados à falha e equilíbrio entre carga e recuperação."
+    },
+    {
+      "id": "GA21",
+      "pergunta": "musculação depois dos 60 é seguro? minha mae quer começar",
+      "cobertura": "coberto",
+      "fontes_esperadas": [
+        "acsm-resistance-training-position-stand-2026",
+        "guia-atividade-fisica-brasil-2021",
+        "who-diretrizes-atividade-fisica-sedentarismo-2020",
+        "who-physical-activity-at-a-glance-2020"
+      ],
+      "evidencias": [
+        "acsm-resistance-training-position-stand-2026-s004-12",
+        "guia-atividade-fisica-brasil-2021-p030-02",
+        "who-diretrizes-atividade-fisica-sedentarismo-2020-p014-03",
+        "who-physical-activity-at-a-glance-2020-p012-02"
+      ],
+      "nota": "Musculação é segura para adultos de todas as idades (ACSM) e recomendada para idosos (Guia brasileiro e OMS)."
+    },
+    {
+      "id": "GA22",
+      "pergunta": "malhar ajuda a dormir melhor?",
+      "cobertura": "coberto",
+      "fontes_esperadas": [
+        "guia-atividade-fisica-brasil-2021",
+        "who-diretrizes-atividade-fisica-sedentarismo-2020",
+        "acsm-resistance-training-position-stand-2026",
+        "hhs-physical-activity-scientific-report-2018"
+      ],
+      "evidencias": [
+        "guia-atividade-fisica-brasil-2021-p024-02",
+        "who-diretrizes-atividade-fisica-sedentarismo-2020-p044-04",
+        "acsm-resistance-training-position-stand-2026-s001-06",
+        "hhs-physical-activity-scientific-report-2018-p020-01"
+      ],
+      "nota": "Atividade física e musculação melhoram o sono."
+    },
+    {
+      "id": "GA23",
+      "pergunta": "se nao fico dolorido no dia seguinte o treino foi fraco?",
+      "cobertura": "nao_coberto",
+      "fontes_esperadas": [],
+      "evidencias": [],
+      "nota": "O Guia só diz que é normal sentir dor muscular no começo; nenhuma fonte trata da dor muscular tardia como sinal de que o treino funcionou."
+    },
+    {
+      "id": "GA24",
+      "pergunta": "alongar antes do treino diminui a força?",
+      "cobertura": "nao_coberto",
+      "fontes_esperadas": [],
+      "evidencias": [],
+      "nota": "Nenhuma fonte trata do efeito do alongamento antes do treino sobre a força; o NHS traz só um aquecimento aeróbico."
+    },
+    {
+      "id": "GA25",
+      "pergunta": "quanto tempo de cardio por semana pra saude? 150 min ta bom?",
+      "cobertura": "coberto",
+      "fontes_esperadas": [
+        "who-diretrizes-atividade-fisica-sedentarismo-2020",
+        "guia-atividade-fisica-brasil-2021",
+        "nhs-physical-activity-adults-19-64",
+        "who-physical-activity-at-a-glance-2020"
+      ],
+      "evidencias": [
+        "who-diretrizes-atividade-fisica-sedentarismo-2020-p012-02",
+        "guia-atividade-fisica-brasil-2021-p024-03",
+        "nhs-physical-activity-adults-19-64-s001-01",
+        "who-physical-activity-at-a-glance-2020-p010-01"
+      ],
+      "nota": "Recomendação de 150 a 300 min por semana de atividade moderada para adultos."
+    },
+    {
+      "id": "GA26",
+      "pergunta": "supino inclinado ou declinado pra peitoral de cima?",
+      "cobertura": "coberto",
+      "fontes_esperadas": [
+        "kassiano-exercise-variation-2022"
+      ],
+      "evidencias": [
+        "kassiano-exercise-variation-2022-p006-09",
+        "kassiano-exercise-variation-2022-p004-04"
+      ],
+      "nota": "Chaves et al. (em Kassiano): supino inclinado deu mais espessura do peitoral que o reto; nada sobre o declinado."
+    },
+    {
+      "id": "GA27",
+      "pergunta": "desenvolvimento com halter ou na maquina pro ombro?",
+      "cobertura": "coberto",
+      "fontes_esperadas": [
+        "acsm-resistance-training-position-stand-2026",
+        "kassiano-exercise-variation-2022"
+      ],
+      "evidencias": [
+        "acsm-resistance-training-position-stand-2026-s003-12",
+        "acsm-resistance-training-position-stand-2026-s003-10",
+        "kassiano-exercise-variation-2022-p004-02"
+      ],
+      "nota": "Máquina versus peso livre: dados insuficientes para hipertrofia e sem diferença na força (ACSM); um estudo com desenvolvimento em máquina e com halter teve ganhos parecidos."
+    },
+    {
+      "id": "GA28",
+      "pergunta": "hiit ou caminhar na esteira pra perder barriga?",
+      "cobertura": "coberto",
+      "fontes_esperadas": [
+        "hhs-physical-activity-scientific-report-2018"
+      ],
+      "evidencias": [
+        "hhs-physical-activity-scientific-report-2018-p139-02",
+        "hhs-physical-activity-scientific-report-2018-p134-04",
+        "hhs-physical-activity-scientific-report-2018-p138-03"
+      ],
+      "nota": "HIIT melhora a composição corporal de modo parecido com o aeróbico contínuo moderado, mais em quem tem sobrepeso; não trata de gordura abdominal localizada."
+    },
+    {
+      "id": "GA29",
+      "pergunta": "fiquei 1 mes sem treinar, perco tudo q ganhei?",
+      "cobertura": "nao_coberto",
+      "fontes_esperadas": [],
+      "evidencias": [],
+      "nota": "Nenhuma fonte trata de destreino ou de perda de massa e força após uma pausa."
+    },
+    {
+      "id": "GA30",
+      "pergunta": "musculação ajuda quem tem pressão alta?",
+      "cobertura": "coberto",
+      "fontes_esperadas": [
+        "who-diretrizes-atividade-fisica-sedentarismo-2020",
+        "who-physical-activity-at-a-glance-2020",
+        "guia-atividade-fisica-brasil-2021",
+        "bernardez-vazquez-training-variables-2022"
+      ],
+      "evidencias": [
+        "who-diretrizes-atividade-fisica-sedentarismo-2020-p018-01",
+        "guia-atividade-fisica-brasil-2021-p033-01",
+        "bernardez-vazquez-training-variables-2022-p002-02",
+        "who-physical-activity-at-a-glance-2020-p016-01"
+      ],
+      "nota": "Atividade física para quem tem hipertensão (OMS), cuidados do Guia para quem tem pressão alta, e musculação reduz a pressão arterial (Bernárdez-Vázquez)."
+    },
+    {
+      "id": "GA31",
+      "pergunta": "abdominal todo dia queima a gordura da barriga?",
+      "cobertura": "nao_coberto",
+      "fontes_esperadas": [],
+      "evidencias": [],
+      "nota": "Nenhuma fonte trata de perda de gordura localizada por exercício abdominal."
+    },
+    {
+      "id": "GA32",
+      "pergunta": "treinar com elastico funciona igual peso pra ganhar musculo?",
+      "cobertura": "coberto",
+      "fontes_esperadas": [
+        "acsm-resistance-training-position-stand-2026"
+      ],
+      "evidencias": [
+        "acsm-resistance-training-position-stand-2026-s003-11",
+        "acsm-resistance-training-position-stand-2026-s003-13",
+        "acsm-resistance-training-position-stand-2026-s003-02"
+      ],
+      "nota": "O ACSM diz que treino com elástico aumenta força e hipertrofia em relação a não treinar; não compara diretamente com pesos."
+    }
+  ]
+}

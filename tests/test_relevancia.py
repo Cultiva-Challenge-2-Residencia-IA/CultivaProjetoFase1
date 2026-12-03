@@ -169,16 +169,16 @@ def test_lacuna_de_nutricao_aponta_os_temas_e_o_nutricionista():
     assert "Guia Alimentar" in texto and "nutricionista" in texto
 
 
-def test_padroes_por_area_reranker_e_filtro_so_em_saude_fisica(monkeypatch):
-    """Sem parâmetros, valem os padrões de src/config.py: Nutrição sem reranker nem filtro."""
+def test_padroes_por_area_reranker_nas_duas_e_filtro_so_em_saude_fisica(monkeypatch):
+    """Sem parâmetros, valem os padrões de src/config.py: Nutrição com reranker e sem filtro."""
     import src.agent.consultant_baseline as cb
 
-    for nome, valor in {"RERANKER_NUTRICAO": False, "FILTRO_RELEVANCIA_NUTRICAO": False,
+    for nome, valor in {"RERANKER_NUTRICAO": True, "FILTRO_RELEVANCIA_NUTRICAO": False,
                         "RERANKER_SAUDE_FISICA": True, "FILTRO_RELEVANCIA_SAUDE_FISICA": True}.items():
         monkeypatch.setattr(cb, nome, valor)
     nutricao = NutritionConsultantBaseline(chunks=CHUNKS, enable_ollama=False, enable_taco_tool=False,
                                            enable_graph_engine=False)
-    assert nutricao.retriever.reranker is None and nutricao.filtro_reranker is None
+    assert isinstance(nutricao.retriever.reranker, RerankerCruzado) and nutricao.filtro_reranker is None
     fisica = ConsultorSaudeFisica(chunks=CHUNKS, enable_ollama=False)
     # O mesmo reranker serve à busca e ao filtro, e o modelo só é carregado na primeira pergunta.
     assert isinstance(fisica.retriever.reranker, RerankerCruzado)
@@ -221,6 +221,41 @@ def test_termos_ambiguos_com_contexto_vao_para_saude_fisica(mensagem):
     assert rotear_por_regras(mensagem).areas == [AREA_SAUDE_FISICA]
 
 
+@pytest.mark.parametrize("mensagem", [
+    "não quero fazer cadeira abdutora, posso fazer stiff?",
+    "Supino reto ou inclinado?",
+    "Levantamento terra machuca a lombar?",
+    "Leg press é seguro?",
+    "Rosca direta com halteres",
+    "Quantos polichinelos no aquecimento?",
+    "Puxada alta ou remada?",
+])
+def test_termos_de_academia_vao_para_saude_fisica(mensagem):
+    """Issue #138: nomes de exercícios e aparelhos de academia entram no vocabulário de Saúde Física."""
+    assert rotear_por_regras(mensagem).areas == [AREA_SAUDE_FISICA]
+
+
+@pytest.mark.parametrize("mensagem", [
+    "Rosca de padaria engorda?",
+    "Comprei um crucifixo para a sala",
+    "Voltei para a terra dos meus avós",
+    "Levei uma puxada de orelha",
+    "Sou meio burrinho para essas coisas",
+])
+def test_termos_de_academia_ambiguos_sem_contexto_nao_vao_para_saude_fisica(mensagem):
+    """Issue #138: "rosca", "crucifixo", "terra", "puxada" e "burrinho" sozinhos não são exercício."""
+    assert AREA_SAUDE_FISICA not in rotear_por_regras(mensagem).areas
+
+
+def test_termo_de_academia_tira_a_pergunta_do_nao_sei_fora_do_dominio():
+    """Issue #138 (TM02): o vocabulário de rota é também o do "não sei" do Agente de Saúde Física."""
+    from src.agents.fisica.consultor import ConsultorSaudeFisica
+    from src.rag.abstencao import fora_do_dominio
+
+    termos = ConsultorSaudeFisica.termos_dominio
+    assert not fora_do_dominio("não quero fazer cadeira abdutora, posso fazer stiff?", 0.0, 0.845, termos)
+
+
 @pytest.mark.parametrize("split", ["dev", "test"])
 def test_regras_acertam_os_casos_claros_novos(split):
     """Só regras, casos `clara` do roteamento novo, acerto >= 0,90."""
@@ -238,3 +273,14 @@ def test_limiar_do_filtro_e_por_area(monkeypatch):
     from src.agents.fisica.consultor import ConsultorSaudeFisica
     assert cb.NutritionConsultantBaseline(enable_ollama=False, filtro_relevancia=False).filtro_limiar == 0.11
     assert ConsultorSaudeFisica(enable_ollama=False).filtro_limiar == 0.22
+
+
+
+def test_padrao_do_produto_liga_o_reranker_de_nutricao():
+    """O conftest desliga o reranker de Nutrição nos testes; no produto, o padrão é ligado."""
+    from pathlib import Path
+
+    import src.config
+
+    fonte = Path(src.config.__file__).read_text(encoding="utf-8")
+    assert '_ligado("CULTIVA_RERANKER_NUTRICAO", "true")' in fonte
