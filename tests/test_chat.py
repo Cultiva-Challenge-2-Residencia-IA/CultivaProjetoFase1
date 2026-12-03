@@ -326,6 +326,46 @@ def test_trecho_hipotetico_vai_so_a_busca_de_saude_fisica(tmp_path, agentes):
     assert "Carboidratos antes." not in agentes[AREA_NUTRICAO].chamadas[-1]["extras"]
 
 
+def _llm_com_subpergunta(area: str, subpergunta: str):
+    def llm(sistema: str, usuario: str) -> Optional[dict]:
+        if "prepara buscas" not in sistema:
+            return None
+        return {"pergunta_completa": subpergunta, "subperguntas": [{"area": area, "pergunta": subpergunta}]}
+    return llm
+
+
+def test_subpergunta_da_reescrita_entra_na_busca_junto_com_a_frase_da_pessoa(tmp_path, agentes):
+    """Issue #138 (TM02): a busca vai com a frase da pessoa e, como consulta extra, com a Subpergunta."""
+    llm = _llm_com_subpergunta("saude_fisica", "Stiff vs. Hip Abduction Machine Exercise Substitution")
+    servico = ServicoDeChat(agentes=agentes, historico=HistoricoSQLite(tmp_path / "c.sqlite3"), llm=llm,
+                            subpergunta_na_busca={AREA_SAUDE_FISICA: True})
+    mensagem = "não quero fazer cadeira abdutora, posso fazer stiff?"
+    servico.enviar(AREA_SAUDE_FISICA, "u1", "c1", mensagem)
+    chamada = agentes[AREA_SAUDE_FISICA].chamadas[-1]
+    assert chamada["pergunta"] == mensagem
+    assert chamada["extras"] == ["Stiff vs. Hip Abduction Machine Exercise Substitution"]
+
+
+@pytest.mark.parametrize("ligada,subpergunta", [
+    (False, "Quais alimentos têm fibra solúvel?"),   # chave da área desligada
+    (True, "quais alimentos tem fibra?"),           # igual à frase, sem acento nem maiúscula
+])
+def test_subpergunta_nao_entra_com_a_chave_desligada_ou_igual_a_frase(tmp_path, agentes, ligada, subpergunta):
+    servico = ServicoDeChat(agentes=agentes, historico=HistoricoSQLite(tmp_path / "c.sqlite3"),
+                            llm=_llm_com_subpergunta("nutricao", subpergunta),
+                            subpergunta_na_busca={AREA_NUTRICAO: ligada})
+    servico.enviar(AREA_NUTRICAO, "u1", "c1", "Quais alimentos têm fibra?")
+    assert agentes[AREA_NUTRICAO].chamadas[-1]["extras"] == []
+
+
+def test_sem_llm_nenhuma_consulta_extra_e_acrescentada(tmp_path, agentes):
+    """Sem LLM (CI), a reescrita por regras repete a frase: a busca fica como antes da #138."""
+    servico = ServicoDeChat(agentes=agentes, historico=HistoricoSQLite(tmp_path / "c.sqlite3"),
+                            subpergunta_na_busca={AREA_NUTRICAO: True, AREA_SAUDE_FISICA: True})
+    servico.enviar(AREA_SAUDE_FISICA, "u1", "c1", "Supino reto ou inclinado?")
+    assert agentes[AREA_SAUDE_FISICA].chamadas[-1]["extras"] == []
+
+
 def test_resposta_traz_o_tempo_de_cada_etapa(tmp_path, agentes):
     # Issue #107: a medição de latência lê estes tempos.
     resposta = _servico(tmp_path, agentes).enviar(CHAT_GERAL, "u1", "c1", "O que comer antes do treino de musculação?")

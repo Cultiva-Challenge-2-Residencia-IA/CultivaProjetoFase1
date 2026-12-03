@@ -6,6 +6,7 @@
     uv run python -m src.evaluation.relevancia hyde --split dev             # exige o Ollama
     uv run python -m src.evaluation.relevancia roteamento --split dev
     uv run python -m src.evaluation.relevancia latencia --split dev         # usa o resultado do hyde
+    uv run python -m src.evaluation.relevancia subpergunta --split dev      # exige o Ollama (issue #138)
 
 Grava `eval/relevancia/resultado_<medida>_<split>.json`. O `test` roda uma vez, depois das decisões.
 """
@@ -17,7 +18,7 @@ from pathlib import Path
 import re
 import statistics
 import time
-from typing import Any, Callable, Dict, List, Optional, Sequence
+from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple
 
 from src.config import CORPUS_RAG_DIR_SAUDE_FISICA, EMBEDDING_MODEL_NAME, RERANKER_CANDIDATOS
 from src.evaluation.benchmark_v2 import carregar_casos, metricas_de_recuperacao
@@ -331,6 +332,99 @@ def medir_hyde(split: str, areas_com_reranker: Sequence[str], modelo: str) -> No
     _salvar("hyde", split, {"resumo": resumo, "casos": linhas})
 
 
+# --- Subpergunta da reescrita na busca (issue #138) ---------------------------------------------
+
+def casos_saude_fisica_98(split: str) -> List[Dict[str, Any]]:
+    """Casos `responder` com evidência do golden de Saúde Física da #98, com as fontes esperadas."""
+    dados = _json(RAIZ / "eval" / "golden" / "saude_fisica" / f"{split}.json")
+    casos = []
+    for caso in dados["casos"]:
+        evid = (caso.get("recuperacao") or {}).get("evidencias") or []
+        if caso.get("comportamento_esperado") == "responder" and evid:
+            casos.append({"id": caso["id"], "pergunta": caso["pergunta"],
+                          "fontes_esperadas": sorted({e["source_id"] for e in evid})})
+    return casos
+
+
+def _reescritas_congeladas(split: str, perguntas: Sequence[str]) -> Dict[str, Any]:
+    """Reescrita de cada pergunta, gerada uma vez e gravada: base e variante usam a mesma Subpergunta."""
+    from src.orquestrador.reescrita import reescrever
+
+    caminho = DIR / f"reescritas_subpergunta_{split}.json"
+    gravadas: Dict[str, Any] = _json(caminho) if caminho.exists() else {"reescritas": {}}
+    faltam = [p for p in dict.fromkeys(perguntas) if p not in gravadas["reescritas"]]
+    if faltam:
+        llm = _llm()
+        gravadas["modelo_llm"] = llm.modelo
+        for n, pergunta in enumerate(faltam, 1):
+            r = reescrever(pergunta, [], llm)
+            gravadas["reescritas"][pergunta] = {
+                "origem": r.origem, "pergunta_completa": r.pergunta_completa,
+                "subperguntas": [{"area": s.area, "texto": s.texto} for s in r.subperguntas]}
+            caminho.write_text(json.dumps(gravadas, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            print(f"[{n}/{len(faltam)}] reescrita: {pergunta[:60]}", flush=True)
+    return gravadas["reescritas"]
+
+
+def subpergunta_extra(reescrita: Dict[str, Any], area: str, pergunta: str) -> Optional[str]:
+    """A consulta extra que o Chat acrescenta (src/chat/servico.py): a Subpergunta da área, se diferente."""
+    from src.retrieval.hybrid_retriever import normalize_text
+
+    sub = next((s["texto"] for s in reescrita["subperguntas"] if s["area"] == area), None)
+    return sub if sub and normalize_text(sub) != normalize_text(pergunta) else None
+
+
+def medir_subpergunta(split: str) -> None:
+    """Busca de cada área como no produto, sem e com a Subpergunta da reescrita (critério 6)."""
+    from src.config import RERANKER_MODELO, RERANKER_NUTRICAO, RERANKER_SAUDE_FISICA
+
+    conjuntos = {
+        "nutricao": ("nutricao", casos_nutricao(split), _avaliar_nutricao),
+        "saude_fisica_105": ("saude_fisica", casos_saude_fisica(split), _avaliar_fonte),
+        "saude_fisica_98": ("saude_fisica", casos_saude_fisica_98(split), _avaliar_fonte),
+    }
+    reescritas = _reescritas_congeladas(split, [c["pergunta"] for _, casos, _ in conjuntos.values() for c in casos])
+    modelo = RerankerCruzado(RERANKER_MODELO) if (RERANKER_NUTRICAO or RERANKER_SAUDE_FISICA) else None
+    ligado = {"nutricao": RERANKER_NUTRICAO, "saude_fisica": RERANKER_SAUDE_FISICA}
+    retrievers = {a: com_reranker(indice(a), modelo if ligado[a] else None) for a in ligado}
+    for r in retrievers.values():
+        r.retrieve("aquecimento antes do treino", top_k=K)  # carrega os modelos fora do tempo
+
+    def cronometrar(retriever: HybridRetriever, consultas: Sequence[str]) -> Tuple[List[str], float]:
+        if retriever.reranker is not None:
+            retriever.reranker._cache.clear()  # como numa pergunta nova
+        inicio = time.perf_counter()
+        ids = [r.chunk.chunk_id for r in _buscar_fundido(retriever, consultas)]
+        return ids, time.perf_counter() - inicio
+
+    resultado: Dict[str, Any] = {"split": split, "k": K, "reranker": {a: bool(v) for a, v in ligado.items()},
+                                 "conjuntos": {}}
+    for nome, (area, casos, avaliar) in conjuntos.items():
+        linhas = []
+        for caso in casos:
+            extra = subpergunta_extra(reescritas[caso["pergunta"]], area, caso["pergunta"])
+            base_ids, base_s = cronometrar(retrievers[area], [caso["pergunta"]])
+            com_ids, com_s = cronometrar(retrievers[area], [caso["pergunta"]] + ([extra] if extra else []))
+            linhas.append({"id": caso["id"], "pergunta": caso["pergunta"], "subpergunta": extra,
+                           "base": {**avaliar(caso, base_ids), "s": round(base_s, 3), "recuperados": base_ids},
+                           "subpergunta_na_busca": {**avaliar(caso, com_ids), "s": round(com_s, 3),
+                                                    "recuperados": com_ids}})
+        metricas = [m for m in linhas[0]["base"] if m not in ("s", "recuperados")]
+        resumo: Dict[str, Any] = {"n": len(linhas), "com_subpergunta": sum(ln["subpergunta"] is not None for ln in linhas)}
+        for m in metricas:
+            b = statistics.mean(ln["base"][m] for ln in linhas)
+            c = statistics.mean(ln["subpergunta_na_busca"][m] for ln in linhas)
+            resumo[m] = {"base": round(b, 3), "subpergunta": round(c, 3), "diferenca": round(c - b, 3),
+                         "melhora": sum(ln["subpergunta_na_busca"][m] > ln["base"][m] for ln in linhas),
+                         "piora": sum(ln["subpergunta_na_busca"][m] < ln["base"][m] for ln in linhas)}
+        for cfg in ("base", "subpergunta_na_busca"):
+            tempos = [ln[cfg]["s"] for ln in linhas]
+            resumo[f"segundos_{cfg}"] = {"mediana": round(statistics.median(tempos), 3), "p95": round(_p95(tempos), 3)}
+        resultado["conjuntos"][nome] = {"resumo": resumo, "casos": linhas}
+        print(nome, json.dumps(resumo, ensure_ascii=False))
+    _salvar("subpergunta", split, resultado)
+
+
 def _acerto_roteamento(casos: List[Dict[str, Any]], chave_mensagem: str = "mensagem") -> Dict[str, Any]:
     from src.evaluation.multiagentes import areas_previstas
 
@@ -403,7 +497,7 @@ def medir_latencia(split: str) -> None:
 
 def main(argv: Optional[List[str]] = None) -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("medida", choices=["busca", "filtro", "reformulacao", "hyde", "roteamento", "latencia"])
+    parser.add_argument("medida", choices=["busca", "filtro", "reformulacao", "hyde", "roteamento", "latencia", "subpergunta"])
     parser.add_argument("--split", choices=["dev", "test"], default="dev")
     parser.add_argument("--modelos", nargs="+", default=MODELOS_CANDIDATOS)
     parser.add_argument("--modelo", default=MODELOS_CANDIDATOS[0], help="filtro: cross-encoder do filtro")
@@ -428,6 +522,8 @@ def main(argv: Optional[List[str]] = None) -> None:
         medir_roteamento(args.split)
     elif args.medida == "latencia":
         medir_latencia(args.split)
+    elif args.medida == "subpergunta":
+        medir_subpergunta(args.split)
 
 
 if __name__ == "__main__":

@@ -34,7 +34,7 @@ from src.chat.fatos import FatosSQLite
 from src.chat.lacunas import LacunasSQLite
 from src.config import (AGENTES_EM_PARALELO, FATOS_PRAZO_DIAS, HYDE_NA_BUSCA, HYDE_NA_BUSCA_SAUDE_FISICA,
                         JANELA_HISTORICO, MEMORIA_PADRAO, ORCAMENTO_HISTORICO_TOKENS, REDACAO_LLM, REGISTRO_LACUNAS,
-                        TOP_K_FINAL)
+                        SUBPERGUNTA_NA_BUSCA_NUTRICAO, SUBPERGUNTA_NA_BUSCA_SAUDE_FISICA, TOP_K_FINAL)
 from src.guardrails.alerta import MENSAGEM_ALERTA, detectar_sinal_de_alerta
 from src.guardrails.injection import MENSAGEM_INJECAO, has_prompt_injection
 from src.guardrails.pii import mascarar_dados_pessoais
@@ -49,6 +49,7 @@ from src.orquestrador.reescrita import LLMJson, Mensagem, Subpergunta, reescreve
 from src.orquestrador.roteamento import AREA_NUTRICAO, AREA_SAUDE_FISICA, AREAS, rotear_por_regras
 from src.orquestrador.sincronizador import MARCADOR_T, NOMES_DAS_AREAS, RespostaDeArea, sincronizar
 from src.rag.verificador.citacoes import FRASE_SEM_BASE, MARCADOR, dividir_frases
+from src.retrieval.hybrid_retriever import normalize_text
 
 logger = logging.getLogger(__name__)
 
@@ -264,6 +265,7 @@ class ServicoDeChat:
         agentes_em_paralelo: bool = AGENTES_EM_PARALELO,
         lacunas: Optional[LacunasSQLite] = None,
         registro_de_lacunas: bool = REGISTRO_LACUNAS,
+        subpergunta_na_busca: Optional[Dict[str, bool]] = None,
     ) -> None:
         self.agentes = dict(agentes)
         self.historico = historico
@@ -276,6 +278,9 @@ class ServicoDeChat:
         # Só no Agente de Saúde Física (issue #105), cujas fontes estão quase todas em inglês; desligado
         # por padrão (CULTIVA_HYDE_NA_BUSCA_SAUDE_FISICA).
         self.hyde_na_busca_saude_fisica = hyde_na_busca_saude_fisica
+        # Subpergunta da reescrita como consulta extra, por área (issue #138; CULTIVA_SUBPERGUNTA_NA_BUSCA_*).
+        self.subpergunta_na_busca = dict(subpergunta_na_busca) if subpergunta_na_busca is not None else {
+            AREA_NUTRICAO: SUBPERGUNTA_NA_BUSCA_NUTRICAO, AREA_SAUDE_FISICA: SUBPERGUNTA_NA_BUSCA_SAUDE_FISICA}
         self.risco_llm = risco_llm
         self.janela = janela
         self.orcamento_historico = orcamento_historico
@@ -546,6 +551,11 @@ class ServicoDeChat:
             # Pergunta de uma área só, sem Histórico desta Conversa: vai como o usuário escreveu, a mesma
             # busca medida como base no dev. Com continuação ou com mais de uma área, vai a Subpergunta.
             pergunta = mensagem if not varias_areas and not historico_proprio else sub.texto
+            # Issue #138: a Subpergunta, quando a reescrita escreveu a pergunta de outro jeito (por exemplo,
+            # com o nome do exercício em inglês), entra também, fundida por RRF com a frase da pessoa.
+            if (pergunta == mensagem and self.subpergunta_na_busca.get(sub.area)
+                    and normalize_text(sub.texto) != normalize_text(mensagem) and sub.texto not in extras):
+                extras.insert(0, sub.texto)
             historico_da_area = [m for m in historico if m.e_da_area(sub.area)]
             inicio_area = time.perf_counter()
             resposta = self.agentes[sub.area].responder(pergunta, top_k, extras, historico_da_area, fatos=fatos)
