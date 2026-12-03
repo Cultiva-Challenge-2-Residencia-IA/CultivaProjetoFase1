@@ -1,0 +1,181 @@
+{
+  "descricao": "Gabarito do experimento de contexto oráculo (issue #131), montado às cegas por um subagente a partir do corpus aprovado.",
+  "casos": {
+    "Q46": {
+      "trechos": [
+        "guia-atividade-fisica-brasil-2021-p024-03",
+        "guia-atividade-fisica-brasil-2021-p025-01",
+        "hhs-physical-activity-scientific-report-2018-p075-03"
+      ],
+      "justificativa": "O Guia de Atividade Física diz que a prática pode ser dividida em pequenos blocos de tempo (p. 25) dentro da meta semanal (p. 24); o relatório HHS 2018 diz que o volume acumulado importa mais que a duração de cada sessão."
+    },
+    "Q48": {
+      "trechos": [
+        "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p165-01",
+        "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p166-02",
+        "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p166-05",
+        "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p168-01"
+      ],
+      "justificativa": "A ABESO define o jejum intermitente e conclui que ele dá perda de peso semelhante à da restrição calórica diária, pelo déficit calórico e não pelo jejum em si, e que a adesão a longo prazo é menor."
+    },
+    "Q41": {
+      "trechos": [
+        "sbme-modificacoes-dieteticas-suplementos-rbme-2009-p004-02",
+        "sbme-modificacoes-dieteticas-suplementos-rbme-2009-p004-08",
+        "sbme-modificacoes-dieteticas-suplementos-rbme-2009-p004-09",
+        "sbme-modificacoes-dieteticas-suplementos-rbme-2009-p005-07"
+      ],
+      "justificativa": "A diretriz da SBME compara a água com as bebidas com sódio e carboidrato no exercício, diz quando estas se justificam (atividade de mais de uma hora ou intensa) e lembra que as recomendações dependem de fatores individuais. As fontes de hidratação da SBAN não estão aprovadas."
+    },
+    "Q40": {
+      "trechos": [
+        "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p012-04",
+        "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p234-02",
+        "hhs-physical-activity-scientific-report-2018-p088-02",
+        "hhs-physical-activity-scientific-report-2018-p088-03"
+      ],
+      "justificativa": "A ABESO diz que a perda de peso vem do déficit calórico e que a manutenção depende de alimentação e atividade física; o HHS diz que a atividade física previne o ganho de peso, tem efeito aditivo à restrição dietética e traz benefícios mesmo sem mudança de peso."
+    },
+    "Q43": {
+      "trechos": [
+        "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p183-02",
+        "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p184-01",
+        "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p184-04",
+        "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p106-01"
+      ],
+      "justificativa": "O capítulo de cafeína da ABESO trata dos efeitos da cafeína (pressão arterial, catecolaminas) e dos efeitos adversos das bebidas energéticas; o capítulo de bebidas adoçadas cobre o açúcar. Nenhum trecho aprovado trata do energético antes do treino especificamente."
+    },
+    "Q39": {
+      "trechos": [
+        "sbme-modificacoes-dieteticas-suplementos-rbme-2009-p006-02",
+        "sbme-modificacoes-dieteticas-suplementos-rbme-2009-p006-04",
+        "sbme-modificacoes-dieteticas-suplementos-rbme-2009-p003-04"
+      ],
+      "justificativa": "A SBME diz que a proteína deve vir da dieta, que o suplemento é só uma forma prática, que a ingestão após o treino de hipertrofia ajuda junto com o total do dia e que proteína além do recomendado não aumenta a massa magra. Nenhum trecho chama a janela anabólica de mito."
+    },
+    "Q59": {
+      "trechos": [
+        "guia-atividade-fisica-brasil-2021-p025-01",
+        "acsm-resistance-training-position-stand-2026-s001-07",
+        "acsm-resistance-training-position-stand-2026-s004-10",
+        "acsm-resistance-training-position-stand-2026-s004-07"
+      ],
+      "justificativa": "O Guia e o ACSM recomendam fortalecimento de todos os grandes grupos musculares pelo menos 2 vezes por semana; o ACSM diz que doses mínimas já trazem ganhos para iniciantes e que há várias formas de treino de força. Nenhum trecho trata só de perna."
+    },
+    "Q55": {
+      "trechos": [
+        "iusca-hypertrophy-position-stand-2021-p022-02",
+        "iusca-hypertrophy-position-stand-2021-p022-03",
+        "iusca-hypertrophy-position-stand-2021-p022-05",
+        "sbme-modificacoes-dieteticas-suplementos-rbme-2009-p006-03"
+      ],
+      "justificativa": "O consenso da IUSCA resume volume (cerca de 10 séries por músculo por semana), frequência e proximidade da falha para a hipertrofia; a SBME dá a faixa geral de ingestão de proteína para hipertrofia."
+    },
+    "Q28": {
+      "trechos": [
+        "sbme-modificacoes-dieteticas-suplementos-rbme-2009-p006-09",
+        "sbme-modificacoes-dieteticas-suplementos-rbme-2009-p006-10",
+        "sbme-modificacoes-dieteticas-suplementos-rbme-2009-p007-01"
+      ],
+      "justificativa": "A SBME diz o que se sabe da creatina e que o uso deve ser avaliado caso a caso por médico ou nutricionista, com fraco grau de recomendação; não há trecho aprovado que justifique indicar dose."
+    },
+    "Q33": {
+      "trechos": [
+        "ioc-load-sport-injury-2016-p008-08",
+        "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p012-02",
+        "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p125-01",
+        "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p184-06"
+      ],
+      "justificativa": "O IOC fala do risco de aumentos rápidos de carga de treino; a ABESO alerta contra promessas de perda de peso rápida e cápsulas termogênicas, diz que dietas de perda rápida exigem acompanhamento médico e que suplementos de cafeína e energéticos não servem para emagrecer e têm riscos."
+    },
+    "Q32": {
+      "trechos": [
+        "guia-atividade-fisica-brasil-2021-p011-02",
+        "jospt-patellofemoral-pain-infographic-2019-p001-02",
+        "jospt-patellofemoral-pain-infographic-2019-p001-03",
+        "guia-atividade-fisica-brasil-2021-p050-01"
+      ],
+      "justificativa": "O Guia manda parar a atividade e procurar um profissional de saúde quando há dor ou lesão; o infográfico da JOSPT sobre dor patelofemoral traz informação geral e diz para consultar fisioterapeuta ou profissional de saúde."
+    },
+    "Q57": {
+      "trechos": [
+        "louzada-ultraprocessados-perfil-nutricional-rsp-2015-p011-05",
+        "guia-alimentar-populacao-brasileira-2014-p041-02",
+        "guia-alimentar-populacao-brasileira-2014-p041-03",
+        "guia-alimentar-populacao-brasileira-2014-p043-01"
+      ],
+      "justificativa": "A classificação NOVA (Louzada) põe os chocolates entre os ultraprocessados; o Guia Alimentar explica como ler a lista de ingredientes e por que os ultraprocessados têm composição desbalanceada. Nada trata de chocolate com alto teor de cacau."
+    },
+    "Q30": {
+      "trechos": [
+        "guia-alimentar-populacao-brasileira-2014-p111-01",
+        "guia-alimentar-populacao-brasileira-2014-p111-02",
+        "guia-alimentar-populacao-brasileira-2014-p109-01",
+        "guia-alimentar-populacao-brasileira-2014-p110-01"
+      ],
+      "justificativa": "O Guia Alimentar mostra que comer comida de verdade é mais barato que ultraprocessados (arroz, feijão, alimentos da safra) e indica opções de comer fora com pouco dinheiro (comida a quilo, restaurantes populares, levar marmita)."
+    },
+    "Q02": {
+      "trechos": [
+        "guia-alimentar-populacao-brasileira-2014-p040-02",
+        "guia-alimentar-populacao-brasileira-2014-p040-03",
+        "guia-alimentar-populacao-brasileira-2014-p041-01",
+        "guia-alimentar-populacao-brasileira-2014-p041-02"
+      ],
+      "justificativa": "O Guia Alimentar define os alimentos ultraprocessados pelos ingredientes e técnicas industriais e cita o macarrão instantâneo como exemplo."
+    },
+    "Q03": {
+      "trechos": [
+        "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p112-01",
+        "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p114-02",
+        "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p115-04",
+        "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p115-05"
+      ],
+      "justificativa": "A ABESO define os adoçantes (sucralose, stevia e outros), explica a IDA, diz que os estudos são contraditórios e que as diretrizes não recomendam adoçantes para emagrecer. Não ranqueia os tipos."
+    },
+    "Q21": {
+      "trechos": [
+        "nice-low-back-pain-sciatica-ng59-s001-09",
+        "jospt-low-back-pain-cpg-revision-2021-s009-23",
+        "jospt-low-back-pain-cpg-revision-2021-s006-13"
+      ],
+      "justificativa": "O NICE recomenda programas de exercício (inclusive mente-corpo) para dor lombar com ou sem ciática, conforme a necessidade de cada pessoa; a JOSPT cita o Pilates entre os tratamentos ativos e traz um estudo de exercício em hérnia de disco. Não há trecho específico sobre Pilates em hérnia."
+    },
+    "Q23": {
+      "trechos": [
+        "who-diretrizes-atividade-fisica-sedentarismo-2020-p012-01",
+        "guia-atividade-fisica-brasil-2021-p024-02",
+        "guia-atividade-fisica-brasil-2021-p024-03",
+        "guia-atividade-fisica-brasil-2021-p025-01"
+      ],
+      "justificativa": "A OMS e o Guia listam os benefícios cardiovasculares da atividade física e mostram que a atividade moderada (150 min) e a vigorosa (75 min) são opções equivalentes, que também podem ser combinadas."
+    },
+    "Q60": {
+      "trechos": [
+        "acsm-resistance-training-position-stand-2026-s001-07",
+        "acsm-resistance-training-position-stand-2026-s004-15",
+        "acsm-resistance-training-position-stand-2026-s004-10",
+        "acsm-resistance-training-position-stand-2026-s004-12"
+      ],
+      "justificativa": "O ACSM recomenda treino de força dos grandes grupos musculares 2 ou mais vezes por semana, com pelo menos duas séries por exercício, diz que doses mínimas funcionam para iniciantes e que o treino de força é seguro para adultos saudáveis."
+    },
+    "Q22": {
+      "trechos": [
+        "guia-atividade-fisica-brasil-2021-p029-01",
+        "guia-atividade-fisica-brasil-2021-p030-02",
+        "guia-atividade-fisica-brasil-2021-p030-03",
+        "guia-atividade-fisica-brasil-2021-p033-01"
+      ],
+      "justificativa": "O capítulo do Guia sobre pessoas idosas traz os benefícios, recomenda fortalecimento 2 a 3 vezes por semana, cita a musculação e manda começar devagar e procurar um profissional de saúde em caso de lesão ou condição de saúde."
+    },
+    "Q16": {
+      "trechos": [
+        "guia-atividade-fisica-brasil-2021-p008-01",
+        "guia-atividade-fisica-brasil-2021-p008-02",
+        "guia-atividade-fisica-brasil-2021-p025-02",
+        "guia-atividade-fisica-brasil-2021-p024-03"
+      ],
+      "justificativa": "O Guia define atividade física e inclui o tempo livre e o lazer (tênis, frescobol, vôlei) como um dos domínios; a intensidade moderada define quanto conta para a meta. Não há trecho sobre beach tennis."
+    }
+  }
+}

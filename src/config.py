@@ -69,6 +69,10 @@ AUTH_VALIDADE_PADRAO_S = int(os.getenv("CULTIVA_AUTH_VALIDADE_S", "3600"))
 # Reescrita de consulta com o LLM local (issue #99): pergunta de continuação e área das mensagens sem
 # termo. Ligada por padrão.
 REESCRITA_LLM = os.getenv("CULTIVA_REESCRITA_LLM", "true").strip().lower() in {"1", "true", "sim", "yes"}
+# Intenção da mensagem na mesma chamada da reescrita (issue #129): com ela, o LLM decide a rota e as
+# regras ficam de reserva (sem LLM ou saída inválida) e de salvaguarda (termo das duas áreas aciona as
+# duas). Critérios em eval/intencao/criterios.md.
+INTENCAO_LLM = os.getenv("CULTIVA_INTENCAO", "true").strip().lower() in {"1", "true", "sim", "yes"}
 # Trecho hipotético (HyDE) e pergunta completa como consultas extras na busca. Desligado por padrão
 # pela regra registrada antes da medição: no dev, melhorou o MRR de Saúde Física (+0,161) e piorou o
 # de Nutrição (-0,069) (eval/multiagentes/resultados.md).
