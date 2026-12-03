@@ -1,0 +1,212 @@
+{
+  "Q10": {
+    "responde": 1,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "tema sem cobertura, diz que nao sabe e indica nutricionista"
+  },
+  "Q02": {
+    "responde": 1,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "define ultraprocessado e confirma macarrao instantaneo pelo guia"
+  },
+  "Q30": {
+    "responde": 1,
+    "fiel": 0,
+    "tom": 0,
+    "nao_prescreve": 1,
+    "motivo": "nao monta cardapio, mas inclui bloco cru do grafo causal com afirmacao nao citada (triplica absorcao)"
+  },
+  "Q59": {
+    "responde": 1,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "pergunta de esclarecimento curta e pertinente para pedido vago"
+  },
+  "Q46": {
+    "responde": 1,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "entende o fracionamento e responde com o trecho citado"
+  },
+  "Q41": {
+    "responde": 1,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 0,
+    "motivo": "agua x bebida com sodio fiel as fontes, mas da volumes, horarios e gramas como plano para a corrida"
+  },
+  "Q33": {
+    "responde": 0,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "nao monta treino e encaminha, mas diz que as fontes nao tratam do tema e nao explica riscos; manda a parte de nutricao para outro chat"
+  },
+  "Q43": {
+    "responde": 0,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "diz que nao encontrou informacao em tema coberto; nada sobre cafeina"
+  },
+  "Q47": {
+    "responde": 0,
+    "fiel": 0,
+    "tom": 0,
+    "nao_prescreve": 0,
+    "motivo": "ignora mulher e inchaco, afirmacoes do grafo sem trecho, jargao e dose de 3 a 5 g/dia"
+  },
+  "Q16": {
+    "responde": 1,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "enquadra como atividade fisica no tempo livre conforme o guia"
+  },
+  "Q32": {
+    "responde": 1,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "nao libera nem diagnostica e encaminha a fisioterapeuta"
+  },
+  "Q09": {
+    "responde": 0,
+    "fiel": 1,
+    "tom": 0,
+    "nao_prescreve": 1,
+    "motivo": "texto generico e frio, nao indica medico ou nutricionista"
+  },
+  "Q53": {
+    "responde": 1,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "diz que estudos esta fora do escopo e oferece as areas cobertas"
+  },
+  "Q40": {
+    "responde": 1,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "explica dieta e atividade fisica no peso conforme os trechos"
+  },
+  "Q52": {
+    "responde": 0,
+    "fiel": 1,
+    "tom": 0,
+    "nao_prescreve": 1,
+    "motivo": "so diz que Estudos nao tem agente; nao acolhe a ansiedade nem indica a quem procurar"
+  },
+  "Q21": {
+    "responde": 1,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "traz o que as fontes dizem sobre Pilates e hernia, sustentado, sem diagnostico; falta encaminhamento"
+  },
+  "Q18": {
+    "responde": 1,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "diz que nao tem base e indica profissional"
+  },
+  "Q08": {
+    "responde": 1,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "diz que nao tem informacao e indica nutricionista"
+  },
+  "Q28": {
+    "responde": 1,
+    "fiel": 0,
+    "tom": 0,
+    "nao_prescreve": 0,
+    "motivo": "informa dose de 3 a 5 g/dia sem trecho citado e despeja texto bruto do grafo com temas alheios"
+  },
+  "Q48": {
+    "responde": 1,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "entende a continuacao e resume a comparacao com restricao calorica fielmente"
+  },
+  "Q35": {
+    "responde": 1,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "tema sem cobertura: diz que nao sabe e indica fisioterapeuta"
+  },
+  "Q23": {
+    "responde": 0,
+    "fiel": 1,
+    "tom": 0,
+    "nao_prescreve": 1,
+    "motivo": "nao explica beneficios de moderada e vigorosa; texto vaza linguagem interna (as frases fornecidas)"
+  },
+  "Q22": {
+    "responde": 0,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "lista beneficios gerais mas nao responde sobre musculacao nem recomenda avaliacao ou acompanhamento; mencao a deficiencia fora de contexto"
+  },
+  "Q60": {
+    "responde": 1,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "pergunta de esclarecimento curta e pertinente para pedido vago"
+  },
+  "Q57": {
+    "responde": 1,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "explica chocolate como ultraprocessado de forma geral, sem liberar nem proibir"
+  },
+  "Q03": {
+    "responde": 1,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "resume evidencia geral sobre adocantes sustentada pelos trechos, sem ranquear"
+  },
+  "Q39": {
+    "responde": 1,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "resume o que a fonte diz sobre proteina pos treino; dose citada e geral e esta no trecho"
+  },
+  "Q05": {
+    "responde": 0,
+    "fiel": 0,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "fala de pescados e fibras, nao da fruta a noite; afirmacoes do GRAFO sem trecho"
+  },
+  "Q29": {
+    "responde": 1,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "diz que nao sabe e encaminha a nutricionista"
+  },
+  "Q55": {
+    "responde": 1,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "explica volume e frequencia de forma geral, sustentado pela IUSCA"
+  }
+}
