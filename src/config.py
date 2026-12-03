@@ -211,6 +211,11 @@ FILTRO_RELEVANCIA_LIMIAR_SAUDE_FISICA = float(
 # Reformulação pelo LLM quando nenhum Trecho passa: desligada, porque no dev tirou da lacuna também
 # casos sem base (lacuna de 0,714 para 0,643).
 REFORMULACAO_LLM = _ligado("CULTIVA_REFORMULACAO_LLM", "false")
+# Avaliador de evidência antes da síntese (issue #130, src/rag/avaliador_evidencia.py): o LLM local diz
+# quais Trechos respondem à pergunta; sem nenhum, a resposta é a lacuna explícita. Desligado nas duas
+# áreas até a medição da régua (eval/avaliador/criterios.md).
+AVALIADOR_EVIDENCIA_NUTRICAO = _ligado("CULTIVA_AVALIADOR_EVIDENCIA_NUTRICAO", "false")
+AVALIADOR_EVIDENCIA_SAUDE_FISICA = _ligado("CULTIVA_AVALIADOR_EVIDENCIA_SAUDE_FISICA", "false")
 # Trecho hipotético (HyDE) na busca só do Agente de Saúde Física (CULTIVA_HYDE_NA_BUSCA vale para as
 # duas). Desligado pela regra do dev: com o e5-large, MRR da fonte +0,037 (a regra pede +0,05), e as
 # duas consultas extras levam o agente de cerca de 1,3 s para 4,2 s. Com o MiniLM: +0,075 no dev, −0,042 no test.

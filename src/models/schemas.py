@@ -146,7 +146,8 @@ class ConsultantResponse(BaseModel):
     # JSON fora do esquema), "extrativa_apos_citacao_invalida" (a resposta do LLM
     # falhou na checagem e foi bloqueada) ou "llm_sem_base" (o LLM disse que os Trechos não
     # respondem, e a resposta virou o "não sei"), "lacuna_de_relevancia" (nenhum Trecho passou no
-    # filtro de relevância, issue #105, e a resposta é a lacuna explícita); None nas demais
+    # filtro de relevância, issue #105, e a resposta é a lacuna explícita), "lacuna_de_evidencia" (o
+    # avaliador de evidência, issue #130, disse que nenhum Trecho responde: a mesma lacuna); None nas demais
     # respostas fixas (risco, injeção, "não sei" do cosseno).
     fundamentacao_status: Optional[str] = None
     fundamentacao_problemas: List[str] = Field(default_factory=list)

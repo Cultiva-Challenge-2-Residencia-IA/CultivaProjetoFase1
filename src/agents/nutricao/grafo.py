@@ -4,11 +4,15 @@ Mesma sequência do consultor antes do LangGraph, sem os portões de risco e de 
 que ficam no grafo principal (`src/orquestrador/grafo.py`):
 
 guardrail de entrada → busca híbrida → TACO → grafo causal → "não sei" → filtro de relevância →
-síntese → guardrail de saída e montagem da resposta.
+avaliador de evidência → síntese → guardrail de saída e montagem da resposta.
 
 O filtro de relevância (issue #105, `src/rag/relevancia.py`) só roda quando o consultor tem
 `filtro_reranker`: tira da síntese os Trechos que não tratam da pergunta, reformula a busca uma vez
 com o LLM (`reformulacao_llm`) quando nenhum passa e, sem nenhum, responde com a lacuna explícita.
+
+O avaliador de evidência (issue #130, `src/rag/avaliador_evidencia.py`) só roda quando o consultor
+tem `avaliador_llm`: o LLM local diz quais dos Trechos restantes respondem à pergunta, só eles vão à
+síntese e, sem nenhum, a resposta é a lacuna explícita (status `lacuna_de_evidencia`).
 
 O mesmo subgrafo serve ao Agente de Saúde Física (`src/agents/fisica/`): ele lê do consultor o
 vocabulário do "não sei" (`termos_dominio`) e a mensagem fixa (`mensagem_nao_sei`). Quando o
@@ -38,6 +42,7 @@ from src.models.schemas import (
 )
 from src.guardrails.pii import mascarar_dados_pessoais
 from src.rag.abstencao import MENSAGEM_NAO_SEI, TERMOS_NUTRICAO, fora_do_dominio
+from src.rag.avaliador_evidencia import avaliar
 from src.rag.relevancia import julgar, mensagem_lacuna, reformular
 from src.retrieval.fusao import fundir_rrf
 from src.rag.verificador.citacoes import MARCADOR, eh_trecho
@@ -64,6 +69,7 @@ class EstadoNutricao(TypedDict, total=False):
     contexto_grafo: str
     similaridade: Optional[float]
     consultas_reformuladas: List[str]
+    avaliacao_evidencia: Optional[Dict[str, str]]  # chunk_id -> sim, em_parte ou nao (issue #130)
     sintese: Dict[str, Any]
     modelo: str
     fundamentacao: Dict[str, Any]
@@ -199,6 +205,36 @@ def construir_subgrafo(consultor: Any) -> CompiledStateGraph:
             )
         return atualizacao
 
+    def avaliador_evidencia(estado: EstadoNutricao) -> dict:
+        # Issue #130: só os Trechos que respondem à pergunta vão à síntese; falha do LLM deixa todos.
+        llm = getattr(consultor, "avaliador_llm", None)
+        if llm is None or not estado["recuperados"]:
+            return {}
+        # O que vai ao LLM leva os dados pessoais mascarados (RNF05), como na síntese.
+        pergunta = mascarar_dados_pessoais(estado["pergunta"])
+        with observacao("avaliador_evidencia", tipo="evaluator", input={"query": pergunta}) as obs:
+            avaliacao = avaliar(pergunta, estado["recuperados"], llm)
+            obs.update(output=None if avaliacao is None else {"notas": avaliacao.notas})
+            if avaliacao is not None:
+                obs.score_trace(name="lacuna_evidencia", value=1.0 if avaliacao.lacuna else 0.0, data_type="NUMERIC")
+        if avaliacao is None:
+            return {"avaliacao_evidencia": None}
+        atualizacao: Dict[str, Any] = {"recuperados": avaliacao.mantidos, "avaliacao_evidencia": avaliacao.notas}
+        if avaliacao.lacuna and not estado["registros_taco"] and not estado["caminhos_grafo"]:
+            avaliacao_legal = estado["avaliacao"]
+            atualizacao["resposta"] = consultor._resposta_fixa(
+                estado["pergunta"],
+                mensagem_lacuna(getattr(consultor, "area", "nutricao")),
+                guardrail_triggered=avaliacao_legal.is_restricted_by_law_8234,
+                intent_category="NO_EVIDENCE",
+                legal_compliance_notice=avaliacao_legal.legal_notice_required,
+                abstencao=True,
+                similaridade_maxima=estado["similaridade"],
+                retrieval_mode="ABSTENTION_FIXED_MESSAGE",
+                fundamentacao_status="lacuna_de_evidencia",
+            )
+        return atualizacao
+
     def sintese(estado: EstadoNutricao) -> dict:
         # Ollama local, Groq com liberação explícita ou síntese extrativa (ADR 0003).
         consulta = estado["pergunta_efetiva"]
@@ -253,6 +289,7 @@ def construir_subgrafo(consultor: Any) -> CompiledStateGraph:
         ("grafo_causal", grafo_causal),
         ("abstencao", abstencao),
         ("filtro_relevancia", filtro_relevancia),
+        ("avaliador_evidencia", avaliador_evidencia),
         ("sintese", sintese),
         ("resposta", resposta),
     ):
@@ -264,7 +301,10 @@ def construir_subgrafo(consultor: Any) -> CompiledStateGraph:
     grafo.add_edge("grafo_causal", "abstencao")
     grafo.add_conditional_edges("abstencao", lambda e: END if _respondido(e) else "filtro_relevancia",
                                 ["filtro_relevancia", END])
-    grafo.add_conditional_edges("filtro_relevancia", lambda e: END if _respondido(e) else "sintese", ["sintese", END])
+    grafo.add_conditional_edges("filtro_relevancia", lambda e: END if _respondido(e) else "avaliador_evidencia",
+                                ["avaliador_evidencia", END])
+    grafo.add_conditional_edges("avaliador_evidencia", lambda e: END if _respondido(e) else "sintese",
+                                ["sintese", END])
     grafo.add_conditional_edges("sintese", lambda e: END if _respondido(e) else "resposta", ["resposta", END])
     grafo.add_edge("resposta", END)
     return grafo.compile()

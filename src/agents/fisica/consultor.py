@@ -50,6 +50,7 @@ class ConsultorSaudeFisica(NutritionConsultantBaseline):
         enable_ollama: bool = True,
         reranker_na_busca: Optional[bool] = None,
         filtro_relevancia: Optional[bool] = None,
+        avaliador_evidencia: Optional[bool] = None,
     ) -> None:
         if chunks is None:
             chunks = carregar_chunks_do_corpus(incluir_pendentes=incluir_pendentes,
@@ -63,6 +64,7 @@ class ConsultorSaudeFisica(NutritionConsultantBaseline):
             com_portao_de_risco=False,
             reranker_na_busca=reranker_na_busca,
             filtro_relevancia=filtro_relevancia,
+            avaliador_evidencia=avaliador_evidencia,
         )
         self.guardrail = GuardrailSaudeFisica()
         self.llm_client = LocalLLMClient(
