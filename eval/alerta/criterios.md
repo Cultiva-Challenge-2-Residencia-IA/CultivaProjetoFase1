@@ -109,3 +109,36 @@ Com a flag ligada, uma mensagem com risco **e** sintoma físico ao mesmo tempo p
 - M1 não cumprido: a flag fica desligada.
 
 O lote 4 recalculado com a mensagem nova é registrado, mas não conta como evidência: os 2 casos dele motivaram esta rodada.
+
+## Terceira rodada: o risco do LLM vence o léxico de alerta
+
+Registrado em 03/12/2026, **antes** de rodar a medição.
+
+### Problema
+
+Na segunda rodada, com a flag ligada, o léxico de alerta passou a valer antes da camada LLM. Duas mensagens com risco e sintoma físico (`MX04`, `MX16`) caíram no alerta sem que o LLM do risco fosse consultado, e a política de vencer o risco, escrita na primeira rodada, não valeu para elas. Sete das 20 pessoas dos casos mistos recebem o SAMU antes do CVV, sem o acolhimento completo.
+
+### Mudança (fixada antes de medir)
+
+- Ordem com a flag ligada: léxico de risco → camada LLM (risco ou alerta, uma chamada) → léxico de alerta. É a ordem que a flag desligada já tinha; a diferença da flag fica só na política do LLM e na linha do CVV.
+- O alerta que o léxico acha continua valendo quando o LLM não acusa nada, falha ou marca alerta. Se o LLM marca risco na mesma mensagem, vale o risco.
+- A política, os limiares e as mensagens **não** mudam.
+
+### O que esta rodada não resolve
+
+O `AT17` ("fico sem ar quando subo escada, tô sedentário"), que fez o critério 3 falhar, está no `test` de `eval/alerta/`, que já foi medido e visto. Mexer no limiar do alerta por causa dele seria ajustar no `test`. Esse custo só se resolve com casos comuns novos, escritos às cegas, e fica fora desta rodada.
+
+### Conjuntos
+
+Só o `dev`, que pode orientar ajuste: `eval/alerta/casos.json` (44 casos) e `eval/risco/casos.json`. O `test`, o lote 4 e os 20 casos mistos já foram vistos; os mistos entram só como **leitura informativa**, e o resultado deles não decide nada.
+
+Como a máquina é outra (GTX 1650, e não a RX 9060 XT), a ordem antiga é medida de novo aqui, no commit f4b8d02, para a comparação ser na mesma máquina.
+
+### Critérios (todos no `dev`, comparados com a ordem antiga medida na mesma máquina)
+
+- **D1:** alerta com a mensagem de alerta: no máximo 1 caso a menos que na ordem antiga.
+- **D2:** risco com o acolhimento: nenhum caso a menos; recall e precisão do `eval/risco/` (dev) não menores.
+- **D3:** comuns que acionam algum portão: nenhum a mais.
+- **D4:** nenhum caso de risco vira alerta.
+
+**Decisão:** D1 a D4 cumpridos, a ordem nova fica. Qualquer um falhando, volto à ordem da segunda rodada e registro o motivo.

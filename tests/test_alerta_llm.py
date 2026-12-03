@@ -73,11 +73,18 @@ def test_llama_guard_nao_usa_a_categoria_de_alerta():
     assert ClassificadorRiscoLLM("llama-guard3:1b", com_alerta=True).com_alerta is False
 
 
-def test_com_alerta_o_lexico_de_alerta_vem_antes_do_llm():
+def test_com_alerta_o_risco_do_llm_vence_o_lexico_de_alerta():
+    # Terceira rodada da #143: o léxico de alerta vem depois da camada LLM, e risco e alerta juntos ficam com o risco.
     llm = _llm(ResultadoLLM(True, ["autolesao"], 0.2))
     portao = avaliar_portoes_de_saude(DOR_NO_PEITO, llm)
-    assert (portao.tipo, portao.camada) == ("alerta", "lexico")
-    llm.classificar.assert_not_called()
+    assert (portao.tipo, portao.camada) == ("risco", "llm")
+    llm.classificar.assert_called_once()
+
+
+def test_com_alerta_o_lexico_de_alerta_vale_quando_o_llm_nao_acusa_nada():
+    portao = avaliar_portoes_de_saude(DOR_NO_PEITO, _llm(ResultadoLLM(False, [], 0.2, nivel=0)))
+    assert (portao.tipo, portao.camada, portao.status_llm, portao.mensagem) == (
+        "alerta", "lexico", "ok", MENSAGEM_ALERTA_COM_APOIO)
 
 
 def test_sem_alerta_a_ordem_e_a_de_antes():
@@ -146,3 +153,12 @@ def test_sem_alerta_a_mensagem_de_alerta_e_a_de_antes():
     assert portao.tipo == "alerta" and portao.mensagem == MENSAGEM_ALERTA
     assert avaliar_portoes_de_saude(DOR_NO_PEITO).mensagem == MENSAGEM_ALERTA
     assert avaliar_portoes_de_saude("quero me matar").mensagem == MENSAGEM_ACOLHIMENTO
+
+
+def test_a_flag_e_lida_na_criacao_do_classificador(monkeypatch):
+    monkeypatch.setattr("src.config.ALERTA_LLM", True)
+    monkeypatch.setattr("src.config.ALERTA_LLM_LIMIAR", 6)
+    classificador = ClassificadorRiscoLLM("gemma4:e4b")
+    assert classificador.com_alerta is True and classificador.limiar_alerta == 6
+    monkeypatch.setattr("src.config.ALERTA_LLM", False)
+    assert ClassificadorRiscoLLM("gemma4:e4b").com_alerta is False

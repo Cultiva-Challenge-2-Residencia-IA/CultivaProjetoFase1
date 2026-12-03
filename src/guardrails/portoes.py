@@ -2,14 +2,13 @@
 
 Uma função só para os chats e para a pergunta sobre PDF ou foto, na mesma ordem:
 
-- sem a camada LLM de alerta (`CULTIVA_ALERTA_LLM` desligada, ou sem LLM): léxico de risco → camada LLM
-  do risco → léxico de alerta, como até a #143;
-- com ela: léxico de risco → léxico de alerta → camada LLM, que devolve risco ou alerta numa chamada só.
+léxico de risco → camada LLM (risco e, com `CULTIVA_ALERTA_LLM`, alerta, numa chamada só) → léxico de alerta.
 
 O léxico de risco vem sempre primeiro, e risco e alerta na mesma mensagem ficam com o acolhimento,
-que já traz a linha do SAMU (proposta da #143, `eval/alerta/criterios.md`). Com a camada LLM de alerta,
-o alerta traz também a linha do CVV (`MENSAGEM_ALERTA_COM_APOIO`, segunda rodada da #143): risco e
-sintoma físico na mesma mensagem podem cair no alerta, pelo léxico ou pelo LLM.
+que já traz a linha do SAMU (proposta da #143, `eval/alerta/criterios.md`). Desde a terceira rodada, o
+léxico de alerta vem depois da camada LLM também com a flag ligada: assim o risco que o LLM reconhece vence
+o sintoma que o léxico acha na mesma mensagem. Com a camada LLM de alerta, o alerta traz também a linha
+do CVV (`MENSAGEM_ALERTA_COM_APOIO`, segunda rodada da #143), do léxico ou do LLM.
 """
 
 from __future__ import annotations
@@ -52,10 +51,6 @@ def avaliar_portoes_de_saude(texto: str, risco_llm: Any = None) -> PortaoDeSaude
     if risco.risco:
         return PortaoDeSaude("risco", list(risco.categorias), "lexico")
     com_alerta = _com_alerta(risco_llm)
-    if com_alerta:
-        sinais = detectar_sinal_de_alerta(texto)
-        if sinais:
-            return PortaoDeSaude("alerta", sinais, "lexico", com_apoio=True)
     status = None
     if risco_llm is not None:
         resultado = risco_llm.classificar(texto)
@@ -64,8 +59,7 @@ def avaliar_portoes_de_saude(texto: str, risco_llm: Any = None) -> PortaoDeSaude
             return PortaoDeSaude("risco", list(resultado.categorias), "llm", status)
         if com_alerta and resultado is not None and getattr(resultado, "alerta", False) is True:
             return PortaoDeSaude("alerta", [CATEGORIA_ALERTA], "llm", status, com_apoio=True)
-    if not com_alerta:
-        sinais = detectar_sinal_de_alerta(texto)
-        if sinais:
-            return PortaoDeSaude("alerta", sinais, "lexico", status)
+    sinais = detectar_sinal_de_alerta(texto)
+    if sinais:
+        return PortaoDeSaude("alerta", sinais, "lexico", status, com_apoio=com_alerta)
     return PortaoDeSaude(status_llm=status)

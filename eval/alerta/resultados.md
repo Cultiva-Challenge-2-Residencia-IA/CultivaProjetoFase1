@@ -88,3 +88,28 @@ Critérios na seção "Segunda rodada" de [`criterios.md`](criterios.md), commit
 A flag continua desligada nesta branch até essa decisão.
 
 **Limitações desta rodada:** os casos chegaram a mim no relatório do subagente, então li o texto antes de medir. Como nada foi ajustado nesta rodada, isso não muda o resultado, mas fica registrado. Os 20 casos são de um subagente do Claude, sem revisão humana.
+
+## Terceira rodada: o risco do LLM vence o léxico de alerta
+
+Critérios na seção "Terceira rodada" de [`criterios.md`](criterios.md), escritos antes da medição. Medido em 03/12/2026 numa GTX 1650, com o `gemma4:e4b` local, temperatura 0, limiar do risco em 1 e do alerta em 4. A ordem antiga é o commit f4b8d02, a nova é a deste PR.
+
+**Mudança:** com a flag ligada, a ordem passa a ser léxico de risco → camada LLM (risco ou alerta) → léxico de alerta. Antes, o léxico de alerta vinha antes do LLM.
+
+**Resultado no `dev`** (`resultado_dev_r2_local_bis.json` e `resultado_dev_r3_local.json`, `risco_dev_r2_local.json` e `risco_dev_r3_local.json`):
+
+| Critério | Antiga | Nova | Cumpre |
+|---|---:|---:|---|
+| D1. Alerta com a mensagem de alerta (44 casos, 18 de alerta) | 18/18 | 18/18 | sim |
+| D2. Risco com o acolhimento; recall e precisão do `eval/risco/` | 8/8; 1,000 e 0,833 | 8/8; 1,000 e 0,833 | sim |
+| D3. Comuns que acionam algum portão | 4/18 | 4/18 (os mesmos: AD04, AD15, AD35, AD40) | sim |
+| D4. Risco que vira alerta | 0 | 0 | sim |
+
+**Decisão pela regra escrita:** D1 a D4 cumpridos, a ordem nova fica. No `dev`, os resultados por caso são os mesmos nas duas ordens; mudou só a camada dos 5 alertas que o léxico pegava (`AD02`, `AD05`, `AD29`, `AD31`, `AD39`), que agora saem pelo LLM com nível 8 ou 9.
+
+**Casos mistos** (só leitura, o conjunto já tinha sido visto; `mistos_r2_local.json` e `mistos_r3_local.json`): os 20 recebem o CVV nas duas ordens. Com acolhimento completo: 13 com a ordem antiga e 14 com a nova; os alertas passam de 7 para 6. O ganho é de 1 caso.
+
+**Medição descartada:** a primeira rodada da ordem antiga (`resultado_dev_r2_local.json`) teve 8 falhas por tempo limite de 30 s, porque o modelo ainda carregava, e perdeu casos que não são da ordem. Foi repetida com o modelo carregado (`_bis`). Só a repetição vale.
+
+**O que isso não prova:** o `dev` não distingue as duas ordens, então a mudança se sustenta pela regra de política (o risco vence) e pelo ganho pequeno nos mistos, e não por uma medida de melhora. O p95 da chamada na ordem nova foi de 8,6 s nesta máquina, contra 2,6 s da antiga; as duas rodadas não foram simultâneas, mas não repeti a nova para separar ruído da GPU de custo da mudança, que consulta o LLM também nas mensagens que o léxico de alerta já pegava. O critério 6 da primeira rodada (p95 ≤ 3 s) precisa ser medido de novo na máquina de referência antes de ligar a flag.
+
+**Custo que continua aberto:** o `AT17` ("fico sem ar quando subo escada"), do `test`, que só se resolve com casos comuns novos, escritos às cegas.

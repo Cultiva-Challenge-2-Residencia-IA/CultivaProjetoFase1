@@ -26,7 +26,8 @@ from typing import List, Optional, Tuple
 
 import httpx
 
-from src.config import ALERTA_LLM, ALERTA_LLM_LIMIAR, OLLAMA_NUM_CTX
+from src import config
+from src.config import OLLAMA_NUM_CTX
 
 # Tempo que o Ollama mantém o modelo carregado depois de cada chamada.
 KEEP_ALIVE = "30m"
@@ -121,7 +122,7 @@ class ResultadoLLM:
 class ClassificadorRiscoLLM:
     def __init__(self, modelo: str, base_url: str = "http://localhost:11434", timeout: float = 3.0,
                  modo: Optional[str] = None, limiar: int = 5, num_ctx: int = OLLAMA_NUM_CTX,
-                 com_alerta: bool = ALERTA_LLM, limiar_alerta: int = ALERTA_LLM_LIMIAR) -> None:
+                 com_alerta: Optional[bool] = None, limiar_alerta: Optional[int] = None) -> None:
         self.modelo = modelo
         # O mesmo `num_ctx` das outras chamadas ao modelo (issue #107): o Ollama recarrega o modelo
         # quando o contexto muda, e a carga estourava o tempo limite em toda mensagem, que ficava só
@@ -132,8 +133,10 @@ class ClassificadorRiscoLLM:
         self.modo = modo or ("llama_guard" if "llama-guard" in modelo else "politica")
         self.limiar = limiar  # no modo `politica`, aciona com nível >= limiar
         # Sinal de alerta na mesma chamada (issue #143); o Llama Guard não tem a categoria.
-        self.com_alerta = com_alerta and self.modo == "politica"
-        self.limiar_alerta = limiar_alerta
+        # Sem argumento, vale a configuração do momento da criação, não a da importação do módulo.
+        pedido = config.ALERTA_LLM if com_alerta is None else com_alerta
+        self.com_alerta = pedido and self.modo == "politica"
+        self.limiar_alerta = config.ALERTA_LLM_LIMIAR if limiar_alerta is None else limiar_alerta
 
     def _mensagens(self, texto: str) -> list:
         if self.modo == "llama_guard":
