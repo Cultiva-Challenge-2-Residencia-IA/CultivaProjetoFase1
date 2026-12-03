@@ -226,6 +226,10 @@ HYDE_NA_BUSCA_SAUDE_FISICA = _ligado("CULTIVA_HYDE_NA_BUSCA_SAUDE_FISICA", "fals
 # fonte +0,011 (a regra pede +0,05), com a busca de cerca de 1,3 s para 2,8 s.
 SUBPERGUNTA_NA_BUSCA_NUTRICAO = _ligado("CULTIVA_SUBPERGUNTA_NA_BUSCA_NUTRICAO", "false")
 SUBPERGUNTA_NA_BUSCA_SAUDE_FISICA = _ligado("CULTIVA_SUBPERGUNTA_NA_BUSCA_SAUDE_FISICA", "false")
+# Glossário de academia na consulta do Agente de Saúde Física (issue #138, camada 1;
+# src/retrieval/glossario_academia.py): acrescenta os termos das fontes em inglês à pergunta. Valor
+# padrão decidido pela medição (eval/relevancia/criterios.md, seção 7).
+GLOSSARIO_ACADEMIA = _ligado("CULTIVA_GLOSSARIO_ACADEMIA", "false")
 
 # Observabilidade (proposta técnica, ainda não documentada na Documentacao-Cultiva; ADR 0003).
 # Desligada por padrão: só envia traces ao Langfuse com CULTIVA_LANGFUSE=true e as chaves

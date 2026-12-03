@@ -19,10 +19,11 @@ from src.agent.consultant_baseline import NutritionConsultantBaseline
 from src.agent.llm_client import LocalLLMClient
 from src.agents.fisica.guardrail import GuardrailSaudeFisica
 from src.agents.fisica.prompt import ROTULO_PERGUNTA_SAUDE_FISICA, SYSTEM_PROMPT_SAUDE_FISICA
-from src.config import CORPUS_RAG_DIR_SAUDE_FISICA, INCLUDE_PENDING_SOURCES
+from src.config import CORPUS_RAG_DIR_SAUDE_FISICA, GLOSSARIO_ACADEMIA, INCLUDE_PENDING_SOURCES
 from src.models.schemas import DocumentChunk
 from src.orquestrador.roteamento import TERMOS_DE_ROTA_SAUDE_FISICA
 from src.rag.corpus_loader import carregar_chunks_do_corpus
+from src.retrieval.glossario_academia import expandir_consulta_academia
 
 MENSAGEM_NAO_SEI_SAUDE_FISICA = (
     "Não encontrei nas fontes aprovadas do CULTIVA informação para responder a essa pergunta. Eu só "
@@ -50,6 +51,7 @@ class ConsultorSaudeFisica(NutritionConsultantBaseline):
         enable_ollama: bool = True,
         reranker_na_busca: Optional[bool] = None,
         filtro_relevancia: Optional[bool] = None,
+        glossario_academia: Optional[bool] = None,
     ) -> None:
         if chunks is None:
             chunks = carregar_chunks_do_corpus(incluir_pendentes=incluir_pendentes,
@@ -64,6 +66,10 @@ class ConsultorSaudeFisica(NutritionConsultantBaseline):
             reranker_na_busca=reranker_na_busca,
             filtro_relevancia=filtro_relevancia,
         )
+        # Issue #138: os nomes de academia em português ganham os termos das fontes, em inglês, só na
+        # consulta da busca (CULTIVA_GLOSSARIO_ACADEMIA).
+        if GLOSSARIO_ACADEMIA if glossario_academia is None else glossario_academia:
+            self.retriever.expansao_consulta = expandir_consulta_academia
         self.guardrail = GuardrailSaudeFisica()
         self.llm_client = LocalLLMClient(
             enable_ollama=enable_ollama,
