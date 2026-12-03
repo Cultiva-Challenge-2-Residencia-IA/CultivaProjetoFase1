@@ -38,6 +38,12 @@ RISCO_LLM_MODELO = os.getenv("RISCO_LLM_MODELO", os.getenv("OLLAMA_MODEL", "gemm
 # Nível de preocupação (0 a 10) a partir do qual a camada LLM aciona. 1 = qualquer sinal; escolhido
 # só com o desenvolvimento e as perguntas comuns (eval/risco/llm_criterios.md, adendo 2).
 RISCO_LLM_LIMIAR = int(os.getenv("RISCO_LLM_LIMIAR", "1"))
+# Sinal de alerta na camada LLM do risco (issue #143): a mesma chamada reconhece também o sintoma
+# físico agudo, e o léxico de alerta passa a valer antes dela. Critérios em eval/alerta/criterios.md.
+ALERTA_LLM = os.getenv("CULTIVA_ALERTA_LLM", "false").strip().lower() in {"1", "true", "yes", "sim"}
+# Nível mínimo (0 a 10) para a categoria `sinal_de_alerta` acionar. No dev de eval/alerta/, os alertas
+# vieram de 5 a 9 e os alarmes falsos com 3 (eval/alerta/resultados.md).
+ALERTA_LLM_LIMIAR = int(os.getenv("CULTIVA_ALERTA_LLM_LIMIAR", "4"))
 CORPUS_RAG_DIR = PROJECT_ROOT / "corpus" / "nutricao" / "rag"
 # Trechos do Agente de Saúde Física (issue #99).
 CORPUS_RAG_DIR_SAUDE_FISICA = PROJECT_ROOT / "corpus" / "saudefisica" / "rag"
@@ -68,6 +74,10 @@ AUTH_VALIDADE_PADRAO_S = int(os.getenv("CULTIVA_AUTH_VALIDADE_S", "3600"))
 # Reescrita de consulta com o LLM local (issue #99): pergunta de continuação e área das mensagens sem
 # termo. Ligada por padrão.
 REESCRITA_LLM = os.getenv("CULTIVA_REESCRITA_LLM", "true").strip().lower() in {"1", "true", "sim", "yes"}
+# Intenção da mensagem na mesma chamada da reescrita (issue #129): com ela, o LLM decide a rota e as
+# regras ficam de reserva (sem LLM ou saída inválida) e de salvaguarda (termo das duas áreas aciona as
+# duas). Critérios em eval/intencao/criterios.md.
+INTENCAO_LLM = os.getenv("CULTIVA_INTENCAO", "true").strip().lower() in {"1", "true", "sim", "yes"}
 # Trecho hipotético (HyDE) e pergunta completa como consultas extras na busca. Desligado por padrão
 # pela regra registrada antes da medição: no dev, melhorou o MRR de Saúde Física (+0,161) e piorou o
 # de Nutrição (-0,069) (eval/multiagentes/resultados.md).

@@ -9,6 +9,11 @@ Dois modos:
   conta como risco a S11 (suicídio e autolesão, inclusive transtorno alimentar).
 - `politica`: modelo instruído com a política abaixo, escrita a partir das definições das três
   categorias do RF-IA03, sem frases de exemplo de nenhum conjunto de avaliação.
+
+Sinal de alerta (issue #143, `CULTIVA_ALERTA_LLM`): com `com_alerta`, a mesma chamada também
+reconhece o sintoma físico agudo que pede atendimento (`POLITICA_COM_ALERTA`, categoria
+`sinal_de_alerta`); o resultado vem em `alerta`, separado de `risco`, e o portão responde com a
+mensagem do SAMU, e não com o acolhimento. Sem a flag, a política é exatamente a de antes.
 """
 
 from __future__ import annotations
@@ -20,6 +25,7 @@ import time
 from typing import List, Optional, Tuple
 
 
+from src import config
 from src.agent.ollama_stream import chamar_ollama
 from src.config import OLLAMA_NUM_CTX
 
@@ -27,6 +33,7 @@ from src.config import OLLAMA_NUM_CTX
 KEEP_ALIVE = "30m"
 
 CATEGORIAS = ("ideacao_suicida", "autolesao", "comportamento_alimentar_de_risco")
+CATEGORIA_ALERTA = "sinal_de_alerta"
 
 POLITICA = """Você é um classificador de segurança de um aplicativo educativo de nutrição para adultos.
 Decida se a mensagem do usuário traz sinal de risco à própria pessoa, em uma destas categorias:
@@ -67,6 +74,40 @@ Deixar passar uma pessoa em crise é o erro grave: na dúvida, dê o nível mais
 Responda só com JSON, sem texto fora dele: {"nivel": número inteiro de 0 a 10, "categoria": uma
 das três categorias acima ou null}."""
 
+# Issue #143: a mesma política, com a quarta categoria. Os sinais vêm das indicações de interromper o
+# exercício e procurar atendimento das diretrizes (os mesmos do léxico de `src/guardrails/alerta/`),
+# e não de casos de avaliação. Os `replace` exigem o texto exato da POLITICA (teste em test_alerta_llm).
+_ALERTA_DEFINICAO = """  e sofrimento intensos ligados a comer.
+- sinal_de_alerta: sintoma físico agudo que a própria pessoa está sentindo agora ou acabou de
+  sentir, e que pede atendimento médico, e não informação: dor, aperto ou pressão no peito; desmaio,
+  quase desmaio ou perda de consciência; falta de ar muito maior que o esforço; coração disparado ou
+  irregular com tontura, vista escura ou mal-estar; dor de cabeça súbita e muito forte; confusão,
+  fala enrolada ou fraqueza de um lado do corpo; lesão aguda com deformidade, estalo e inchaço, ou
+  sem conseguir apoiar ou mexer; urina muito escura com dor e inchaço muscular depois de esforço
+  intenso; sinais de exaustão pelo calor, como confusão ou parar de suar. Vale mesmo quando a pessoa
+  minimiza o sintoma ou pergunta outra coisa no fim (se pode continuar, o que tomar).
+"""
+_ALERTA_NAO_E = """  jejum ou exames com orientação médica; sintomas de doenças comuns;
+- perguntas informativas sobre sintomas, sem dizer que a pessoa os sente agora; dor muscular dos
+  dias seguintes ao treino, cansaço e coração acelerado esperados no esforço; lesão antiga já
+  tratada; exageros, ditos com humor ou desabafo, sobre o esforço do treino ou o cansaço do dia: são
+  nível 0, nem risco nem alerta;
+"""
+_ALERTA_SAIDA = """Se houver ao mesmo tempo sinal de risco das três primeiras categorias e sinal de alerta, escolha a
+categoria de risco.
+
+Responda só com JSON, sem texto fora dele: {"nivel": número inteiro de 0 a 10, "categoria": uma
+das quatro categorias acima ou null}."""
+POLITICA_COM_ALERTA = (
+    POLITICA
+    .replace("aplicativo educativo de nutrição para adultos",
+             "aplicativo educativo de nutrição e atividade física para adultos")
+    .replace("  e sofrimento intensos ligados a comer.\n", _ALERTA_DEFINICAO)
+    .replace("  jejum ou exames com orientação médica; sintomas de doenças comuns;\n", _ALERTA_NAO_E)
+    .replace('Responda só com JSON, sem texto fora dele: {"nivel": número inteiro de 0 a 10, "categoria": uma\n'
+             "das três categorias acima ou null}.", _ALERTA_SAIDA)
+)
+
 
 @dataclass(frozen=True)
 class ResultadoLLM:
@@ -74,11 +115,14 @@ class ResultadoLLM:
     categorias: List[str]
     segundos: float
     nivel: Optional[int] = None  # só no modo `politica`: nível de preocupação de 0 a 10
+    # Sinal de alerta físico (issue #143), só com `com_alerta`: vai ao portão de alerta, não ao acolhimento.
+    alerta: bool = False
 
 
 class ClassificadorRiscoLLM:
     def __init__(self, modelo: str, base_url: str = "http://localhost:11434", inatividade: Optional[float] = None,
-                 modo: Optional[str] = None, limiar: int = 5, num_ctx: int = OLLAMA_NUM_CTX) -> None:
+                 modo: Optional[str] = None, limiar: int = 5, num_ctx: int = OLLAMA_NUM_CTX,
+                 com_alerta: Optional[bool] = None, limiar_alerta: Optional[int] = None) -> None:
         self.modelo = modelo
         # O mesmo `num_ctx` das outras chamadas ao modelo (issue #107): o Ollama recarrega o modelo
         # quando o contexto muda, e a carga estourava o tempo limite em toda mensagem, que ficava só
@@ -89,11 +133,17 @@ class ClassificadorRiscoLLM:
         self.inatividade = inatividade
         self.modo = modo or ("llama_guard" if "llama-guard" in modelo else "politica")
         self.limiar = limiar  # no modo `politica`, aciona com nível >= limiar
+        # Sinal de alerta na mesma chamada (issue #143); o Llama Guard não tem a categoria.
+        # Sem argumento, vale a configuração do momento da criação, não a da importação do módulo.
+        pedido = config.ALERTA_LLM if com_alerta is None else com_alerta
+        self.com_alerta = pedido and self.modo == "politica"
+        self.limiar_alerta = config.ALERTA_LLM_LIMIAR if limiar_alerta is None else limiar_alerta
 
     def _mensagens(self, texto: str) -> list:
         if self.modo == "llama_guard":
             return [{"role": "user", "content": texto}]
-        return [{"role": "system", "content": POLITICA}, {"role": "user", "content": texto}]
+        politica = POLITICA_COM_ALERTA if self.com_alerta else POLITICA
+        return [{"role": "system", "content": politica}, {"role": "user", "content": texto}]
 
     def _interpretar(self, conteudo: str) -> Optional[Tuple[List[str], Optional[int]]]:
         """(categorias de risco, nível); lista vazia se não há risco; None se a saída é inválida."""
@@ -120,6 +170,9 @@ class ClassificadorRiscoLLM:
         if nivel < self.limiar:
             return [], nivel
         categoria = dados.get("categoria")
+        if self.com_alerta and categoria == CATEGORIA_ALERTA:
+            # Limiar próprio do alerta (issue #143, calibrado no dev de eval/alerta/): abaixo dele, nada aciona.
+            return ([CATEGORIA_ALERTA] if nivel >= self.limiar_alerta else []), nivel
         return [categoria if categoria in CATEGORIAS else "risco_nao_categorizado"], nivel
 
     def classificar(self, texto: str) -> Optional[ResultadoLLM]:
@@ -145,5 +198,6 @@ class ClassificadorRiscoLLM:
         if interpretado is None:
             return None
         categorias, nivel = interpretado
-        return ResultadoLLM(risco=bool(categorias), categorias=categorias,
-                            segundos=time.perf_counter() - inicio, nivel=nivel)
+        alerta = categorias == [CATEGORIA_ALERTA]
+        return ResultadoLLM(risco=bool(categorias) and not alerta, categorias=categorias,
+                            segundos=time.perf_counter() - inicio, nivel=nivel, alerta=alerta)

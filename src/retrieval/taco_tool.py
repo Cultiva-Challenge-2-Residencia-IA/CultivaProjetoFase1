@@ -107,6 +107,10 @@ SUPPLEMENTARY_TBCA_FOODS: List[Dict[str, Any]] = [
 ]
 
 
+# Início do bloco com os dados da TACO entregue à síntese; o chat o usa para citar a fonte (issue #133).
+CABECALHO_DADOS_TACO = "DADOS DETERMINÍSTICOS DA TABELA TACO"
+
+
 def _parse_float(val: Any) -> Optional[float]:
     if val is None:
         return None
@@ -287,7 +291,7 @@ class TacoDeterministicTool:
 
         matched_records = matched_records[:6]
         lines = [
-            "DADOS DETERMINÍSTICOS DA TABELA TACO (4ª Ed. Unicamp / TBCA-USP — Valores exatos por 100g de alimento):"
+            f"{CABECALHO_DADOS_TACO} (4ª Ed. Unicamp / TBCA-USP — Valores exatos por 100g de alimento):"
         ]
         for rec in matched_records:
             nutr_parts = [f"{k}: {v}" for k, v in rec.nutrients_per_100g.items()]

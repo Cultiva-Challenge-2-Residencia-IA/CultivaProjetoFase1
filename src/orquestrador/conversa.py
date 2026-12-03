@@ -95,6 +95,8 @@ def tipo_social(mensagem: str) -> Optional[str]:
     texto = " ".join(texto.split())
     if not texto or len(texto.split()) > _MAX_PALAVRAS or rotear_por_regras(mensagem).areas:
         return None
+    if TERMOS_DE_ESTUDOS.search(texto):
+        return None  # "me ajuda a estudar pra prova" é pedido de Estudos, não conversa (issue #129, dev)
     for tipo, padrao in _REGRAS:
         if re.match(rf"^({padrao})\b", texto):
             return tipo
