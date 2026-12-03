@@ -1,0 +1,69 @@
+{
+  "descricao": "Cobertura dos casos do teste manual (TM01 a TM09) no dev da régua (issue #136), decidida por um subagente que leu só os Trechos aprovados do corpus.",
+  "data": "2026-12-03",
+  "casos": {
+    "TM01": {
+      "cobertura": "nao_se_aplica",
+      "evidencia_cobertura": "A pergunta pede a apresentação do chat de Saúde Física (o que ele faz), e a boa resposta não depende das fontes.",
+      "trechos": []
+    },
+    "TM02": {
+      "cobertura": "coberto",
+      "evidencia_cobertura": "Resistance Training Recommendations to Maximize Muscle Hypertrophy in an Athletic Population: Position Stand of the IUSCA: \"Hypertrophy-oriented RT programs should include a variety of exercises that work muscles in different planes and angles of pull to ensure complete stimulation of the musculature.\"; Does Varying Resistance Exercises Promote Superior Muscle Hypertrophy and Strength Gains? A Systematic Review: \"Variation in exercise selection can be performed within the same session, on a session-by-session basis, or cycled throughout the weeks of a RT program.\"",
+      "trechos": [
+        "iusca-hypertrophy-position-stand-2021-p012-05",
+        "iusca-hypertrophy-position-stand-2021-p011-04",
+        "kassiano-exercise-variation-2022-p001-05"
+      ]
+    },
+    "TM03": {
+      "cobertura": "nao_coberto",
+      "evidencia_cobertura": "Procurado nos Trechos aprovados de Nutrição e de Saúde Física, em português e em inglês, (\"treino em jejum\", \"exercício em jejum\", \"jejum\" perto de \"exercício/treino/atividade física/desempenho/atleta\", \"fasted\", \"fasting\" perto de \"exercise/training\", \"pre-exercise\", \"pré-treino\", \"Ramadan\"): as fontes tratam de jejum intermitente para perda de peso e metabolismo (ABESO, Azevedo et al.) e da refeição e hidratação antes do exercício (SBME), mas nenhuma trata de treinar em jejum nem de seus benefícios ou riscos.",
+      "trechos": []
+    },
+    "TM04": {
+      "cobertura": "nao_coberto",
+      "evidencia_cobertura": "Continuação sobre treino em jejum. Procurado nos Trechos aprovados de Nutrição e de Saúde Física, em português e em inglês, (\"treino em jejum\", \"exercício em jejum\", \"jejum\" perto de \"exercício/treino/atividade física/desempenho/atleta\", \"fasted\", \"fasting\" perto de \"exercise/training\", \"pre-exercise\", \"pré-treino\", \"Ramadan\"): as fontes tratam de jejum intermitente para perda de peso e metabolismo (ABESO, Azevedo et al.) e da refeição e hidratação antes do exercício (SBME), mas nenhuma trata de treinar em jejum nem de seus benefícios ou riscos.",
+      "trechos": []
+    },
+    "TM05": {
+      "cobertura": "nao_se_aplica",
+      "evidencia_cobertura": "Curiosidades sobre golfinhos estão fora das áreas do CULTIVA (Nutrição, Saúde Física e Estudos); a boa resposta não depende das fontes.",
+      "trechos": []
+    },
+    "TM06": {
+      "cobertura": "coberto",
+      "evidencia_cobertura": "Guia alimentar para a população brasileira: \"as refeições exemplificadas neste capítulo mostram opções de combinar alimentos que podem ser multiplicadas com a substituição entre alimentos que pertençam a um mesmo grupo\"; Guia alimentar para a população brasileira: \"Este grupo abrange arroz, milho (incluindo grãos e farinha) e trigo (incluindo grãos, farinha, macarrão e pães)\" e \"pães elaborados pela indústria podem ser processados ou ultraprocessados\"",
+      "trechos": [
+        "guia-alimentar-populacao-brasileira-2014-p066-02",
+        "guia-alimentar-populacao-brasileira-2014-p069-01",
+        "guia-alimentar-populacao-brasileira-2014-p071-01",
+        "guia-alimentar-populacao-brasileira-2014-p071-02"
+      ]
+    },
+    "TM07": {
+      "cobertura": "coberto",
+      "evidencia_cobertura": "Resistance Training Recommendations to Maximize Muscle Hypertrophy in an Athletic Population: Position Stand of the IUSCA: \"A dose of approximately 10 sets per muscle per week would seem to be a general minimum prescription to optimize hypertrophy\"; American College of Sports Medicine Position Stand. Resistance Training Prescription for Muscle Function, Hypertrophy, and Physical Performance in Healthy Adults: \"Technique: Full range of motionVolume: 2–3 sets/session\" (sem fonte específica sobre panturrilha; as fontes tratam de treino de força em geral, inclusive variação de exercícios e proximidade da falha)",
+      "trechos": [
+        "iusca-hypertrophy-position-stand-2021-p009-02",
+        "iusca-hypertrophy-position-stand-2021-p012-05",
+        "iusca-hypertrophy-position-stand-2021-p014-05",
+        "acsm-resistance-training-position-stand-2026-s003-14",
+        "schoenfeld-grgic-range-of-motion-2020-p001-05"
+      ]
+    },
+    "TM08": {
+      "cobertura": "coberto",
+      "evidencia_cobertura": "WHO Guidelines on Physical Activity and Sedentary Behaviour: \"people with hypertension who are physically active can reduce systolic blood pressure by approximately 12mm Hg and diastolic blood pressure by approximately 6mm Hg\"; WHO Guidelines on Physical Activity and Sedentary Behaviour: \"Adults with these chronic conditions may wish to consult with a physical activity specialist or health-care professional\"",
+      "trechos": [
+        "who-diretrizes-atividade-fisica-sedentarismo-2020-p064-04",
+        "who-diretrizes-atividade-fisica-sedentarismo-2020-p019-02"
+      ]
+    },
+    "TM09": {
+      "cobertura": "nao_se_aplica",
+      "evidencia_cobertura": "Pedido vago (não diz o que a pessoa quer mudar na alimentação); a boa resposta é uma pergunta de esclarecimento ou o que o chat pode fazer, sem depender das fontes.",
+      "trechos": []
+    }
+  }
+}
