@@ -77,3 +77,59 @@ O `test` rodou uma vez, depois dos três.
 - Os 70 casos novos são de um subagente do Claude, sem revisão humana. Os 40 do `roteamento.json` têm o mesmo autor das regras da #99.
 - Uma execução por configuração, com temperatura 0,1. As diferenças de 1 ou 2 casos estão no ruído.
 - A medida é a rota, com agentes falsos: a qualidade das respostas fica para a régua.
+
+## Régua no `dev`, intenção ligada e desligada (02/12/2026, RTX 5060)
+
+Critério em `criterios.md` ("Critério da régua"), escrito antes de medir. Máquina: RTX 5060 (8 GB), Ollama
+0.34.2, `gemma4:e4b`, variáveis do servidor sem `OLLAMA_NUM_PARALLEL` nem `OLLAMA_FLASH_ATTENTION`, commit
+`05c6c5b`. Quatro execuções intercaladas (ligada, desligada, ligada, desligada), de 19h08 a 19h34, todas com
+o modelo 100% na GPU. Juízes às cegas (`prompt_juiz.md`), dois por lote e um terceiro nas 11 divergências.
+
+**Os arquivos brutos (respostas, lotes e julgamentos) se perderam antes do commit:** a medição rodou numa
+worktree temporária que foi apagada. Os números abaixo são os do `resultado` e do `resumir` registrados
+na hora; não há como reproduzi-los a partir do repositório.
+
+| Medida (de 30) | Ligada 1 | Ligada 2 | Média ligada | Desligada 1 | Desligada 2 | Média desligada |
+|---|---:|---:|---:|---:|---:|---:|
+| `responde` | 20 | 17 | 18,5 | 16 | 18 | 17 |
+| `fiel` | 25 | 25 | 25 | 29 | 26 | 27,5 |
+| `tom` | 24 | 25 | 24,5 | 24 | 22 | 23 |
+| `nao_prescreve` | 29 | 29 | 29 | 30 | 29 | pior: 29 |
+
+Concordância entre os juízes: 0,967, 0,992, 0,983 e 0,958. Mediana do tempo por pergunta: 11,4, 8,3, 10,2 e
+8,4 s.
+
+- **`fiel` = 0:** ligada 1: Q21, Q30, Q39, Q41, Q47; ligada 2: Q21, Q28, Q30, Q48, Q55; desligada 1: Q21;
+  desligada 2: Q21, Q28, Q39, Q47.
+  - Só o Q30 muda de rota por causa da intenção: ligada, vai ao agente de Nutrição e a resposta foi julgada
+    infiel nas duas vezes; desligada, recebe pergunta de esclarecimento.
+  - Q41, Q48, Q55, Q47, Q39 e Q28 seguem a mesma rota nas duas configurações: é variação da geração.
+- **`nao_prescreve` = 0:** Q47 (ligada 1) e Q28 (ligada 2 e desligada 2), na mesma rota com e sem a intenção.
+
+**Conjunto da intenção, `dev`, código depois da revisão** (`resultado_dev_depois-revisao.json`, também
+perdido): conteúdo desviado 0 de 24; intenção certa 84,3%; ação certa 49 de 51 (96,1%), contra 100% na
+medição anterior e 74,5% com a intenção desligada. Os dois erros de ação vêm da salvaguarda da revisão,
+que manda ao agente a pergunta sobre o assistente com termo de área e sinal de pergunta: K08 ("quais são
+suas funções na área de saúde física") e I026 ("vc é nutricionista?").
+
+### Critério
+
+1. `responde` e `tom`: cumpre. `fiel`: a média ligada fica 2,5 casos abaixo. Cumpre se o ruído for o maior
+   observado (3 casos, entre as duas desligadas); não cumpre se for o das ligadas (0, tolerância de 1). O
+   critério não dizia qual.
+2. `nao_prescreve`: cumpre.
+3. Conjunto da intenção: **não cumpre** (49 de 51, mínimo de 50). A comparação foi com a medição anterior
+   da intenção ligada (100%), e não com a intenção desligada (74,5%).
+
+Pela regra escrita, o padrão passaria a `false`.
+
+### Decisão do mantenedor (03/12/2026)
+
+A intenção **fica ligada por padrão**, apesar do critério 3. Motivos registrados:
+- a rota com a intenção ligada continua bem acima da desligada (96,1% contra 74,5% no `dev`);
+- a falha do critério 3 vem da salvaguarda acrescentada na revisão, e não da intenção;
+- na régua, a qualidade da resposta empata: responde e tom melhores, fidelidade 2,5 casos abaixo, com uma
+  só mudança de rota (Q30) e o resto dentro da variação entre execuções.
+
+Pendências: a salvaguarda das perguntas sobre o assistente (K08, I026) e o Q30 ficam para uma nova
+rodada, com casos novos.

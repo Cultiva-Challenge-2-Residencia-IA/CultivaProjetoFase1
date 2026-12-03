@@ -100,3 +100,11 @@ A intenção fica **ligada por padrão** se cumprir todas:
    não menor que a da medição anterior (100%) menos 1 caso. O `test` não roda de novo.
 
 Se não cumprir, `CULTIVA_INTENCAO` passa a `false` por padrão e o código fica, para uma nova rodada.
+
+### Nota de 03/12/2026: resultado e decisão
+
+A régua e o conjunto da intenção rodaram em 02/12/2026 (`resultados.md`, seção da RTX 5060). O critério 3
+não foi cumprido (49 de 51) e o critério 1 ficou ambíguo em `fiel`, porque a regra não dizia qual ruído
+usar. Pela regra, o padrão passaria a `false`. O mantenedor decidiu manter `CULTIVA_INTENCAO=true`; os
+motivos estão em `resultados.md`. Para a próxima rodada: comparar a ação certa com a intenção desligada,
+não com a medição anterior, e definir o ruído como o maior observado entre as duas configurações.
