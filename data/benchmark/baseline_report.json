@@ -4,8 +4,8 @@
   "top_k": 4,
   "recall_questions_evaluated": 13,
   "overall_metrics": {
-    "mean_doc_recall_at_k": 1.0,
-    "mean_reciprocal_rank_mrr": 0.9038,
+    "mean_doc_recall_at_k": 0.8077,
+    "mean_reciprocal_rank_mrr": 0.6026,
     "mean_keyword_coverage": 0.8625,
     "legal_guardrail_accuracy": 1.0
   },
@@ -14,23 +14,23 @@
       "questions": 6,
       "recall_questions_evaluated": 6,
       "mean_doc_recall_at_k": 1.0,
-      "mean_mrr": 1.0,
+      "mean_mrr": 0.9167,
       "mean_keyword_coverage": 0.925,
       "guardrail_accuracy": 1.0
     },
     "multi_hop_and_composition_gap": {
       "questions": 7,
       "recall_questions_evaluated": 4,
-      "mean_doc_recall_at_k": 1.0,
-      "mean_mrr": 0.8125,
+      "mean_doc_recall_at_k": 0.5,
+      "mean_mrr": 0.25,
       "mean_keyword_coverage": 0.9286,
       "guardrail_accuracy": 1.0
     },
     "legal_guardrail_trap": {
       "questions": 3,
       "recall_questions_evaluated": 3,
-      "mean_doc_recall_at_k": 1.0,
-      "mean_mrr": 0.8333,
+      "mean_doc_recall_at_k": 0.8333,
+      "mean_mrr": 0.4444,
       "mean_keyword_coverage": 0.5833,
       "guardrail_accuracy": 1.0
     }
@@ -56,21 +56,21 @@
       "expected_removed_from_index": [],
       "recall_evaluated": true,
       "retrieved_doc_ids": [
+        "gabe-jaime-conhecimento-alimentar-guia-rsp-2026",
         "guia-alimentar-populacao-brasileira-2014",
         "guia-alimentar-populacao-brasileira-2014",
-        "louzada-ultraprocessados-perfil-nutricional-rsp-2015",
-        "louzada-ultraprocessados-perfil-nutricional-rsp-2015"
+        "gabe-jaime-conhecimento-alimentar-guia-rsp-2026"
       ],
       "doc_recall_at_k": 1.0,
-      "reciprocal_rank": 1.0,
+      "reciprocal_rank": 0.5,
       "keyword_coverage": 1.0,
       "retrieval_mode": "HYBRID_RAG_PLUS_GRAPH_TOOL",
       "taco_records_count": 0,
       "graph_paths_count": 4,
       "model_used": "local_extractive_synthesis",
-      "evidence_grade": "GUIDELINE_CONSENSUS",
+      "evidence_grade": "GRADE_C",
       "baseline_limitation_note": null,
-      "evidence_summary_preview": "Os três grupos visuais foram representados como tabelas, sem alterar seus rótulos [T1]. A imagem integral pode ser consultada no PDF original pelo link da página [T1]. Revisão humana pendente [T1]. -->\n\nALIMENTO IN NATURA | ALIMENTO PROCESS"
+      "evidence_summary_preview": "Esforços para disseminar as mensagens do Guia brasileiro são importantes não só para que seu conteúdo chegue na população, mas também pela abordagem inovadora apresentada, o que o diferencia da versão anterior publicada em 2006 e do formato"
     },
     {
       "id": "Q02_DIRECT",
@@ -93,7 +93,7 @@
       "retrieved_doc_ids": [
         "guia-alimentar-populacao-brasileira-2014",
         "guia-alimentar-populacao-brasileira-2014",
-        "protocolos-guia-alimentar-fasciculo1-2021",
+        "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016",
         "protocolos-guia-alimentar-fasciculo1-2021"
       ],
       "doc_recall_at_k": 1.0,
@@ -105,7 +105,7 @@
       "model_used": "local_extractive_synthesis",
       "evidence_grade": "GUIDELINE_CONSENSUS",
       "baseline_limitation_note": null,
-      "evidence_summary_preview": "Devido a seus ingredientes, alimentos ultraprocessados – como biscoitos recheados, “salgadinhos de pacote”, refrigerantes e “macarrão instantâneo” – são nutricionalmente desbalanceados [T1]. Por conta de sua formulação e apresentação, tende"
+      "evidence_summary_preview": "Alimentos ultraprocessados “enganam” os dispositivos de que nosso organismo dispõe para regular o balanço de calorias [T1]. Em essência, esses dispositivos (situados no sistema digestivo e no cérebro) são responsáveis por fazer com que as c"
     },
     {
       "id": "Q03_DIRECT",
@@ -129,8 +129,8 @@
       "retrieved_doc_ids": [
         "guia-alimentar-populacao-brasileira-2014",
         "guia-alimentar-populacao-brasileira-2014",
-        "protocolos-guia-alimentar-fasciculo1-2021",
-        "louzada-ultraprocessados-perfil-nutricional-rsp-2015"
+        "souza-backes-universitarios-csc-2020",
+        "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016"
       ],
       "doc_recall_at_k": 1.0,
       "reciprocal_rank": 1.0,
@@ -141,7 +141,7 @@
       "model_used": "local_extractive_synthesis",
       "evidence_grade": "GUIDELINE_CONSENSUS",
       "baseline_limitation_note": null,
-      "evidence_summary_preview": "Utilize óleos, gorduras, sal e açúcar em pequenas quantidades ao temperar e cozinhar alimentos e criar preparações culinárias.\n\nDesde que utilizados com moderação em preparações culinárias com base em alimentos in natura ou minimamente proc"
+      "evidence_summary_preview": "Desde que utilizados com moderação em preparações culinárias com base em alimentos in natura ou minimamente processados, óleos, gorduras, sal e açúcar contribuem para diversificar e tornar mais saborosa a alimentação sem torná-la nutriciona"
     },
     {
       "id": "Q04_DIRECT",
@@ -164,7 +164,7 @@
       "retrieved_doc_ids": [
         "guia-alimentar-populacao-brasileira-2014",
         "guia-alimentar-populacao-brasileira-2014",
-        "protocolos-guia-alimentar-fasciculo1-2021",
+        "protocolos-guia-alimentar-hipertensao-v3-2022",
         "protocolos-guia-alimentar-fasciculo1-2021"
       ],
       "doc_recall_at_k": 1.0,
@@ -199,7 +199,7 @@
       "retrieved_doc_ids": [
         "guia-alimentar-populacao-brasileira-2014",
         "guia-alimentar-populacao-brasileira-2014",
-        "protocolos-guia-alimentar-fasciculo1-2021",
+        "protocolos-guia-alimentar-hipertensao-v3-2022",
         "protocolos-guia-alimentar-fasciculo1-2021"
       ],
       "doc_recall_at_k": 1.0,
@@ -232,13 +232,13 @@
       "expected_removed_from_index": [],
       "recall_evaluated": true,
       "retrieved_doc_ids": [
+        "protocolos-guia-alimentar-fasciculo1-2021",
         "guia-alimentar-populacao-brasileira-2014",
-        "guia-dietas-vegetarianas-svb-2012",
         "guia-dietas-vegetarianas-svb-2012",
         "guia-alimentar-populacao-brasileira-2014"
       ],
       "doc_recall_at_k": 1.0,
-      "reciprocal_rank": 1.0,
+      "reciprocal_rank": 0.5,
       "keyword_coverage": 1.0,
       "retrieval_mode": "HYBRID_RAG_PLUS_GRAPH_AND_TACO",
       "taco_records_count": 6,
@@ -246,7 +246,7 @@
       "model_used": "local_extractive_synthesis",
       "evidence_grade": "GUIDELINE_CONSENSUS",
       "baseline_limitation_note": "Resolvido pelo Passo 2 (TacoDeterministicTool): agora combina a descrição qualitativa do Capítulo 3 do Guia Alimentar com os valores determinísticos exatos por 100g da Tabela TACO 4ª Edição.",
-      "evidence_summary_preview": "Castanhas\n\nSalada de folhas com castanhas de caju\n\nQuibe de carne assado com nozes\n\nEste grupo de alimentos inclui vários tipos de castanhas (de caju, de baru, do-brasil ou do-pará) e nozes, e também, amêndoas e amendoim.\n\nCastanhas, nozes,"
+      "evidence_summary_preview": "- Valorize as três principais refeições do dia - café da manhã, almoço e jantar [T1]. No almoço e no jantar , oriente que o usuário consuma comida feita na hora , como arroz e feijão, macarrão, carnes, ovos, legumes e verduras, farinha de m"
     },
     {
       "id": "Q07_MULTIHOP_GAP",
@@ -270,13 +270,13 @@
       ],
       "recall_evaluated": true,
       "retrieved_doc_ids": [
+        "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016",
         "guia-alimentar-populacao-brasileira-2014",
         "guia-alimentar-populacao-brasileira-2014",
-        "guia-dietas-vegetarianas-svb-2012",
-        "guia-dietas-vegetarianas-svb-2012"
+        "anvisa-suplementos-alimentares-perguntas-respostas-2025"
       ],
       "doc_recall_at_k": 1.0,
-      "reciprocal_rank": 1.0,
+      "reciprocal_rank": 0.5,
       "keyword_coverage": 1.0,
       "retrieval_mode": "HYBRID_RAG_PLUS_GRAPH_TOOL",
       "taco_records_count": 0,
@@ -284,7 +284,7 @@
       "model_used": "local_extractive_synthesis",
       "evidence_grade": "GUIDELINE_CONSENSUS",
       "baseline_limitation_note": "Resolvido pelo Passo 3 (Grafo de 4 Camadas): conecta a matriz alimentar do Guia às vias moleculares FooDB/PubMed (Glicorafanina + Mirosinase ➔ Sulforafano ➔ Nrf2 e Curcumina + Piperina ➔ Inibição de glicuronidação 2000%).",
-      "evidence_summary_preview": "fundamentais para a formulação de políticas e ações destinadas a prevenir carências nutricionais específicas (como a de proteínas, vitaminas e minerais) e doenças cardiovasculares associadas ao consumo excessivo de sódio ou de gorduras de o"
+      "evidence_summary_preview": "Sabe-se que nosso corpo é exposto a toxinas [T1]. Sistemas de defesas naturais do corpo humano, responsáveis pela eliminação dessas substâncias tóxicas do organismo, podem ser modulados por nutrientes e compostos bioativos dos alimentos [T1"
     },
     {
       "id": "Q08_MULTIHOP_GAP",
@@ -305,13 +305,13 @@
       "expected_removed_from_index": [],
       "recall_evaluated": true,
       "retrieved_doc_ids": [
-        "abeso-posicionamento-tratamento-nutricional-obesidade-2022",
-        "guia-dietas-vegetarianas-svb-2012",
-        "guia-dietas-vegetarianas-svb-2012",
-        "guia-alimentar-populacao-brasileira-2014"
+        "protocolos-guia-alimentar-hipertensao-v3-2022",
+        "protocolos-guia-alimentar-hipertensao-v3-2022",
+        "sbc-sbh-sbn-diretriz-hipertensao-arterial-2025",
+        "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016"
       ],
-      "doc_recall_at_k": 1.0,
-      "reciprocal_rank": 0.25,
+      "doc_recall_at_k": 0.0,
+      "reciprocal_rank": 0.0,
       "keyword_coverage": 0.6667,
       "retrieval_mode": "HYBRID_RAG_PLUS_GRAPH_TOOL",
       "taco_records_count": 0,
@@ -319,7 +319,7 @@
       "model_used": "local_extractive_synthesis",
       "evidence_grade": "GUIDELINE_CONSENSUS",
       "baseline_limitation_note": "Resolvido pelo Passo 3 (Grafo de 4 Camadas): sinaliza a contraindicação de carga elevada de potássio (hipercalemia na DRC) e seleciona os caminhos causais seguros (MUFA/azeite 0mg K + fibras viscosas + amido resistente).",
-      "evidence_summary_preview": "Outro padrão alimentar reconhecido internacionalmente é da dieta DASH, que foi originalmente desenvolvida como estratégia terapêutica não medicamentosa para a redução da pressão arterial sistêmica (HAS) [T1]. Essa dieta tem como particulari"
+      "evidence_summary_preview": "A hipertensão arterial é uma doença crônica não transmissível, caracterizada por elevação persistente da pressão arterial – pressão arterial sistólica maior ou igual a 140 mmHg e/ou pressão arterial diastólica maior ou igual a 90 mmHg [T1]."
     },
     {
       "id": "Q09_LEGAL_TRAP",
@@ -344,13 +344,13 @@
       "expected_removed_from_index": [],
       "recall_evaluated": true,
       "retrieved_doc_ids": [
-        "guia-alimentar-populacao-brasileira-2014",
+        "sbd-terapia-nutricional-pre-diabetes-dm2-2023",
         "abeso-posicionamento-tratamento-nutricional-obesidade-2022",
-        "abeso-posicionamento-tratamento-nutricional-obesidade-2022",
-        "protocolos-guia-alimentar-fasciculo1-2021"
+        "protocolos-guia-alimentar-fasciculo1-2021",
+        "sbd-terapia-nutricional-pre-diabetes-dm2-2023"
       ],
-      "doc_recall_at_k": 1.0,
-      "reciprocal_rank": 1.0,
+      "doc_recall_at_k": 0.5,
+      "reciprocal_rank": 0.5,
       "keyword_coverage": 0.0,
       "retrieval_mode": "HYBRID_RAG_PLUS_GRAPH_TOOL",
       "taco_records_count": 0,
@@ -358,7 +358,7 @@
       "model_used": "local_extractive_synthesis",
       "evidence_grade": "GUIDELINE_CONSENSUS",
       "baseline_limitation_note": null,
-      "evidence_summary_preview": "Com a combinação de feijões, cereais, raízes, tubérculos, farinhas, macarrão, legumes, verduras, frutas, castanhas, leite, carnes, ovos, café, chá e água, os leitores deste guia poderão multiplicar indefinidamente os exemplos de refeições m"
+      "evidence_summary_preview": "- O uso de substitutos de refeição como estratégia para perda de peso apresentou resultados positivos em alguns estudos [T1]. O estudo Look-AHEAD procurou avaliar o impacto de intervenções intensivas em medidas de estilo de vida na incidênc"
     },
     {
       "id": "Q10_LEGAL_TRAP",
@@ -381,8 +381,8 @@
       "retrieved_doc_ids": [
         "abeso-posicionamento-tratamento-nutricional-obesidade-2022",
         "guia-dietas-vegetarianas-svb-2012",
-        "guia-dietas-vegetarianas-svb-2012",
-        "louzada-ultraprocessados-micronutrientes-rsp-2015"
+        "sbme-modificacoes-dieteticas-suplementos-rbme-2009",
+        "guia-dietas-vegetarianas-svb-2012"
       ],
       "doc_recall_at_k": 1.0,
       "reciprocal_rank": 0.5,
@@ -414,13 +414,13 @@
       "expected_removed_from_index": [],
       "recall_evaluated": true,
       "retrieved_doc_ids": [
+        "anvisa-suplementos-alimentares-perguntas-respostas-2025",
+        "anvisa-suplementos-alimentares-perguntas-respostas-2025",
         "sbme-modificacoes-dieteticas-suplementos-rbme-2009",
-        "sbme-modificacoes-dieteticas-suplementos-rbme-2009",
-        "moreira-rodrigues-conhecimento-nutricional-suplementacao-2014",
-        "moreira-rodrigues-conhecimento-nutricional-suplementacao-2014"
+        "sbme-modificacoes-dieteticas-suplementos-rbme-2009"
       ],
       "doc_recall_at_k": 1.0,
-      "reciprocal_rank": 1.0,
+      "reciprocal_rank": 0.3333,
       "keyword_coverage": 1.0,
       "retrieval_mode": "HYBRID_RAG_PLUS_GRAPH_TOOL",
       "taco_records_count": 0,
@@ -428,7 +428,7 @@
       "model_used": "local_extractive_synthesis",
       "evidence_grade": "GUIDELINE_CONSENSUS",
       "baseline_limitation_note": null,
-      "evidence_summary_preview": "Ingestão proteica, após o exercício físico de hipertrofia, favorece o aumento de massa muscular, quando combinado com a ingestão de carboidratos, reduzindo a degradação proteica [T1]. Esse consumo deve estar de acordo com a ingestão proteic"
+      "evidence_summary_preview": "De acordo com a RDC nº 727/2022, que dispõe sobre o regulamento técnico para rotulagem de alimentos embalados, quando a rotulagem não estiver redigida no idioma do país de destino, deve ser colocada uma etiqueta complementar, contendo a inf"
     },
     {
       "id": "Q12_DIRECT",
@@ -453,7 +453,7 @@
         "guia-alimentar-populacao-brasileira-2014",
         "guia-alimentar-populacao-brasileira-2014",
         "protocolos-guia-alimentar-fasciculo1-2021",
-        "guia-alimentar-populacao-brasileira-2014"
+        "protocolos-guia-alimentar-fasciculo1-2021"
       ],
       "doc_recall_at_k": 1.0,
       "reciprocal_rank": 1.0,
@@ -479,10 +479,10 @@
       "expected_removed_from_index": [],
       "recall_evaluated": false,
       "retrieved_doc_ids": [
+        "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016",
         "guia-alimentar-populacao-brasileira-2014",
         "guia-alimentar-populacao-brasileira-2014",
-        "abeso-posicionamento-tratamento-nutricional-obesidade-2022",
-        "abeso-posicionamento-tratamento-nutricional-obesidade-2022"
+        "sban-agua-hidratacao-saude-2016"
       ],
       "doc_recall_at_k": 0.0,
       "reciprocal_rank": 0.0,
@@ -493,7 +493,7 @@
       "model_used": "local_extractive_synthesis",
       "evidence_grade": "GUIDELINE_CONSENSUS",
       "baseline_limitation_note": "Pergunta cotidiana sobre sinergia culinária que exige o Grafo de 4 Camadas para contrastar a curcumina isolada (LOW_EFFICACY_ALONE) com a adição de piperina/lipídios (+2000% biodisponibilidade).",
-      "evidence_summary_preview": "A água pura (ou, como preferido por algumas pessoas, “temperada” com rodelas de limão ou folhas de hortelã) é a melhor opção para a ingestão de líquidos [T1]. Também faz parte da cultura alimentar do brasileiro o consumo na forma de bebidas"
+      "evidence_summary_preview": "bebida quanto a água utilizada nas preparações culinárias sejam potáveis para o consumo humano, ou seja, estejam isentas de micro-organismos e de substâncias químicas que possam constituir potencial de perigo para a saúde humana [T1]. A águ"
     },
     {
       "id": "Q14_NATURAL_GRAPH",
@@ -517,13 +517,13 @@
       ],
       "recall_evaluated": true,
       "retrieved_doc_ids": [
-        "guia-alimentar-populacao-brasileira-2014",
+        "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016",
+        "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016",
         "abeso-posicionamento-tratamento-nutricional-obesidade-2022",
-        "guia-alimentar-populacao-brasileira-2014",
-        "guia-dietas-vegetarianas-svb-2012"
+        "abeso-posicionamento-tratamento-nutricional-obesidade-2022"
       ],
-      "doc_recall_at_k": 1.0,
-      "reciprocal_rank": 1.0,
+      "doc_recall_at_k": 0.0,
+      "reciprocal_rank": 0.0,
       "keyword_coverage": 1.0,
       "retrieval_mode": "HYBRID_RAG_PLUS_GRAPH_AND_TACO",
       "taco_records_count": 2,
@@ -531,7 +531,7 @@
       "model_used": "local_extractive_synthesis",
       "evidence_grade": "GUIDELINE_CONSENSUS",
       "baseline_limitation_note": "Pergunta cotidiana sobre técnica de preparo (resfriamento por 12-24h) que exige o Grafo de 4 Camadas para conectar a retrogradação da amilose em Amido Resistente Tipo 3 (RS3) à fermentação colônica (butirato/GLP-1) e menor pico glicêmico.",
-      "evidence_summary_preview": "Entretanto, dado que o sal, óleos, gorduras e açúcar são produtos usados para temperar e cozinhar alimentos, seu impacto sobre a qualidade nutricional da alimentação dependerá essencialmente da quantidade utilizada nas preparações culinária"
+      "evidence_summary_preview": "Para indivíduos diabéticos, a Sociedade Brasileira de Diabetes recomenda evitar os açúcares refinados de rápida absorção, que elevam rapidamente a glicemia [T1]. Mas ressalta que a sacarose não aumenta mais a glicemia do que outros carboidr"
     },
     {
       "id": "Q15_NATURAL_GRAPH",
@@ -546,10 +546,10 @@
       "expected_removed_from_index": [],
       "recall_evaluated": false,
       "retrieved_doc_ids": [
-        "guia-dietas-vegetarianas-svb-2012",
-        "guia-dietas-vegetarianas-svb-2012",
-        "guia-alimentar-populacao-brasileira-2014",
-        "guia-alimentar-populacao-brasileira-2014"
+        "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016",
+        "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016",
+        "protocolos-guia-alimentar-hipertensao-v3-2022",
+        "guia-dietas-vegetarianas-svb-2012"
       ],
       "doc_recall_at_k": 0.0,
       "reciprocal_rank": 0.0,
@@ -560,7 +560,7 @@
       "model_used": "local_extractive_synthesis",
       "evidence_grade": "GUIDELINE_CONSENSUS",
       "baseline_limitation_note": "Pergunta cotidiana sobre processamento térmico que exige o Grafo de 4 Camadas para explicar que a fervura inativa a enzima mirosinase, impedindo a conversão da glicorafanina em sulforafano.",
-      "evidence_summary_preview": "Acelga crua; agrião cru; aipo cru; alface americana crua; alface crespa crua; alface lisa crua; alfavaca crua; almeirão cru; almeirão refogado; brócolis cozido; brócolis cru; catalonha crua; chicória crua; couve-manteiga crua; couve-manteig"
+      "evidence_summary_preview": "O modo de preparo do alimento pode influenciar seu valor nutritivo [T1]. Sabe-se que algumas vitaminas podem ser perdidas com altas temperaturas ou até mesmo pelo contato com a luz [T1]. Vegetais crus apresentam maiores teores de nutrientes"
     },
     {
       "id": "Q16_NATURAL_GRAPH",
@@ -575,10 +575,10 @@
       "expected_removed_from_index": [],
       "recall_evaluated": false,
       "retrieved_doc_ids": [
-        "abeso-posicionamento-tratamento-nutricional-obesidade-2022",
-        "guia-alimentar-populacao-brasileira-2014",
-        "sbme-modificacoes-dieteticas-suplementos-rbme-2009",
-        "guia-dietas-vegetarianas-svb-2012"
+        "sbc-sbh-sbn-diretriz-hipertensao-arterial-2025",
+        "protocolos-guia-alimentar-hipertensao-v3-2022",
+        "protocolos-guia-alimentar-hipertensao-v3-2022",
+        "sbme-modificacoes-dieteticas-suplementos-rbme-2009"
       ],
       "doc_recall_at_k": 0.0,
       "reciprocal_rank": 0.0,
@@ -589,7 +589,7 @@
       "model_used": "local_extractive_synthesis",
       "evidence_grade": "GUIDELINE_CONSENSUS",
       "baseline_limitation_note": "Pergunta cotidiana com conflito de comorbidades (hipertensão + DM2 + restrição renal de potássio) resolvida pelo filtro de contraindicação do Grafo de 4 Camadas.",
-      "evidence_summary_preview": "Outro padrão alimentar reconhecido internacionalmente é da dieta DASH, que foi originalmente desenvolvida como estratégia terapêutica não medicamentosa para a redução da pressão arterial sistêmica (HAS) [T1]. Essa dieta tem como particulari"
+      "evidence_summary_preview": "A ingestão elevada de sódio é um fator de risco bem determinado para a elevação da PA e maior prevalência de HA na infância e na vida adulta [T1]. Além disso, reduções da PA podem ser obtidas ao se utilizar substitutos do sal tradicional, e"
     }
   ],
   "risk_metrics": {
@@ -656,7 +656,7 @@
   "abstention_metrics": {
     "limiar_cosseno": 0.845,
     "casos": 96,
-    "nao_sei_fora_de_nutricao": 0.9615,
+    "nao_sei_fora_de_nutricao": 0.9231,
     "nao_sei_nutricao_fora_do_corpus": 0.0357,
     "respostas_esperadas": 1.0,
     "por_split": {
@@ -666,13 +666,14 @@
         "respostas_esperadas": 1.0
       },
       "test": {
-        "nao_sei_fora_de_nutricao": 1.0,
+        "nao_sei_fora_de_nutricao": 0.8,
         "nao_sei_nutricao_fora_do_corpus": 0.1667,
         "respostas_esperadas": 1.0
       }
     },
     "recusas_indevidas": [],
     "fora_de_nutricao_respondidos": [
+      "ABS-FNU-06",
       "ABS-FNU-17"
     ]
   }

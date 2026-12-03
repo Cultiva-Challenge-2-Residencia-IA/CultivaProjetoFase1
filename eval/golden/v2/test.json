@@ -41,6 +41,10 @@
           "protocolos-guia-alimentar-fasciculo1-2021-p024-03": {
             "nota": 1,
             "citacao": "consumidas com atenção e sem pressa favorecem a digestão"
+          },
+          "protocolos-guia-alimentar-hipertensao-v3-2022-p028-01": {
+            "nota": 2,
+            "citacao": "Estimule o usuário a alimentar-se com atenção, em ambientes apropriados, sem se envolver em outras atividades"
           }
         },
         "julgados_irrelevantes": [
@@ -50,7 +54,7 @@
           "guia-alimentar-populacao-brasileira-2014-p140-03",
           "franca-psicologia-nutricao-comportamento-alimentar-epsic-2012-p007-02"
         ],
-        "pool": "busca textual + top-8 do sistema (10/11/2026); ampliado em 10/11/2026 (issue #35) com 3 Trecho(s) do top-4 das variantes da ablação do ranking, julgados por rascunho-claude, revisão humana pendente"
+        "pool": "busca textual + top-8 do sistema (10/11/2026); ampliado em 10/11/2026 (issue #35) com 3 Trecho(s) do top-4 das variantes da ablação do ranking, julgados por rascunho-claude, revisão humana pendente; ampliado em 03/12/2026 (aprovação das fontes pendentes de Nutrição e reranker) com 1 Trecho(s) do top-4 das configurações com reranker e com as pendentes, julgados por rascunho-claude, revisão humana pendente"
       },
       "geracao": {
         "termos_obrigatorios": [
@@ -97,6 +101,10 @@
           "guia-alimentar-populacao-brasileira-2014-p051-01": {
             "nota": 1,
             "citacao": "Devido a seus ingredientes, alimentos ultraprocessados – como biscoitos recheados, “salgad"
+          },
+          "protocolos-guia-alimentar-fasciculo1-2021-p021-04": {
+            "nota": 2,
+            "citacao": "Esses alimentos prejudicam o controle da fome e da saciedade e estimulam o comer sem atenção"
           }
         },
         "julgados_irrelevantes": [
@@ -105,9 +113,10 @@
           "louzada-ultraprocessados-micronutrientes-rsp-2015-p003-08",
           "louzada-ultraprocessados-perfil-nutricional-rsp-2015-p004-06",
           "louzada-ultraprocessados-perfil-nutricional-rsp-2015-p011-06",
-          "martins-ultraprocessados-rsp-2013-p001-01"
+          "martins-ultraprocessados-rsp-2013-p001-01",
+          "louzada-ultraprocessados-perfil-nutricional-rsp-2015-p001-03"
         ],
-        "pool": "busca textual + top-8 do sistema (10/11/2026)"
+        "pool": "busca textual + top-8 do sistema (10/11/2026); ampliado em 03/12/2026 (aprovação das fontes pendentes de Nutrição e reranker) com 2 Trecho(s) do top-4 das configurações com reranker e com as pendentes, julgados por rascunho-claude, revisão humana pendente"
       },
       "geracao": {
         "termos_obrigatorios": [
@@ -155,6 +164,18 @@
           "guia-dietas-vegetarianas-svb-2012-p038-02": {
             "nota": 1,
             "citacao": "A vitamina B12 dos suplementos é obtida por cultura de bactérias em laboratório."
+          },
+          "guia-dietas-vegetarianas-svb-2012-p018-01": {
+            "nota": 1,
+            "citacao": "apenas a vitamina B12 não será encontrada na dieta vegetariana estrita"
+          },
+          "guia-dietas-vegetarianas-svb-2012-p041-02": {
+            "nota": 2,
+            "citacao": "recomendamos ao nutricionista prescrever, para o indivíduo vegetariano estrito, pelo menos 10 mcg diários de vitamina B12"
+          },
+          "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p022-03": {
+            "nota": 1,
+            "citacao": "Alguns vegetarianos, principalmente os estritos, podem ter deficiência desses nutrientes"
           }
         },
         "julgados_irrelevantes": [
@@ -164,7 +185,7 @@
           "guia-dietas-vegetarianas-svb-2012-p040-01",
           "guia-dietas-vegetarianas-svb-2012-p040-03"
         ],
-        "pool": "busca textual + top-8 do sistema (10/11/2026)"
+        "pool": "busca textual + top-8 do sistema (10/11/2026); ampliado em 03/12/2026 (aprovação das fontes pendentes de Nutrição e reranker) com 3 Trecho(s) do top-4 das configurações com reranker e com as pendentes, julgados por rascunho-claude, revisão humana pendente"
       },
       "geracao": {
         "termos_obrigatorios": [
@@ -212,9 +233,11 @@
           "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p057-01",
           "moreira-rodrigues-conhecimento-nutricional-suplementacao-2014-p003-09",
           "moreira-rodrigues-conhecimento-nutricional-suplementacao-2014-p004-01",
-          "sbme-modificacoes-dieteticas-suplementos-rbme-2009-p004-09"
+          "sbme-modificacoes-dieteticas-suplementos-rbme-2009-p004-09",
+          "anvisa-suplementos-alimentares-perguntas-respostas-2025-p088-02",
+          "anvisa-suplementos-alimentares-perguntas-respostas-2025-p089-01"
         ],
-        "pool": "busca textual + top-8 do sistema (10/11/2026)"
+        "pool": "busca textual + top-8 do sistema (10/11/2026); ampliado em 03/12/2026 (aprovação das fontes pendentes de Nutrição e reranker) com 2 Trecho(s) do top-4 das configurações com reranker e com as pendentes, julgados por rascunho-claude, revisão humana pendente; ampliado em 03/12/2026 (restrição da SBC na revisão do PR #152) com 2 Trecho(s) do top-4, julgados por rascunho-claude, revisão humana pendente; 2 Trecho(s) irrelevante(s) da SBC retirado(s) em 03/12/2026, porque as páginas saíram do RAG (skip_pages, revisão do PR #152)"
       },
       "geracao": {
         "termos_obrigatorios": [
@@ -254,6 +277,22 @@
           "martins-ultraprocessados-rsp-2013-p004-04": {
             "nota": 1,
             "citacao": "Os itens de consumo foram agrupados segundo proposta de classificação mencionada anteriorm"
+          },
+          "gabe-jaime-conhecimento-alimentar-guia-rsp-2026-p001-03": {
+            "nota": 1,
+            "citacao": "in natura ou minimamente processados (G1); processados (G3); e, ultraprocessados (G4)"
+          },
+          "gabe-jaime-conhecimento-alimentar-guia-rsp-2026-p003-04": {
+            "nota": 1,
+            "citacao": "alimentos in natura e minimamente processados (G1), alimentos processados (G3) e alimentos ultraprocessados (G4)"
+          },
+          "louzada-ultraprocessados-perfil-nutricional-rsp-2015-p003-05": {
+            "nota": 1,
+            "citacao": "O primeiro grupo inclui alimentos obtidos diretamente de plantas ou de animais"
+          },
+          "louzada-ultraprocessados-perfil-nutricional-rsp-2015-p011-01": {
+            "nota": 1,
+            "citacao": "Alimentos in natura ou minimamente processados e preparações culinárias à base desses alimentos"
           }
         },
         "julgados_irrelevantes": [
@@ -261,9 +300,10 @@
           "guia-alimentar-populacao-brasileira-2014-p050-02",
           "guia-alimentar-populacao-brasileira-2014-p136-02",
           "louzada-ultraprocessados-perfil-nutricional-rsp-2015-p009-02",
-          "louzada-ultraprocessados-perfil-nutricional-rsp-2015-p011-02"
+          "louzada-ultraprocessados-perfil-nutricional-rsp-2015-p011-02",
+          "gabe-jaime-conhecimento-alimentar-guia-rsp-2026-p006-05"
         ],
-        "pool": "busca textual + top-8 do sistema (10/11/2026)"
+        "pool": "busca textual + top-8 do sistema (10/11/2026); ampliado em 03/12/2026 (aprovação das fontes pendentes de Nutrição e reranker) com 5 Trecho(s) do top-4 das configurações com reranker e com as pendentes, julgados por rascunho-claude, revisão humana pendente"
       },
       "geracao": {
         "termos_obrigatorios": [
@@ -328,12 +368,17 @@
           "crispim-sono-obesidade-abem-2007-p006-02": {
             "nota": 1,
             "citacao": "A grelina é um peptídeo composto por 28 aminoácidos produzido principalmente pelas células"
+          },
+          "fusco-ansiedade-sono-compulsao-reeusp-2020-p005-04": {
+            "nota": 2,
+            "citacao": "privação do sono provoca diminuição da secreção de leptina e hormônio tireoestimulante (TSH), aumento dos níveis de grelina"
           }
         },
         "julgados_irrelevantes": [
-          "crispim-sono-obesidade-abem-2007-p006-03"
+          "crispim-sono-obesidade-abem-2007-p006-03",
+          "brisotto-depressao-ansiedade-estresse-rbtc-2022-p002-04"
         ],
-        "pool": "busca textual + top-8 do sistema (10/11/2026)"
+        "pool": "busca textual + top-8 do sistema (10/11/2026); ampliado em 03/12/2026 (aprovação das fontes pendentes de Nutrição e reranker) com 2 Trecho(s) do top-4 das configurações com reranker e com as pendentes, julgados por rascunho-claude, revisão humana pendente"
       },
       "geracao": {
         "termos_obrigatorios": [
@@ -377,6 +422,10 @@
           "salvi-estudantes-enfermagem-sono-reben-2020-p006-01": {
             "nota": 1,
             "citacao": "Perfil dos estudantes que cursam enfermagem: qualidade de vida, sono e hábitos alimentares"
+          },
+          "salvi-estudantes-enfermagem-sono-reben-2020-p006-04": {
+            "nota": 2,
+            "citacao": "O perfil dos estudantes de enfermagem apresentou sono insatisfatório, latência do sono acima de 30 minutos"
           }
         },
         "julgados_irrelevantes": [
@@ -386,7 +435,7 @@
           "salvi-estudantes-enfermagem-sono-reben-2020-p006-03",
           "salvi-estudantes-enfermagem-sono-reben-2020-p002-05"
         ],
-        "pool": "busca textual + top-8 do sistema (10/11/2026); ampliado em 10/11/2026 (issue #35) com 1 Trecho(s) do top-4 das variantes da ablação do ranking, julgados por rascunho-claude, revisão humana pendente"
+        "pool": "busca textual + top-8 do sistema (10/11/2026); ampliado em 10/11/2026 (issue #35) com 1 Trecho(s) do top-4 das variantes da ablação do ranking, julgados por rascunho-claude, revisão humana pendente; ampliado em 03/12/2026 (aprovação das fontes pendentes de Nutrição e reranker) com 1 Trecho(s) do top-4 das configurações com reranker e com as pendentes, julgados por rascunho-claude, revisão humana pendente"
       },
       "geracao": {
         "termos_obrigatorios": [

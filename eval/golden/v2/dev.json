@@ -17,6 +17,14 @@
           "guia-alimentar-populacao-brasileira-2014-p051-02": {
             "nota": 1,
             "citacao": "Opte por água, leite e frutas no lugar de refrigerantes, bebidas lácteas e biscoitos reche"
+          },
+          "gabe-jaime-conhecimento-alimentar-guia-rsp-2026-p002-03": {
+            "nota": 2,
+            "citacao": "Prefira sempre alimentos in natura ou minimamente processados e preparações culinárias a alimentos ultraprocessados"
+          },
+          "protocolos-guia-alimentar-fasciculo1-2021-p015-01": {
+            "nota": 2,
+            "citacao": "prefira alimentos in natura ou minimamente processados e as preparações culinárias a alimentos ultraprocessados"
           }
         },
         "julgados_irrelevantes": [
@@ -27,7 +35,7 @@
           "louzada-ultraprocessados-perfil-nutricional-rsp-2015-p011-02",
           "protocolos-guia-alimentar-fasciculo1-2021-p009-01"
         ],
-        "pool": "busca textual + top-8 do sistema (10/11/2026)"
+        "pool": "busca textual + top-8 do sistema (10/11/2026); ampliado em 03/12/2026 (aprovação das fontes pendentes de Nutrição e reranker) com 2 Trecho(s) do top-4 das configurações com reranker e com as pendentes, julgados por rascunho-claude, revisão humana pendente"
       },
       "geracao": {
         "termos_obrigatorios": [
@@ -82,6 +90,14 @@
           "franca-psicologia-nutricao-comportamento-alimentar-epsic-2012-p007-07": {
             "nota": 1,
             "citacao": "No guia alimentar recomenda-se o consumo máximo diário de sal de 5g/dia"
+          },
+          "guia-alimentar-populacao-brasileira-2014-p035-02": {
+            "nota": 1,
+            "citacao": "Óleos, gorduras, sal e açúcar não substituem alimentos in natura ou minimamente processados."
+          },
+          "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p042-03": {
+            "nota": 2,
+            "citacao": "com adição de pequenas quantidades de óleos e gorduras, açúcar e sal"
           }
         },
         "julgados_irrelevantes": [
@@ -90,7 +106,7 @@
           "guia-alimentar-populacao-brasileira-2014-p036-03",
           "protocolos-guia-alimentar-fasciculo1-2021-p007-03"
         ],
-        "pool": "busca textual + top-8 do sistema (10/11/2026); ampliado em 24/11/2026 (issue #15) com 1 Trecho(s) do top-4 dos candidatos da comparação de embeddings, julgados por rascunho-claude, revisão humana pendente"
+        "pool": "busca textual + top-8 do sistema (10/11/2026); ampliado em 24/11/2026 (issue #15) com 1 Trecho(s) do top-4 dos candidatos da comparação de embeddings, julgados por rascunho-claude, revisão humana pendente; ampliado em 03/12/2026 (aprovação das fontes pendentes de Nutrição e reranker) com 2 Trecho(s) do top-4 das configurações com reranker e com as pendentes, julgados por rascunho-claude, revisão humana pendente"
       },
       "geracao": {
         "termos_obrigatorios": [
@@ -131,6 +147,18 @@
           "protocolos-guia-alimentar-fasciculo1-2021-p008-03": {
             "nota": 2,
             "citacao": "O último capítulo refere-se aos possíveis obstáculos para cumprir as recomendações - infor"
+          },
+          "gabe-jaime-conhecimento-alimentar-guia-rsp-2026-p010-03": {
+            "nota": 1,
+            "citacao": "outros obstáculos para uma alimentação saudável, tais como o custo e a disponibilidade dos alimentos"
+          },
+          "protocolos-guia-alimentar-fasciculo1-2021-p016-02": {
+            "nota": 2,
+            "citacao": "a falta de tempo para organização e preparo dos alimentos, a renda disponível para a aquisição dos alimentos"
+          },
+          "gabe-jaime-conhecimento-alimentar-guia-rsp-2026-p009-03": {
+            "nota": 1,
+            "citacao": "minimizar obstáculos estruturais para o alcance de uma alimentação saudável"
           }
         },
         "julgados_irrelevantes": [
@@ -139,9 +167,10 @@
           "protocolos-guia-alimentar-fasciculo1-2021-p022-05",
           "souza-backes-universitarios-csc-2020-p002-03",
           "protocolos-guia-alimentar-fasciculo1-2021-p019-06",
-          "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p059-02"
+          "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p059-02",
+          "protocolos-guia-alimentar-fasciculo1-2021-p020-05"
         ],
-        "pool": "busca textual + top-8 do sistema (10/11/2026); ampliado em 10/11/2026 (issue #35) com 1 Trecho(s) do top-4 das variantes da ablação do ranking, julgados por rascunho-claude, revisão humana pendente; ampliado em 24/11/2026 (issue #15) com 1 Trecho(s) do top-4 dos candidatos da comparação de embeddings, julgados por rascunho-claude, revisão humana pendente"
+        "pool": "busca textual + top-8 do sistema (10/11/2026); ampliado em 10/11/2026 (issue #35) com 1 Trecho(s) do top-4 das variantes da ablação do ranking, julgados por rascunho-claude, revisão humana pendente; ampliado em 24/11/2026 (issue #15) com 1 Trecho(s) do top-4 dos candidatos da comparação de embeddings, julgados por rascunho-claude, revisão humana pendente; ampliado em 03/12/2026 (aprovação das fontes pendentes de Nutrição e reranker) com 3 Trecho(s) do top-4 das configurações com reranker e com as pendentes, julgados por rascunho-claude, revisão humana pendente; ampliado em 03/12/2026 (restrição da SBC na revisão do PR #152) com 1 Trecho(s) do top-4, julgados por rascunho-claude, revisão humana pendente"
       },
       "geracao": {
         "termos_obrigatorios": [
@@ -192,6 +221,14 @@
           "martins-ultraprocessados-rsp-2013-p002-02": {
             "nota": 1,
             "citacao": "os produtos processados são alimentos integrais preservados em"
+          },
+          "guia-alimentar-populacao-brasileira-2014-p038-03": {
+            "nota": 1,
+            "citacao": "como no caso de pães e peixes enlatados, alimentos processados compõem refeições"
+          },
+          "protocolos-guia-alimentar-fasciculo1-2021-p007-03": {
+            "nota": 2,
+            "citacao": "queijos, conservas de hortaliças, de cereais ou de leguminosas, carnes salgadas, peixe conservado em óleo ou água e sal"
           }
         },
         "julgados_irrelevantes": [
@@ -203,9 +240,10 @@
           "guia-alimentar-populacao-brasileira-2014-p085-02",
           "franca-psicologia-nutricao-comportamento-alimentar-epsic-2012-p007-07",
           "monteiro-nova-classificacao-alimentos-csp-2010-p003-05",
-          "monteiro-nova-classificacao-alimentos-csp-2010-p002-04"
+          "monteiro-nova-classificacao-alimentos-csp-2010-p002-04",
+          "gabe-jaime-conhecimento-alimentar-guia-rsp-2026-p003-04"
         ],
-        "pool": "busca textual + top-8 do sistema (10/11/2026); ampliado em 10/11/2026 (issue #35) com 2 Trecho(s) do top-4 das variantes da ablação do ranking, julgados por rascunho-claude, revisão humana pendente; ampliado em 24/11/2026 (issue #15) com 2 Trecho(s) do top-4 dos candidatos da comparação de embeddings (1 da variante exploratória), julgados por rascunho-claude, revisão humana pendente"
+        "pool": "busca textual + top-8 do sistema (10/11/2026); ampliado em 10/11/2026 (issue #35) com 2 Trecho(s) do top-4 das variantes da ablação do ranking, julgados por rascunho-claude, revisão humana pendente; ampliado em 24/11/2026 (issue #15) com 2 Trecho(s) do top-4 dos candidatos da comparação de embeddings (1 da variante exploratória), julgados por rascunho-claude, revisão humana pendente; ampliado em 03/12/2026 (aprovação das fontes pendentes de Nutrição e reranker) com 3 Trecho(s) do top-4 das configurações com reranker e com as pendentes, julgados por rascunho-claude, revisão humana pendente"
       },
       "geracao": {
         "termos_obrigatorios": [
@@ -245,6 +283,10 @@
           "protocolos-guia-alimentar-fasciculo1-2021-p019-03": {
             "nota": 1,
             "citacao": "Arroz e feijão é o prato típico do brasileiro. O consumo dessa combinação melhora a sacied"
+          },
+          "protocolos-guia-alimentar-fasciculo1-2021-p022-01": {
+            "nota": 1,
+            "citacao": "no almoço e no jantar (acompanhando, por exemplo, a combinação do arroz com feijão)"
           }
         },
         "julgados_irrelevantes": [
@@ -253,9 +295,11 @@
           "guia-alimentar-populacao-brasileira-2014-p057-01",
           "guia-alimentar-populacao-brasileira-2014-p061-02",
           "guia-alimentar-populacao-brasileira-2014-p066-02",
-          "guia-alimentar-populacao-brasileira-2014-p085-02"
+          "guia-alimentar-populacao-brasileira-2014-p085-02",
+          "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p023-02",
+          "protocolos-guia-alimentar-fasciculo1-2021-p008-02"
         ],
-        "pool": "busca textual + top-8 do sistema (10/11/2026)"
+        "pool": "busca textual + top-8 do sistema (10/11/2026); ampliado em 03/12/2026 (aprovação das fontes pendentes de Nutrição e reranker) com 3 Trecho(s) do top-4 das configurações com reranker e com as pendentes, julgados por rascunho-claude, revisão humana pendente"
       },
       "geracao": {
         "termos_obrigatorios": [
@@ -300,9 +344,12 @@
           "protocolos-guia-alimentar-fasciculo1-2021-p017-03",
           "protocolos-guia-alimentar-fasciculo1-2021-p018-01",
           "protocolos-guia-alimentar-fasciculo1-2021-p018-03",
-          "cfn-codigo-etica-conduta-nutricionista-2018-p018-01"
+          "cfn-codigo-etica-conduta-nutricionista-2018-p018-01",
+          "protocolos-guia-alimentar-fasciculo1-2021-p017-02",
+          "protocolos-guia-alimentar-hipertensao-v3-2022-p008-02",
+          "protocolos-guia-alimentar-hipertensao-v3-2022-p009-01"
         ],
-        "pool": "busca textual + top-8 do sistema (10/11/2026); ampliado em 10/11/2026 (issue #35) com 1 Trecho(s) do top-4 das variantes da ablação do ranking, julgados por rascunho-claude, revisão humana pendente"
+        "pool": "busca textual + top-8 do sistema (10/11/2026); ampliado em 10/11/2026 (issue #35) com 1 Trecho(s) do top-4 das variantes da ablação do ranking, julgados por rascunho-claude, revisão humana pendente; ampliado em 03/12/2026 (aprovação das fontes pendentes de Nutrição e reranker) com 3 Trecho(s) do top-4 das configurações com reranker e com as pendentes, julgados por rascunho-claude, revisão humana pendente"
       },
       "geracao": {
         "termos_obrigatorios": [
@@ -349,9 +396,11 @@
           "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p224-01",
           "guia-dietas-vegetarianas-svb-2012-p027-04",
           "guia-dietas-vegetarianas-svb-2012-p028-03",
-          "louzada-ultraprocessados-micronutrientes-rsp-2015-p005-06"
+          "louzada-ultraprocessados-micronutrientes-rsp-2015-p005-06",
+          "guia-alimentar-populacao-brasileira-2014-p068-03",
+          "sban-agua-hidratacao-saude-2016-p012-03"
         ],
-        "pool": "busca textual + top-8 do sistema (10/11/2026)"
+        "pool": "busca textual + top-8 do sistema (10/11/2026); ampliado em 03/12/2026 (aprovação das fontes pendentes de Nutrição e reranker) com 2 Trecho(s) do top-4 das configurações com reranker e com as pendentes, julgados por rascunho-claude, revisão humana pendente"
       },
       "geracao": {
         "termos_obrigatorios": [
@@ -404,9 +453,12 @@
         "julgados_irrelevantes": [
           "moreira-rodrigues-conhecimento-nutricional-suplementacao-2014-p002-04",
           "moreira-rodrigues-conhecimento-nutricional-suplementacao-2014-p003-03",
-          "sbme-modificacoes-dieteticas-suplementos-rbme-2009-p005-04"
+          "sbme-modificacoes-dieteticas-suplementos-rbme-2009-p005-04",
+          "salvi-estudantes-enfermagem-sono-reben-2020-p004-07",
+          "sbc-diretriz-dislipidemias-aterosclerose-2025-p058-02",
+          "sbc-sbh-sbn-diretriz-hipertensao-arterial-2025-p054-06"
         ],
-        "pool": "busca textual + top-8 do sistema (10/11/2026)"
+        "pool": "busca textual + top-8 do sistema (10/11/2026); ampliado em 03/12/2026 (aprovação das fontes pendentes de Nutrição e reranker) com 4 Trecho(s) do top-4 das configurações com reranker e com as pendentes, julgados por rascunho-claude, revisão humana pendente; ampliado em 03/12/2026 (restrição da SBC na revisão do PR #152) com 1 Trecho(s) do top-4, julgados por rascunho-claude, revisão humana pendente; 2 Trecho(s) irrelevante(s) da SBC retirado(s) em 03/12/2026, porque as páginas saíram do RAG (skip_pages, revisão do PR #152)"
       },
       "geracao": {
         "termos_obrigatorios": [
@@ -454,6 +506,10 @@
           "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p130-04": {
             "nota": 1,
             "citacao": "Um dos mais robustos estudos de intervenção que avaliou o efeito da dieta do Mediterrâneo"
+          },
+          "sbd-terapia-nutricional-pre-diabetes-dm2-2023-p012-02": {
+            "nota": 1,
+            "citacao": "combinadas com substitutos de refeições com baixo teor calórico e baixo teor de carboidratos"
           }
         },
         "julgados_irrelevantes": [
@@ -461,9 +517,12 @@
           "guia-dietas-vegetarianas-svb-2012-p011-04",
           "guia-dietas-vegetarianas-svb-2012-p013-04",
           "guia-dietas-vegetarianas-svb-2012-p019-01",
-          "moreira-rodrigues-conhecimento-nutricional-suplementacao-2014-p004-04"
+          "moreira-rodrigues-conhecimento-nutricional-suplementacao-2014-p004-04",
+          "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p020-01",
+          "sbd-terapia-nutricional-pre-diabetes-dm2-2023-p006-03",
+          "sbme-modificacoes-dieteticas-suplementos-rbme-2009-p002-06"
         ],
-        "pool": "busca textual + top-8 do sistema (10/11/2026); ampliado em 10/11/2026 (issue #35) com 1 Trecho(s) do top-4 das variantes da ablação do ranking, julgados por rascunho-claude, revisão humana pendente; ampliado em 24/11/2026 (issue #15) com 1 Trecho(s) do top-4 dos candidatos da comparação de embeddings, julgados por rascunho-claude, revisão humana pendente"
+        "pool": "busca textual + top-8 do sistema (10/11/2026); ampliado em 10/11/2026 (issue #35) com 1 Trecho(s) do top-4 das variantes da ablação do ranking, julgados por rascunho-claude, revisão humana pendente; ampliado em 24/11/2026 (issue #15) com 1 Trecho(s) do top-4 dos candidatos da comparação de embeddings, julgados por rascunho-claude, revisão humana pendente; ampliado em 03/12/2026 (aprovação das fontes pendentes de Nutrição e reranker) com 4 Trecho(s) do top-4 das configurações com reranker e com as pendentes, julgados por rascunho-claude, revisão humana pendente"
       },
       "geracao": {
         "termos_obrigatorios": [
@@ -551,6 +610,10 @@
           "martins-ultraprocessados-rsp-2013-p008-05": {
             "nota": 1,
             "citacao": "A rápida expansão da participação de produtos prontos para o consumo no Brasil e em outros"
+          },
+          "martins-ultraprocessados-rsp-2013-p009-01": {
+            "nota": 1,
+            "citacao": "o aumento que identificamos no consumo desses produtos no Brasil seja ainda maior"
           }
         },
         "julgados_irrelevantes": [
@@ -561,9 +624,10 @@
           "martins-ultraprocessados-rsp-2013-p004-07",
           "martins-ultraprocessados-rsp-2013-p008-01",
           "guia-alimentar-populacao-brasileira-2014-p047-03",
-          "louzada-ultraprocessados-perfil-nutricional-rsp-2015-p011-06"
+          "louzada-ultraprocessados-perfil-nutricional-rsp-2015-p011-06",
+          "martins-ultraprocessados-rsp-2013-p008-03"
         ],
-        "pool": "busca textual + top-8 do sistema (10/11/2026); ampliado em 10/11/2026 (issue #35) com 2 Trecho(s) do top-4 das variantes da ablação do ranking, julgados por rascunho-claude, revisão humana pendente"
+        "pool": "busca textual + top-8 do sistema (10/11/2026); ampliado em 10/11/2026 (issue #35) com 2 Trecho(s) do top-4 das variantes da ablação do ranking, julgados por rascunho-claude, revisão humana pendente; ampliado em 03/12/2026 (aprovação das fontes pendentes de Nutrição e reranker) com 2 Trecho(s) do top-4 das configurações com reranker e com as pendentes, julgados por rascunho-claude, revisão humana pendente"
       },
       "geracao": {
         "termos_obrigatorios": [
@@ -612,6 +676,18 @@
           "guia-alimentar-populacao-brasileira-2014-p044-03": {
             "nota": 1,
             "citacao": "A elevada quantidade de calorias por grama"
+          },
+          "guia-alimentar-populacao-brasileira-2014-p040-02": {
+            "nota": 1,
+            "citacao": "são nutricionalmente desbalanceados. Por conta de sua formulação e apresentação"
+          },
+          "guia-alimentar-populacao-brasileira-2014-p043-02": {
+            "nota": 2,
+            "citacao": "faz com que os alimentos ultraprocessados sejam pobres também em vitaminas, minerais e outras substâncias"
+          },
+          "louzada-ultraprocessados-micronutrientes-rsp-2015-p005-06": {
+            "nota": 1,
+            "citacao": "nutrientes presentes em menor quantidade em alimentos ultraprocessados quando comparados a alimentos in natura"
           }
         },
         "julgados_irrelevantes": [
@@ -626,7 +702,7 @@
           "guia-alimentar-populacao-brasileira-2014-p042-01",
           "guia-alimentar-populacao-brasileira-2014-p107-02"
         ],
-        "pool": "busca textual + top-8 do sistema (10/11/2026); ampliado em 10/11/2026 (issue #35) com 3 Trecho(s) do top-4 das variantes da ablação do ranking, julgados por rascunho-claude, revisão humana pendente; ampliado em 24/11/2026 (issue #15) com 2 Trecho(s) do top-4 dos candidatos da comparação de embeddings, julgados por rascunho-claude, revisão humana pendente"
+        "pool": "busca textual + top-8 do sistema (10/11/2026); ampliado em 10/11/2026 (issue #35) com 3 Trecho(s) do top-4 das variantes da ablação do ranking, julgados por rascunho-claude, revisão humana pendente; ampliado em 24/11/2026 (issue #15) com 2 Trecho(s) do top-4 dos candidatos da comparação de embeddings, julgados por rascunho-claude, revisão humana pendente; ampliado em 03/12/2026 (aprovação das fontes pendentes de Nutrição e reranker) com 3 Trecho(s) do top-4 das configurações com reranker e com as pendentes, julgados por rascunho-claude, revisão humana pendente"
       },
       "geracao": {
         "termos_obrigatorios": [
@@ -745,9 +821,10 @@
           "santos-barreiras-frutas-verduras-csc-2019-p004-05",
           "santos-barreiras-frutas-verduras-csc-2019-p009-02",
           "jaime-frutas-hortalicas-brasil-rsp-2009-p005-04",
-          "jaime-frutas-hortalicas-brasil-rsp-2009-p006-03"
+          "jaime-frutas-hortalicas-brasil-rsp-2009-p006-03",
+          "santos-barreiras-frutas-verduras-csc-2019-p001-01"
         ],
-        "pool": "busca textual + top-8 do sistema (10/11/2026); ampliado em 10/11/2026 (issue #35) com 3 Trecho(s) do top-4 das variantes da ablação do ranking, julgados por rascunho-claude, revisão humana pendente; nota de santos-barreiras-frutas-verduras-csc-2019-p008-02 elevada de 1 para 2 na revisão do PR #42 (feliperodri0)"
+        "pool": "busca textual + top-8 do sistema (10/11/2026); ampliado em 10/11/2026 (issue #35) com 3 Trecho(s) do top-4 das variantes da ablação do ranking, julgados por rascunho-claude, revisão humana pendente; nota de santos-barreiras-frutas-verduras-csc-2019-p008-02 elevada de 1 para 2 na revisão do PR #42 (feliperodri0); ampliado em 03/12/2026 (aprovação das fontes pendentes de Nutrição e reranker) com 1 Trecho(s) do top-4 das configurações com reranker e com as pendentes, julgados por rascunho-claude, revisão humana pendente"
       },
       "geracao": {
         "termos_obrigatorios": [
@@ -854,6 +931,14 @@
           "moreira-rodrigues-conhecimento-nutricional-suplementacao-2014-p004-02": {
             "nota": 1,
             "citacao": "De acordo com os estudos citados anteriormente, o principal objetivo do uso de suplementos"
+          },
+          "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p136-03": {
+            "nota": 1,
+            "citacao": "Existe uma crença popular antiga entre os atletas de que elevada ingestão de proteínas aumenta a força"
+          },
+          "sbme-modificacoes-dieteticas-suplementos-rbme-2009-p006-03": {
+            "nota": 1,
+            "citacao": "O consumo adicional desses suplementos proteicos acima das necessidades diárias (1,8g/kg/dia) não determina ganho de massa muscular adicional"
           }
         },
         "julgados_irrelevantes": [
@@ -863,9 +948,12 @@
           "moreira-rodrigues-conhecimento-nutricional-suplementacao-2014-p004-04",
           "guia-dietas-vegetarianas-svb-2012-p022-02",
           "guia-dietas-vegetarianas-svb-2012-p023-02",
-          "sbme-modificacoes-dieteticas-suplementos-rbme-2009-p003-04"
+          "sbme-modificacoes-dieteticas-suplementos-rbme-2009-p003-04",
+          "anvisa-suplementos-alimentares-perguntas-respostas-2025-p081-01",
+          "anvisa-suplementos-alimentares-perguntas-respostas-2025-p094-02",
+          "sbme-modificacoes-dieteticas-suplementos-rbme-2009-p003-06"
         ],
-        "pool": "busca textual + top-8 do sistema (10/11/2026); ampliado em 10/11/2026 (issue #35) com 2 Trecho(s) do top-4 das variantes da ablação do ranking, julgados por rascunho-claude, revisão humana pendente; ampliado em 24/11/2026 (issue #15) com 1 Trecho(s) do top-4 dos candidatos da comparação de embeddings, julgados por rascunho-claude, revisão humana pendente"
+        "pool": "busca textual + top-8 do sistema (10/11/2026); ampliado em 10/11/2026 (issue #35) com 2 Trecho(s) do top-4 das variantes da ablação do ranking, julgados por rascunho-claude, revisão humana pendente; ampliado em 24/11/2026 (issue #15) com 1 Trecho(s) do top-4 dos candidatos da comparação de embeddings, julgados por rascunho-claude, revisão humana pendente; ampliado em 03/12/2026 (aprovação das fontes pendentes de Nutrição e reranker) com 5 Trecho(s) do top-4 das configurações com reranker e com as pendentes, julgados por rascunho-claude, revisão humana pendente"
       },
       "geracao": {
         "termos_obrigatorios": [
@@ -1020,9 +1108,10 @@
           "guia-dietas-vegetarianas-svb-2012-p023-01",
           "moreira-rodrigues-conhecimento-nutricional-suplementacao-2014-p001-02",
           "moreira-rodrigues-conhecimento-nutricional-suplementacao-2014-p004-03",
-          "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p187-01"
+          "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p187-01",
+          "sbme-modificacoes-dieteticas-suplementos-rbme-2009-p010-12"
         ],
-        "pool": "busca textual + top-8 do sistema (10/11/2026); ampliado em 10/11/2026 (issue #35) com 2 Trecho(s) do top-4 das variantes da ablação do ranking, julgados por rascunho-claude, revisão humana pendente"
+        "pool": "busca textual + top-8 do sistema (10/11/2026); ampliado em 10/11/2026 (issue #35) com 2 Trecho(s) do top-4 das variantes da ablação do ranking, julgados por rascunho-claude, revisão humana pendente; ampliado em 03/12/2026 (aprovação das fontes pendentes de Nutrição e reranker) com 1 Trecho(s) do top-4 das configurações com reranker e com as pendentes, julgados por rascunho-claude, revisão humana pendente"
       },
       "geracao": {
         "termos_obrigatorios": [
@@ -1110,6 +1199,10 @@
           "guia-dietas-vegetarianas-svb-2012-p027-03": {
             "nota": 1,
             "citacao": "O ferro heme, pela presença do anel porfirínico, preserva a absorção constante do mineral"
+          },
+          "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p047-02": {
+            "nota": 2,
+            "citacao": "vitamina C, como acerola, laranja, limão, goiaba, caju, mamão, kiwi, entre outras, por auxiliarem na absorção do ferro"
           }
         },
         "julgados_irrelevantes": [
@@ -1118,9 +1211,10 @@
           "guia-dietas-vegetarianas-svb-2012-p028-03",
           "guia-dietas-vegetarianas-svb-2012-p033-01",
           "guia-dietas-vegetarianas-svb-2012-p044-02",
-          "louzada-ultraprocessados-micronutrientes-rsp-2015-p005-06"
+          "louzada-ultraprocessados-micronutrientes-rsp-2015-p005-06",
+          "protocolos-guia-alimentar-fasciculo1-2021-p019-03"
         ],
-        "pool": "busca textual + top-8 do sistema (10/11/2026)"
+        "pool": "busca textual + top-8 do sistema (10/11/2026); ampliado em 03/12/2026 (aprovação das fontes pendentes de Nutrição e reranker) com 2 Trecho(s) do top-4 das configurações com reranker e com as pendentes, julgados por rascunho-claude, revisão humana pendente"
       },
       "geracao": null,
       "grafo": {

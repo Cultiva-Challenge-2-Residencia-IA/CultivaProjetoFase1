@@ -198,12 +198,14 @@ REGISTRO_LACUNAS = _ligado("CULTIVA_REGISTRO_LACUNAS", "true")
 # Relevância da busca (issue #105; critérios e medição em eval/relevancia/). Reranker cross-encoder
 # multilíngue, local pelo fastembed, sobre os RERANKER_CANDIDATOS primeiros da busca híbrida, ligado
 # por área. No dev com o e5-large (#15): em Saúde Física, MRR da fonte de 0,300 para 0,667 (jina) e
-# 0,600 (bge); em Nutrição, recall@4 de 0,602 para 0,579, e a regra registrada não deixa ligar com piora.
+# 0,600 (bge). Em Nutrição, o recall@4 tinha caído de 0,602 para 0,579, mas a queda era de Trechos não
+# julgados contados como irrelevantes; com o pool completo do golden v2 (03/12/2026), o reranker melhora
+# recall, nDCG e MRR no dev, e fica ligado também em Nutrição (eval/relevancia/resultados.md, seção 9).
 # Licença do jina: CC BY-NC 4.0 (pesquisa e avaliação; projeto acadêmico). O bge-reranker-v2-m3 é
 # Apache-2.0 e cerca de 2,7 vezes mais lento.
 RERANKER_MODELO = os.getenv("RERANKER_MODELO", "jinaai/jina-reranker-v2-base-multilingual")
 RERANKER_CANDIDATOS = int(os.getenv("RERANKER_CANDIDATOS", "20"))
-RERANKER_NUTRICAO = _ligado("CULTIVA_RERANKER_NUTRICAO", "false")
+RERANKER_NUTRICAO = _ligado("CULTIVA_RERANKER_NUTRICAO", "true")
 RERANKER_SAUDE_FISICA = _ligado("CULTIVA_RERANKER_SAUDE_FISICA", "true")
 # Filtro de relevância antes da síntese, por área: Trecho com nota do cross-encoder abaixo do limiar
 # não vai para a síntese; sem nenhum, a resposta é a lacuna explícita (src/rag/relevancia.py). Limiar

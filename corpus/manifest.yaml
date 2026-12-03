@@ -281,9 +281,9 @@ sources:
     sha256: 788f285836b6e16d69449e8ee2059cfc9a1f29f2893421cbc7a2bc58ca64546f
     pdf_pages: 16
     conversion_status: concluida_com_ressalvas
-    approval_status: pendente
+    approval_status: aprovado
     intended_use_license_review: risco_aceito_uso_academico_sem_fins_lucrativos
-    sponsorship_note: Os rótulos de página do PDF trazem o nome de arquivo "45912-002_AF_Nestle_Folheto_Aguas_MaterialCientifico", o que sugere material produzido para a Nestlé. Patrocínio e conflito de interesse não foram esclarecidos; avaliar antes de aprovar a fonte (RN16).
+    sponsorship_note: Os rótulos de página do PDF trazem o nome de arquivo "45912-002_AF_Nestle_Folheto_Aguas_MaterialCientifico", o que sugere material produzido para a Nestlé. Patrocínio e conflito de interesse não foram esclarecidos; a fonte foi aprovada pelo mantenedor em 03/12/2026 com essa ressalva em aberto (RN16).
     purpose_note: Resume o papel da água no corpo, balanço hídrico, recomendações, desidratação e composição da água, com referências nacionais e internacionais.
   - id: brisotto-depressao-ansiedade-estresse-rbtc-2022
     title: Depressão, ansiedade e estresse e o comportamento alimentar
@@ -753,7 +753,7 @@ sources:
     sha256: edb5c23e972673fe4510029d5adbf9d80f282b8016439cda5cf98e8a6b520ed2
     pdf_pages: 12
     conversion_status: concluida_com_ressalvas
-    approval_status: pendente
+    approval_status: aprovado
     intended_use_license_review: compativel_cc_by
     purpose_note: "Relaciona o conhecimento em alimentação com a adesão às recomendações do Guia Alimentar, com dados da coorte NutriNet-Brasil."
     scope_note: "Estudo observacional com voluntários adultos da coorte NutriNet-Brasil; mostra associação, não causalidade."
@@ -779,7 +779,7 @@ sources:
     sha256: 0215576e702f91b3c3b67673f1558bed64e40dacbaadf8e1cee0fcae0b35ad79
     pdf_pages: 164
     conversion_status: concluida_com_ressalvas
-    approval_status: pendente
+    approval_status: aprovado
     intended_use_license_review: compativel_uso_nao_comercial
     purpose_note: "Esclarece mitos e dúvidas frequentes sobre alimentação (glúten, dietas detox, suplementos, adoçantes, óleos, emagrecimento), tema recorrente nas perguntas dos usuários."
     scope_note: "Material de 2016 para profissionais de saúde; as referências vão até 2015, e regras citadas (por exemplo, de rotulagem) podem ter mudado."
@@ -806,7 +806,7 @@ sources:
     sha256: 1b1e2faeccedc21e51fdd60ffa44a7434001bfd31b1cbff789bbd563ca72c759
     pdf_pages: 35
     conversion_status: concluida_com_ressalvas
-    approval_status: pendente
+    approval_status: aprovado
     intended_use_license_review: compativel_uso_nao_comercial
     purpose_note: "Orientação alimentar para adultos com hipertensão baseada no Guia Alimentar; complementa o Fascículo 1 já presente no corpus."
     scope_note: "Protocolo para profissionais da Atenção Primária. O CULTIVA não acompanha tratamento de hipertensão; o uso é educativo."
@@ -837,10 +837,10 @@ sources:
     sha256: 21c69729df5a43cd4625dcd8395641e1508caf3b9928946fc5dee0ebf75eaf94
     pdf_pages: 110
     conversion_status: concluida_com_ressalvas
-    approval_status: pendente
+    approval_status: aprovado
     intended_use_license_review: compativel_cc_by
     purpose_note: "Recomendações de estilo de vida e alimentação para o perfil lipídico (gorduras, fibras, padrão alimentar)."
-    scope_note: "Diretriz médica: a maior parte trata de diagnóstico, estratificação de risco e tratamento medicamentoso, fora do escopo do CULTIVA (a IA não diagnostica nem prescreve). Na aprovação, avaliar restringir os Trechos às seções de alimentação e estilo de vida com skip_pages."
+    scope_note: "Diretriz médica: a maior parte trata de diagnóstico, estratificação de risco e tratamento medicamentoso, fora do escopo do CULTIVA (a IA não diagnostica nem prescreve). Aprovada pelo mantenedor em 03/12/2026 com os Trechos restritos às recomendações dietéticas e de estilo de vida (p. 20) e ao capítulo 6 (p. 56 a 58), por skip_pages no rag.yaml (revisão do PR #152)."
 
   - id: sbc-sbh-sbn-diretriz-hipertensao-arterial-2025
     title: "Diretriz Brasileira de Hipertensão Arterial – 2025"
@@ -872,10 +872,10 @@ sources:
     sha256: 8c76e153b7a4d1204d85950f140716e3f4797a65ea57ce8a4cb3e55f52723215
     pdf_pages: 154
     conversion_status: concluida_com_ressalvas
-    approval_status: pendente
+    approval_status: aprovado
     intended_use_license_review: compativel_cc_by
     purpose_note: "Recomendações de alimentação e estilo de vida para a pressão arterial (sódio, potássio, padrão DASH, álcool, peso)."
-    scope_note: "Diretriz médica: a maior parte trata de diagnóstico, metas pressóricas e tratamento medicamentoso, fora do escopo do CULTIVA (a IA não diagnostica nem prescreve). Na aprovação, avaliar restringir os Trechos às seções de tratamento não medicamentoso com skip_pages."
+    scope_note: "Diretriz médica: a maior parte trata de diagnóstico, metas pressóricas e tratamento medicamentoso, fora do escopo do CULTIVA (a IA não diagnostica nem prescreve). Aprovada pelo mantenedor em 03/12/2026 com os Trechos restritos aos fatores de risco e à prevenção primária (p. 31 a 33) e às medidas não medicamentosas (p. 52 a 56), por skip_pages no rag.yaml (revisão do PR #152)."
 
   - id: fraiz-kombucha-revisao-sistematica-fermentation-2025
     title: "Benefits of Kombucha Consumption: A Systematic Review of Clinical Trials Focused on Microbiota and Metabolic Health"
@@ -910,7 +910,7 @@ sources:
     sha256: e00e279f0fcb21f3e8d4b8c58cde2c8fff5c3f895be2ad029103aa42df8f972a
     pdf_pages: 29
     conversion_status: concluida_com_ressalvas
-    approval_status: pendente
+    approval_status: aprovado
     intended_use_license_review: compativel_cc_by
     purpose_note: "Cobre kombucha, tema perguntado no benchmark e ausente do corpus: na amostra de fundamentação v4 (#67), as frases sobre kombucha eram não sustentadas por falta de fonte."
     scope_note: "Revisão sistemática de ensaios clínicos (registro PROSPERO CRD42024599464), com poucos estudos e amostras pequenas. Em inglês: os Trechos ficam em inglês e a busca por perguntas em português pode recuperá-los menos."
@@ -935,11 +935,11 @@ sources:
     sha256: a33443844c88483ac9fc394eb1f8da30f1deb1e9e8061badad9c0802f5c77ba3
     pdf_pages: 124
     conversion_status: concluida_com_ressalvas
-    approval_status: pendente
+    approval_status: aprovado
     intended_use_license_review: risco_aceito_uso_academico_sem_fins_lucrativos
     purpose_note: "Explica a tabela nutricional, a rotulagem frontal (lupa) e as alegações nutricionais, para apoiar a leitura de rótulos."
     scope_note: "Documento regulatório voltado ao setor produtivo; vale para alimentos embalados no Brasil."
-    data_quality_note: "A URL exata do PDF da 4ª edição não foi localizada; a origem registrada é a pasta de perguntas e respostas da Anvisa. A Anvisa revisa o regulamento de rotulagem em consulta pública (2025); confirmar a vigência antes de aprovar."
+    data_quality_note: "A URL exata do PDF da 4ª edição não foi localizada; a origem registrada é a pasta de perguntas e respostas da Anvisa. A Anvisa revisa o regulamento de rotulagem em consulta pública (2025); a fonte foi aprovada pelo mantenedor em 03/12/2026 sem a vigência confirmada, a reconferir quando o regulamento novo sair."
 
   - id: anvisa-suplementos-alimentares-perguntas-respostas-2025
     title: "Perguntas e respostas: suplementos alimentares"
@@ -961,11 +961,11 @@ sources:
     sha256: 53783a158a342fb3f57f305f5b79bcddf3a8aca18e8cc2b45d40b784fa83118f
     pdf_pages: 138
     conversion_status: concluida_com_ressalvas
-    approval_status: pendente
+    approval_status: aprovado
     intended_use_license_review: risco_aceito_uso_academico_sem_fins_lucrativos
     purpose_note: "Define o que é suplemento alimentar no Brasil, o que pode constar no rótulo e quais alegações são autorizadas."
     scope_note: "Documento regulatório voltado ao setor produtivo; não traz recomendação de consumo individual."
-    data_quality_note: "O arquivo foi recebido do autor da inclusão; não foi conferido se a URL de origem ainda serve a 9ª edição. A consulta pública CP 1.325/2025 propõe alterar a RDC 243/2018; confirmar a vigência antes de aprovar."
+    data_quality_note: "O arquivo foi recebido do autor da inclusão; não foi conferido se a URL de origem ainda serve a 9ª edição. A consulta pública CP 1.325/2025 propõe alterar a RDC 243/2018; a fonte foi aprovada pelo mantenedor em 03/12/2026 sem a vigência confirmada, a reconferir quando a RDC for alterada."
 
   - id: sbd-terapia-nutricional-pre-diabetes-dm2-2023
     title: "Terapia nutricional no pré-diabetes e no diabetes mellitus tipo 2"
@@ -993,7 +993,7 @@ sources:
     sha256: 3a4e1302601b0065ccf501b91774d4d3478f2bf7d6b43dfe6ca09036a028555b
     pdf_pages: 20
     conversion_status: concluida_com_ressalvas
-    approval_status: pendente
+    approval_status: aprovado
     intended_use_license_review: risco_aceito_uso_academico_sem_fins_lucrativos
     purpose_note: "Recomendações nutricionais para pré-diabetes e diabetes tipo 2 (carboidratos, fibras, padrão alimentar, perda de peso)."
     scope_note: "Diretriz para profissionais; o CULTIVA não acompanha tratamento de diabetes, e o uso é educativo."

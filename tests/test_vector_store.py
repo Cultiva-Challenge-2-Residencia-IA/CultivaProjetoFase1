@@ -5,7 +5,7 @@ import json
 import numpy as np
 import pytest
 
-from src.config import BENCHMARK_QUESTIONS_PATH, EMBEDDING_MODEL_NAME
+from src.config import BENCHMARK_QUESTIONS_PATH, CORPUS_RAG_DIR, EMBEDDING_MODEL_NAME
 from src.rag.corpus_loader import carregar_chunks_do_corpus, inventario_de_fontes
 from src.retrieval.hybrid_retriever import HybridRetriever
 from src.retrieval.vector_store import DenseMultilingualEmbedder, NutritionVectorStore, dimensao_do_modelo
@@ -19,12 +19,18 @@ def test_base_curada_tem_ao_menos_20_documentos_fonte() -> None:
     assert all(f.chunks_count > 0 for f in inventario)
 
 
-def test_gate_de_aprovacao_so_deixa_passar_fontes_aprovadas() -> None:
+def test_gate_de_aprovacao_so_deixa_passar_fontes_aprovadas(tmp_path) -> None:
+    # Corpus sintético: desde 03/12/2026 nenhuma fonte de Nutrição do corpus real está pendente.
     aprovados = carregar_chunks_do_corpus(incluir_pendentes=False)
     assert aprovados
     assert {c.approval_status for c in aprovados} == {"aprovado"}
-    todos = carregar_chunks_do_corpus(incluir_pendentes=True)
-    assert len(todos) > len(aprovados)
+    modelo = json.loads(next(CORPUS_RAG_DIR.glob("*.jsonl")).read_text(encoding="utf-8").splitlines()[0])
+    linhas = [json.dumps({**modelo, "id": f"{modelo['id']}-{status}", "approval_status": status})
+              for status in ("aprovado", "pendente")]
+    (tmp_path / "fonte.jsonl").write_text("\n".join(linhas) + "\n", encoding="utf-8")
+    so_aprovados = carregar_chunks_do_corpus(incluir_pendentes=False, rag_dir=tmp_path)
+    assert [c.approval_status for c in so_aprovados] == ["aprovado"]
+    assert len(carregar_chunks_do_corpus(incluir_pendentes=True, rag_dir=tmp_path)) == 2
 
 
 def test_embedder_multilingue_gera_vetores_normalizados_na_dimensao_do_modelo() -> None:
