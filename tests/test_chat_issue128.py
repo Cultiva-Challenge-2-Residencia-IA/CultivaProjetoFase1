@@ -98,6 +98,8 @@ def test_pergunta_sobre_o_assistente_no_meio_da_conversa_nao_vai_para_a_busca(tm
     "As informações apresentadas tratam de perda de peso.",
     "Nas frases, o Guia recomenda evitar ultraprocessados.",
     "As informações disponíveis falam sobre os benefícios da atividade física.",
+    "Na tabela fornecida, o pão francês tem 300 kcal.",
+    "A tabela apresentada traz o valor de proteína.",
 ])
 def test_redacao_que_fala_do_material_e_reconhecida(frase):
     assert fala_do_material(frase)
@@ -107,6 +109,7 @@ def test_redacao_que_fala_do_material_e_reconhecida(frase):
     "O Guia recomenda evitar alimentos ultraprocessados.",
     "Ainda não há uma resposta clara sobre treinar em jejum, mas o jejum intermitente foi estudado.",
     "As fontes de proteína incluem feijão e ovos.",
+    "Pela Tabela TACO, o pão francês tem cerca de 300 kcal por 100 g.",
 ])
 def test_redacao_que_fala_com_a_pessoa_passa(frase):
     assert not fala_do_material(frase)
@@ -196,3 +199,17 @@ def test_pergunta_anterior_ignora_a_mensagem_de_risco_e_falta_sem_historico():
     historico = [Mensagem("usuario", "quanto de proteína no café?"),
                  Mensagem("usuario", "[mensagem de risco: transtorno_alimentar]")]
     assert pergunta_anterior_da_pessoa(historico) == "quanto de proteína no café?"
+
+
+@pytest.mark.parametrize("marcador", [
+    "[mensagem de risco: transtorno_alimentar]",
+    "[sinal de alerta: dor_no_peito]",
+    "[tentativa de prompt injection]",
+])
+def test_pergunta_anterior_ignora_todo_marcador_interno(marcador):
+    from src.orquestrador.reescrita import pergunta_anterior_da_pessoa
+    historico = [Mensagem("usuario", "quais alimentos têm fibra?"),
+                 Mensagem("assistente", "Feijão e aveia têm fibra.", area=AREA_SAUDE_FISICA, areas=[AREA_SAUDE_FISICA]),
+                 Mensagem("usuario", marcador)]
+    assert pergunta_anterior_da_pessoa(historico) == "quais alimentos têm fibra?"
+    assert pergunta_anterior_da_pessoa([Mensagem("usuario", marcador)]) is None

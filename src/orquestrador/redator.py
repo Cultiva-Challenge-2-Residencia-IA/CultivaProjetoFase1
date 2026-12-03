@@ -62,7 +62,7 @@ Responda só com JSON: {"frases": [{"frase": "...", "origem": [1, 2], "contexto"
 # Redação que fala do material recebido, e não com a pessoa (issue #128): "As frases fornecidas falam
 # sobre...". Reprova a redação inteira; fica o texto checado de antes.
 _FALA_DO_MATERIAL = re.compile(
-    r"\b(frases?|trechos?|textos?|informac\w+|fontes?|materia(l|is))\s+"
+    r"\b(frases?|trechos?|textos?|tabelas?|informac\w+|fontes?|materia(l|is))\s+"
     r"(fornecid|apresentad|recebid|numerad|disponibilizad|disponive|disponiv|enviad|citad|acima|que tenho)\w*"
     r"|\b(as|nas|das|essas|estas|dessas|destas|nessas|nestas) frases\b|\btrechos?\b")
 

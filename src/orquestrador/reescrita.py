@@ -127,11 +127,18 @@ def _historico_em_texto(historico: Sequence[Mensagem]) -> str:
     return "\n".join(linhas) if linhas else "(sem histórico)"
 
 
+def _e_marcador_interno(texto: str) -> bool:
+    """Mensagem da pessoa que o Histórico guarda só como marcador entre colchetes, sem o texto dela:
+    "[mensagem de risco: ...]", "[sinal de alerta: ...]" e "[tentativa de prompt injection]"."""
+    texto = texto.strip()
+    return texto.startswith("[") and texto.endswith("]")
+
+
 def pergunta_anterior_da_pessoa(historico: Sequence[Mensagem]) -> Optional[str]:
-    """A última mensagem da pessoa no Histórico, que dá o assunto da continuação (issue #128). A
-    mensagem de risco guardada só com as categorias ("[mensagem de risco: ...]") não conta."""
+    """A última mensagem da pessoa no Histórico, que dá o assunto da continuação (issue #128). Os
+    marcadores internos de risco, alerta e prompt injection, guardados no lugar do texto, não contam."""
     for m in reversed(list(historico)):
-        if m.papel == "usuario" and not m.texto.startswith("[mensagem de"):
+        if m.papel == "usuario" and not _e_marcador_interno(m.texto):
             return m.texto
     return None
 
