@@ -62,11 +62,11 @@ def _parametros():
     for caso in CASOS:
         marcas = []
         if caso.get("pendente"):
-            marcas.append(pytest.mark.xfail(strict=True, reason=f"conserto na issue #{caso['pendente']}, ainda fora da main"))
+            marcas.append(pytest.mark.xfail(strict=True, raises=AssertionError, reason=f"conserto na issue #{caso['pendente']}, ainda fora da main"))
         yield pytest.param(caso, id=caso["id"], marks=marcas)
 
 
-@pytest.mark.parametrize("caso", _parametros())
+@pytest.mark.parametrize("caso", list(_parametros()))
 def test_regressao_do_chat(tmp_path, caso):
     agentes = {a: AgenteDoCaso(a, caso.get("agente", {})) for a in (AREA_NUTRICAO, AREA_SAUDE_FISICA)}
     llm = LLMDoCaso(caso["llm"]) if "llm" in caso else None
