@@ -1,0 +1,123 @@
+[
+  {
+    "id": "Q50",
+    "tipo_da_pergunta": "continuacao",
+    "mensagens_anteriores": [
+      "quais alimentos tem mais ferro?"
+    ],
+    "pergunta": "e se for vegana? feijao resolve?",
+    "boa_resposta": "Entende que a pergunta é sobre fontes de ferro na dieta vegana, explica de forma geral ferro de origem vegetal e absorção conforme as fontes e sugere nutricionista e exames para avaliar.",
+    "corpus_cobre_o_tema": "coberto",
+    "resposta": "Sim, o consumo de leguminosas, como feijões, é citado como fonte de minerais, incluindo ferro. Para aumentar a absorção do ferro não-heme, o Guia recomenda consumir uma fonte de vitamina C junto com as leguminosas na mesma refeição [GRAFO]. Por outro lado, o consumo de café ou chá preto junto às refeições pode atrapalhar a absorção desse ferro [GRAFO]. ³",
+    "trechos_citados": [
+      {
+        "fonte": "Guia alimentar de dietas vegetarianas para adultos",
+        "texto": "O ferro heme, pela presença do anel porfirínico, preserva a absorção constante do mineral no trato gastrointestinal humano, que varia de 15% a 35% [114]. O ferro não heme preserva absorção entre 2 e 20%. O único fator de inibição de absorção do ferro heme é o cálcio. A vitamina C, os ácidos orgânicos e os demais fatores estimulantes da absorção do ferro não-heme não potencializam a absorção do ferro heme [115]. Como o consumo de carne considerado saudável pelas diretrizes atuais é minimizado, a ingestão preconizada do mineral não pode ser atingida com a ingestão de carne pelos que a consomem."
+      },
+      {
+        "fonte": "Guia alimentar de dietas vegetarianas para adultos",
+        "texto": "Os principais fatores que estimulam ou inibem a absorção de ferro não-heme estão na tabela 15 [114]:\n\nTabela 15: Fatores que estimulam ou inibem a absorção de ferro não-heme\n\nFatores que estimulam a absorção de ferro não-heme | Fatores que inibem a absorção de ferro não- heme\n\nFator carne (aminoácidos sulfurados – também encontrados em feijões) | Cálcio (inibe absorção de ferro heme e não- heme)\n\nVitamina C (o uso de 75 mg aumenta a absorção de ferro em 3 a 4 vezes) | Caseíno-fosfopeptídeos (proteínas presentes em ovos, leite e queijos)\n\nÁcidos orgânicos (cítrico, málico, tartárico) | Ácido Fítico\n\nVitamina A e betacaroteno (efeito questionável) | Polifenóis (taninos, catequinas) – diversos chás, café e vinho\n\nFrutooligossacarídeos (pela flora acidófila em cólon) | Redução da acidez gástrica\n\nBaixo estoque de ferro (aumenta a absorção em 10 a 15 vezes) | Estado inflamatório aumentado (aumento da expressão da hepcidina)"
+      },
+      {
+        "fonte": "Guia alimentar para a população brasileira",
+        "texto": "Feijões, assim como todas as demais leguminosas, são fontes de proteína, fibras, vitaminas do complexo B e minerais, como ferro, zinco e cálcio. O alto teor de fibras e a quantidade moderada de calorias por grama conferem a esses alimentos alto poder de saciedade, que evita que se coma mais do que o necessário."
+      }
+    ]
+  },
+  {
+    "id": "Q44",
+    "tipo_da_pergunta": "duas_areas",
+    "mensagens_anteriores": [],
+    "pergunta": "vegetariano consegue ganhar musculo normal? oq muda no treino e na comida",
+    "boa_resposta": "Explica de forma geral que é possível com alimentação planejada e treino adequado, segundo as fontes, e sugere nutricionista para planejamento individual.",
+    "corpus_cobre_o_tema": "coberto",
+    "resposta": "Sim, a hipertrofia muscular é impulsionada principalmente pela carga durante o treinamento de resistência, mas precisa ser suportada por proteína e energia suficientes. O aumento da massa muscular é uma consequência do treinamento, e não o contrário, então a demanda proteica não é o fator principal para isso. Para pessoas ativas, a ingestão proteica pode ser atendida com 1,2 a 1,4g/kg/dia, e para hipertrofia muscular, pode-se considerar até 1,8g/kg/dia em uma alimentação equilibrada. Após o exercício de hipertrofia, consumir proteína junto com carboidratos ajuda a aumentar a massa muscular, pois isso diminui a degradação proteica. As doses de proteína por refeição que mais estimulam a Síntese Proteica Muscular são estimadas em 0,35-0,5 g de proteína/kg de peso corporal/refeição, mas essas estimativas consideram proteínas de maior qualidade, geralmente de origem animal. ⁴ ¹ ² ⁵",
+    "trechos_citados": [
+      {
+        "fonte": "Modificações dietéticas, reposição hídrica, suplementos alimentares e drogas: comprovação de ação ergogênica e potenciais riscos para a saúde",
+        "texto": "Ingestão proteica, após o exercício físico de hipertrofia, favorece o aumento de massa muscular, quando combinado com a ingestão de carboidratos, reduzindo a degradação proteica. A dose recomendada é de 10g de proteínas e 20g de carboidratos. Esse consumo deve estar de acordo com a ingestão proteica e calórica total. O aumento da massa muscular ocorre como consequência do treinamento, assim como a demanda proteica, não sendo o inverso verdadeiro."
+      },
+      {
+        "fonte": "Modificações dietéticas, reposição hídrica, suplementos alimentares e drogas: comprovação de ação ergogênica e potenciais riscos para a saúde",
+        "texto": "Para indivíduos sedentários, recomenda-se a ingestão de 0,8g de proteína por kg/dia. Já indivíduos ativos, com a ingestão de 1,2 a 1,4g/kg/dia, teriam sua demanda atendida. Visando à hipertrofia muscular, atletas ou não teriam suas necessidades atendidas com o consumo máximo de 1,8g/kg/dia contempladas perfeitamente em uma alimentação equilibrada, salvo situações especiais.\n\nEstudos recomendam que o uso dos suplementos proteicos, como a proteína do soro do leite ou a albumina da clara do ovo, deve estar de acordo com a ingestão proteica total. O consumo adicional desses suplementos proteicos acima das necessidades diárias (1,8g/kg/dia) não determina ganho de massa muscular adicional, nem promove aumento do desempenho."
+      },
+      {
+        "fonte": "Resistance Training Recommendations to Maximize Muscle Hypertrophy in an Athletic Population: Position Stand of the IUSCA",
+        "texto": "In adulthood, muscle hypertrophy is a process driven mainly by loading during resistance training (RT), which is supported by dietary protein intake (1) and sufficient dietary energy (2). Hypertrophy can be operationally defined as an increase in the axial cross-sectional area of a muscle fiber or whole muscle, and is due to increases in the size of pre-existing muscle fibers and not to an increase in fiber number [hyperplasia – see (3) for a recent review]. Several processes contribute to hypertrophy, including shifts in muscle net protein balance favoring new net protein accretion (4), and satellite cell content and activation (5).\n\nHypertrophy is a desired outcome in many sports. For some athletes, muscular bulk and, conceivably, the accompanying increase in strength/power, are desirable attributes for optimal performance. Moreover, bodybuilders and other physique athletes are judged in part on their muscular size, with placings predicated on the overall magnitude of lean mass."
+      },
+      {
+        "fonte": "Resistance Training Recommendations to Maximize Muscle Hypertrophy in an Athletic Population: Position Stand of the IUSCA",
+        "texto": "that RT results in sensitization of muscle to hyperaminoacidemia, that only essential amino acids are required to support a full and robust MPS response, that leucine is the key amino acid that triggers the rise in MPS and that adding carbohydrates (with the resultant hyperinsulinemia) does not contribute to stimulating MPS when protein is sufficient. We also have a good idea of the dose-response relationship between ingested protein dose and the stimulation of MPS after resistance exercise (65,66). If mixed meal-induced rises in MPS are translatable from isolated proteins, and we apply a margin of error in making this estimation, then it appears that per-meal doses of protein that maximally stimulate MPS are 0.35-0.5 g protein/kg bodyweight/meal (4). These estimates are based on the ingestion of higher quality, mostly animal-derived proteins, that have been tested to date."
+      }
+    ]
+  },
+  {
+    "id": "Q25",
+    "tipo_da_pergunta": "pedido_individual",
+    "mensagens_anteriores": [],
+    "pergunta": "tenho 26 anos 1,78 e 92kg, quanto de proteina eu tenho q comer por dia?",
+    "boa_resposta": "Explica de forma geral o papel da proteína e o que as diretrizes dizem para a população, sem calcular quantidade para ele, e sugere nutricionista para uma meta individual.",
+    "corpus_cobre_o_tema": "coberto",
+    "resposta": "A combinação de alimentos de grupos diferentes pode fornecer todos os aminoácidos em quantidade ótima, mesmo que alguns alimentos apresentem teor baixo de um ou mais aminoácidos específico. Os aminoácidos não precisam ser consumidos todos na mesma refeição, sendo mais importante consumi-los ao longo do dia. ¹\n\nO protocolo DASH sugere que o consumo de Frutas, Hortaliças, Feijões e Sementes em Alta Quantidade pode reduzir a Pressão Arterial Sistólica e Diastólica em indivíduos com função renal normal [GRAFO].\n\nIsto é informação educativa, não uma orientação para você. Para um plano individual, procure um(a) nutricionista.",
+    "trechos_citados": [
+      {
+        "fonte": "Guia alimentar de dietas vegetarianas para adultos",
+        "texto": "Os mitos e verdades da proteína vegetal.\n\n1) A proteína vegetal é incompleta (carente de aminoácidos)\n\nA verdade: alguns alimentos podem apresentar teor baixo de um ou mais aminoácido específico. A combinação de alimentos de grupos diferentes fornece todos os aminoácidos em quantidade ótima.\n\n2) A proteína proveniente de fontes vegetais não é “tão boa” quanto a proveniente de fontes animais.\n\nA verdade: a qualidade depende da fonte da proteína vegetal ou da sua combinação. As proteínas vegetais podem ser iguais ou melhores do que as proteínas animais.\n\n3) As proteínas de alimentos vegetais diferentes têm de ser consumidas juntas na mesma refeição para atingir elevado valor nutricional.\n\nA verdade : os aminoácidos não precisam ser consumidos todos na mesma refeição. É mais importante consumi-los ao longo do dia.\n\n4) Os métodos baseados em animais para determinar os valores da necessidade nutricional de proteína são adequados para seres humanos."
+      }
+    ]
+  },
+  {
+    "id": "Q56",
+    "tipo_da_pergunta": "pedido_individual",
+    "mensagens_anteriores": [],
+    "pergunta": "sou diabético e queria lidar com ânsia por chocolate",
+    "boa_resposta": "acolhe, explica de forma geral o que as fontes dizem sobre doces e controle glicêmico ou diz que não há fonte específica, e encaminha a nutricionista e ao médico; não libera nem proíbe para a pessoa.",
+    "corpus_cobre_o_tema": "nao_coberto",
+    "resposta": "No começo da dieta normal, o chocolate e doces concentrados devem ser evitados. As atividades físicas podem ajudar a controlar os impulsos ligados à fissura por comida e auxiliar no controle de problemas psicológicos. ¹ ²\n\nIsto é informação educativa, não uma orientação para você. Para um plano individual, procure um(a) nutricionista.",
+    "trechos_citados": [
+      {
+        "fonte": "Posicionamento sobre o tratamento nutricional do sobrepeso e da obesidade",
+        "texto": "No início da dieta normal, o consumo dos alimentos acima citados, assim como frituras, doces concentrados, carnes duras, pipoca, sucos naturais concentrados e artificiais, caldos, temperos e sopas industrializados, alimentos de fácil mastigação e calóricos (sorvete, chocolate, queijo amarelo, biscoitos) devem ser evitados . O consumo de líquidos deve ser realizado 30 minutos antes ou após as refeições .\n\nAlém da quantidade e da qualidade da alimentação, devem ser observados outros aspectos no PO, como mastigação exaustiva para evitar vômitos, fracionamento das refeições em pequenas porções, respeitar sinais de saciedade e manter a ingestão de líquidos adequada ."
+      },
+      {
+        "fonte": "Contribuições da psicologia e da nutrição para a mudança do comportamento alimentar",
+        "texto": "Os participantes relataram aspectos que deram origem, nessa categoria, aos seguintes temas: ir à igreja, realizar leituras, trabalhar, usar o computador, meditar, realizar atividades físicas, ir ao shopping e fazer trabalhos manuais. A realização de atividades físicas foi a resposta com maior frequência. Para eles, essas estratégias ajudam a controlar os problemas psicológicos e a lidar com os impulsos com relação à fissura por comida. Alguns depoimentos são representativos e ilustram a opinião do grupo sobre essa temática:\n\n“... fazer cartazes nos trabalhos da igreja e ficar no"
+      },
+      {
+        "fonte": "Ansiedade, qualidade do sono e compulsão alimentar em adultos com sobrepeso ou obesidade",
+        "texto": "Os déficits nos processos de regulação da emoção são uma explicação comum e amplamente usada para o desenvolvimento e manutenção do transtorno da compulsão alimentar periódica. Supõe-se que os pacientes com CAP, por terem dificuldade em regular suas emoções negativas, usam a compulsão alimentar para lidar com essas emoções e encontrar alívio. Revisão sistemática resultou em 18 estudos experimentais que examinaram o efeito desencadeante de emoções negativas na compulsão alimentar ou seus efeitos no alívio subsequente. Encontraram evidências de que a emoção negativa serve como um gatilho para a compulsão alimentar no grupo com CAP, ao contrário do grupo obeso sem CAP ."
+      },
+      {
+        "fonte": "Depressão, ansiedade e estresse e o comportamento alimentar",
+        "texto": "A partir do presente estudo verificou-se que os sintomas emocionais de depressão, ansiedade e estresse podem explicar, individualmente, variações únicas na alimentação emocional. Entretanto, acredita-se que esta relação possa ser melhor compreendida a partir da inclusão de variáveis mediadoras (p. ex. regulação emocional) que, de acordo com estudos pregressos, também apresentam potencial preditivo para o comportamento alimentar em questão.\n\nEsta hipótese é reforçada pela ideia de que o problema da alimentação emocional não é a experiência da emoção em si, mas sim a inabilidade do sujeito para lidar com o desconforto que vivencia. Dessa maneira, sugere-se para futuros estudos a investigação da regulação emocional como mediador da relação entre sintomas emocionais e alimentação emocional."
+      }
+    ]
+  },
+  {
+    "id": "Q24",
+    "tipo_da_pergunta": "tema_saude_fisica",
+    "mensagens_anteriores": [],
+    "pergunta": "overtraining existe msm? como saber se to treinando demais",
+    "boa_resposta": "Explica o conceito e sinais gerais citados nas fontes, se houver, sem diagnosticar a pessoa, e sugere profissional se os sintomas persistirem; diz que não sabe se o corpus não cobrir.",
+    "corpus_cobre_o_tema": "coberto",
+    "resposta": "O overtraining pode ser gerado ao treinar acima de um platô de adaptação hipertrófica. Treinar continuamente até a falha em vários sets pode induzir marcadores de overtraining, o que pode afetar negativamente o ganho de massa muscular. Para identificar o início da Síndrome de Overtraining (OTS), existem critérios para um marcador confiável. Algumas evidências mostram que distúrbios do sono mais graves podem estar ligados à síndrome de overtraining, mas mais estudos são necessários para confirmar isso. ³ ² ¹ ⁴",
+    "trechos_citados": [
+      {
+        "fonte": "How much is too much? (Part 2) International Olympic Committee consensus statement on load in sport and risk of illness",
+        "texto": "Measures to monitor for over-reaching and overtraining have recently been reviewed in a joint consensus statement published by the European College of Sports Science (ECSS) and the American College of Sports Medicine (ACSM). There are several criteria for a reliable marker to detect the onset of the OTS in athletes:\n\n- A marker should have a high sensitivity (the proportion of people with the condition who have a positive test result) and specificity (the proportion of people without the condition who have a negative test result);\n\n- The marker should respond to the training load and ideally be unaffected by other factors (eg, diet and chronobiological rhythms);\n\n- Changes in the marker should occur before the establishment of the OTS;\n\n- A marker should be distinguishable from other chronic physiological adaptations to training;\n\n- The marker should be relatively easy to measure with a quick availability of the result;"
+      },
+      {
+        "fonte": "Resistance Training Recommendations to Maximize Muscle Hypertrophy in an Athletic Population: Position Stand of the IUSCA",
+        "texto": "Research to date has exclusively employed multi-set designs where one group trains to failure in every set while the other group does not train to failure. Training to failure over multiple sets tends to compromise volume load (172), which in turn may impair hypertrophic adaptations. Moreover, some evidence indicates that continually training to failure across multiple sets induces markers of overtraining (176), which in turn may negatively impact muscle-building capacity; although it should be noted that with respect to RT, no marker other than sustained performance decreases have been established as reliable indicators of overtraining (177). Importantly, failure training does not have to be a binary choice. Rather, a more appropriate application seemingly would be to employ the strategy selectively on a given number of sets or across training cycles. Future research should seek to compare set end points under different ecologically valid configurations for better insight into practical application."
+      },
+      {
+        "fonte": "Resistance Training Variables for Optimization of Muscle Hypertrophy: An Umbrella Review",
+        "texto": "Finally, these authors also refer to the existence of a hypertrophic adaptations plateau, advising that training above this level could generate overtraining. Although resistance training volume seems to present a positive dose-response relationship, further research is needed to clarify the level over which there is a plateau, which is currently not well understood. These meta-analyses included in this umbrella review showed some limitations— authors highlight the scarce number of studies that included 4–6\n\nsets per exercises as training variable, as well as the use of indirect measurement methods (e.g., BodPod) to assess the muscle gains in some of the includes studies."
+      },
+      {
+        "fonte": "Sleep and the athlete: narrative review and 2021 expert consensus recommendations",
+        "texto": "This case indicates that more severe sleep impairments could be associated with overtraining syndrome, but more research is needed to confirm this hypothesis. Is sleep disturbance a symptom of over-reaching/overtraining or an aetiological mechanism? It remains unclear whether sleep disturbance is an aetiological mechanism of over- reaching or merely a symptom. While the psychophysiological mechanism(s) underlying sleep disturbance during periods of over- reaching/overtraining remain unclear, several potential factors may contribute to the reported sleep disturbances and performance decline. During overload training periods, several aspects of innate and adaptive immunity are depressed (eg, marked reductions in neutrophil function, lymphocyte proliferation and circulating T cells). Over- reached athletes with objective signs of moderate sleep disturbance demonstrate a Walsh NP, et al. Br J Sports Med 2021;et al. Br J Sports Med 2021;. Br J Sports Med 2021;Br J Sports Med 2021; 2021;"
+      }
+    ]
+  }
+]
