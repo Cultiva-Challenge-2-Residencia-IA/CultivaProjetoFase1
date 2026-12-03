@@ -172,9 +172,9 @@ Consequências práticas:
 
 ## CI e avaliação
 
-- Obrigatórios no CI: ruff, pytest e `verify_corpus.py`. O job "Gates de avaliação" é informativo: benchmark v1 determinístico e `gate.py` contra o baseline da branch de destino (regressão máxima de 5 p.p., guardrail legal em 100%). Detalhes do job, do cache de vetores e dos gates de risco e de abstenção: `docs/agentes/estado-do-codigo.md`, seção CI.
+- Obrigatórios no CI: ruff, pytest e `verify_corpus.py`. O job "Gates de avaliação" é informativo: benchmark v1 determinístico e `gate.py` contra o baseline da branch de destino (regressão máxima de 5 p.p., guardrail legal em 100%). Em PR, só roda quando o PR mexe no que muda o resultado (filtro de caminhos no job `mudancas`); na `main`, sempre. Módulo novo importado pelo benchmark ou pelo gate entra no filtro (`tests/test_ci_filtro_avaliacao.py` confere). Detalhes do job, do cache de vetores e dos gates de risco e de abstenção: `docs/agentes/estado-do-codigo.md`, seção CI.
 - Mudanças que alterem as métricas atualizam `eval/baselines/benchmark_offline.json` com justificativa no PR.
-- Mudar Trechos, modelo de embeddings, prefixos ou parâmetros do HNSW gera uma coleção nova no ChromaDB; os vetores vêm do cache por modelo e texto (`EMBEDDING_CACHE_PATH`).
+- Mudar Trechos, modelo de embeddings, prefixos ou parâmetros do HNSW gera uma coleção nova no ChromaDB; os vetores vêm do cache por modelo e texto (`EMBEDDING_CACHE_PATH`). No CI, as notas do reranker também ficam em cache (`RERANKER_CACHE_PATH`, desligado no produto).
 - Ao aprovar ou reprovar uma fonte, regenere os Trechos, o benchmark e os artefatos da demonstração.
 - Se o teste de recall do HNSW falhar depois de o corpus crescer, aumente `ef_search` em vez de afrouxar o teste.
 

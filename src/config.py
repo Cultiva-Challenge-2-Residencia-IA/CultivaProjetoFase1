@@ -207,6 +207,11 @@ RERANKER_MODELO = os.getenv("RERANKER_MODELO", "jinaai/jina-reranker-v2-base-mul
 RERANKER_CANDIDATOS = int(os.getenv("RERANKER_CANDIDATOS", "20"))
 RERANKER_NUTRICAO = _ligado("CULTIVA_RERANKER_NUTRICAO", "true")
 RERANKER_SAUDE_FISICA = _ligado("CULTIVA_RERANKER_SAUDE_FISICA", "true")
+# Cache em disco das notas do reranker, por modelo, pergunta e texto do Trecho (CacheDeNotas em
+# src/retrieval/reranker_cruzado.py). Vazio (padrão) desliga: o produto não grava nada derivado das
+# perguntas dos usuários. O CI liga no job de avaliação, que repete as mesmas perguntas do golden set.
+_cache_notas = os.getenv("RERANKER_CACHE_PATH", "").strip()
+RERANKER_CACHE_PATH = Path(_cache_notas) if _cache_notas else None
 # Filtro de relevância antes da síntese, por área: Trecho com nota do cross-encoder abaixo do limiar
 # não vai para a síntese; sem nenhum, a resposta é a lacuna explícita (src/rag/relevancia.py). Limiar
 # calibrado no dev das duas áreas juntas (lacuna indevida <= 5%; 0,146 com o MiniLM, 0,145 com o
