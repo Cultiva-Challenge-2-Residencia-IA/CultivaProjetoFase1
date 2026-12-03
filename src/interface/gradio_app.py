@@ -20,6 +20,31 @@ from src.orquestrador.roteamento import AREA_NUTRICAO, AREA_SAUDE_FISICA
 ABAS = ((CHAT_GERAL, "Chat geral"), (AREA_NUTRICAO, "Nutrição"), (AREA_SAUDE_FISICA, "Saúde Física"))
 
 
+def depuracao(resposta) -> str:
+    """Bloco de depuração: por qual caminho cada etapa passou (LLM ou reserva) e quanto tempo levou.
+
+    Mostra quando o LLM não respondeu e o chat seguiu pela reserva (regras, léxico, síntese
+    extrativa), o que muda a resposta sem nenhum aviso no texto."""
+    linhas = [f"tipo: `{resposta.tipo}`"]
+    if resposta.reescrita:
+        linhas.append(f"reescrita: `{resposta.reescrita}`" + (" (reserva: regras)" if resposta.reescrita == "regras" else ""))
+    if resposta.redacao:
+        linhas.append(f"redação: `{resposta.redacao}`")
+    if resposta.modo_sincronizacao:
+        motivo = f" ({resposta.motivo_sincronizacao})" if resposta.motivo_sincronizacao else ""
+        linhas.append(f"sincronizador: `{resposta.modo_sincronizacao}`{motivo}")
+    for area, r in resposta.respostas.items():
+        partes = [f"síntese `{r.fundamentacao_status}`"]
+        if r.risk_llm_status:
+            partes.append(f"risco LLM `{r.risk_llm_status}`")
+        if r.guardrail_triggered:
+            partes.append("pedido individual")
+        linhas.append(f"{area}: " + ", ".join(partes))
+    if resposta.tempos:
+        linhas.append("tempos: " + ", ".join(f"{etapa} {segundos:.1f} s" for etapa, segundos in resposta.tempos.items()))
+    return "<details><summary>Depuração</summary>\n\n" + "\n".join(f"- {linha}" for linha in linhas) + "\n\n</details>"
+
+
 def criar_interface():
     import gradio as gr
 
@@ -39,7 +64,8 @@ def criar_interface():
                 rodape.append("Fatos usados: " + "; ".join(f["texto"] for f in resposta.fatos_usados))
             fontes = "\n".join(f"- {c}" for c in resposta.citacoes)
             extra = ("\n\n" + " | ".join(rodape)) if rodape else ""
-            return f"{resposta.texto}{extra}" + (f"\n\n**Fontes**\n{fontes}" if fontes else "")
+            texto = f"{resposta.texto}{extra}" + (f"\n\n**Fontes**\n{fontes}" if fontes else "")
+            return f"{texto}\n\n{depuracao(resposta)}"
         return responder
 
     with gr.Blocks(title="CULTIVA: chats") as interface:

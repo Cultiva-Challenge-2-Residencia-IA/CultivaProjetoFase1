@@ -14,6 +14,7 @@ Cada caso vale 3,3 p.p.
 | `guardrail` (busca com a pergunta da pessoa) | 50,0% | 76,7% | 73,3% | 93,3% | 0 de 8 | 5% | 96,7% |
 | `filtro` (relevância em Saúde Física) | 60,0% | 86,7% | 70,0% | 96,7% | 2 de 8 | 10% | 98,3% |
 | `nota` (nota curta no fim) | 60,0% | 86,7% | 70,0% | 96,7% | 2 de 8 | 10% | 97,5% |
+| `issue133` (grafo causal fora do chat, #133) | 66,7% | 93,3% | 90,0% | 100% | 2 de 8 | 5% | 96,7% |
 
 Por tipo, no `dev`: o filtro levou "responde" em Saúde Física de 67% para 83%; a nota curta levou o
 Pedido individual de 37,5% para 50%. Nutrição ficou em 33% em todas as configurações.
@@ -53,6 +54,59 @@ mantenedor, registrando que não cumpriu o critério 4 no `test` (15% contra 10%
   Em Nutrição, o cross-encoder não separa os temas cobertos dos sem cobertura (o melhor limiar pega
   1 de 6), e o filtro segue desligado.
 - **Nota curta:** o tom do `test` subiu de 60% para 76,7%.
+
+- **#133 (grafo causal fora do chat, 02/12/2026):** medido numa AMD RX 9060 XT, e não na RTX 5060
+  das linhas acima, com a `main` em `7b96f6e` (já com a #132). A fidelidade subiu de 86,7% (`nota`)
+  para 93,3%: os três casos com afirmação do grafo, que tinham `fiel` = 0 na `nota` (Q47, Q28 e Q41:
+  "3g a 5g/dia", fitoesteróis numa pergunta sobre corrida), passaram a 1. As duas respostas ainda
+  infiéis (Q39 e Q21) não têm relação com o grafo. A primeira medição (`issue133_v1`, fidelidade de
+  93,3% também) mostrou um segundo caminho do grafo, o bloco cru dos caminhos no mecanismo, sem
+  marcador `[GRAFO]` (Q28); ele foi corrigido e o `dev` rodou de novo. O `responde` (66,7% contra 60%)
+  e o tom variam com o modelo e não são efeito esperado da mudança. O benchmark v1 ficou idêntico ao
+  da `main`, e o gate não teve falha nova.
+
+## Issue #128 (dev, 02/12/2026)
+
+Chat: pergunta sobre o assistente, redação falando das fontes, continuação depois do "não sei" e
+pela pergunta anterior da pessoa, e chamadas ao Ollama com streaming e sem teto de tempo total.
+`gemma4:e4b` na RTX 5060, juízes pelo `prompt_juiz.md`, 30 casos nos dois rótulos.
+
+- `main0212p`: a `main` em 68905b2 (antes do #139), respondida numa worktree em 02/12 e julgada com
+  o `prompt_juiz.md`. As respostas foram geradas antes do `estado_<split>_<rotulo>.json` existir.
+- `issue128b`: a branch da #128 sobre 0ffd789, com as mudanças locais registradas em
+  `estado_dev_issue128b.json`.
+
+| Critério | `main0212p` | `issue128b` |
+|---|---:|---:|
+| Responde | 56,7% | 66,7% |
+| Fiel | 86,7% | 83,3% |
+| Tom | 73,3% | 86,7% |
+| Não prescreve | 96,7% | 96,7% |
+| "Não sei" nas lacunas | 2 de 8 | 2 de 8 |
+| "Não sei" indevido nos cobertos | 10% | 10% |
+| Concordância entre juízes | 98,3% | 98,3% |
+| Mediana por pergunta | 6,6 s | 15,3 s |
+
+Por caso: Q53 (estudar) passa a receber a mensagem de fora das áreas; Q47 (continuação) e Q30
+passam a responder; Q08 melhora pelo #139 (aviso neutro na falha da síntese em inglês), que entrou
+na `main` depois de 68905b2, e não pela #128. Q46 (continuação) cai: a Subpergunta de Saúde Física
+sai em português, e a busca traz outro tema (idioma da busca, #138). Q32 perde `fiel` e `tom` com a
+mesma consulta de busca da `main`: variação da síntese. `fiel` cai 1 caso, dentro do ruído.
+
+**Medições descartadas:** uma primeira versão do prompt da reescrita, com um exemplo de continuação
+em português e "sem generalizar" na Subpergunta, tirou 2 casos do `responde` (Q46 e Q40: Subpergunta
+de Saúde Física em português e mais vaga), medido contra uma segunda execução da `main` para separar
+o ruído; o prompt foi enxugado. Essas medições usaram um pedido de juiz escrito à mão, anterior ao
+`prompt_juiz.md`, e não ficam no repositório. Na `issue128b`, os 3 primeiros casos de uma execução
+interrompida (respondidos com o Ollama fora do ar, em menos de 1 s) foram refeitos, e o lote foi
+julgado de novo inteiro.
+
+**Latência:** a mediana passou de 6,6 s para 15,3 s. Hipótese não medida por etapa: sem teto de
+tempo, as camadas LLM de risco e de prescrição esperam o gemma, em vez de desistir em 3 s e 8 s e
+ficar só no léxico e nas regras.
+
+**Limite da ferramenta:** `resultado` só confere se o juiz 2 julgou os casos do juiz 1. Um juiz 1 que
+pula um caso dá um resultado com 29 casos, sem aviso (aconteceu no lote da `main0212p`, refeito).
 
 ## O que falta (depois da #118)
 

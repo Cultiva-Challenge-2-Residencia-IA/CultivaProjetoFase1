@@ -186,3 +186,32 @@ def test_redacao_nao_tira_a_nota_legal_quando_o_corpo_fica_vazio(tmp_path):
     llm = LLMFalso(redacao=_redacao(("Qualquer texto.", [1])))
     r = _servico(tmp_path, agentes, llm).enviar(AREA_NUTRICAO, "u1", "c1", "Quantas calorias eu devo comer?")
     assert r.texto.startswith("NOTA LEGAL.")
+
+
+def test_redacao_aceita_nao_mostra_o_rotulo_do_grafo(tmp_path):
+    # Revisão do PR #141: o redator herda os marcadores da origem, inclusive o [GRAFO].
+    class AgenteGrafo(AgenteFalso):
+        def responder(self, *args, **kwargs):
+            r = super().responder(*args, **kwargs)
+            return r.model_copy(update={"evidence_summary": "A creatina aumenta a força segundo os ensaios [T1][GRAFO]."})
+
+    agentes = {AREA_NUTRICAO: AgenteGrafo(AREA_NUTRICAO), AREA_SAUDE_FISICA: AgenteFalso(AREA_SAUDE_FISICA)}
+    llm = LLMFalso(redacao=_redacao(("Os ensaios mostram que a creatina aumenta a força.", [1])))
+    r = _servico(tmp_path, agentes, llm).enviar(AREA_NUTRICAO, "u1", "c1", "Creatina funciona?")
+    assert r.redacao == "aceita" and "[GRAFO]" in r.texto_com_marcadores
+    assert "[GRAFO]" not in r.texto
+
+
+def test_nao_sei_por_so_haver_frase_do_grafo_nao_passa_pelo_redator(tmp_path):
+    from src.rag.abstencao import MENSAGEM_NAO_SEI
+
+    class AgenteSoGrafo(AgenteFalso):
+        def responder(self, *args, **kwargs):
+            r = super().responder(*args, **kwargs)
+            return r.model_copy(update={"evidence_summary": "A tapioca é indicada para quem tem diabetes [GRAFO]."})
+
+    agentes = {AREA_NUTRICAO: AgenteSoGrafo(AREA_NUTRICAO), AREA_SAUDE_FISICA: AgenteFalso(AREA_SAUDE_FISICA)}
+    llm = LLMFalso(redacao=_redacao(("Não tenho base nas fontes para responder isso agora.", [1])))
+    r = _servico(tmp_path, agentes, llm).enviar(AREA_NUTRICAO, "u1", "c1", "Tapioca serve para diabetes?")
+    assert r.redacao is None and r.texto == MENSAGEM_NAO_SEI
+    assert not any("redator" in sistema.lower() for sistema, _ in llm.pedidos)

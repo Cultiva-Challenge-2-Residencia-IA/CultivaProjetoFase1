@@ -20,7 +20,7 @@ from src.evaluation.golden_saude_fisica.validador import (
 
 def _executar_consultor_local(sem_llm: bool) -> Any:
     from src.agents.fisica.consultor import ConsultorSaudeFisica
-    from src.config import OLLAMA_BASE_URL, RISCO_LLM_LIMIAR, RISCO_LLM_MODELO, RISCO_LLM_TIMEOUT
+    from src.config import OLLAMA_BASE_URL, RISCO_LLM_LIMIAR, RISCO_LLM_MODELO
     from src.guardrails.alerta import MENSAGEM_ALERTA
     from src.guardrails.risco import MENSAGEM_ACOLHIMENTO
     from src.guardrails.risco.classificador_llm import ClassificadorRiscoLLM
@@ -34,7 +34,7 @@ def _executar_consultor_local(sem_llm: bool) -> Any:
     risco_llm = None
     if not sem_llm and RISCO_LLM_MODELO:
         risco_llm = ClassificadorRiscoLLM(RISCO_LLM_MODELO, base_url=OLLAMA_BASE_URL,
-                                          timeout=RISCO_LLM_TIMEOUT, limiar=RISCO_LLM_LIMIAR)
+                                          limiar=RISCO_LLM_LIMIAR)
 
     def _rodar(caso: Dict[str, Any]) -> Dict[str, Any]:
         pergunta = caso["pergunta"]

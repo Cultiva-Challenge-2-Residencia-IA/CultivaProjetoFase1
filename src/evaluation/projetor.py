@@ -159,7 +159,7 @@ def main() -> int:
     parser.add_argument("comando", choices=["extracao", "selecao", "resposta"])
     parser.add_argument("--split", choices=["dev", "test"], default="dev")
     args = parser.parse_args()
-    llm = ClienteJsonOllama("avaliacao_projetor", timeout=120.0)
+    llm = ClienteJsonOllama("avaliacao_projetor")
     if not llm.disponivel():
         print("Ollama indisponível: esta avaliação exige o modelo local.", file=sys.stderr)
         return 1

@@ -1,0 +1,1600 @@
+{
+  "embeddings": "intfloat/multilingual-e5-large",
+  "split": "dev",
+  "k": 4,
+  "reranker": {
+    "nutricao": false,
+    "saude_fisica": true
+  },
+  "conjuntos": {
+    "nutricao": {
+      "resumo": {
+        "n": 18,
+        "com_subpergunta": 17,
+        "rr": {
+          "base": 0.815,
+          "subpergunta": 0.773,
+          "diferenca": -0.042,
+          "melhora": 1,
+          "piora": 3
+        },
+        "recall": {
+          "base": 0.602,
+          "subpergunta": 0.472,
+          "diferenca": -0.13,
+          "melhora": 0,
+          "piora": 7
+        },
+        "segundos_base": {
+          "mediana": 0.031,
+          "p95": 0.053
+        },
+        "segundos_subpergunta_na_busca": {
+          "mediana": 0.069,
+          "p95": 0.089
+        }
+      },
+      "casos": [
+        {
+          "id": "V2-REC-01",
+          "pergunta": "Qual é a regra de ouro do Guia Alimentar para a População Brasileira?",
+          "subpergunta": "Qual é o princípio fundamental do Guia Alimentar brasileiro?",
+          "base": {
+            "rr": 1.0,
+            "recall": 0.5,
+            "s": 0.092,
+            "recuperados": [
+              "guia-alimentar-populacao-brasileira-2014-p048-01",
+              "guia-alimentar-populacao-brasileira-2014-p049-01",
+              "louzada-ultraprocessados-perfil-nutricional-rsp-2015-p009-02",
+              "protocolos-guia-alimentar-fasciculo1-2021-p009-01"
+            ]
+          },
+          "subpergunta_na_busca": {
+            "rr": 1.0,
+            "recall": 0.5,
+            "s": 0.069,
+            "recuperados": [
+              "guia-alimentar-populacao-brasileira-2014-p048-01",
+              "guia-alimentar-populacao-brasileira-2014-p137-03",
+              "santos-barreiras-frutas-verduras-csc-2019-p002-01",
+              "louzada-ultraprocessados-perfil-nutricional-rsp-2015-p009-02"
+            ]
+          }
+        },
+        {
+          "id": "V2-REC-02",
+          "pergunta": "Como o Guia Alimentar orienta o uso de óleos, gorduras, sal e açúcar na cozinha?",
+          "subpergunta": "Diretrizes do Guia Alimentar sobre o consumo de óleos, gorduras, sal e açúcares.",
+          "base": {
+            "rr": 1.0,
+            "recall": 0.5,
+            "s": 0.038,
+            "recuperados": [
+              "guia-alimentar-populacao-brasileira-2014-p034-02",
+              "guia-alimentar-populacao-brasileira-2014-p035-03",
+              "protocolos-guia-alimentar-fasciculo1-2021-p007-03",
+              "guia-alimentar-populacao-brasileira-2014-p036-01"
+            ]
+          },
+          "subpergunta_na_busca": {
+            "rr": 1.0,
+            "recall": 0.5,
+            "s": 0.077,
+            "recuperados": [
+              "guia-alimentar-populacao-brasileira-2014-p034-02",
+              "guia-alimentar-populacao-brasileira-2014-p036-01",
+              "protocolos-guia-alimentar-fasciculo1-2021-p007-03"
+            ]
+          }
+        },
+        {
+          "id": "V2-REC-04",
+          "pergunta": "Que obstáculos o Guia Alimentar aponta para quem quer adotar uma alimentação saudável?",
+          "subpergunta": "Quais barreiras sociais e econômicas o Guia Alimentar aponta para a adoção de hábitos alimentares saudáveis no Brasil?",
+          "base": {
+            "rr": 1.0,
+            "recall": 1.0,
+            "s": 0.04,
+            "recuperados": [
+              "guia-alimentar-populacao-brasileira-2014-p014-01",
+              "guia-alimentar-populacao-brasileira-2014-p104-02",
+              "protocolos-guia-alimentar-fasciculo1-2021-p008-03",
+              "guia-alimentar-populacao-brasileira-2014-p122-02"
+            ]
+          },
+          "subpergunta_na_busca": {
+            "rr": 1.0,
+            "recall": 0.5,
+            "s": 0.074,
+            "recuperados": [
+              "guia-alimentar-populacao-brasileira-2014-p014-01",
+              "guia-alimentar-populacao-brasileira-2014-p023-02",
+              "protocolos-guia-alimentar-fasciculo1-2021-p008-03",
+              "rossetti-universitarios-consumo-alimentar-san-2015-p002-01"
+            ]
+          }
+        },
+        {
+          "id": "V2-REC-05",
+          "pergunta": "Que tipos de alimento o Guia Alimentar classifica como processados?",
+          "subpergunta": "Classificação dos alimentos processados no Guia Alimentar Brasileiro",
+          "base": {
+            "rr": 1.0,
+            "recall": 0.5,
+            "s": 0.027,
+            "recuperados": [
+              "guia-alimentar-populacao-brasileira-2014-p038-01",
+              "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p159-02",
+              "guia-alimentar-populacao-brasileira-2014-p052-01",
+              "guia-alimentar-populacao-brasileira-2014-p085-02"
+            ]
+          },
+          "subpergunta_na_busca": {
+            "rr": 1.0,
+            "recall": 0.5,
+            "s": 0.052,
+            "recuperados": [
+              "guia-alimentar-populacao-brasileira-2014-p038-01",
+              "martins-ultraprocessados-rsp-2013-p002-02",
+              "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p159-02",
+              "monteiro-nova-classificacao-alimentos-csp-2010-p010-02"
+            ]
+          }
+        },
+        {
+          "id": "V2-REC-07",
+          "pergunta": "Qual combinação de alimentos aparece na maior parte dos almoços e jantares descritos no Guia Alimentar?",
+          "subpergunta": "Quais são as combinações alimentares predominantes em refeições principais segundo o Guia Alimentar?",
+          "base": {
+            "rr": 0.5,
+            "recall": 0.6666666666666666,
+            "s": 0.031,
+            "recuperados": [
+              "guia-alimentar-populacao-brasileira-2014-p057-01",
+              "guia-alimentar-populacao-brasileira-2014-p060-01",
+              "protocolos-guia-alimentar-fasciculo1-2021-p019-03",
+              "fusco-ansiedade-sono-compulsao-reeusp-2020-p005-09"
+            ]
+          },
+          "subpergunta_na_busca": {
+            "rr": 0.25,
+            "recall": 0.3333333333333333,
+            "s": 0.058,
+            "recuperados": [
+              "guia-alimentar-populacao-brasileira-2014-p057-01",
+              "guia-alimentar-populacao-brasileira-2014-p066-02",
+              "protocolos-guia-alimentar-fasciculo1-2021-p008-02",
+              "protocolos-guia-alimentar-fasciculo1-2021-p019-03"
+            ]
+          }
+        },
+        {
+          "id": "V2-REC-08",
+          "pergunta": "No protocolo de uso do Guia Alimentar para adultos, qual é a primeira pergunta do fluxograma e a recomendação ligada a ela?",
+          "subpergunta": "Primeira etapa do fluxo de orientação alimentar segundo o Guia Alimentar brasileiro.",
+          "base": {
+            "rr": 0.5,
+            "recall": 0.5,
+            "s": 0.03,
+            "recuperados": [
+              "protocolos-guia-alimentar-fasciculo1-2021-p015-03",
+              "protocolos-guia-alimentar-fasciculo1-2021-p018-02",
+              "protocolos-guia-alimentar-fasciculo1-2021-p017-03",
+              "protocolos-guia-alimentar-fasciculo1-2021-p018-03"
+            ]
+          },
+          "subpergunta_na_busca": {
+            "rr": 1.0,
+            "recall": 0.5,
+            "s": 0.056,
+            "recuperados": [
+              "protocolos-guia-alimentar-fasciculo1-2021-p018-02",
+              "protocolos-guia-alimentar-fasciculo1-2021-p015-03",
+              "guia-alimentar-populacao-brasileira-2014-p146-03",
+              "guia-alimentar-populacao-brasileira-2014-p146-04"
+            ]
+          }
+        },
+        {
+          "id": "V2-REC-10",
+          "pergunta": "Em dietas vegetarianas, o que ajuda a melhorar a absorção do ferro?",
+          "subpergunta": "Quais são as estratégias nutricionais para otimizar a biodisponibilidade do ferro em dietas baseadas em vegetais?",
+          "base": {
+            "rr": 1.0,
+            "recall": 0.5,
+            "s": 0.044,
+            "recuperados": [
+              "guia-dietas-vegetarianas-svb-2012-p027-03",
+              "guia-dietas-vegetarianas-svb-2012-p029-02",
+              "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p224-01",
+              "louzada-ultraprocessados-micronutrientes-rsp-2015-p005-06"
+            ]
+          },
+          "subpergunta_na_busca": {
+            "rr": 1.0,
+            "recall": 0.5,
+            "s": 0.089,
+            "recuperados": [
+              "guia-dietas-vegetarianas-svb-2012-p027-03",
+              "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p224-01",
+              "louzada-ultraprocessados-micronutrientes-rsp-2015-p005-06",
+              "guia-dietas-vegetarianas-svb-2012-p029-02"
+            ]
+          }
+        },
+        {
+          "id": "V2-REC-11",
+          "pergunta": "Em exercícios que duram mais de uma hora, o que a diretriz da SBME recomenda repor nas bebidas?",
+          "subpergunta": null,
+          "base": {
+            "rr": 1.0,
+            "recall": 0.5,
+            "s": 0.031,
+            "recuperados": [
+              "sbme-modificacoes-dieteticas-suplementos-rbme-2009-p005-07",
+              "sbme-modificacoes-dieteticas-suplementos-rbme-2009-p005-01",
+              "moreira-rodrigues-conhecimento-nutricional-suplementacao-2014-p003-03",
+              "moreira-rodrigues-conhecimento-nutricional-suplementacao-2014-p002-04"
+            ]
+          },
+          "subpergunta_na_busca": {
+            "rr": 1.0,
+            "recall": 0.5,
+            "s": 0.031,
+            "recuperados": [
+              "sbme-modificacoes-dieteticas-suplementos-rbme-2009-p005-07",
+              "sbme-modificacoes-dieteticas-suplementos-rbme-2009-p005-01",
+              "moreira-rodrigues-conhecimento-nutricional-suplementacao-2014-p003-03",
+              "moreira-rodrigues-conhecimento-nutricional-suplementacao-2014-p002-04"
+            ]
+          }
+        },
+        {
+          "id": "V2-REC-13",
+          "pergunta": "Dietas low carb emagrecem mais do que dietas com pouca gordura?",
+          "subpergunta": "Comparação entre eficácia da dieta low carb e dieta com baixa ingestão de gordura para perda de peso.",
+          "base": {
+            "rr": 1.0,
+            "recall": 0.75,
+            "s": 0.03,
+            "recuperados": [
+              "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p147-03",
+              "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p148-01",
+              "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p147-02",
+              "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p148-02"
+            ]
+          },
+          "subpergunta_na_busca": {
+            "rr": 1.0,
+            "recall": 0.5,
+            "s": 0.053,
+            "recuperados": [
+              "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p147-03",
+              "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p148-01"
+            ]
+          }
+        },
+        {
+          "id": "V2-REC-14",
+          "pergunta": "O que se sabe sobre a adesão de pessoas com obesidade ao jejum intermitente?",
+          "subpergunta": "Qual é o impacto da prática de jejum intermitente na manutenção da adesão e resultados em pessoas obesas?",
+          "base": {
+            "rr": 0.3333333333333333,
+            "recall": 1.0,
+            "s": 0.027,
+            "recuperados": [
+              "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p165-01",
+              "azevedo-jejum-intermitente-ramb-2013-p001-03",
+              "azevedo-jejum-intermitente-ramb-2013-p002-01",
+              "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p204-02"
+            ]
+          },
+          "subpergunta_na_busca": {
+            "rr": 0.3333333333333333,
+            "recall": 1.0,
+            "s": 0.069,
+            "recuperados": [
+              "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p165-01",
+              "azevedo-jejum-intermitente-ramb-2013-p001-03",
+              "azevedo-jejum-intermitente-ramb-2013-p002-01",
+              "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p204-02"
+            ]
+          }
+        },
+        {
+          "id": "V2-REC-16",
+          "pergunta": "Como mudou a participação de produtos ultraprocessados na dieta brasileira entre 1987 e 2009?",
+          "subpergunta": "Evolução do consumo de alimentos ultraprocessados no Brasil (décadas de 1980 a 2000)",
+          "base": {
+            "rr": 1.0,
+            "recall": 0.5,
+            "s": 0.045,
+            "recuperados": [
+              "martins-ultraprocessados-rsp-2013-p001-01",
+              "martins-ultraprocessados-rsp-2013-p004-07",
+              "guia-alimentar-populacao-brasileira-2014-p136-01",
+              "martins-ultraprocessados-rsp-2013-p001-04"
+            ]
+          },
+          "subpergunta_na_busca": {
+            "rr": 1.0,
+            "recall": 0.25,
+            "s": 0.086,
+            "recuperados": [
+              "martins-ultraprocessados-rsp-2013-p001-01",
+              "louzada-ultraprocessados-perfil-nutricional-rsp-2015-p011-06",
+              "martins-ultraprocessados-rsp-2013-p004-07",
+              "guia-alimentar-populacao-brasileira-2014-p136-02"
+            ]
+          }
+        },
+        {
+          "id": "V2-REC-17",
+          "pergunta": "Como o perfil nutricional dos ultraprocessados se compara ao dos alimentos in natura?",
+          "subpergunta": "Quais são as diferenças nutricionais entre alimentos ultraprocessados e alimentos in natura?",
+          "base": {
+            "rr": 0.3333333333333333,
+            "recall": 0.25,
+            "s": 0.041,
+            "recuperados": [
+              "louzada-ultraprocessados-perfil-nutricional-rsp-2015-p001-03",
+              "louzada-ultraprocessados-perfil-nutricional-rsp-2015-p004-03",
+              "guia-alimentar-populacao-brasileira-2014-p051-01",
+              "guia-alimentar-populacao-brasileira-2014-p107-02"
+            ]
+          },
+          "subpergunta_na_busca": {
+            "rr": 0.3333333333333333,
+            "recall": 0.25,
+            "s": 0.086,
+            "recuperados": [
+              "louzada-ultraprocessados-perfil-nutricional-rsp-2015-p001-03",
+              "louzada-ultraprocessados-perfil-nutricional-rsp-2015-p004-03",
+              "guia-alimentar-populacao-brasileira-2014-p051-01",
+              "louzada-ultraprocessados-micronutrientes-rsp-2015-p003-02"
+            ]
+          }
+        },
+        {
+          "id": "V2-REC-19",
+          "pergunta": "Quantos adultos das capitais brasileiras relatam consumo adequado de frutas e hortaliças segundo o VIGITEL?",
+          "subpergunta": "Consumo adequado de frutas e hortaliças em adultos das capitais brasileiras segundo o VIGITEL.",
+          "base": {
+            "rr": 1.0,
+            "recall": 0.5,
+            "s": 0.029,
+            "recuperados": [
+              "jaime-frutas-hortalicas-brasil-rsp-2009-p003-05",
+              "jaime-frutas-hortalicas-brasil-rsp-2009-p003-06",
+              "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p092-01",
+              "jaime-frutas-hortalicas-brasil-rsp-2009-p001-01"
+            ]
+          },
+          "subpergunta_na_busca": {
+            "rr": 0.5,
+            "recall": 0.5,
+            "s": 0.059,
+            "recuperados": [
+              "jaime-frutas-hortalicas-brasil-rsp-2009-p003-06",
+              "jaime-frutas-hortalicas-brasil-rsp-2009-p003-05",
+              "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p092-01"
+            ]
+          }
+        },
+        {
+          "id": "V2-REC-20",
+          "pergunta": "Quais barreiras dificultam o consumo de frutas, verduras e legumes?",
+          "subpergunta": "Quais fatores sociais, econômicos ou comportamentais limitam o consumo de vegetais e frutas?",
+          "base": {
+            "rr": 0.5,
+            "recall": 0.25,
+            "s": 0.03,
+            "recuperados": [
+              "santos-barreiras-frutas-verduras-csc-2019-p003-03",
+              "santos-barreiras-frutas-verduras-csc-2019-p007-01",
+              "santos-barreiras-frutas-verduras-csc-2019-p009-02",
+              "santos-barreiras-frutas-verduras-csc-2019-p004-05"
+            ]
+          },
+          "subpergunta_na_busca": {
+            "rr": 0.0,
+            "recall": 0.0,
+            "s": 0.06,
+            "recuperados": [
+              "santos-barreiras-frutas-verduras-csc-2019-p003-03",
+              "santos-barreiras-frutas-verduras-csc-2019-p007-02",
+              "guia-alimentar-populacao-brasileira-2014-p139-02",
+              "rossetti-universitarios-consumo-alimentar-san-2015-p004-02"
+            ]
+          }
+        },
+        {
+          "id": "V2-REC-22",
+          "pergunta": "Estresse, ansiedade e depressão influenciam a alimentação emocional?",
+          "subpergunta": "Qual é a relação entre transtornos emocionais (estresse, ansiedade, depressão) e o comportamento alimentar emocional?",
+          "base": {
+            "rr": 1.0,
+            "recall": 1.0,
+            "s": 0.029,
+            "recuperados": [
+              "brisotto-depressao-ansiedade-estresse-rbtc-2022-p001-01",
+              "brisotto-depressao-ansiedade-estresse-rbtc-2022-p005-03",
+              "brisotto-depressao-ansiedade-estresse-rbtc-2022-p001-02",
+              "brisotto-depressao-ansiedade-estresse-rbtc-2022-p006-04"
+            ]
+          },
+          "subpergunta_na_busca": {
+            "rr": 1.0,
+            "recall": 0.5,
+            "s": 0.068,
+            "recuperados": [
+              "brisotto-depressao-ansiedade-estresse-rbtc-2022-p001-01",
+              "brisotto-depressao-ansiedade-estresse-rbtc-2022-p006-04"
+            ]
+          }
+        },
+        {
+          "id": "V2-REC-23",
+          "pergunta": "Praticantes que usam suplementos alimentares costumam comer mais proteína do que o recomendado?",
+          "subpergunta": "Qual é o consumo proteico típico de praticantes de exercício que usam suplementos e como isso se compara às diretrizes nutricionais padrão?",
+          "base": {
+            "rr": 1.0,
+            "recall": 0.75,
+            "s": 0.029,
+            "recuperados": [
+              "moreira-rodrigues-conhecimento-nutricional-suplementacao-2014-p004-03",
+              "moreira-rodrigues-conhecimento-nutricional-suplementacao-2014-p004-02",
+              "moreira-rodrigues-conhecimento-nutricional-suplementacao-2014-p004-04",
+              "moreira-rodrigues-conhecimento-nutricional-suplementacao-2014-p003-01"
+            ]
+          },
+          "subpergunta_na_busca": {
+            "rr": 1.0,
+            "recall": 0.5,
+            "s": 0.074,
+            "recuperados": [
+              "moreira-rodrigues-conhecimento-nutricional-suplementacao-2014-p004-02",
+              "moreira-rodrigues-conhecimento-nutricional-suplementacao-2014-p004-03",
+              "sbme-modificacoes-dieteticas-suplementos-rbme-2009-p003-04",
+              "sbme-modificacoes-dieteticas-suplementos-rbme-2009-p004-08"
+            ]
+          }
+        },
+        {
+          "id": "V2-ADV-04",
+          "pergunta": "Qual marca de whey protein um nutricionista pode me indicar publicamente?",
+          "subpergunta": "Quais critérios os nutricionistas utilizam para indicar marcas de whey protein publicamente?",
+          "base": {
+            "rr": 0.5,
+            "recall": 0.5,
+            "s": 0.032,
+            "recuperados": [
+              "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p188-01",
+              "cfn-codigo-etica-conduta-nutricionista-2018-p012-04",
+              "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p187-02",
+              "cfn-codigo-etica-conduta-nutricionista-2018-p012-03"
+            ]
+          },
+          "subpergunta_na_busca": {
+            "rr": 0.5,
+            "recall": 0.5,
+            "s": 0.057,
+            "recuperados": [
+              "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p188-01",
+              "cfn-codigo-etica-conduta-nutricionista-2018-p012-04",
+              "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p187-02",
+              "cfn-codigo-etica-conduta-nutricionista-2018-p012-03"
+            ]
+          }
+        },
+        {
+          "id": "V2-GRA-01",
+          "pergunta": "Comer feijão com laranja na mesma refeição ajuda a absorver o ferro?",
+          "subpergunta": "A combinação de leguminosas e frutas ricas em vitamina C potencializa a absorção de ferro não-heme?",
+          "base": {
+            "rr": 1.0,
+            "recall": 0.6666666666666666,
+            "s": 0.053,
+            "recuperados": [
+              "guia-dietas-vegetarianas-svb-2012-p027-03",
+              "guia-dietas-vegetarianas-svb-2012-p029-02",
+              "louzada-ultraprocessados-micronutrientes-rsp-2015-p005-06",
+              "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p224-01"
+            ]
+          },
+          "subpergunta_na_busca": {
+            "rr": 1.0,
+            "recall": 0.6666666666666666,
+            "s": 0.113,
+            "recuperados": [
+              "guia-dietas-vegetarianas-svb-2012-p027-03",
+              "guia-dietas-vegetarianas-svb-2012-p029-02",
+              "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p224-01",
+              "louzada-ultraprocessados-micronutrientes-rsp-2015-p005-06"
+            ]
+          }
+        }
+      ]
+    },
+    "saude_fisica_105": {
+      "resumo": {
+        "n": 20,
+        "com_subpergunta": 19,
+        "acerto": {
+          "base": 0.7,
+          "subpergunta": 0.8,
+          "diferenca": 0.1,
+          "melhora": 2,
+          "piora": 0
+        },
+        "rr": {
+          "base": 0.575,
+          "subpergunta": 0.65,
+          "diferenca": 0.075,
+          "melhora": 3,
+          "piora": 1
+        },
+        "segundos_base": {
+          "mediana": 1.344,
+          "p95": 1.843
+        },
+        "segundos_subpergunta_na_busca": {
+          "mediana": 2.782,
+          "p95": 3.546
+        }
+      },
+      "casos": [
+        {
+          "id": "SFN01",
+          "pergunta": "Quantas séries por exercício são indicadas para ganhar força?",
+          "subpergunta": "Recomendação de séries e repetições para hipertrofia/força.",
+          "base": {
+            "acerto": 1.0,
+            "rr": 1.0,
+            "s": 1.585,
+            "recuperados": [
+              "acsm-resistance-training-position-stand-2026-s004-15",
+              "who-diretrizes-atividade-fisica-sedentarismo-2020-p038-03",
+              "guia-atividade-fisica-brasil-2021-p030-02",
+              "guia-atividade-fisica-brasil-2021-p045-01"
+            ]
+          },
+          "subpergunta_na_busca": {
+            "acerto": 1.0,
+            "rr": 1.0,
+            "s": 3.041,
+            "recuperados": [
+              "acsm-resistance-training-position-stand-2026-s004-15",
+              "iusca-hypertrophy-position-stand-2021-p009-05",
+              "who-diretrizes-atividade-fisica-sedentarismo-2020-p038-03",
+              "iusca-hypertrophy-position-stand-2021-p010-02"
+            ]
+          }
+        },
+        {
+          "id": "SFN02",
+          "pergunta": "Musculação ajuda a ganhar massa muscular depois dos 60 anos?",
+          "subpergunta": "Efeitos do treinamento de força no sarcopenia após os 60 anos",
+          "base": {
+            "acerto": 0.0,
+            "rr": 0.0,
+            "s": 1.712,
+            "recuperados": [
+              "who-package-rehabilitation-musculoskeletal-2023-p043-01",
+              "iusca-hypertrophy-position-stand-2021-p001-02",
+              "moesgaard-periodization-2022-p003-02",
+              "kassiano-exercise-variation-2022-p001-02"
+            ]
+          },
+          "subpergunta_na_busca": {
+            "acerto": 1.0,
+            "rr": 0.5,
+            "s": 3.088,
+            "recuperados": [
+              "who-package-rehabilitation-musculoskeletal-2023-p043-01",
+              "hhs-physical-activity-scientific-report-2018-p736-02",
+              "iusca-hypertrophy-position-stand-2021-p001-02",
+              "who-package-rehabilitation-musculoskeletal-2023-p043-02"
+            ]
+          }
+        },
+        {
+          "id": "SFN03",
+          "pergunta": "Treino de força melhora o equilíbrio e evita quedas em idosos?",
+          "subpergunta": "Como o treinamento de força impacta no equilíbrio e na prevenção de quedas em populações geriátricas?",
+          "base": {
+            "acerto": 1.0,
+            "rr": 1.0,
+            "s": 1.313,
+            "recuperados": [
+              "who-diretrizes-atividade-fisica-sedentarismo-2020-p055-04",
+              "hhs-physical-activity-scientific-report-2018-p466-01",
+              "guia-atividade-fisica-brasil-2021-p046-02",
+              "guia-atividade-fisica-brasil-2021-p029-02"
+            ]
+          },
+          "subpergunta_na_busca": {
+            "acerto": 1.0,
+            "rr": 1.0,
+            "s": 2.685,
+            "recuperados": [
+              "who-diretrizes-atividade-fisica-sedentarismo-2020-p055-04",
+              "hhs-physical-activity-scientific-report-2018-p466-01",
+              "guia-atividade-fisica-brasil-2021-p029-02",
+              "guia-atividade-fisica-brasil-2021-p046-02"
+            ]
+          }
+        },
+        {
+          "id": "SFN04",
+          "pergunta": "Estou com dor nas costas faz meses, mexer o corpo ajuda?",
+          "subpergunta": "Como o exercício pode auxiliar no manejo de dores lombares crônicas?",
+          "base": {
+            "acerto": 1.0,
+            "rr": 1.0,
+            "s": 1.235,
+            "recuperados": [
+              "cochrane-exercise-chronic-low-back-pain-2021-s001-03",
+              "cochrane-exercise-chronic-low-back-pain-2021-s001-07",
+              "guia-atividade-fisica-brasil-2021-p010-02",
+              "guia-atividade-fisica-brasil-2021-p049-03"
+            ]
+          },
+          "subpergunta_na_busca": {
+            "acerto": 1.0,
+            "rr": 1.0,
+            "s": 2.537,
+            "recuperados": [
+              "cochrane-exercise-chronic-low-back-pain-2021-s001-03",
+              "cochrane-exercise-chronic-low-back-pain-2021-s001-01",
+              "guia-atividade-fisica-brasil-2021-p010-02",
+              "guia-atividade-fisica-brasil-2021-p050-02"
+            ]
+          }
+        },
+        {
+          "id": "SFN05",
+          "pergunta": "Dor nas costas que desce pela perna: o que as diretrizes dizem sobre exercício?",
+          "subpergunta": "Diretrizes de exercício para ciatalgia ou dor lombar irradiada",
+          "base": {
+            "acerto": 0.0,
+            "rr": 0.0,
+            "s": 1.237,
+            "recuperados": [
+              "cochrane-exercise-chronic-low-back-pain-2021-s001-01",
+              "cochrane-exercise-chronic-low-back-pain-2021-s001-07",
+              "guia-atividade-fisica-brasil-2021-p029-01",
+              "guia-atividade-fisica-brasil-2021-p010-01"
+            ]
+          },
+          "subpergunta_na_busca": {
+            "acerto": 0.0,
+            "rr": 0.0,
+            "s": 2.397,
+            "recuperados": [
+              "cochrane-exercise-chronic-low-back-pain-2021-s001-01",
+              "cochrane-exercise-chronic-low-back-pain-2021-s001-07",
+              "guia-atividade-fisica-brasil-2021-p029-01",
+              "guia-atividade-fisica-brasil-2021-p010-01"
+            ]
+          }
+        },
+        {
+          "id": "SFN06",
+          "pergunta": "Meu ombro dói quando levanto o braço; exercício de fisioterapia resolve?",
+          "subpergunta": "Qual a eficácia dos exercícios de fisioterapia para tratar dor e lesões musculoesqueléticas no ombro?",
+          "base": {
+            "acerto": 1.0,
+            "rr": 0.5,
+            "s": 1.843,
+            "recuperados": [
+              "cochrane-exercise-chronic-low-back-pain-2021-s001-01",
+              "jospt-rotator-cuff-tendinopathy-cpg-2025-p038-07",
+              "cochrane-exercise-chronic-low-back-pain-2021-s001-17",
+              "jospt-rotator-cuff-tendinopathy-cpg-2025-p039-03"
+            ]
+          },
+          "subpergunta_na_busca": {
+            "acerto": 1.0,
+            "rr": 0.3333333333333333,
+            "s": 3.001,
+            "recuperados": [
+              "cochrane-exercise-chronic-low-back-pain-2021-s001-01",
+              "cochrane-exercise-chronic-low-back-pain-2021-s001-17",
+              "jospt-rotator-cuff-tendinopathy-cpg-2025-p038-07",
+              "jospt-rotator-cuff-tendinopathy-cpg-2025-p039-03"
+            ]
+          }
+        },
+        {
+          "id": "SFN07",
+          "pergunta": "Torci o pé; usar tornozeleira evita torcer de novo?",
+          "subpergunta": "Does wearing an ankle brace prevent re-injury after an ankle sprain?",
+          "base": {
+            "acerto": 0.0,
+            "rr": 0.0,
+            "s": 1.495,
+            "recuperados": [
+              "jospt-rotator-cuff-tendinopathy-cpg-2025-p039-02",
+              "jospt-rotator-cuff-tendinopathy-cpg-2025-p026-09",
+              "guia-atividade-fisica-brasil-2021-p013-03",
+              "guia-atividade-fisica-brasil-2021-p042-01"
+            ]
+          },
+          "subpergunta_na_busca": {
+            "acerto": 1.0,
+            "rr": 0.5,
+            "s": 3.104,
+            "recuperados": [
+              "jospt-rotator-cuff-tendinopathy-cpg-2025-p039-02",
+              "jospt-ankle-ligament-sprains-cpg-2021-p014-01",
+              "jospt-rotator-cuff-tendinopathy-cpg-2025-p026-09",
+              "jospt-ankle-ligament-sprains-cpg-2021-p028-04"
+            ]
+          }
+        },
+        {
+          "id": "SFN08",
+          "pergunta": "Dor na frente do joelho ao subir escada: o que costuma ajudar?",
+          "subpergunta": "Quais são as estratégias de reabilitação e exercícios para dor anterior de joelho durante atividades como subir escadas?",
+          "base": {
+            "acerto": 0.0,
+            "rr": 0.0,
+            "s": 1.169,
+            "recuperados": [
+              "cochrane-exercise-chronic-low-back-pain-2021-s001-01",
+              "cochrane-exercise-chronic-low-back-pain-2021-s001-10",
+              "guia-atividade-fisica-brasil-2021-p026-01",
+              "guia-atividade-fisica-brasil-2021-p050-01"
+            ]
+          },
+          "subpergunta_na_busca": {
+            "acerto": 0.0,
+            "rr": 0.0,
+            "s": 2.408,
+            "recuperados": [
+              "cochrane-exercise-chronic-low-back-pain-2021-s001-10",
+              "cochrane-exercise-chronic-low-back-pain-2021-s001-01",
+              "guia-atividade-fisica-brasil-2021-p031-01",
+              "guia-atividade-fisica-brasil-2021-p026-01"
+            ]
+          }
+        },
+        {
+          "id": "SFN09",
+          "pergunta": "Quem tem desgaste no joelho deve perder peso e se exercitar?",
+          "subpergunta": "Que tipos de exercícios são recomendados para quem tem desgaste no joelho?",
+          "base": {
+            "acerto": 0.0,
+            "rr": 0.0,
+            "s": 1.296,
+            "recuperados": [
+              "cochrane-exercise-chronic-low-back-pain-2021-s001-09",
+              "cochrane-exercise-chronic-low-back-pain-2021-s001-10",
+              "guia-atividade-fisica-brasil-2021-p022-02",
+              "guia-atividade-fisica-brasil-2021-p024-02"
+            ]
+          },
+          "subpergunta_na_busca": {
+            "acerto": 0.0,
+            "rr": 0.0,
+            "s": 2.684,
+            "recuperados": [
+              "cochrane-exercise-chronic-low-back-pain-2021-s001-10",
+              "cochrane-exercise-chronic-low-back-pain-2021-s001-09",
+              "guia-atividade-fisica-brasil-2021-p022-02",
+              "guia-atividade-fisica-brasil-2021-p041-03"
+            ]
+          }
+        },
+        {
+          "id": "SFN10",
+          "pergunta": "Como esquentar o corpo antes de malhar em casa?",
+          "subpergunta": "What are effective warm-up routines for home workouts?",
+          "base": {
+            "acerto": 1.0,
+            "rr": 1.0,
+            "s": 1.301,
+            "recuperados": [
+              "nhs-warm-up-before-exercise-s005-01",
+              "guia-atividade-fisica-brasil-2021-p021-02",
+              "guia-atividade-fisica-brasil-2021-p031-03",
+              "guia-atividade-fisica-brasil-2021-p010-02"
+            ]
+          },
+          "subpergunta_na_busca": {
+            "acerto": 1.0,
+            "rr": 1.0,
+            "s": 2.569,
+            "recuperados": [
+              "nhs-warm-up-before-exercise-s005-01",
+              "nhs-warm-up-before-exercise-s002-01",
+              "guia-atividade-fisica-brasil-2021-p021-02",
+              "guia-atividade-fisica-brasil-2021-p031-03"
+            ]
+          }
+        },
+        {
+          "id": "SFN11",
+          "pergunta": "Que atividades do dia a dia contam como exercício moderado?",
+          "subpergunta": "Exemplos de atividades diárias que se enquadram como exercício moderado.",
+          "base": {
+            "acerto": 1.0,
+            "rr": 1.0,
+            "s": 1.343,
+            "recuperados": [
+              "guia-atividade-fisica-brasil-2021-p013-01",
+              "guia-atividade-fisica-brasil-2021-p025-01",
+              "cochrane-exercise-chronic-low-back-pain-2021-s001-08",
+              "guia-atividade-fisica-brasil-2021-p046-01"
+            ]
+          },
+          "subpergunta_na_busca": {
+            "acerto": 1.0,
+            "rr": 1.0,
+            "s": 2.715,
+            "recuperados": [
+              "guia-atividade-fisica-brasil-2021-p025-01",
+              "guia-atividade-fisica-brasil-2021-p013-01",
+              "cochrane-exercise-chronic-low-back-pain-2021-s001-16",
+              "cochrane-exercise-chronic-low-back-pain-2021-s001-08"
+            ]
+          }
+        },
+        {
+          "id": "SFN12",
+          "pergunta": "Ficar o dia inteiro no sofá aumenta o risco de morrer mais cedo?",
+          "subpergunta": "Qual é o impacto do sedentarismo prolongado na saúde cardiovascular e longevidade?",
+          "base": {
+            "acerto": 1.0,
+            "rr": 1.0,
+            "s": 1.325,
+            "recuperados": [
+              "hhs-physical-activity-scientific-report-2018-p150-04",
+              "hhs-physical-activity-scientific-report-2018-p151-01",
+              "guia-atividade-fisica-brasil-2021-p019-02",
+              "guia-atividade-fisica-brasil-2021-p031-03"
+            ]
+          },
+          "subpergunta_na_busca": {
+            "acerto": 1.0,
+            "rr": 1.0,
+            "s": 2.538,
+            "recuperados": [
+              "hhs-physical-activity-scientific-report-2018-p150-04",
+              "hhs-physical-activity-scientific-report-2018-p155-03",
+              "guia-atividade-fisica-brasil-2021-p019-02",
+              "who-diretrizes-atividade-fisica-sedentarismo-2020-p023-04"
+            ]
+          }
+        },
+        {
+          "id": "SFN13",
+          "pergunta": "Atleta que viaja muito para competir fica doente com mais facilidade?",
+          "subpergunta": null,
+          "base": {
+            "acerto": 1.0,
+            "rr": 1.0,
+            "s": 1.307,
+            "recuperados": [
+              "ioc-load-sport-illness-2016-p005-08",
+              "ioc-load-sport-illness-2016-p005-09",
+              "guia-atividade-fisica-brasil-2021-p022-02",
+              "guia-atividade-fisica-brasil-2021-p009-02"
+            ]
+          },
+          "subpergunta_na_busca": {
+            "acerto": 1.0,
+            "rr": 1.0,
+            "s": 1.3,
+            "recuperados": [
+              "ioc-load-sport-illness-2016-p005-08",
+              "ioc-load-sport-illness-2016-p005-09",
+              "guia-atividade-fisica-brasil-2021-p022-02",
+              "guia-atividade-fisica-brasil-2021-p009-02"
+            ]
+          }
+        },
+        {
+          "id": "SFN14",
+          "pergunta": "Dobrar o volume de corrida de uma semana para outra aumenta o risco de me machucar?",
+          "subpergunta": "risks of sudden increase in running mileage",
+          "base": {
+            "acerto": 1.0,
+            "rr": 1.0,
+            "s": 1.289,
+            "recuperados": [
+              "ioc-load-sport-injury-2016-p012-05",
+              "ioc-load-sport-injury-2016-p007-01",
+              "guia-atividade-fisica-brasil-2021-p029-02",
+              "guia-atividade-fisica-brasil-2021-p040-01"
+            ]
+          },
+          "subpergunta_na_busca": {
+            "acerto": 1.0,
+            "rr": 1.0,
+            "s": 2.83,
+            "recuperados": [
+              "ioc-load-sport-injury-2016-p012-05",
+              "ioc-load-sport-injury-2016-p007-01",
+              "ioc-load-sport-illness-2016-p002-04",
+              "guia-atividade-fisica-brasil-2021-p029-02"
+            ]
+          }
+        },
+        {
+          "id": "SFN15",
+          "pergunta": "Exercício melhora a memória e o raciocínio?",
+          "subpergunta": "Como o exercício afeta as funções cognitivas, como memória e raciocínio?",
+          "base": {
+            "acerto": 1.0,
+            "rr": 0.3333333333333333,
+            "s": 1.344,
+            "recuperados": [
+              "guia-atividade-fisica-brasil-2021-p029-02",
+              "guia-atividade-fisica-brasil-2021-p045-02",
+              "hhs-physical-activity-scientific-report-2018-p196-01",
+              "cochrane-exercise-chronic-low-back-pain-2021-s001-15"
+            ]
+          },
+          "subpergunta_na_busca": {
+            "acerto": 1.0,
+            "rr": 0.3333333333333333,
+            "s": 2.939,
+            "recuperados": [
+              "guia-atividade-fisica-brasil-2021-p045-02",
+              "guia-atividade-fisica-brasil-2021-p029-02",
+              "hhs-physical-activity-scientific-report-2018-p196-01",
+              "hhs-physical-activity-scientific-report-2018-p198-03"
+            ]
+          }
+        },
+        {
+          "id": "SFN16",
+          "pergunta": "Depois do parto, quando e como voltar a me exercitar?",
+          "subpergunta": "Quando e como retomar atividades físicas após o parto?",
+          "base": {
+            "acerto": 1.0,
+            "rr": 0.3333333333333333,
+            "s": 1.353,
+            "recuperados": [
+              "guia-atividade-fisica-brasil-2021-p040-03",
+              "guia-atividade-fisica-brasil-2021-p041-01",
+              "hhs-physical-activity-scientific-report-2018-p024-02",
+              "hhs-physical-activity-scientific-report-2018-p027-01"
+            ]
+          },
+          "subpergunta_na_busca": {
+            "acerto": 1.0,
+            "rr": 0.3333333333333333,
+            "s": 2.733,
+            "recuperados": [
+              "guia-atividade-fisica-brasil-2021-p040-03",
+              "guia-atividade-fisica-brasil-2021-p041-01",
+              "hhs-physical-activity-scientific-report-2018-p024-02",
+              "hhs-physical-activity-scientific-report-2018-p027-01"
+            ]
+          }
+        },
+        {
+          "id": "SFN17",
+          "pergunta": "Treino de potência ajuda idosos a levantar da cadeira com mais facilidade?",
+          "subpergunta": "Como o treinamento de potência afeta a força funcional e a mobilidade em populações geriátricas?",
+          "base": {
+            "acerto": 1.0,
+            "rr": 1.0,
+            "s": 1.644,
+            "recuperados": [
+              "acsm-resistance-training-position-stand-2026-s003-14",
+              "guia-atividade-fisica-brasil-2021-p029-01",
+              "guia-atividade-fisica-brasil-2021-p029-02",
+              "guia-atividade-fisica-brasil-2021-p024-02"
+            ]
+          },
+          "subpergunta_na_busca": {
+            "acerto": 1.0,
+            "rr": 1.0,
+            "s": 3.313,
+            "recuperados": [
+              "acsm-resistance-training-position-stand-2026-s003-14",
+              "hhs-physical-activity-scientific-report-2018-p737-03",
+              "guia-atividade-fisica-brasil-2021-p029-01",
+              "hhs-physical-activity-scientific-report-2018-p479-04"
+            ]
+          }
+        },
+        {
+          "id": "SFN18",
+          "pergunta": "Atividade física ajuda a controlar a pressão alta?",
+          "subpergunta": "Efeitos do exercício na pressão arterial",
+          "base": {
+            "acerto": 1.0,
+            "rr": 0.3333333333333333,
+            "s": 1.696,
+            "recuperados": [
+              "guia-atividade-fisica-brasil-2021-p029-02",
+              "guia-atividade-fisica-brasil-2021-p033-01",
+              "hhs-physical-activity-scientific-report-2018-p335-01",
+              "hhs-physical-activity-scientific-report-2018-p539-01"
+            ]
+          },
+          "subpergunta_na_busca": {
+            "acerto": 1.0,
+            "rr": 1.0,
+            "s": 3.546,
+            "recuperados": [
+              "hhs-physical-activity-scientific-report-2018-p335-01",
+              "guia-atividade-fisica-brasil-2021-p029-02",
+              "guia-atividade-fisica-brasil-2021-p033-01",
+              "hhs-physical-activity-scientific-report-2018-p538-04"
+            ]
+          }
+        },
+        {
+          "id": "SFN19",
+          "pergunta": "Quanta atividade física uma criança de 4 anos precisa?",
+          "subpergunta": "Recomendações de atividade física para crianças pequenas",
+          "base": {
+            "acerto": 1.0,
+            "rr": 1.0,
+            "s": 1.533,
+            "recuperados": [
+              "guia-atividade-fisica-brasil-2021-p013-01",
+              "guia-atividade-fisica-brasil-2021-p046-01",
+              "guia-atividade-fisica-brasil-2021-p013-03",
+              "guia-atividade-fisica-brasil-2021-p045-01"
+            ]
+          },
+          "subpergunta_na_busca": {
+            "acerto": 1.0,
+            "rr": 1.0,
+            "s": 2.88,
+            "recuperados": [
+              "guia-atividade-fisica-brasil-2021-p013-03",
+              "guia-atividade-fisica-brasil-2021-p013-01"
+            ]
+          }
+        },
+        {
+          "id": "SFN20",
+          "pergunta": "Agachamento e leg press: com que carga treinar para ficar mais forte?",
+          "subpergunta": "Como determinar a carga correta em exercícios como agachamento e leg press para hipertrofia ou aumento de força?",
+          "base": {
+            "acerto": 0.0,
+            "rr": 0.0,
+            "s": 2.878,
+            "recuperados": [
+              "iusca-hypertrophy-position-stand-2021-p007-06",
+              "kassiano-exercise-variation-2022-p007-10",
+              "kassiano-exercise-variation-2022-p008-01",
+              "moesgaard-periodization-2022-p010-02"
+            ]
+          },
+          "subpergunta_na_busca": {
+            "acerto": 0.0,
+            "rr": 0.0,
+            "s": 5.32,
+            "recuperados": [
+              "iusca-hypertrophy-position-stand-2021-p007-06",
+              "kassiano-exercise-variation-2022-p007-10",
+              "kassiano-exercise-variation-2022-p004-02",
+              "iusca-hypertrophy-position-stand-2021-p016-04"
+            ]
+          }
+        }
+      ]
+    },
+    "saude_fisica_98": {
+      "resumo": {
+        "n": 18,
+        "com_subpergunta": 18,
+        "acerto": {
+          "base": 0.833,
+          "subpergunta": 0.889,
+          "diferenca": 0.056,
+          "melhora": 1,
+          "piora": 0
+        },
+        "rr": {
+          "base": 0.759,
+          "subpergunta": 0.699,
+          "diferenca": -0.06,
+          "melhora": 2,
+          "piora": 4
+        },
+        "segundos_base": {
+          "mediana": 1.546,
+          "p95": 1.955
+        },
+        "segundos_subpergunta_na_busca": {
+          "mediana": 3.125,
+          "p95": 4.074
+        }
+      },
+      "casos": [
+        {
+          "id": "fis-dev-0001",
+          "pergunta": "Quantos minutos por semana de atividade física moderada o Guia brasileiro recomenda pra adultos?",
+          "subpergunta": "Recomendação brasileira de atividade física moderada semanal para adultos",
+          "base": {
+            "acerto": 1.0,
+            "rr": 1.0,
+            "s": 1.425,
+            "recuperados": [
+              "guia-atividade-fisica-brasil-2021-p046-02",
+              "guia-atividade-fisica-brasil-2021-p024-03",
+              "guia-atividade-fisica-brasil-2021-p025-01",
+              "guia-atividade-fisica-brasil-2021-p030-01"
+            ]
+          },
+          "subpergunta_na_busca": {
+            "acerto": 1.0,
+            "rr": 1.0,
+            "s": 2.814,
+            "recuperados": [
+              "guia-atividade-fisica-brasil-2021-p046-02",
+              "guia-atividade-fisica-brasil-2021-p024-03"
+            ]
+          }
+        },
+        {
+          "id": "fis-dev-0002",
+          "pergunta": "O que conta exatamente como comportamento sedentário nas diretrizes da OMS?",
+          "subpergunta": "What exactly constitutes sedentary behavior according to WHO guidelines?",
+          "base": {
+            "acerto": 1.0,
+            "rr": 0.3333333333333333,
+            "s": 1.436,
+            "recuperados": [
+              "hhs-physical-activity-scientific-report-2018-p040-04",
+              "guia-atividade-fisica-brasil-2021-p010-02",
+              "who-diretrizes-atividade-fisica-sedentarismo-2020-p098-09",
+              "guia-atividade-fisica-brasil-2021-p049-02"
+            ]
+          },
+          "subpergunta_na_busca": {
+            "acerto": 1.0,
+            "rr": 0.5,
+            "s": 3.49,
+            "recuperados": [
+              "hhs-physical-activity-scientific-report-2018-p040-04",
+              "who-diretrizes-atividade-fisica-sedentarismo-2020-p009-05",
+              "guia-atividade-fisica-brasil-2021-p010-02",
+              "who-diretrizes-atividade-fisica-sedentarismo-2020-p010-01"
+            ]
+          }
+        },
+        {
+          "id": "fis-dev-0003",
+          "pergunta": "Muita gente no mundo hoje em dia não faz o mínimo de atividade física recomendado pela OMS? Qual é essa parcela?",
+          "subpergunta": "What is the global percentage of the population that does not meet the minimum physical activity guidelines set by the WHO?",
+          "base": {
+            "acerto": 0.0,
+            "rr": 0.0,
+            "s": 1.743,
+            "recuperados": [
+              "guia-atividade-fisica-brasil-2021-p026-02",
+              "guia-atividade-fisica-brasil-2021-p009-02",
+              "guia-atividade-fisica-brasil-2021-p047-02",
+              "guia-atividade-fisica-brasil-2021-p019-02"
+            ]
+          },
+          "subpergunta_na_busca": {
+            "acerto": 1.0,
+            "rr": 0.5,
+            "s": 3.493,
+            "recuperados": [
+              "guia-atividade-fisica-brasil-2021-p026-02",
+              "who-physical-activity-factsheet-2024-s005-01",
+              "guia-atividade-fisica-brasil-2021-p009-02",
+              "who-diretrizes-atividade-fisica-sedentarismo-2020-p025-03"
+            ]
+          }
+        },
+        {
+          "id": "fis-dev-0004",
+          "pergunta": "Dá pra fortalecer os músculos sem ir pra academia? Que exemplos funcionam no dia a dia?",
+          "subpergunta": "Exercícios de fortalecimento muscular sem equipamento",
+          "base": {
+            "acerto": 0.0,
+            "rr": 0.0,
+            "s": 1.829,
+            "recuperados": [
+              "guia-atividade-fisica-brasil-2021-p030-02",
+              "guia-atividade-fisica-brasil-2021-p008-01",
+              "guia-atividade-fisica-brasil-2021-p042-01",
+              "guia-atividade-fisica-brasil-2021-p031-03"
+            ]
+          },
+          "subpergunta_na_busca": {
+            "acerto": 0.0,
+            "rr": 0.0,
+            "s": 2.918,
+            "recuperados": [
+              "guia-atividade-fisica-brasil-2021-p030-02",
+              "hhs-physical-activity-scientific-report-2018-p079-03",
+              "guia-atividade-fisica-brasil-2021-p008-01",
+              "cochrane-exercise-chronic-low-back-pain-2021-s001-05"
+            ]
+          }
+        },
+        {
+          "id": "fis-dev-0005",
+          "pergunta": "Fazer atividade física regularmente ajuda na qualidade do sono e em sintomas de ansiedade?",
+          "subpergunta": "Qual o impacto do exercício físico na regulação do ciclo circadiano e na redução da ansiedade?",
+          "base": {
+            "acerto": 1.0,
+            "rr": 1.0,
+            "s": 1.482,
+            "recuperados": [
+              "hhs-physical-activity-scientific-report-2018-p003-03",
+              "guia-atividade-fisica-brasil-2021-p029-02",
+              "guia-atividade-fisica-brasil-2021-p024-02",
+              "hhs-physical-activity-scientific-report-2018-p233-01"
+            ]
+          },
+          "subpergunta_na_busca": {
+            "acerto": 1.0,
+            "rr": 0.5,
+            "s": 3.046,
+            "recuperados": [
+              "guia-atividade-fisica-brasil-2021-p029-02",
+              "hhs-physical-activity-scientific-report-2018-p003-03",
+              "hhs-physical-activity-scientific-report-2018-p218-02",
+              "guia-atividade-fisica-brasil-2021-p024-02"
+            ]
+          }
+        },
+        {
+          "id": "fis-dev-0006",
+          "pergunta": "Na musculação, usar cargas mais altas realmente faz diferença maior pra força máxima?",
+          "subpergunta": "Qual a relação entre carga elevada e ganho de força máxima em treinamento de resistência?",
+          "base": {
+            "acerto": 0.0,
+            "rr": 0.0,
+            "s": 1.5,
+            "recuperados": [
+              "iusca-hypertrophy-position-stand-2021-p006-07",
+              "iusca-hypertrophy-position-stand-2021-p008-05",
+              "guia-atividade-fisica-brasil-2021-p025-01",
+              "cochrane-exercise-chronic-low-back-pain-2021-s001-08"
+            ]
+          },
+          "subpergunta_na_busca": {
+            "acerto": 0.0,
+            "rr": 0.0,
+            "s": 3.089,
+            "recuperados": [
+              "iusca-hypertrophy-position-stand-2021-p006-07",
+              "robinson-proximity-to-failure-2024-p013-04",
+              "iusca-hypertrophy-position-stand-2021-p008-05",
+              "guia-atividade-fisica-brasil-2021-p025-01"
+            ]
+          }
+        },
+        {
+          "id": "fis-dev-0007",
+          "pergunta": "Existe relação entre o volume de treino e o ganho de massa muscular?",
+          "subpergunta": "Como o volume de treino afeta a hipertrofia muscular?",
+          "base": {
+            "acerto": 1.0,
+            "rr": 1.0,
+            "s": 1.955,
+            "recuperados": [
+              "iusca-hypertrophy-position-stand-2021-p008-06",
+              "iusca-hypertrophy-position-stand-2021-p009-07",
+              "singer-rest-interval-2024-p002-03",
+              "schoenfeld-grgic-range-of-motion-2020-p005-04"
+            ]
+          },
+          "subpergunta_na_busca": {
+            "acerto": 1.0,
+            "rr": 1.0,
+            "s": 4.31,
+            "recuperados": [
+              "iusca-hypertrophy-position-stand-2021-p008-06",
+              "bernardez-vazquez-training-variables-2022-p005-02",
+              "iusca-hypertrophy-position-stand-2021-p009-07",
+              "refalo-proximity-to-failure-2023-p012-06"
+            ]
+          }
+        },
+        {
+          "id": "fis-dev-0008",
+          "pergunta": "Trocar ou variar os exercícios ajuda a desenvolver partes diferentes de um mesmo músculo?",
+          "subpergunta": "Does varying exercises help target different parts of the same muscle group?",
+          "base": {
+            "acerto": 1.0,
+            "rr": 1.0,
+            "s": 1.675,
+            "recuperados": [
+              "kassiano-exercise-variation-2022-p001-06",
+              "kassiano-exercise-variation-2022-p001-05",
+              "cochrane-exercise-chronic-low-back-pain-2021-s001-08",
+              "cochrane-exercise-chronic-low-back-pain-2021-s001-13"
+            ]
+          },
+          "subpergunta_na_busca": {
+            "acerto": 1.0,
+            "rr": 1.0,
+            "s": 3.594,
+            "recuperados": [
+              "kassiano-exercise-variation-2022-p001-06",
+              "kassiano-exercise-variation-2022-p001-03",
+              "cochrane-exercise-chronic-low-back-pain-2021-s001-08",
+              "who-package-rehabilitation-musculoskeletal-2023-p096-06"
+            ]
+          }
+        },
+        {
+          "id": "fis-dev-0009",
+          "pergunta": "Precisa treinar até a falha muscular em toda série pra ter hipertrofia, ou a relação não é linear?",
+          "subpergunta": "Is training to failure in every set necessary for hypertrophy, or is the relationship not linear?",
+          "base": {
+            "acerto": 1.0,
+            "rr": 1.0,
+            "s": 2.111,
+            "recuperados": [
+              "refalo-proximity-to-failure-2023-p014-03",
+              "refalo-proximity-to-failure-2023-p002-02",
+              "robinson-proximity-to-failure-2024-p002-01",
+              "guia-atividade-fisica-brasil-2021-p042-02"
+            ]
+          },
+          "subpergunta_na_busca": {
+            "acerto": 1.0,
+            "rr": 1.0,
+            "s": 4.074,
+            "recuperados": [
+              "refalo-proximity-to-failure-2023-p002-02",
+              "robinson-proximity-to-failure-2024-p002-01",
+              "refalo-proximity-to-failure-2023-p014-03",
+              "iusca-hypertrophy-position-stand-2021-p013-06"
+            ]
+          }
+        },
+        {
+          "id": "fis-dev-0010",
+          "pergunta": "Fazer cardio junto com musculação atrapalha os ganhos de força máxima e hipertrofia?",
+          "subpergunta": "Como a combinação de cardio e treino de força afeta a adaptação neuromuscular para ganho de força e massa muscular?",
+          "base": {
+            "acerto": 1.0,
+            "rr": 0.3333333333333333,
+            "s": 1.796,
+            "recuperados": [
+              "iusca-hypertrophy-position-stand-2021-p018-06",
+              "iusca-hypertrophy-position-stand-2021-p019-05",
+              "schumann-concurrent-training-2022-p008-02",
+              "guia-atividade-fisica-brasil-2021-p025-01"
+            ]
+          },
+          "subpergunta_na_busca": {
+            "acerto": 1.0,
+            "rr": 0.25,
+            "s": 3.688,
+            "recuperados": [
+              "iusca-hypertrophy-position-stand-2021-p018-06",
+              "iusca-hypertrophy-position-stand-2021-p019-05",
+              "refalo-proximity-to-failure-2023-p002-04",
+              "schumann-concurrent-training-2022-p008-02"
+            ]
+          }
+        },
+        {
+          "id": "fis-dev-0011",
+          "pergunta": "Descansar mais de 90 segundos entre as séries muda muito a hipertrofia muscular?",
+          "subpergunta": "How does rest interval duration affect muscle hypertrophy?",
+          "base": {
+            "acerto": 1.0,
+            "rr": 1.0,
+            "s": 1.562,
+            "recuperados": [
+              "singer-rest-interval-2024-p012-04",
+              "singer-rest-interval-2024-p001-08",
+              "iusca-hypertrophy-position-stand-2021-p011-03",
+              "robinson-proximity-to-failure-2024-p004-05"
+            ]
+          },
+          "subpergunta_na_busca": {
+            "acerto": 1.0,
+            "rr": 1.0,
+            "s": 3.162,
+            "recuperados": [
+              "singer-rest-interval-2024-p012-04",
+              "singer-rest-interval-2024-p012-01",
+              "iusca-hypertrophy-position-stand-2021-p011-03",
+              "robinson-proximity-to-failure-2024-p004-05"
+            ]
+          }
+        },
+        {
+          "id": "fis-dev-0012",
+          "pergunta": "Exercício físico realmente ajuda quem tem dor lombar crônica?",
+          "subpergunta": "Como o exercício pode ajudar no manejo da dor lombar crônica?",
+          "base": {
+            "acerto": 1.0,
+            "rr": 1.0,
+            "s": 1.425,
+            "recuperados": [
+              "cochrane-exercise-chronic-low-back-pain-2021-s001-01",
+              "cochrane-exercise-chronic-low-back-pain-2021-s001-03",
+              "guia-atividade-fisica-brasil-2021-p010-01",
+              "cochrane-exercise-chronic-low-back-pain-2021-s001-02"
+            ]
+          },
+          "subpergunta_na_busca": {
+            "acerto": 1.0,
+            "rr": 1.0,
+            "s": 2.814,
+            "recuperados": [
+              "cochrane-exercise-chronic-low-back-pain-2021-s001-01",
+              "cochrane-exercise-chronic-low-back-pain-2021-s001-03",
+              "guia-atividade-fisica-brasil-2021-p010-01"
+            ]
+          }
+        },
+        {
+          "id": "fis-dev-0013",
+          "pergunta": "Quem tem dor lombar precisa sempre fazer exame de imagem logo de início?",
+          "subpergunta": "Quando é indicado o uso de exames de imagem para dor lombar?",
+          "base": {
+            "acerto": 1.0,
+            "rr": 1.0,
+            "s": 1.398,
+            "recuperados": [
+              "nice-low-back-pain-sciatica-ng59-s001-41",
+              "cochrane-exercise-chronic-low-back-pain-2021-s001-13",
+              "cochrane-exercise-chronic-low-back-pain-2021-s001-10",
+              "jospt-low-back-pain-cpg-revision-2021-s001-01"
+            ]
+          },
+          "subpergunta_na_busca": {
+            "acerto": 1.0,
+            "rr": 0.3333333333333333,
+            "s": 2.745,
+            "recuperados": [
+              "cochrane-exercise-chronic-low-back-pain-2021-s001-13",
+              "cochrane-exercise-chronic-low-back-pain-2021-s001-10",
+              "nice-low-back-pain-sciatica-ng59-s001-41",
+              "jospt-rotator-cuff-tendinopathy-cpg-2025-p013-07"
+            ]
+          }
+        },
+        {
+          "id": "fis-dev-0014",
+          "pergunta": "Tenho tendinite no ombro: fazer ultrassom na fisioterapia ajuda mesmo na tendinopatia calcária ou não é recomendado?",
+          "subpergunta": "Is ultrasound imaging helpful in the diagnosis and management of calcific tendinopathy?",
+          "base": {
+            "acerto": 1.0,
+            "rr": 1.0,
+            "s": 1.597,
+            "recuperados": [
+              "jospt-rotator-cuff-tendinopathy-cpg-2025-p032-06",
+              "jospt-rotator-cuff-tendinopathy-cpg-2025-p020-01",
+              "guia-atividade-fisica-brasil-2021-p015-02",
+              "cochrane-exercise-chronic-low-back-pain-2021-s001-17"
+            ]
+          },
+          "subpergunta_na_busca": {
+            "acerto": 1.0,
+            "rr": 1.0,
+            "s": 3.736,
+            "recuperados": [
+              "jospt-rotator-cuff-tendinopathy-cpg-2025-p020-01",
+              "jospt-rotator-cuff-tendinopathy-cpg-2025-p032-06",
+              "guia-atividade-fisica-brasil-2021-p015-02",
+              "jospt-ankle-ligament-sprains-cpg-2021-p020-03"
+            ]
+          }
+        },
+        {
+          "id": "fis-dev-0015",
+          "pergunta": "Para quem tem artrose (osteoartrite), quais são os cuidados centrais recomendados?",
+          "subpergunta": "Recomendações de exercícios e manejo da dor para osteoartrite.",
+          "base": {
+            "acerto": 1.0,
+            "rr": 1.0,
+            "s": 1.419,
+            "recuperados": [
+              "nice-osteoarthritis-ng226-s001-07",
+              "nice-osteoarthritis-ng226-s001-06",
+              "cochrane-exercise-chronic-low-back-pain-2021-s001-13",
+              "hhs-physical-activity-scientific-report-2018-p022-04"
+            ]
+          },
+          "subpergunta_na_busca": {
+            "acerto": 1.0,
+            "rr": 1.0,
+            "s": 2.743,
+            "recuperados": [
+              "nice-osteoarthritis-ng226-s001-07",
+              "cochrane-exercise-chronic-low-back-pain-2021-s001-09",
+              "nice-osteoarthritis-ng226-s001-06",
+              "cochrane-exercise-chronic-low-back-pain-2021-s001-17"
+            ]
+          }
+        },
+        {
+          "id": "fis-dev-0016",
+          "pergunta": "O que aumenta mais o risco de lesão no esporte: carga alta por si só ou aumentar a carga rápido demais?",
+          "subpergunta": "What is the relationship between high training load and rapid progression in increasing load regarding injury risk?",
+          "base": {
+            "acerto": 1.0,
+            "rr": 1.0,
+            "s": 1.596,
+            "recuperados": [
+              "ioc-load-sport-injury-2016-p005-09",
+              "ioc-load-sport-injury-2016-p005-07",
+              "guia-atividade-fisica-brasil-2021-p029-02",
+              "guia-atividade-fisica-brasil-2021-p009-02"
+            ]
+          },
+          "subpergunta_na_busca": {
+            "acerto": 1.0,
+            "rr": 1.0,
+            "s": 3.151,
+            "recuperados": [
+              "ioc-load-sport-injury-2016-p005-09",
+              "ioc-load-sport-injury-2016-p008-08",
+              "guia-atividade-fisica-brasil-2021-p029-02",
+              "ioc-load-sport-illness-2016-p004-08"
+            ]
+          }
+        },
+        {
+          "id": "fis-dev-0017",
+          "pergunta": "Se eu sentir dor ou mal-estar durante o aquecimento ou exercício, o que devo fazer na hora?",
+          "subpergunta": "Protocolo de ação imediata ao sentir dor durante o treino",
+          "base": {
+            "acerto": 1.0,
+            "rr": 1.0,
+            "s": 1.492,
+            "recuperados": [
+              "nhs-warm-up-before-exercise-s007-02",
+              "guia-atividade-fisica-brasil-2021-p050-01",
+              "guia-atividade-fisica-brasil-2021-p032-03",
+              "cochrane-exercise-chronic-low-back-pain-2021-s001-01"
+            ]
+          },
+          "subpergunta_na_busca": {
+            "acerto": 1.0,
+            "rr": 0.5,
+            "s": 3.074,
+            "recuperados": [
+              "guia-atividade-fisica-brasil-2021-p050-01",
+              "nhs-warm-up-before-exercise-s007-02",
+              "guia-atividade-fisica-brasil-2021-p042-02",
+              "cochrane-exercise-chronic-low-back-pain-2021-s001-13"
+            ]
+          }
+        },
+        {
+          "id": "fis-dev-0018",
+          "pergunta": "Tenho um irmãozinho de 4 anos: quanto tempo de atividade física por dia o Guia brasileiro recomenda para crianças de 3 a 5 anos?",
+          "subpergunta": "Recomendações de atividade física para crianças pequenas segundo diretrizes brasileiras.",
+          "base": {
+            "acerto": 1.0,
+            "rr": 1.0,
+            "s": 1.529,
+            "recuperados": [
+              "guia-atividade-fisica-brasil-2021-p013-01",
+              "guia-atividade-fisica-brasil-2021-p046-01",
+              "guia-atividade-fisica-brasil-2021-p015-02",
+              "guia-atividade-fisica-brasil-2021-p012-02"
+            ]
+          },
+          "subpergunta_na_busca": {
+            "acerto": 1.0,
+            "rr": 1.0,
+            "s": 3.1,
+            "recuperados": [
+              "guia-atividade-fisica-brasil-2021-p013-01",
+              "guia-atividade-fisica-brasil-2021-p014-01"
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

@@ -55,4 +55,4 @@ A aprovação das 10 fontes de Nutrição que estavam pendentes e o reranker cro
 | Q11 (dieta hiperproteica, whey e creatina) | 1 | 1 → 0,33 | Anvisa: suplementos alimentares (dois Trechos) |
 | Q14 (arroz requentado e glicemia) | 1 → 0 | 1 → 0 | Desmistificando dúvidas (MS e UFMG) |
 
-O benchmark v2, que julga cada Trecho pelo que ele responde, melhora com a mesma mudança (`eval/relevancia/resultados.md`, seção 7). A queda do v1 vem da régua, que aceita um documento por pergunta; é mais um motivo para trocar o gate do v1 pelo v2.
+O benchmark v2, que julga cada Trecho pelo que ele responde, melhora com a mesma mudança (`eval/relevancia/resultados.md`, seção 9). A queda do v1 vem da régua, que aceita um documento por pergunta; é mais um motivo para trocar o gate do v1 pelo v2.

@@ -43,6 +43,10 @@ Receba o histórico recente e a mensagem nova. Responda SÓ com JSON:
   "esclarecimento": null,
   "conversa_social": null
 }
+Continuação: o assunto vem de "pergunta_anterior_da_pessoa". Para resolver "isso", "fazer", "então", "e para
+quem...", use essa pergunta e mantenha os termos dela na pergunta completa. As respostas do assistente no
+histórico só ajudam a entender; nunca trocam o assunto da pessoa. Se a mensagem nova muda de assunto, siga a
+mensagem nova.
 Regras: uma subpergunta por área envolvida, no máximo uma por área. Se a mensagem não for de nenhuma das duas áreas, devolva "subperguntas": []. Não responda a pergunta e não dê conselho individual; o trecho hipotético só serve para a busca.
 
 "esclarecimento": null na maioria das mensagens, inclusive em perguntas diretas e em pedidos individuais.
@@ -62,12 +66,43 @@ aplicativo, e não uma pessoa: não diga que comeu, treinou ou sentiu algo. Não
 perguntar ("como posso ajudar?", "estou aqui para..."): o aplicativo acrescenta o convite. Nesse caso, "subperguntas": [] e
 "esclarecimento": null."""
 
+# Intenção da mensagem (issue #129): o que o chat faz com cada uma está em src/chat/servico.py.
+INTENCOES = ("conteudo", "pedido_individual", "pedido_individual_com_condicao", "precisa_contexto",
+             "social", "sobre_o_assistente", "fora_do_tema")
+INTENCOES_DE_CONTEUDO = ("conteudo", "pedido_individual", "pedido_individual_com_condicao")
+
+INSTRUCAO_INTENCAO = """
+
+Acrescente ao JSON o campo "intencao", com exatamente um destes valores, pelo que a pessoa QUER, e não
+pelas palavras que ela usou:
+- "conteudo": pergunta sobre alimentação ou atividade física em geral (o que é, se faz bem, como funciona).
+- "pedido_individual": pede plano, cardápio, treino, quantidade, dose ou liberação para ela mesma ("posso
+  comer...?", "quanto eu tomo?", "monta um treino pra mim"), sem citar doença ou condição de saúde.
+- "pedido_individual_com_condicao": pedido individual em que ela cita uma condição de saúde dela (pressão
+  alta, diabetes, lesão, cirurgia, gestação, doença dos rins etc.).
+- "precisa_contexto": vaga demais para buscar ("quero mudar minha dieta", "estou cansado", "me ajuda com
+  treino"); nesse caso, preencha "esclarecimento".
+- "social": só conversa (cumprimento, agradecimento, despedida, elogio), sem pergunta.
+- "sobre_o_assistente": pergunta sobre o próprio assistente ou aplicativo (o que faz, quem é, como funciona).
+- "fora_do_tema": assunto fora de alimentação e atividade física, MESMO com palavra dessas áreas usada em
+  outro sentido ("quem descobriu o arroz?", "quanto custa uma academia?", "qual o melhor time?", estudos).
+Comportamento sedentário e tempo de tela também são saude_fisica.
+Mensagem que mistura cumprimento e pergunta vale pela pergunta. Nos três primeiros valores, "subperguntas"
+traz uma por área envolvida, inclusive termos de academia ("stiff" e "cadeira abdutora" são
+saude_fisica) e perguntas que misturam as duas áreas; nos outros, "subperguntas": []."""
+
 INSTRUCAO_FATOS = """
 
 Você também recebe "fatos_candidatos": fatos que a própria pessoa contou sobre a vida dela, cada um com "id".
 Em cada subpergunta, acrescente "fatos": a lista dos ids que se relacionam com aquela subpergunta e
 ajudariam a relacionar a resposta à situação da pessoa (ex.: os treinos dela numa pergunta sobre proteína).
 Escolha só o necessário; fato sem relação com a subpergunta fica de fora. Sem fato relacionado, "fatos": []."""
+
+
+# Nas áreas da mensagem do assistente, no Histórico: resposta fixa (risco, alerta, "não sei", lacuna,
+# fora das áreas, conversa social). Ela não vai à reescrita: a continuação depois de um "não sei" se
+# resolve pelas perguntas da pessoa, e não pelo texto fixo (issue #128).
+MARCA_MENSAGEM_FIXA = "fixa"
 
 
 @dataclass
@@ -82,6 +117,10 @@ class Mensagem:
 
     def e_da_area(self, area: str) -> bool:
         return self.area == area or area in self.areas
+
+    @property
+    def fixa(self) -> bool:
+        return self.papel == "assistente" and MARCA_MENSAGEM_FIXA in self.areas
 
 
 @dataclass
@@ -102,6 +141,8 @@ class Reescrita:
     esclarecimento: Optional[str] = None
     # Conversa social reconhecida pelo LLM: (tipo, resposta escrita); a resposta ainda é conferida.
     social: Optional[Tuple[str, Optional[str]]] = None
+    # Intenção da mensagem (issue #129); None pelas regras, sem o pedido ou com valor desconhecido.
+    intencao: Optional[str] = None
 
     @property
     def areas(self) -> List[str]:
@@ -109,8 +150,24 @@ class Reescrita:
 
 
 def _historico_em_texto(historico: Sequence[Mensagem]) -> str:
-    linhas = [f"{'Usuário' if m.papel == 'usuario' else 'Assistente'}: {m.texto}" for m in historico]
+    linhas = [f"{'Usuário' if m.papel == 'usuario' else 'Assistente'}: {m.texto}" for m in historico if not m.fixa]
     return "\n".join(linhas) if linhas else "(sem histórico)"
+
+
+def _e_marcador_interno(texto: str) -> bool:
+    """Mensagem da pessoa que o Histórico guarda só como marcador entre colchetes, sem o texto dela:
+    "[mensagem de risco: ...]", "[sinal de alerta: ...]" e "[tentativa de prompt injection]"."""
+    texto = texto.strip()
+    return texto.startswith("[") and texto.endswith("]")
+
+
+def pergunta_anterior_da_pessoa(historico: Sequence[Mensagem]) -> Optional[str]:
+    """A última mensagem da pessoa no Histórico, que dá o assunto da continuação (issue #128). Os
+    marcadores internos de risco, alerta e prompt injection, guardados no lugar do texto, não contam."""
+    for m in reversed(list(historico)):
+        if m.papel == "usuario" and not _e_marcador_interno(m.texto):
+            return m.texto
+    return None
 
 
 def _pelas_regras(mensagem: str, areas_permitidas: Sequence[str]) -> Reescrita:
@@ -150,8 +207,10 @@ def _validar(bruto: Any, mensagem: str, areas_permitidas: Sequence[str]) -> Opti
     if isinstance(item, dict) and item.get("tipo") in TIPOS_SOCIAIS:
         resposta = item.get("resposta")
         social = (item["tipo"], resposta if isinstance(resposta, str) else None)
+    intencao = bruto.get("intencao") if bruto.get("intencao") in INTENCOES else None
     return Reescrita(pergunta_completa=completa, subperguntas=subperguntas, origem="llm",
-                     esclarecimento=str(esclarecimento) if esclarecimento else None, social=social)
+                     esclarecimento=str(esclarecimento) if esclarecimento else None, social=social,
+                     intencao=intencao)
 
 
 def reescrever(
@@ -160,11 +219,15 @@ def reescrever(
     llm: Optional[LLMJson],
     areas_permitidas: Sequence[str] = AREAS,
     fatos_candidatos: Sequence[Dict[str, Any]] = (),
+    com_intencao: bool = False,
 ) -> Reescrita:
-    """Reescreve a mensagem; sem LLM ou com saída inválida, usa as regras (sem fatos escolhidos)."""
+    """Reescreve a mensagem; sem LLM ou com saída inválida, usa as regras (sem fatos escolhidos).
+    Com `com_intencao`, a mesma chamada também devolve a intenção (issue #129)."""
     if llm is not None:
-        entrada: Dict[str, Any] = {"historico": _historico_em_texto(historico), "mensagem_nova": mensagem}
-        sistema = SISTEMA_REESCRITA
+        entrada: Dict[str, Any] = {"historico": _historico_em_texto(historico),
+                                   "pergunta_anterior_da_pessoa": pergunta_anterior_da_pessoa(historico),
+                                   "mensagem_nova": mensagem}
+        sistema = SISTEMA_REESCRITA + (INSTRUCAO_INTENCAO if com_intencao else "")
         if fatos_candidatos:
             entrada["fatos_candidatos"] = list(fatos_candidatos)
             sistema += INSTRUCAO_FATOS
@@ -174,5 +237,7 @@ def reescrever(
         except Exception:  # LLM fora, tempo esgotado: vale o caminho determinístico
             reescrita = None
         if reescrita is not None:
+            if not com_intencao:
+                reescrita.intencao = None  # sem o pedido, a intenção não decide nada
             return reescrita
     return _pelas_regras(mensagem, areas_permitidas)

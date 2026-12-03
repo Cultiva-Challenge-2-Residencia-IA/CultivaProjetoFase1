@@ -1,6 +1,6 @@
 import re
 import unicodedata
-from typing import TYPE_CHECKING, Dict, List, Optional, Tuple
+from typing import TYPE_CHECKING, Callable, Dict, List, Optional, Tuple
 
 import numpy as np
 from rank_bm25 import BM25Okapi
@@ -142,6 +142,8 @@ class HybridRetriever:
     5. Reranker cross-encoder opcional (`reranker`, issue #105): reordena os `candidatos_reranker`
        primeiros da fusão pela nota do cross-encoder, antes do limite de Trechos por documento.
        Com ele, BM25 e vetor devolvem ao menos esse número de candidatos cada um.
+    6. Expansão opcional da consulta (`expansao_consulta`, issue #138): a busca usa a consulta
+       expandida no BM25, no vetor e no cross-encoder. Só a consulta muda; os Trechos e o índice, não.
     """
 
     def __init__(
@@ -158,6 +160,7 @@ class HybridRetriever:
         bonus_evidencia: bool = RERANK_BONUS_EVIDENCIA,
         reranker: Optional["RerankerCruzado"] = None,
         candidatos_reranker: int = 20,
+        expansao_consulta: Optional[Callable[[str], str]] = None,
     ) -> None:
         if not chunks:
             raise ValueError("A lista de chunks para o HybridRetriever não pode estar vazia.")
@@ -174,6 +177,7 @@ class HybridRetriever:
         self.bonus_evidencia = bonus_evidencia
         self.reranker = reranker
         self.candidatos_reranker = candidatos_reranker
+        self.expansao_consulta = expansao_consulta
         if reranker is not None:
             self.top_k_bm25 = max(self.top_k_bm25, candidatos_reranker)
             self.top_k_vector = max(self.top_k_vector, candidatos_reranker)
@@ -307,6 +311,8 @@ class HybridRetriever:
         top_k: int = TOP_K_FINAL,
         max_chunks_per_doc: int = MAX_CHUNKS_PER_DOC,
     ) -> List[RetrievedChunk]:
+        if self.expansao_consulta is not None:
+            query = self.expansao_consulta(query)
         bm25_results = self._search_bm25(query)
         vector_results = self._search_vector(query)
 
