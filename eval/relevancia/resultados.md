@@ -1,4 +1,4 @@
-# Relevância da busca (issue #105): resultados
+# Relevância da busca (issues #105 e #138): resultados
 
 Medição de 24/11/2026, pelos critérios de [`criterios.md`](criterios.md), commitados antes de mudar o código e de rodar a busca com os casos novos (commit `78b85d9`). Os arquivos `resultado_*.json` trazem cada caso. Os casos novos são do autor do código, e as fontes esperadas e a ausência de base foram conferidas pela busca de termos no texto dos Trechos, e não pelo resultado da busca. Essa é a principal limitação.
 
@@ -28,6 +28,7 @@ uv run python -m src.evaluation.relevancia roteamento --split dev
 | Latência do Agente de Saúde Física, sem e com HyDE | relatada, não decide | mediana 1,27 s → 4,17 s; p95 1,54 s → 4,66 s | | |
 | Roteamento só com regras, casos claros novos | ≥ 0,90 | 0,643 → **1,000** (14) | **1,000** (6) | vocabulário novo |
 | Roteamento só com regras, casos da #99 (regressão) | não cair | todos: 0,750 → 0,800; compostas: 0,933 → 1,000 | | |
+| Subpergunta da reescrita na busca (#138, seção 7) | Saúde Física +0,05 no MRR; Nutrição sem piora | Saúde Física +0,011; Nutrição recall@4 0,602 → 0,472 | não rodado | **desligada nas duas áreas** |
 
 ## 1. Reranker cross-encoder
 
@@ -87,6 +88,36 @@ A `main` trocou os embeddings para o `intfloat/multilingual-e5-large` (#15, ADR 
 | HyDE em Saúde Física: MRR da fonte | +0,05 | 0,667 → 0,704 (**+0,037**); acerto@4 0,70 → 0,95 | **desligado** |
 
 **Decisão (revisão do PR, 26/11/2026):** o reranker fica ligado em Saúde Física. O filtro e o HyDE ficam desligados por padrão nas duas áreas (`CULTIVA_FILTRO_RELEVANCIA_SAUDE_FISICA=false`, `CULTIVA_HYDE_NA_BUSCA_SAUDE_FISICA=false`). O filtro não cumpre a lacuna indevida só em Saúde Física nem no `test` com o MiniLM, nem no `dev` com o e5-large, e a decisão de 24/11 de ligá-lo tinha sido tomada depois de ver o `test`. O HyDE não cumpre a regra do `dev` com o e5-large e triplica a latência. O código, a lacuna explícita e os testes ficam, e o filtro e o HyDE voltam num novo ciclo, com critérios e casos novos.
+
+## 7. Subpergunta da reescrita na busca e vocabulário de academia (issue #138, 03/12/2026)
+
+Critérios na seção 6 de [`criterios.md`](criterios.md), commitados antes da medição (`11894bb`). Só o `dev`. Configuração: e5-large, reranker jina só em Saúde Física (como no produto), cross-encoder em CPU e o `gemma4:e4b` no Ollama local para a reescrita.
+
+```bash
+OLLAMA_MODEL=gemma4:e4b uv run python -m src.evaluation.relevancia subpergunta --split dev
+uv run python -m src.evaluation.relevancia roteamento --split dev
+```
+
+As reescritas das 56 perguntas foram geradas uma vez e gravadas (`reescritas_subpergunta_dev.json`). Uma primeira geração saiu com o `qwen2.5:7b`, porque o `.env` local sobrepunha o `OLLAMA_MODEL`. Ela foi descartada antes de qualquer busca e gerada de novo com o `gemma4:e4b`, o modelo do produto (ADR 0004). O resultado por caso está em `resultado_subpergunta_dev.json`.
+
+| `dev` | Casos (com Subpergunta diferente da frase) | Critério | Base → com Subpergunta | Decisão |
+|---|---:|---|---|---|
+| Nutrição, golden v2: MRR | 18 (17) | sem piora | 0,815 → 0,773 (1 melhora, 3 pioras) | **desligada** |
+| Nutrição, golden v2: recall@4 | | sem piora | 0,602 → **0,472** (0 melhoras, 7 pioras) | |
+| Saúde Física, #105 + #98 juntos: MRR da fonte | 38 (37) | +0,05 | 0,662 → 0,673 (**+0,011**) | **desligada** |
+| Saúde Física, #105 + #98 juntos: acerto@4 | | não cair | 0,763 → 0,842 | |
+| Saúde Física, só #105: MRR / acerto@4 | 20 (19) | | 0,575 → 0,650 / 0,70 → 0,80 | |
+| Saúde Física, só #98: MRR / acerto@4 | 18 (18) | | 0,759 → 0,699 / 0,833 → 0,889 | |
+| Latência da busca, Nutrição (mediana / p95) | | relatada | 0,03 s / 0,05 s → 0,07 s / 0,09 s | |
+| Latência da busca, Saúde Física, #105 (mediana / p95) | | relatada | 1,34 s / 1,84 s → 2,78 s / 3,55 s | a consulta extra passa pelo cross-encoder |
+
+**Decisão (03/12/2026):** a Subpergunta não entra na busca em nenhuma das áreas (`CULTIVA_SUBPERGUNTA_NA_BUSCA_NUTRICAO=false`, `CULTIVA_SUBPERGUNTA_NA_BUSCA_SAUDE_FISICA=false`). O código e os testes ficam, como o HyDE. A base de Saúde Física do #105 (0,575) é menor que a da seção 6 (0,667), porque o índice mudou depois daquela medição (pelo menos o cabeçalho por área da #120). A comparação aqui é pareada, no mesmo índice.
+
+**Régua:** não foi rodada. A configuração escolhida é igual à base, e nenhuma pergunta da régua casa com o vocabulário novo (abaixo), então as respostas da régua não mudam com este PR.
+
+**Vocabulário de academia:** o roteamento só com regras não mudou (casos novos do `dev` 0,944 e do `test` 0,875, casos `clara` 1,000 nos dois; regressão da #99 0,800 e compostas 1,000, os mesmos números da seção 5), porque nenhum caso de roteamento tem termo de academia. Das 1.562 perguntas e mensagens de `eval/` e `data/benchmark/`, só uma passou a casar com o vocabulário de Saúde Física: "Meu marido faz crossfit todo dia." (`eval/projetor/extracao.json`, E17), um caso de extração de fatos, e não uma pergunta fora de tema. Nenhuma pergunta fora de tema saiu do "não sei". O exemplo da issue, "não quero fazer cadeira abdutora, posso fazer stiff?", vai agora para Saúde Física. A busca desse exemplo não foi medida, porque ele não está em nenhum conjunto.
+
+**O que os casos mostram (para o próximo ciclo, sem mudar a decisão):** em Saúde Física, os ganhos vieram de Subperguntas que trouxeram o termo técnico ou o inglês das fontes (SFN07, "Does wearing an ankle brace prevent re-injury…"; fis-dev-0003; SFN02, "sarcopenia"). As perdas vieram de Subperguntas que resumiram ou desviaram a pergunta (fis-dev-0017, "Protocolo de ação imediata ao sentir dor durante o treino"; fis-dev-0005, "ciclo circadiano"). Em Nutrição, o `gemma4:e4b` reescreveu 17 de 18 perguntas já bem formadas, e a paráfrase tirou Trechos julgados do top-4. Uma consulta extra só com a tradução para o inglês, em Saúde Física, é uma hipótese a medir com critérios e casos novos.
 
 ## Exemplo da issue
 
