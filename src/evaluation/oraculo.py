@@ -84,8 +84,9 @@ def responder(condicao: str) -> int:
         entregues = {a: [x.chunk.chunk_id for x in resp.retrieved_chunks] for a, resp in r.respostas.items()}
         return {"gabarito": ids, "trechos_que_chegaram_a_sintese": entregues}
 
+    # O gabarito do oráculo cobre só os casos de casos.json, sem os do teste manual (#136).
     return regua.responder(SPLIT, f"oraculo_{condicao}", ao_criar=ao_criar, na_pergunta=na_pergunta,
-                           campos_extras=campos_extras)
+                           campos_extras=campos_extras, teste_manual=False)
 
 
 def lotes() -> int:

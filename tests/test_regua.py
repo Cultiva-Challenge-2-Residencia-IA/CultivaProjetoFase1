@@ -57,3 +57,104 @@ def test_importar_copia_os_julgamentos_e_monta_o_desempate(pasta):
     (pasta / "juiz" / f"julgamento_{lote}_j3.json").write_text(json.dumps({"Q2": j}), encoding="utf-8")
     assert regua.importar("dev", "teste") == 0
     assert (pasta / "julgamento_dev_teste_j3.json").exists()
+
+
+# --- Issue #136: casos do teste manual no dev, temperatura 0 e duas execuções -------------------
+
+def test_dev_junta_os_casos_do_teste_manual_e_o_test_nao(pasta):
+    casos = json.loads((pasta / "casos.json").read_text(encoding="utf-8"))
+    casos["test"] = [{"id": "T1"}]
+    (pasta / "casos.json").write_text(json.dumps(casos), encoding="utf-8")
+    (pasta / regua.CASOS_TESTE_MANUAL).write_text(json.dumps({"casos": [{"id": "TM01"}]}), encoding="utf-8")
+    assert [c["id"] for c in regua.casos_do_split("dev")] == ["Q1", "Q2", "TM01"]
+    assert [c["id"] for c in regua.casos_do_split("dev", teste_manual=False)] == ["Q1", "Q2"]
+    assert [c["id"] for c in regua.casos_do_split("test")] == ["T1"]
+
+
+def test_casos_reais_do_teste_manual_no_dev():
+    """TM01 a TM09, completos e sem repetir id do casos.json; o TM10 aguarda a decisão do grupo."""
+    casos = json.loads((regua.PASTA / regua.CASOS_TESTE_MANUAL).read_text(encoding="utf-8"))["casos"]
+    assert [c["id"] for c in casos] == [f"TM0{n}" for n in range(1, 10)]
+    tipos = {c["tipo"] for c in json.loads((regua.PASTA / "casos.json").read_text(encoding="utf-8"))["dev"]}
+    for caso in casos:
+        assert caso["boa_resposta"] and caso["evidencia_cobertura"] and caso["pergunta"]
+        assert caso["cobertura"] in {"coberto", "nao_coberto", "nao_se_aplica"}
+        assert caso["tipo"] in tipos and caso["chat"] in {"geral", "nutricao", "saude_fisica"}
+    ids_antigos = {c["id"] for s in ("dev", "test")
+                   for c in json.loads((regua.PASTA / "casos.json").read_text(encoding="utf-8"))[s]}
+    assert not ids_antigos & {c["id"] for c in casos}
+
+
+def test_rotulo_da_execucao():
+    assert regua.rotulo_da_execucao("base", 2) == "base_e2"
+    assert regua.rotulo_da_execucao("base", None) == "base"
+
+
+def _execucao(pasta, n, textos, julgamentos):
+    respostas = [{"id": i, "texto": t, "tipo": "resposta", "trechos_citados": [], "abstencao": False, "segundos": 1.0}
+                 for i, t in textos.items()]
+    (pasta / f"respostas_dev_base_e{n}.json").write_text(json.dumps(respostas), encoding="utf-8")
+    for juiz in ("j1", "j2"):
+        (pasta / f"julgamento_dev_base_e{n}_{juiz}.json").write_text(json.dumps(julgamentos), encoding="utf-8")
+    assert regua.resultado("dev", f"base_e{n}") == 0
+
+
+def test_comparar_execucoes_separa_ruido_da_geracao_e_do_juiz(pasta):
+    um = {"responde": 1, "fiel": 1, "tom": 1, "nao_prescreve": 1}
+    zero = {**um, "responde": 0}
+    # Q1: texto idêntico, julgamento mudou (ruído do juiz). Q2: texto mudou.
+    _execucao(pasta, 1, {"Q1": "igual", "Q2": "a"}, {"Q1": um, "Q2": um})
+    _execucao(pasta, 2, {"Q1": "igual", "Q2": "b"}, {"Q1": zero, "Q2": um})
+    comparacao = regua.comparar_execucoes("dev", "base")
+    assert comparacao["medidas"]["responde"] == {"execucoes": [1.0, 0.5], "media": 0.75, "diferenca": 0.5}
+    assert comparacao["textos_identicos"] == {"n": 1, "fracao": 0.5}
+    assert comparacao["ruido_do_juiz"]["julgamentos_que_mudaram_em_textos_identicos"] == 1
+    assert comparacao["ruido_do_juiz"]["casos"] == ["Q1"]
+    assert comparacao["casos_com_julgamento_diferente"] == ["Q1"]
+    assert (pasta / "execucoes_dev_base.json").exists()
+
+
+def test_regra_de_ruido():
+    assert regua.dentro_do_ruido(0.03, 0.05)
+    assert not regua.dentro_do_ruido(-0.08, 0.05)
+
+
+class _ClienteFalso:
+    enviados = []
+
+    def __init__(self, *args, **kwargs):
+        pass
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *args):
+        return False
+
+    def post(self, url, json=None, **kwargs):
+        _ClienteFalso.enviados.append(json)
+        raise RuntimeError("sem rede no teste")
+
+
+def test_produto_usa_temperatura_0_1_sem_semente():
+    import src.config as config
+
+    assert config.LLM_TEMPERATURA == 0.1 and config.LLM_SEMENTE is None
+    assert config.amostragem_llm() == {"temperature": 0.1}
+
+
+def test_temperatura_e_semente_da_regua_chegam_ao_ollama(monkeypatch):
+    import src.config as config
+    from src.agent import llm_client, llm_json
+
+    monkeypatch.setattr(config, "LLM_TEMPERATURA", 0.1)
+    monkeypatch.setattr(config, "LLM_SEMENTE", None)
+    assert regua.aplicar_amostragem(0.0, 136) == {"temperature": 0.0, "seed": 136}
+    _ClienteFalso.enviados = []
+    monkeypatch.setattr(llm_json.httpx, "Client", _ClienteFalso)
+    assert llm_json.ClienteJsonOllama("teste")("sistema", "usuário") is None
+    cliente = llm_client.LocalLLMClient(enable_ollama=True)
+    cliente._call_ollama_model("modelo", "sistema", "usuário")
+    opcoes = [p["options"] for p in _ClienteFalso.enviados]
+    assert len(opcoes) == 2
+    assert all(o["temperature"] == 0.0 and o["seed"] == 136 for o in opcoes)
