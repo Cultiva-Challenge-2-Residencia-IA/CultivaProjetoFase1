@@ -88,6 +88,25 @@ A `main` trocou os embeddings para o `intfloat/multilingual-e5-large` (#15, ADR 
 
 **Decisão (revisão do PR, 26/11/2026):** o reranker fica ligado em Saúde Física. O filtro e o HyDE ficam desligados por padrão nas duas áreas (`CULTIVA_FILTRO_RELEVANCIA_SAUDE_FISICA=false`, `CULTIVA_HYDE_NA_BUSCA_SAUDE_FISICA=false`). O filtro não cumpre a lacuna indevida só em Saúde Física nem no `test` com o MiniLM, nem no `dev` com o e5-large, e a decisão de 24/11 de ligá-lo tinha sido tomada depois de ver o `test`. O HyDE não cumpre a regra do `dev` com o e5-large e triplica a latência. O código, a lacuna explícita e os testes ficam, e o filtro e o HyDE voltam num novo ciclo, com critérios e casos novos.
 
+## 7. Reranker em Nutrição com o pool completo (03/12/2026)
+
+A queda do recall@4 de Nutrição que manteve o reranker desligado (seção 6: 0,602 → 0,579) vinha de Trechos que o reranker trazia ao top-4 e que nunca tinham sido julgados, contados como irrelevantes. Com a métrica do v2 que usa como ideal o top-4 alcançável (2 Trechos por documento, 01/12/2026), foram medidas quatro configurações no golden v2: sem e com as 10 fontes então pendentes, cada uma sem e com o reranker (jina). Os 56 Trechos sem nota no top-4 de alguma delas foram julgados às cegas por um subagente (rascunho-claude, escala 0/1/2, citação literal conferida) e entraram no golden v2, no `dev` e no `test`. Todas as configurações são comparadas no mesmo pool, e nenhuma fica com Trecho não julgado (`--estrito`).
+
+| `dev`, 18 casos de recuperação | Recall | nDCG | MRR | Cobertura de termos |
+|---|---:|---:|---:|---:|
+| Sem pendentes, sem reranker (a `main` de 02/12) | 0,727 | 0,608 | 0,815 | 0,735 |
+| Sem pendentes, com reranker | 0,833 | 0,834 | 0,944 | 0,941 |
+| Com as pendentes, sem reranker | 0,736 | 0,623 | 0,806 | 0,794 |
+| **Com as pendentes e o reranker** | **0,870** | **0,885** | **0,972** | **0,941** |
+
+No `dev` e `test` juntos (26 casos), a configuração escolhida tem recall 0,910, nDCG 0,888, MRR 0,981 e acerto completo 1,000, contra 0,744, 0,634, 0,872 e 0,885 da `main`. O acerto de Trecho, as citações válidas e a acurácia do guardrail ficam em 1,000 nas quatro.
+
+**Decisão (mantenedor, 03/12/2026):** o reranker fica ligado também em Nutrição (`CULTIVA_RERANKER_NUTRICAO=true`), junto com a aprovação das 10 fontes. A regra da seção 1 (MRR e recall@4 sem piora) é cumprida no `dev`.
+
+- **Benchmark v1:** cai (recall de documento de 1,000 para 0,808, MRR de 0,904 para 0,615), porque aceita só o documento esperado, e em várias perguntas uma fonte nova ou o Fascículo 1 passa à frente do Guia. O baseline foi regravado; o registro pergunta por pergunta está em `data/benchmark/README.md`.
+- **Não medido:** a régua de perguntas reais com o reranker ligado em Nutrição (só a régua com as pendentes foi medida: 4 perguntas melhores e nenhuma pior em "responde") e o tempo por pergunta no chat (cerca de 1,3 s em CPU, medido em Saúde Física).
+- **Limitação:** o juiz dos 56 Trechos é um modelo, sem revisão humana ainda, e viu as perguntas do `test`.
+
 ## Exemplo da issue
 
 "Gostaria de treinar perna, pode me ajudar" **continua sem resposta boa**. Sem HyDE, a diretriz do ACSM não está nos 20 candidatos da busca híbrida, e o reranker só reordena o que a busca trouxe. Com o HyDE ("A well-rounded leg workout should incorporate compound movements like squats..."), entra um Trecho da Discussão do ACSM, mas o jina dá a ele nota 0,05, e passam no filtro o aquecimento do NHS (0,168), o treino de equilíbrio do HHS (0,187) e o treino de marcha da OMS (0,155). O problema de fundo é a busca densa: o MiniLM não aproxima "perna" de "lower body resistance training". A troca para o e5-large da #15 deve ser medida com estes casos depois da mesclagem.

@@ -105,8 +105,9 @@ jobs:
         with:
           path: ${{ env.FASTEMBED_CACHE_PATH }}
           # Sem o uv.lock na chave: o modelo não muda com as dependências, e cada cópia tem 2,2 GB.
-          # Troque o sufixo (v1) se mudar o modelo ou a versão do fastembed mudar o formato.
-          key: fastembed-multilingual-e5-large-v1
+          # Troque o sufixo se mudar um modelo ou a versão do fastembed mudar o formato. v2 (03/12/2026):
+          # o benchmark de Nutrição passou a usar o reranker cross-encoder (jina, cerca de 1,1 GB).
+          key: fastembed-multilingual-e5-large-v2
           # Reserva: o cache do modelo gravado com a chave anterior (por uv.lock).
           restore-keys: fastembed-
       - name: Restaurar os vetores pré-calculados
@@ -201,4 +202,4 @@ jobs:
         uses: actions/cache/save@v4
         with:
           path: ${{ env.FASTEMBED_CACHE_PATH }}
-          key: fastembed-multilingual-e5-large-v1
+          key: fastembed-multilingual-e5-large-v2

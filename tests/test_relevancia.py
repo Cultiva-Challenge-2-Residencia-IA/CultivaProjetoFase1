@@ -169,16 +169,16 @@ def test_lacuna_de_nutricao_aponta_os_temas_e_o_nutricionista():
     assert "Guia Alimentar" in texto and "nutricionista" in texto
 
 
-def test_padroes_por_area_reranker_e_filtro_so_em_saude_fisica(monkeypatch):
-    """Sem parâmetros, valem os padrões de src/config.py: Nutrição sem reranker nem filtro."""
+def test_padroes_por_area_reranker_nas_duas_e_filtro_so_em_saude_fisica(monkeypatch):
+    """Sem parâmetros, valem os padrões de src/config.py: Nutrição com reranker e sem filtro."""
     import src.agent.consultant_baseline as cb
 
-    for nome, valor in {"RERANKER_NUTRICAO": False, "FILTRO_RELEVANCIA_NUTRICAO": False,
+    for nome, valor in {"RERANKER_NUTRICAO": True, "FILTRO_RELEVANCIA_NUTRICAO": False,
                         "RERANKER_SAUDE_FISICA": True, "FILTRO_RELEVANCIA_SAUDE_FISICA": True}.items():
         monkeypatch.setattr(cb, nome, valor)
     nutricao = NutritionConsultantBaseline(chunks=CHUNKS, enable_ollama=False, enable_taco_tool=False,
                                            enable_graph_engine=False)
-    assert nutricao.retriever.reranker is None and nutricao.filtro_reranker is None
+    assert isinstance(nutricao.retriever.reranker, RerankerCruzado) and nutricao.filtro_reranker is None
     fisica = ConsultorSaudeFisica(chunks=CHUNKS, enable_ollama=False)
     # O mesmo reranker serve à busca e ao filtro, e o modelo só é carregado na primeira pergunta.
     assert isinstance(fisica.retriever.reranker, RerankerCruzado)
@@ -238,3 +238,14 @@ def test_limiar_do_filtro_e_por_area(monkeypatch):
     from src.agents.fisica.consultor import ConsultorSaudeFisica
     assert cb.NutritionConsultantBaseline(enable_ollama=False, filtro_relevancia=False).filtro_limiar == 0.11
     assert ConsultorSaudeFisica(enable_ollama=False).filtro_limiar == 0.22
+
+
+
+def test_padrao_do_produto_liga_o_reranker_de_nutricao():
+    """O conftest desliga o reranker de Nutrição nos testes; no produto, o padrão é ligado."""
+    from pathlib import Path
+
+    import src.config
+
+    fonte = Path(src.config.__file__).read_text(encoding="utf-8")
+    assert '_ligado("CULTIVA_RERANKER_NUTRICAO", "true")' in fonte

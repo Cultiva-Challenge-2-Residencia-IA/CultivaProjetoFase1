@@ -2,7 +2,7 @@
   "descricao": "SHA-256 dos conjuntos de holdout (test). Mudar um deles exige atualizar este arquivo no mesmo PR, com a justificativa; o teste tests/test_holdouts.py confere.",
   "arquivos": {
     "eval/golden/test/nutricao_holdout_questions.json": "4aae1c67676f026569114860532da11e210fc476a71425d3c6463bc481a8dbea",
-    "eval/golden/v2/test.json": "36ff9862c2766e821ff19739a9bb5df95c2d73ccac1952ea69a4d0200747f2fb",
+    "eval/golden/v2/test.json": "f6654835b6b02e3858ec09e7b46ec0809a97be125961b898045c117bbb843d30",
     "eval/golden/resposta/test.json": "502380f52971fc097cb7352c2968a2d97a2544b4f94d4077292a99d4d13fb738",
     "eval/golden/saude_fisica/test.json": "46032e12e02681c67fc9918510fda902103700ed1d840f5f265dc05abe8a6ad1",
     "eval/risco/holdout.json": "8ac958787c5b8182921872617aa5dc59c5d79df1f087ae910d18162118811792",
