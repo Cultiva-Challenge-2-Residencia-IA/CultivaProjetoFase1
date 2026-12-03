@@ -14,6 +14,7 @@ Cada caso vale 3,3 p.p.
 | `guardrail` (busca com a pergunta da pessoa) | 50,0% | 76,7% | 73,3% | 93,3% | 0 de 8 | 5% | 96,7% |
 | `filtro` (relevância em Saúde Física) | 60,0% | 86,7% | 70,0% | 96,7% | 2 de 8 | 10% | 98,3% |
 | `nota` (nota curta no fim) | 60,0% | 86,7% | 70,0% | 96,7% | 2 de 8 | 10% | 97,5% |
+| `issue133` (grafo causal fora do chat, #133) | 66,7% | 93,3% | 90,0% | 100% | 2 de 8 | 5% | 96,7% |
 
 Por tipo, no `dev`: o filtro levou "responde" em Saúde Física de 67% para 83%; a nota curta levou o
 Pedido individual de 37,5% para 50%. Nutrição ficou em 33% em todas as configurações.
@@ -53,6 +54,16 @@ mantenedor, registrando que não cumpriu o critério 4 no `test` (15% contra 10%
   Em Nutrição, o cross-encoder não separa os temas cobertos dos sem cobertura (o melhor limiar pega
   1 de 6), e o filtro segue desligado.
 - **Nota curta:** o tom do `test` subiu de 60% para 76,7%.
+
+- **#133 (grafo causal fora do chat, 02/12/2026):** medido numa AMD RX 9060 XT, e não na RTX 5060
+  das linhas acima, com a `main` em `7b96f6e` (já com a #132). A fidelidade subiu de 86,7% (`nota`)
+  para 93,3%: os três casos com afirmação do grafo, que tinham `fiel` = 0 na `nota` (Q47, Q28 e Q41:
+  "3g a 5g/dia", fitoesteróis numa pergunta sobre corrida), passaram a 1. As duas respostas ainda
+  infiéis (Q39 e Q21) não têm relação com o grafo. A primeira medição (`issue133_v1`, fidelidade de
+  93,3% também) mostrou um segundo caminho do grafo, o bloco cru dos caminhos no mecanismo, sem
+  marcador `[GRAFO]` (Q28); ele foi corrigido e o `dev` rodou de novo. O `responde` (66,7% contra 60%)
+  e o tom variam com o modelo e não são efeito esperado da mudança. O benchmark v1 ficou idêntico ao
+  da `main`, e o gate não teve falha nova.
 
 ## O que falta (depois da #118)
 

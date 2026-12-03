@@ -145,8 +145,22 @@ def filtrar_citacoes_literais(
             refs = item.get("trechos") or [] if isinstance(item, dict) else []
             refs = refs if isinstance(refs, list) else [refs]
             citacao = str(item.get("citacao") or "") if isinstance(item, dict) else ""
-            fontes = [textos.get(r, "") for r in _fontes_da_frase(refs)]
+            rotulos = _fontes_da_frase(refs)
+            fontes = [textos.get(r, "") for r in rotulos]
             if citacao_literal_valida(citacao, fontes):
+                trechos_citados = [r for r in rotulos if eh_trecho(r)]
+                if ("GRAFO" in rotulos and trechos_citados
+                        and not citacao_literal_valida(citacao, [textos.get(r, "") for r in trechos_citados])):
+                    # Issue #133: a citação só existe no grafo causal, então o Trecho citado junto não
+                    # sustenta a frase. Ela fica só com as fontes que trazem a citação (o chat tira a
+                    # frase só do grafo; a resposta do /consult a mantém com [GRAFO]).
+                    onde = [r for r in rotulos if not eh_trecho(r)
+                            and citacao_literal_valida(citacao, [textos.get(r, "")])]
+                    mantidas.append(dict(item, trechos=onde))
+                    removidas.append({"campo": campo, "frase": frase, "citacao": citacao, "trechos": refs,
+                                      "motivo": "rotulo_corrigido", "rotulo_correto": onde,
+                                      "detalhe": "citacao_so_no_grafo"})
+                    continue
                 mantidas.append(item)
                 continue
             # A citação existe, mas em outra fonte entregue ao modelo: o rótulo é corrigido.

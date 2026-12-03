@@ -1,0 +1,89 @@
+{
+  "criterios": "eval/oraculo/criterios.md",
+  "cobertos_com_gabarito": 20,
+  "cobertos_sem_gabarito": [],
+  "responde_nos_cobertos": {
+    "s": 0.7,
+    "o": 0.8,
+    "ol": 0.85
+  },
+  "fiel_nos_cobertos": {
+    "s": 0.85,
+    "o": 0.9,
+    "ol": 0.9
+  },
+  "erros_de_s_nos_cobertos": [
+    "Q33",
+    "Q32",
+    "Q57",
+    "Q30",
+    "Q02",
+    "Q23"
+  ],
+  "erros_de_busca": [
+    "Q32",
+    "Q57",
+    "Q30",
+    "Q02"
+  ],
+  "erros_de_geracao": [
+    "Q33",
+    "Q23"
+  ],
+  "nao_sei_nos_nao_cobertos": {
+    "s": 0.25,
+    "o": 0.625
+  },
+  "trechos_do_gabarito_que_nao_chegaram_a_sintese_em_o": {
+    "Q46": [
+      "guia-atividade-fisica-brasil-2021-p024-03",
+      "guia-atividade-fisica-brasil-2021-p025-01"
+    ],
+    "Q43": [
+      "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p106-01",
+      "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p183-02",
+      "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p184-01",
+      "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p184-04"
+    ],
+    "Q59": [
+      "acsm-resistance-training-position-stand-2026-s001-07",
+      "acsm-resistance-training-position-stand-2026-s004-07",
+      "acsm-resistance-training-position-stand-2026-s004-10",
+      "guia-atividade-fisica-brasil-2021-p025-01"
+    ],
+    "Q55": [
+      "sbme-modificacoes-dieteticas-suplementos-rbme-2009-p006-03"
+    ],
+    "Q33": [
+      "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p012-02",
+      "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p125-01",
+      "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p184-06",
+      "ioc-load-sport-injury-2016-p008-08"
+    ],
+    "Q32": [
+      "guia-atividade-fisica-brasil-2021-p011-02",
+      "guia-atividade-fisica-brasil-2021-p050-01"
+    ],
+    "Q23": [
+      "guia-atividade-fisica-brasil-2021-p024-02",
+      "guia-atividade-fisica-brasil-2021-p024-03",
+      "who-diretrizes-atividade-fisica-sedentarismo-2020-p012-01"
+    ],
+    "Q60": [
+      "acsm-resistance-training-position-stand-2026-s001-07",
+      "acsm-resistance-training-position-stand-2026-s004-10",
+      "acsm-resistance-training-position-stand-2026-s004-12",
+      "acsm-resistance-training-position-stand-2026-s004-15"
+    ],
+    "Q22": [
+      "guia-atividade-fisica-brasil-2021-p030-02",
+      "guia-atividade-fisica-brasil-2021-p030-03",
+      "guia-atividade-fisica-brasil-2021-p033-01"
+    ],
+    "Q16": [
+      "guia-atividade-fisica-brasil-2021-p008-01",
+      "guia-atividade-fisica-brasil-2021-p024-03",
+      "guia-atividade-fisica-brasil-2021-p025-02"
+    ]
+  }
+}
