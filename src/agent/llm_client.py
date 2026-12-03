@@ -21,6 +21,7 @@ from src.config import (
     OLLAMA_NUM_PREDICT,
     OLLAMA_THINK,
     OLLAMA_TIMEOUT,
+    amostragem_llm,
 )
 from src.guardrails.injection import delimitar_como_dado
 from src.rag.verificador.citacoes import (
@@ -262,14 +263,14 @@ class LocalLLMClient:
                 {"role": "user", "content": user_prompt},
             ],
             "response_format": {"type": "json_object"},
-            "temperature": 0.1,
+            **amostragem_llm(),
         }
         with observacao(
             "groq",
             tipo="generation",
             model=model_name,
             input=payload["messages"],
-            model_parameters={"temperature": 0.1, "response_format": "json_object"},
+            model_parameters={**amostragem_llm(), "response_format": "json_object"},
         ) as obs:
             try:
                 with httpx.Client(timeout=self.groq_timeout) as client:
@@ -318,7 +319,7 @@ class LocalLLMClient:
             "stream": False,
             "think": OLLAMA_THINK,
             "options": {
-                "temperature": 0.1,
+                **amostragem_llm(),
                 "num_ctx": OLLAMA_NUM_CTX,
                 "num_predict": OLLAMA_NUM_PREDICT,
             },
@@ -328,7 +329,7 @@ class LocalLLMClient:
             tipo="generation",
             model=model_name,
             input=payload["messages"],
-            model_parameters={"temperature": 0.1, "format": "json", "num_ctx": OLLAMA_NUM_CTX,
+            model_parameters={**amostragem_llm(), "format": "json", "num_ctx": OLLAMA_NUM_CTX,
                               "num_predict": OLLAMA_NUM_PREDICT, "think": OLLAMA_THINK},
         ) as obs:
             try:

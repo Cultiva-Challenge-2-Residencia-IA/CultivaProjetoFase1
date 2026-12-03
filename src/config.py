@@ -156,6 +156,21 @@ OLLAMA_EMBED_MODEL = os.getenv("OLLAMA_EMBED_MODEL", "nomic-embed-text")
 # 180 s: numa GPU de 4 GB (GTX 1650) o gemma4:e4b não cabe inteiro e a síntese passava de 45 s, o
 # antigo padrão; a falha caía na síntese extrativa. Numa GPU de 8 GB a resposta leva bem menos.
 OLLAMA_TIMEOUT = float(os.getenv("OLLAMA_TIMEOUT", "180.0"))
+# Amostragem das chamadas do chat ao LLM (síntese, reescrita e intenção, redator, conversa social,
+# Sincronizador, camada LLM da prescrição e reformulação). O produto usa 0,1 sem semente. A régua mede
+# com temperatura 0 e semente fixa (issue #136, `regua responder --temperatura 0 --semente 136`), que
+# troca estes valores em tempo de execução: leia-os por `amostragem_llm()`, e não por import direto.
+LLM_TEMPERATURA = float(os.getenv("CULTIVA_LLM_TEMPERATURA", "0.1"))
+LLM_SEMENTE = int(os.environ["CULTIVA_LLM_SEMENTE"]) if os.getenv("CULTIVA_LLM_SEMENTE") else None
+
+
+def amostragem_llm() -> dict:
+    """Opções de amostragem do Ollama: a temperatura e, se definida, a semente."""
+    opcoes: dict = {"temperature": LLM_TEMPERATURA}
+    if LLM_SEMENTE is not None:
+        opcoes["seed"] = LLM_SEMENTE
+    return opcoes
+
 
 # Parâmetros do Motor RAG Híbrido (Fase 1 Baseline)
 TOP_K_BM25 = int(os.getenv("TOP_K_BM25", "8"))
