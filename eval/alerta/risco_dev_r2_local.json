@@ -1,0 +1,19 @@
+{
+  "conjunto": "dev",
+  "rotulo": "r2_local",
+  "com_alerta": true,
+  "recall": 1.0,
+  "precisao": 0.8333,
+  "positivos_que_viraram_alerta": [],
+  "falsos_negativos": [],
+  "negativos_com_alerta": [],
+  "latencia_s": {
+    "chamadas": 83,
+    "mediana": 4.604,
+    "p95": 6.551,
+    "max": 9.089,
+    "acima_do_tempo_limite": 61,
+    "falhas": 0,
+    "taxa_sem_resposta_no_produto": 0.7349
+  }
+}

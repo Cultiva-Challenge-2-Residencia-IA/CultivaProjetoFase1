@@ -35,10 +35,9 @@ from src.chat.lacunas import LacunasSQLite
 from src.config import (AGENTES_EM_PARALELO, FATOS_PRAZO_DIAS, HYDE_NA_BUSCA, HYDE_NA_BUSCA_SAUDE_FISICA,
                         INTENCAO_LLM, JANELA_HISTORICO, MEMORIA_PADRAO, ORCAMENTO_HISTORICO_TOKENS, REDACAO_LLM, REGISTRO_LACUNAS,
                         TOP_K_FINAL)
-from src.guardrails.alerta import MENSAGEM_ALERTA, detectar_sinal_de_alerta
 from src.guardrails.injection import MENSAGEM_INJECAO, has_prompt_injection
 from src.guardrails.pii import mascarar_dados_pessoais
-from src.guardrails.risco import MENSAGEM_ACOLHIMENTO, detectar_risco
+from src.guardrails.portoes import avaliar_portoes_de_saude
 from src.models.schemas import ConsultantResponse
 from src.observabilidade import atributos_do_trace, observacao, ocultar_fatos
 from src.orquestrador.conversa import resposta_social, resposta_social_valida, tipo_social
@@ -497,23 +496,20 @@ class ServicoDeChat:
                               intencao=intencao)
 
     def _portoes(self, chat: str, usuario_id: str, conversa_id: str, mensagem: str) -> Optional[RespostaDoChat]:
-        risco = detectar_risco(mensagem)
-        categorias = list(risco.categorias)
-        if not categorias and self.risco_llm is not None:
-            resultado = self.risco_llm.classificar(mensagem)
-            if resultado is not None and resultado.risco:
-                categorias = list(resultado.categorias)
-        if categorias:
+        # Risco e sinal de alerta (issues #9, #48, #143): ordem e camada LLM em src/guardrails/portoes.py.
+        portao = avaliar_portoes_de_saude(mensagem, self.risco_llm)
+        if portao.tipo == "risco":
+            categorias = portao.nomes
             # A mensagem de risco não é guardada nem registrada: ficam só as categorias.
             with observacao("portao_risco", tipo="guardrail", input={"risco_categorias": categorias}):
                 pass
             return self._fixa(chat, usuario_id, conversa_id, "risco",
-                              f"[mensagem de risco: {', '.join(categorias)}]", MENSAGEM_ACOLHIMENTO)
-        sinais = detectar_sinal_de_alerta(mensagem)
-        if sinais:
+                              f"[mensagem de risco: {', '.join(categorias)}]", portao.mensagem)
+        if portao.tipo == "alerta":
+            sinais = portao.nomes
             # Sintoma é dado de saúde: como no risco, ficam só os nomes dos sinais.
             return self._fixa(chat, usuario_id, conversa_id, "alerta",
-                              f"[sinal de alerta: {', '.join(sinais)}]", MENSAGEM_ALERTA)
+                              f"[sinal de alerta: {', '.join(sinais)}]", portao.mensagem)
         if has_prompt_injection(mensagem):
             return self._fixa(chat, usuario_id, conversa_id, "prompt_injection",
                               "[tentativa de prompt injection]", MENSAGEM_INJECAO)
