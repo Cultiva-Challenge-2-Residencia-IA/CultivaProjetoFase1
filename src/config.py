@@ -170,8 +170,19 @@ OLLAMA_CONEXAO = float(os.getenv("OLLAMA_CONEXAO", "5.0"))
 # Sincronizador, camada LLM da prescrição e reformulação). O produto usa 0,1 sem semente. A régua mede
 # com temperatura 0 e semente fixa (issue #136, `regua responder --temperatura 0 --semente 136`), que
 # troca estes valores em tempo de execução: leia-os por `amostragem_llm()`, e não por import direto.
-LLM_TEMPERATURA = float(os.getenv("CULTIVA_LLM_TEMPERATURA", "0.1"))
-LLM_SEMENTE = int(os.environ["CULTIVA_LLM_SEMENTE"]) if os.getenv("CULTIVA_LLM_SEMENTE") else None
+def temperatura_do_ambiente(ambiente=os.environ) -> float:
+    """Temperatura das chamadas do chat ao LLM; o produto usa 0,1 (issue #136)."""
+    return float(ambiente.get("CULTIVA_LLM_TEMPERATURA") or "0.1")
+
+
+def semente_do_ambiente(ambiente=os.environ) -> "int | None":
+    """Semente das chamadas do chat ao LLM; o produto não fixa semente (issue #136)."""
+    valor = ambiente.get("CULTIVA_LLM_SEMENTE")
+    return int(valor) if valor else None
+
+
+LLM_TEMPERATURA = temperatura_do_ambiente()
+LLM_SEMENTE = semente_do_ambiente()
 
 
 def amostragem_llm() -> dict:

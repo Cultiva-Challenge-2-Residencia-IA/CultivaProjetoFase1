@@ -47,6 +47,7 @@ import argparse
 import contextlib
 import hashlib
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -81,7 +82,7 @@ def casos_do_split(split: str, teste_manual: bool = True) -> List[Dict[str, Any]
 
 
 def rotulo_da_execucao(rotulo: str, execucao: Optional[int]) -> str:
-    return f"{rotulo}_e{execucao}" if execucao else rotulo
+    return f"{rotulo}_e{execucao}" if execucao is not None else rotulo
 
 
 def aplicar_amostragem(temperatura: Optional[float], semente: Optional[int]) -> Dict[str, Any]:
@@ -157,12 +158,18 @@ def responder(split: str, rotulo: str, permitir_cpu: bool = False,
     ao LLM (issue #136); `teste_manual=False` deixa de fora os casos do teste manual (o oráculo da #131
     só tem gabarito para os de `casos.json`).
     """
-    import os
-
     from src.chat.fabrica import criar_servico
     from src.config import AGENTES_EM_PARALELO
 
     amostragem = aplicar_amostragem(temperatura, semente)
+    saida = f"respostas_{split}_{rotulo}.json"
+    arquivo_estado = PASTA / f"estado_{split}_{rotulo}.json"
+    if (PASTA / saida).exists() and arquivo_estado.exists():
+        gravada = _ler(arquivo_estado.name).get("amostragem")
+        if gravada != amostragem:
+            print(f"Recusado: as respostas já gravadas usaram a amostragem {gravada}, e esta execução usaria "
+                  f"{amostragem}. Use os mesmos --temperatura e --semente ou outro --rotulo.", file=sys.stderr)
+            return 1
     estado = {**estado_do_git(), "modelo": OLLAMA_MODEL, "amostragem": amostragem,
               "agentes_em_paralelo": AGENTES_EM_PARALELO,
               "ollama_num_parallel": os.getenv("OLLAMA_NUM_PARALLEL")}
@@ -172,7 +179,6 @@ def responder(split: str, rotulo: str, permitir_cpu: bool = False,
 
     casos = casos_do_split(split, teste_manual)
     # Grava a cada resposta e retoma de onde parou: uma medição leva de 30 a 50 min.
-    saida = f"respostas_{split}_{rotulo}.json"
     registros = _ler(saida) if (PASTA / saida).exists() else []
     feitos = {r["id"] for r in registros}
     casos = [c for c in casos if c["id"] not in feitos]
@@ -396,9 +402,25 @@ def comparar_execucoes(split: str, rotulo: str, execucoes: int = 2) -> Dict[str,
     return comparacao
 
 
-def dentro_do_ruido(diferenca_entre_configuracoes: float, diferenca_entre_execucoes_da_base: float) -> bool:
-    """Regra da nota de 03/12/2026: diferença menor que a variação da linha de base não conta."""
-    return abs(diferenca_entre_configuracoes) < diferenca_entre_execucoes_da_base
+def dentro_do_ruido(diferenca_entre_configuracoes: float, diferenca_entre_execucoes_da_base: float,
+                    casos: Optional[int] = None) -> bool:
+    """Regra de ruído dos critérios da régua.
+
+    Nota de 03/12/2026: diferença menor que a variação da linha de base não conta. Nota de 04/12/2026:
+    com `casos`, a diferença de até 1 caso também fica dentro do ruído, mesmo quando a linha de base
+    variou 0 na medida (o juiz mudou 3 de 156 julgamentos em textos idênticos na `base136`).
+    """
+    diferenca = abs(diferenca_entre_configuracoes)
+    if casos and round(diferenca * casos) <= 1:
+        return True
+    return diferenca < diferenca_entre_execucoes_da_base
+
+
+def _inteiro_positivo(valor: str) -> int:
+    numero = int(valor)
+    if numero < 1:
+        raise argparse.ArgumentTypeError("a execução começa em 1")
+    return numero
 
 
 def main() -> int:
@@ -407,11 +429,13 @@ def main() -> int:
     parser.add_argument("--split", choices=["dev", "test"], default="dev")
     parser.add_argument("--rotulo", required=True, help="nome da configuração medida (ex.: base, issue120)")
     parser.add_argument("--permitir-cpu", action="store_true", help="responder: mede mesmo com o modelo na CPU")
-    parser.add_argument("--execucao", type=int, help="número da execução (issue #136): grava em <rotulo>_e<n>")
+    parser.add_argument("--execucao", type=_inteiro_positivo, help="número da execução (issue #136): grava em <rotulo>_e<n>")
     parser.add_argument("--execucoes", type=int, default=2, help="execucoes: quantas execuções comparar")
     parser.add_argument("--temperatura", type=float, help="responder: temperatura de todas as chamadas ao LLM")
     parser.add_argument("--semente", type=int, help="responder: semente de todas as chamadas ao LLM")
     args = parser.parse_args()
+    if args.comando != "responder" and (args.temperatura is not None or args.semente is not None):
+        print("Aviso: --temperatura e --semente só valem no responder; foram ignorados.", file=sys.stderr)
     if args.comando == "execucoes":
         print(json.dumps(comparar_execucoes(args.split, args.rotulo, args.execucoes), ensure_ascii=False, indent=2))
         return 0

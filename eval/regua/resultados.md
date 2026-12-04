@@ -149,6 +149,14 @@ da linha de base na mesma medida é "dentro do ruído". Com estas duas execuçõ
 (2 casos) em `responde` e 2,6 p.p. (1 caso) em `tom`; em `fiel`, `nao_prescreve` e nas duas medidas
 de "não sei", a diferença foi 0, então qualquer mudança de 1 caso já fica fora do ruído.
 
+**Piso de 1 caso (nota de 04/12 em `criterios.md`, depois da revisão do PR #156):** diferença de até
+1 caso (2,6 p.p.) conta como ruído em todas as medidas, inclusive nas que deram 0 acima. Os números
+desta linha de base não mudam.
+
+**A queda de `responde` para 53,8% não indica piora do produto.** TM01 a TM09 entraram no `dev` porque
+falharam no teste manual de 01/12, então puxam as taxas para baixo (22,2% e 33,3% em `responde`, contra
+60,0% e 63,3% nos 30 de `casos.json`). A comparação vale entre configurações medidas com este mesmo `dev`.
+
 **Não se compara com as medições anteriores** do `dev`: 30 casos, temperatura 0,1, uma execução e a
 RTX 5060. Nos 30 casos de `casos.json`, a referência mais próxima é a `issue128b` (66,7% em responde,
 83,3% em fiel), com outra `main` e outra máquina.
