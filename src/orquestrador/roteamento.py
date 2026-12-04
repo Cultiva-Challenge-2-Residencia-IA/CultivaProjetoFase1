@@ -16,7 +16,8 @@ from src.retrieval.hybrid_retriever import normalize_text
 
 AREA_NUTRICAO = "nutricao"
 AREA_SAUDE_FISICA = "saude_fisica"
-AREAS = (AREA_NUTRICAO, AREA_SAUDE_FISICA)
+AREA_ESTUDOS = "estudos"
+AREAS = (AREA_NUTRICAO, AREA_SAUDE_FISICA, AREA_ESTUDOS)
 
 TERMOS_DE_ROTA_NUTRICAO = re.compile(
     r"\b(aliment\w*|comer|come|comem|comendo|comi|comida\w*|refeic\w*|dieta\w*|nutri\w*|caloria\w*|kcal"
@@ -75,10 +76,18 @@ TERMOS_DE_ROTA_SAUDE_FISICA = re.compile(
     r"|series? de (?:\d+|exercicios?|treino\w*|musculacao|forca|repetic\w*|agachament\w*|supino\w*|aquecimento))\b"
 )
 
-TERMOS_DE_ESTUDOS = re.compile(
-    r"\b(estud\w*|provas?|faculdade|vestibular|enem|concurso\w*|materia\w*|aulas?|tcc|flashcards?"
-    r"|cronograma de estudo\w*|semestre|disciplina\w*)\b"
+# Estudos (Etapa 1): "estudos" no plural ("estudos mostram que...", "estudos científicos") é
+# pesquisa científica, não a área de Estudos; só entra com verbo/contexto de estudar ou termos
+# acadêmicos próprios (provas, revisão espaçada, pomodoro, TCC etc.).
+TERMOS_DE_ROTA_ESTUDOS = re.compile(
+    r"\b(estudar|estudando|estudei|estudo[su]?\s+(?:para|pra|na|no|da|do|de)\b|"
+    r"(?:meus|seus|os|organizar|rotina de|cronograma de|plano de|tecnicas? de|metodo[s]? de|sess[aã]o de|sess[oõ]es de|horario de)\s+estudos?|"
+    r"revisao espacada|pratica distribuida|recordacao ativa|active recall|spaced repetition|"
+    r"intercalacao|pomodoro|flashcards?|mapas? menta(?:l|is)|"
+    r"provas?|simulados?|faculdade|universidade|vestibular|enem|concursos?|"
+    r"materias?|disciplinas?|aulas?|tcc|monografias?|semestre|aprendizagem|memorizacao)\b"
 )
+TERMOS_DE_ESTUDOS = TERMOS_DE_ROTA_ESTUDOS
 
 
 @dataclass
@@ -100,10 +109,11 @@ def areas_com_termo(texto: str) -> List[str]:
         areas.append(AREA_NUTRICAO)
     if TERMOS_DE_ROTA_SAUDE_FISICA.search(norm):
         areas.append(AREA_SAUDE_FISICA)
+    if TERMOS_DE_ROTA_ESTUDOS.search(norm):
+        areas.append(AREA_ESTUDOS)
     return areas
 
 
 def rotear_por_regras(mensagem: str) -> Rota:
     areas = areas_com_termo(mensagem)
-    estudos = not areas and bool(TERMOS_DE_ESTUDOS.search(normalize_text(mensagem)))
-    return Rota(areas=areas, estudos=estudos)
+    return Rota(areas=areas, estudos=(AREA_ESTUDOS in areas))

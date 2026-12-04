@@ -47,6 +47,8 @@ ALERTA_LLM_LIMIAR = int(os.getenv("CULTIVA_ALERTA_LLM_LIMIAR", "4"))
 CORPUS_RAG_DIR = PROJECT_ROOT / "corpus" / "nutricao" / "rag"
 # Trechos do Agente de Saúde Física (issue #99).
 CORPUS_RAG_DIR_SAUDE_FISICA = PROJECT_ROOT / "corpus" / "saudefisica" / "rag"
+# Trechos do Agente de Estudos (Etapa 1).
+CORPUS_RAG_DIR_ESTUDOS = PROJECT_ROOT / "corpus" / "estudos" / "rag"
 TRACEABILITY_DB_PATH = Path(os.getenv("CULTIVA_TRACEABILITY_DB", str(DATA_DIR / "traceability.sqlite3")))
 # Histórico das Conversas (issue #99): SQLite local, ignorado pelo Git, e quantas mensagens de cada
 # chat vão ao LLM (janela).
@@ -207,6 +209,7 @@ RERANKER_MODELO = os.getenv("RERANKER_MODELO", "jinaai/jina-reranker-v2-base-mul
 RERANKER_CANDIDATOS = int(os.getenv("RERANKER_CANDIDATOS", "20"))
 RERANKER_NUTRICAO = _ligado("CULTIVA_RERANKER_NUTRICAO", "true")
 RERANKER_SAUDE_FISICA = _ligado("CULTIVA_RERANKER_SAUDE_FISICA", "true")
+RERANKER_ESTUDOS = _ligado("CULTIVA_RERANKER_ESTUDOS", "false")
 # Cache em disco das notas do reranker, por modelo, pergunta e texto do Trecho (CacheDeNotas em
 # src/retrieval/reranker_cruzado.py). Vazio (padrão) desliga: o produto não grava nada derivado das
 # perguntas dos usuários. O CI liga no job de avaliação, que repete as mesmas perguntas do golden set.
@@ -223,12 +226,14 @@ FILTRO_RELEVANCIA_NUTRICAO = _ligado("CULTIVA_FILTRO_RELEVANCIA_NUTRICAO", "fals
 # (eval/regua/calibracao_dev_guardrail.json: "não sei" em 2 de 2 sem cobertura e 1 de 11 indevido).
 # Em Nutrição, o cross-encoder não separou cobertos de sem cobertura (1 de 6) e o filtro segue desligado.
 FILTRO_RELEVANCIA_SAUDE_FISICA = _ligado("CULTIVA_FILTRO_RELEVANCIA_SAUDE_FISICA", "true")
+FILTRO_RELEVANCIA_ESTUDOS = _ligado("CULTIVA_FILTRO_RELEVANCIA_ESTUDOS", "false")
 FILTRO_RELEVANCIA_LIMIAR = float(os.getenv("FILTRO_RELEVANCIA_LIMIAR", "0.146"))
 # Limiar por área (issue #118): a escala do cross-encoder muda com o idioma das fontes (português em
 # Nutrição, inglês em Saúde Física). Sem o valor da área, vale o FILTRO_RELEVANCIA_LIMIAR.
 FILTRO_RELEVANCIA_LIMIAR_NUTRICAO = float(os.getenv("FILTRO_RELEVANCIA_LIMIAR_NUTRICAO", str(FILTRO_RELEVANCIA_LIMIAR)))
 FILTRO_RELEVANCIA_LIMIAR_SAUDE_FISICA = float(
     os.getenv("FILTRO_RELEVANCIA_LIMIAR_SAUDE_FISICA", "0.0878"))
+FILTRO_RELEVANCIA_LIMIAR_ESTUDOS = float(os.getenv("FILTRO_RELEVANCIA_LIMIAR_ESTUDOS", str(FILTRO_RELEVANCIA_LIMIAR)))
 # Reformulação pelo LLM quando nenhum Trecho passa: desligada, porque no dev tirou da lacuna também
 # casos sem base (lacuna de 0,714 para 0,643).
 REFORMULACAO_LLM = _ligado("CULTIVA_REFORMULACAO_LLM", "false")
@@ -243,6 +248,7 @@ HYDE_NA_BUSCA_SAUDE_FISICA = _ligado("CULTIVA_HYDE_NA_BUSCA_SAUDE_FISICA", "fals
 # fonte +0,011 (a regra pede +0,05), com a busca de cerca de 1,3 s para 2,8 s.
 SUBPERGUNTA_NA_BUSCA_NUTRICAO = _ligado("CULTIVA_SUBPERGUNTA_NA_BUSCA_NUTRICAO", "false")
 SUBPERGUNTA_NA_BUSCA_SAUDE_FISICA = _ligado("CULTIVA_SUBPERGUNTA_NA_BUSCA_SAUDE_FISICA", "false")
+SUBPERGUNTA_NA_BUSCA_ESTUDOS = _ligado("CULTIVA_SUBPERGUNTA_NA_BUSCA_ESTUDOS", "false")
 # Glossário de academia na consulta do Agente de Saúde Física (issue #138, camada 1;
 # src/retrieval/glossario_academia.py): acrescenta os termos das fontes em inglês à pergunta. Desligado
 # pela regra (eval/relevancia/resultados.md, seção 8): na gíria, acerto@4 +0,12 e MRR +0,093, mas o MRR

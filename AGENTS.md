@@ -5,7 +5,7 @@
 - Leia `README.md`, `CONTRIBUTING.md`, `corpus/README.md` e `corpus/manifest.yaml` antes de alterar o projeto. O `docs/contexto-projeto.md` (03/11/2026) tem o histórico, mas está desatualizado em relação ao corpus e ao código (veja "Inconsistência conhecida" no `CLAUDE.md`). Consulte os documentos originais vinculados no contexto para regras e requisitos; informe limitações de acesso sem presumir conteúdo.
 - Inspecione `git status` e os arquivos envolvidos. Preserve alterações locais e limite o diff ao pedido; não reverta, mova nem sobrescreva trabalho existente sem necessidade autorizada.
 - O CULTIVA é um projeto da Residência em Inteligência Artificial para jovens adultos e estudantes (18+), com Nutrição, Saúde Física e Estudos. A IA oferece apoio educativo e organizacional, sem diagnóstico, prescrição ou substituição de profissionais.
-- Parte da árvore ainda é esqueleto: diretórios só com `.gitkeep` (como `src/agents/estudos/`, `src/agents/fisica/` e `src/broker/`) não são funcionalidades implementadas. O que existe de fato (pipeline de corpus, RAG de Nutrição, testes e CI) está descrito no `CLAUDE.md` e no `README.md`; não invente stack, comandos nem testes além deles.
+- Parte da árvore ainda é esqueleto: diretórios só com `.gitkeep` (como `src/agents/sincronizador/`, `src/api/` e `src/broker/`) não são funcionalidades implementadas. O que existe de fato (pipeline de corpus, RAG de Nutrição, Saúde Física e Estudos, testes e CI) está descrito no `CLAUDE.md` e no `README.md`; não invente stack, comandos nem testes além deles.
 - A arquitetura do repositório `Documentacao-Cultiva` é uma **proposta provisória, ainda não validada**. Diferencie requisitos, propostas, pendências e implementação observada.
 
 ## Análise crítica e evidências
@@ -16,7 +16,7 @@
 - As avaliações devem poder revelar falhas e resultados desfavoráveis ao projeto. Defina critérios antes da comparação, preserve resultados negativos, registre método, versões, casos e limitações; não selecione apenas exemplos favoráveis nem ajuste métricas para encobrir falhas. Admita revisão de decisões, simplificação ou abandono de uma proposta quando a evidência justificar.
 - Ausência de implementação ou de testes significa falta de evidência de execução; não a apresente como sucesso nem como falha medida. Aprovação não confirmada também não significa rejeição.
 
-## Etapa atual: sistema multiagentes (Nutrição e Saúde Física)
+## Etapa atual: sistema multiagentes (Nutrição, Saúde Física e Estudos)
 
 - Situação de cada frente (corpus, risco, multiagentes, relevância, multimodal, coletor, lacunas), com números e decisões: [`docs/agentes/estado-do-codigo.md`](docs/agentes/estado-do-codigo.md).
 - A orquestração é um grafo LangGraph (`src/orquestrador/`, issue #76). Portões de segurança ficam no grafo principal, antes de qualquer agente, nunca dentro de um subgrafo. Cada agente é um subgrafo que lê `pergunta` e `top_k` e escreve `resposta`. Mudança no grafo que não pretende mudar respostas deve deixar os relatórios do benchmark v1 e do v2 idênticos. As observações do Langfuse ficam dentro de cada nó, e a raiz fica em `consult()`, fora do grafo: não use o callback do LangGraph, que registraria a pergunta antes do portão de risco.

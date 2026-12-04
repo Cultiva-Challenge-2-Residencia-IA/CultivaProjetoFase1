@@ -27,11 +27,12 @@ def ler_trechos(rag_dir: Path = CORPUS_RAG_DIR) -> Iterator[Dict[str, Any]]:
 def carregar_chunks_do_corpus(
     incluir_pendentes: bool = INCLUDE_PENDING_SOURCES,
     rag_dir: Path = CORPUS_RAG_DIR,
+    permitir_vazio: bool = False,
 ) -> List[DocumentChunk]:
     """Gate de aprovação: só fontes `aprovado`, ou também `pendente` com a flag de desenvolvimento."""
     aceitos = {"aprovado", "pendente"} if incluir_pendentes else {"aprovado"}
     chunks = [trecho_para_chunk(t) for t in ler_trechos(rag_dir) if t["approval_status"] in aceitos]
-    if not chunks:
+    if not chunks and not permitir_vazio:
         raise ValueError(
             "Nenhum Trecho de fonte aprovada no corpus. Para desenvolvimento, use "
             "incluir_pendentes=True ou CULTIVA_INCLUIR_PENDENTES=true."

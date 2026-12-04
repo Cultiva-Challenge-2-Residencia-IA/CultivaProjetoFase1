@@ -1864,6 +1864,102 @@ sources:
     acquisition_log: corpus/saudefisica/relatorios/coletas/ms-guia-atividade-fisica-gestores-profissionais-2021.json
     approval_status: pendente
     intended_use_license_review: pendente
+  - id: weinstein-teaching-science-learning-2018
+    area: estudos
+    kind: original_only
+    title: Teaching the science of learning
+    authors:
+      - Yana Weinstein
+      - Christopher R. Madan
+      - Megan A. Sumeracki
+    institutions:
+      - University of Massachusetts Lowell
+      - University of Nottingham
+      - Rhode Island College
+    journal: "Cognitive Research: Principles and Implications"
+    year: 2018
+    version: 2018-article-en
+    source_type: revisao
+    doi: 10.1186/s41235-017-0087-y
+    source: https://doi.org/10.1186/s41235-017-0087-y
+    download_url: https://doi.org/10.1186/s41235-017-0087-y
+    license: pendente
+    acquisition_status: original_indisponivel
+    acquisition_note: Referência candidata para o corpus inicial de Estudos (docs/plano-agente-estudos.md); aguarda obtenção do original, conferência de licença e curadoria.
+    approval_status: pendente
+    intended_use_license_review: pendente
+  - id: pashler-organizing-instruction-study-2007
+    area: estudos
+    kind: original_only
+    title: Organizing Instruction and Study to Improve Student Learning
+    authors:
+      - Harold Pashler
+      - Patrice M. Bain
+      - Brian A. Bottge
+      - Arthur Graesser
+      - Kenneth Koedinger
+      - Mark McDaniel
+      - Janet Metcalfe
+    institutions:
+      - Institute of Education Sciences (NCER)
+    year: 2007
+    version: 2007-guide-en
+    source_type: diretriz
+    source: https://ies.ed.gov/ncee/WWC/Docs/PracticeGuide/20072004.pdf
+    download_url: https://ies.ed.gov/ncee/WWC/Docs/PracticeGuide/20072004.pdf
+    license: pendente
+    acquisition_status: original_indisponivel
+    acquisition_note: Referência candidata para o corpus inicial de Estudos (docs/plano-agente-estudos.md); aguarda obtenção do original, conferência de licença e curadoria (distinguir recomendações para docentes das aplicáveis a universitários).
+    approval_status: pendente
+    intended_use_license_review: pendente
+  - id: donoghue-hattie-meta-analysis-learning-2021
+    area: estudos
+    kind: original_only
+    title: A Meta-Analysis of Ten Learning Techniques
+    authors:
+      - Gregory M. Donoghue
+      - John A. C. Hattie
+    institutions:
+      - University of Melbourne
+    journal: Frontiers in Education
+    year: 2021
+    version: 2021-article-en
+    source_type: metanalise
+    doi: 10.3389/feduc.2021.581216
+    source: https://doi.org/10.3389/feduc.2021.581216
+    download_url: https://doi.org/10.3389/feduc.2021.581216
+    license: pendente
+    acquisition_status: original_indisponivel
+    acquisition_note: Referência candidata para o corpus inicial de Estudos (docs/plano-agente-estudos.md); aguarda obtenção do original, conferência de licença e curadoria.
+    approval_status: pendente
+    intended_use_license_review: pendente
+  - id: dunlosky-effective-learning-techniques-2013
+    area: estudos
+    kind: original_only
+    title: "Improving Students' Learning With Effective Learning Techniques: Promising Directions From Cognitive and Educational Psychology"
+    authors:
+      - John Dunlosky
+      - Katherine A. Rawson
+      - Elizabeth J. Marsh
+      - Mitchell J. Nathan
+      - Daniel T. Willingham
+    institutions:
+      - Kent State University
+      - Duke University
+      - University of Wisconsin-Madison
+      - University of Virginia
+    journal: Psychological Science in the Public Interest
+    year: 2013
+    version: 2013-article-en
+    source_type: revisao
+    doi: 10.1177/1529100612453266
+    source: https://doi.org/10.1177/1529100612453266
+    download_url: https://doi.org/10.1177/1529100612453266
+    license: pendente
+    acquisition_status: original_indisponivel
+    acquisition_note: Referência candidata para o corpus inicial de Estudos (docs/plano-agente-estudos.md); aguarda obtenção do original, conferência de licença e curadoria.
+    approval_status: pendente
+    intended_use_license_review: pendente
 
 # intended_use_license_review (decisão de 06/11/2026, ver corpus/README.md, seção "Decisão sobre licenças e uso das fontes"):
 #   compativel_cc_by: licença CC BY, que permite o uso com atribuição.
