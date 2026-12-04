@@ -166,6 +166,32 @@ OLLAMA_EMBED_MODEL = os.getenv("OLLAMA_EMBED_MODEL", "nomic-embed-text")
 # depois da carga do modelo e da leitura do prompt) ou quando a conexão não abre em OLLAMA_CONEXAO.
 OLLAMA_INATIVIDADE = float(os.getenv("OLLAMA_INATIVIDADE", "120.0"))
 OLLAMA_CONEXAO = float(os.getenv("OLLAMA_CONEXAO", "5.0"))
+# Amostragem das chamadas do chat ao LLM (síntese, reescrita e intenção, redator, conversa social,
+# Sincronizador, camada LLM da prescrição e reformulação). O produto usa 0,1 sem semente. A régua mede
+# com temperatura 0 e semente fixa (issue #136, `regua responder --temperatura 0 --semente 136`), que
+# troca estes valores em tempo de execução: leia-os por `amostragem_llm()`, e não por import direto.
+def temperatura_do_ambiente(ambiente=os.environ) -> float:
+    """Temperatura das chamadas do chat ao LLM; o produto usa 0,1 (issue #136)."""
+    return float(ambiente.get("CULTIVA_LLM_TEMPERATURA") or "0.1")
+
+
+def semente_do_ambiente(ambiente=os.environ) -> "int | None":
+    """Semente das chamadas do chat ao LLM; o produto não fixa semente (issue #136)."""
+    valor = ambiente.get("CULTIVA_LLM_SEMENTE")
+    return int(valor) if valor else None
+
+
+LLM_TEMPERATURA = temperatura_do_ambiente()
+LLM_SEMENTE = semente_do_ambiente()
+
+
+def amostragem_llm() -> dict:
+    """Opções de amostragem do Ollama: a temperatura e, se definida, a semente."""
+    opcoes: dict = {"temperature": LLM_TEMPERATURA}
+    if LLM_SEMENTE is not None:
+        opcoes["seed"] = LLM_SEMENTE
+    return opcoes
+
 
 # Parâmetros do Motor RAG Híbrido (Fase 1 Baseline)
 TOP_K_BM25 = int(os.getenv("TOP_K_BM25", "8"))

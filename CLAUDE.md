@@ -88,6 +88,9 @@ uv run python -m src.evaluation.intencao medir|resumir --split dev --rotulo <nom
 
 # Régua de perguntas reais (issue #118; eval/regua/criterios.md; responder exige o Ollama e grava a cada resposta)
 uv run python -m src.evaluation.regua responder|exportar|importar|resultado|calibrar --split dev --rotulo <nome>  # juízes: eval/regua/prompt_juiz.md
+# Protocolo da #136: duas execuções, temperatura 0 e semente fixa; depois, média e diferença
+uv run python -m src.evaluation.regua responder --split dev --rotulo <nome> --execucao 1 --temperatura 0 --semente 136
+uv run python -m src.evaluation.regua execucoes --split dev --rotulo <nome>
 
 # Contexto oráculo (issue #131; eval/oraculo/criterios.md; responder exige o Ollama; os juízes não leem eval/oraculo/mapa_dos_lotes.json)
 uv run python -m src.evaluation.oraculo responder --condicao o|ol

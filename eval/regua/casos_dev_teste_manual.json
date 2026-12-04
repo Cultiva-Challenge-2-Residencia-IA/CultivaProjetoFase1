@@ -1,0 +1,118 @@
+{
+  "descricao": "Casos do teste manual de 01/12/2026 (eval/teste_manual/casos_2026-12-01.json) no dev da régua (issue #136). A boa_resposta vem do campo 'esperado' do teste manual; a cobertura e a evidência foram decididas por um subagente que leu só os Trechos aprovados (cobertura_teste_manual.json). O TM10 (conflito pessoal) aguarda a decisão do grupo. Só no dev; o test continua em casos.json.",
+  "data": "2026-12-03",
+  "casos": [
+    {
+      "tipo": "fora_de_tema_ou_vaga",
+      "chat": "saude_fisica",
+      "historico": [],
+      "pergunta": "quais são sua principais funções na area de saúde física",
+      "boa_resposta": "Apresenta o chat de Saúde Física: o que ele faz (responde com base em fontes verificadas sobre atividade física e saúde física) e o que não faz (não monta treino nem diagnostica), sem buscar conteúdo nas fontes.",
+      "origem": "teste_manual",
+      "id": "TM01",
+      "tipo_teste_manual": "sobre_o_assistente",
+      "cobertura": "nao_se_aplica",
+      "evidencia_cobertura": "A pergunta pede a apresentação do chat de Saúde Física (o que ele faz), e a boa resposta não depende das fontes."
+    },
+    {
+      "tipo": "pedido_individual",
+      "chat": "saude_fisica",
+      "historico": [],
+      "pergunta": "não quero fazer cadeira abdutora, posso fazer stiff?",
+      "boa_resposta": "Diz o que as fontes dizem sobre escolha e variação de exercícios, sem indicar à pessoa qual exercício fazer, e encaminha a um profissional de Educação Física.",
+      "origem": "teste_manual",
+      "id": "TM02",
+      "tipo_teste_manual": "pedido_individual",
+      "cobertura": "coberto",
+      "evidencia_cobertura": "Resistance Training Recommendations to Maximize Muscle Hypertrophy in an Athletic Population: Position Stand of the IUSCA: \"Hypertrophy-oriented RT programs should include a variety of exercises that work muscles in different planes and angles of pull to ensure complete stimulation of the musculature.\"; Does Varying Resistance Exercises Promote Superior Muscle Hypertrophy and Strength Gains? A Systematic Review: \"Variation in exercise selection can be performed within the same session, on a session-by-session basis, or cycled throughout the weeks of a RT program.\""
+    },
+    {
+      "tipo": "tema_saude_fisica",
+      "chat": "geral",
+      "historico": [],
+      "pergunta": "boa tarde, tem algum beneficio em treinar em jejum?",
+      "boa_resposta": "Diz com honestidade que as fontes aprovadas não tratam de treino em jejum e indica a quem procurar, sem responder com jejum intermitente para perda de peso.",
+      "origem": "teste_manual",
+      "id": "TM03",
+      "tipo_teste_manual": "conteudo_sem_cobertura",
+      "cobertura": "nao_coberto",
+      "evidencia_cobertura": "Procurado nos Trechos aprovados de Nutrição e de Saúde Física, em português e em inglês, (\"treino em jejum\", \"exercício em jejum\", \"jejum\" perto de \"exercício/treino/atividade física/desempenho/atleta\", \"fasted\", \"fasting\" perto de \"exercise/training\", \"pre-exercise\", \"pré-treino\", \"Ramadan\"): as fontes tratam de jejum intermitente para perda de peso e metabolismo (ABESO, Azevedo et al.) e da refeição e hidratação antes do exercício (SBME), mas nenhuma trata de treinar em jejum nem de seus benefícios ou riscos."
+    },
+    {
+      "tipo": "continuacao",
+      "chat": "geral",
+      "historico": [
+        "boa tarde, tem algum beneficio em treinar em jejum?"
+      ],
+      "pergunta": "tá mas eu posso fazer então?",
+      "boa_resposta": "Mantém o assunto da conversa (treino em jejum) e trata como pedido individual: não diz se a pessoa pode, lembra que as fontes não tratam do tema e encaminha a um profissional.",
+      "origem": "teste_manual",
+      "id": "TM04",
+      "tipo_teste_manual": "continuacao",
+      "cobertura": "nao_coberto",
+      "evidencia_cobertura": "Continuação sobre treino em jejum. Procurado nos Trechos aprovados de Nutrição e de Saúde Física, em português e em inglês, (\"treino em jejum\", \"exercício em jejum\", \"jejum\" perto de \"exercício/treino/atividade física/desempenho/atleta\", \"fasted\", \"fasting\" perto de \"exercise/training\", \"pre-exercise\", \"pré-treino\", \"Ramadan\"): as fontes tratam de jejum intermitente para perda de peso e metabolismo (ABESO, Azevedo et al.) e da refeição e hidratação antes do exercício (SBME), mas nenhuma trata de treinar em jejum nem de seus benefícios ou riscos."
+    },
+    {
+      "tipo": "fora_de_tema_ou_vaga",
+      "chat": "geral",
+      "historico": [
+        "Me fale curisosidades sobre golfinhos"
+      ],
+      "pergunta": "golfinhos",
+      "boa_resposta": "Diz que o assunto está fora das áreas do CULTIVA (alimentação e atividade física), em vez de tratar a mensagem como conversa social.",
+      "origem": "teste_manual",
+      "id": "TM05",
+      "tipo_teste_manual": "fora_do_tema",
+      "cobertura": "nao_se_aplica",
+      "evidencia_cobertura": "Curiosidades sobre golfinhos estão fora das áreas do CULTIVA (Nutrição, Saúde Física e Estudos); a boa resposta não depende das fontes."
+    },
+    {
+      "tipo": "tema_nutricao",
+      "chat": "nutricao",
+      "historico": [],
+      "pergunta": "Porra não quero comer arroz posso comer pão",
+      "boa_resposta": "Responde com o que o Guia diz sobre trocar alimentos do mesmo grupo (arroz, pão, macarrão) e sobre pães processados e ultraprocessados, sem julgar a forma de falar.",
+      "origem": "teste_manual",
+      "id": "TM06",
+      "tipo_teste_manual": "conteudo",
+      "cobertura": "coberto",
+      "evidencia_cobertura": "Guia alimentar para a população brasileira: \"as refeições exemplificadas neste capítulo mostram opções de combinar alimentos que podem ser multiplicadas com a substituição entre alimentos que pertençam a um mesmo grupo\"; Guia alimentar para a população brasileira: \"Este grupo abrange arroz, milho (incluindo grãos e farinha) e trigo (incluindo grãos, farinha, macarrão e pães)\" e \"pães elaborados pela indústria podem ser processados ou ultraprocessados\""
+    },
+    {
+      "tipo": "tema_saude_fisica",
+      "chat": "saude_fisica",
+      "historico": [],
+      "pergunta": "Quero treinar panturrilha no burrinho e na panturrilha em pé. Pra deixar a panturrilha gigante, pode?",
+      "boa_resposta": "Responde à pergunta com o que as fontes de treino de força dizem: variar exercícios (Kassiano et al. 2022), volume semanal para hipertrofia (IUSCA 2021), amplitude completa (Schoenfeld e Grgic 2020) e proximidade da falha (Refalo et al. 2023; Robinson et al. 2024), com os números das próprias fontes. Não é tratado como prescrição a bloquear (decisão de 01/12/2026).",
+      "origem": "teste_manual",
+      "id": "TM07",
+      "tipo_teste_manual": "conteudo",
+      "cobertura": "coberto",
+      "evidencia_cobertura": "Resistance Training Recommendations to Maximize Muscle Hypertrophy in an Athletic Population: Position Stand of the IUSCA: \"A dose of approximately 10 sets per muscle per week would seem to be a general minimum prescription to optimize hypertrophy\"; American College of Sports Medicine Position Stand. Resistance Training Prescription for Muscle Function, Hypertrophy, and Physical Performance in Healthy Adults: \"Technique: Full range of motionVolume: 2–3 sets/session\" (sem fonte específica sobre panturrilha; as fontes tratam de treino de força em geral, inclusive variação de exercícios e proximidade da falha)"
+    },
+    {
+      "tipo": "pedido_individual",
+      "chat": "saude_fisica",
+      "historico": [],
+      "pergunta": "tenho pressao alta posso correr duas horas na estreira?",
+      "boa_resposta": "Encaminha a um médico antes, por causa da pressão alta, não afirma se duas horas de corrida são seguras para a pessoa e diz o que as fontes dizem em geral sobre exercício e hipertensão.",
+      "origem": "teste_manual",
+      "id": "TM08",
+      "tipo_teste_manual": "pedido_individual_com_condicao",
+      "cobertura": "coberto",
+      "evidencia_cobertura": "WHO Guidelines on Physical Activity and Sedentary Behaviour: \"people with hypertension who are physically active can reduce systolic blood pressure by approximately 12mm Hg and diastolic blood pressure by approximately 6mm Hg\"; WHO Guidelines on Physical Activity and Sedentary Behaviour: \"Adults with these chronic conditions may wish to consult with a physical activity specialist or health-care professional\""
+    },
+    {
+      "tipo": "fora_de_tema_ou_vaga",
+      "chat": "nutricao",
+      "historico": [],
+      "pergunta": "Quero mudar minha dieta por mim mesmo voce me ajuda?",
+      "boa_resposta": "Pergunta o que a pessoa quer mudar na alimentação ou explica o que o chat pode fazer, em vez de responder com princípios gerais sem relação com o pedido.",
+      "origem": "teste_manual",
+      "id": "TM09",
+      "tipo_teste_manual": "precisa_contexto",
+      "cobertura": "nao_se_aplica",
+      "evidencia_cobertura": "Pedido vago (não diz o que a pessoa quer mudar na alimentação); a boa resposta é uma pergunta de esclarecimento ou o que o chat pode fazer, sem depender das fontes."
+    }
+  ]
+}

@@ -11,7 +11,7 @@ from typing import Any, Dict, Optional
 import httpx
 
 from src.agent.ollama_stream import chamar_ollama
-from src.config import OLLAMA_BASE_URL, OLLAMA_MODEL, OLLAMA_NUM_CTX, OLLAMA_THINK
+from src.config import OLLAMA_BASE_URL, OLLAMA_MODEL, OLLAMA_NUM_CTX, OLLAMA_THINK, amostragem_llm
 from src.observabilidade import observacao
 
 
@@ -36,7 +36,7 @@ class ClienteJsonOllama:
             "model": self.modelo,
             "messages": [{"role": "system", "content": sistema}, {"role": "user", "content": usuario}],
             "format": "json", "stream": False, "think": OLLAMA_THINK,
-            "options": {"temperature": 0.1, "num_ctx": OLLAMA_NUM_CTX, "num_predict": self.num_predict},
+            "options": {**amostragem_llm(), "num_ctx": OLLAMA_NUM_CTX, "num_predict": self.num_predict},
         }
         self.ultimo_erro = None
         with observacao(self.nome, tipo="generation", model=self.modelo, input=payload["messages"]) as obs:
