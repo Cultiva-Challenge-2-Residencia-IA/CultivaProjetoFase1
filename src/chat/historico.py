@@ -34,6 +34,15 @@ _ESQUEMA_CONVERSAS = """CREATE TABLE IF NOT EXISTS conversas (
     criada_em TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
 )"""
 
+_ESQUEMA_IDEMPOTENCIA = """CREATE TABLE IF NOT EXISTS idempotencia (
+    usuario_id TEXT NOT NULL,
+    message_id TEXT NOT NULL,
+    conversa_id TEXT NOT NULL,
+    resposta_json TEXT NOT NULL,
+    criada_em TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (usuario_id, message_id)
+)"""
+
 # Bancos criados antes da #108 não têm a tabela de posse: cada Conversa fica com o Usuário da
 # primeira mensagem dela.
 _PREENCHER_CONVERSAS = """INSERT OR IGNORE INTO conversas (conversa_id, usuario_id)
@@ -48,6 +57,7 @@ class HistoricoSQLite:
         with self._conectar() as conexao:
             conexao.execute(_ESQUEMA)
             conexao.execute(_ESQUEMA_CONVERSAS)
+            conexao.execute(_ESQUEMA_IDEMPOTENCIA)
             conexao.execute(_PREENCHER_CONVERSAS)
 
     @contextmanager
@@ -107,9 +117,27 @@ class HistoricoSQLite:
                 mensagens.extend(self._mensagens(list(reversed(linhas))))
         return mensagens
 
+    def buscar_idempotencia(self, usuario_id: str, message_id: str) -> Optional[str]:
+        with self._conectar() as conexao:
+            row = conexao.execute(
+                "SELECT resposta_json FROM idempotencia WHERE usuario_id = ? AND message_id = ?",
+                (usuario_id, message_id),
+            ).fetchone()
+        return row[0] if row else None
+
+    def salvar_idempotencia(self, usuario_id: str, message_id: str, conversa_id: str, resposta_json: str) -> None:
+        with self._conectar() as conexao:
+            conexao.execute(
+                "INSERT OR IGNORE INTO idempotencia (usuario_id, message_id, conversa_id, resposta_json) "
+                "VALUES (?, ?, ?, ?)",
+                (usuario_id, message_id, conversa_id, resposta_json),
+            )
+
     def apagar_conversa(self, usuario_id: str, conversa_id: str) -> int:
         """Apaga as mensagens e a posse da Conversa, só se ela é do Usuário; devolve as mensagens apagadas."""
         with self._conectar() as conexao:
+            conexao.execute("DELETE FROM idempotencia WHERE usuario_id = ? AND conversa_id = ?",
+                            (usuario_id, conversa_id))
             conexao.execute("DELETE FROM conversas WHERE usuario_id = ? AND conversa_id = ?",
                             (usuario_id, conversa_id))
             return conexao.execute("DELETE FROM mensagens WHERE usuario_id = ? AND conversa_id = ?",
@@ -117,5 +145,6 @@ class HistoricoSQLite:
 
     def apagar_usuario(self, usuario_id: str) -> int:
         with self._conectar() as conexao:
+            conexao.execute("DELETE FROM idempotencia WHERE usuario_id = ?", (usuario_id,))
             conexao.execute("DELETE FROM conversas WHERE usuario_id = ?", (usuario_id,))
             return conexao.execute("DELETE FROM mensagens WHERE usuario_id = ?", (usuario_id,)).rowcount

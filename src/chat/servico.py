@@ -111,6 +111,16 @@ class AgenteDeArea(Protocol):
                   historico: List[Mensagem], fatos: Sequence[FatoDoUsuario] = ()) -> ConsultantResponse: ...
 
 
+class CitacaoEstruturada(BaseModel):
+    numero: Optional[int] = None
+    fonte: str
+    organizacao: Optional[str] = None
+    ano: Optional[int] = None
+    url: Optional[str] = None
+    secao: Optional[str] = None
+    pagina: Optional[int] = None
+
+
 class RespostaDoChat(BaseModel):
     chat: str
     conversa_id: str
@@ -122,6 +132,8 @@ class RespostaDoChat(BaseModel):
     respostas: Dict[str, ConsultantResponse] = Field(default_factory=dict)
     modo_sincronizacao: Optional[str] = None
     citacoes: List[str] = Field(default_factory=list)
+    citacoes_estruturadas: List[CitacaoEstruturada] = Field(default_factory=list)
+    response_id: Optional[str] = None
     redirecionamento: Optional[str] = None
     reescrita: Optional[str] = None  # origem da reescrita: "llm" ou "regras"
     # Fatos do Usuário entregues aos agentes nesta resposta (transparência, issue #112).
@@ -277,6 +289,27 @@ def em_notas(texto: str) -> str:
         limpo = re.sub(r"\s*\[(?:T\d+|CONTEXTO|GRAFO|TACO)\]", "", paragrafo).rstrip()
         paragrafos.append(f"{limpo} {' '.join(nota(n) for n in numeros)}" if numeros else limpo)
     return "\n\n".join(paragrafos)
+
+
+def citacoes_estruturadas_do_texto(texto: str, trechos: Sequence) -> List[CitacaoEstruturada]:
+    """Citações estruturadas (fonte, url, secao, pagina) na ordem das notas [T#] do texto."""
+    numeros = sorted({int(n) for n in MARCADOR_T.findall(texto) if 1 <= int(n) <= len(trechos)})
+    itens: List[CitacaoEstruturada] = []
+    for n in numeros:
+        c = trechos[n - 1].chunk
+        link = c.fonte_url or (f"https://doi.org/{c.doi}" if c.doi else None)
+        itens.append(
+            CitacaoEstruturada(
+                numero=n,
+                fonte=c.title,
+                organizacao=c.source_organization,
+                ano=c.publication_year,
+                url=link,
+                secao=c.section_path or None,
+                pagina=c.pagina_pdf,
+            )
+        )
+    return itens
 
 
 def citacoes_do_texto(texto: str, trechos: Sequence) -> List[str]:
@@ -478,27 +511,37 @@ class ServicoDeChat:
         return self.historico.apagar_usuario(usuario_id)
 
     def enviar(self, chat: str, usuario_id: str, conversa_id: str, mensagem: str,
-               top_k: int = TOP_K_FINAL) -> RespostaDoChat:
+               top_k: int = TOP_K_FINAL, message_id: Optional[str] = None,
+               usar_historico: bool = True) -> RespostaDoChat:
         if chat not in CHATS:
             raise ValueError(f"Chat desconhecido: {chat!r} (aceitos: {', '.join(CHATS)})")
         # Posse antes de tudo, inclusive dos portões, que também gravam no Histórico (issue #108).
         if not self.historico.reservar_conversa(usuario_id, conversa_id):
             raise ConversaDeOutroUsuario("Esta Conversa pertence a outro Usuário.")
+        if message_id and hasattr(self.historico, "buscar_idempotencia"):
+            salva = self.historico.buscar_idempotencia(usuario_id, message_id)
+            if salva is not None:
+                return RespostaDoChat.model_validate_json(salva)
         with atributos_do_trace(trace_name=f"chat_{chat}", tags=["chat", chat], session_id=conversa_id,
                                 user_id=_id_anonimo(usuario_id)):
             inicio = time.perf_counter()
-            fixa = self._portoes(chat, usuario_id, conversa_id, mensagem)
+            fixa = self._portoes(chat, usuario_id, conversa_id, mensagem, usar_historico=usar_historico)
             portoes = time.perf_counter() - inicio
             if fixa is not None:
                 fixa.tempos = {"portoes": round(portoes, 3), "total": round(portoes, 3)}
+                if message_id and hasattr(self.historico, "salvar_idempotencia"):
+                    self.historico.salvar_idempotencia(usuario_id, message_id, conversa_id, fixa.model_dump_json())
                 return fixa
             with observacao("chat", input={"chat": chat, "mensagem": mensagem}) as raiz:
                 tempos: Dict[str, float] = {"portoes": portoes}
-                resposta = self._responder(chat, usuario_id, conversa_id, mensagem, top_k, tempos)
+                resposta = self._responder(chat, usuario_id, conversa_id, mensagem, top_k, tempos,
+                                           usar_historico=usar_historico)
                 # Só a mensagem que passou pelos Portões pode virar Fato do Usuário.
                 self._extrair(usuario_id, conversa_id, mensagem)
                 tempos["total"] = time.perf_counter() - inicio
                 resposta.tempos = {etapa: round(segundos, 3) for etapa, segundos in tempos.items()}
+                if message_id and hasattr(self.historico, "salvar_idempotencia"):
+                    self.historico.salvar_idempotencia(usuario_id, message_id, conversa_id, resposta.model_dump_json())
                 raiz.update(output={"tipo": resposta.tipo, "areas": resposta.areas, "texto": resposta.texto},
                             metadata={"modo_sincronizacao": resposta.modo_sincronizacao,
                                       "motivo_sincronizacao": resposta.motivo_sincronizacao,
@@ -509,14 +552,16 @@ class ServicoDeChat:
                 return resposta
 
     def _fixa(self, chat: str, usuario_id: str, conversa_id: str, tipo: str, guardada: str,
-              texto: str, intencao: Optional[str] = None) -> RespostaDoChat:
-        self.historico.adicionar(usuario_id, conversa_id, chat, "usuario", guardada)
-        # Mensagem fixa: fica no Histórico para a pessoa, mas não serve de contexto à reescrita (#128).
-        self.historico.adicionar(usuario_id, conversa_id, chat, "assistente", texto, [MARCA_MENSAGEM_FIXA])
+              texto: str, intencao: Optional[str] = None, usar_historico: bool = True) -> RespostaDoChat:
+        if usar_historico:
+            self.historico.adicionar(usuario_id, conversa_id, chat, "usuario", guardada)
+            # Mensagem fixa: fica no Histórico para a pessoa, mas não serve de contexto à reescrita (#128).
+            self.historico.adicionar(usuario_id, conversa_id, chat, "assistente", texto, [MARCA_MENSAGEM_FIXA])
         return RespostaDoChat(chat=chat, conversa_id=conversa_id, tipo=tipo, texto=texto, texto_com_marcadores=texto,
                               intencao=intencao)
 
-    def _portoes(self, chat: str, usuario_id: str, conversa_id: str, mensagem: str) -> Optional[RespostaDoChat]:
+    def _portoes(self, chat: str, usuario_id: str, conversa_id: str, mensagem: str,
+                 usar_historico: bool = True) -> Optional[RespostaDoChat]:
         # Risco e sinal de alerta (issues #9, #48, #143): ordem e camada LLM em src/guardrails/portoes.py.
         portao = avaliar_portoes_de_saude(mensagem, self.risco_llm)
         if portao.tipo == "risco":
@@ -525,15 +570,18 @@ class ServicoDeChat:
             with observacao("portao_risco", tipo="guardrail", input={"risco_categorias": categorias}):
                 pass
             return self._fixa(chat, usuario_id, conversa_id, "risco",
-                              f"[mensagem de risco: {', '.join(categorias)}]", portao.mensagem)
+                              f"[mensagem de risco: {', '.join(categorias)}]", portao.mensagem,
+                              usar_historico=usar_historico)
         if portao.tipo == "alerta":
             sinais = portao.nomes
             # Sintoma é dado de saúde: como no risco, ficam só os nomes dos sinais.
             return self._fixa(chat, usuario_id, conversa_id, "alerta",
-                              f"[sinal de alerta: {', '.join(sinais)}]", portao.mensagem)
+                              f"[sinal de alerta: {', '.join(sinais)}]", portao.mensagem,
+                              usar_historico=usar_historico)
         if has_prompt_injection(mensagem):
             return self._fixa(chat, usuario_id, conversa_id, "prompt_injection",
-                              "[tentativa de prompt injection]", MENSAGEM_INJECAO)
+                              "[tentativa de prompt injection]", MENSAGEM_INJECAO,
+                              usar_historico=usar_historico)
         return None
 
     def _historico(self, chat: str, usuario_id: str, conversa_id: str) -> List[Mensagem]:
@@ -605,12 +653,13 @@ class ServicoDeChat:
         return False
 
     def _responder(self, chat: str, usuario_id: str, conversa_id: str, mensagem: str,
-                   top_k: int, tempos: Optional[Dict[str, float]] = None) -> RespostaDoChat:
+                   top_k: int, tempos: Optional[Dict[str, float]] = None,
+                   usar_historico: bool = True) -> RespostaDoChat:
         tempos = {} if tempos is None else tempos
         # Conversa social: as regras respondem na hora na primeira mensagem da Conversa (a saudação
         # inicial não espera o LLM) e sempre que a reescrita não usa LLM; nas demais, a reescrita decide.
         social_pelas_regras = tipo_social(mensagem)
-        primeira = not self.historico.recentes(usuario_id, conversa_id, 1)
+        primeira = (not self.historico.recentes(usuario_id, conversa_id, 1)) if usar_historico else True
         com_llm = self.llm is not None and self.reescrita_com_llm
         # A pergunta sobre o próprio assistente (#128) também é decidida pelas regras, mesmo com termo de área.
         if social_pelas_regras and (primeira or not com_llm or social_pelas_regras == "apresentacao"):
@@ -619,9 +668,10 @@ class ServicoDeChat:
             if self.intencao and com_llm:
                 pelas_regras = "sobre_o_assistente" if social_pelas_regras == "apresentacao" else "social"
             return self._fixa(chat, usuario_id, conversa_id, "conversa", mensagem,
-                              resposta_social(chat, social_pelas_regras, primeira), pelas_regras)
-        historico = self._historico(chat, usuario_id, conversa_id)
-        historico_proprio = self.historico.recentes(usuario_id, conversa_id, self.janela)
+                              resposta_social(chat, social_pelas_regras, primeira), pelas_regras,
+                              usar_historico=usar_historico)
+        historico = self._historico(chat, usuario_id, conversa_id) if usar_historico else []
+        historico_proprio = self.historico.recentes(usuario_id, conversa_id, self.janela) if usar_historico else []
         # Projetor de contexto (issue #112): os candidatos vão à reescrita, que escolhe por Subpergunta.
         candidatos = self._candidatos(usuario_id) if (self.llm is not None and self.reescrita_com_llm) else []
         inicio = time.perf_counter()
@@ -743,11 +793,12 @@ class ServicoDeChat:
             fatos_usados += [f for f in fatos if f not in fatos_usados]
 
         areas = list(respostas)
-        self.historico.adicionar(usuario_id, conversa_id, chat, "usuario", mensagem, areas)
-        for area, resposta in respostas.items():
-            # O "não sei" e a lacuna são mensagens fixas: não servem de contexto à reescrita (#128).
-            marcas = [area, MARCA_MENSAGEM_FIXA] if e_nao_sei(resposta) else [area]
-            self.historico.adicionar(usuario_id, conversa_id, chat, "assistente", texto_da_resposta(resposta), marcas)
+        if usar_historico:
+            self.historico.adicionar(usuario_id, conversa_id, chat, "usuario", mensagem, areas)
+            for area, resposta in respostas.items():
+                # O "não sei" e a lacuna são mensagens fixas: não servem de contexto à reescrita (#128).
+                marcas = [area, MARCA_MENSAGEM_FIXA] if e_nao_sei(resposta) else [area]
+                self.historico.adicionar(usuario_id, conversa_id, chat, "assistente", texto_da_resposta(resposta), marcas)
         self._registrar_lacunas(chat, usuario_id, conversa_id, subperguntas, respostas)
 
         motivo, detalhes = None, []
@@ -775,6 +826,8 @@ class ServicoDeChat:
             # as citações saem da mesma lista (RN04). No lado a lado, o bloco da TACO do agente de
             # Nutrição continua no texto, e a fonte entra como numa área só (issue #133).
             citacoes = citacoes_do_texto(texto, sinc.trechos) + citacoes_da_taco(texto, respostas.values())
+            citacoes_estruturadas = citacoes_estruturadas_do_texto(texto, sinc.trechos)
+            response_id = next((r.response_id for r in respostas.values()), None)
         else:
             unica = next(iter(respostas.values()))
             tipo, modo = "agente", None
@@ -792,6 +845,8 @@ class ServicoDeChat:
                     antes = texto
                     texto = texto.replace(corpo, redigido)
             citacoes = citacoes_do_texto(texto, unica.retrieved_chunks)
+            citacoes_estruturadas = citacoes_estruturadas_do_texto(texto, unica.retrieved_chunks)
+            response_id = unica.response_id
             # A TACO não é Trecho: entra como veio do agente quando o texto a usa (`citacoes_da_taco`). O
             # aviso de falha da síntese em inglês não cita fonte nenhuma (issue #132). O grafo causal não
             # aparece nas fontes: é derivado pelo sistema, e o rótulo interno não diz nada à pessoa (#133).
@@ -813,7 +868,8 @@ class ServicoDeChat:
         return RespostaDoChat(
             chat=chat, conversa_id=conversa_id, tipo=tipo, texto=texto, texto_com_marcadores=com_marcadores,
             areas=areas, respostas=respostas,
-            modo_sincronizacao=modo, citacoes=citacoes, redirecionamento=redirecionamento,
+            modo_sincronizacao=modo, citacoes=citacoes, citacoes_estruturadas=citacoes_estruturadas,
+            response_id=response_id, redirecionamento=redirecionamento,
             reescrita=reescrita.origem, fatos_usados=[f.como_dict() for f in fatos_usados], redacao=redacao,
             texto_antes_da_redacao=antes, motivo_sincronizacao=motivo, detalhes_sincronizacao=detalhes,
             intencao=intencao,

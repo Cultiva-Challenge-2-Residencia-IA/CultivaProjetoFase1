@@ -289,6 +289,12 @@ def test_endpoint_post_chat_estudos_e_preservacao_dos_demais(tmp_path, monkeypat
     assert body["tipo"] == "agente"
     assert len(body["citacoes"]) == 1
     assert "Teaching the science of learning" in body["citacoes"][0]
+    assert len(body["citacoes_estruturadas"]) == 1
+    cit = body["citacoes_estruturadas"][0]
+    assert cit["fonte"] == "Teaching the science of learning"
+    assert cit["url"] == "https://doi.org/10.1186/s41235-017-0087-y"
+    assert cit["pagina"] == 1
+    assert "Spaced practice" in (cit["secao"] or "")
 
     # Outros chats continuam funcionando
     for rota in ("/chat/geral", "/chat/nutricao", "/chat/saude-fisica"):
@@ -297,3 +303,53 @@ def test_endpoint_post_chat_estudos_e_preservacao_dos_demais(tmp_path, monkeypat
             json={"usuario_id": "u1", "conversa_id": f"c-{rota}", "mensagem": "Oi"},
         )
         assert r.status_code == 200
+
+
+def test_idempotencia_message_id_historico_optativo_e_exclusao(tmp_path, monkeypatch):
+    monkeypatch.setenv("CULTIVA_AUTH_DESLIGADA", "true")
+    stub = _AgenteStub(AREA_ESTUDOS, "Use prática distribuída.")
+    agentes = {
+        AREA_NUTRICAO: _AgenteStub(AREA_NUTRICAO),
+        AREA_SAUDE_FISICA: _AgenteStub(AREA_SAUDE_FISICA),
+        AREA_ESTUDOS: stub,
+    }
+    historico = HistoricoSQLite(tmp_path / "idem.sqlite3")
+    servico = ServicoDeChat(
+        agentes=agentes,
+        historico=historico,
+        llm=None,
+        executar_em_segundo_plano=lambda fn: fn(),
+    )
+    monkeypatch.setattr(api, "get_servico_de_chat", lambda: servico)
+    client = TestClient(api.app)
+
+    # Retentativa com mesmo message_id não chama o agente novamente
+    r1 = client.post(
+        "/chat/estudos",
+        json={
+            "usuario_id": "u1",
+            "conversa_id": "study:u1",
+            "mensagem": "Como usar revisão espaçada?",
+            "message_id": "11111111-1111-1111-1111-111111111111",
+            "usar_historico": False,
+        },
+    )
+    r2 = client.post(
+        "/chat/estudos",
+        json={
+            "usuario_id": "u1",
+            "conversa_id": "study:u1",
+            "mensagem": "Como usar revisão espaçada?",
+            "message_id": "11111111-1111-1111-1111-111111111111",
+            "usar_historico": False,
+        },
+    )
+    assert r1.status_code == 200 and r2.status_code == 200
+    assert r1.json()["texto"] == r2.json()["texto"]
+    assert len(stub.chamadas) == 1
+    assert historico.recentes("u1", "study:u1", 10) == []
+
+    # Exclusão remove inclusive a tabela de idempotência
+    d = client.delete("/chat/usuarios/u1")
+    assert d.status_code == 200
+    assert historico.buscar_idempotencia("u1", "11111111-1111-1111-1111-111111111111") is None

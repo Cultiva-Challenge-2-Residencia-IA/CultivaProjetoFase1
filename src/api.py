@@ -106,6 +106,8 @@ class MensagemDoChat(BaseModel):
     conversa_id: str = Field(..., min_length=1, max_length=200)
     mensagem: str = Field(..., min_length=1, max_length=4000)
     top_k: int = Field(default=TOP_K_FINAL, ge=1, le=10)
+    message_id: Optional[str] = Field(default=None, min_length=1, max_length=200)
+    usar_historico: bool = True
 
 
 class ConsultRequest(BaseModel):
@@ -175,8 +177,10 @@ def chat_endpoint(chat: str, pedido: MensagemDoChat,
     if chat not in CHATS:
         raise HTTPException(status_code=404, detail=f"Chat desconhecido. Use: {', '.join(CHATS)}.")
     try:
-        resposta = get_servico_de_chat().enviar(chat, usuario_id, pedido.conversa_id, pedido.mensagem,
-                                                top_k=pedido.top_k)
+        resposta = get_servico_de_chat().enviar(
+            chat, usuario_id, pedido.conversa_id, pedido.mensagem,
+            top_k=pedido.top_k, message_id=pedido.message_id, usar_historico=pedido.usar_historico,
+        )
     except ConversaDeOutroUsuario:
         raise HTTPException(status_code=403, detail="Esta conversa_id pertence a outro Usuário.") from None
     # RF-IA15: cada resposta de Agente de área entra no registro, como no /consult, para aceitar feedback.
