@@ -17,7 +17,7 @@ uv run python -m src.evaluation.relevancia roteamento --split dev
 | Medida | Critério | `dev` | `test` (uma vez) | Decisão |
 |---|---|---:|---:|---|
 | Reranker: MRR da fonte em Saúde Física | +0,05 | 0,367 → 0,625 | 0,389 → **0,819** | **ligado em Saúde Física** (jina) |
-| Reranker: MRR e recall@4 de Nutrição | sem piora | MRR 0,731 → 0,931; recall 0,556 → **0,551** | MRR 1,000 → 0,938; recall 0,604 → 0,604 | desligado em Nutrição |
+| Reranker: MRR e recall@4 de Nutrição | sem piora | MRR 0,731 → 0,931; recall 0,556 → **0,551** | MRR 1,000 → 0,938; recall 0,604 → 0,604 | desligado em Nutrição em 26/11; **ligado em 03/12** com o pool completo (seção 9) |
 | Filtro em Saúde Física: lacuna nos casos sem base | ≥ 0,75 | 0,750 (6 de 8) | 1,000 (4 de 4) | ligado só em Saúde Física em 24/11; **desligado na revisão** (seção 6) |
 | Filtro em Saúde Física: lacuna indevida | ≤ 0,05 | 0,050 (1 de 20) | **0,167 (2 de 12)**: não cumpriu | |
 | Filtro nas duas áreas: lacuna nos casos sem base | ≥ 0,75 | **0,714**: não cumpriu | 0,833 | desligado em Nutrição |
@@ -30,6 +30,7 @@ uv run python -m src.evaluation.relevancia roteamento --split dev
 | Roteamento só com regras, casos da #99 (regressão) | não cair | todos: 0,750 → 0,800; compostas: 0,933 → 1,000 | | |
 | Subpergunta da reescrita na busca (#138, seção 7) | Saúde Física +0,05 no MRR; Nutrição sem piora | Saúde Física +0,011; Nutrição recall@4 0,602 → 0,472 | não rodado | **desligada nas duas áreas** |
 | Glossário de academia em Saúde Física (#138, seção 8) | gíria: acerto@4 +0,10 e MRR +0,05; controles não caem; rota ≥ 0,90 | gíria +0,12 e +0,093; MRR dos controles 0,662 → 0,645; rota 0,875 | conjunto medido uma vez | **desligado** pela regra |
+| Reranker em Nutrição com o pool completo do golden v2 (seção 9) | MRR e recall sem piora | recall 0,736 → 0,870; nDCG 0,623 → 0,881; MRR 0,806 → 0,972 (com as fontes aprovadas em 03/12) | visto: recall 1,000; MRR 1,000 | **ligado em Nutrição** |
 
 ## 1. Reranker cross-encoder
 
@@ -152,6 +153,25 @@ uv run python -m src.evaluation.relevancia glossario
 - **Mecanismo:** a issue propunha a expansão pelo mecanismo do `CLINICAL_SYNONYMS`. Entrou um gancho próprio (`expansao_consulta` no `HybridRetriever.retrieve`), porque o `CLINICAL_SYNONYMS` também expande o texto dos Trechos no BM25 e nos embeddings (`vector_store.py`) e vale para as duas áreas. O gancho vale só para a consulta, no BM25, no vetor e no cross-encoder, e só no Agente de Saúde Física.
 - **"Barra" sozinha** não entra no glossário nem na rota, porque é também barra de cereal. Entram só "barra fixa" (pull-up) e "barra W" (EZ bar).
 - **"Séries de"** (revisão do PR #151): "uma série de estudos" e "uma série de aditivos" iam para Saúde Física. Agora, depois de "séries de", só número ou complemento de treino. O roteamento da #99 e da #105 e as rotas das perguntas de `eval/` não mudaram.
+## 9. Reranker em Nutrição com o pool completo (03/12/2026)
+
+A queda do recall@4 de Nutrição que manteve o reranker desligado (seção 6: 0,602 → 0,579) vinha de Trechos que o reranker trazia ao top-4 e que nunca tinham sido julgados, contados como irrelevantes. Com a métrica do v2 que usa como ideal o top-4 alcançável (2 Trechos por documento, 01/12/2026), foram medidas quatro configurações no golden v2: sem e com as 10 fontes então pendentes, cada uma sem e com o reranker (jina). Os 56 Trechos sem nota no top-4 de alguma delas foram julgados às cegas por um subagente (rascunho-claude, escala 0/1/2, citação literal conferida) e entraram no golden v2, no `dev` e no `test`. Todas as configurações são comparadas no mesmo pool, e nenhuma fica com Trecho não julgado (`--estrito`).
+
+| `dev`, 18 casos de recuperação | Recall | nDCG | MRR | Cobertura de termos |
+|---|---:|---:|---:|---:|
+| Sem pendentes, sem reranker (a `main` de 02/12) | 0,727 | 0,608 | 0,815 | 0,735 |
+| Sem pendentes, com reranker | 0,833 | 0,834 | 0,944 | 0,941 |
+| Com as pendentes, sem reranker | 0,736 | 0,623 | 0,806 | 0,794 |
+| **Com as pendentes e o reranker** | **0,870** | **0,885** | **0,972** | **0,941** |
+
+No `dev` e `test` juntos (26 casos), a configuração escolhida tem recall 0,910, nDCG 0,888, MRR 0,981 e acerto completo 1,000, contra 0,744, 0,634, 0,872 e 0,885 da `main`. O acerto de Trecho, as citações válidas e a acurácia do guardrail ficam em 1,000 nas quatro.
+
+**Decisão (mantenedor, 03/12/2026):** o reranker fica ligado também em Nutrição (`CULTIVA_RERANKER_NUTRICAO=true`), junto com a aprovação das 10 fontes. A regra da seção 1 (MRR e recall@4 sem piora) é cumprida no `dev`.
+
+- **Benchmark v1:** cai (recall de documento de 1,000 para 0,808, MRR de 0,904 para 0,603), porque aceita só o documento esperado, e em várias perguntas uma fonte nova ou o Fascículo 1 passa à frente do Guia. O baseline foi regravado; o registro pergunta por pergunta está em `data/benchmark/README.md`.
+- **Não medido:** a régua de perguntas reais com o reranker ligado em Nutrição (só a régua com as pendentes foi medida: 4 perguntas melhores e nenhuma pior em "responde") e o tempo por pergunta no chat (cerca de 1,3 s em CPU, medido em Saúde Física).
+- **Restrição da SBC (revisão do PR #152):** depois da tabela acima, os Trechos das duas diretrizes da SBC ficaram restritos às páginas de alimentação e estilo de vida (de 1.088 para 73 Trechos), porque o resto citava remédios. Mais 4 Trechos entraram no top-4 e foram julgados (3 com nota 0, 1 com nota 1). Com o corpus final, sem Trecho não julgado: `dev` com recall 0,870, nDCG 0,881 e MRR 0,972; `dev` e `test` com recall 0,910, nDCG 0,885 e MRR 0,981. O v1 fica com recall de documento 0,808 e MRR 0,603.
+- **Limitação:** o juiz dos 60 Trechos é um modelo, sem revisão humana ainda, e viu as perguntas do `test`.
 
 ## Exemplo da issue
 

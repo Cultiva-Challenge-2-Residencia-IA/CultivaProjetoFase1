@@ -81,12 +81,61 @@ jobs:
       - name: verify_corpus.py (não aprova conteúdo)
         run: .venv-corpus/bin/python corpus/scripts/verify_corpus.py
 
+  # Decide se o PR mexe em algo que muda o resultado dos gates (padrão do dorny/paths-filter, com o
+  # job pulado por `if:`; um filtro em `on.pull_request.paths` deixaria o check pendente). Os caminhos
+  # cobrem os módulos que o benchmark e o gate importam, o corpus, o golden set, o baseline, as
+  # dependências e este workflow; tests/test_ci_filtro_avaliacao.py confere que nenhum módulo
+  # importado ficou de fora. Na main e no disparo manual, os gates sempre rodam: mantêm os caches
+  # vivos (o GitHub apaga cache sem uso há 7 dias) e pegam o que o filtro deixar passar.
+  mudancas:
+    name: Mudanças que afetam a avaliação
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      avaliacao: ${{ github.event_name != 'pull_request' || steps.filtro.outputs.avaliacao == 'true' }}
+    steps:
+      - id: filtro
+        if: github.event_name == 'pull_request'
+        uses: dorny/paths-filter@v3
+        with:
+          filters: |
+            avaliacao:
+              - 'src/__init__.py'
+              - 'src/config.py'
+              - 'src/observabilidade.py'
+              - 'src/agent/**'
+              - 'src/evaluation/**'
+              - 'src/guardrails/**'
+              - 'src/ingestion/**'
+              - 'src/models/**'
+              - 'src/rag/**'
+              - 'src/retrieval/**'
+              - 'corpus/**'
+              - 'eval/**'
+              - 'data/benchmark/**'
+              - 'tests/conftest.py'
+              - 'tests/test_vector_store.py'
+              - 'tests/test_avaliacao_respostas.py'
+              - 'pyproject.toml'
+              - 'uv.lock'
+              - '.github/workflows/ci.yml'
+
   avaliacao:
     name: Gates de avaliação
+    needs: mudancas
+    if: needs.mudancas.outputs.avaliacao == 'true'
     runs-on: ubuntu-latest
-    # Com os vetores pré-calculados, o job leva poucos minutos. O limite cobre a primeira execução
-    # sem cache; se ela estourar, os lotes já calculados são salvos e a próxima continua de onde parou.
+    # Com os vetores e as notas do reranker em cache, o job leva poucos minutos. O limite cobre a
+    # primeira execução sem cache; se ela estourar, o que já foi calculado é salvo e a próxima
+    # continua de onde parou.
     timeout-minutes: 60
+    env:
+      # Notas do reranker em disco (CacheDeNotas): o benchmark roda três vezes por job com as mesmas
+      # perguntas, e sem o cache cada execução leva cerca de 10 minutos em CPU.
+      RERANKER_CACHE_PATH: data/vector_store/notas_reranker.sqlite3
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v6
@@ -105,8 +154,9 @@ jobs:
         with:
           path: ${{ env.FASTEMBED_CACHE_PATH }}
           # Sem o uv.lock na chave: o modelo não muda com as dependências, e cada cópia tem 2,2 GB.
-          # Troque o sufixo (v1) se mudar o modelo ou a versão do fastembed mudar o formato.
-          key: fastembed-multilingual-e5-large-v1
+          # Troque o sufixo se mudar um modelo ou a versão do fastembed mudar o formato. v2 (03/12/2026):
+          # o benchmark de Nutrição passou a usar o reranker cross-encoder (jina, cerca de 1,1 GB).
+          key: fastembed-multilingual-e5-large-v2
           # Reserva: o cache do modelo gravado com a chave anterior (por uv.lock).
           restore-keys: fastembed-
       - name: Restaurar os vetores pré-calculados
@@ -119,12 +169,23 @@ jobs:
           restore-keys: |
             vetores-e5-
             vetores-avaliacao-
+      # Mesma lógica dos vetores: a chave de cada nota é o hash do modelo, da pergunta e do texto do
+      # Trecho (CacheDeNotas), então um cache antigo só recalcula o que mudou. Entrada separada da dos
+      # vetores: juntar os dois arquivos mudaria a versão do cache dos vetores e o perderia.
+      - name: Restaurar as notas do reranker
+        id: notas
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ env.RERANKER_CACHE_PATH }}
+          key: notas-reranker-${{ github.run_id }}
+          restore-keys: notas-reranker-
       - name: Pré-calcular os vetores dos Trechos
         run: |
           if [ -z "${{ steps.vetores.outputs.cache-matched-key }}" ]; then
             echo "::warning title=Sem vetores pré-calculados::nenhum cache da main ou deste PR; os vetores de todo o corpus serão calculados (dezenas de minutos em CPU)"
           fi
           echo "VETORES_SHA_ANTES=$(sha256sum "$VETORES_CACHE" 2>/dev/null | cut -c1-64)" >> "$GITHUB_ENV"
+          echo "NOTAS_SHA_ANTES=$(sha256sum "$RERANKER_CACHE_PATH" 2>/dev/null | cut -c1-64)" >> "$GITHUB_ENV"
           uv run python -m src.retrieval.precalcular_vetores | tee -a "$GITHUB_STEP_SUMMARY"
 
       - name: Testes com o modelo de embeddings real (marca embeddings_reais)
@@ -182,13 +243,15 @@ jobs:
           uv run python -m src.evaluation.gate --verificar-respostas
 
       # Salva no fim, mesmo se um passo falhar, o job for cancelado ou estourar o tempo: os lotes já
-      # calculados (pelo pré-cálculo, pelos testes e pelo benchmark) não se perdem. Só salva o que mudou.
+      # calculados (vetores e notas do reranker) não se perdem. Só salva o que mudou.
       - name: Conferir o que salvar nos caches
         id: salvar
         if: always()
         run: |
           depois=$(sha256sum "$VETORES_CACHE" 2>/dev/null | cut -c1-64)
           echo "vetores=$([ -n "$depois" ] && [ "$depois" != "$VETORES_SHA_ANTES" ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+          notas=$(sha256sum "$RERANKER_CACHE_PATH" 2>/dev/null | cut -c1-64)
+          echo "notas=$([ -n "$notas" ] && [ "$notas" != "$NOTAS_SHA_ANTES" ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
           echo "modelo=$([ -n "$(ls -A "$FASTEMBED_CACHE_PATH" 2>/dev/null)" ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
       - name: Salvar os vetores pré-calculados
         if: always() && steps.salvar.outputs.vetores == 'true'
@@ -196,9 +259,15 @@ jobs:
         with:
           path: ${{ env.VETORES_CACHE }}
           key: vetores-e5-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Salvar as notas do reranker
+        if: always() && steps.salvar.outputs.notas == 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ env.RERANKER_CACHE_PATH }}
+          key: notas-reranker-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Salvar o modelo de embeddings
         if: always() && steps.modelo.outputs.cache-hit != 'true' && steps.salvar.outputs.modelo == 'true'
         uses: actions/cache/save@v4
         with:
           path: ${{ env.FASTEMBED_CACHE_PATH }}
-          key: fastembed-multilingual-e5-large-v1
+          key: fastembed-multilingual-e5-large-v2
