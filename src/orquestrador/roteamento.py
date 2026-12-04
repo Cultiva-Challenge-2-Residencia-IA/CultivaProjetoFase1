@@ -79,14 +79,20 @@ TERMOS_DE_ROTA_SAUDE_FISICA = re.compile(
 # Estudos (Etapa 1): "estudos" no plural ("estudos mostram que...", "estudos científicos") é
 # pesquisa científica, não a área de Estudos; só entra com verbo/contexto de estudar ou termos
 # acadêmicos próprios (provas, revisão espaçada, pomodoro, TCC etc.).
-TERMOS_DE_ROTA_ESTUDOS = re.compile(
-    r"\b(estudar|estudando|estudei|estudo[su]?\s+(?:para|pra|na|no|da|do|de)\b|"
+_TERMOS_FORTES_ESTUDOS = (
+    r"estudar|estudando|estudei|estudo[su]?\s+(?:para|pra|na|no|da|do|de)\b|"
     r"(?:meus|seus|os|organizar|rotina de|cronograma de|plano de|tecnicas? de|metodo[s]? de|sess[aã]o de|sess[oõ]es de|horario de)\s+estudos?|"
     r"revisao espacada|pratica distribuida|recordacao ativa|active recall|spaced repetition|"
-    r"intercalacao|pomodoro|flashcards?|mapas? menta(?:l|is)|"
-    r"provas?|simulados?|faculdade|universidade|vestibular|enem|concursos?|"
-    r"materias?|disciplinas?|aulas?|tcc|monografias?|semestre|aprendizagem|memorizacao)\b"
+    r"intercalacao|pomodoro|flashcards?|mapas? menta(?:l|is)"
 )
+# Termos acadêmicos que também aparecem em perguntas de outras áreas ("posso comer antes da prova?",
+# "treinar antes da aula"): só levam a Estudos quando nenhuma outra área tem termo na mensagem.
+_TERMOS_FRACOS_ESTUDOS = (
+    r"provas?|simulados?|faculdade|universidade|vestibular|enem|concursos?|"
+    r"materias?|disciplinas?|aulas?|tcc|monografias?|semestre|aprendizagem|memorizacao"
+)
+TERMOS_FORTES_DE_ROTA_ESTUDOS = re.compile(rf"\b({_TERMOS_FORTES_ESTUDOS})\b")
+TERMOS_DE_ROTA_ESTUDOS = re.compile(rf"\b({_TERMOS_FORTES_ESTUDOS}|{_TERMOS_FRACOS_ESTUDOS})\b")
 TERMOS_DE_ESTUDOS = TERMOS_DE_ROTA_ESTUDOS
 
 
@@ -109,7 +115,7 @@ def areas_com_termo(texto: str) -> List[str]:
         areas.append(AREA_NUTRICAO)
     if TERMOS_DE_ROTA_SAUDE_FISICA.search(norm):
         areas.append(AREA_SAUDE_FISICA)
-    if TERMOS_DE_ROTA_ESTUDOS.search(norm):
+    if TERMOS_FORTES_DE_ROTA_ESTUDOS.search(norm) or (not areas and TERMOS_DE_ROTA_ESTUDOS.search(norm)):
         areas.append(AREA_ESTUDOS)
     return areas
 

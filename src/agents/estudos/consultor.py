@@ -102,7 +102,8 @@ class ConsultorEstudos(NutritionConsultantBaseline):
             self.risco_llm = None
             self.enable_rag = True
             self.modo_llm_puro = False
-            self.com_portao_de_risco = False
+            self.enable_taco_tool = False
+            self.enable_graph_engine = False
         self.guardrail = GuardrailEstudos()
         self.llm_client = LocalLLMClient(
             enable_ollama=enable_ollama,

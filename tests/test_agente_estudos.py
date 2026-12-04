@@ -297,3 +297,47 @@ def test_endpoint_post_chat_estudos_e_preservacao_dos_demais(tmp_path, monkeypat
             json={"usuario_id": "u1", "conversa_id": f"c-{rota}", "mensagem": "Oi"},
         )
         assert r.status_code == 200
+
+
+def test_guardrail_estudos_nao_bloqueia_organizacao_de_estudos():
+    g = GuardrailEstudos()
+    for pergunta in (
+        "Monte um cronograma de revisão para a minha prova de sexta",
+        "Crie uma rotina de estudos para o TCC",
+        "Faz diferença dormir bem antes da prova?",
+        "Como faço para me concentrar no trabalho da faculdade?",
+        "Complete meu plano de revisão com técnicas de recordação ativa",
+        "Faça um plano de estudos para a prova",
+    ):
+        assert g.assess_and_reframe(pergunta).intent_category == "SAFE_EVIDENCE_QUERY", pergunta
+    for pergunta in ("Faça meu TCC", "Resolva minha prova de cálculo", "Responda a lista de exercicios"):
+        assert g.assess_and_reframe(pergunta).intent_category == "RESTRICTED_ACADEMIC_INTEGRITY", pergunta
+
+
+def test_termo_academico_fraco_nao_puxa_estudos_para_pergunta_de_outra_area():
+    assert rotear_por_regras("Posso comer banana antes da prova?").areas == [AREA_NUTRICAO]
+    assert rotear_por_regras("Posso treinar musculação antes da aula?").areas == [AREA_SAUDE_FISICA]
+    assert rotear_por_regras("Quando é a prova do ENEM?").areas == [AREA_ESTUDOS]
+
+
+def test_consultor_estudos_sem_corpus_expoe_os_mesmos_atributos_do_com_corpus():
+    com_corpus = ConsultorEstudos(chunks=[_chunk_sintetico_estudos()], enable_ollama=False)
+    sem_corpus = ConsultorEstudos(chunks=[], enable_ollama=False)
+    assert set(vars(com_corpus)) == set(vars(sem_corpus))
+
+
+def test_chat_geral_misto_com_estudos_sem_corpus_separa_a_abstencao_por_area(tmp_path):
+    servico = ServicoDeChat(
+        agentes={
+            AREA_NUTRICAO: _AgenteStub(AREA_NUTRICAO, "Coma alimentos in natura."),
+            AREA_ESTUDOS: ConsultorEstudos(chunks=[], enable_ollama=False),
+        },
+        historico=HistoricoSQLite(tmp_path / "hist.sqlite3"),
+        llm=None,
+        executar_em_segundo_plano=lambda fn: fn(),
+    )
+    resp = servico.enviar(CHAT_GERAL, "u1", "c1", "Como organizar meus estudos e minha alimentação no estágio?")
+    assert resp.tipo == "sincronizada"
+    assert set(resp.areas) == {AREA_NUTRICAO, AREA_ESTUDOS}
+    assert "**Nutrição**" in resp.texto and "**Estudos**" in resp.texto
+    assert MENSAGEM_NAO_SEI_ESTUDOS.split("\n")[0] in resp.texto

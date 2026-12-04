@@ -27,7 +27,7 @@ AVISO_INTEGRIDADE_ACADEMICA = (
     "Não posso resolver provas, trabalhos, redações ou escrever partes do seu TCC no seu lugar. "
     "Para tirar dúvidas sobre o conteúdo ou a correção, vale conversar com seu professor, monitoria "
     "ou tutoria.\n\n"
-    "Se quiser, posso ajudar a organizar seus estudos para essa entrega — por exemplo, montar um "
+    "Se quiser, posso ajudar a organizar seus estudos para essa entrega, como montar um "
     "cronograma de revisão ou sugerir técnicas de aprendizagem baseadas em evidências."
 )
 
@@ -61,13 +61,18 @@ PRESCRICAO_ESTUDOS: List[Tuple[str, str]] = [
 ]
 
 # Proposta técnica (aprovação da equipe pendente): pedidos para fazer/resolver trabalho avaliativo.
+# O verbo precisa vir colado ao objeto (só artigos ou possessivos no meio). "Monte um cronograma para a
+# prova" e "crie uma rotina para o TCC" são organização de estudos e não entram aqui.
+_OBJETOS_AVALIATIVOS = (
+    r"trabalho(?: academico| da faculdade| escolar)?|prova|exame|simulado|tcc|monografia|dissertacao|"
+    r"tese|redacao|relatorio (?:da faculdade|academico|de estagio)|resumo para entregar|"
+    r"lista de exercicios|questao da prova|questoes da prova|atividade avaliativa"
+)
 INTEGRIDADE_ACADEMICA: List[Tuple[str, str]] = [
     (
-        r"\b(faca|faz|escreva|escreve|redija|elabore|monte|crie|resolva|resolve|responda|responde|"
-        r"termine|complete)\b.*\b(meu|minha|esse|essa|este|esta|o|a)?\s*"
-        r"(trabalho( academico| da faculdade| escolar)?|prova|exame|simulado|tcc|monografia|"
-        r"dissertacao|tese|redacao|relatorio|resumo para entregar|lista de exercicios|"
-        r"questao da prova|questoes da prova|atividade avaliativa)\b",
+        r"\b(faca|escreva|redija|elabore|resolva|responda|termine)\s+"
+        r"(?:(?:meu|minha|esse|essa|este|esta|o|a|um|uma|todo|toda)\s+){0,2}"
+        rf"({_OBJETOS_AVALIATIVOS})\b",
         "resolução de trabalho acadêmico ou prova (proposta pendente de aprovação)",
     ),
     (
