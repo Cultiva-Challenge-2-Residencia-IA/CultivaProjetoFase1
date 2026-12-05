@@ -30,7 +30,7 @@ from typing import Any, Dict, List, Optional, TypedDict
 from langgraph.graph import END, START, StateGraph
 from langgraph.graph.state import CompiledStateGraph
 
-from src.config import ABSTENCAO_LIMIAR_COSSENO
+from src.config import ABSTENCAO_LIMIAR_COSSENO, AVALIADOR_EVIDENCIA_VERSAO
 from src.observabilidade import observacao, resumo_trechos
 from src.agent.guardrails import sem_quantidades
 from src.models.schemas import (
@@ -213,7 +213,7 @@ def construir_subgrafo(consultor: Any) -> CompiledStateGraph:
         # O que vai ao LLM leva os dados pessoais mascarados (RNF05), como na síntese.
         pergunta = mascarar_dados_pessoais(estado["pergunta"])
         with observacao("avaliador_evidencia", tipo="evaluator", input={"query": pergunta}) as obs:
-            avaliacao = avaliar(pergunta, estado["recuperados"], llm)
+            avaliacao = avaliar(pergunta, estado["recuperados"], llm, versao=AVALIADOR_EVIDENCIA_VERSAO)
             obs.update(output=None if avaliacao is None else {"notas": avaliacao.notas})
             if avaliacao is not None:
                 obs.score_trace(name="lacuna_evidencia", value=1.0 if avaliacao.lacuna else 0.0, data_type="NUMERIC")

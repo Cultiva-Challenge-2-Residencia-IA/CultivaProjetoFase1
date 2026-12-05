@@ -75,6 +75,65 @@ def test_sem_llm_ou_sem_trechos_nao_avalia():
     assert avaliar("pergunta", [], _llm({"trechos": []})) is None
 
 
+# --- Versões v2 e v3 -------------------------------------------------------------------------------
+
+def test_v2_mantem_so_o_sim_e_usa_o_prompt_proprio():
+    from src.rag.avaliador_evidencia import SISTEMA_AVALIADOR_V2
+
+    llm = _llm({"trechos": [{"id": "T1", "nota": "em_parte"}, {"id": "T2", "nota": "sim"}, {"id": "T3", "nota": "nao"}]})
+    avaliacao = avaliar("pergunta", TRECHOS, llm, versao="v2")
+    assert [r.chunk.chunk_id for r in avaliacao.mantidos] == ["fonte-p002-01"]
+    assert avaliacao.notas["fonte-p001-01"] == "em_parte"
+    assert llm.vistos[0][0] == SISTEMA_AVALIADOR_V2
+
+
+def test_v2_com_so_em_parte_e_lacuna():
+    llm = _llm({"trechos": [{"id": f"T{i}", "nota": "em_parte"} for i in (1, 2, 3)]})
+    assert avaliar("pergunta", TRECHOS, llm, versao="v2").lacuna
+
+
+def _citacao(n):
+    return f"Texto do trecho {n}."
+
+
+def test_v3_mantem_so_o_trecho_com_citacao_que_confere():
+    from src.rag.avaliador_evidencia import MIN_CARACTERES_CITACAO, SISTEMA_AVALIADOR_V3
+
+    longo = _trecho(1)
+    longo.chunk.contextualized_text = "Fonte. O jejum antes do treino de força não reduziu o desempenho em adultos."
+    trechos = [longo, _trecho(2), _trecho(3)]
+    llm = _llm({"trechos": [
+        {"id": "T1", "citacao": "o jejum antes do treino de força  não reduziu o desempenho"},  # caixa e espaços
+        {"id": "T2", "citacao": "Frase inventada que não está no trecho dois."},
+        {"id": "T3", "citacao": ""},
+    ]})
+    avaliacao = avaliar("pergunta", trechos, llm, versao="v3")
+    assert [r.chunk.chunk_id for r in avaliacao.mantidos] == ["fonte-p001-01"]
+    assert avaliacao.notas == {"fonte-p001-01": "sim", "fonte-p002-01": "nao", "fonte-p003-01": "nao"}
+    assert llm.vistos[0][0] == SISTEMA_AVALIADOR_V3
+    assert len(_citacao(2)) < MIN_CARACTERES_CITACAO  # citação curta demais não prova nada
+
+
+def test_v3_citacao_curta_ou_ausente_nao_conta():
+    llm = _llm({"trechos": [{"id": "T1", "citacao": "Texto do trecho 1."}, {"id": "T2", "citacao": "Fonte."},
+                            {"id": "T3", "citacao": ""}]})
+    assert avaliar("pergunta", TRECHOS, llm, versao="v3").lacuna
+
+
+@pytest.mark.parametrize("saida", [
+    {"trechos": [{"id": "T1", "nota": "sim"}, {"id": "T2", "nota": "sim"}, {"id": "T3", "nota": "sim"}]},  # sem citacao
+    {"trechos": [{"id": "T1", "citacao": 3}, {"id": "T2", "citacao": ""}, {"id": "T3", "citacao": ""}]},
+    {"trechos": [{"id": "T1", "citacao": ""}]},  # falta nota de Trechos
+])
+def test_v3_saida_invalida_devolve_none(saida):
+    assert avaliar("pergunta", TRECHOS, _llm(saida), versao="v3") is None
+
+
+def test_versao_desconhecida_e_erro():
+    with pytest.raises(ValueError):
+        avaliar("pergunta", TRECHOS, _llm({"trechos": []}), versao="v9")
+
+
 # --- No subgrafo do agente -------------------------------------------------------------------------
 
 from src.agent.consultant_baseline import NutritionConsultantBaseline  # noqa: E402
