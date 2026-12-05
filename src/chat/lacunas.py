@@ -5,6 +5,7 @@ que o corpus não cobre:
 
 - `nao_sei`: pergunta fora do domínio (cosseno baixo e sem termo da área, issue #6);
 - `lacuna_de_relevancia`: nenhum Trecho passou no filtro de relevância (issue #105);
+- `lacuna_de_evidencia`: o avaliador de evidência disse que nenhum Trecho responde (issue #130);
 - `llm_sem_base`: o LLM disse que os Trechos recuperados não respondem.
 
 "Relevância baixa" (proposta da issue) é a lacuna de relevância acima: só a resposta que o filtro
@@ -52,7 +53,7 @@ _ESQUEMA = """CREATE TABLE IF NOT EXISTS lacunas (
     registrada_em TEXT NOT NULL
 )"""
 
-TIPOS = ("nao_sei", "lacuna_de_relevancia", "llm_sem_base")
+TIPOS = ("nao_sei", "lacuna_de_relevancia", "lacuna_de_evidencia", "llm_sem_base")
 
 
 def pseudonimo(usuario_id: str) -> str:
@@ -66,7 +67,7 @@ def tipo_de_lacuna(resposta) -> Optional[str]:
     """Tipo da lacuna de uma resposta de Agente de área, ou None quando não é lacuna."""
     if resposta.risk_triggered or resposta.prompt_injection_detected or not resposta.abstencao:
         return None
-    if resposta.fundamentacao_status in ("lacuna_de_relevancia", "llm_sem_base"):
+    if resposta.fundamentacao_status in ("lacuna_de_relevancia", "lacuna_de_evidencia", "llm_sem_base"):
         return resposta.fundamentacao_status
     return "nao_sei"
 

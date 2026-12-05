@@ -97,6 +97,7 @@ class ConsultorEstudos(NutritionConsultantBaseline):
             self.reranker_cruzado = None
             self.filtro_limiar = FILTRO_RELEVANCIA_LIMIAR_ESTUDOS
             self.reformulacao_llm = None
+            self.avaliador_llm = None
             self.taco_tool = None
             self.graph_engine = None
             self.risco_llm = None

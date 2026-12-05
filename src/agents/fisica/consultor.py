@@ -51,6 +51,7 @@ class ConsultorSaudeFisica(NutritionConsultantBaseline):
         enable_ollama: bool = True,
         reranker_na_busca: Optional[bool] = None,
         filtro_relevancia: Optional[bool] = None,
+        avaliador_evidencia: Optional[bool] = None,
         glossario_academia: Optional[bool] = None,
     ) -> None:
         if chunks is None:
@@ -65,6 +66,7 @@ class ConsultorSaudeFisica(NutritionConsultantBaseline):
             com_portao_de_risco=False,
             reranker_na_busca=reranker_na_busca,
             filtro_relevancia=filtro_relevancia,
+            avaliador_evidencia=avaliador_evidencia,
         )
         # Issue #138: os nomes de academia em português ganham os termos das fontes, em inglês, só na
         # consulta da busca (CULTIVA_GLOSSARIO_ACADEMIA).
