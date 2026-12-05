@@ -13,6 +13,26 @@ Critérios em [`criterios.md`](criterios.md), registrados antes de medir. Régua
 | 3. Responde e fiel | queda ≤ 1 caso | 53,3% / 73,3% | 53,3% / 76,7% | sim |
 | 4. Latência | registrar | mediana 21,3 s | mediana 24,3 s | registrada |
 
+## Rodada 2: triagem das versões v2 e v3 no `dev` de 39 casos (04 e 05/12/2026)
+
+Critérios registrados antes de medir em [`criterios.md`](criterios.md) (rodada 2). `gemma4:e4b` na RTX 5060, temperatura 0 e semente 136, **uma execução** de cada, **sem juízes**: a conta sai do status da resposta e do campo `cobertura`. O `dev` tem 10 casos `nao_coberto` e 24 `coberto` (os outros 5 não têm cobertura decidida). Respostas em `eval/regua/respostas_dev_{base130r2,av130v1,av130v2,av130v3}_e1.json`.
+
+| Configuração | "Não sei" nas lacunas (de 10) | "Não sei" indevido (de 24) | Pelo avaliador | Mediana |
+|---|---|---|---|---|
+| `base130r2` (`main`, sem avaliador) | 2 | 4 | 0 | 9,9 s |
+| `av130v1` | 4 | 6 | 5 | 19,4 s |
+| `av130v2` (só o `sim` segue) | 6 | 9 | 10 | 19,6 s |
+| `av130v3` (citação literal conferida) | 4 | 5 | 4 | 22,3 s |
+
+- **Regra de passagem** (pelo menos 2 lacunas a mais e no máximo 1 "não sei" indevido a mais que a linha de base):
+  - `v1`: +2 lacunas e +2 indevidos, **não passa**;
+  - `v2`: +4 lacunas e +5 indevidos, **não passa**: mantendo só o `sim`, o avaliador derruba também casos cobertos (Q40, Q39, Q23);
+  - `v3`: +2 lacunas e +1 indevido, **passa, na margem**.
+- **Lacunas novas:** `v1` e `v3` pegam Q10 e TM03; `v2` pega também Q29 e TM04. Em todas, Q35 e Q18 já eram lacuna na linha de base. Q47, Q05, Q09 e Q08 seguem respondidos em todas as versões.
+- **"Não sei" indevido novo:** Q32 aparece nas três versões, e Q43 já existia na linha de base. `v2` acrescenta Q40, Q39, Q23 e TM02; `v3` acrescenta Q39.
+- **Latência:** a mediana sobe cerca de 10 s por pergunta com o avaliador (9,9 s para 19,4 a 22,3 s), bem mais que os cerca de 3 s medidos na rodada 1. Esta rodada tem outra amostragem e outra composição de casos, e a diferença não foi decomposta.
+- **Limites desta triagem:** uma execução, 10 lacunas (cada uma vale 10 p.p.) e margem de 1 caso entre `v3` e a regra de passagem. Não decide nada: só indica que a `v3` merece o protocolo completo (segunda execução, juízes às cegas e casos que ainda não foram olhados). Nenhuma flag muda.
+
 ## Versões do prompt no `dev`
 
 Uma versão só (v1, `src/rag/avaliador_evidencia.py`, commit `fef0a48`), sem ajuste depois da primeira medição. A configuração foi congelada para o `test` no commit `3aaf65b`.
