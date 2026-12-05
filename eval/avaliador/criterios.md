@@ -67,6 +67,22 @@ Registrado **depois** da primeira medição, então **não vale para os resultad
   - o antes e o depois são medidos de novo depois do #152, que mudou a cobertura de Nutrição.
 - **Versão do prompt:** mudanças no prompt, como manter só os `sim` ou exigir citação literal, contam como versões novas, registradas em `resultados.md`, e devem ser fixadas no `dev` antes de qualquer medição em casos novos.
 
+## Rodada 2 (04/12/2026): versões v2 e v3 no `dev` novo
+
+Escrita **antes** de medir. Segue o adendo acima e o protocolo da #136 (`eval/regua/criterios.md`, notas de 03 e 04/12).
+
+- **Versões, fixadas agora** (`CULTIVA_AVALIADOR_EVIDENCIA_VERSAO`, `src/rag/avaliador_evidencia.py`):
+  - `v2`: só o `sim` segue; o `em_parte` fica reservado ao tema amplo sem o público ou a condição da pergunta;
+  - `v3`: o LLM devolve a frase literal que responde, e o código confere que ela ocorre no Trecho (mínimo de 25 caracteres, ignorando caixa e espaços); segue só o Trecho com frase conferida.
+  - Com a `v1` (rodada 1), são as 3 versões que o limite do `dev` permite. Nenhuma outra entra.
+- **Conjunto:** `dev` de 39 casos (30 de `casos.json` e TM01 a TM09), `gemma4:e4b` na RTX 5060, temperatura 0 e semente 136.
+- **Linha de base nova nesta máquina:** a `base136` é do Mac M4 e não se compara. Rodam de novo, nesta máquina: a `main` sem avaliador, e a `v1`, a `v2` e a `v3` com as duas flags ligadas.
+- **Triagem, sem juízes:** uma execução de cada, e a conta de "não sei" nas lacunas e "não sei" indevido sai do status da resposta e do campo `cobertura` do caso, sem julgamento. A triagem só escolhe o que vale gastar juízes.
+- **Passa para o protocolo completo** (duas execuções e juízes às cegas) a versão que, na triagem, tiver:
+  - pelo menos 2 lacunas a mais que a linha de base, e
+  - no máximo 1 "não sei" indevido a mais que a linha de base.
+- **Decisão final:** os critérios 1 a 3 e o critério 2 relativo do adendo, em casos que ainda não foram olhados. O `dev` de 39 casos já foi usado na #136; ele escolhe a versão, e não decide ligar a flag. O `test` está gasto (3 olhadas) e não entra.
+
 ## Comparação com o cross-encoder da #105
 
 - **Nutrição:** a calibração do cross-encoder no `dev` (`calibracao_dev_guardrail.json`), contra as lacunas e os "não sei" indevidos do avaliador nos mesmos casos.
