@@ -1,0 +1,120 @@
+# Deploy automático da API na VPS (issue #163; passo a passo e secrets em infra/README.md).
+# Roda depois do CI verde num push na main, ou manualmente. Calcula no runner só os vetores dos
+# Trechos novos ou alterados (cache incremental, como o job de avaliação do CI), entra na tailnet com
+# um nó efêmero e atualiza a VPS: código, cache de vetores e docker compose. O .env da VPS não é tocado.
+name: Deploy
+
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-producao
+  cancel-in-progress: false
+
+env:
+  UV_VERSION: "0.11.16"
+  PYTHON_VERSION: "3.11"
+  FASTEMBED_CACHE_PATH: ${{ github.workspace }}/.cache/fastembed
+  VETORES_CACHE: data/vector_store/vetores_cache.sqlite3
+  # Lote menor que o padrão (16): o cálculo do corpus inteiro com o e5-large passou de 7 GB de RAM.
+  EMBEDDING_LOTE_MODELO: "8"
+
+jobs:
+  deploy:
+    name: Deploy na VPS
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push')
+    runs-on: ubuntu-latest
+    environment: producao
+    # Sem cache de vetores das duas áreas, a primeira execução calcula o corpus inteiro em CPU.
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: ${{ env.UV_VERSION }}
+          python-version: ${{ env.PYTHON_VERSION }}
+      - run: uv sync --frozen --no-dev
+
+      - name: Restaurar o modelo de embeddings
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ env.FASTEMBED_CACHE_PATH }}
+          key: fastembed-multilingual-e5-large-v2
+          restore-keys: fastembed-
+      # Cache próprio (as duas áreas e as pendentes); na falta dele, parte do cache do CI (aprovadas
+      # de Nutrição). A chave de cada vetor é o hash do modelo e do texto, então só o que mudou é calculado.
+      - name: Restaurar os vetores pré-calculados
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ env.VETORES_CACHE }}
+          key: vetores-deploy-${{ github.run_id }}
+          restore-keys: |
+            vetores-deploy-
+            vetores-e5-
+      - name: Calcular os vetores dos Trechos novos ou alterados
+        run: |
+          echo "VETORES_SHA_ANTES=$(sha256sum "$VETORES_CACHE" 2>/dev/null | cut -c1-64)" >> "$GITHUB_ENV"
+          uv run python -m src.retrieval.precalcular_vetores --todas | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Ver se os vetores mudaram
+        id: vetores
+        run: |
+          depois=$(sha256sum "$VETORES_CACHE" | cut -c1-64)
+          echo "mudou=$([ "$depois" != "$VETORES_SHA_ANTES" ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+      - name: Salvar os vetores pré-calculados
+        if: steps.vetores.outputs.mudou == 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ env.VETORES_CACHE }}
+          key: vetores-deploy-${{ github.run_id }}-${{ github.run_attempt }}
+
+      - name: Entrar na tailnet
+        uses: tailscale/github-action@v3
+        with:
+          oauth-client-id: ${{ secrets.TS_OAUTH_CLIENT_ID }}
+          oauth-secret: ${{ secrets.TS_OAUTH_SECRET }}
+          tags: tag:ci
+
+      - name: Configurar o SSH
+        env:
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$DEPLOY_SSH_KEY" > ~/.ssh/deploy && chmod 600 ~/.ssh/deploy
+          printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > ~/.ssh/known_hosts && chmod 644 ~/.ssh/known_hosts
+          printf 'Host vps\n  HostName %s\n  User %s\n  IdentityFile ~/.ssh/deploy\n  StrictHostKeyChecking yes\n' \
+            "${{ vars.DEPLOY_HOST }}" "${{ vars.DEPLOY_USER }}" > ~/.ssh/config
+
+      # --delete deixa a cópia da VPS igual ao commit, mas o filtro P protege o .env de produção.
+      - name: Enviar o código e os vetores
+        run: |
+          rsync -az --delete --filter='P .env' \
+            --exclude .git --exclude .venv --exclude .cache --exclude data/vector_store \
+            ./ vps:cultiva/
+          rsync -az "$VETORES_CACHE" vps:/srv/cultiva/vector_store/
+
+      - name: Atualizar a API e esperar ficar saudável
+        run: |
+          ssh vps 'set -e
+            cd ~/cultiva
+            docker compose -f infra/docker-compose.yml up -d --build --remove-orphans
+            for i in $(seq 1 60); do
+              estado=$(docker inspect -f "{{.State.Health.Status}}" infra-api-1)
+              echo "estado: $estado"
+              [ "$estado" = healthy ] && exit 0
+              [ "$estado" = unhealthy ] && break
+              sleep 15
+            done
+            docker compose -f infra/docker-compose.yml logs --tail 80 api
+            exit 1'
