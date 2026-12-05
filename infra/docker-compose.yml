@@ -1,0 +1,31 @@
+# API na VPS. Uso, a partir da raiz do repositório:
+#   docker compose -f infra/docker-compose.yml up -d --build
+# Rede do host: o container usa o DNS do host, que resolve os nomes da tailnet (MagicDNS) do OLLAMA_BASE_URL.
+# A API escuta só no loopback; a exposição pública é feita pelo Tailscale Funnel (443 -> 127.0.0.1:8000).
+# O índice vetorial (data/vector_store) é calculado fora da VPS e copiado para CULTIVA_VETORES_DIR no host
+# (infra/README.md, passo 2): indexar o corpus inteiro na VPS de 8 GB estoura a memória.
+services:
+  api:
+    build:
+      context: ..
+      dockerfile: infra/Dockerfile
+    image: cultiva-api:local
+    restart: unless-stopped
+    env_file: ../.env
+    network_mode: host
+    command: ["uvicorn", "src.api:app", "--host", "127.0.0.1", "--port", "8000", "--workers", "1"]
+    volumes:
+      - ${CULTIVA_VETORES_DIR:-/srv/cultiva/vector_store}:/app/data/vector_store
+      - estado:/app/estado
+      - modelos:/app/modelos
+    healthcheck:
+      # /health carrega o consultor na primeira chamada (embeddings, reranker e índice): subida lenta.
+      test: ["CMD", "curl", "-fsS", "-o", "/dev/null", "http://127.0.0.1:8000/health"]
+      interval: 60s
+      timeout: 120s
+      start_period: 600s
+      retries: 3
+
+volumes:
+  estado:
+  modelos:
