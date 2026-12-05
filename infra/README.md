@@ -91,7 +91,7 @@ curl -s -o /dev/null -w '%{http_code}\n' -X POST https://<nome-da-vps>.<tailnet>
 
 ## Deploy automático (issue #163)
 
-O workflow `.github/workflows/deploy.yml` roda depois do CI verde num push na `main` (e manualmente, em Actions > Deploy > Run workflow):
+O workflow `.github/workflows/deploy.yml` roda a cada push na `main` (e manualmente, em Actions > Deploy > Run workflow). A `main` só recebe merge de PR com os checks obrigatórios verdes; o trabalho do dia a dia entra na `develop`, que não tem deploy. O gatilho é `push`, e não `workflow_run` do CI, porque o `workflow_run` roda com a ref da branch padrão (`develop`) e o ambiente `producao` só aceita a `main`.
 
 1. calcula no runner só os vetores dos Trechos novos ou alterados (`precalcular_vetores --todas`, com o cache salvo entre execuções; a primeira execução, sem cache das duas áreas, calcula o corpus inteiro em CPU e pode levar horas);
 2. entra na tailnet com um nó efêmero (`tag:ci`);

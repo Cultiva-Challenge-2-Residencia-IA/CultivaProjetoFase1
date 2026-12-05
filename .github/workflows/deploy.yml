@@ -1,13 +1,14 @@
 # Deploy automático da API na VPS (issue #163; passo a passo e secrets em infra/README.md).
-# Roda depois do CI verde num push na main, ou manualmente. Calcula no runner só os vetores dos
-# Trechos novos ou alterados (cache incremental, como o job de avaliação do CI), entra na tailnet com
+# Roda a cada push na main, ou manualmente. A main só recebe merge de PR com os checks obrigatórios
+# verdes (proteção da branch); o trabalho do dia a dia entra na develop, que não tem deploy.
+# Calcula no runner só os vetores dos Trechos novos ou alterados (cache incremental, como o job de avaliação do CI), entra na tailnet com
 # um nó efêmero e atualiza a VPS: código, cache de vetores e docker compose. O .env da VPS não é tocado.
 name: Deploy
 
+# push, e não workflow_run do CI: o workflow_run roda com a ref da branch padrão (develop), e o
+# ambiente producao só aceita a main.
 on:
-  workflow_run:
-    workflows: [CI]
-    types: [completed]
+  push:
     branches: [main]
   workflow_dispatch:
 
@@ -29,17 +30,13 @@ env:
 jobs:
   deploy:
     name: Deploy na VPS
-    if: >-
-      github.event_name == 'workflow_dispatch' ||
-      (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push')
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     environment: producao
     # Sem cache de vetores das duas áreas, a primeira execução calcula o corpus inteiro em CPU.
     timeout-minutes: 240
     steps:
       - uses: actions/checkout@v4
-        with:
-          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
       - uses: astral-sh/setup-uv@v6
         with:
           version: ${{ env.UV_VERSION }}
