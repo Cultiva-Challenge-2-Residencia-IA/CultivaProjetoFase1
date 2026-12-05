@@ -49,7 +49,7 @@ MAX_CARACTERES_RESPOSTA = 200
 
 APRESENTACOES = {
     "geral": (
-        "Olá! Eu sou o assistente do CULTIVA. Respondo dúvidas sobre Nutrição e Saúde Física com base "
+        "Olá! Eu sou o assistente do CULTIVA. Respondo dúvidas sobre Nutrição, Saúde Física e Estudos com base "
         "em fontes verificadas, como o Guia Alimentar para a População Brasileira e as diretrizes da OMS. "
         "Sobre o que você quer saber?"
     ),
@@ -62,11 +62,16 @@ APRESENTACOES = {
         "com base em fontes verificadas, como as diretrizes da OMS e o Guia de Atividade Física. Sobre o que "
         "você quer saber?"
     ),
+    "estudos": (
+        "Olá! Este é o chat de Estudos do CULTIVA. Respondo dúvidas sobre estratégias de aprendizagem e "
+        "organização de estudos com base em fontes verificadas. Sobre o que você quer saber?"
+    ),
 }
 CONVITES = {
-    "geral": "Quer tirar alguma dúvida sobre alimentação ou atividade física?",
+    "geral": "Quer tirar alguma dúvida sobre alimentação, atividade física ou estudos?",
     "nutricao": "Quer tirar alguma dúvida sobre alimentação?",
     "saude_fisica": "Quer tirar alguma dúvida sobre atividade física?",
+    "estudos": "Quer tirar alguma dúvida sobre seus estudos?",
 }
 RESPOSTAS_FIXAS = {
     "saudacao": "Oi!",

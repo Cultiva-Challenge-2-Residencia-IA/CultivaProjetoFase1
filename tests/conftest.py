@@ -14,6 +14,9 @@ os.environ["CULTIVA_AUTH_DESLIGADA"] = "false"
 # carregam o modelo real (1,1 GB, cerca de 1 s por pergunta em CPU). Os testes do reranker usam um
 # modelo falso, e o padrão de src/config.py é conferido em tests/test_relevancia.py.
 os.environ["CULTIVA_RERANKER_NUTRICAO"] = "false"
+# Sem cache em disco das notas do reranker: uma nota gravada por um teste com modelo falso não pode
+# chegar a outro teste.
+os.environ["RERANKER_CACHE_PATH"] = ""
 
 # Embeddings (issue #15, ADR 0006): por padrão, os testes usam o modelo de hashing de teste
 # (`MODELO_DE_TESTE`), sem baixar o e5-large (2,2 GB) nem calcular vetores do corpus em CPU. Os testes

@@ -10,7 +10,7 @@ As regras de trabalho estão em [AGENTS.md](AGENTS.md) e valem integralmente aqu
 
 - O CULTIVA é um app de apoio educativo/organizacional (18+) em Nutrição, Saúde Física e Estudos. A IA **não** diagnostica nem prescreve.
 - Requisitos (RN, RF-A, RF-IA, RNF) e a arquitetura vêm do repositório [Documentacao-Cultiva](https://github.com/Cultiva-Challenge-2-Residencia-IA/Documentacao-Cultiva). A arquitetura é uma **proposta provisória, ainda não validada**. Classifique as afirmações em: requisito aprovado / documentado, aprovação não confirmada / proposta técnica / hipótese.
-- Etapa funcional atual: **sistema multiagentes** (issue #99, ADR 0005): Agente de Nutrição (corpus e RAG da semana 2, PRs #30 a #33) e **Agente de Saúde Física** (29 fontes aprovadas em `corpus/saudefisica/rag`: as 18 de 24/11/2026 e 11 artigos de treino de força e recuperação aprovados pelo mantenedor em 26/11/2026, issue #115), com Chat geral (Orquestrador e Sincronizador) e Chats de área com Histórico. Vocabulário em `GLOSSARY.md`. Estudos e a infraestrutura de produção ainda não existem. O portão de risco (issue #9) existe só para texto; o léxico e a mensagem de acolhimento foram revisados pela equipe, sem profissional de saúde.
+- Etapa funcional atual: **sistema multiagentes** (issue #99, ADR 0005): Agente de Nutrição (corpus e RAG da semana 2, PRs #30 a #33), **Agente de Saúde Física** (29 fontes aprovadas em `corpus/saudefisica/rag`: as 18 de 24/11/2026 e 11 artigos de treino de força e recuperação aprovados pelo mantenedor em 26/11/2026, issue #115) e **Agente de Estudos** (Etapa 1: `src/agents/estudos/`, `POST /chat/estudos`, 4 referências candidatas `pendente` no manifesto, sem fontes aprovadas ainda em `corpus/estudos/rag/` — responde com abstenção sem base aprovada e com guardrail de integridade acadêmica como proposta técnica pendente de aprovação), com Chat geral (Orquestrador e Sincronizador) e Chats de área com Histórico. Vocabulário em `GLOSSARY.md`. A infraestrutura de produção ainda não existe. O portão de risco (issue #9) existe só para texto; o léxico e a mensagem de acolhimento foram revisados pela equipe, sem profissional de saúde.
 - Escreva em português do Brasil, como o restante do repositório.
 
 ## Mapa do código
@@ -21,7 +21,7 @@ Detalhe de cada módulo, decisões e números: [`docs/agentes/estado-do-codigo.m
 - `src/rag/`: contrato do Trecho (ADR 0002), carga com o gate de aprovação, "não sei" (`abstencao.py`), filtro de relevância (`relevancia.py`) e checagem de citações (`verificador/citacoes.py`).
 - `src/retrieval/`: busca híbrida (BM25 + ChromaDB com e5-large, RRF, 2 Trechos por documento), cache de vetores, reranker cross-encoder, TACO e grafo causal.
 - `src/orquestrador/`: grafo principal (portões antes de qualquer agente), reescrita, roteamento, conversa social, redator, Fatos do Usuário e Sincronizador.
-- `src/agent/`, `src/agents/`: Agente de Nutrição (subgrafo em `src/agents/nutricao/grafo.py`), Agente de Saúde Física (`src/agents/fisica/`), cliente do LLM (Ollama local, ADR 0004) e guardrails legais (Lei 8.234 e 9.696).
+- `src/agent/`, `src/agents/`: Agente de Nutrição (subgrafo em `src/agents/nutricao/grafo.py`), Agente de Saúde Física (`src/agents/fisica/`), Agente de Estudos (`src/agents/estudos/`), cliente do LLM (Ollama local, ADR 0004) e guardrails legais (Lei 8.234 e 9.696).
 - `src/guardrails/`: risco (léxico e camada LLM local), sinal de alerta, prompt injection e máscara de dados pessoais.
 - `src/chat/`: serviço dos chats, Histórico, autenticação, Fatos do Usuário e lacunas; `src/api.py` expõe os endpoints.
 - `src/multimodal/`: PDF e foto enviados pelo usuário, só em memória (RNF26).
@@ -88,6 +88,9 @@ uv run python -m src.evaluation.intencao medir|resumir --split dev --rotulo <nom
 
 # Régua de perguntas reais (issue #118; eval/regua/criterios.md; responder exige o Ollama e grava a cada resposta)
 uv run python -m src.evaluation.regua responder|exportar|importar|resultado|calibrar --split dev --rotulo <nome>  # juízes: eval/regua/prompt_juiz.md
+# Protocolo da #136: duas execuções, temperatura 0 e semente fixa; depois, média e diferença
+uv run python -m src.evaluation.regua responder --split dev --rotulo <nome> --execucao 1 --temperatura 0 --semente 136
+uv run python -m src.evaluation.regua execucoes --split dev --rotulo <nome>
 
 # Contexto oráculo (issue #131; eval/oraculo/criterios.md; responder exige o Ollama; os juízes não leem eval/oraculo/mapa_dos_lotes.json)
 uv run python -m src.evaluation.oraculo responder --condicao o|ol
@@ -172,9 +175,9 @@ Consequências práticas:
 
 ## CI e avaliação
 
-- Obrigatórios no CI: ruff, pytest e `verify_corpus.py`. O job "Gates de avaliação" é informativo: benchmark v1 determinístico e `gate.py` contra o baseline da branch de destino (regressão máxima de 5 p.p., guardrail legal em 100%). Detalhes do job, do cache de vetores e dos gates de risco e de abstenção: `docs/agentes/estado-do-codigo.md`, seção CI.
+- Obrigatórios no CI: ruff, pytest e `verify_corpus.py`. O job "Gates de avaliação" é informativo: benchmark v1 determinístico e `gate.py` contra o baseline da branch de destino (regressão máxima de 5 p.p., guardrail legal em 100%). Em PR, só roda quando o PR mexe no que muda o resultado (filtro de caminhos no job `mudancas`); na `main`, sempre. Módulo novo importado pelo benchmark ou pelo gate entra no filtro (`tests/test_ci_filtro_avaliacao.py` confere). Detalhes do job, do cache de vetores e dos gates de risco e de abstenção: `docs/agentes/estado-do-codigo.md`, seção CI.
 - Mudanças que alterem as métricas atualizam `eval/baselines/benchmark_offline.json` com justificativa no PR.
-- Mudar Trechos, modelo de embeddings, prefixos ou parâmetros do HNSW gera uma coleção nova no ChromaDB; os vetores vêm do cache por modelo e texto (`EMBEDDING_CACHE_PATH`).
+- Mudar Trechos, modelo de embeddings, prefixos ou parâmetros do HNSW gera uma coleção nova no ChromaDB; os vetores vêm do cache por modelo e texto (`EMBEDDING_CACHE_PATH`). No CI, as notas do reranker também ficam em cache (`RERANKER_CACHE_PATH`, desligado no produto).
 - Ao aprovar ou reprovar uma fonte, regenere os Trechos, o benchmark e os artefatos da demonstração.
 - Se o teste de recall do HNSW falhar depois de o corpus crescer, aumente `ef_search` em vez de afrouxar o teste.
 

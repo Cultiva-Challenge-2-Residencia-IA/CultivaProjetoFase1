@@ -26,7 +26,7 @@ import yaml
 ROOT = Path(__file__).resolve().parents[2]
 OUTPUT_DIR = ROOT / "corpus/nutricao/rag"
 # Pastas de Trechos de todas as áreas; o registro de geração é um só, para todas.
-RAG_DIRS = (OUTPUT_DIR, ROOT / "corpus/saudefisica/rag")
+RAG_DIRS = (OUTPUT_DIR, ROOT / "corpus/saudefisica/rag", ROOT / "corpus/estudos/rag")
 GENERATION_PATH = OUTPUT_DIR / "geracao.json"
 SCRIPT_PATH = Path(__file__).resolve()
 CONFIG_PATH = ROOT / "corpus/scripts/config/rag.yaml"

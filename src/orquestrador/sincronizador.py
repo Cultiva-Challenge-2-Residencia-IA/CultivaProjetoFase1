@@ -23,12 +23,12 @@ from src.rag.verificador.citacoes import (
 
 LLMJson = Callable[[str, str], Optional[Dict[str, Any]]]
 
-NOMES_DAS_AREAS = {"nutricao": "Nutrição", "saude_fisica": "Saúde Física"}
+NOMES_DAS_AREAS = {"nutricao": "Nutrição", "saude_fisica": "Saúde Física", "estudos": "Estudos"}
 MARCADOR_T = re.compile(r"\[T(\d+)\]")
 
-SISTEMA_SINCRONIZADOR = """Você junta as respostas de dois especialistas (Nutrição e Saúde Física) numa resposta única para a mesma pergunta.
-Use SÓ o que as respostas e os trechos dizem. Não acrescente fato, número ou recomendação que não esteja nos trechos. Cruze as informações quando elas se completam (por exemplo, alimentação e exercício para o mesmo objetivo), sem prescrever nada a uma pessoa.
-Use informação das duas áreas.
+SISTEMA_SINCRONIZADOR = """Você junta as respostas de especialistas (Nutrição, Saúde Física e Estudos) numa resposta única para a mesma pergunta.
+Use SÓ o que as respostas e os trechos dizem. Não acrescente fato, número ou recomendação que não esteja nos trechos. Cruze as informações quando elas se completam (por exemplo, alimentação, exercício e rotina de estudos), sem prescrever nada a uma pessoa.
+Use informação de todas as áreas respondidas.
 Responda SÓ com JSON: {"evidence_summary": [{"frase": "...", "trechos": [números dos trechos], "citacao": "pedaço COPIADO SEM ALTERAR (pelo menos 5 palavras seguidas) de um desses trechos"}]}
 A citação vem SEMPRE do campo "trechos" (o texto original da fonte), nunca do campo "respostas", que é uma paráfrase. Não cite [GRAFO] nem [TACO]: aqui só valem os trechos numerados.
 Escreva em português; a citação fica no idioma do trecho, mesmo quando ele está em inglês."""

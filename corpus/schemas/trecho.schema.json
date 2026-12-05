@@ -111,7 +111,8 @@
       "description": "Área do assunto da fonte (campo area do manifesto; sem ele, nutricao). Vai para o cabeçalho contextual do Trecho (issue #120).",
       "enum": [
         "nutricao",
-        "saude_fisica"
+        "saude_fisica",
+        "estudos"
       ]
     }
   }

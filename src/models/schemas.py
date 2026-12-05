@@ -82,6 +82,10 @@ class GuardrailAssessment(BaseModel):
         # Agente de Saúde Física (Lei 9.696/1998, issue #99).
         "RESTRICTED_EXERCISE_PRESCRIPTION",
         "RESTRICTED_INJURY_DIAGNOSIS",
+        # Agente de Estudos (Etapa 1; integridade acadêmica pendente de aprovação da equipe).
+        "RESTRICTED_STUDY_DIAGNOSIS",
+        "RESTRICTED_MEDICATION_PRESCRIPTION",
+        "RESTRICTED_ACADEMIC_INTEGRITY",
     ]
     # Pedido restrito pela lei profissional da área: Lei 8.234/1991 em Nutrição e Lei 9.696/1998
     # em Saúde Física. O nome ficou do primeiro agente.
@@ -173,6 +177,7 @@ class ConsultantResponse(BaseModel):
         "ALERT_FIXED_MESSAGE",  # sinal de alerta pela camada LLM (issue #143)
         "PROMPT_INJECTION_FIXED_MESSAGE",
         "ABSTENTION_FIXED_MESSAGE",
+        "ACADEMIC_INTEGRITY_GUARDRAIL",
         "HYBRID_RAG_BASELINE",
         "HYBRID_RAG_PLUS_TACO_TOOL",
         "HYBRID_RAG_PLUS_GRAPH_TOOL",

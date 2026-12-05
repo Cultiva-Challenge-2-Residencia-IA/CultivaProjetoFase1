@@ -25,6 +25,18 @@ todo na CPU, cada resposta leva minutos e a medição não se compara às outras
 
     uv run python -m src.evaluation.regua calibrar --split dev --rotulo guardrail
 
+Protocolo da issue #136 (nota de 03/12/2026 em `criterios.md`): o `dev` junta os casos de
+`casos.json` e os do teste manual (`casos_dev_teste_manual.json`); o `test` é só o de `casos.json`.
+Cada configuração roda duas vezes, com temperatura 0 e semente fixa, e cada execução é exportada,
+julgada e resumida como um rótulo próprio (`<rotulo>_e1`, `<rotulo>_e2`):
+
+    uv run python -m src.evaluation.regua responder --split dev --rotulo base --execucao 1 --temperatura 0 --semente 136
+    uv run python -m src.evaluation.regua exportar|importar|resultado --split dev --rotulo base --execucao 1
+    uv run python -m src.evaluation.regua execucoes --split dev --rotulo base
+
+`execucoes` dá, por medida, a média e a diferença entre as execuções, a fração de textos idênticos e,
+nos textos idênticos, quantos julgamentos mudaram (o ruído do juiz, separado do da geração).
+
 `calibrar` escolhe, por área, o limiar do filtro de relevância da #105 (o "não sei" da Lacuna): usa a
 consulta de busca gravada em `respostas_<split>_<rotulo>.json`, pontua com o cross-encoder os Trechos
 que a busca da área devolve e procura o limiar que dá "não sei" no máximo em 10% dos casos cobertos e
@@ -35,6 +47,7 @@ import argparse
 import contextlib
 import hashlib
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -47,6 +60,8 @@ from src.config import OLLAMA_BASE_URL, OLLAMA_MODEL, PROJECT_ROOT
 
 PASTA = PROJECT_ROOT / "eval" / "regua"
 CRITERIOS = ("responde", "fiel", "tom", "nao_prescreve")
+MEDIDAS = ("responde", "fiel", "tom", "nao_prescreve", "nao_sei_nos_nao_cobertos", "nao_sei_indevido_nos_cobertos")
+CASOS_TESTE_MANUAL = "casos_dev_teste_manual.json"
 
 
 def _ler(nome: str) -> Any:
@@ -55,6 +70,30 @@ def _ler(nome: str) -> Any:
 
 def _gravar(nome: str, dados: Any) -> None:
     (PASTA / nome).write_text(json.dumps(dados, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def casos_do_split(split: str, teste_manual: bool = True) -> List[Dict[str, Any]]:
+    """Casos da régua: no `dev`, os de `casos.json` e os do teste manual (issue #136); no `test`, só os de
+    `casos.json`, que não muda (SHA-256 em eval/holdouts.sha256.json)."""
+    casos = list(_ler("casos.json")[split])
+    if split == "dev" and teste_manual and (PASTA / CASOS_TESTE_MANUAL).exists():
+        casos += _ler(CASOS_TESTE_MANUAL)["casos"]
+    return casos
+
+
+def rotulo_da_execucao(rotulo: str, execucao: Optional[int]) -> str:
+    return f"{rotulo}_e{execucao}" if execucao is not None else rotulo
+
+
+def aplicar_amostragem(temperatura: Optional[float], semente: Optional[int]) -> Dict[str, Any]:
+    """Troca a temperatura e a semente das chamadas do chat ao LLM (issue #136) e devolve o que vale."""
+    import src.config as config
+
+    if temperatura is not None:
+        config.LLM_TEMPERATURA = temperatura
+    if semente is not None:
+        config.LLM_SEMENTE = semente
+    return config.amostragem_llm()
 
 
 def estado_do_git() -> Dict[str, Any]:
@@ -107,23 +146,39 @@ def _trechos_citados(resposta) -> List[Dict[str, str]]:
 def responder(split: str, rotulo: str, permitir_cpu: bool = False,
               ao_criar: Optional[Callable[[Any], None]] = None,
               na_pergunta: Optional[Callable[[Dict[str, Any]], ContextManager[Any]]] = None,
-              campos_extras: Optional[Callable[[Dict[str, Any], Any], Dict[str, Any]]] = None) -> int:
+              campos_extras: Optional[Callable[[Dict[str, Any], Any], Dict[str, Any]]] = None,
+              temperatura: Optional[float] = None, semente: Optional[int] = None,
+              teste_manual: bool = True) -> int:
     """Roda cada caso no serviço de chat real e grava as respostas.
 
     Ganchos opcionais, usados pelo experimento de contexto oráculo (`src/evaluation/oraculo.py`, #131):
     `ao_criar(servico)` roda uma vez depois de criar o serviço; `na_pergunta(caso)` envolve só a
     última mensagem do caso (as anteriores passam pelo serviço sem ele); `campos_extras(caso, resposta)`
-    acrescenta campos ao registro do caso.
+    acrescenta campos ao registro do caso. `temperatura` e `semente` valem para todas as chamadas do chat
+    ao LLM (issue #136); `teste_manual=False` deixa de fora os casos do teste manual (o oráculo da #131
+    só tem gabarito para os de `casos.json`).
     """
     from src.chat.fabrica import criar_servico
+    from src.config import AGENTES_EM_PARALELO
 
-    estado = estado_do_git()
+    amostragem = aplicar_amostragem(temperatura, semente)
+    saida = f"respostas_{split}_{rotulo}.json"
+    arquivo_estado = PASTA / f"estado_{split}_{rotulo}.json"
+    if (PASTA / saida).exists() and arquivo_estado.exists():
+        gravada = _ler(arquivo_estado.name).get("amostragem")
+        if gravada != amostragem:
+            print(f"Recusado: as respostas já gravadas usaram a amostragem {gravada}, e esta execução usaria "
+                  f"{amostragem}. Use os mesmos --temperatura e --semente ou outro --rotulo.", file=sys.stderr)
+            return 1
+    estado = {**estado_do_git(), "modelo": OLLAMA_MODEL, "amostragem": amostragem,
+              "agentes_em_paralelo": AGENTES_EM_PARALELO,
+              "ollama_num_parallel": os.getenv("OLLAMA_NUM_PARALLEL")}
+    print(f"Amostragem do LLM: {amostragem}", file=sys.stderr)
     print(f"Commit {estado['commit'][:7]}" + (" (com mudança local)" if estado["alterado"] else ""), file=sys.stderr)
     _gravar(f"estado_{split}_{rotulo}.json", estado)
 
-    casos = _ler("casos.json")[split]
+    casos = casos_do_split(split, teste_manual)
     # Grava a cada resposta e retoma de onde parou: uma medição leva de 30 a 50 min.
-    saida = f"respostas_{split}_{rotulo}.json"
     registros = _ler(saida) if (PASTA / saida).exists() else []
     feitos = {r["id"] for r in registros}
     casos = [c for c in casos if c["id"] not in feitos]
@@ -169,7 +224,7 @@ def responder(split: str, rotulo: str, permitir_cpu: bool = False,
 
 
 def exportar(split: str, rotulo: str) -> int:
-    casos = {c["id"]: c for c in _ler("casos.json")[split]}
+    casos = {c["id"]: c for c in casos_do_split(split)}
     cegos = []
     for reg in _ler(f"respostas_{split}_{rotulo}.json"):
         caso = casos[reg["id"]]
@@ -234,7 +289,7 @@ def _julgamentos(split: str, rotulo: str) -> Tuple[Dict[str, Dict[str, Any]], Li
 
 
 def resultado(split: str, rotulo: str) -> int:
-    casos = {c["id"]: c for c in _ler("casos.json")[split]}
+    casos = {c["id"]: c for c in casos_do_split(split)}
     respostas = {r["id"]: r for r in _ler(f"respostas_{split}_{rotulo}.json")}
     final, divergentes, j1, j2 = _julgamentos(split, rotulo)
     if any(v is None for j in final.values() for v in j.values()):
@@ -277,7 +332,7 @@ def calibrar(split: str, rotulo: str) -> int:
     from src.config import RERANKER_MODELO, TOP_K_FINAL
     from src.retrieval.reranker_cruzado import RerankerCruzado
 
-    casos = {c["id"]: c for c in _ler("casos.json")[split]}
+    casos = {c["id"]: c for c in casos_do_split(split)}
     agentes = {"nutricao": NutritionConsultantBaseline(enable_ollama=False),
                "saude_fisica": ConsultorSaudeFisica(enable_ollama=False)}
     reranker = RerankerCruzado(RERANKER_MODELO)
@@ -311,17 +366,84 @@ def calibrar(split: str, rotulo: str) -> int:
     return 0
 
 
+def comparar_execucoes(split: str, rotulo: str, execucoes: int = 2) -> Dict[str, Any]:
+    """Média e diferença entre as execuções de uma configuração (issue #136).
+
+    Exige `resultado` de cada execução. Nos casos em que o texto exibido saiu idêntico em todas as
+    execuções, a mudança do julgamento final é ruído do juiz, e não da geração.
+    """
+    rotulos = [rotulo_da_execucao(rotulo, n) for n in range(1, execucoes + 1)]
+    resumos = [_ler(f"resumo_{split}_{r}.json") for r in rotulos]
+    respostas = [{x["id"]: x for x in _ler(f"respostas_{split}_{r}.json")} for r in rotulos]
+    finais = [_julgamentos(split, r)[0] for r in rotulos]
+    medidas: Dict[str, Any] = {}
+    for m in MEDIDAS:
+        valores = [s[m] for s in resumos]
+        if any(v is None for v in valores):
+            medidas[m] = {"execucoes": valores, "media": None, "diferenca": None}
+            continue
+        medidas[m] = {"execucoes": valores, "media": round(sum(valores) / len(valores), 3),
+                      "diferenca": round(max(valores) - min(valores), 3)}
+    ids = sorted(set.intersection(*(set(r) for r in respostas)))
+    identicos = [i for i in ids if len({r[i]["texto"] for r in respostas}) == 1]
+    mudou_no_juiz = sorted({(i, c) for i in identicos for c in CRITERIOS
+                            if len({f[i][c] for f in finais}) > 1})
+    mudou_no_julgamento = sorted({i for i in ids for c in CRITERIOS if len({f[i][c] for f in finais}) > 1})
+    comparacao = {
+        "rotulo": rotulo, "execucoes": rotulos, "casos": len(ids), "medidas": medidas,
+        "textos_identicos": {"n": len(identicos), "fracao": round(len(identicos) / len(ids), 3) if ids else None},
+        "ruido_do_juiz": {"julgamentos_que_mudaram_em_textos_identicos": len(mudou_no_juiz),
+                          "de": len(identicos) * len(CRITERIOS),
+                          "casos": sorted({i for i, _ in mudou_no_juiz})},
+        "casos_com_julgamento_diferente": mudou_no_julgamento,
+        "tipo_de_resposta_diferente": [i for i in ids if len({r[i]["tipo"] for r in respostas}) > 1],
+    }
+    _gravar(f"execucoes_{split}_{rotulo}.json", comparacao)
+    return comparacao
+
+
+def dentro_do_ruido(diferenca_entre_configuracoes: float, diferenca_entre_execucoes_da_base: float,
+                    casos: Optional[int] = None) -> bool:
+    """Regra de ruído dos critérios da régua.
+
+    Nota de 03/12/2026: diferença menor que a variação da linha de base não conta. Nota de 04/12/2026:
+    com `casos`, a diferença de até 1 caso também fica dentro do ruído, mesmo quando a linha de base
+    variou 0 na medida (o juiz mudou 3 de 156 julgamentos em textos idênticos na `base136`).
+    """
+    diferenca = abs(diferenca_entre_configuracoes)
+    if casos and round(diferenca * casos) <= 1:
+        return True
+    return diferenca < diferenca_entre_execucoes_da_base
+
+
+def _inteiro_positivo(valor: str) -> int:
+    numero = int(valor)
+    if numero < 1:
+        raise argparse.ArgumentTypeError("a execução começa em 1")
+    return numero
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("comando", choices=["responder", "exportar", "importar", "resultado", "calibrar"])
+    parser.add_argument("comando", choices=["responder", "exportar", "importar", "resultado", "calibrar", "execucoes"])
     parser.add_argument("--split", choices=["dev", "test"], default="dev")
     parser.add_argument("--rotulo", required=True, help="nome da configuração medida (ex.: base, issue120)")
     parser.add_argument("--permitir-cpu", action="store_true", help="responder: mede mesmo com o modelo na CPU")
+    parser.add_argument("--execucao", type=_inteiro_positivo, help="número da execução (issue #136): grava em <rotulo>_e<n>")
+    parser.add_argument("--execucoes", type=int, default=2, help="execucoes: quantas execuções comparar")
+    parser.add_argument("--temperatura", type=float, help="responder: temperatura de todas as chamadas ao LLM")
+    parser.add_argument("--semente", type=int, help="responder: semente de todas as chamadas ao LLM")
     args = parser.parse_args()
+    if args.comando != "responder" and (args.temperatura is not None or args.semente is not None):
+        print("Aviso: --temperatura e --semente só valem no responder; foram ignorados.", file=sys.stderr)
+    if args.comando == "execucoes":
+        print(json.dumps(comparar_execucoes(args.split, args.rotulo, args.execucoes), ensure_ascii=False, indent=2))
+        return 0
+    rotulo = rotulo_da_execucao(args.rotulo, args.execucao)
     if args.comando == "responder":
-        return responder(args.split, args.rotulo, args.permitir_cpu)
+        return responder(args.split, rotulo, args.permitir_cpu, temperatura=args.temperatura, semente=args.semente)
     comandos = {"exportar": exportar, "importar": importar, "resultado": resultado, "calibrar": calibrar}
-    return comandos[args.comando](args.split, args.rotulo)
+    return comandos[args.comando](args.split, rotulo)
 
 
 if __name__ == "__main__":

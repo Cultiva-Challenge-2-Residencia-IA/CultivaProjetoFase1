@@ -34,7 +34,8 @@ from src.chat.fatos import FatosSQLite
 from src.chat.lacunas import LacunasSQLite
 from src.config import (AGENTES_EM_PARALELO, FATOS_PRAZO_DIAS, HYDE_NA_BUSCA, HYDE_NA_BUSCA_SAUDE_FISICA,
                         INTENCAO_LLM, JANELA_HISTORICO, MEMORIA_PADRAO, ORCAMENTO_HISTORICO_TOKENS, REDACAO_LLM, REGISTRO_LACUNAS,
-                        SUBPERGUNTA_NA_BUSCA_NUTRICAO, SUBPERGUNTA_NA_BUSCA_SAUDE_FISICA, TOP_K_FINAL)
+                        SUBPERGUNTA_NA_BUSCA_ESTUDOS, SUBPERGUNTA_NA_BUSCA_NUTRICAO,
+                        SUBPERGUNTA_NA_BUSCA_SAUDE_FISICA, TOP_K_FINAL)
 from src.guardrails.injection import MENSAGEM_INJECAO, has_prompt_injection
 from src.guardrails.pii import mascarar_dados_pessoais
 from src.guardrails.portoes import avaliar_portoes_de_saude
@@ -46,7 +47,7 @@ from src.orquestrador.fatos import (CATEGORIA_CONDICAO_SAUDE, FatoDoUsuario, can
 from src.orquestrador.redator import encaminhamento, esclarecimento_valido, redigir
 from src.orquestrador.reescrita import (INTENCOES_DE_CONTEUDO, MARCA_MENSAGEM_FIXA, LLMJson, Mensagem, Subpergunta,
                                            reescrever)
-from src.orquestrador.roteamento import AREA_NUTRICAO, AREA_SAUDE_FISICA, AREAS, rotear_por_regras
+from src.orquestrador.roteamento import AREA_ESTUDOS, AREA_NUTRICAO, AREA_SAUDE_FISICA, AREAS, rotear_por_regras
 from src.orquestrador.sincronizador import MARCADOR_T, NOMES_DAS_AREAS, RespostaDeArea, sincronizar
 from src.rag.abstencao import MENSAGEM_NAO_SEI
 from src.rag.verificador.citacoes import FRASE_SEM_BASE, MARCADOR, dividir_frases
@@ -59,7 +60,7 @@ CHAT_GERAL = "geral"
 CHATS = (CHAT_GERAL,) + AREAS
 
 MENSAGEM_FORA_DAS_AREAS = (
-    "Não consigo ajudar com essa pergunta. O CULTIVA responde sobre Nutrição e Saúde Física, "
+    "Não consigo ajudar com essa pergunta. O CULTIVA responde sobre Nutrição, Saúde Física e Estudos, "
     "sempre com base em fontes verificadas."
 )
 # Pedido individual com condição de saúde (issue #129): o encaminhamento entra por código.
@@ -71,8 +72,8 @@ ENCAMINHAMENTO_CONDICAO = (
 ESCLARECIMENTO_PADRAO = "Pode me contar um pouco mais sobre o que você quer saber?"
 # Pedido vago pela segunda vez no Chat geral, ainda sem área: pede a área em vez de recusar.
 ESCLARECIMENTO_DA_AREA = (
-    "Ainda não entendi se a sua dúvida é sobre alimentação ou sobre atividade física. Pode me dizer qual "
-    "das duas, ou mandar a pergunta com mais detalhes?"
+    "Ainda não entendi se a sua dúvida é sobre alimentação, atividade física ou estudos. Pode me dizer "
+    "qual dessas áreas, ou mandar a pergunta com mais detalhes?"
 )
 # Reserva por código do encaminhamento (issue #129): condição de saúde citada em primeira pessoa, mesmo
 # que o rótulo do LLM não seja `pedido_individual_com_condicao`. Léxico curto, só para o encaminhamento.
@@ -94,10 +95,15 @@ MENSAGEM_ESTUDOS = (
 )
 
 
-def mensagem_outra_area(area: str) -> str:
-    nome = NOMES_DAS_AREAS[area]
-    return (f"Essa parte da pergunta é da área de {nome}. Pergunte no chat de {nome} ou no chat geral, "
-            "que reúne as duas áreas.")
+def mensagem_outra_area(area: str, *extras: str) -> str:
+    outras = [area, *extras]
+    if len(outras) == 1:
+        nome = NOMES_DAS_AREAS[outras[0]]
+        return (f"Essa parte da pergunta é da área de {nome}. Pergunte no chat de {nome} ou no chat geral, "
+                "que reúne as áreas.")
+    nomes = ", ".join(NOMES_DAS_AREAS[a] for a in outras[:-1]) + f" e {NOMES_DAS_AREAS[outras[-1]]}"
+    return (f"Essa parte da pergunta é das áreas de {nomes}. Pergunte na aba correspondente ou no chat geral, "
+            "que reúne as áreas.")
 
 
 class AgenteDeArea(Protocol):
@@ -368,7 +374,10 @@ class ServicoDeChat:
         self.hyde_na_busca_saude_fisica = hyde_na_busca_saude_fisica
         # Subpergunta da reescrita como consulta extra, por área (issue #138; CULTIVA_SUBPERGUNTA_NA_BUSCA_*).
         self.subpergunta_na_busca = dict(subpergunta_na_busca) if subpergunta_na_busca is not None else {
-            AREA_NUTRICAO: SUBPERGUNTA_NA_BUSCA_NUTRICAO, AREA_SAUDE_FISICA: SUBPERGUNTA_NA_BUSCA_SAUDE_FISICA}
+            AREA_NUTRICAO: SUBPERGUNTA_NA_BUSCA_NUTRICAO,
+            AREA_SAUDE_FISICA: SUBPERGUNTA_NA_BUSCA_SAUDE_FISICA,
+            AREA_ESTUDOS: SUBPERGUNTA_NA_BUSCA_ESTUDOS,
+        }
         self.risco_llm = risco_llm
         self.janela = janela
         self.orcamento_historico = orcamento_historico
@@ -564,8 +573,8 @@ class ServicoDeChat:
             if reescrita.intencao not in INTENCOES_DE_CONTEUDO:
                 return reescrita, regras, []
             areas = set(por_area) or set(regras.areas)
-            if len(regras.areas) == len(AREAS):
-                areas = set(AREAS)
+            if len(regras.areas) >= 2:
+                areas |= set(regras.areas)
             subperguntas = [por_area.get(a) or Subpergunta(a, reescrita.pergunta_completa) for a in AREAS if a in areas]
             return reescrita, regras, subperguntas
         if regras.areas:
@@ -590,7 +599,7 @@ class ServicoDeChat:
         if not areas_pelas_regras:
             return False
         if intencao == "fora_do_tema":
-            return len(areas_pelas_regras) == len(AREAS)
+            return len(areas_pelas_regras) >= 2
         if intencao in ("social", "sobre_o_assistente"):
             return bool(_PERGUNTA.search(mensagem))
         return False
@@ -667,9 +676,10 @@ class ServicoDeChat:
                                   texto_com_marcadores=esclarecimento, reescrita=reescrita.origem,
                                   intencao=intencao)
 
+        subperguntas = [s for s in subperguntas if s.area in self.agentes]
         if not subperguntas:
             sem_llm = reescrita.origem == "regras"
-            if regras.estudos:
+            if regras.estudos and AREA_ESTUDOS not in self.agentes:
                 return self._fixa(chat, usuario_id, conversa_id, "fora_das_areas", mensagem, MENSAGEM_ESTUDOS, intencao)
             # Chat de área: pergunta de conteúdo sem área vai ao agente do próprio chat, como sem a intenção.
             if (chat == CHAT_GERAL and not sem_llm) or (intencao is not None and intencao not in INTENCOES_DE_CONTEUDO):
@@ -685,10 +695,10 @@ class ServicoDeChat:
             proprias = [s for s in subperguntas if s.area == chat]
             outras = [s.area for s in subperguntas if s.area != chat]
             if not proprias:
-                texto = mensagem_outra_area(outras[0])
+                texto = mensagem_outra_area(*outras)
                 return self._fixa(chat, usuario_id, conversa_id, "outra_area", mensagem, texto, intencao)
             if outras:
-                redirecionamento = mensagem_outra_area(outras[0])
+                redirecionamento = mensagem_outra_area(*outras)
             subperguntas = proprias
 
         def responder_area(sub: Subpergunta):
