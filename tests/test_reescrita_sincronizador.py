@@ -57,11 +57,11 @@ def test_saida_invalida_do_llm_cai_nas_regras():
 def test_area_fora_das_permitidas_e_descartada():
     def llm(_s, _u):
         return {"pergunta_completa": "x", "subperguntas": [
-            {"area": "estudos", "pergunta": "Como estudar?", "trecho_hipotetico": ""},
+            {"area": "financas", "pergunta": "Como investir?", "trecho_hipotetico": ""},
             {"area": "nutricao", "pergunta": "O que comer?", "trecho_hipotetico": "Coma frutas."},
         ]}
 
-    reescrita = reescrever("Como estudar e o que comer?", historico=[], llm=llm)
+    reescrita = reescrever("Como investir e o que comer?", historico=[], llm=llm)
     assert [s.area for s in reescrita.subperguntas] == [AREA_NUTRICAO]
 
 

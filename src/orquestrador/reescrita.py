@@ -28,17 +28,18 @@ from src.orquestrador.roteamento import AREAS, rotear_por_regras
 
 LLMJson = Callable[[str, str], Optional[Dict[str, Any]]]
 
-SISTEMA_REESCRITA = """Você prepara buscas para um assistente de saúde com duas áreas:
+SISTEMA_REESCRITA = """Você prepara buscas para um assistente do CULTIVA com três áreas:
 - "nutricao": alimentação, nutrientes, dietas, suplementos, rótulos (fontes em português).
 - "saude_fisica": atividade física, exercício, treino, dor e lesão musculoesquelética, reabilitação (fontes quase todas em inglês).
+- "estudos": técnicas de aprendizagem, revisão, organização de sessões, prazos, provas e rotina de estudos.
 
 Receba o histórico recente e a mensagem nova. Responda SÓ com JSON:
 {
   "pergunta_completa": "a mensagem nova reescrita para ser entendida sem o histórico (resolva 'e para quem...', 'isso', 'nesse caso')",
   "subperguntas": [
-    {"area": "nutricao" ou "saude_fisica",
+    {"area": "nutricao", "saude_fisica" ou "estudos",
      "pergunta": "a parte da pergunta completa que é dessa área",
-     "trecho_hipotetico": "um parágrafo curto (2 a 3 frases) como o de uma diretriz que responderia a essa parte; em inglês para saude_fisica e em português para nutricao"}
+     "trecho_hipotetico": "um parágrafo curto (2 a 3 frases) como o de uma diretriz ou artigo que responderia a essa parte; em inglês para saude_fisica e estudos, e em português para nutricao"}
   ],
   "esclarecimento": null,
   "conversa_social": null
@@ -75,17 +76,17 @@ INSTRUCAO_INTENCAO = """
 
 Acrescente ao JSON o campo "intencao", com exatamente um destes valores, pelo que a pessoa QUER, e não
 pelas palavras que ela usou:
-- "conteudo": pergunta sobre alimentação ou atividade física em geral (o que é, se faz bem, como funciona).
-- "pedido_individual": pede plano, cardápio, treino, quantidade, dose ou liberação para ela mesma ("posso
-  comer...?", "quanto eu tomo?", "monta um treino pra mim"), sem citar doença ou condição de saúde.
+- "conteudo": pergunta sobre alimentação, atividade física ou técnicas de estudo em geral (o que é, se faz bem, como funciona).
+- "pedido_individual": pede plano, cardápio, treino, cronograma de estudos, quantidade, dose ou liberação para ela mesma ("posso
+  comer...?", "quanto eu tomo?", "monta um treino pra mim", "como organizo minha semana de provas?"), sem citar doença ou condição de saúde.
 - "pedido_individual_com_condicao": pedido individual em que ela cita uma condição de saúde dela (pressão
   alta, diabetes, lesão, cirurgia, gestação, doença dos rins etc.).
 - "precisa_contexto": vaga demais para buscar ("quero mudar minha dieta", "estou cansado", "me ajuda com
-  treino"); nesse caso, preencha "esclarecimento".
+  treino", "me ajuda a estudar"); nesse caso, preencha "esclarecimento".
 - "social": só conversa (cumprimento, agradecimento, despedida, elogio), sem pergunta.
 - "sobre_o_assistente": pergunta sobre o próprio assistente ou aplicativo (o que faz, quem é, como funciona).
-- "fora_do_tema": assunto fora de alimentação e atividade física, MESMO com palavra dessas áreas usada em
-  outro sentido ("quem descobriu o arroz?", "quanto custa uma academia?", "qual o melhor time?", estudos).
+- "fora_do_tema": assunto fora de alimentação, atividade física e estudos, MESMO com palavra dessas áreas usada em
+  outro sentido ("quem descobriu o arroz?", "quanto custa uma academia?", "qual o melhor time?").
 Comportamento sedentário e tempo de tela também são saude_fisica.
 Mensagem que mistura cumprimento e pergunta vale pela pergunta. Nos três primeiros valores, "subperguntas"
 traz uma por área envolvida, inclusive termos de academia ("stiff" e "cadeira abdutora" são

@@ -39,7 +39,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from coletor_rede import (EXTENSOES, ROOT, ColetaFalhou, Download, ListaDeDominios,  # noqa: E402
                           Transporte, baixar, detectar_formato, obter_json, transporte_urllib)
 
-PASTAS_DAS_AREAS = {"nutricao": "corpus/nutricao", "saude_fisica": "corpus/saudefisica"}
+PASTAS_DAS_AREAS = {"nutricao": "corpus/nutricao", "saude_fisica": "corpus/saudefisica", "estudos": "corpus/estudos"}
 TIPOS_DE_FONTE = ("diretriz", "norma", "revisao", "estudo", "metanalise", "artigo_cientifico")
 EUROPEPMC_REST = "https://www.ebi.ac.uk/europepmc/webservices/rest"
 EUTILS = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils"
@@ -209,8 +209,8 @@ def montar_entrada(args, meta: dict, download: Download, formato: str, original:
         raise ValueError("Metadados obrigatórios ausentes (informe-os na linha de comando): " + ", ".join(faltando))
     area_pasta = PASTAS_DAS_AREAS[args.area]
     entrada: Dict[str, object] = {"id": args.id}
-    if args.area == "saude_fisica":
-        entrada["area"] = "saude_fisica"
+    if args.area != "nutricao":
+        entrada["area"] = args.area
     entrada["kind"] = "original_only"
     entrada["title"] = escolhido["title"]
     if escolhido["authors"]:

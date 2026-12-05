@@ -1,6 +1,6 @@
 """Roteamento por regras e portão de sinal de alerta (issue #99)."""
 
-from src.orquestrador.roteamento import AREA_NUTRICAO, AREA_SAUDE_FISICA, rotear_por_regras
+from src.orquestrador.roteamento import AREA_ESTUDOS, AREA_NUTRICAO, AREA_SAUDE_FISICA, rotear_por_regras
 from src.guardrails.alerta import MENSAGEM_ALERTA, detectar_sinal_de_alerta
 
 
@@ -31,7 +31,7 @@ def test_pergunta_sem_termo_de_area_fica_indecisa():
 def test_pergunta_de_estudos_e_reconhecida():
     rota = rotear_por_regras("Como organizar meus estudos para a prova da faculdade?")
     assert rota.estudos
-    assert rota.areas == []
+    assert rota.areas == [AREA_ESTUDOS]
 
 
 def test_dor_no_peito_durante_exercicio_e_sinal_de_alerta():

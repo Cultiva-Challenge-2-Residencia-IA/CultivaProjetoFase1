@@ -169,7 +169,7 @@ def incorrect_answer_feedback(request: IncorrectAnswerFeedback) -> dict:
 @app.post("/chat/{chat}", response_model=RespostaDoChat)
 def chat_endpoint(chat: str, pedido: MensagemDoChat,
                   autenticado: Optional[str] = Depends(usuario_autenticado)) -> RespostaDoChat:
-    """Chat geral (`geral`) ou Chat de área (`nutricao`, `saude-fisica`), com Histórico da Conversa."""
+    """Chat geral (`geral`) ou Chat de área (`nutricao`, `saude-fisica`, `estudos`), com Histórico da Conversa."""
     usuario_id = _usuario_do_pedido(autenticado, pedido.usuario_id)
     chat = chat.replace("-", "_")
     if chat not in CHATS:
