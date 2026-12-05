@@ -89,9 +89,26 @@ Teste de fora:
 curl -s -o /dev/null -w '%{http_code}\n' -X POST https://<nome-da-vps>.<tailnet>.ts.net/chat/geral   # 401
 ```
 
+## Deploy automático (issue #163)
+
+O workflow `.github/workflows/deploy.yml` roda depois do CI verde num push na `main` (e manualmente, em Actions > Deploy > Run workflow):
+
+1. calcula no runner só os vetores dos Trechos novos ou alterados (`precalcular_vetores --todas`, com o cache salvo entre execuções; a primeira execução, sem cache das duas áreas, calcula o corpus inteiro em CPU e pode levar horas);
+2. entra na tailnet com um nó efêmero (`tag:ci`);
+3. envia o código (sem `.git`, `.venv` e o índice) para `~/cultiva` e o cache de vetores para `/srv/cultiva/vector_store`, sem tocar no `.env`;
+4. roda `docker compose up -d --build` e falha se a API não ficar `healthy` em 15 min.
+
+Configuração, uma vez só:
+
+- **Tailscale:** na política da tailnet, declare `tag:ci` em `tagOwners` e permita `tag:ci` só na porta 22 da VPS. Crie um OAuth client (Settings > OAuth clients) com escrita em *Auth Keys* e a tag `tag:ci`.
+- **Chave de deploy:** gere um par só para o deploy (`ssh-keygen -t ed25519 -f cultiva-deploy -N ""`) e acrescente a parte pública ao `~/.ssh/authorized_keys` do usuário da VPS.
+- **GitHub:** crie o ambiente `producao` (Settings > Environments), restrito à branch `main`, com:
+  - secrets `TS_OAUTH_CLIENT_ID`, `TS_OAUTH_SECRET`, `DEPLOY_SSH_KEY` (a parte privada) e `DEPLOY_KNOWN_HOSTS` (a saída de `ssh-keyscan -t ed25519 <nome-da-vps>` feita de dentro da tailnet);
+  - variáveis `DEPLOY_HOST` (o nome da VPS na tailnet) e `DEPLOY_USER`.
+
 ## Operação
 
-- **Atualizar:** traga o código novo para `~/cultiva` e rode `docker compose -f infra/docker-compose.yml up -d --build`. Se os Trechos mudaram, refaça o passo 2 antes.
+- **Atualizar:** automático pelo workflow acima. À mão: traga o código novo para `~/cultiva` e rode `docker compose -f infra/docker-compose.yml up -d --build`; se os Trechos mudaram, refaça o passo 2 antes.
 - **Logs:** `docker compose -f infra/docker-compose.yml logs -f api`.
 - **Computador com GPU desligado:** a API continua respondendo, com a síntese extrativa e citando as fontes; o `/health` mostra `ollama_available: false`.
 - **Backup do Histórico:** cópia periódica do volume `estado` (`sqlite3 ... ".backup ..."`) para uma máquina da equipe. São dados pessoais: não vão para o Git nem para armazenamento externo.

@@ -113,7 +113,8 @@ uv run python -m src.demo_multimodal --salvar-artefatos
 # Experimento no Langfuse (opcional; exige uv sync --group observabilidade e as variáveis do .env.example)
 uv run python -m src.evaluation.langfuse_experimento --config completo --split dev
 
-# Deploy na VPS (issue #160; passo a passo, índice vetorial calculado fora da VPS e Funnel em infra/README.md)
+# Deploy na VPS (issue #160; passo a passo, índice vetorial calculado fora da VPS e Funnel em infra/README.md).
+# Automático a cada push na main com o CI verde (issue #163, .github/workflows/deploy.yml); à mão:
 docker compose -f infra/docker-compose.yml up -d --build
 
 # Lacunas do corpus registradas pelos chats (issue #106; material interno, não cole em issues)
