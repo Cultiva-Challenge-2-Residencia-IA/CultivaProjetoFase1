@@ -13,7 +13,8 @@ Os requisitos (RN, RF-A, RF-IA, RNF) e a arquitetura geral ficam no repositório
 - **Orquestração (ADR 0005):** o Chat geral (grafo em LangGraph com Orquestrador e Sincronizador) e os Chats de área, com Histórico, Fatos do Usuário e portões de segurança antes de qualquer agente: risco (léxico e camada LLM local), sinal de alerta, prompt injection e máscara de dados pessoais.
 - **Multimodal:** PDF, rótulo e foto de documento enviados pelo usuário, só em memória (RNF26), com citação literal por página e confirmação antes de salvar.
 - **Modelo:** LLM local pelo Ollama (`gemma4:e4b`, reserva `qwen2.5:7b`, ADR 0004). O Groq só é usado com liberação explícita (`ALLOW_EXTERNAL_LLM`, ADR 0003); sem LLM, a síntese é extrativa e determinística.
-- **Ainda não existem:** o Agente de Estudos e a infraestrutura de produção. O portão de risco cobre só texto, e o léxico e a mensagem de acolhimento foram revisados pela equipe, sem profissional de saúde.
+- **Deploy:** a API roda num container numa VPS, com o LLM no Ollama de um computador com GPU, acessado por uma tailnet privada (issue #160, `infra/README.md`).
+- **Limites:** o portão de risco cobre só texto, e o léxico e a mensagem de acolhimento foram revisados pela equipe, sem profissional de saúde.
 
 Detalhe de cada módulo, decisões e números: [`docs/agentes/estado-do-codigo.md`](docs/agentes/estado-do-codigo.md). Os números de cada avaliação ficam no `resultados.md` da pasta correspondente em `eval/`.
 

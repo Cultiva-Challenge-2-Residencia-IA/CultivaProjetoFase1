@@ -10,7 +10,7 @@ As regras de trabalho estão em [AGENTS.md](AGENTS.md) e valem integralmente aqu
 
 - O CULTIVA é um app de apoio educativo/organizacional (18+) em Nutrição, Saúde Física e Estudos. A IA **não** diagnostica nem prescreve.
 - Requisitos (RN, RF-A, RF-IA, RNF) e a arquitetura vêm do repositório [Documentacao-Cultiva](https://github.com/Cultiva-Challenge-2-Residencia-IA/Documentacao-Cultiva). A arquitetura é uma **proposta provisória, ainda não validada**. Classifique as afirmações em: requisito aprovado / documentado, aprovação não confirmada / proposta técnica / hipótese.
-- Etapa funcional atual: **sistema multiagentes** (issue #99, ADR 0005): Agente de Nutrição (corpus e RAG da semana 2, PRs #30 a #33), **Agente de Saúde Física** (29 fontes aprovadas em `corpus/saudefisica/rag`: as 18 de 24/11/2026 e 11 artigos de treino de força e recuperação aprovados pelo mantenedor em 26/11/2026, issue #115) e **Agente de Estudos** (Etapa 1: `src/agents/estudos/`, `POST /chat/estudos`, 4 referências candidatas `pendente` no manifesto, sem fontes aprovadas ainda em `corpus/estudos/rag/` — responde com abstenção sem base aprovada e com guardrail de integridade acadêmica como proposta técnica pendente de aprovação), com Chat geral (Orquestrador e Sincronizador) e Chats de área com Histórico. Vocabulário em `GLOSSARY.md`. A infraestrutura de produção ainda não existe. O portão de risco (issue #9) existe só para texto; o léxico e a mensagem de acolhimento foram revisados pela equipe, sem profissional de saúde.
+- Etapa funcional atual: **sistema multiagentes** (issue #99, ADR 0005): Agente de Nutrição (corpus e RAG da semana 2, PRs #30 a #33), **Agente de Saúde Física** (29 fontes aprovadas em `corpus/saudefisica/rag`: as 18 de 24/11/2026 e 11 artigos de treino de força e recuperação aprovados pelo mantenedor em 26/11/2026, issue #115) e **Agente de Estudos** (Etapa 1: `src/agents/estudos/`, `POST /chat/estudos`, 4 referências candidatas `pendente` no manifesto, sem fontes aprovadas ainda em `corpus/estudos/rag/` — responde com abstenção sem base aprovada e com guardrail de integridade acadêmica como proposta técnica pendente de aprovação), com Chat geral (Orquestrador e Sincronizador) e Chats de área com Histórico. Vocabulário em `GLOSSARY.md`. Deploy (issue #160): API em container numa VPS, LLM no Ollama de um computador com GPU pela tailnet, só `/chat` exposto pelo Tailscale Funnel; passo a passo em `infra/README.md`. O portão de risco (issue #9) existe só para texto; o léxico e a mensagem de acolhimento foram revisados pela equipe, sem profissional de saúde.
 - Escreva em português do Brasil, como o restante do repositório.
 
 ## Mapa do código
@@ -112,6 +112,9 @@ uv run python -m src.demo_multimodal --salvar-artefatos
 
 # Experimento no Langfuse (opcional; exige uv sync --group observabilidade e as variáveis do .env.example)
 uv run python -m src.evaluation.langfuse_experimento --config completo --split dev
+
+# Deploy na VPS (issue #160; passo a passo, índice vetorial calculado fora da VPS e Funnel em infra/README.md)
+docker compose -f infra/docker-compose.yml up -d --build
 
 # Lacunas do corpus registradas pelos chats (issue #106; material interno, não cole em issues)
 uv run python -m src.chat.lacunas exportar [--area saude_fisica] [--desde 2026-12-01] [--saida <arquivo>]
