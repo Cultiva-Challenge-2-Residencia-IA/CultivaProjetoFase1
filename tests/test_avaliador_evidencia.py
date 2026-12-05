@@ -148,3 +148,22 @@ def test_lacuna_de_evidencia_vira_lacuna_do_corpus():
 
     resposta = _consultor(_avaliador_por_palavra("nenhum")).responder("treinar perna", 4, [], [])
     assert tipo_de_lacuna(resposta) == "lacuna_de_evidencia"
+
+
+def test_todos_os_trechos_descartados_com_grafo_segue_so_com_o_grafo():
+    """Sem Trecho que responda, mas com caminhos do grafo causal: não é lacuna, e a síntese roda sem Trechos."""
+    from unittest.mock import MagicMock
+
+    from src.models.schemas import CausalGraphPath
+
+    caminho = CausalGraphPath(
+        path_id="PATH_X", food_node="Cúrcuma", compound_node="Curcumina", mechanism_node="m",
+        outcome_node="o", effect_direction="MODULATES", relationship_nature="CLINICAL_GUIDELINE_CONSENSUS",
+        evidence_grade="GRADE_B", studied_protocol="p", source_reference="r")
+    consultor = _consultor(_avaliador_por_palavra("nenhum"))
+    consultor.graph_engine = MagicMock()
+    consultor.graph_engine.traverse_for_query.return_value = ([caminho], "contexto do grafo")
+    resposta = consultor.responder("treinar perna", 4, [], [])
+    assert resposta.retrieved_chunks == []
+    assert resposta.fundamentacao_status != "lacuna_de_evidencia"
+    assert resposta.evidence_summary
