@@ -59,6 +59,7 @@ No `.env`:
 
 - `CULTIVA_AUTH_SEGREDO`: segredo novo, com pelo menos 32 caracteres (`uv run python -m src.chat.autenticacao gerar-segredo`). É o mesmo valor que vai para os secrets do Supabase.
 - `CULTIVA_AUTH_DESLIGADA=false`.
+- `CULTIVA_SUPABASE_URL`: URL do projeto Supabase. A API valida o JWT da sessão do app pelo JWKS (issue #167), e o app chama a API direto, sem Edge Function. `CULTIVA_LIMITE_POR_MINUTO` (padrão 6, por Usuário) e `CULTIVA_CORS_ORIGENS` (vazio por padrão) completam a configuração. Os `POST /multimodal/...` exigem o mesmo token.
 - `OLLAMA_BASE_URL=http://<ip-da-tailnet-do-computador-com-gpu>:11434`.
 - `LLM_PROVIDER=ollama` e `ALLOW_EXTERNAL_LLM=false` (ADR 0003).
 - Langfuse desligado, ou ligado só com dados sintéticos (ADR 0003).

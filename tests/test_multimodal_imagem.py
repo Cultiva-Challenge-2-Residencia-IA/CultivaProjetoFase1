@@ -119,6 +119,7 @@ def test_endpoint_do_rotulo(monkeypatch):
     import src.api as api
     monkeypatch.setattr(api, "ler_rotulo", lambda dados, buscar=None: m.ler_rotulo(dados, visao=_visao(CERTO)))
     monkeypatch.setattr(api, "get_consultant", lambda: None)
+    monkeypatch.setenv("CULTIVA_AUTH_DESLIGADA", "true")
     cliente = TestClient(api.app)
     ok = cliente.post("/multimodal/imagem/rotulo", files={"arquivo": ("r.png", _png(), "image/png")})
     assert ok.status_code == 200 and ok.json()["tem_tabela"] and ok.json()["requer_confirmacao"]
@@ -163,6 +164,7 @@ def test_endpoint_do_rotulo_roda_fora_do_event_loop(monkeypatch):
         return m.ler_rotulo(dados, visao=_visao(CERTO))
 
     monkeypatch.setattr(api, "ler_rotulo", rotulo)
+    monkeypatch.setenv("CULTIVA_AUTH_DESLIGADA", "true")
     cliente = TestClient(api.app)
     assert cliente.post("/multimodal/imagem/rotulo", files={"arquivo": ("r.png", _png(), "image/png")}).status_code == 200
     assert no_event_loop == [False]

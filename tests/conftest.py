@@ -1,5 +1,7 @@
 import os
 
+import pytest
+
 # Os testes nunca enviam traces, mesmo que o .env local ligue o Langfuse.
 # O load_dotenv() de src/config.py não sobrescreve variáveis já definidas.
 os.environ["CULTIVA_LANGFUSE"] = "false"
@@ -37,3 +39,11 @@ def pytest_collection_modifyitems(config, items):
     for item in items:
         if "embeddings_reais" in item.keywords:
             item.add_marker(pular)
+
+
+@pytest.fixture(autouse=True)
+def _janelas_de_uso_limpas():
+    """O limite por minuto é global do processo: cada teste começa sem pedidos contados."""
+    import src.api as api
+    api._janelas_de_uso.clear()
+    yield
