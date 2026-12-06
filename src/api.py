@@ -12,6 +12,13 @@ from pydantic import BaseModel, Field
 
 from src.agent.consultant_baseline import NutritionConsultantBaseline
 from src.rag.corpus_loader import inventario_de_fontes
+from fastapi.responses import JSONResponse
+from src.agent.groq_json import ClienteJsonGroq, externo_liberado
+from src.agent.llm_json import ClienteJsonOllama
+from src.multimodal.pdf import extrair_paginas
+from src.multimodal.plano_alimentar import IaLocalIndisponivel, PlanoInvalido, estruturar as estruturar_plano
+from src.multimodal.transcricao import transcrever, visao_externa, visao_ollama
+from src.config import GROQ_MODEL, GROQ_VISION_MODEL, OLLAMA_FALLBACK_MODEL, OLLAMA_MODEL
 from src.config import CORS_ORIGENS, LIMITE_POR_MINUTO, TOP_K_FINAL
 from src.models.schemas import ConsultantResponse
 from src.agent.traceability import register_incorrect_feedback, save_response_trace
@@ -329,13 +336,13 @@ async def _ler_imagem(arquivo: UploadFile) -> bytes:
 
 
 @app.post("/multimodal/imagem/rotulo", dependencies=[Depends(limite_por_usuario)])
-async def rotulo_por_foto(arquivo: UploadFile = File(...)) -> dict:
+async def rotulo_por_foto(arquivo: UploadFile = File(...), explicar: bool = Form(True)) -> dict:
     """Tabela nutricional lida da foto (issue #96): só valores em que o OCR e a visão do modelo
     concordam, selo "ALTO EM" como está no rótulo e o que o corpus diz sobre o tema, com citação."""
     dados = await _ler_imagem(arquivo)
     try:
         # OCR, preparo da imagem e chamada de visão são bloqueantes: no threadpool, para não parar a API.
-        return (await run_in_threadpool(ler_rotulo, dados, _buscar_por_area)).como_dict()
+        return (await run_in_threadpool(ler_rotulo, dados, _buscar_por_area if explicar else None)).como_dict()
     except ImagemInvalida as erro:
         raise HTTPException(status_code=422, detail=str(erro)) from erro
 
@@ -366,6 +373,73 @@ async def pergunta_sobre_fotos(arquivos: List[UploadFile] = File(...), pergunta:
         return (await run_in_threadpool(_perguntar_fotos, dados, pergunta)).como_dict()
     except ImagemInvalida as erro:
         raise HTTPException(status_code=422, detail=str(erro)) from erro
+
+
+@app.post("/multimodal/pdf/texto", dependencies=[Depends(limite_por_usuario)])
+async def texto_de_pdf(arquivo: UploadFile = File(...)) -> dict:
+    """Texto nativo do PDF, sem IA (importação de ficha de treino e de plano alimentar). Só páginas com texto
+    selecionável entram; PDF escaneado orienta a usar o Scanner. Nada é salvo (RNF26, RF-A10)."""
+    dados = await _ler_pdf(arquivo)
+    try:
+        paginas = await run_in_threadpool(extrair_paginas, dados)
+    except PDFInvalido as erro:
+        raise HTTPException(status_code=422, detail=str(erro)) from erro
+    com_texto = [p for p in paginas if not p.escaneada]
+    if not com_texto:
+        raise HTTPException(status_code=422, detail=(
+            "Este PDF não tem texto selecionável. Fotografe as páginas no Scanner, opção Documento."))
+    return {"texto": "\n\n".join(p.texto.strip() for p in com_texto), "paginas": len(paginas),
+            "paginas_escaneadas": len(paginas) - len(com_texto), "requer_confirmacao": True}
+
+
+def _transcrever_foto(dados: bytes, permitir_externo: bool):
+    externo = visao_externa(ClienteJsonGroq.de_visao()) if (permitir_externo and externo_liberado()) else None
+    return transcrever(dados, visao_ollama(), externo, permitir_externo and externo is not None,
+                       modelo_externo=GROQ_VISION_MODEL)
+
+
+@app.post("/multimodal/imagem/documento/transcricao", dependencies=[Depends(limite_por_usuario)])
+async def transcricao_de_foto(arquivo: UploadFile = File(...), permitir_externo: bool = Form(False)) -> dict:
+    """Texto de uma foto de documento: OCR mais a visão do gemma local. Sem o modelo local, o Groq de visão
+    só entra com `permitir_externo=true` (ADR 0003, adendo); sem nenhum, devolve o texto do OCR com aviso."""
+    dados = await _ler_imagem(arquivo)
+    try:
+        return (await run_in_threadpool(_transcrever_foto, dados, permitir_externo)).como_dict()
+    except ImagemInvalida as erro:
+        raise HTTPException(status_code=422, detail=str(erro)) from erro
+
+
+def _estruturar_plano(texto: str, permitir_externo: bool):
+    locais = [(OLLAMA_MODEL, ClienteJsonOllama("plano_alimentar", modelo=OLLAMA_MODEL, num_predict=4500))]
+    if OLLAMA_FALLBACK_MODEL and OLLAMA_FALLBACK_MODEL != OLLAMA_MODEL:
+        locais.append((OLLAMA_FALLBACK_MODEL,
+                       ClienteJsonOllama("plano_alimentar", modelo=OLLAMA_FALLBACK_MODEL, num_predict=4500)))
+    externo = (GROQ_MODEL, ClienteJsonGroq()) if externo_liberado() else None
+    return estruturar_plano(texto, locais, externo, permitir_externo)
+
+
+@app.post("/multimodal/plano-alimentar", dependencies=[Depends(limite_por_usuario)])
+async def plano_alimentar(texto: Optional[str] = Form(None), arquivo: Optional[UploadFile] = File(None),
+                          permitir_externo: bool = Form(False)) -> dict:
+    """Plano alimentar estruturado a partir de `texto` (até 12.000 caracteres) ou de um PDF. O modelo copia, não
+    calcula. Sem IA local, responde 503 com `externo_disponivel`, para o App pedir consentimento."""
+    if (texto and texto.strip()) == bool(arquivo is not None and arquivo.filename):
+        raise HTTPException(status_code=422, detail="Envie `texto` ou `arquivo`, só um dos dois.")
+    try:
+        if arquivo is not None and arquivo.filename:
+            paginas = await run_in_threadpool(extrair_paginas, await _ler_pdf(arquivo))
+            texto = "\n\n".join(p.texto.strip() for p in paginas if not p.escaneada)
+            if not texto:
+                raise HTTPException(status_code=422, detail=(
+                    "Este PDF não tem texto selecionável. Fotografe as páginas no Scanner, opção Documento."))
+        return (await run_in_threadpool(_estruturar_plano, texto or "", permitir_externo)).como_dict()
+    except PDFInvalido as erro:
+        raise HTTPException(status_code=422, detail=str(erro)) from erro
+    except PlanoInvalido as erro:
+        raise HTTPException(status_code=erro.status, detail=str(erro)) from erro
+    except IaLocalIndisponivel as erro:
+        return JSONResponse(status_code=503, content={
+            "detail": str(erro), "codigo": "ia_local_indisponivel", "externo_disponivel": erro.externo_disponivel})
 
 
 def cli_main() -> None:
