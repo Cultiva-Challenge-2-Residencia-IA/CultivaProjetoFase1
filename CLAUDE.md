@@ -80,7 +80,8 @@ uv run python -m src.evaluation.alerta casos|comuns|risco|mistos --rotulo <nome>
 uv run python -m src.evaluation.prescricao --split dev [--sem-llm]
 uv run python -m src.evaluation.redacao responder|resultado --split dev
 
-# Token de teste dos endpoints de chat (issue #108; defina CULTIVA_AUTH_SEGREDO no .env)
+# Token de teste dos endpoints de chat e de multimodal (issue #108; defina CULTIVA_AUTH_SEGREDO no .env).
+# O App usa o JWT do Supabase Auth, validado pelo JWKS com CULTIVA_SUPABASE_URL (issue #167, src/chat/jwt_supabase.py)
 uv run python -m src.chat.autenticacao gerar-segredo
 uv run python -m src.chat.autenticacao emitir --usuario usuario-teste
 

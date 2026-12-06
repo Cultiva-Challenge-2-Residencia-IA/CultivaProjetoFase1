@@ -73,6 +73,10 @@ PRESCRICAO_LLM = os.getenv("CULTIVA_PRESCRICAO_LLM", "true").strip().lower() in 
 # (CULTIVA_AUTH_SEGREDO) e a flag de desenvolvimento (CULTIVA_AUTH_DESLIGADA) são lidos a cada pedido,
 # não aqui; esta é só a validade dos tokens de teste emitidos pela linha de comando.
 AUTH_VALIDADE_PADRAO_S = int(os.getenv("CULTIVA_AUTH_VALIDADE_S", "3600"))
+# Pedidos por minuto por Usuário nos POST de chat e de multimodal (0 desliga). Em memória, 1 worker.
+LIMITE_POR_MINUTO = int(os.getenv("CULTIVA_LIMITE_POR_MINUTO", "6"))
+# Origens CORS da versão web do app, separadas por vírgula. Vazio: sem CORS.
+CORS_ORIGENS = [o.strip() for o in os.getenv("CULTIVA_CORS_ORIGENS", "").split(",") if o.strip()]
 # Reescrita de consulta com o LLM local (issue #99): pergunta de continuação e área das mensagens sem
 # termo. Ligada por padrão.
 REESCRITA_LLM = os.getenv("CULTIVA_REESCRITA_LLM", "true").strip().lower() in {"1", "true", "sim", "yes"}

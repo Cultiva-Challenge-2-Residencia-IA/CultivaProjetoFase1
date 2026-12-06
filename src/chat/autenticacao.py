@@ -12,7 +12,10 @@ comparada em tempo constante (`hmac.compare_digest`).
 
 Comportamento conforme o ambiente (lido a cada chamada, para valer o `.env` e os testes):
 
-* `CULTIVA_AUTH_SEGREDO` definido (pelo menos 32 caracteres): todo pedido precisa de token válido;
+* `CULTIVA_SUPABASE_URL` definido: aceita o JWT da sessão do Supabase Auth, validado pelo JWKS
+  (`src/chat/jwt_supabase.py`, issue #167); é o caminho do App;
+* `CULTIVA_AUTH_SEGREDO` definido (pelo menos 32 caracteres): aceita o token HMAC v1 (testes, CLI, demos);
+  com qualquer um dos dois, todo pedido precisa de token válido;
 * sem segredo e `CULTIVA_AUTH_DESLIGADA=true`: modo de desenvolvimento, sem autenticação, com o
   `usuario_id` vindo do cliente como antes (só uso local e dados sintéticos);
 * sem segredo e sem a flag: os endpoints recusam (503), para que esquecer a configuração não deixe a
@@ -58,10 +61,11 @@ class AutenticacaoNaoConfigurada(Exception):
 class ConfiguracaoDeAutenticacao:
     segredo: Optional[bytes]
     desligada: bool
+    supabase_url: Optional[str] = None
 
     @property
     def modo(self) -> str:
-        if self.segredo is not None:
+        if self.segredo is not None or self.supabase_url is not None:
             return "token"
         return "desligada" if self.desligada else "nao_configurada"
 
@@ -73,7 +77,9 @@ def configuracao_do_ambiente() -> ConfiguracaoDeAutenticacao:
         raise AutenticacaoNaoConfigurada(
             f"CULTIVA_AUTH_SEGREDO precisa ter pelo menos {TAMANHO_MINIMO_DO_SEGREDO} caracteres.")
     desligada = os.getenv("CULTIVA_AUTH_DESLIGADA", "false").strip().lower() in _VERDADEIRO
-    return ConfiguracaoDeAutenticacao(segredo=segredo.encode("utf-8") if segredo else None, desligada=desligada)
+    supabase_url = os.getenv("CULTIVA_SUPABASE_URL", "").strip().rstrip("/")
+    return ConfiguracaoDeAutenticacao(segredo=segredo.encode("utf-8") if segredo else None, desligada=desligada,
+                                      supabase_url=supabase_url or None)
 
 
 def _b64(dados: bytes) -> str:

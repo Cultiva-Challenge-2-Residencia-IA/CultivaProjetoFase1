@@ -1,8 +1,10 @@
 import sys
 import threading
+import time
 from typing import Optional
 from typing import List
 
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi import Depends, FastAPI, File, Form, HTTPException, UploadFile
 from fastapi.concurrency import run_in_threadpool
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
@@ -10,7 +12,7 @@ from pydantic import BaseModel, Field
 
 from src.agent.consultant_baseline import NutritionConsultantBaseline
 from src.rag.corpus_loader import inventario_de_fontes
-from src.config import TOP_K_FINAL
+from src.config import CORS_ORIGENS, LIMITE_POR_MINUTO, TOP_K_FINAL
 from src.models.schemas import ConsultantResponse
 from src.agent.traceability import register_incorrect_feedback, save_response_trace
 from src.observabilidade import registrar_feedback_incorreto
@@ -20,6 +22,7 @@ from src.chat.autenticacao import (
     configuracao_do_ambiente,
     verificar_token,
 )
+from src.chat.jwt_supabase import JwksIndisponivel, verificador_do_ambiente
 from src.chat.servico import CHATS, ConversaDeOutroUsuario, RespostaDoChat, ServicoDeChat
 from src.multimodal.imagem import (MAX_BYTES_IMAGEM, MAX_FOTOS, ImagemInvalida, ler_rotulo, perguntar_fotos,
                                    resumir_fotos)
@@ -33,6 +36,10 @@ app = FastAPI(
     ),
     version="0.1.0",
 )
+
+if CORS_ORIGENS:  # versão web do app (issue #167); lista vazia por padrão
+    app.add_middleware(CORSMiddleware, allow_origins=CORS_ORIGENS, allow_methods=["GET", "POST", "PUT", "DELETE"],
+                       allow_headers=["Authorization", "Content-Type"])
 
 _consultant_instance: Optional[NutritionConsultantBaseline] = None
 
@@ -78,14 +85,45 @@ def usuario_autenticado(
         return None
     if configuracao.modo == "nao_configurada":
         raise HTTPException(status_code=503, detail=(
-            "Autenticação não configurada: defina CULTIVA_AUTH_SEGREDO (ou, só para uso local com dados "
-            "sintéticos, CULTIVA_AUTH_DESLIGADA=true)."))
+            "Autenticação não configurada: defina CULTIVA_SUPABASE_URL ou CULTIVA_AUTH_SEGREDO (ou, só para "
+            "uso local com dados sintéticos, CULTIVA_AUTH_DESLIGADA=true)."))
     if credenciais is None or credenciais.scheme.lower() != "bearer":
         raise HTTPException(status_code=401, detail="Token ausente.", headers={"WWW-Authenticate": "Bearer"})
+    token = credenciais.credentials
     try:
-        return verificar_token(credenciais.credentials, configuracao.segredo)
-    except TokenInvalido as erro:
-        raise HTTPException(status_code=401, detail=str(erro), headers={"WWW-Authenticate": "Bearer"}) from None
+        if configuracao.segredo is not None and token.startswith("v1."):
+            return verificar_token(token, configuracao.segredo)
+        if configuracao.supabase_url is not None:
+            return verificador_do_ambiente(configuracao.supabase_url).verificar(token)
+        if configuracao.segredo is not None:
+            return verificar_token(token, configuracao.segredo)
+        raise TokenInvalido("Token inválido.")
+    except JwksIndisponivel:
+        raise HTTPException(status_code=503, detail="Validação de identidade indisponível.") from None
+    except TokenInvalido:
+        raise HTTPException(status_code=401, detail="Token inválido.", headers={"WWW-Authenticate": "Bearer"}) from None
+
+
+_janelas_de_uso: dict = {}
+_trava_de_uso = threading.Lock()
+
+
+def limite_por_usuario(autenticado: Optional[str] = Depends(usuario_autenticado)) -> None:
+    """Limite de pedidos por minuto por Usuário (`CULTIVA_LIMITE_POR_MINUTO`, 0 desliga). Em memória:
+    a API roda com 1 worker (issue #167)."""
+    limite = LIMITE_POR_MINUTO
+    if limite <= 0:
+        return
+    chave = autenticado or "desenvolvimento"
+    agora = time.monotonic()
+    with _trava_de_uso:
+        janela = [t for t in _janelas_de_uso.get(chave, []) if agora - t < 60]
+        if len(janela) >= limite:
+            _janelas_de_uso[chave] = janela
+            raise HTTPException(status_code=429, detail="Muitos pedidos em pouco tempo. Aguarde um minuto.",
+                                headers={"Retry-After": "60"})
+        janela.append(agora)
+        _janelas_de_uso[chave] = janela
 
 
 def _usuario_do_pedido(autenticado: Optional[str], informado: Optional[str]) -> str:
@@ -168,7 +206,8 @@ def incorrect_answer_feedback(request: IncorrectAnswerFeedback) -> dict:
 
 @app.post("/chat/{chat}", response_model=RespostaDoChat)
 def chat_endpoint(chat: str, pedido: MensagemDoChat,
-                  autenticado: Optional[str] = Depends(usuario_autenticado)) -> RespostaDoChat:
+                  autenticado: Optional[str] = Depends(usuario_autenticado),
+                  _limite: None = Depends(limite_por_usuario)) -> RespostaDoChat:
     """Chat geral (`geral`) ou Chat de área (`nutricao`, `saude-fisica`, `estudos`), com Histórico da Conversa."""
     usuario_id = _usuario_do_pedido(autenticado, pedido.usuario_id)
     chat = chat.replace("-", "_")
@@ -257,7 +296,7 @@ def _perguntar_pdf(dados: bytes, pergunta: str):
     return perguntar_pdf(dados, pergunta, buscar=_buscar_por_area, risco_llm=get_consultant().risco_llm)
 
 
-@app.post("/multimodal/pdf/resumo")
+@app.post("/multimodal/pdf/resumo", dependencies=[Depends(limite_por_usuario)])
 async def resumo_de_pdf(arquivo: UploadFile = File(...)) -> dict:
     """Resumo do PDF enviado, com página e citação literal em cada frase (issue #95, RF-IA14).
     Nada é salvo: a resposta vai para confirmação (RF-A10)."""
@@ -269,7 +308,7 @@ async def resumo_de_pdf(arquivo: UploadFile = File(...)) -> dict:
         raise HTTPException(status_code=422, detail=str(erro)) from erro
 
 
-@app.post("/multimodal/pdf/pergunta")
+@app.post("/multimodal/pdf/pergunta", dependencies=[Depends(limite_por_usuario)])
 async def pergunta_sobre_pdf(arquivo: UploadFile = File(...), pergunta: str = Form(..., min_length=3)) -> dict:
     """Pergunta sobre o PDF enviado; a resposta cita o documento e, quando útil, Trechos do corpus."""
     dados = await _ler_pdf(arquivo)
@@ -289,7 +328,7 @@ async def _ler_imagem(arquivo: UploadFile) -> bytes:
     return dados
 
 
-@app.post("/multimodal/imagem/rotulo")
+@app.post("/multimodal/imagem/rotulo", dependencies=[Depends(limite_por_usuario)])
 async def rotulo_por_foto(arquivo: UploadFile = File(...)) -> dict:
     """Tabela nutricional lida da foto (issue #96): só valores em que o OCR e a visão do modelo
     concordam, selo "ALTO EM" como está no rótulo e o que o corpus diz sobre o tema, com citação."""
@@ -311,7 +350,7 @@ async def _ler_fotos(arquivos: List[UploadFile]) -> List[bytes]:
     return [await _ler_imagem(a) for a in arquivos]
 
 
-@app.post("/multimodal/imagem/documento/resumo")
+@app.post("/multimodal/imagem/documento/resumo", dependencies=[Depends(limite_por_usuario)])
 async def resumo_de_fotos(arquivos: List[UploadFile] = File(...)) -> dict:
     """Resumo de um documento impresso fotografado (uma foto por página), pelo fluxo do PDF."""
     try:
@@ -320,7 +359,7 @@ async def resumo_de_fotos(arquivos: List[UploadFile] = File(...)) -> dict:
         raise HTTPException(status_code=422, detail=str(erro)) from erro
 
 
-@app.post("/multimodal/imagem/documento/pergunta")
+@app.post("/multimodal/imagem/documento/pergunta", dependencies=[Depends(limite_por_usuario)])
 async def pergunta_sobre_fotos(arquivos: List[UploadFile] = File(...), pergunta: str = Form(..., min_length=3)) -> dict:
     dados = await _ler_fotos(arquivos)
     try:
