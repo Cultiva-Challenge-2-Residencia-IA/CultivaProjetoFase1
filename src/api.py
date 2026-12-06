@@ -13,6 +13,7 @@ from pydantic import BaseModel, Field
 from src.agent.consultant_baseline import NutritionConsultantBaseline
 from src.rag.corpus_loader import inventario_de_fontes
 from fastapi.responses import JSONResponse
+from src.agent.llm_client import IaIndisponivel
 from src.agent.groq_json import ClienteJsonGroq, externo_liberado
 from src.agent.llm_json import ClienteJsonOllama
 from src.multimodal.pdf import extrair_paginas
@@ -151,6 +152,8 @@ class MensagemDoChat(BaseModel):
     conversa_id: str = Field(..., min_length=1, max_length=200)
     mensagem: str = Field(..., min_length=1, max_length=4000)
     top_k: int = Field(default=TOP_K_FINAL, ge=1, le=10)
+    # O Usuário consentiu o envio ao Groq se o Ollama estiver fora (ADR 0003, adendo de 2026-12-06).
+    permitir_externo: bool = False
 
 
 class ConsultRequest(BaseModel):
@@ -222,9 +225,15 @@ def chat_endpoint(chat: str, pedido: MensagemDoChat,
         raise HTTPException(status_code=404, detail=f"Chat desconhecido. Use: {', '.join(CHATS)}.")
     try:
         resposta = get_servico_de_chat().enviar(chat, usuario_id, pedido.conversa_id, pedido.mensagem,
-                                                top_k=pedido.top_k)
+                                                top_k=pedido.top_k, permitir_externo=pedido.permitir_externo)
     except ConversaDeOutroUsuario:
         raise HTTPException(status_code=403, detail="Esta conversa_id pertence a outro Usuário.") from None
+    except IaIndisponivel as erro:
+        # Sem LLM o chat não responde com a extrativa: o app explica o motivo e, se `externo_disponivel`,
+        # pede o consentimento para o Groq e repete o pedido.
+        return JSONResponse(status_code=503, content={
+            "detail": "A IA não está disponível agora.", "codigo": "ia_local_indisponivel",
+            "externo_disponivel": erro.externo_disponivel, "limite_externo": erro.limite_externo})
     # RF-IA15: cada resposta de Agente de área entra no registro, como no /consult, para aceitar feedback.
     for resposta_da_area in resposta.respostas.values():
         save_response_trace(resposta_da_area)
