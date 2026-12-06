@@ -147,7 +147,8 @@ def test_resposta_do_chat_aceita_feedback_de_resposta_incorreta(tmp_path, monkey
                                       model_version="m", fontes_version="f", trechos_usados=[])
 
     class ServicoFalso:
-        def enviar(self, chat, usuario_id, conversa_id, mensagem, top_k=None, permitir_externo=False):
+        def enviar(self, chat, usuario_id, conversa_id, mensagem, top_k=None, permitir_externo=False,
+                   compartilhar_texto=False):
             return RespostaDoChat.model_construct(chat=chat, conversa_id=conversa_id, tipo="agente", texto="ok",
                                                   texto_com_marcadores="ok", areas=["nutricao"], citacoes=[],
                                                   respostas={"nutricao": resposta_agente}, modo_sincronizacao=None)

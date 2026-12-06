@@ -42,7 +42,8 @@ from src.guardrails.injection import MENSAGEM_INJECAO, has_prompt_injection
 from src.guardrails.pii import mascarar_dados_pessoais
 from src.guardrails.portoes import avaliar_portoes_de_saude
 from src.models.schemas import ConsultantResponse
-from src.observabilidade import atributos_do_trace, observacao, ocultar_fatos
+from src.observabilidade import (atributos_do_trace, definir_texto_permitido, observacao, ocultar_fatos,
+                                 restaurar_texto_permitido, texto_do_chat_permitido, texto_permitido)
 from src.orquestrador.conversa import resposta_social, resposta_social_valida, tipo_social
 from src.orquestrador.fatos import (CATEGORIA_CONDICAO_SAUDE, FatoDoUsuario, candidatos_em_texto, escolhidos,
                                     extrair_fatos)
@@ -511,14 +512,19 @@ class ServicoDeChat:
         return self.historico.apagar_usuario(usuario_id)
 
     def enviar(self, chat: str, usuario_id: str, conversa_id: str, mensagem: str,
-               top_k: int = TOP_K_FINAL, permitir_externo: bool = False) -> RespostaDoChat:
+               top_k: int = TOP_K_FINAL, permitir_externo: bool = False,
+               compartilhar_texto: bool = False) -> RespostaDoChat:
         """`permitir_externo`: o Usuário consentiu o envio da mensagem ao Groq se o Ollama estiver fora (ADR 0003).
         Os portões de risco e de alerta respondem antes e nunca dependem do LLM."""
+        # `compartilhar_texto`: o Usuário aceitou que o texto mascarado da conversa vá aos traces do Langfuse
+        # (ADR 0003, decisão 8). Sem o aceite, os traces levam só metadados.
         marcas = (EXIGE_LLM.set(self.exigir_llm), EXTERNO_PERMITIDO.set(permitir_externo),
-                  LIMITE_EXTERNO.set({"atingido": False}))
+                  LIMITE_EXTERNO.set({"atingido": False}),
+                  definir_texto_permitido(texto_do_chat_permitido(compartilhar_texto)))
         try:
             return self._enviar(chat, usuario_id, conversa_id, mensagem, top_k)
         finally:
+            restaurar_texto_permitido(marcas[3])
             LIMITE_EXTERNO.reset(marcas[2])
             EXTERNO_PERMITIDO.reset(marcas[1])
             EXIGE_LLM.reset(marcas[0])
@@ -529,7 +535,9 @@ class ServicoDeChat:
         # Posse antes de tudo, inclusive dos portões, que também gravam no Histórico (issue #108).
         if not self.historico.reservar_conversa(usuario_id, conversa_id):
             raise ConversaDeOutroUsuario("Esta Conversa pertence a outro Usuário.")
-        with atributos_do_trace(trace_name=f"chat_{chat}", tags=["chat", chat], session_id=conversa_id,
+        # Sem o consentimento do texto, a sessão do trace também não leva o id da conversa (que traz o id do Usuário).
+        sessao = conversa_id if texto_permitido() else _id_anonimo(conversa_id)
+        with atributos_do_trace(trace_name=f"chat_{chat}", tags=["chat", chat], session_id=sessao,
                                 user_id=_id_anonimo(usuario_id)):
             inicio = time.perf_counter()
             fixa = self._portoes(chat, usuario_id, conversa_id, mensagem)

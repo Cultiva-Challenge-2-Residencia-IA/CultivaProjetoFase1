@@ -311,6 +311,10 @@ ALLOW_EXTERNAL_LANGFUSE = os.getenv("ALLOW_EXTERNAL_LANGFUSE", "false").strip().
 # Versão do código registrada em cada trace (campo "release" do Langfuse). Sem a variável, usa o
 # commit atual do Git, para comparar traces de antes e depois de um merge.
 LANGFUSE_RELEASE = os.getenv("LANGFUSE_RELEASE", "").strip()
+# Texto das conversas do chat nos traces (ADR 0003, decisão 8). "consentimento" (padrão): os traces levam só
+# metadados, e o texto mascarado só entra nos pedidos em que o Usuário ligou o compartilhamento no app;
+# "sempre": sempre (desenvolvimento local, dados sintéticos); "nunca": nunca.
+LANGFUSE_TEXTO_DO_CHAT = os.getenv("LANGFUSE_TEXTO_DO_CHAT", "consentimento").strip().lower()
 
 
 def destino_local(url: str) -> bool:

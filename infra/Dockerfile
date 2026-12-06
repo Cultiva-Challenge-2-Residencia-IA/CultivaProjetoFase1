@@ -18,7 +18,7 @@ RUN apt-get update \
 RUN --mount=type=cache,target=/root/.cache/uv \
     --mount=type=bind,source=uv.lock,target=uv.lock \
     --mount=type=bind,source=pyproject.toml,target=pyproject.toml \
-    uv sync --frozen --no-dev --no-install-project
+    uv sync --frozen --no-dev --group observabilidade --no-install-project
 
 # Modelo OCR do Tesseract: mesma URL e SHA-256 do CI (.github/workflows/ci.yml, issue #96).
 RUN mkdir -p corpus/.cache/tessdata \
@@ -29,7 +29,7 @@ RUN mkdir -p corpus/.cache/tessdata \
 COPY . .
 
 RUN --mount=type=cache,target=/root/.cache/uv \
-    uv sync --frozen --no-dev
+    uv sync --frozen --no-dev --group observabilidade
 
 RUN useradd --create-home --uid 1000 cultiva \
     && mkdir -p /app/data/vector_store /app/estado /app/modelos \

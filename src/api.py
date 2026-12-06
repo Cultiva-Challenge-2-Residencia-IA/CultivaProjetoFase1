@@ -154,6 +154,9 @@ class MensagemDoChat(BaseModel):
     top_k: int = Field(default=TOP_K_FINAL, ge=1, le=10)
     # O Usuário consentiu o envio ao Groq se o Ollama estiver fora (ADR 0003, adendo de 2026-12-06).
     permitir_externo: bool = False
+    # O Usuário aceitou compartilhar o texto mascarado da conversa com a equipe, para melhorar o serviço
+    # (traces do Langfuse, ADR 0003, decisão 8). Sem o aceite, os traces levam só metadados.
+    compartilhar_texto: bool = False
 
 
 class ConsultRequest(BaseModel):
@@ -225,7 +228,8 @@ def chat_endpoint(chat: str, pedido: MensagemDoChat,
         raise HTTPException(status_code=404, detail=f"Chat desconhecido. Use: {', '.join(CHATS)}.")
     try:
         resposta = get_servico_de_chat().enviar(chat, usuario_id, pedido.conversa_id, pedido.mensagem,
-                                                top_k=pedido.top_k, permitir_externo=pedido.permitir_externo)
+                                                top_k=pedido.top_k, permitir_externo=pedido.permitir_externo,
+                                                compartilhar_texto=pedido.compartilhar_texto)
     except ConversaDeOutroUsuario:
         raise HTTPException(status_code=403, detail="Esta conversa_id pertence a outro Usuário.") from None
     except IaIndisponivel as erro:

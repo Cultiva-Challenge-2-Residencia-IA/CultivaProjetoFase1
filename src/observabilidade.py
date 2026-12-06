@@ -30,6 +30,7 @@ Uso:
 """
 
 import subprocess
+from contextvars import ContextVar
 import sys
 import threading
 from contextlib import contextmanager
@@ -42,6 +43,7 @@ from src.config import (
     LANGFUSE_BASE_URL,
     LANGFUSE_PEDIDO,
     LANGFUSE_RELEASE,
+    LANGFUSE_TEXTO_DO_CHAT,
     destino_local,
 )
 from src.guardrails.pii import mascarar_dados_pessoais
@@ -87,10 +89,21 @@ def _mascara_do_sdk(*, data: Any, **_: Any) -> Any:
     return mascarar_estrutura(data)
 
 
+def arquivo_da_versao() -> Path:
+    return Path(__file__).resolve().parent.parent / "RELEASE"
+
+
 def versao_do_codigo() -> str:
-    """`LANGFUSE_RELEASE` ou o commit atual do Git; "desconhecida" fora de um repositório."""
+    """`LANGFUSE_RELEASE`, o arquivo `RELEASE` (gravado pelo deploy, sem `.git` na imagem) ou o commit atual do
+    Git; "desconhecida" fora de um repositório."""
     if LANGFUSE_RELEASE:
         return LANGFUSE_RELEASE
+    try:
+        gravada = arquivo_da_versao().read_text(encoding="utf-8").strip()
+        if gravada:
+            return gravada[:40]
+    except OSError:
+        pass
     try:
         return subprocess.run(
             ["git", "rev-parse", "--short=12", "HEAD"],
@@ -137,6 +150,51 @@ class _ObservacaoNula:
         return None
 
 
+# O texto das conversas só vai ao Langfuse com o consentimento do Usuário (ADR 0003, decisão 8). O padrão é não
+# enviar: o serviço do chat liga o texto por pedido, e ferramentas de desenvolvimento ligam por conta própria.
+_TEXTO_PERMITIDO: ContextVar[bool] = ContextVar("langfuse_texto_permitido", default=LANGFUSE_TEXTO_DO_CHAT == "sempre")
+
+
+def texto_permitido() -> bool:
+    return _TEXTO_PERMITIDO.get()
+
+
+def definir_texto_permitido(permitido: bool) -> Any:
+    """Liga ou desliga o texto nos traces deste contexto; devolve a marca para `restaurar_texto_permitido`."""
+    return _TEXTO_PERMITIDO.set(permitido)
+
+
+def restaurar_texto_permitido(marca: Any) -> None:
+    _TEXTO_PERMITIDO.reset(marca)
+
+
+def texto_do_chat_permitido(consentiu: bool) -> bool:
+    """Regra do chat: `LANGFUSE_TEXTO_DO_CHAT` e, no modo `consentimento`, o aceite do Usuário no pedido."""
+    if LANGFUSE_TEXTO_DO_CHAT == "sempre":
+        return True
+    if LANGFUSE_TEXTO_DO_CHAT == "nunca":
+        return False
+    return consentiu
+
+
+class _ObservacaoSemTexto:
+    """Observação sem o texto: `input` e `output` nunca chegam ao Langfuse, e a mensagem de erro leva só o tipo."""
+
+    def __init__(self, obs: Any) -> None:
+        self._obs = obs
+
+    def update(self, **kwargs: Any) -> "_ObservacaoSemTexto":
+        kwargs.pop("input", None)
+        kwargs.pop("output", None)
+        if isinstance(kwargs.get("status_message"), str):
+            kwargs["status_message"] = kwargs["status_message"].split(":", 1)[0]
+        self._obs.update(**kwargs)
+        return self
+
+    def __getattr__(self, nome: str) -> Any:
+        return getattr(self._obs, nome)
+
+
 def ativo() -> bool:
     return _cliente is not None
 
@@ -155,10 +213,14 @@ def observacao(nome: str, tipo: str = "span", trace_id: Optional[str] = None, **
     if _cliente is None:
         yield _ObservacaoNula()
         return
+    sem_texto = not texto_permitido()
+    if sem_texto:
+        kwargs.pop("input", None)
+        kwargs.pop("output", None)
     if trace_id:
         kwargs["trace_context"] = {"trace_id": trace_id}
     with _cliente.start_as_current_observation(name=nome, as_type=tipo, **kwargs) as obs:
-        yield obs
+        yield _ObservacaoSemTexto(obs) if sem_texto else obs
 
 
 def id_do_trace(response_id: str) -> Optional[str]:

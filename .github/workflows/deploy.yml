@@ -93,6 +93,10 @@ jobs:
           printf 'Host vps\n  HostName %s\n  User %s\n  IdentityFile ~/.ssh/deploy\n  StrictHostKeyChecking yes\n' \
             "${{ vars.DEPLOY_HOST }}" "${{ vars.DEPLOY_USER }}" > ~/.ssh/config
 
+      # A imagem não tem .git: o commit vai num arquivo, que a API registra como a versão (release) dos traces.
+      - name: Registrar a versão
+        run: printf '%s\n' "${GITHUB_SHA::12}" > RELEASE
+
       # --delete deixa a cópia da VPS igual ao commit, mas o filtro P protege o .env de produção.
       - name: Enviar o código e os vetores
         run: |
