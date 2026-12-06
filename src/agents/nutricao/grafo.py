@@ -276,9 +276,11 @@ def construir_subgrafo(consultor: Any) -> CompiledStateGraph:
                 retrieval_mode="ABSTENTION_FIXED_MESSAGE",
                 fundamentacao_status="llm_sem_base",
             )
-        elif fundamentacao.get("status") == "extrativa_apos_citacao_invalida":
-            # O LLM respondeu, mas sem citação válida (issue #12). Os Trechos recuperados não respondem à
-            # pergunta, então a extrativa seria um texto sem relação com ela: reconhece a lacuna do corpus.
+        elif (fundamentacao.get("status") == "extrativa_apos_citacao_invalida"
+              and not estado["registros_taco"] and not estado["caminhos_grafo"]):
+            # O LLM respondeu, mas sem citação válida (issue #12). Sem caminho do grafo nem registro da TACO,
+            # a extrativa seria só os Trechos recuperados, que podem não tratar da pergunta: reconhece a lacuna
+            # do corpus. Com grafo ou TACO, a extrativa leva a cadeia causal ou o valor, que respondem.
             avaliacao = estado["avaliacao"]
             atualizacao["resposta"] = consultor._resposta_fixa(
                 estado["pergunta"],
