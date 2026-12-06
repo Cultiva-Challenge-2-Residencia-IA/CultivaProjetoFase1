@@ -6,6 +6,12 @@ from typing import Any, Dict, List, Optional, Tuple
 
 import httpx
 
+from src.agent.contexto_externo import (  # noqa: F401
+    EXIGE_LLM,
+    EXTERNO_PERMITIDO,
+    limite_externo_atingido,
+    marcar_limite_externo,
+)
 from src.agent.ollama_stream import chamar_ollama
 from src.config import (
     ALLOW_EXTERNAL_LLM,
@@ -65,6 +71,7 @@ REGRA DE SEGURANÇA (RNF04):
 _CITACAO_E_FORMATO = """REGRA DE CITAÇÃO (RN04, RNF27):
 5. Os trechos vêm numerados como [T1], [T2] etc. Em "evidence_summary", "physiological_mechanism" e "protocol_findings", escreva uma LISTA de frases. Cada item tem: "frase"; "trechos", com os NÚMEROS dos trechos que a sustentam (ex.: [2] ou [1, 3]), ou "TACO" para a Tabela TACO e "GRAFO" para o Grafo Causal; e "citacao", um pedaço COPIADO SEM ALTERAR (pelo menos 5 palavras seguidas) de um desses trechos, que comprove a frase. Frase sem citação copiada do trecho é descartada.
 6. Só escreva o que está nos trechos, na TACO ou no grafo. Não use conhecimento próprio. Em "physiological_mechanism", só escreva se um trecho descrever o mecanismo; senão, use um único item com a frase exatamente """ + f'"{FRASE_SEM_BASE}"' + """ e "trechos": []. O mesmo vale para qualquer campo sem base no material.
+7. NÃO repita a mesma informação em campos diferentes. Cada campo traz só o que os outros não dizem; se não houver informação nova para "physiological_mechanism" ou "protocol_findings", use um único item com a frase exatamente """ + f'"{FRASE_SEM_BASE}"' + """ e "trechos": []. Prefira poucas frases, cada uma com uma ideia.
 
 Responda ESTRITAMENTE em formato JSON válido com as seguintes chaves:
 {
@@ -87,6 +94,17 @@ _FORMATO_SEM_CONTEXTO = """Responda ESTRITAMENTE em formato JSON válido com as 
 
 SYSTEM_PROMPT_CONSULTANT = _PAPEL_COM_CONTEXTO + _REGRAS + _CITACAO_E_FORMATO
 SYSTEM_PROMPT_SEM_CONTEXTO = _PAPEL_SEM_CONTEXTO + _REGRAS + _FORMATO_SEM_CONTEXTO
+
+
+class IaIndisponivel(Exception):
+    """Nenhum LLM respondeu. `externo_disponivel`: o Groq está configurado e ainda não foi consentido,
+    então o app pode pedir o consentimento e repetir o pedido."""
+
+    def __init__(self, externo_disponivel: bool, limite_externo: bool = False) -> None:
+        super().__init__("A IA não está disponível agora.")
+        self.externo_disponivel = externo_disponivel
+        # O Groq respondeu 429 (limite de uso do provedor): a mensagem ao Usuário é outra.
+        self.limite_externo = limite_externo
 
 
 class LocalLLMClient:
@@ -192,6 +210,10 @@ class LocalLLMClient:
 
     def is_groq_available(self) -> bool:
         return bool(self.allow_external_llm and self.enable_groq and self.groq_api_key)
+
+    def externo_configurado(self) -> bool:
+        """Groq liberado no ambiente (`ALLOW_EXTERNAL_LLM` e chave), mesmo com `LLM_PROVIDER=ollama`."""
+        return bool(self.allow_external_llm and self.groq_api_key)
 
     def is_ollama_available(self) -> bool:
         if not self.enable_ollama:
@@ -304,6 +326,8 @@ class LocalLLMClient:
                         return parsed
                     obs.update(level="WARNING", status_message="JSON fora do esquema esperado")
             except Exception as exc:
+                if isinstance(exc, httpx.HTTPStatusError) and exc.response.status_code == 429:
+                    marcar_limite_externo()
                 obs.update(level="ERROR", status_message=f"{type(exc).__name__}: {exc}")
                 return None
         return None
@@ -509,11 +533,16 @@ class LocalLLMClient:
 
     @staticmethod
     def _mecanismo(llm_result: Dict[str, Any], extractive: Dict[str, Any]) -> str:
-        """Mecanismo opcional (#67): se o LLM disse que não há base, a resposta não ganha texto extrativo."""
+        """Mecanismo opcional (#67): se o LLM disse que não há base, a resposta não ganha texto extrativo.
+
+        Com o mecanismo escrito pelo LLM (com citação válida), vale só ele: acrescentar o mecanismo extrativo
+        ao lado, com mais de 2.000 caracteres das fontes, deixava a resposta longa e repetida. O extrativo só
+        entra quando o LLM não escreveu nenhum mecanismo (vazio, por exemplo depois de frases sem citação
+        literal removidas)."""
         mecanismo = str(llm_result.get("physiological_mechanism") or "").strip()
-        if mecanismo == FRASE_SEM_BASE:
+        if mecanismo:
             return mecanismo
-        return f"{mecanismo} ({extractive['physiological_mechanism']})".strip()
+        return f"({extractive['physiological_mechanism']})".strip()
 
     @staticmethod
     def _merge_llm_with_extractive(
@@ -572,7 +601,16 @@ class LocalLLMClient:
 
         self.ultima_verificacao, self.ultima_resposta_aceita = None, None
         self.ultimas_frases_removidas, self.ultimos_rotulos_corrigidos = [], []
-        if not groq_ready and not ollama_ready:
+        # Reserva externa do chat: depois do Ollama, só com o consentimento do pedido e o Groq liberado.
+        reserva_externa = EXTERNO_PERMITIDO.get() and self.externo_configurado() and not groq_ready
+
+        def _sem_llm() -> IaIndisponivel:
+            return IaIndisponivel(self.externo_configurado() and not EXTERNO_PERMITIDO.get(),
+                                  limite_externo=limite_externo_atingido())
+
+        if not groq_ready and not ollama_ready and not reserva_externa:
+            if EXIGE_LLM.get():
+                raise _sem_llm()
             extractive["_fundamentacao"] = {"status": "extrativa", "problemas": []}
             return extractive, "local_extractive_synthesis"
 
@@ -671,6 +709,18 @@ class LocalLLMClient:
                         break
                     return resultado
 
+        # 3. Reserva externa: Ollama fora ou sem resposta (não rejeitada), com consentimento no pedido.
+        if reserva_externa and not rejeitadas:
+            for model_name in [self.groq_model, self.groq_fallback_model]:
+                if not model_name:
+                    continue
+                llm_result = self._call_groq_model(model_name, user_prompt, **extra)
+                if llm_result:
+                    resultado = _processar(llm_result, f"groq:{model_name}")
+                    if resultado is None:
+                        break
+                    return resultado
+
         if rejeitadas:
             extractive["_fundamentacao"] = {
                 "status": "extrativa_apos_citacao_invalida",
@@ -678,5 +728,7 @@ class LocalLLMClient:
             }
         else:
             # O LLM estava disponível e não respondeu (tempo limite, erro, JSON fora do esquema).
+            if EXIGE_LLM.get():
+                raise _sem_llm()
             extractive["_fundamentacao"] = {"status": "extrativa_apos_falha_do_llm", "problemas": []}
         return extractive, "local_extractive_synthesis"

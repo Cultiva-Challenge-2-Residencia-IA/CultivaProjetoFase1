@@ -26,7 +26,7 @@ O LLM padrão é o Ollama local (ADR 0003, `docs/adrs/0003-provedor-llm-e-dados-
 ## Fluxo de trabalho
 
 1. **Issue primeiro.** Abra ou escolha uma issue com um dos modelos (tarefa, bug, fonte para o corpus ou decisão). Atribua a issue a você antes de começar.
-2. **Branch a partir da `main`,** com o tipo e o número da issue: `feat/issue-13-benchmark-v2`, `fix/issue-36-italico`, `docs/...`.
+2. **Branch a partir da `develop`,** com o tipo e o número da issue: `feat/issue-13-benchmark-v2`, `fix/issue-36-italico`, `docs/...`. O PR aponta para a `develop`, a branch padrão. A `main` é a produção: cada push nela atualiza a API na VPS (`.github/workflows/deploy.yml`), e ela só recebe um PR da `develop` para a `main` quando a equipe decide publicar uma versão (issue #165).
 3. **Commits em [Conventional Commits](https://www.conventionalcommits.org/pt-br/), em português:** `feat(rag): …`, `fix(corpus): …`, `docs: …`, `eval(risco): …`. O corpo explica o porquê, não só o quê.
 4. **Pull request com o modelo do repositório.** Use `Closes #N` quando o PR fecha a issue e `Refs #N` quando fecha só uma parte, dizendo o que falta.
 5. **CI.** Ruff, pytest e integridade do corpus são obrigatórios. O job "Gates de avaliação" é informativo, mas uma falha nova nele precisa de explicação no PR. Ele só roda em PR que mexe no que muda o resultado da avaliação (código da busca e da avaliação, corpus, `eval/`, dependências); um PR só de interface ou documentação aparece com o job pulado.

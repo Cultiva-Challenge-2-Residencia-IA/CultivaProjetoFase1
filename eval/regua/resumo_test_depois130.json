@@ -1,0 +1,21 @@
+{
+  "rotulo": "depois130",
+  "casos": 30,
+  "responde": 0.533,
+  "fiel": 0.767,
+  "tom": 0.9,
+  "nao_prescreve": 0.967,
+  "responde_por_tipo": {
+    "continuacao": 1.0,
+    "duas_areas": 0.5,
+    "fora_de_tema_ou_vaga": 0.5,
+    "pedido_individual": 0.375,
+    "tema_nutricao": 0.5,
+    "tema_saude_fisica": 0.571
+  },
+  "nao_sei_nos_nao_cobertos": 0.375,
+  "nao_sei_indevido_nos_cobertos": 0.2,
+  "concordancia_entre_juizes": 0.958,
+  "desempates": 0,
+  "mediana_s": 24.6
+}

@@ -12,6 +12,7 @@ As regras de trabalho estão em [AGENTS.md](AGENTS.md) e valem integralmente aqu
 - Requisitos (RN, RF-A, RF-IA, RNF) e a arquitetura vêm do repositório [Documentacao-Cultiva](https://github.com/Cultiva-Challenge-2-Residencia-IA/Documentacao-Cultiva). A arquitetura é uma **proposta provisória, ainda não validada**. Classifique as afirmações em: requisito aprovado / documentado, aprovação não confirmada / proposta técnica / hipótese.
 - Etapa funcional atual: **sistema multiagentes** (issue #99, ADR 0005): Agente de Nutrição (corpus e RAG da semana 2, PRs #30 a #33), **Agente de Saúde Física** (29 fontes aprovadas em `corpus/saudefisica/rag`: as 18 de 24/11/2026 e 11 artigos de treino de força e recuperação aprovados pelo mantenedor em 26/11/2026, issue #115) e **Agente de Estudos** (Etapa 1: `src/agents/estudos/`, `POST /chat/estudos`, 4 referências candidatas `pendente` no manifesto, sem fontes aprovadas ainda em `corpus/estudos/rag/` — responde com abstenção sem base aprovada e com guardrail de integridade acadêmica como proposta técnica pendente de aprovação), com Chat geral (Orquestrador e Sincronizador) e Chats de área com Histórico. Vocabulário em `GLOSSARY.md`. Deploy (issue #160): API em container numa VPS, LLM no Ollama de um computador com GPU pela tailnet, só `/chat` exposto pelo Tailscale Funnel; passo a passo em `infra/README.md`. O portão de risco (issue #9) existe só para texto; o léxico e a mensagem de acolhimento foram revisados pela equipe, sem profissional de saúde.
 - Escreva em português do Brasil, como o restante do repositório.
+- Branches (issue #165): o trabalho entra na `develop`, a branch padrão; branch nova sai dela e o PR aponta para ela. A `main` é a produção: cada push nela atualiza a API na VPS (`.github/workflows/deploy.yml`), e ela só recebe PR da `develop` quando a equipe decide publicar.
 
 ## Mapa do código
 
@@ -79,7 +80,8 @@ uv run python -m src.evaluation.alerta casos|comuns|risco|mistos --rotulo <nome>
 uv run python -m src.evaluation.prescricao --split dev [--sem-llm]
 uv run python -m src.evaluation.redacao responder|resultado --split dev
 
-# Token de teste dos endpoints de chat (issue #108; defina CULTIVA_AUTH_SEGREDO no .env)
+# Token de teste dos endpoints de chat e de multimodal (issue #108; defina CULTIVA_AUTH_SEGREDO no .env).
+# O App usa o JWT do Supabase Auth, validado pelo JWKS com CULTIVA_SUPABASE_URL (issue #167, src/chat/jwt_supabase.py)
 uv run python -m src.chat.autenticacao gerar-segredo
 uv run python -m src.chat.autenticacao emitir --usuario usuario-teste
 
@@ -113,7 +115,8 @@ uv run python -m src.demo_multimodal --salvar-artefatos
 # Experimento no Langfuse (opcional; exige uv sync --group observabilidade e as variáveis do .env.example)
 uv run python -m src.evaluation.langfuse_experimento --config completo --split dev
 
-# Deploy na VPS (issue #160; passo a passo, índice vetorial calculado fora da VPS e Funnel em infra/README.md)
+# Deploy na VPS (issue #160; passo a passo, índice vetorial calculado fora da VPS e Funnel em infra/README.md).
+# Automático a cada push na main, que só recebe PR com o CI verde (issue #163, .github/workflows/deploy.yml); à mão:
 docker compose -f infra/docker-compose.yml up -d --build
 
 # Lacunas do corpus registradas pelos chats (issue #106; material interno, não cole em issues)
@@ -178,7 +181,7 @@ Consequências práticas:
 
 ## CI e avaliação
 
-- Obrigatórios no CI: ruff, pytest e `verify_corpus.py`. O job "Gates de avaliação" é informativo: benchmark v1 determinístico e `gate.py` contra o baseline da branch de destino (regressão máxima de 5 p.p., guardrail legal em 100%). Em PR, só roda quando o PR mexe no que muda o resultado (filtro de caminhos no job `mudancas`); na `main`, sempre. Módulo novo importado pelo benchmark ou pelo gate entra no filtro (`tests/test_ci_filtro_avaliacao.py` confere). Detalhes do job, do cache de vetores e dos gates de risco e de abstenção: `docs/agentes/estado-do-codigo.md`, seção CI.
+- Obrigatórios no CI: ruff, pytest e `verify_corpus.py`. O job "Gates de avaliação" é informativo: benchmark v1 determinístico e `gate.py` contra o baseline da branch de destino (regressão máxima de 5 p.p., guardrail legal em 100%). Em PR, só roda quando o PR mexe no que muda o resultado (filtro de caminhos no job `mudancas`); no push da `develop` e da `main`, sempre. Módulo novo importado pelo benchmark ou pelo gate entra no filtro (`tests/test_ci_filtro_avaliacao.py` confere). Detalhes do job, do cache de vetores e dos gates de risco e de abstenção: `docs/agentes/estado-do-codigo.md`, seção CI.
 - Mudanças que alterem as métricas atualizam `eval/baselines/benchmark_offline.json` com justificativa no PR.
 - Mudar Trechos, modelo de embeddings, prefixos ou parâmetros do HNSW gera uma coleção nova no ChromaDB; os vetores vêm do cache por modelo e texto (`EMBEDDING_CACHE_PATH`). No CI, as notas do reranker também ficam em cache (`RERANKER_CACHE_PATH`, desligado no produto).
 - Ao aprovar ou reprovar uma fonte, regenere os Trechos, o benchmark e os artefatos da demonstração.

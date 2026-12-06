@@ -136,6 +136,7 @@ def test_endpoint_de_resumo_recusa_arquivo_invalido_e_aceita_pdf(monkeypatch):
         {"frase": "Segundo o documento, o almoço tem 2 conchas de feijão.", "fontes": ["D1"],
          "citacao": "4 colheres de sopa de arroz e 2 conchas de feijão"}]))
     monkeypatch.setattr(api, "resumir_pdf", lambda dados: modulo.resumir_pdf(dados, chamar=modulo._chamar_llm))
+    monkeypatch.setenv("CULTIVA_AUTH_DESLIGADA", "true")
     cliente = TestClient(api.app)
     ok = cliente.post("/multimodal/pdf/resumo", files={"arquivo": ("plano.pdf", _pdf(PLANO), "application/pdf")})
     assert ok.status_code == 200 and ok.json()["frases"][0]["fontes"] == ["D1"] and ok.json()["requer_confirmacao"]
@@ -211,6 +212,7 @@ def test_endpoint_roda_o_processamento_fora_do_event_loop(monkeypatch):
         return resumir_pdf(dados, chamar=_modelo([{"frase": FRASE_NAO_CONSTA, "fontes": []}]))
 
     monkeypatch.setattr(api, "resumir_pdf", resumo_falso)
+    monkeypatch.setenv("CULTIVA_AUTH_DESLIGADA", "true")
     cliente = TestClient(api.app)
     assert cliente.post("/multimodal/pdf/resumo", files={"arquivo": ("p.pdf", _pdf(PLANO), "application/pdf")}).status_code == 200
     assert no_event_loop == [False]

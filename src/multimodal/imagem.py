@@ -54,6 +54,11 @@ SEM_TABELA = ("Não encontrei uma tabela de informação nutricional nesta image
               "inteira, de frente, com o cabeçalho (100 g, porção e %VD) visível.")
 AVISO_NAO_CONFIRMADO = ("Valores que não puderam ser confirmados por duas leituras independentes da foto "
                         "aparecem sem número: confira na embalagem.")
+AVISO_LEITURA_UNICA = ("O OCR não conseguiu ler esta foto (embalagem curva, foco ou luz), então os valores vêm só da "
+                       "leitura por visão do modelo, sem a confirmação de uma segunda leitura. Confira cada número "
+                       "na embalagem antes de salvar.")
+AVISO_ROTULO_SEM_FONTES = ("Valores lidos da foto do rótulo, sem cálculo nem avaliação do produto; confira na "
+                           "embalagem antes de salvar.")
 AVISO_ROTULO = ("Valores lidos da foto do rótulo, sem cálculo nem avaliação do produto. O que aparece "
                 "sobre o tema vem das fontes citadas; confira na embalagem antes de salvar.")
 
@@ -386,6 +391,7 @@ class ResultadoRotulo:
     avisos: List[str] = field(default_factory=list)
     resposta_fixa: Optional[str] = None
     instrucao_escondida: bool = False
+    leitura_unica: bool = False  # valores só da visão: o OCR não achou a tabela
     modelo: str = ""
     segundos: float = 0.0
     requer_confirmacao: bool = True
@@ -435,6 +441,7 @@ def _explicar(resultado: ResultadoRotulo, buscar: Callable[[str], List[Retrieved
     resultado.frases_removidas = removidas
 
 
+
 def _chamar_explicacao(usuario: str, modelo: str, base_url: str) -> Optional[Dict[str, Any]]:
     return pdf._chamar_llm(usuario, modelo, base_url, sistema=SISTEMA_EXPLICACAO)
 
@@ -458,24 +465,38 @@ def ler_rotulo(
         resultado.resposta_fixa = pdf.AVISO_INJECAO
         return resultado
     tabela = ler_tabela_ocr(palavras)
-    if len(tabela["valores"]) < 2:  # sem cabeçalho ou sem linhas reconhecidas: não há o que confirmar
-        resultado.resposta_fixa = SEM_TABELA
-        return resultado
-    resultado.tem_tabela = True
     resultado.alto_em = selos_no_recorte(imagem, palavras)
     bruto = visao(dados, modelo, base_url)
-    resultado.nutrientes, resultado.nao_confirmados, resultado.divergencias = combinar(
-        tabela["valores"], ler_tabela_visao(bruto))
-    porcao_visao = str((bruto or {}).get("porcao") or "") if isinstance(bruto, dict) else ""
-    if tabela["porcao"] and numeros(tabela["porcao"]) and numeros(tabela["porcao"]) == numeros(porcao_visao):
-        resultado.porcao = tabela["porcao"]
+    if len(tabela["valores"]) < 2:
+        # O OCR não achou a tabela (embalagem curva, foco, luz). Se a visão achou, os valores saem como
+        # leitura única, avisados; senão, não há tabela.
+        valores_visao = ler_tabela_visao(bruto)
+        if len(valores_visao) < 2:
+            resultado.resposta_fixa = SEM_TABELA
+            return resultado
+        resultado.tem_tabela, resultado.leitura_unica = True, True
+        resultado.nutrientes = [
+            {"campo": campo, "nutriente": CAMPOS[campo][0], "unidade": CAMPOS[campo][1],
+             "por_100": valores_visao[campo].get("por_100"), "por_porcao": valores_visao[campo].get("por_porcao")}
+            for campo in ORDEM if campo in valores_visao]
+        porcao_visao = str((bruto or {}).get("porcao") or "").strip() if isinstance(bruto, dict) else ""
+        resultado.porcao = porcao_visao or None
+        resultado.avisos.append(AVISO_LEITURA_UNICA)
+    else:
+        resultado.tem_tabela = True
+        resultado.nutrientes, resultado.nao_confirmados, resultado.divergencias = combinar(
+            tabela["valores"], ler_tabela_visao(bruto))
+        porcao_visao = str((bruto or {}).get("porcao") or "") if isinstance(bruto, dict) else ""
+        if tabela["porcao"] and numeros(tabela["porcao"]) and numeros(tabela["porcao"]) == numeros(porcao_visao):
+            resultado.porcao = tabela["porcao"]
     if bruto is None:
         resultado.avisos.append("A leitura por visão não respondeu; nenhum valor pôde ser confirmado.")
-    if any(n["por_100"] is None or n["por_porcao"] is None for n in resultado.nutrientes):
+    if not resultado.leitura_unica and any(
+            n["por_100"] is None or n["por_porcao"] is None for n in resultado.nutrientes):
         resultado.avisos.append(AVISO_NAO_CONFIRMADO)
     if buscar and any(n["por_100"] or n["por_porcao"] for n in resultado.nutrientes):
         _explicar(resultado, buscar, modelo, base_url, chamar)
-    resultado.avisos.append(AVISO_ROTULO)
+    resultado.avisos.append(AVISO_ROTULO if buscar else AVISO_ROTULO_SEM_FONTES)
     resultado.segundos = round(time.perf_counter() - inicio, 2)
     return resultado
 

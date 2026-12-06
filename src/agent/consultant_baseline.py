@@ -9,6 +9,8 @@ from src.agent.llm_client import LocalLLMClient
 from src.agent.llm_client import SYSTEM_PROMPT_CONSULTANT, SYSTEM_PROMPT_SEM_CONTEXTO
 from src.agent.traceability import corpus_version_do_indice, new_response_id, passages_fingerprint
 from src.config import (
+    AVALIADOR_EVIDENCIA_NUTRICAO,
+    AVALIADOR_EVIDENCIA_SAUDE_FISICA,
     FILTRO_RELEVANCIA_LIMIAR_NUTRICAO,
     FILTRO_RELEVANCIA_LIMIAR_SAUDE_FISICA,
     FILTRO_RELEVANCIA_NUTRICAO,
@@ -79,6 +81,7 @@ class NutritionConsultantBaseline:
         com_portao_de_risco: bool = True,
         reranker_na_busca: Optional[bool] = None,
         filtro_relevancia: Optional[bool] = None,
+        avaliador_evidencia: Optional[bool] = None,
     ) -> None:
         self.chunker = ContextualChunker()
         # Base padrão: Trechos do corpus curado (ADR 0002), com o gate de aprovação.
@@ -118,6 +121,16 @@ class NutritionConsultantBaseline:
             from src.agent.llm_json import ClienteJsonOllama
 
             self.reformulacao_llm = ClienteJsonOllama("reformulacao_busca", num_predict=256)
+        # Avaliador de evidência antes da síntese (issue #130): só com o Ollama local (ADR 0004).
+        if avaliador_evidencia is None:
+            avaliador_evidencia = (
+                AVALIADOR_EVIDENCIA_SAUDE_FISICA if self.area == "saude_fisica" else AVALIADOR_EVIDENCIA_NUTRICAO
+            )
+        self.avaliador_llm = None
+        if avaliador_evidencia and enable_ollama:
+            from src.agent.llm_json import ClienteJsonOllama
+
+            self.avaliador_llm = ClienteJsonOllama("avaliador_evidencia", num_predict=256)
         self.guardrail = LegalGuardrail()
         self.llm_client = LocalLLMClient(enable_ollama=enable_ollama)
         self.enable_taco_tool = enable_taco_tool

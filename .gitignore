@@ -13,3 +13,6 @@ data/conversas.sqlite3*
 # Saídas brutas da comparação de modelos locais (issue #55), regeneráveis
 data/modelo_local/
 data/comparacao_guardrails/
+
+# Versão gravada pelo deploy (.github/workflows/deploy.yml)
+RELEASE

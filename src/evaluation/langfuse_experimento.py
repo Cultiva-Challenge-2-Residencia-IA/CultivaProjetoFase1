@@ -423,6 +423,8 @@ def main(argv: Optional[List[str]] = None) -> None:
     parser.add_argument("--nome", help="Nome da execução no Langfuse (padrão: modo, split e data).")
     args = parser.parse_args(argv)
 
+    # O golden set é sintético: aqui o texto vai aos traces (no chat, só com o consentimento do Usuário).
+    observabilidade.definir_texto_permitido(True)
     resultado = executar(
         enable_llm=not args.no_ollama, split=args.split, nome=args.nome, nome_config=args.config,
         permitir_fallback=args.permitir_fallback, incluir_test=args.incluir_test,

@@ -73,6 +73,10 @@ PRESCRICAO_LLM = os.getenv("CULTIVA_PRESCRICAO_LLM", "true").strip().lower() in 
 # (CULTIVA_AUTH_SEGREDO) e a flag de desenvolvimento (CULTIVA_AUTH_DESLIGADA) são lidos a cada pedido,
 # não aqui; esta é só a validade dos tokens de teste emitidos pela linha de comando.
 AUTH_VALIDADE_PADRAO_S = int(os.getenv("CULTIVA_AUTH_VALIDADE_S", "3600"))
+# Pedidos por minuto por Usuário nos POST de chat e de multimodal (0 desliga). Em memória, 1 worker.
+LIMITE_POR_MINUTO = int(os.getenv("CULTIVA_LIMITE_POR_MINUTO", "6"))
+# Origens CORS da versão web do app, separadas por vírgula. Vazio: sem CORS.
+CORS_ORIGENS = [o.strip() for o in os.getenv("CULTIVA_CORS_ORIGENS", "").split(",") if o.strip()]
 # Reescrita de consulta com o LLM local (issue #99): pergunta de continuação e área das mensagens sem
 # termo. Ligada por padrão.
 REESCRITA_LLM = os.getenv("CULTIVA_REESCRITA_LLM", "true").strip().lower() in {"1", "true", "sim", "yes"}
@@ -147,6 +151,8 @@ GROQ_BASE_URL = os.getenv("GROQ_BASE_URL", "https://api.groq.com/openai/v1")
 GROQ_MODEL = os.getenv("GROQ_MODEL", "openai/gpt-oss-120b")
 GROQ_FALLBACK_MODEL = os.getenv("GROQ_FALLBACK_MODEL", "qwen/qwen3.8-27b")
 GROQ_TIMEOUT = float(os.getenv("GROQ_TIMEOUT", "30.0"))
+# Visão do Groq, só no reserva da importação de documentos e só com consentimento do pedido (ADR 0003, adendo).
+GROQ_VISION_MODEL = os.getenv("GROQ_VISION_MODEL", "meta-llama/llama-4-scout-17b-16e-instruct")
 
 # Configurações do Modelo Local (Ollama - Fallback Opcional)
 OLLAMA_BASE_URL = os.getenv("OLLAMA_BASE_URL", "http://localhost:11434")
@@ -263,6 +269,15 @@ FILTRO_RELEVANCIA_LIMIAR_ESTUDOS = float(os.getenv("FILTRO_RELEVANCIA_LIMIAR_EST
 # Reformulação pelo LLM quando nenhum Trecho passa: desligada, porque no dev tirou da lacuna também
 # casos sem base (lacuna de 0,714 para 0,643).
 REFORMULACAO_LLM = _ligado("CULTIVA_REFORMULACAO_LLM", "false")
+# Avaliador de evidência antes da síntese (issue #130, src/rag/avaliador_evidencia.py): o LLM local diz
+# quais Trechos respondem à pergunta; sem nenhum, a resposta é a lacuna explícita. Desligado nas duas
+# áreas até a medição da régua (eval/avaliador/criterios.md).
+AVALIADOR_EVIDENCIA_NUTRICAO = _ligado("CULTIVA_AVALIADOR_EVIDENCIA_NUTRICAO", "false")
+AVALIADOR_EVIDENCIA_SAUDE_FISICA = _ligado("CULTIVA_AVALIADOR_EVIDENCIA_SAUDE_FISICA", "false")
+# Versão do prompt do avaliador (v1, v2 ou v3; ver src/rag/avaliador_evidencia.py).
+AVALIADOR_EVIDENCIA_VERSAO = os.getenv("CULTIVA_AVALIADOR_EVIDENCIA_VERSAO", "v1").strip().lower()
+if AVALIADOR_EVIDENCIA_VERSAO not in ("v1", "v2", "v3"):
+    raise ValueError(f"CULTIVA_AVALIADOR_EVIDENCIA_VERSAO deve ser v1, v2 ou v3, e veio {AVALIADOR_EVIDENCIA_VERSAO!r}")
 # Trecho hipotético (HyDE) na busca só do Agente de Saúde Física (CULTIVA_HYDE_NA_BUSCA vale para as
 # duas). Desligado pela regra do dev: com o e5-large, MRR da fonte +0,037 (a regra pede +0,05), e as
 # duas consultas extras levam o agente de cerca de 1,3 s para 4,2 s. Com o MiniLM: +0,075 no dev, −0,042 no test.
@@ -296,6 +311,10 @@ ALLOW_EXTERNAL_LANGFUSE = os.getenv("ALLOW_EXTERNAL_LANGFUSE", "false").strip().
 # Versão do código registrada em cada trace (campo "release" do Langfuse). Sem a variável, usa o
 # commit atual do Git, para comparar traces de antes e depois de um merge.
 LANGFUSE_RELEASE = os.getenv("LANGFUSE_RELEASE", "").strip()
+# Texto das conversas do chat nos traces (ADR 0003, decisão 8). "consentimento" (padrão): os traces levam só
+# metadados, e o texto mascarado só entra nos pedidos em que o Usuário ligou o compartilhamento no app;
+# "sempre": sempre (desenvolvimento local, dados sintéticos); "nunca": nunca.
+LANGFUSE_TEXTO_DO_CHAT = os.getenv("LANGFUSE_TEXTO_DO_CHAT", "consentimento").strip().lower()
 
 
 def destino_local(url: str) -> bool:

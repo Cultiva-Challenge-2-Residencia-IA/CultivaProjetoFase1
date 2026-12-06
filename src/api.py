@@ -1,8 +1,10 @@
 import sys
 import threading
+import time
 from typing import Optional
 from typing import List
 
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi import Depends, FastAPI, File, Form, HTTPException, UploadFile
 from fastapi.concurrency import run_in_threadpool
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
@@ -10,7 +12,15 @@ from pydantic import BaseModel, Field
 
 from src.agent.consultant_baseline import NutritionConsultantBaseline
 from src.rag.corpus_loader import inventario_de_fontes
-from src.config import TOP_K_FINAL
+from fastapi.responses import JSONResponse
+from src.agent.llm_client import IaIndisponivel
+from src.agent.groq_json import ClienteJsonGroq, externo_liberado
+from src.agent.llm_json import ClienteJsonOllama
+from src.multimodal.pdf import extrair_paginas
+from src.multimodal.plano_alimentar import IaLocalIndisponivel, PlanoInvalido, estruturar as estruturar_plano
+from src.multimodal.transcricao import transcrever, visao_externa, visao_ollama
+from src.config import GROQ_MODEL, GROQ_VISION_MODEL, OLLAMA_FALLBACK_MODEL, OLLAMA_MODEL
+from src.config import CORS_ORIGENS, LIMITE_POR_MINUTO, TOP_K_FINAL
 from src.models.schemas import ConsultantResponse
 from src.agent.traceability import register_incorrect_feedback, save_response_trace
 from src.observabilidade import registrar_feedback_incorreto
@@ -20,6 +30,7 @@ from src.chat.autenticacao import (
     configuracao_do_ambiente,
     verificar_token,
 )
+from src.chat.jwt_supabase import JwksIndisponivel, verificador_do_ambiente
 from src.chat.servico import CHATS, ConversaDeOutroUsuario, RespostaDoChat, ServicoDeChat
 from src.multimodal.imagem import (MAX_BYTES_IMAGEM, MAX_FOTOS, ImagemInvalida, ler_rotulo, perguntar_fotos,
                                    resumir_fotos)
@@ -33,6 +44,10 @@ app = FastAPI(
     ),
     version="0.1.0",
 )
+
+if CORS_ORIGENS:  # versão web do app (issue #167); lista vazia por padrão
+    app.add_middleware(CORSMiddleware, allow_origins=CORS_ORIGENS, allow_methods=["GET", "POST", "PUT", "DELETE"],
+                       allow_headers=["Authorization", "Content-Type"])
 
 _consultant_instance: Optional[NutritionConsultantBaseline] = None
 
@@ -78,14 +93,45 @@ def usuario_autenticado(
         return None
     if configuracao.modo == "nao_configurada":
         raise HTTPException(status_code=503, detail=(
-            "Autenticação não configurada: defina CULTIVA_AUTH_SEGREDO (ou, só para uso local com dados "
-            "sintéticos, CULTIVA_AUTH_DESLIGADA=true)."))
+            "Autenticação não configurada: defina CULTIVA_SUPABASE_URL ou CULTIVA_AUTH_SEGREDO (ou, só para "
+            "uso local com dados sintéticos, CULTIVA_AUTH_DESLIGADA=true)."))
     if credenciais is None or credenciais.scheme.lower() != "bearer":
         raise HTTPException(status_code=401, detail="Token ausente.", headers={"WWW-Authenticate": "Bearer"})
+    token = credenciais.credentials
     try:
-        return verificar_token(credenciais.credentials, configuracao.segredo)
-    except TokenInvalido as erro:
-        raise HTTPException(status_code=401, detail=str(erro), headers={"WWW-Authenticate": "Bearer"}) from None
+        if configuracao.segredo is not None and token.startswith("v1."):
+            return verificar_token(token, configuracao.segredo)
+        if configuracao.supabase_url is not None:
+            return verificador_do_ambiente(configuracao.supabase_url).verificar(token)
+        if configuracao.segredo is not None:
+            return verificar_token(token, configuracao.segredo)
+        raise TokenInvalido("Token inválido.")
+    except JwksIndisponivel:
+        raise HTTPException(status_code=503, detail="Validação de identidade indisponível.") from None
+    except TokenInvalido:
+        raise HTTPException(status_code=401, detail="Token inválido.", headers={"WWW-Authenticate": "Bearer"}) from None
+
+
+_janelas_de_uso: dict = {}
+_trava_de_uso = threading.Lock()
+
+
+def limite_por_usuario(autenticado: Optional[str] = Depends(usuario_autenticado)) -> None:
+    """Limite de pedidos por minuto por Usuário (`CULTIVA_LIMITE_POR_MINUTO`, 0 desliga). Em memória:
+    a API roda com 1 worker (issue #167)."""
+    limite = LIMITE_POR_MINUTO
+    if limite <= 0:
+        return
+    chave = autenticado or "desenvolvimento"
+    agora = time.monotonic()
+    with _trava_de_uso:
+        janela = [t for t in _janelas_de_uso.get(chave, []) if agora - t < 60]
+        if len(janela) >= limite:
+            _janelas_de_uso[chave] = janela
+            raise HTTPException(status_code=429, detail="Muitos pedidos em pouco tempo. Aguarde um minuto.",
+                                headers={"Retry-After": "60"})
+        janela.append(agora)
+        _janelas_de_uso[chave] = janela
 
 
 def _usuario_do_pedido(autenticado: Optional[str], informado: Optional[str]) -> str:
@@ -106,6 +152,11 @@ class MensagemDoChat(BaseModel):
     conversa_id: str = Field(..., min_length=1, max_length=200)
     mensagem: str = Field(..., min_length=1, max_length=4000)
     top_k: int = Field(default=TOP_K_FINAL, ge=1, le=10)
+    # O Usuário consentiu o envio ao Groq se o Ollama estiver fora (ADR 0003, adendo de 2026-12-06).
+    permitir_externo: bool = False
+    # O Usuário aceitou compartilhar o texto mascarado da conversa com a equipe, para melhorar o serviço
+    # (traces do Langfuse, ADR 0003, decisão 8). Sem o aceite, os traces levam só metadados.
+    compartilhar_texto: bool = False
 
 
 class ConsultRequest(BaseModel):
@@ -168,7 +219,8 @@ def incorrect_answer_feedback(request: IncorrectAnswerFeedback) -> dict:
 
 @app.post("/chat/{chat}", response_model=RespostaDoChat)
 def chat_endpoint(chat: str, pedido: MensagemDoChat,
-                  autenticado: Optional[str] = Depends(usuario_autenticado)) -> RespostaDoChat:
+                  autenticado: Optional[str] = Depends(usuario_autenticado),
+                  _limite: None = Depends(limite_por_usuario)) -> RespostaDoChat:
     """Chat geral (`geral`) ou Chat de área (`nutricao`, `saude-fisica`, `estudos`), com Histórico da Conversa."""
     usuario_id = _usuario_do_pedido(autenticado, pedido.usuario_id)
     chat = chat.replace("-", "_")
@@ -176,9 +228,16 @@ def chat_endpoint(chat: str, pedido: MensagemDoChat,
         raise HTTPException(status_code=404, detail=f"Chat desconhecido. Use: {', '.join(CHATS)}.")
     try:
         resposta = get_servico_de_chat().enviar(chat, usuario_id, pedido.conversa_id, pedido.mensagem,
-                                                top_k=pedido.top_k)
+                                                top_k=pedido.top_k, permitir_externo=pedido.permitir_externo,
+                                                compartilhar_texto=pedido.compartilhar_texto)
     except ConversaDeOutroUsuario:
         raise HTTPException(status_code=403, detail="Esta conversa_id pertence a outro Usuário.") from None
+    except IaIndisponivel as erro:
+        # Sem LLM o chat não responde com a extrativa: o app explica o motivo e, se `externo_disponivel`,
+        # pede o consentimento para o Groq e repete o pedido.
+        return JSONResponse(status_code=503, content={
+            "detail": "A IA não está disponível agora.", "codigo": "ia_local_indisponivel",
+            "externo_disponivel": erro.externo_disponivel, "limite_externo": erro.limite_externo})
     # RF-IA15: cada resposta de Agente de área entra no registro, como no /consult, para aceitar feedback.
     for resposta_da_area in resposta.respostas.values():
         save_response_trace(resposta_da_area)
@@ -257,7 +316,7 @@ def _perguntar_pdf(dados: bytes, pergunta: str):
     return perguntar_pdf(dados, pergunta, buscar=_buscar_por_area, risco_llm=get_consultant().risco_llm)
 
 
-@app.post("/multimodal/pdf/resumo")
+@app.post("/multimodal/pdf/resumo", dependencies=[Depends(limite_por_usuario)])
 async def resumo_de_pdf(arquivo: UploadFile = File(...)) -> dict:
     """Resumo do PDF enviado, com página e citação literal em cada frase (issue #95, RF-IA14).
     Nada é salvo: a resposta vai para confirmação (RF-A10)."""
@@ -269,7 +328,7 @@ async def resumo_de_pdf(arquivo: UploadFile = File(...)) -> dict:
         raise HTTPException(status_code=422, detail=str(erro)) from erro
 
 
-@app.post("/multimodal/pdf/pergunta")
+@app.post("/multimodal/pdf/pergunta", dependencies=[Depends(limite_por_usuario)])
 async def pergunta_sobre_pdf(arquivo: UploadFile = File(...), pergunta: str = Form(..., min_length=3)) -> dict:
     """Pergunta sobre o PDF enviado; a resposta cita o documento e, quando útil, Trechos do corpus."""
     dados = await _ler_pdf(arquivo)
@@ -289,14 +348,14 @@ async def _ler_imagem(arquivo: UploadFile) -> bytes:
     return dados
 
 
-@app.post("/multimodal/imagem/rotulo")
-async def rotulo_por_foto(arquivo: UploadFile = File(...)) -> dict:
+@app.post("/multimodal/imagem/rotulo", dependencies=[Depends(limite_por_usuario)])
+async def rotulo_por_foto(arquivo: UploadFile = File(...), explicar: bool = Form(True)) -> dict:
     """Tabela nutricional lida da foto (issue #96): só valores em que o OCR e a visão do modelo
     concordam, selo "ALTO EM" como está no rótulo e o que o corpus diz sobre o tema, com citação."""
     dados = await _ler_imagem(arquivo)
     try:
         # OCR, preparo da imagem e chamada de visão são bloqueantes: no threadpool, para não parar a API.
-        return (await run_in_threadpool(ler_rotulo, dados, _buscar_por_area)).como_dict()
+        return (await run_in_threadpool(ler_rotulo, dados, _buscar_por_area if explicar else None)).como_dict()
     except ImagemInvalida as erro:
         raise HTTPException(status_code=422, detail=str(erro)) from erro
 
@@ -311,7 +370,7 @@ async def _ler_fotos(arquivos: List[UploadFile]) -> List[bytes]:
     return [await _ler_imagem(a) for a in arquivos]
 
 
-@app.post("/multimodal/imagem/documento/resumo")
+@app.post("/multimodal/imagem/documento/resumo", dependencies=[Depends(limite_por_usuario)])
 async def resumo_de_fotos(arquivos: List[UploadFile] = File(...)) -> dict:
     """Resumo de um documento impresso fotografado (uma foto por página), pelo fluxo do PDF."""
     try:
@@ -320,13 +379,80 @@ async def resumo_de_fotos(arquivos: List[UploadFile] = File(...)) -> dict:
         raise HTTPException(status_code=422, detail=str(erro)) from erro
 
 
-@app.post("/multimodal/imagem/documento/pergunta")
+@app.post("/multimodal/imagem/documento/pergunta", dependencies=[Depends(limite_por_usuario)])
 async def pergunta_sobre_fotos(arquivos: List[UploadFile] = File(...), pergunta: str = Form(..., min_length=3)) -> dict:
     dados = await _ler_fotos(arquivos)
     try:
         return (await run_in_threadpool(_perguntar_fotos, dados, pergunta)).como_dict()
     except ImagemInvalida as erro:
         raise HTTPException(status_code=422, detail=str(erro)) from erro
+
+
+@app.post("/multimodal/pdf/texto", dependencies=[Depends(limite_por_usuario)])
+async def texto_de_pdf(arquivo: UploadFile = File(...)) -> dict:
+    """Texto nativo do PDF, sem IA (importação de ficha de treino e de plano alimentar). Só páginas com texto
+    selecionável entram; PDF escaneado orienta a usar o Scanner. Nada é salvo (RNF26, RF-A10)."""
+    dados = await _ler_pdf(arquivo)
+    try:
+        paginas = await run_in_threadpool(extrair_paginas, dados)
+    except PDFInvalido as erro:
+        raise HTTPException(status_code=422, detail=str(erro)) from erro
+    com_texto = [p for p in paginas if not p.escaneada]
+    if not com_texto:
+        raise HTTPException(status_code=422, detail=(
+            "Este PDF não tem texto selecionável. Fotografe as páginas no Scanner, opção Documento."))
+    return {"texto": "\n\n".join(p.texto.strip() for p in com_texto), "paginas": len(paginas),
+            "paginas_escaneadas": len(paginas) - len(com_texto), "requer_confirmacao": True}
+
+
+def _transcrever_foto(dados: bytes, permitir_externo: bool):
+    externo = visao_externa(ClienteJsonGroq.de_visao()) if (permitir_externo and externo_liberado()) else None
+    return transcrever(dados, visao_ollama(), externo, permitir_externo and externo is not None,
+                       modelo_externo=GROQ_VISION_MODEL)
+
+
+@app.post("/multimodal/imagem/documento/transcricao", dependencies=[Depends(limite_por_usuario)])
+async def transcricao_de_foto(arquivo: UploadFile = File(...), permitir_externo: bool = Form(False)) -> dict:
+    """Texto de uma foto de documento: OCR mais a visão do gemma local. Sem o modelo local, o Groq de visão
+    só entra com `permitir_externo=true` (ADR 0003, adendo); sem nenhum, devolve o texto do OCR com aviso."""
+    dados = await _ler_imagem(arquivo)
+    try:
+        return (await run_in_threadpool(_transcrever_foto, dados, permitir_externo)).como_dict()
+    except ImagemInvalida as erro:
+        raise HTTPException(status_code=422, detail=str(erro)) from erro
+
+
+def _estruturar_plano(texto: str, permitir_externo: bool):
+    locais = [(OLLAMA_MODEL, ClienteJsonOllama("plano_alimentar", modelo=OLLAMA_MODEL, num_predict=4500))]
+    if OLLAMA_FALLBACK_MODEL and OLLAMA_FALLBACK_MODEL != OLLAMA_MODEL:
+        locais.append((OLLAMA_FALLBACK_MODEL,
+                       ClienteJsonOllama("plano_alimentar", modelo=OLLAMA_FALLBACK_MODEL, num_predict=4500)))
+    externo = (GROQ_MODEL, ClienteJsonGroq()) if externo_liberado() else None
+    return estruturar_plano(texto, locais, externo, permitir_externo)
+
+
+@app.post("/multimodal/plano-alimentar", dependencies=[Depends(limite_por_usuario)])
+async def plano_alimentar(texto: Optional[str] = Form(None), arquivo: Optional[UploadFile] = File(None),
+                          permitir_externo: bool = Form(False)) -> dict:
+    """Plano alimentar estruturado a partir de `texto` (até 12.000 caracteres) ou de um PDF. O modelo copia, não
+    calcula. Sem IA local, responde 503 com `externo_disponivel`, para o App pedir consentimento."""
+    if (texto and texto.strip()) == bool(arquivo is not None and arquivo.filename):
+        raise HTTPException(status_code=422, detail="Envie `texto` ou `arquivo`, só um dos dois.")
+    try:
+        if arquivo is not None and arquivo.filename:
+            paginas = await run_in_threadpool(extrair_paginas, await _ler_pdf(arquivo))
+            texto = "\n\n".join(p.texto.strip() for p in paginas if not p.escaneada)
+            if not texto:
+                raise HTTPException(status_code=422, detail=(
+                    "Este PDF não tem texto selecionável. Fotografe as páginas no Scanner, opção Documento."))
+        return (await run_in_threadpool(_estruturar_plano, texto or "", permitir_externo)).como_dict()
+    except PDFInvalido as erro:
+        raise HTTPException(status_code=422, detail=str(erro)) from erro
+    except PlanoInvalido as erro:
+        raise HTTPException(status_code=erro.status, detail=str(erro)) from erro
+    except IaLocalIndisponivel as erro:
+        return JSONResponse(status_code=503, content={
+            "detail": str(erro), "codigo": "ia_local_indisponivel", "externo_disponivel": erro.externo_disponivel})
 
 
 def cli_main() -> None:

@@ -245,8 +245,38 @@ def test_busca_vazia_no_produto_nunca_vira_llm_sem_fonte(monkeypatch) -> None:
     res = consultant.consult("Qual o efeito das fibras no intestino?")
 
     assert res.fundamentacao_status != "llm_sem_contexto"
-    assert res.model_used == "local_extractive_synthesis"
+    # Resposta do LLM sem citação válida: nem ela nem uma extrativa fora do assunto; vale a lacuna do corpus.
+    assert res.fundamentacao_status == "extrativa_apos_citacao_invalida"
+    assert res.model_used == "mensagem_fixa" and res.abstencao
     assert "Fibras aumentam o volume fecal." not in res.evidence_summary
+    assert "não tratam dessa pergunta" in res.evidence_summary
+
+
+def test_citacao_invalida_com_cadeia_do_grafo_mantem_a_extrativa(monkeypatch) -> None:
+    """Com caminho do grafo, a extrativa leva a cadeia causal, que responde: não vira lacuna do corpus."""
+    consultant = NutritionConsultantBaseline(
+        enable_ollama=True, enable_graph_engine=True, enable_taco_tool=False
+    )
+    consultant.llm_client.provider = "groq"
+    consultant.llm_client.groq_api_key = "gsk_test_fake_key"
+    consultant.llm_client.enable_groq = True
+    consultant.llm_client.allow_external_llm = True
+    monkeypatch.setattr(consultant.retriever, "retrieve", lambda *a, **k: [])
+    monkeypatch.setattr(consultant.retriever, "similaridade_maxima", lambda *a, **k: 0.9)
+    sem_fonte = {
+        "evidence_summary": "A pimenta aumenta a absorção da cúrcuma.",
+        "physiological_mechanism": "Inibe a metabolização.",
+        "protocol_findings": "Combinar no preparo.",
+        "food_sources_or_compounds": [],
+        "evidence_grade": "GUIDELINE_CONSENSUS",
+    }
+    monkeypatch.setattr(consultant.llm_client, "_call_groq_model", lambda *a, **k: sem_fonte)
+
+    res = consultant.consult("Misturar pimenta-do-reino com cúrcuma aumenta a absorção da curcumina?")
+
+    assert res.fundamentacao_status == "extrativa_apos_citacao_invalida"
+    assert res.graph_paths, "o grafo tem a cadeia piperina e curcumina"
+    assert res.model_used == "local_extractive_synthesis" and not res.abstencao
 
 
 def _citacao_do_prompt(user_prompt: str, n: int) -> str:
@@ -278,8 +308,8 @@ def test_sintese_com_contexto_guarda_o_texto_bruto_do_llm(monkeypatch) -> None:
     assert res.model_used.startswith("groq:")
     assert res.fundamentacao_status == "llm_citacoes_validas"
     assert consultant.llm_client.ultima_sintese_llm == bruto
-    # Com contexto, a resposta final continua misturando o texto extrativo (comportamento do produto).
-    assert res.physiological_mechanism != bruto["physiological_mechanism"]
+    # Com mecanismo do LLM e citação válida, vale só ele: sem o mecanismo extrativo ao lado.
+    assert res.physiological_mechanism == "Mecanismo do LLM [T1]."
 
 
 def test_lista_de_alimentos_com_objetos_nao_derruba_a_consulta(monkeypatch) -> None:

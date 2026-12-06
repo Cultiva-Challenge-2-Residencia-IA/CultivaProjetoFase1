@@ -5,7 +5,7 @@ name: CI
 on:
   pull_request:
   push:
-    branches: [main]
+    branches: [main, develop]
   workflow_dispatch:
 
 permissions:
@@ -85,7 +85,7 @@ jobs:
   # job pulado por `if:`; um filtro em `on.pull_request.paths` deixaria o check pendente). Os caminhos
   # cobrem os módulos que o benchmark e o gate importam, o corpus, o golden set, o baseline, as
   # dependências e este workflow; tests/test_ci_filtro_avaliacao.py confere que nenhum módulo
-  # importado ficou de fora. Na main e no disparo manual, os gates sempre rodam: mantêm os caches
+  # importado ficou de fora. Na main, na develop e no disparo manual, os gates sempre rodam: mantêm os caches
   # vivos (o GitHub apaga cache sem uso há 7 dias) e pegam o que o filtro deixar passar.
   mudancas:
     name: Mudanças que afetam a avaliação
@@ -144,8 +144,8 @@ jobs:
           python-version: ${{ env.PYTHON_VERSION }}
       - run: uv sync --frozen
       # Vetores pré-calculados (issue #15, ADR 0006). O e5-large (2,2 GB) em CPU leva dezenas de
-      # minutos para indexar o corpus do zero, o que não cabe num CI de PR. O CI da main salva o cache
-      # dos vetores; os PRs restauram o cache mais recente (o próprio, ou o da main) e só calculam os
+      # minutos para indexar o corpus do zero, o que não cabe num CI de PR. O CI da develop e o da main salvam
+      # o cache dos vetores; os PRs restauram o cache mais recente (o próprio, ou o da branch de destino) e só calculam os
       # Trechos novos ou alterados. A chave de cada vetor é o hash do modelo e do texto
       # (CacheDeVetores), então um cache antigo nunca devolve vetor errado.
       - name: Restaurar o modelo de embeddings
@@ -182,7 +182,7 @@ jobs:
       - name: Pré-calcular os vetores dos Trechos
         run: |
           if [ -z "${{ steps.vetores.outputs.cache-matched-key }}" ]; then
-            echo "::warning title=Sem vetores pré-calculados::nenhum cache da main ou deste PR; os vetores de todo o corpus serão calculados (dezenas de minutos em CPU)"
+            echo "::warning title=Sem vetores pré-calculados::nenhum cache da branch de destino ou deste PR; os vetores de todo o corpus serão calculados (dezenas de minutos em CPU)"
           fi
           echo "VETORES_SHA_ANTES=$(sha256sum "$VETORES_CACHE" 2>/dev/null | cut -c1-64)" >> "$GITHUB_ENV"
           echo "NOTAS_SHA_ANTES=$(sha256sum "$RERANKER_CACHE_PATH" 2>/dev/null | cut -c1-64)" >> "$GITHUB_ENV"

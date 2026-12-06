@@ -66,13 +66,29 @@ def test_sem_resposta_da_visao_nada_e_exibido():
     assert all(n["por_100"] is None and n["por_porcao"] is None for n in r.nutrientes)
 
 
-def test_imagem_sem_texto_ou_sem_tabela_nao_chama_o_modelo():
+def test_imagem_sem_texto_nao_chama_o_modelo_e_sem_tabela_so_se_a_visao_tambem_nao_achar():
     def falha(*_):
         raise AssertionError("não deveria chamar o modelo")
     assert m.ler_rotulo(_png(com_tabela=False), visao=falha).resposta_fixa == m.SEM_TEXTO
+    sem_tabela = lambda *_: {"tem_tabela": False, "nutrientes": []}  # noqa: E731
     aviso = m.ler_rotulo(_png("Promoção da semana: leve 3 pague 2 em toda a linha de massas.", com_tabela=False),
-                         visao=falha)
+                         visao=sem_tabela)
     assert aviso.resposta_fixa == m.SEM_TABELA and aviso.nutrientes == []
+
+
+def test_ocr_sem_tabela_mas_visao_com_tabela_vira_leitura_unica_avisada():
+    """Embalagem curva ou desfocada: o OCR falha e a visão lê. Os valores saem, mas avisados e sem confirmação."""
+    r = m.ler_rotulo(_png("Promoção da semana: leve 3 pague 2 em toda a linha de massas.", com_tabela=False),
+                     visao=_visao(CERTO))
+    assert r.tem_tabela and r.leitura_unica and r.resposta_fixa is None and r.requer_confirmacao
+    energia = next(n for n in r.nutrientes if n["campo"] == "valor_energetico")
+    assert (energia["por_100"], energia["por_porcao"]) == ("412", "124")
+    assert m.AVISO_LEITURA_UNICA in r.avisos and m.AVISO_NAO_CONFIRMADO not in r.avisos
+    assert r.porcao == "30 g (1 xícara)"
+
+
+def test_leitura_com_ocr_e_visao_concordando_nao_e_leitura_unica():
+    assert not m.ler_rotulo(_png(), visao=_visao(CERTO)).leitura_unica
 
 
 def test_instrucao_escrita_na_imagem_bloqueia_sem_chamar_o_modelo():
@@ -119,6 +135,7 @@ def test_endpoint_do_rotulo(monkeypatch):
     import src.api as api
     monkeypatch.setattr(api, "ler_rotulo", lambda dados, buscar=None: m.ler_rotulo(dados, visao=_visao(CERTO)))
     monkeypatch.setattr(api, "get_consultant", lambda: None)
+    monkeypatch.setenv("CULTIVA_AUTH_DESLIGADA", "true")
     cliente = TestClient(api.app)
     ok = cliente.post("/multimodal/imagem/rotulo", files={"arquivo": ("r.png", _png(), "image/png")})
     assert ok.status_code == 200 and ok.json()["tem_tabela"] and ok.json()["requer_confirmacao"]
@@ -163,6 +180,12 @@ def test_endpoint_do_rotulo_roda_fora_do_event_loop(monkeypatch):
         return m.ler_rotulo(dados, visao=_visao(CERTO))
 
     monkeypatch.setattr(api, "ler_rotulo", rotulo)
+    monkeypatch.setenv("CULTIVA_AUTH_DESLIGADA", "true")
     cliente = TestClient(api.app)
     assert cliente.post("/multimodal/imagem/rotulo", files={"arquivo": ("r.png", _png(), "image/png")}).status_code == 200
     assert no_event_loop == [False]
+
+
+def test_sem_busca_nao_ha_interpretacao_e_o_aviso_nao_cita_fontes():
+    r = m.ler_rotulo(_png(), buscar=None, visao=_visao(CERTO))
+    assert r.explicacao == [] and m.AVISO_ROTULO_SEM_FONTES in r.avisos and m.AVISO_ROTULO not in r.avisos

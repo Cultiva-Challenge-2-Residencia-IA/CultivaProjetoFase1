@@ -32,6 +32,8 @@ from pydantic import BaseModel, Field
 
 from src.chat.fatos import FatosSQLite
 from src.chat.lacunas import LacunasSQLite
+from src.agent.contexto_externo import LIMITE_EXTERNO
+from src.agent.llm_client import EXIGE_LLM, EXTERNO_PERMITIDO
 from src.config import (AGENTES_EM_PARALELO, FATOS_PRAZO_DIAS, HYDE_NA_BUSCA, HYDE_NA_BUSCA_SAUDE_FISICA,
                         INTENCAO_LLM, JANELA_HISTORICO, MEMORIA_PADRAO, ORCAMENTO_HISTORICO_TOKENS, REDACAO_LLM, REGISTRO_LACUNAS,
                         SUBPERGUNTA_NA_BUSCA_ESTUDOS, SUBPERGUNTA_NA_BUSCA_NUTRICAO,
@@ -40,7 +42,8 @@ from src.guardrails.injection import MENSAGEM_INJECAO, has_prompt_injection
 from src.guardrails.pii import mascarar_dados_pessoais
 from src.guardrails.portoes import avaliar_portoes_de_saude
 from src.models.schemas import ConsultantResponse
-from src.observabilidade import atributos_do_trace, observacao, ocultar_fatos
+from src.observabilidade import (atributos_do_trace, definir_texto_permitido, observacao, ocultar_fatos,
+                                 restaurar_texto_permitido, texto_do_chat_permitido, texto_permitido)
 from src.orquestrador.conversa import resposta_social, resposta_social_valida, tipo_social
 from src.orquestrador.fatos import (CATEGORIA_CONDICAO_SAUDE, FatoDoUsuario, candidatos_em_texto, escolhidos,
                                     extrair_fatos)
@@ -146,6 +149,30 @@ def _chave_da_frase(frase: str) -> str:
     return " ".join(re.findall(r"\w+", MARCADOR.sub(" ", frase))).casefold()
 
 
+# Frase que repete o que já foi dito, com outras palavras: sobreposição das palavras de conteúdo (radicais de 5
+# letras) com uma frase anterior. É aproximada e só pega a repetição quase literal; a causa principal é tratada na
+# instrução do modelo (regra 7 de src/agent/llm_client.py).
+LIMIAR_DE_FRASE_PARECIDA = 0.6
+MINIMO_DE_PALAVRAS_PARA_COMPARAR = 5
+_PALAVRAS_VAZIAS = {"para", "como", "pela", "pelo", "pelos", "pelas", "essa", "esse", "esta", "este", "isso", "mais",
+                    "muito", "entre", "sobre", "sendo", "ainda", "quando", "também", "porque", "deve", "devem"}
+
+
+def _radicais_da_frase(frase: str) -> frozenset:
+    palavras = re.findall(r"\w+", normalize_text(MARCADOR.sub(" ", frase)))
+    return frozenset(p[:5] for p in palavras if len(p) >= 4 and p not in _PALAVRAS_VAZIAS)
+
+
+def _repete_frase_anterior(radicais: frozenset, anteriores: List[frozenset]) -> bool:
+    if len(radicais) < MINIMO_DE_PALAVRAS_PARA_COMPARAR:
+        return False
+    for outra in anteriores:
+        if len(outra) >= MINIMO_DE_PALAVRAS_PARA_COMPARAR:
+            if len(radicais & outra) / min(len(radicais), len(outra)) >= LIMIAR_DE_FRASE_PARECIDA:
+                return True
+    return False
+
+
 MARCA_ESCLARECIMENTO = "esclarecimento"  # nas áreas da mensagem do assistente, no Histórico
 
 
@@ -228,6 +255,7 @@ def texto_da_resposta(resposta: ConsultantResponse, com_nota_legal: bool = True)
     resumo, no mecanismo e nos protocolos): cada frase aparece uma vez só.
     """
     vistas: set = set()
+    anteriores: List[frozenset] = []
     paragrafos = []
     for campo in (resposta.evidence_summary, resposta.physiological_mechanism, resposta.protocol_findings):
         campo = _sem_bloco_do_grafo(campo or "")
@@ -241,8 +269,10 @@ def texto_da_resposta(resposta: ConsultantResponse, com_nota_legal: bool = True)
                 if _so_grafo(frase):
                     continue
                 chave = _chave_da_frase(frase)
-                if chave and chave not in vistas:
+                radicais = _radicais_da_frase(frase)
+                if chave and chave not in vistas and not _repete_frase_anterior(radicais, anteriores):
                     vistas.add(chave)
+                    anteriores.append(radicais)
                     novas.append(frase)
             if novas:
                 paragrafos.append(" ".join(novas))
@@ -358,8 +388,12 @@ class ServicoDeChat:
         registro_de_lacunas: bool = REGISTRO_LACUNAS,
         subpergunta_na_busca: Optional[Dict[str, bool]] = None,
         intencao: bool = INTENCAO_LLM,
+        exigir_llm: bool = False,
     ) -> None:
         self.agentes = dict(agentes)
+        # Produto: sem LLM o chat não responde com a síntese extrativa, que quase nunca responde à pergunta
+        # (levanta IaIndisponivel). Desligado nos testes e na avaliação, que medem a extrativa.
+        self.exigir_llm = exigir_llm
         # Intenção na reescrita (issue #129): o LLM decide a rota; as regras ficam de reserva.
         self.intencao = intencao
         self.historico = historico
@@ -478,13 +512,32 @@ class ServicoDeChat:
         return self.historico.apagar_usuario(usuario_id)
 
     def enviar(self, chat: str, usuario_id: str, conversa_id: str, mensagem: str,
-               top_k: int = TOP_K_FINAL) -> RespostaDoChat:
+               top_k: int = TOP_K_FINAL, permitir_externo: bool = False,
+               compartilhar_texto: bool = False) -> RespostaDoChat:
+        """`permitir_externo`: o Usuário consentiu o envio da mensagem ao Groq se o Ollama estiver fora (ADR 0003).
+        Os portões de risco e de alerta respondem antes e nunca dependem do LLM."""
+        # `compartilhar_texto`: o Usuário aceitou que o texto mascarado da conversa vá aos traces do Langfuse
+        # (ADR 0003, decisão 8). Sem o aceite, os traces levam só metadados.
+        marcas = (EXIGE_LLM.set(self.exigir_llm), EXTERNO_PERMITIDO.set(permitir_externo),
+                  LIMITE_EXTERNO.set({"atingido": False}),
+                  definir_texto_permitido(texto_do_chat_permitido(compartilhar_texto)))
+        try:
+            return self._enviar(chat, usuario_id, conversa_id, mensagem, top_k)
+        finally:
+            restaurar_texto_permitido(marcas[3])
+            LIMITE_EXTERNO.reset(marcas[2])
+            EXTERNO_PERMITIDO.reset(marcas[1])
+            EXIGE_LLM.reset(marcas[0])
+
+    def _enviar(self, chat: str, usuario_id: str, conversa_id: str, mensagem: str, top_k: int) -> RespostaDoChat:
         if chat not in CHATS:
             raise ValueError(f"Chat desconhecido: {chat!r} (aceitos: {', '.join(CHATS)})")
         # Posse antes de tudo, inclusive dos portões, que também gravam no Histórico (issue #108).
         if not self.historico.reservar_conversa(usuario_id, conversa_id):
             raise ConversaDeOutroUsuario("Esta Conversa pertence a outro Usuário.")
-        with atributos_do_trace(trace_name=f"chat_{chat}", tags=["chat", chat], session_id=conversa_id,
+        # Sem o consentimento do texto, a sessão do trace também não leva o id da conversa (que traz o id do Usuário).
+        sessao = conversa_id if texto_permitido() else _id_anonimo(conversa_id)
+        with atributos_do_trace(trace_name=f"chat_{chat}", tags=["chat", chat], session_id=sessao,
                                 user_id=_id_anonimo(usuario_id)):
             inicio = time.perf_counter()
             fixa = self._portoes(chat, usuario_id, conversa_id, mensagem)
