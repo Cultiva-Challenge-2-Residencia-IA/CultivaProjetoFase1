@@ -143,7 +143,8 @@ def test_endpoint_responde_503_com_codigo_e_externo_disponivel(monkeypatch):
     recebido = {}
 
     class Servico:
-        def enviar(self, chat, usuario_id, conversa_id, mensagem, top_k=None, permitir_externo=False):
+        def enviar(self, chat, usuario_id, conversa_id, mensagem, top_k=None, permitir_externo=False,
+                   compartilhar_texto=False):
             recebido["permitir_externo"] = permitir_externo
             raise IaIndisponivel(True)
 

@@ -63,7 +63,7 @@ No `.env`:
 - `OLLAMA_BASE_URL=http://<ip-da-tailnet-do-computador-com-gpu>:11434`.
 - `LLM_PROVIDER=ollama` e `ALLOW_EXTERNAL_LLM=false` (ADR 0003).
   Para o reserva da importação de documentos (ADR 0003, adendo de 05/12/2026), `ALLOW_EXTERNAL_LLM=true` com `GROQ_API_KEY`, `GROQ_MODEL` e `GROQ_VISION_MODEL`; mesmo assim, o Groq só recebe um documento quando o pedido traz `permitir_externo=true`. No chat, o Groq só entra como reserva do Ollama (ADR 0003, adendo de 06/12/2026), com `permitir_externo=true` no pedido (aviso e aceite no app, uma vez por sessão); sem LLM e sem consentimento, o chat responde 503 em vez da síntese extrativa.
-- Langfuse desligado, ou ligado só com dados sintéticos (ADR 0003).
+- Langfuse: desligado, ou, para observar a produção (ADR 0003, decisão 8), `CULTIVA_LANGFUSE=true`, `LANGFUSE_PUBLIC_KEY` e `LANGFUSE_SECRET_KEY` de um projeto próprio de produção, `LANGFUSE_BASE_URL` e `ALLOW_EXTERNAL_LANGFUSE=true`. Em produção os traces levam só metadados; o texto mascarado só vem dos usuários que aceitarem compartilhar no app. Deixe `LANGFUSE_TEXTO_DO_CHAT` no padrão (`consentimento`). O deploy grava o commit no arquivo `RELEASE`, que vira a versão dos traces.
 
 ### 4. Subir a API
 
