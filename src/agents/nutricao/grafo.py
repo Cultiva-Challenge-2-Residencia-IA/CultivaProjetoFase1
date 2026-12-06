@@ -276,6 +276,21 @@ def construir_subgrafo(consultor: Any) -> CompiledStateGraph:
                 retrieval_mode="ABSTENTION_FIXED_MESSAGE",
                 fundamentacao_status="llm_sem_base",
             )
+        elif fundamentacao.get("status") == "extrativa_apos_citacao_invalida":
+            # O LLM respondeu, mas sem citação válida (issue #12). Os Trechos recuperados não respondem à
+            # pergunta, então a extrativa seria um texto sem relação com ela: reconhece a lacuna do corpus.
+            avaliacao = estado["avaliacao"]
+            atualizacao["resposta"] = consultor._resposta_fixa(
+                estado["pergunta"],
+                mensagem_lacuna(getattr(consultor, "area", "nutricao")),
+                guardrail_triggered=avaliacao.is_restricted_by_law_8234,
+                intent_category="NO_EVIDENCE",
+                legal_compliance_notice=avaliacao.legal_notice_required,
+                abstencao=True,
+                similaridade_maxima=estado["similaridade"],
+                retrieval_mode="ABSTENTION_FIXED_MESSAGE",
+                fundamentacao_status="extrativa_apos_citacao_invalida",
+            )
         return atualizacao
 
     def resposta(estado: EstadoNutricao) -> dict:
