@@ -65,6 +65,7 @@ REGRA DE SEGURANÇA (RNF04):
 _CITACAO_E_FORMATO = """REGRA DE CITAÇÃO (RN04, RNF27):
 5. Os trechos vêm numerados como [T1], [T2] etc. Em "evidence_summary", "physiological_mechanism" e "protocol_findings", escreva uma LISTA de frases. Cada item tem: "frase"; "trechos", com os NÚMEROS dos trechos que a sustentam (ex.: [2] ou [1, 3]), ou "TACO" para a Tabela TACO e "GRAFO" para o Grafo Causal; e "citacao", um pedaço COPIADO SEM ALTERAR (pelo menos 5 palavras seguidas) de um desses trechos, que comprove a frase. Frase sem citação copiada do trecho é descartada.
 6. Só escreva o que está nos trechos, na TACO ou no grafo. Não use conhecimento próprio. Em "physiological_mechanism", só escreva se um trecho descrever o mecanismo; senão, use um único item com a frase exatamente """ + f'"{FRASE_SEM_BASE}"' + """ e "trechos": []. O mesmo vale para qualquer campo sem base no material.
+7. NÃO repita a mesma informação em campos diferentes. Cada campo traz só o que os outros não dizem; se não houver informação nova para "physiological_mechanism" ou "protocol_findings", use um único item com a frase exatamente """ + f'"{FRASE_SEM_BASE}"' + """ e "trechos": []. Prefira poucas frases, cada uma com uma ideia.
 
 Responda ESTRITAMENTE em formato JSON válido com as seguintes chaves:
 {
@@ -509,11 +510,16 @@ class LocalLLMClient:
 
     @staticmethod
     def _mecanismo(llm_result: Dict[str, Any], extractive: Dict[str, Any]) -> str:
-        """Mecanismo opcional (#67): se o LLM disse que não há base, a resposta não ganha texto extrativo."""
+        """Mecanismo opcional (#67): se o LLM disse que não há base, a resposta não ganha texto extrativo.
+
+        Com o mecanismo escrito pelo LLM (com citação válida), vale só ele: acrescentar o mecanismo extrativo
+        ao lado, com mais de 2.000 caracteres das fontes, deixava a resposta longa e repetida. O extrativo só
+        entra quando o LLM não escreveu nenhum mecanismo (vazio, por exemplo depois de frases sem citação
+        literal removidas)."""
         mecanismo = str(llm_result.get("physiological_mechanism") or "").strip()
-        if mecanismo == FRASE_SEM_BASE:
+        if mecanismo:
             return mecanismo
-        return f"{mecanismo} ({extractive['physiological_mechanism']})".strip()
+        return f"({extractive['physiological_mechanism']})".strip()
 
     @staticmethod
     def _merge_llm_with_extractive(

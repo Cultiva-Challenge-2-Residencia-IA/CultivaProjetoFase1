@@ -146,6 +146,30 @@ def _chave_da_frase(frase: str) -> str:
     return " ".join(re.findall(r"\w+", MARCADOR.sub(" ", frase))).casefold()
 
 
+# Frase que repete o que já foi dito, com outras palavras: sobreposição das palavras de conteúdo (radicais de 5
+# letras) com uma frase anterior. É aproximada e só pega a repetição quase literal; a causa principal é tratada na
+# instrução do modelo (regra 7 de src/agent/llm_client.py).
+LIMIAR_DE_FRASE_PARECIDA = 0.6
+MINIMO_DE_PALAVRAS_PARA_COMPARAR = 5
+_PALAVRAS_VAZIAS = {"para", "como", "pela", "pelo", "pelos", "pelas", "essa", "esse", "esta", "este", "isso", "mais",
+                    "muito", "entre", "sobre", "sendo", "ainda", "quando", "também", "porque", "deve", "devem"}
+
+
+def _radicais_da_frase(frase: str) -> frozenset:
+    palavras = re.findall(r"\w+", normalize_text(MARCADOR.sub(" ", frase)))
+    return frozenset(p[:5] for p in palavras if len(p) >= 4 and p not in _PALAVRAS_VAZIAS)
+
+
+def _repete_frase_anterior(radicais: frozenset, anteriores: List[frozenset]) -> bool:
+    if len(radicais) < MINIMO_DE_PALAVRAS_PARA_COMPARAR:
+        return False
+    for outra in anteriores:
+        if len(outra) >= MINIMO_DE_PALAVRAS_PARA_COMPARAR:
+            if len(radicais & outra) / min(len(radicais), len(outra)) >= LIMIAR_DE_FRASE_PARECIDA:
+                return True
+    return False
+
+
 MARCA_ESCLARECIMENTO = "esclarecimento"  # nas áreas da mensagem do assistente, no Histórico
 
 
@@ -228,6 +252,7 @@ def texto_da_resposta(resposta: ConsultantResponse, com_nota_legal: bool = True)
     resumo, no mecanismo e nos protocolos): cada frase aparece uma vez só.
     """
     vistas: set = set()
+    anteriores: List[frozenset] = []
     paragrafos = []
     for campo in (resposta.evidence_summary, resposta.physiological_mechanism, resposta.protocol_findings):
         campo = _sem_bloco_do_grafo(campo or "")
@@ -241,8 +266,10 @@ def texto_da_resposta(resposta: ConsultantResponse, com_nota_legal: bool = True)
                 if _so_grafo(frase):
                     continue
                 chave = _chave_da_frase(frase)
-                if chave and chave not in vistas:
+                radicais = _radicais_da_frase(frase)
+                if chave and chave not in vistas and not _repete_frase_anterior(radicais, anteriores):
                     vistas.add(chave)
+                    anteriores.append(radicais)
                     novas.append(frase)
             if novas:
                 paragrafos.append(" ".join(novas))

@@ -291,7 +291,7 @@ def test_citacao_presente_em_varias_fontes_recebe_todos_os_rotulos():
     assert r["evidence_summary"][0]["trechos"] == [1, 3]
 
 
-def test_mecanismo_sem_base_nao_recebe_texto_extrativo():
+def test_mecanismo_so_recebe_texto_extrativo_quando_o_llm_nao_escreveu_nenhum():
     from src.agent.llm_client import LocalLLMClient
     from src.rag.verificador.citacoes import FRASE_SEM_BASE
     extrativa = {"evidence_summary": "e", "physiological_mechanism": "Frase copiada do trecho [T1].",
@@ -301,7 +301,11 @@ def test_mecanismo_sem_base_nao_recebe_texto_extrativo():
     assert sem_base["physiological_mechanism"] == FRASE_SEM_BASE
     com_base = LocalLLMClient._merge_llm_with_extractive(
         {"evidence_summary": "a [T1].", "physiological_mechanism": "Mecanismo do trecho [T2]."}, extrativa)
-    assert com_base["physiological_mechanism"] == "Mecanismo do trecho [T2]. (Frase copiada do trecho [T1].)"
+    # Com mecanismo do LLM, vale só ele: o texto extrativo ao lado deixava a resposta longa e repetida.
+    assert com_base["physiological_mechanism"] == "Mecanismo do trecho [T2]."
+    # Sem nenhum mecanismo do LLM (por exemplo, frases sem citação literal removidas), entra o extrativo.
+    vazio = LocalLLMClient._merge_llm_with_extractive({"evidence_summary": "a [T1]."}, extrativa)
+    assert vazio["physiological_mechanism"] == "(Frase copiada do trecho [T1].)"
 
 
 def test_trecho_cortado_no_meio_da_frase_nao_gruda_no_proximo():
