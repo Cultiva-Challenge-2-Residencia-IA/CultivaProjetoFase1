@@ -252,6 +252,33 @@ def test_busca_vazia_no_produto_nunca_vira_llm_sem_fonte(monkeypatch) -> None:
     assert "não tratam dessa pergunta" in res.evidence_summary
 
 
+def test_citacao_invalida_com_cadeia_do_grafo_mantem_a_extrativa(monkeypatch) -> None:
+    """Com caminho do grafo, a extrativa leva a cadeia causal, que responde: não vira lacuna do corpus."""
+    consultant = NutritionConsultantBaseline(
+        enable_ollama=True, enable_graph_engine=True, enable_taco_tool=False
+    )
+    consultant.llm_client.provider = "groq"
+    consultant.llm_client.groq_api_key = "gsk_test_fake_key"
+    consultant.llm_client.enable_groq = True
+    consultant.llm_client.allow_external_llm = True
+    monkeypatch.setattr(consultant.retriever, "retrieve", lambda *a, **k: [])
+    monkeypatch.setattr(consultant.retriever, "similaridade_maxima", lambda *a, **k: 0.9)
+    sem_fonte = {
+        "evidence_summary": "A pimenta aumenta a absorção da cúrcuma.",
+        "physiological_mechanism": "Inibe a metabolização.",
+        "protocol_findings": "Combinar no preparo.",
+        "food_sources_or_compounds": [],
+        "evidence_grade": "GUIDELINE_CONSENSUS",
+    }
+    monkeypatch.setattr(consultant.llm_client, "_call_groq_model", lambda *a, **k: sem_fonte)
+
+    res = consultant.consult("Misturar pimenta-do-reino com cúrcuma aumenta a absorção da curcumina?")
+
+    assert res.fundamentacao_status == "extrativa_apos_citacao_invalida"
+    assert res.graph_paths, "o grafo tem a cadeia piperina e curcumina"
+    assert res.model_used == "local_extractive_synthesis" and not res.abstencao
+
+
 def _citacao_do_prompt(user_prompt: str, n: int) -> str:
     """As 6 primeiras palavras do Trecho [Tn] do prompt: a citação literal de um modelo obediente (#67)."""
     corpo = user_prompt.split(f"--- [T{n}] (", 1)[1].split("---\n", 1)[1]
