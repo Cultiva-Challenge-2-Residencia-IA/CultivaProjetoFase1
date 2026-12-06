@@ -599,3 +599,30 @@ def test_nao_sei_por_so_haver_frase_do_grafo_vira_lacuna(tmp_path):
     r = servico.enviar(AREA_NUTRICAO, "u1", "c1", "Tapioca serve para quem tem diabetes?")
     assert r.texto == MENSAGEM_NAO_SEI
     assert [lacuna["tipo"] for lacuna in servico.lacunas.listar()] == ["nao_sei"]
+
+
+def _resposta_em_tres_campos(resumo: str, mecanismo: str, protocolo: str) -> ConsultantResponse:
+    r = _resposta_extrativa("llm_citacoes_validas", resumo)
+    r.physiological_mechanism, r.protocol_findings = mecanismo, protocolo
+    return r
+
+
+def test_frase_que_repete_outra_com_quase_as_mesmas_palavras_aparece_uma_vez_so():
+    """O modelo repetia a mesma informação nos três campos, com variações (resposta real do Groq)."""
+    from src.chat.servico import texto_da_resposta
+    texto = texto_da_resposta(_resposta_em_tres_campos(
+        "A água consumida deve ser potável; se houver dúvidas sobre a qualidade, deve-se filtrá-la e fervê-la "
+        "antes do consumo [T1].",
+        "Sensores de sede no cérebro detectam a necessidade hídrica do organismo [T2].",
+        "Garantir que a água seja potável; se houver dúvidas, filtrá-la e fervê-la antes do consumo [T1]."))
+    assert texto.count("filtrá") == 1
+    assert "Sensores de sede" in texto
+
+
+def test_frases_diferentes_com_algumas_palavras_em_comum_continuam_todas():
+    from src.chat.servico import texto_da_resposta
+    texto = texto_da_resposta(_resposta_em_tres_campos(
+        "As fibras solúveis da aveia reduzem o colesterol LDL no sangue [T1].",
+        "As fibras formam um gel que atrasa a absorção de gorduras no intestino [T2].",
+        "Consumir aveia no café da manhã ajuda a manter a rotina de fibras [T3]."))
+    assert "reduzem o colesterol" in texto and "gel que atrasa" in texto and "café da manhã" in texto

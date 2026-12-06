@@ -308,8 +308,8 @@ def test_sintese_com_contexto_guarda_o_texto_bruto_do_llm(monkeypatch) -> None:
     assert res.model_used.startswith("groq:")
     assert res.fundamentacao_status == "llm_citacoes_validas"
     assert consultant.llm_client.ultima_sintese_llm == bruto
-    # Com contexto, a resposta final continua misturando o texto extrativo (comportamento do produto).
-    assert res.physiological_mechanism != bruto["physiological_mechanism"]
+    # Com mecanismo do LLM e citação válida, vale só ele: sem o mecanismo extrativo ao lado.
+    assert res.physiological_mechanism == "Mecanismo do LLM [T1]."
 
 
 def test_lista_de_alimentos_com_objetos_nao_derruba_a_consulta(monkeypatch) -> None:
