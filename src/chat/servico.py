@@ -32,6 +32,8 @@ from pydantic import BaseModel, Field
 
 from src.chat.fatos import FatosSQLite
 from src.chat.lacunas import LacunasSQLite
+from src.agent.contexto_externo import LIMITE_EXTERNO
+from src.agent.llm_client import EXIGE_LLM, EXTERNO_PERMITIDO
 from src.config import (AGENTES_EM_PARALELO, FATOS_PRAZO_DIAS, HYDE_NA_BUSCA, HYDE_NA_BUSCA_SAUDE_FISICA,
                         INTENCAO_LLM, JANELA_HISTORICO, MEMORIA_PADRAO, ORCAMENTO_HISTORICO_TOKENS, REDACAO_LLM, REGISTRO_LACUNAS,
                         SUBPERGUNTA_NA_BUSCA_ESTUDOS, SUBPERGUNTA_NA_BUSCA_NUTRICAO,
@@ -385,8 +387,12 @@ class ServicoDeChat:
         registro_de_lacunas: bool = REGISTRO_LACUNAS,
         subpergunta_na_busca: Optional[Dict[str, bool]] = None,
         intencao: bool = INTENCAO_LLM,
+        exigir_llm: bool = False,
     ) -> None:
         self.agentes = dict(agentes)
+        # Produto: sem LLM o chat não responde com a síntese extrativa, que quase nunca responde à pergunta
+        # (levanta IaIndisponivel). Desligado nos testes e na avaliação, que medem a extrativa.
+        self.exigir_llm = exigir_llm
         # Intenção na reescrita (issue #129): o LLM decide a rota; as regras ficam de reserva.
         self.intencao = intencao
         self.historico = historico
@@ -505,7 +511,19 @@ class ServicoDeChat:
         return self.historico.apagar_usuario(usuario_id)
 
     def enviar(self, chat: str, usuario_id: str, conversa_id: str, mensagem: str,
-               top_k: int = TOP_K_FINAL) -> RespostaDoChat:
+               top_k: int = TOP_K_FINAL, permitir_externo: bool = False) -> RespostaDoChat:
+        """`permitir_externo`: o Usuário consentiu o envio da mensagem ao Groq se o Ollama estiver fora (ADR 0003).
+        Os portões de risco e de alerta respondem antes e nunca dependem do LLM."""
+        marcas = (EXIGE_LLM.set(self.exigir_llm), EXTERNO_PERMITIDO.set(permitir_externo),
+                  LIMITE_EXTERNO.set({"atingido": False}))
+        try:
+            return self._enviar(chat, usuario_id, conversa_id, mensagem, top_k)
+        finally:
+            LIMITE_EXTERNO.reset(marcas[2])
+            EXTERNO_PERMITIDO.reset(marcas[1])
+            EXIGE_LLM.reset(marcas[0])
+
+    def _enviar(self, chat: str, usuario_id: str, conversa_id: str, mensagem: str, top_k: int) -> RespostaDoChat:
         if chat not in CHATS:
             raise ValueError(f"Chat desconhecido: {chat!r} (aceitos: {', '.join(CHATS)})")
         # Posse antes de tudo, inclusive dos portões, que também gravam no Histórico (issue #108).

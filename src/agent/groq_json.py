@@ -12,6 +12,7 @@ from typing import Any, Dict, Optional
 
 import httpx
 
+from src.agent.contexto_externo import marcar_limite_externo
 from src.config import ALLOW_EXTERNAL_LLM, GROQ_API_KEY, GROQ_BASE_URL, GROQ_MODEL, GROQ_TIMEOUT, GROQ_VISION_MODEL
 
 
@@ -50,5 +51,7 @@ class ClienteJsonGroq:
                 return None
             bruto = json.loads(escolha["message"]["content"])
             return bruto if isinstance(bruto, dict) else None
-        except Exception:
+        except Exception as exc:
+            if isinstance(exc, httpx.HTTPStatusError) and exc.response.status_code == 429:
+                marcar_limite_externo()
             return None
