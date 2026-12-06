@@ -245,8 +245,11 @@ def test_busca_vazia_no_produto_nunca_vira_llm_sem_fonte(monkeypatch) -> None:
     res = consultant.consult("Qual o efeito das fibras no intestino?")
 
     assert res.fundamentacao_status != "llm_sem_contexto"
-    assert res.model_used == "local_extractive_synthesis"
+    # Resposta do LLM sem citação válida: nem ela nem uma extrativa fora do assunto; vale a lacuna do corpus.
+    assert res.fundamentacao_status == "extrativa_apos_citacao_invalida"
+    assert res.model_used == "mensagem_fixa" and res.abstencao
     assert "Fibras aumentam o volume fecal." not in res.evidence_summary
+    assert "não tratam dessa pergunta" in res.evidence_summary
 
 
 def _citacao_do_prompt(user_prompt: str, n: int) -> str:
