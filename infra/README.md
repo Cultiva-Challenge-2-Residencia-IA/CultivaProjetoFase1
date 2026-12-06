@@ -62,6 +62,7 @@ No `.env`:
 - `CULTIVA_SUPABASE_URL`: URL do projeto Supabase. A API valida o JWT da sessão do app pelo JWKS (issue #167), e o app chama a API direto, sem Edge Function. `CULTIVA_LIMITE_POR_MINUTO` (padrão 6, por Usuário) e `CULTIVA_CORS_ORIGENS` (vazio por padrão) completam a configuração. Os `POST /multimodal/...` exigem o mesmo token.
 - `OLLAMA_BASE_URL=http://<ip-da-tailnet-do-computador-com-gpu>:11434`.
 - `LLM_PROVIDER=ollama` e `ALLOW_EXTERNAL_LLM=false` (ADR 0003).
+  Para o reserva da importação de documentos (ADR 0003, adendo de 05/12/2026), `ALLOW_EXTERNAL_LLM=true` com `GROQ_API_KEY`, `GROQ_MODEL` e `GROQ_VISION_MODEL`; mesmo assim, o Groq só recebe um documento quando o pedido traz `permitir_externo=true`, e o chat segue só com o Ollama.
 - Langfuse desligado, ou ligado só com dados sintéticos (ADR 0003).
 
 ### 4. Subir a API
@@ -80,6 +81,7 @@ Exponha só os caminhos que exigem token:
 
 ```bash
 sudo tailscale funnel --bg --set-path /chat http://127.0.0.1:8000/chat
+sudo tailscale funnel --bg --set-path /multimodal http://127.0.0.1:8000/multimodal   # importação de documentos
 ```
 
 `/health`, `/docs`, `/consult` e `/feedback` ficam acessíveis só pela tailnet. Os caminhos `/multimodal` ficam fora até exigirem token (issue #161).
