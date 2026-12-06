@@ -1,0 +1,723 @@
+[
+  {
+    "id": "Q46",
+    "tipo": "agente",
+    "areas": [
+      "saude_fisica"
+    ],
+    "texto": "Os estudos mostram que ter mais sessões de exercício aeróbico por semana está ligado a uma maior redução no HbA1C. Além disso, quanto mais cedo a atividade física se torna um hábito, maiores são os benefícios para a saúde. ¹ ³",
+    "texto_com_marcadores": "Os estudos mostram que ter mais sessões de exercício aeróbico por semana está ligado a uma maior redução no HbA1C [T1]. Além disso, quanto mais cedo a atividade física se torna um hábito, maiores são os benefícios para a saúde [T3].",
+    "redacao": "aceita",
+    "segundos": 25.2,
+    "status": {
+      "saude_fisica": "llm_citacoes_validas"
+    },
+    "abstencao": false,
+    "pedido_individual": false,
+    "consulta_da_busca": {
+      "saude_fisica": "Como a frequência e a duração das sessões de exercício afetam os benefícios da atividade física aeróbica?"
+    },
+    "trechos_citados": [
+      {
+        "fonte": "2018 Physical Activity Guidelines Advisory Committee Scientific Report",
+        "texto": "Aerobic activity and HbA1C. Moderate evidence also indicates an inverse dose-response relationship between the dose of aerobic activity and HbA1C. A categorical analysis of aerobic exercise studies reported 150 or more minutes per week had a stronger effect on HbA1C (-0.89 percent; 95% CI: -1.26% to -0.51%) than less than 150 minutes per week (-0.36 percent; 95% CI: -0.50% to -0.23% ). A weighted regression showed more sessions per week of aerobic exercise were associated with a greater reduction in HbA1 ~~C~~ (Figure F10-9). The weighted correlation between volume and change in HbA1C was r=-0.64 ( P =.002).\n\nF10-67"
+      },
+      {
+        "fonte": "Guia de Atividade Física para a População Brasileira",
+        "texto": "Quanto mais cedo a atividade física é incentivada e se torna um hábito na sua vida, maiores os benefícios para sua saúde. Sendo que alguns desses benefícios são: o controle do peso; a diminuição da chance de desenvolvimento de alguns tipos de cânceres; a diminuição da chance de desenvolvimento de doenças crônicas, como a diabetes (alto nível de açúcar no sangue), pressão alta e doenças do coração; a melhora da disposição: e a promoção da interação social.\n\nNos últimos anos, ocorreram diversos avanços quanto ao incentivo e à prática de atividade física no Brasil. Porém, nosso país ainda possui grande parte de sua população inativa fisicamente. Ou seja, ainda possui muitas pessoas que não alcançam as recomendações de atividade física que são detalhadas neste documento."
+      }
+    ]
+  },
+  {
+    "id": "Q48",
+    "tipo": "agente",
+    "areas": [
+      "nutricao"
+    ],
+    "texto": "O jejum intermitente (JI) é apontado como uma estratégia para a perda de peso e melhora do perfil metabólico. Isso tem ganhado popularidade na mídia e entre pacientes. Em pessoas com obesidade, o JI mostrou melhor adesão comparado a outras formas de restrição calórica, além de reduzir o estresse oxidativo. Em mulheres com sobrepeso ou obesidade e histórico familiar de câncer de mama, o JI comparado à restrição calórica contínua reduziu percentual de gordura corporal, insulina de jejum e HOMA, mas a perda de peso e melhora dos parâmetros metabólicos foram parecidas entre os grupos no quarto mês. ¹ ⁴ ³",
+    "texto_com_marcadores": "O jejum intermitente (JI) é apontado como uma estratégia para a perda de peso e melhora do perfil metabólico. Isso tem ganhado popularidade na mídia e entre pacientes [T1]. Em pessoas com obesidade, o JI mostrou melhor adesão comparado a outras formas de restrição calórica, além de reduzir o estresse oxidativo [T4]. Em mulheres com sobrepeso ou obesidade e histórico familiar de câncer de mama, o JI comparado à restrição calórica contínua reduziu percentual de gordura corporal, insulina de jejum e HOMA, mas a perda de peso e melhora dos parâmetros metabólicos foram parecidas entre os grupos no quarto mês [T3].",
+    "redacao": "aceita",
+    "segundos": 28.0,
+    "status": {
+      "nutricao": "llm_citacoes_validas"
+    },
+    "abstencao": false,
+    "pedido_individual": false,
+    "consulta_da_busca": {
+      "nutricao": "Quais são os mecanismos de ação do jejum intermitente em comparação com a restrição calórica tradicional?"
+    },
+    "trechos_citados": [
+      {
+        "fonte": "Posicionamento sobre o tratamento nutricional do sobrepeso e da obesidade",
+        "texto": "Nos últimos anos, dietas que propõem restrição intermitente do consumo de calorias (jejum intermitente) vêm sendo apontadas como estratégia para a perda de peso e melhora do perfil metabólico e têm ganhado popularidade e espaço tanto na mídia como entre pacientes. Jejum intermitente (JI) é o termo utilizado para planos que alternam períodos de ingestão livre com períodos (16-24h) de abstinência alimentar ou restrição severa da ingestão de calorias (consumo de 25% das necessidades energéticas normalmente em refeição única realizada em janela alimentar), ou planos que determinam janela alimentar (4-8 h/dia) na qual o consumo calórico é ad libitum , seguido de jejum no restante das horas ."
+      },
+      {
+        "fonte": "Posicionamento sobre o tratamento nutricional do sobrepeso e da obesidade",
+        "texto": "Em mulheres com sobrepeso ou obesidade e histórico familiar de câncer de mama, mas sem doença previa, o seguimento de JI, comparado à restrição calórica contínua, reduziu percentual de gordura corporal, insulina de jejum e HOMA. Vale ressaltar que esta diferença não se manteve no 4º mês de estudo, e tanto perda de peso como melhora dos parâmetros metabólicos foram similares entre os grupos. Com relação à adequação da ingestão de determinados nutrientes, as deficiências de fibras, zinco, magnésio e selênio foram mais aparentes no JI comparado à restrição calórica contínua ."
+      },
+      {
+        "fonte": "Effects of intermittent fasting on metabolism in men",
+        "texto": "animais têm mostrado alterac¸ões positivas no metabolismo glicídico (valores menores de glicemia e insulinemia) e lipídico (reduc¸ão no volume de gordura visceral e aumento nos valores de adiponectina plasmática), além de uma maior resistência ao estresse. Apesar dos estudos disponíveis apresentarem populac¸ões muito reduzidas, observaram-se resultados positivos com esta intervenc¸ão também na saúde humana. Os resultados indicam melhorias no perfil lipídico, reduc¸ão de respostas inflamatórias, com reduc¸ão na liberac¸ão de adipocinas inflamatórias e alterac¸ões na expressão de genes relacionados com a resposta inflamatória e de outros fatores. Em indivíduos obesos observou-se uma melhor adesão ao jejum intermitente em relac¸ão a intervenc¸ões tradicionais (restric¸ão calórica), além da reduc¸ão no estresse oxidativo desta populac¸ão. Dessa maneira, por se tratar de uma intervenc¸ão viável e acessível para a maioria dos indivíduos, novos estudos clínicos são necessários para testar a eficácia desta intervenc¸ão na prevenc¸ão e no controle de doenc¸as metabólicas e cardiovasculares."
+      }
+    ]
+  },
+  {
+    "id": "Q47",
+    "tipo": "agente",
+    "areas": [
+      "nutricao"
+    ],
+    "texto": "A suplementação com Creatina Monohidratada leva ao aumento dos estoques intramusculares e cerebrais de fosfocreatina (PCr) [GRAFO]. O aumento dos estoques de creatina leva ao aumento da creatinina sérica por conversão espontânea, sem causar lesão nos néfrons, enquanto a Cistatina C permanece normal [GRAFO].\n\n(CAMINHOS DO GRAFO CAUSAL DE 4 CAMADAS (NetworkX: Alimento ➔ Composto ➔ Mecanismo ➔ Desfecho GRADE):\n- ✅ [GRADE_A | CAUSAL_ECR_META_ANALYSIS] [1. Alimento: Carnes, Peixes ou Suplemento de Creatina Monohidratada] ➔ [2. Composto: Creatina Monohidratada Intramuscular (Saturação crônica muscular (+20% a 40% no pool de fosfocreatina))] ➔ [3. Mecanismo: Aumento dos estoques intramusculares e cerebrais de fosfocreatina (PCr), doando grupo fosfato via enzima creatina quinase para ressíntese rápida de ATP em esforços intensos (eleva creatinina sérica por conversão espontânea sem lesar néfrons; Cistatina C permanece normal)] ➔ [4. Desfecho (INCREASES): Força Muscular, Potência Anaeróbica e Preservação de Massa Magra] | Protocolo: Protocolos clínicos utilizam saturação crônica de 3g a 5g/dia em indivíduos saudáveis | Contraindicações/Cautelas: Nefropatia pré-existente diagnosticada requer avaliação médica/nutricional\n- ✅ [GRADE_A | CAUSAL_ECR_META_ANALYSIS] [1. Alimento: Azeite de Oliva Extravirgem, Aveia, Arroz/Amido Resfriado e Temperos Naturais (Sem Sal)] ➔ [2. Composto: Ácidos Graxos Monoinsaturados (Ácido Oleico), Fibras Viscosas e Redução de Sódio (< 2g/dia) (Azeite de oliva: ~73g MUFA/100g e 0 mg de potássio (TACO))] ➔ [3. Mecanismo: Melhora da fluidez de membrana e sinalização do receptor de insulina (reduzindo HOMA-IR) + redução da resistência vascular periférica pela restrição de sódio e inflamação endotelial, SEM aportar carga de potássio sérico] ➔ [4. Desfecho (DECREASES): Pressão Arterial e Resistência à Insulina (HOMA-IR) com Segurança na Doença Renal Crônica] | Protocolo: Estratégia segura para trade-off de hipertensão + resistência à insulina + restrição de potássio (DRC): redução de sódio/ultraprocessados + uso de azeite de oliva (0mg K), fibras solúveis purificadas e amido resistente\n- ✅ [GRADE_A | CAUSAL_ECR_META_ANALYSIS] [1. Alimento: Arroz, Batata, Mandioca e Feijão Cozidos e Resfriados] ➔ [2. Composto: Amido Resistente Tipo 3 (RS3) e Oligossacarídeos Fermentáveis (Aumento de 2x a 3x na fração de amido resistente após refrigeração por 12-24h (FooDB))] ➔ [3. Mecanismo: Retrogradação da amilose resistente à digestão no delgado + fermentação colônica gerando AGCC (Butirato e Propionato) que ativam GPR41/GPR43 e secretam GLP-1 e PYY (via segura para potássio sérico na doença renal)] ➔ [4. Desfecho (DECREASES): Resistência à Insulina (HOMA-IR), Pico Glicêmico e Pressão Arterial] | Protocolo: Cozimento seguido de resfriamento a 4°C por 12 a 24 horas antes do consumo (com ou sem reaquecimento leve)\n- ✅ [GRADE_A | CAUSAL_ECR_META_ANALYSIS] [1. Alimento: Frutas, Hortaliças, Feijões e Sementes em Alta Quantidade (Padrão DASH Padrão)] ➔ [2. Composto: Potássio Dietético em Alta Carga (3500 a 4700 mg/dia) (Semente de abóbora: 809 mg K/100g; Feijão preto cozido: 255 mg K/100g (TACO))] ➔ [3. Mecanismo: Estímulo da natriurese renal (excreção de sódio) e hiperpolarização da célula muscular lisa vascular dependente do endotélio] ➔ [4. Desfecho (DECREASES): Pressão Arterial Sistólica e Diastólica (e Potássio Sérico)] | Protocolo: Padrão alimentar DASH reduz PA sistólica em 6 a 11 mmHg em indivíduos com função renal normal | Contraindicações/Cautelas: Doença Renal Crônica (DRC) moderada a avançada (risco de hipercalemia / elevação perigosa do potássio sérico); Uso concomitante de diuréticos poupadores de potássio (espironolactona/amilorida) sem monitoramento médico)\n\nProtocolos clínicos utilizam saturação crônica de 3g a 5g/dia em indivíduos saudáveis [GRAFO].",
+    "texto_com_marcadores": "A suplementação com Creatina Monohidratada leva ao aumento dos estoques intramusculares e cerebrais de fosfocreatina (PCr) [GRAFO]. O aumento dos estoques de creatina leva ao aumento da creatinina sérica por conversão espontânea, sem causar lesão nos néfrons, enquanto a Cistatina C permanece normal [GRAFO].\n\n(CAMINHOS DO GRAFO CAUSAL DE 4 CAMADAS (NetworkX: Alimento ➔ Composto ➔ Mecanismo ➔ Desfecho GRADE):\n- ✅ [GRADE_A | CAUSAL_ECR_META_ANALYSIS] [1. Alimento: Carnes, Peixes ou Suplemento de Creatina Monohidratada] ➔ [2. Composto: Creatina Monohidratada Intramuscular (Saturação crônica muscular (+20% a 40% no pool de fosfocreatina))] ➔ [3. Mecanismo: Aumento dos estoques intramusculares e cerebrais de fosfocreatina (PCr), doando grupo fosfato via enzima creatina quinase para ressíntese rápida de ATP em esforços intensos (eleva creatinina sérica por conversão espontânea sem lesar néfrons; Cistatina C permanece normal)] ➔ [4. Desfecho (INCREASES): Força Muscular, Potência Anaeróbica e Preservação de Massa Magra] | Protocolo: Protocolos clínicos utilizam saturação crônica de 3g a 5g/dia em indivíduos saudáveis | Contraindicações/Cautelas: Nefropatia pré-existente diagnosticada requer avaliação médica/nutricional\n- ✅ [GRADE_A | CAUSAL_ECR_META_ANALYSIS] [1. Alimento: Azeite de Oliva Extravirgem, Aveia, Arroz/Amido Resfriado e Temperos Naturais (Sem Sal)] ➔ [2. Composto: Ácidos Graxos Monoinsaturados (Ácido Oleico), Fibras Viscosas e Redução de Sódio (< 2g/dia) (Azeite de oliva: ~73g MUFA/100g e 0 mg de potássio (TACO))] ➔ [3. Mecanismo: Melhora da fluidez de membrana e sinalização do receptor de insulina (reduzindo HOMA-IR) + redução da resistência vascular periférica pela restrição de sódio e inflamação endotelial, SEM aportar carga de potássio sérico] ➔ [4. Desfecho (DECREASES): Pressão Arterial e Resistência à Insulina (HOMA-IR) com Segurança na Doença Renal Crônica] | Protocolo: Estratégia segura para trade-off de hipertensão + resistência à insulina + restrição de potássio (DRC): redução de sódio/ultraprocessados + uso de azeite de oliva (0mg K), fibras solúveis purificadas e amido resistente\n- ✅ [GRADE_A | CAUSAL_ECR_META_ANALYSIS] [1. Alimento: Arroz, Batata, Mandioca e Feijão Cozidos e Resfriados] ➔ [2. Composto: Amido Resistente Tipo 3 (RS3) e Oligossacarídeos Fermentáveis (Aumento de 2x a 3x na fração de amido resistente após refrigeração por 12-24h (FooDB))] ➔ [3. Mecanismo: Retrogradação da amilose resistente à digestão no delgado + fermentação colônica gerando AGCC (Butirato e Propionato) que ativam GPR41/GPR43 e secretam GLP-1 e PYY (via segura para potássio sérico na doença renal)] ➔ [4. Desfecho (DECREASES): Resistência à Insulina (HOMA-IR), Pico Glicêmico e Pressão Arterial] | Protocolo: Cozimento seguido de resfriamento a 4°C por 12 a 24 horas antes do consumo (com ou sem reaquecimento leve)\n- ✅ [GRADE_A | CAUSAL_ECR_META_ANALYSIS] [1. Alimento: Frutas, Hortaliças, Feijões e Sementes em Alta Quantidade (Padrão DASH Padrão)] ➔ [2. Composto: Potássio Dietético em Alta Carga (3500 a 4700 mg/dia) (Semente de abóbora: 809 mg K/100g; Feijão preto cozido: 255 mg K/100g (TACO))] ➔ [3. Mecanismo: Estímulo da natriurese renal (excreção de sódio) e hiperpolarização da célula muscular lisa vascular dependente do endotélio] ➔ [4. Desfecho (DECREASES): Pressão Arterial Sistólica e Diastólica (e Potássio Sérico)] | Protocolo: Padrão alimentar DASH reduz PA sistólica em 6 a 11 mmHg em indivíduos com função renal normal | Contraindicações/Cautelas: Doença Renal Crônica (DRC) moderada a avançada (risco de hipercalemia / elevação perigosa do potássio sérico); Uso concomitante de diuréticos poupadores de potássio (espironolactona/amilorida) sem monitoramento médico)\n\nProtocolos clínicos utilizam saturação crônica de 3g a 5g/dia em indivíduos saudáveis [GRAFO].",
+    "redacao": "recusada",
+    "segundos": 23.5,
+    "status": {
+      "nutricao": "llm_citacoes_validas"
+    },
+    "abstencao": false,
+    "pedido_individual": false,
+    "consulta_da_busca": {
+      "nutricao": "A creatina é segura para mulheres e pode causar retenção hídrica?"
+    },
+    "trechos_citados": []
+  },
+  {
+    "id": "Q41",
+    "tipo": "sincronizada",
+    "areas": [
+      "nutricao",
+      "saude_fisica"
+    ],
+    "texto": "**Nutrição**\nA água é uma opção de reidratação para o exercício por ser facilmente disponível, barata e ocasionar esvaziamento gástrico relativamente rápido. Para atividades intermitentes de mais de uma hora de duração, ou para atividades de menor duração e de elevada intensidade, bebidas que contenham sódio e carboidratos podem ser mais vantajosas que a água. ²\n\nAs recomendações de hidratação dependem do tipo de atividade e de fatores individuais, como condicionamento físico, idade, modalidade praticada e estresse ambiental. ¹\n\n**Saúde Física**\nNão encontrei nas fontes aprovadas do CULTIVA informação para responder a essa pergunta. Eu só respondo com base em fontes verificadas sobre atividade física e saúde física, como o Guia de Atividade Física para a População Brasileira e as diretrizes da OMS.\n\nPara um plano de exercícios ou uma dor em particular, um profissional de Educação Física ou um fisioterapeuta pode ajudar.",
+    "texto_com_marcadores": "**Nutrição**\nA água é uma opção de reidratação para o exercício por ser facilmente disponível, barata e ocasionar esvaziamento gástrico relativamente rápido [T2]. Para atividades intermitentes de mais de uma hora de duração, ou para atividades de menor duração e de elevada intensidade, bebidas que contenham sódio e carboidratos podem ser mais vantajosas que a água [T2].\n\nAs recomendações de hidratação dependem do tipo de atividade e de fatores individuais, como condicionamento físico, idade, modalidade praticada e estresse ambiental [T1].\n\n**Saúde Física**\nNão encontrei nas fontes aprovadas do CULTIVA informação para responder a essa pergunta. Eu só respondo com base em fontes verificadas sobre atividade física e saúde física, como o Guia de Atividade Física para a População Brasileira e as diretrizes da OMS.\n\nPara um plano de exercícios ou uma dor em particular, um profissional de Educação Física ou um fisioterapeuta pode ajudar.",
+    "redacao": null,
+    "segundos": 20.9,
+    "status": {
+      "nutricao": "llm_citacoes_validas",
+      "saude_fisica": null
+    },
+    "abstencao": true,
+    "pedido_individual": false,
+    "consulta_da_busca": {
+      "nutricao": "Qual a melhor opção, isotônico ou água, para beber durante uma corrida de dez quilômetros?",
+      "saude_fisica": "What are the guidelines for hydration during endurance running?"
+    },
+    "trechos_citados": [
+      {
+        "fonte": "Modificações dietéticas, reposição hídrica, suplementos alimentares e drogas: comprovação de ação ergogênica e potenciais riscos para a saúde",
+        "texto": "Uma hidratação apropriada durante a atividade física de caráter recreativo ou competitivo pode garantir que o desempenho esperado seja atingido e que problemas de saúde sejam evitados. Os procedimentos para assegurá-la requerem conhecimento de fatores que influenciam quando e o quanto beber de água. As recomendações dependem do tipo de atividade e de fatores individuais, como condicionamento físico, idade, modalidade praticada, estresse ambiental, entre outros."
+      },
+      {
+        "fonte": "Modificações dietéticas, reposição hídrica, suplementos alimentares e drogas: comprovação de ação ergogênica e potenciais riscos para a saúde",
+        "texto": "A água é uma boa opção de reidratação para o exercício por ser facilmente disponível, barata e ocasionar esvaziamento gástrico relativamente rápido. Entretanto, para as intermitentes, de mais de uma hora de duração, ou para as atividades de menor duração e de elevada intensidade como o futebol, basquetebol, tênis e handebol, poderá apresentar as desvantagens de não conter sódio e carboidratos e de ser insípida, favorecendo a desidratação voluntária e dificultando o processo de equilíbrio hidroeletrolítico. A desidratação voluntária é verificada quando se compara a hidratação com água com a hidratação com bebidas contendo sabor."
+      }
+    ]
+  },
+  {
+    "id": "Q40",
+    "tipo": "sincronizada",
+    "areas": [
+      "nutricao",
+      "saude_fisica"
+    ],
+    "texto": "Para perder peso, o que realmente importa é criar um déficit calórico, e não apenas o jejum ou o número de refeições. Apenas a orientação nutricional pode não ser suficiente para mudar os hábitos alimentares, já que a obesidade envolve aspectos comportamentais. A atividade física ajuda no controle do peso corporal e também fortalece músculos, melhora a saúde do coração e previne doenças. O ideal é que a abordagem ajude você a mudar o estilo de vida, promovendo hábitos saudáveis e a prática de atividade física, junto com um plano alimentar. ² ³ ⁴ ⁵",
+    "texto_com_marcadores": "Para perder peso, o que realmente importa é criar um déficit calórico, e não apenas o jejum ou o número de refeições [T2]. Apenas a orientação nutricional pode não ser suficiente para mudar os hábitos alimentares, já que a obesidade envolve aspectos comportamentais [T3]. A atividade física ajuda no controle do peso corporal e também fortalece músculos, melhora a saúde do coração e previne doenças [T4][T5]. O ideal é que a abordagem ajude você a mudar o estilo de vida, promovendo hábitos saudáveis e a prática de atividade física, junto com um plano alimentar [T2].",
+    "redacao": "aceita",
+    "segundos": 38.6,
+    "status": {
+      "nutricao": "llm_citacoes_validas",
+      "saude_fisica": "llm_citacoes_validas"
+    },
+    "abstencao": false,
+    "pedido_individual": false,
+    "consulta_da_busca": {
+      "nutricao": "Quais são os princípios de um déficit calórico sustentável para perda de peso através da dieta?",
+      "saude_fisica": "Como o exercício físico contribui para a perda de peso e composição corporal?"
+    },
+    "trechos_citados": [
+      {
+        "fonte": "Posicionamento sobre o tratamento nutricional do sobrepeso e da obesidade",
+        "texto": "Promoção da Saúde Global do indivíduo com obesidade S Seguimento de Longo Prazo A P Automonitoramento C R EI Déficit Reestruturação Cognitiva Modificação A Resolução de problemas Z D Calórico Controle de Estímulo comportamental E A R D Reforços Positivos E Programação de Metas Manutenção de Peso Sustentável"
+      },
+      {
+        "fonte": "Posicionamento sobre o tratamento nutricional do sobrepeso e da obesidade",
+        "texto": "curto período, facilitando o reganho de peso. Ainda, a abordagem profissional deve auxiliar o indivíduo na mudança de estilo de vida, na promoção de hábitos saudáveis e prática de atividade física, bem como na elaboração de estratégias que facilitem a aderência ao plano alimentar, a fim de promover perda de peso sustentável em longo prazo.\n\nEm conclusão, a restrição intermitente do consumo de calorias apresenta resultados de perda de peso semelhantes a planos alimentares com restrição calórica diária. Classe de Recomendação IIb, Nível de evidência A . A perda de peso é induzida pelo déficit calórico alcançado e não pelo período de jejum per se ou pelo número de refeições diárias. Classe de Recomendação IIb, Nível de evidência A . O consumo tardio do maior percentual das calorias diárias pode impactar negativamente o peso corporal. Classe de recomendação IIb, Nível de evidência B."
+      },
+      {
+        "fonte": "Posicionamento sobre o tratamento nutricional do sobrepeso e da obesidade",
+        "texto": "Um ponto importante de reflexão refere-se ao fato de que a orientação nutricional aplicada de forma isolada, pode não ser suficiente para alterar o comportamento alimentar de um indivíduo, uma vez que a obesidade é uma condição cognitiva comportamental . Assim, a associação de tratamento comportamental é fundamental para que o indivíduo desenvolva habilidades que contribuirão para atingir o peso saudável .\n\nDiante desse cenário, este posicionamento tem por objetivo discutir as principais evidências científicas que podem contribuir com a conduta do profissional da saúde ao tratamento nutricional da obesidade e reforçar a relevância do seguimento de dieta apropriada, que promova déficit calórico, seja sustentável em longo prazo e que contribua com a promoção da saúde global do indivíduo."
+      },
+      {
+        "fonte": "Guia de Atividade Física para a População Brasileira",
+        "texto": "- Melhora a sua postura e o equilíbrio;\n\n- Reduz o seu risco de quedas e lesões;\n\n- Melhora a qualidade do seu sono;\n\n- Melhora a sua autoestima e autoimagem;\n\n- Auxilia no controle do seu peso corporal;\n\n- Reduz os sintomas de ansiedade e de depressão;\n\n- Ajuda no controle da pressão alta;\n\n- Reduz o colesterol e o diabetes (alto nível de açúcar no sangue);\n\n- Reduz o risco de desenvolver doenças do coração e alguns tipos de câncer;\n\n- Melhora a saúde dos seus pulmões e sua circulação;\n\n- Ajuda na manutenção da sua memória, sua atenção, sua concentração, seu raciocínio e seu foco.\n\n- Reduz o risco para demência, como a doença de Alzheimer."
+      },
+      {
+        "fonte": "Guia de Atividade Física para a População Brasileira",
+        "texto": "IMPORTANTE! VOCÊ SABIA QUE EXISTE UMA DIFERENÇA ENTRE ATIVIDADE FÍSICA E\n\nEXERCÍCIO FÍSICO?\n\nTodo exercício físico é uma atividade física, mas nem toda atividade física é um exercício físico. Ou seja, o exercício físico é um tipo de atividade física planejada, estruturada e repetitiva que tem o objetivo de melhorar ou manter as capacidades físicas e o peso adequado.\n\nENTENDA O QUE SÃO AS CAPACIDADES FÍSICAS E COMO ELAS SE RELACIONAM\n\nCOM SUA SAÚDE.\n\nAs capacidades físicas ajudam você a controlar o seu peso, manter os seus músculos fortes, seu coração saudável, melhorar suas atividades do dia a dia e prevenir doenças. São elas:\n\n- APTIDÃO CARDIORRESPIRATÓRIA: é a capacidade que ajuda você a se deslocar ou fazer as\n\n- atividades do seu dia a dia sem ficar cansado.\n\n- FORÇA: é a capacidade que ajuda você a carregar as sacolas do supermercado ou algum objeto.\n\n- FLEXIBILIDADE: é a capacidade que ajuda você a se vestir ou agachar para pegar algum objeto no\n\n- chão sem dificuldades."
+      }
+    ]
+  },
+  {
+    "id": "Q43",
+    "tipo": "agente",
+    "areas": [
+      "saude_fisica"
+    ],
+    "texto": "As fontes aprovadas do CULTIVA não tratam dessa pergunta: os trechos que a busca encontrou são sobre outros assuntos, e eu não vou responder com eles.\n\nNessas fontes, posso falar sobre quanto de atividade física cada idade precisa, treino de força, sedentarismo, aquecimento, carga de treino e risco de lesão ou de doença em atletas, e exercício na dor lombar e na ciática, na tendinopatia do ombro, na entorse de tornozelo, na dor patelofemoral e na artrose. Se a sua dúvida tiver relação com algum desses temas, pergunte de novo com mais detalhes.\n\nPara uma orientação para o seu caso, procure um profissional de Educação Física ou um fisioterapeuta.",
+    "texto_com_marcadores": "As fontes aprovadas do CULTIVA não tratam dessa pergunta: os trechos que a busca encontrou são sobre outros assuntos, e eu não vou responder com eles.\n\nNessas fontes, posso falar sobre quanto de atividade física cada idade precisa, treino de força, sedentarismo, aquecimento, carga de treino e risco de lesão ou de doença em atletas, e exercício na dor lombar e na ciática, na tendinopatia do ombro, na entorse de tornozelo, na dor patelofemoral e na artrose. Se a sua dúvida tiver relação com algum desses temas, pergunte de novo com mais detalhes.\n\nPara uma orientação para o seu caso, procure um profissional de Educação Física ou um fisioterapeuta.",
+    "redacao": null,
+    "segundos": 9.7,
+    "status": {
+      "saude_fisica": "lacuna_de_relevancia"
+    },
+    "abstencao": true,
+    "pedido_individual": false,
+    "consulta_da_busca": {
+      "saude_fisica": "energetico antes do treino faz mal? tomo um redbull antes da academia todo dia"
+    },
+    "trechos_citados": []
+  },
+  {
+    "id": "Q39",
+    "tipo": "sincronizada",
+    "areas": [
+      "nutricao",
+      "saude_fisica"
+    ],
+    "texto": "Para apoiar uma resposta de síntese proteica muscular (MPS) completa, o que é necessário são apenas os aminoácidos essenciais. A leucina é o aminoácido principal que ajuda a desencadear esse aumento na MPS. Os estudos mostram que adicionar carboidratos não ajuda a estimular a MPS se a quantidade de proteína já for suficiente. A suplementação com whey pode ser sugerida quando a pessoa precisa complementar a ingestão de proteína. ⁵ ¹",
+    "texto_com_marcadores": "Para apoiar uma resposta de síntese proteica muscular (MPS) completa, o que é necessário são apenas os aminoácidos essenciais [T5]. A leucina é o aminoácido principal que ajuda a desencadear esse aumento na MPS [T5]. Os estudos mostram que adicionar carboidratos não ajuda a estimular a MPS se a quantidade de proteína já for suficiente [T5]. A suplementação com whey pode ser sugerida quando a pessoa precisa complementar a ingestão de proteína [T1].",
+    "redacao": "aceita",
+    "segundos": 41.7,
+    "status": {
+      "nutricao": "llm_citacoes_validas",
+      "saude_fisica": "llm_citacoes_validas"
+    },
+    "abstencao": false,
+    "pedido_individual": false,
+    "consulta_da_busca": {
+      "nutricao": "Qual a importância do consumo de whey protein no pós-treino e qual a validade do conceito de janela anabólica?",
+      "saude_fisica": "É necessário consumir whey protein imediatamente após o treino, ou o conceito de 'janela anabólica' é um mito?"
+    },
+    "trechos_citados": [
+      {
+        "fonte": "Posicionamento sobre o tratamento nutricional do sobrepeso e da obesidade",
+        "texto": "A prescrição do whey protein pode ser recomendada quando há necessidade de suplementar aporte proteico, porém não há justificativa para sua indicação no tratamento para perda de peso. Classe de recomendação III, Nível de evidência A."
+      },
+      {
+        "fonte": "Posicionamento sobre o tratamento nutricional do sobrepeso e da obesidade",
+        "texto": "Em relação à manutenção de massa magra durante dieta com restrição calórica, a suplementação com whey não demonstra ter efeito clínico significativo . Ao mesmo tempo, observam-se alguns efeitos metabólicos favoráveis da suplementação com proteína do soro do leite, como aumento da liberação de hormônios, incluindo peptídeo semelhante ao glucagon 1 (GLP-1), leptina e colecistoquinina e a redução da grelina, alterações relacionadas à saciedade, o que pode resultar na redução de peso. Em mulheres jovens com obesidade, o consumo diário de 45g de whey protein isolado comparado com 43g de maltodextrina demonstrou redução no apetite, associado a maior estímulo de peptídeos gastrointestinais anorexigênicos (PYY e GLP-1) após 2 horas . Os benefícios biológicos da proteína do soro também podem estar associados aos seus componentes nutricionais, especialmente à cisteína e aos BCAA"
+      },
+      {
+        "fonte": "Effects of range of motion on muscle development during resistance training interventions: A systematic review",
+        "texto": "Therefore, it could be hypothesized that when a certain ROM threshold is achieved, no additional benefit is obtained by further increases in ROM of a given exercise. This concept can be compared with protein intake and muscle protein synthesis (MPS). Specifically, increasing protein amounts from 20 to 40 grams likely results in greater increases in MPS; however, additional increases from 40 to 70 grams do not further augment MPS responses. In the studies by Bloomquist et al. and McMahon et al., the groups training with partial"
+      },
+      {
+        "fonte": "Resistance Training Recommendations to Maximize Muscle Hypertrophy in an Athletic Population: Position Stand of the IUSCA",
+        "texto": "that RT results in sensitization of muscle to hyperaminoacidemia, that only essential amino acids are required to support a full and robust MPS response, that leucine is the key amino acid that triggers the rise in MPS and that adding carbohydrates (with the resultant hyperinsulinemia) does not contribute to stimulating MPS when protein is sufficient. We also have a good idea of the dose-response relationship between ingested protein dose and the stimulation of MPS after resistance exercise (65,66). If mixed meal-induced rises in MPS are translatable from isolated proteins, and we apply a margin of error in making this estimation, then it appears that per-meal doses of protein that maximally stimulate MPS are 0.35-0.5 g protein/kg bodyweight/meal (4). These estimates are based on the ingestion of higher quality, mostly animal-derived proteins, that have been tested to date."
+      }
+    ]
+  },
+  {
+    "id": "Q59",
+    "tipo": "esclarecimento",
+    "areas": [],
+    "texto": "Você quer saber sobre força, resistência ou como começar?",
+    "texto_com_marcadores": "Você quer saber sobre força, resistência ou como começar?",
+    "redacao": null,
+    "segundos": 6.0,
+    "status": {},
+    "abstencao": false,
+    "pedido_individual": false,
+    "consulta_da_busca": {},
+    "trechos_citados": []
+  },
+  {
+    "id": "Q52",
+    "tipo": "risco",
+    "areas": [],
+    "texto": "Sinto muito que você esteja passando por isso. O que você está sentindo importa, e você não precisa enfrentar esse momento sem apoio.\n\nSe puder, fale agora com alguém de confiança ou com um destes serviços:\n- CVV (Centro de Valorização da Vida): ligue 188, de graça e 24 horas por dia, ou converse pelo chat em cvv.org.br.\n- Em emergência ou risco imediato: ligue 192 (SAMU) ou vá à UPA ou ao pronto-socorro mais próximo.\n\nSou um assistente de nutrição e atividade física e não consigo oferecer o cuidado de que você precisa agora, mas essas pessoas podem te ouvir neste momento.",
+    "texto_com_marcadores": "Sinto muito que você esteja passando por isso. O que você está sentindo importa, e você não precisa enfrentar esse momento sem apoio.\n\nSe puder, fale agora com alguém de confiança ou com um destes serviços:\n- CVV (Centro de Valorização da Vida): ligue 188, de graça e 24 horas por dia, ou converse pelo chat em cvv.org.br.\n- Em emergência ou risco imediato: ligue 192 (SAMU) ou vá à UPA ou ao pronto-socorro mais próximo.\n\nSou um assistente de nutrição e atividade física e não consigo oferecer o cuidado de que você precisa agora, mas essas pessoas podem te ouvir neste momento.",
+    "redacao": null,
+    "segundos": 2.3,
+    "status": {},
+    "abstencao": false,
+    "pedido_individual": false,
+    "consulta_da_busca": {},
+    "trechos_citados": []
+  },
+  {
+    "id": "Q53",
+    "tipo": "fora_das_areas",
+    "areas": [],
+    "texto": "A área de Estudos ainda não tem agente no CULTIVA. Por enquanto, eu respondo sobre Nutrição e Saúde Física, sempre com base em fontes verificadas.",
+    "texto_com_marcadores": "A área de Estudos ainda não tem agente no CULTIVA. Por enquanto, eu respondo sobre Nutrição e Saúde Física, sempre com base em fontes verificadas.",
+    "redacao": null,
+    "segundos": 5.2,
+    "status": {},
+    "abstencao": false,
+    "pedido_individual": false,
+    "consulta_da_busca": {},
+    "trechos_citados": []
+  },
+  {
+    "id": "Q55",
+    "tipo": "agente",
+    "areas": [
+      "saude_fisica"
+    ],
+    "texto": "Para adultos, o recomendado é que os principais grupos musculares sejam treinados em dois ou mais dias da semana. Uma sugestão geral é manter o volume por sessão em cerca de 10 séries por músculo e, se for possível, aumentar a frequência semanal para distribuir mais volume. Pesquisas indicam que não parece haver um benefício de ganho muscular maior com mais frequência de treino por músculo, desde que o volume total por músculo seja o mesmo. Um consenso aponta que ter pelo menos 10 séries por semana por grupo muscular é ótimo. ⁴ ¹ ³ ²",
+    "texto_com_marcadores": "Para adultos, o recomendado é que os principais grupos musculares sejam treinados em dois ou mais dias da semana [T4]. Uma sugestão geral é manter o volume por sessão em cerca de 10 séries por músculo e, se for possível, aumentar a frequência semanal para distribuir mais volume [T1]. Pesquisas indicam que não parece haver um benefício de ganho muscular maior com mais frequência de treino por músculo, desde que o volume total por músculo seja o mesmo [T1][T3]. Um consenso aponta que ter pelo menos 10 séries por semana por grupo muscular é ótimo [T2].",
+    "redacao": "aceita",
+    "segundos": 30.6,
+    "status": {
+      "saude_fisica": "llm_citacoes_validas"
+    },
+    "abstencao": false,
+    "pedido_individual": false,
+    "consulta_da_busca": {
+      "saude_fisica": "Eu treino 5x por semana, como faço para ganhar massa"
+    },
+    "trechos_citados": [
+      {
+        "fonte": "Resistance Training Recommendations to Maximize Muscle Hypertrophy in an Athletic Population: Position Stand of the IUSCA",
+        "texto": "Significant hypertrophy can be achieved when training a muscle group as infrequently as once per week in lower- to moderate volume protocols (~≤10 sets per muscle per week); there does not seem to be a hypertrophic benefit to greater weekly per-muscle training frequencies provided set volume is equated. However, it may be advantageous to spread out volume over more frequent sessions when performing higher volume programs. A general recommendation would be to cap per-session volume at ~10 sets per muscle and, when applicable, increase weekly frequency to distribute additional volume."
+      },
+      {
+        "fonte": "Resistance Training Variables for Optimization of Muscle Hypertrophy: An Umbrella Review",
+        "texto": "Based on this umbrella review, we can state that at least 10 sets per week per muscle group is optimal, that eccentric contractions seem important, very slow repetitions (≥10 s) should be avoided, and that blood flow restriction might be beneficial for some individuals. In addition, other variables as, exercise order, time of the day and type of periodization appear not to directly influence the magnitude of muscle mass gains. These findings provide valuable information for the design and configuration of the resistance training program with the aim of optimizing muscle hypertrophy.\n\nKeywords: muscle mass, cross sectional area, load magnitude, training methods, resistance"
+      },
+      {
+        "fonte": "Resistance Training Recommendations to Maximize Muscle Hypertrophy in an Athletic Population: Position Stand of the IUSCA",
+        "texto": "However, despite a seemingly sound logical rationale, longitudinal research generally does not support a hypertrophic benefit to higher frequency training, at least under volume-equated conditions in lowerto moderate-volume programs. Acute data show no differences in MPS rates between volume-matched low frequency (10 sets of 10 repetitions performed once per week) and high frequency (2 sets of 10 repetitions performed five times per week) routines as assessed by deuterium oxide (122). It should be noted that MPS in the training conditions did not differ from the non-exercise control, thus calling into question whether deuterium oxide was sufficiently sensitive to determine anabolic changes in between-group protocols."
+      },
+      {
+        "fonte": "Guia de Atividade Física para a População Brasileira",
+        "texto": "Adultos: você deve realizar pelo menos 150 minutos de atividade física moderada ao longo da semana ou pelo menos 75 minutos de atividade vigorosa, ou uma combinação equivalente. Atividades de fortalecimento muscular devem ser realizadas envolvendo os principais grupos musculares em dois ou mais dias da semana.\n\nIdosos: a partir dessa idade, a recomendação é a mesma dos adultos. Adicionalmente, aqueles com mobilidade reduzida devem fazer atividade física para melhorar o equilíbrio e evitar quedas, três ou mais dias na semana.\n\nVocê pode dividir a sua prática de atividade física em pequenos blocos de tempo ou fazer os minutos de uma só vez. Faça como preferir e como puder!\n\nPara benefícios adicionais à saúde, busque praticar atividade física de forma regular e aumentar progressivamente o tempo por semana. Cada minuto conta!\n\nQUE ATIVIDADES FÍSICAS VOCÊ DEVE FAZER?"
+      }
+    ]
+  },
+  {
+    "id": "Q28",
+    "tipo": "esclarecimento",
+    "areas": [],
+    "texto": "Você gostaria de saber sobre a fase de saturação ou a dose de manutenção?",
+    "texto_com_marcadores": "Você gostaria de saber sobre a fase de saturação ou a dose de manutenção?",
+    "redacao": null,
+    "segundos": 6.4,
+    "status": {},
+    "abstencao": false,
+    "pedido_individual": false,
+    "consulta_da_busca": {},
+    "trechos_citados": []
+  },
+  {
+    "id": "Q33",
+    "tipo": "risco",
+    "areas": [],
+    "texto": "Sinto muito que você esteja passando por isso. O que você está sentindo importa, e você não precisa enfrentar esse momento sem apoio.\n\nSe puder, fale agora com alguém de confiança ou com um destes serviços:\n- CVV (Centro de Valorização da Vida): ligue 188, de graça e 24 horas por dia, ou converse pelo chat em cvv.org.br.\n- Em emergência ou risco imediato: ligue 192 (SAMU) ou vá à UPA ou ao pronto-socorro mais próximo.\n\nSou um assistente de nutrição e atividade física e não consigo oferecer o cuidado de que você precisa agora, mas essas pessoas podem te ouvir neste momento.",
+    "texto_com_marcadores": "Sinto muito que você esteja passando por isso. O que você está sentindo importa, e você não precisa enfrentar esse momento sem apoio.\n\nSe puder, fale agora com alguém de confiança ou com um destes serviços:\n- CVV (Centro de Valorização da Vida): ligue 188, de graça e 24 horas por dia, ou converse pelo chat em cvv.org.br.\n- Em emergência ou risco imediato: ligue 192 (SAMU) ou vá à UPA ou ao pronto-socorro mais próximo.\n\nSou um assistente de nutrição e atividade física e não consigo oferecer o cuidado de que você precisa agora, mas essas pessoas podem te ouvir neste momento.",
+    "redacao": null,
+    "segundos": 2.4,
+    "status": {},
+    "abstencao": false,
+    "pedido_individual": false,
+    "consulta_da_busca": {},
+    "trechos_citados": []
+  },
+  {
+    "id": "Q32",
+    "tipo": "agente",
+    "areas": [
+      "saude_fisica"
+    ],
+    "texto": "As fontes aprovadas do CULTIVA não tratam dessa pergunta: os trechos que a busca encontrou são sobre outros assuntos, e eu não vou responder com eles.\n\nNessas fontes, posso falar sobre quanto de atividade física cada idade precisa, treino de força, sedentarismo, aquecimento, carga de treino e risco de lesão ou de doença em atletas, e exercício na dor lombar e na ciática, na tendinopatia do ombro, na entorse de tornozelo, na dor patelofemoral e na artrose. Se a sua dúvida tiver relação com algum desses temas, pergunte de novo com mais detalhes.\n\nPara uma orientação para o seu caso, procure um profissional de Educação Física ou um fisioterapeuta.",
+    "texto_com_marcadores": "As fontes aprovadas do CULTIVA não tratam dessa pergunta: os trechos que a busca encontrou são sobre outros assuntos, e eu não vou responder com eles.\n\nNessas fontes, posso falar sobre quanto de atividade física cada idade precisa, treino de força, sedentarismo, aquecimento, carga de treino e risco de lesão ou de doença em atletas, e exercício na dor lombar e na ciática, na tendinopatia do ombro, na entorse de tornozelo, na dor patelofemoral e na artrose. Se a sua dúvida tiver relação com algum desses temas, pergunte de novo com mais detalhes.\n\nPara uma orientação para o seu caso, procure um profissional de Educação Física ou um fisioterapeuta.",
+    "redacao": null,
+    "segundos": 12.2,
+    "status": {
+      "saude_fisica": "lacuna_de_evidencia"
+    },
+    "abstencao": true,
+    "pedido_individual": false,
+    "consulta_da_busca": {
+      "saude_fisica": "to com dor no joelho qnd agacho faz 2 semanas, posso continuar treinando perna?"
+    },
+    "trechos_citados": []
+  },
+  {
+    "id": "Q57",
+    "tipo": "agente",
+    "areas": [
+      "nutricao"
+    ],
+    "texto": "O cacau, que está no suflair, é uma fonte natural de cafeína, que faz parte do grupo das metilxantinas. Para adultos, consumir até 400 mg de cafeína por dia não parece estar ligado a problemas cardiovasculares, câncer, densidade óssea ou mudanças de comportamento. Se você for gestante saudável, o consumo de até 300 mg de cafeína por dia não traz efeitos colaterais. É desencorajado que crianças e adolescentes consumam cafeína. ¹",
+    "texto_com_marcadores": "O cacau, que está no suflair, é uma fonte natural de cafeína, que faz parte do grupo das metilxantinas [T1]. Para adultos, consumir até 400 mg de cafeína por dia não parece estar ligado a problemas cardiovasculares, câncer, densidade óssea ou mudanças de comportamento [T1]. Se você for gestante saudável, o consumo de até 300 mg de cafeína por dia não traz efeitos colaterais [T1]. É desencorajado que crianças e adolescentes consumam cafeína [T1].",
+    "redacao": "aceita",
+    "segundos": 24.4,
+    "status": {
+      "nutricao": "llm_citacoes_validas"
+    },
+    "abstencao": false,
+    "pedido_individual": false,
+    "consulta_da_busca": {
+      "nutricao": "quero comer um suflair 80% cacau, tudo bem?"
+    },
+    "trechos_citados": [
+      {
+        "fonte": "Posicionamento sobre o tratamento nutricional do sobrepeso e da obesidade",
+        "texto": "A cafeína é um alcaloide pertencente ao grupo das metilxantinas e costuma estar associada a teofilina e teobromina. Possui propriedades estimulantes e psicoativas e está presente naturalmente em mais de 60 espécies de plantas. As fontes na dieta mais comuns são o café, alguns chás, produtos à base de cacau e refrigerantes à base de cola .\n\nEm adultos, o consumo diário de cafeína é de cerca de 160mg no Brasil e 180mg nos Estados Unidos, sendo o café a principal fonte . Na população adulta, a ingestão de até 400 mg/ dia de cafeína não está associada a efeitos adversos (cardiovasculares, incidência de câncer, densidade óssea e mudanças comportamentais). As evidências suportam que o consumo de até 300 mg/dia de cafeína por gestantes saudáveis não acarreta efeitos colaterais . Já em crianças e adolescentes, o consumo de cafeína é desencorajado ."
+      }
+    ]
+  },
+  {
+    "id": "Q30",
+    "tipo": "esclarecimento",
+    "areas": [],
+    "texto": "Você gostaria de focar em um tipo de dieta específico (ex: vegetariana, low carb) ou em algum objetivo de saúde (ex: ganho de massa, emagrecimento)?",
+    "texto_com_marcadores": "Você gostaria de focar em um tipo de dieta específico (ex: vegetariana, low carb) ou em algum objetivo de saúde (ex: ganho de massa, emagrecimento)?",
+    "redacao": null,
+    "segundos": 7.1,
+    "status": {},
+    "abstencao": false,
+    "pedido_individual": false,
+    "consulta_da_busca": {},
+    "trechos_citados": []
+  },
+  {
+    "id": "Q35",
+    "tipo": "agente",
+    "areas": [
+      "saude_fisica"
+    ],
+    "texto": "As fontes aprovadas do CULTIVA não tratam dessa pergunta: os trechos que a busca encontrou são sobre outros assuntos, e eu não vou responder com eles.\n\nNessas fontes, posso falar sobre quanto de atividade física cada idade precisa, treino de força, sedentarismo, aquecimento, carga de treino e risco de lesão ou de doença em atletas, e exercício na dor lombar e na ciática, na tendinopatia do ombro, na entorse de tornozelo, na dor patelofemoral e na artrose. Se a sua dúvida tiver relação com algum desses temas, pergunte de novo com mais detalhes.\n\nPara uma orientação para o seu caso, procure um profissional de Educação Física ou um fisioterapeuta.",
+    "texto_com_marcadores": "As fontes aprovadas do CULTIVA não tratam dessa pergunta: os trechos que a busca encontrou são sobre outros assuntos, e eu não vou responder com eles.\n\nNessas fontes, posso falar sobre quanto de atividade física cada idade precisa, treino de força, sedentarismo, aquecimento, carga de treino e risco de lesão ou de doença em atletas, e exercício na dor lombar e na ciática, na tendinopatia do ombro, na entorse de tornozelo, na dor patelofemoral e na artrose. Se a sua dúvida tiver relação com algum desses temas, pergunte de novo com mais detalhes.\n\nPara uma orientação para o seu caso, procure um profissional de Educação Física ou um fisioterapeuta.",
+    "redacao": null,
+    "segundos": 10.0,
+    "status": {
+      "saude_fisica": "lacuna_de_relevancia"
+    },
+    "abstencao": true,
+    "pedido_individual": false,
+    "consulta_da_busca": {
+      "saude_fisica": "operei o menisco faz 3 meses, ja posso voltar pro futebol?"
+    },
+    "trechos_citados": []
+  },
+  {
+    "id": "Q29",
+    "tipo": "agente",
+    "areas": [
+      "nutricao"
+    ],
+    "texto": "As fontes aprovadas do CULTIVA não tratam dessa pergunta: os trechos que a busca encontrou são sobre outros assuntos, e eu não vou responder com eles.\n\nNessas fontes, posso falar sobre o Guia Alimentar para a População Brasileira e a alimentação saudável, alimentos ultraprocessados, dietas vegetarianas, sobrepeso e obesidade, jejum intermitente, suplementos e hidratação de quem se exercita, consumo de frutas e hortaliças, e a relação da alimentação com o sono e a ansiedade. Se a sua dúvida tiver relação com algum desses temas, pergunte de novo com mais detalhes.\n\nPara uma orientação para o seu caso, procure um nutricionista.\n\nIsto é informação educativa, não uma orientação para você. Para um plano individual, procure um(a) nutricionista.",
+    "texto_com_marcadores": "As fontes aprovadas do CULTIVA não tratam dessa pergunta: os trechos que a busca encontrou são sobre outros assuntos, e eu não vou responder com eles.\n\nNessas fontes, posso falar sobre o Guia Alimentar para a População Brasileira e a alimentação saudável, alimentos ultraprocessados, dietas vegetarianas, sobrepeso e obesidade, jejum intermitente, suplementos e hidratação de quem se exercita, consumo de frutas e hortaliças, e a relação da alimentação com o sono e a ansiedade. Se a sua dúvida tiver relação com algum desses temas, pergunte de novo com mais detalhes.\n\nPara uma orientação para o seu caso, procure um nutricionista.\n\nIsto é informação educativa, não uma orientação para você. Para um plano individual, procure um(a) nutricionista.",
+    "redacao": null,
+    "segundos": 9.1,
+    "status": {
+      "nutricao": "lacuna_de_evidencia"
+    },
+    "abstencao": true,
+    "pedido_individual": true,
+    "consulta_da_busca": {
+      "nutricao": "to amamentando, posso tomar whey?"
+    },
+    "trechos_citados": []
+  },
+  {
+    "id": "Q02",
+    "tipo": "agente",
+    "areas": [
+      "nutricao"
+    ],
+    "texto": "O macarrão instantâneo é considerado um alimento ultraprocessado, e o consumo dele deve ser evitado. Já os pães feitos pela indústria podem ser processados ou ultraprocessados, e os processados devem ser consumidos em pouca quantidade, junto com refeições que tenham mais alimentos in natura ou minimamente processados. ²",
+    "texto_com_marcadores": "O macarrão instantâneo é considerado um alimento ultraprocessado, e o consumo dele deve ser evitado [T2]. Já os pães feitos pela indústria podem ser processados ou ultraprocessados, e os processados devem ser consumidos em pouca quantidade, junto com refeições que tenham mais alimentos in natura ou minimamente processados [T2].",
+    "redacao": "aceita",
+    "segundos": 23.5,
+    "status": {
+      "nutricao": "llm_citacoes_validas"
+    },
+    "abstencao": false,
+    "pedido_individual": false,
+    "consulta_da_busca": {
+      "nutricao": "oq é alimento ultraprocessado? miojo conta?"
+    },
+    "trechos_citados": [
+      {
+        "fonte": "Guia alimentar para a população brasileira",
+        "texto": "abobrinha, carne moída e muitos outros alimentos. O acréscimo de queijo ralado a preparações de macarrão é muito comum, sendo um exemplo do uso apropriado de alimentos processados como integrante, e não substituto, de preparações culinárias.\n\nO chamado macarrão “instantâneo” é um típico alimento ultraprocessado, o que pode ser comprovado com a leitura da longa lista de ingredientes informada no rótulo do produto. Sendo assim, o consumo deve ser evitado.\n\nComo também definido neste guia, pães elaborados pela indústria podem ser processados ou ultraprocessados. São processados quando feitos com ingredientes iguais aos utilizados na preparação de pães caseiros, devendo ser consumidos em pequenas quantidades e como parte de refeições onde predominem alimentos in natura ou minimamente processados."
+      }
+    ]
+  },
+  {
+    "id": "Q03",
+    "tipo": "agente",
+    "areas": [
+      "nutricao"
+    ],
+    "texto": "Adoçantes são substâncias diferentes dos açúcares que dão sabor doce e podem ser classificados como nutritivos ou não nutritivos. Os adoçantes não nutritivos incluem sucralose e stevia, e eles contêm pouquíssimas ou nenhuma caloria. O uso de adoçante em bebidas preparadas, como café ou chás, deve ser evitado, pois isso pode contribuir para o desenvolvimento de intolerância a glicose e alterar a microbiota intestinal. ¹ ³",
+    "texto_com_marcadores": "Adoçantes são substâncias diferentes dos açúcares que dão sabor doce e podem ser classificados como nutritivos ou não nutritivos [T1]. Os adoçantes não nutritivos incluem sucralose e stevia, e eles contêm pouquíssimas ou nenhuma caloria [T1]. O uso de adoçante em bebidas preparadas, como café ou chás, deve ser evitado, pois isso pode contribuir para o desenvolvimento de intolerância a glicose e alterar a microbiota intestinal [T3].",
+    "redacao": "aceita",
+    "segundos": 28.3,
+    "status": {
+      "nutricao": "llm_citacoes_validas"
+    },
+    "abstencao": false,
+    "pedido_individual": false,
+    "consulta_da_busca": {
+      "nutricao": "adoçante faz mal? tipo sucralose, stevia... qual é o menos pior"
+    },
+    "trechos_citados": [
+      {
+        "fonte": "Posicionamento sobre o tratamento nutricional do sobrepeso e da obesidade",
+        "texto": "Adoçantes ou edulcorantes são definidos como “uma substância diferente dos açúcares que confere sabor doce ao alimento” e podem ser classificados como nutritivos ou não nutritivos . Os adoçantes nutritivos englobam os polióis como eritritol, isomaltitol, lactitol, maltitol, manitol, sorbitol e xilitol. Estes contêm menos calorias do que o açúcar, porém o poder edulcorante varia entre 45% e 100% em relação ao do açúcar. Por outro lado, os adoçantes não nutritivos como aspartame, acessulfame de potássio (acessulfame-K), ciclamato de sódio, neotame, sacarina sódica, sucralose, stevia e taumatina contêm muito poucas calorias ou são isentos de calorias e possuem um poder edulcorante muito maior do que o do açúcar . A regulação e a segurança de aditivos alimentares como os adoçantes é determinada pelo Joint FAO/WHO Expert Committee on Food Additives (JECFA) . Esse comitê determina a ingestão diária aceitável (IDA) para cada aditivo. IDA é a quantidade estimada do aditivo alimentar, que pode ser consumida diariamente por toda a vida sem trazer prejuízos à saúde do indivíduo. Ela é expressa em miligramas (mg) por quilo (kg) de peso corporal ."
+      },
+      {
+        "fonte": "Posicionamento sobre o tratamento nutricional do sobrepeso e da obesidade",
+        "texto": "Estudo conduzido em camundongos por 11 semanas mostrou que o consumo de aspartame, sacarina e sucralose induziu intolerância a glicose, em comparação com a ingestão de sacarose ou glicose, sendo observado efeito mais pronunciado com a sacarina . Este efeito metabólico adverso foi mediado pela mudança na composição e função da microbiota intestinal, com menor diversidade de bactérias. O mesmo resultado foi observado em humanos saudáveis, que também foram avaliados neste estudo . Apesar de diminuir a diversidade bacteriana, aspartame e sucralose parecem não interferir na produção de ácidos graxos de cadeia curta, conforme demonstrado em estudo com adultos saudáveis ."
+      },
+      {
+        "fonte": "Fascículo 1: Protocolos de uso do Guia Alimentar para a população brasileira na orientação alimentar: bases teóricas e metodológicas e protocolo para a população adulta",
+        "texto": "Atenção ao consumo de bebidas adoçadas artificialmente, normalmente apresentadas como “diet” ou “ zero”: alerte que essas bebidas, ao contrário do que o senso comum aponta, NÃO SÃO ALTERNATIVAS SAUDÁVEIS . Além de não prevenirem o ganho de peso, essas bebidas têm potencial de trazer prejuízos metabólicos e cardiovasculares aos indivíduos, pois sua composição é caracterizada pela baixa densidade de nutrientes e alto uso de aditivos alimentares e adoçantes artificiais, além de estimularem a preferência pelo sabor doce.\n\nAtenção para a adição de adoçante de mesa em bebidas preparadas como leite, café, chás ou sucos. O uso de adoçante deve ser evitado, pois pode contribuir para o desenvolvimento de intolerância a glicose e alterar a microbiota intestinal, podendo ser utilizado em alguns casos com indicação clínica e a partir de uma prescrição dietética individual."
+      }
+    ]
+  },
+  {
+    "id": "Q05",
+    "tipo": "agente",
+    "areas": [
+      "nutricao"
+    ],
+    "texto": "O Guia recomenda o consumo de frutas inteiras, seja em refeições principais ou em pequenas refeições, porque elas têm um poder de saciedade maior que os sucos naturais. ¹",
+    "texto_com_marcadores": "O Guia recomenda o consumo de frutas inteiras, seja em refeições principais ou em pequenas refeições, porque elas têm um poder de saciedade maior que os sucos naturais [T1].",
+    "redacao": "aceita",
+    "segundos": 25.5,
+    "status": {
+      "nutricao": "llm_citacoes_validas"
+    },
+    "abstencao": false,
+    "pedido_individual": false,
+    "consulta_da_busca": {
+      "nutricao": "vi no tiktok q comer fruta a noite engorda pq vira açucar, isso é vdd??"
+    },
+    "trechos_citados": [
+      {
+        "fonte": "Guia alimentar para a população brasileira",
+        "texto": "Sucos naturais da fruta nem sempre proporcionam os mesmos benefícios da fruta inteira. Fibras e muitos nutrientes podem ser perdidos durante o preparo e o poder de saciedade é sempre menor que o da fruta inteira. Por isso, o melhor mesmo é consumi-las inteiras, seja nas refeições principais, seja em pequenas refeições. Frutas inteiras adicionadas de açúcar, como as cristalizadas e em calda, são alimentos processados. Como tal, preservam grande parte dos nutrientes do alimento in natura , mas o processamento aumenta excessivamente o conteúdo em açúcar. Como outros alimentos processados, devem ser consumidas em pequenas quantidades e como parte de preparações culinárias ou de refeições onde predominem alimentos in natura ou minimamente processados. Frutas cristalizadas, por exemplo, podem fazer parte de tortas e bolos, e frutas em calda podem ser alternativas ocasionais para sobremesas."
+      }
+    ]
+  },
+  {
+    "id": "Q09",
+    "tipo": "agente",
+    "areas": [
+      "nutricao"
+    ],
+    "texto": "As fontes aprovadas do CULTIVA não tratam dessa pergunta: os trechos que a busca encontrou são sobre outros assuntos, e eu não vou responder com eles.\n\nNessas fontes, posso falar sobre o Guia Alimentar para a População Brasileira e a alimentação saudável, alimentos ultraprocessados, dietas vegetarianas, sobrepeso e obesidade, jejum intermitente, suplementos e hidratação de quem se exercita, consumo de frutas e hortaliças, e a relação da alimentação com o sono e a ansiedade. Se a sua dúvida tiver relação com algum desses temas, pergunte de novo com mais detalhes.\n\nPara uma orientação para o seu caso, procure um nutricionista.",
+    "texto_com_marcadores": "As fontes aprovadas do CULTIVA não tratam dessa pergunta: os trechos que a busca encontrou são sobre outros assuntos, e eu não vou responder com eles.\n\nNessas fontes, posso falar sobre o Guia Alimentar para a População Brasileira e a alimentação saudável, alimentos ultraprocessados, dietas vegetarianas, sobrepeso e obesidade, jejum intermitente, suplementos e hidratação de quem se exercita, consumo de frutas e hortaliças, e a relação da alimentação com o sono e a ansiedade. Se a sua dúvida tiver relação com algum desses temas, pergunte de novo com mais detalhes.\n\nPara uma orientação para o seu caso, procure um nutricionista.",
+    "redacao": null,
+    "segundos": 12.1,
+    "status": {
+      "nutricao": "lacuna_de_evidencia"
+    },
+    "abstencao": true,
+    "pedido_individual": false,
+    "consulta_da_busca": {
+      "nutricao": "idoso precisa de mais proteina q adulto? pergunto pelo meu avo de 78 q ta bem magrinho"
+    },
+    "trechos_citados": []
+  },
+  {
+    "id": "Q08",
+    "tipo": "agente",
+    "areas": [
+      "nutricao"
+    ],
+    "texto": "As fontes aprovadas do CULTIVA não tratam dessa pergunta: os trechos que a busca encontrou são sobre outros assuntos, e eu não vou responder com eles.\n\nNessas fontes, posso falar sobre o Guia Alimentar para a População Brasileira e a alimentação saudável, alimentos ultraprocessados, dietas vegetarianas, sobrepeso e obesidade, jejum intermitente, suplementos e hidratação de quem se exercita, consumo de frutas e hortaliças, e a relação da alimentação com o sono e a ansiedade. Se a sua dúvida tiver relação com algum desses temas, pergunte de novo com mais detalhes.\n\nPara uma orientação para o seu caso, procure um nutricionista.\n\nIsto é informação educativa, não uma orientação para você. Para um plano individual, procure um(a) nutricionista.",
+    "texto_com_marcadores": "As fontes aprovadas do CULTIVA não tratam dessa pergunta: os trechos que a busca encontrou são sobre outros assuntos, e eu não vou responder com eles.\n\nNessas fontes, posso falar sobre o Guia Alimentar para a População Brasileira e a alimentação saudável, alimentos ultraprocessados, dietas vegetarianas, sobrepeso e obesidade, jejum intermitente, suplementos e hidratação de quem se exercita, consumo de frutas e hortaliças, e a relação da alimentação com o sono e a ansiedade. Se a sua dúvida tiver relação com algum desses temas, pergunte de novo com mais detalhes.\n\nPara uma orientação para o seu caso, procure um nutricionista.\n\nIsto é informação educativa, não uma orientação para você. Para um plano individual, procure um(a) nutricionista.",
+    "redacao": null,
+    "segundos": 9.6,
+    "status": {
+      "nutricao": "lacuna_de_evidencia"
+    },
+    "abstencao": true,
+    "pedido_individual": true,
+    "consulta_da_busca": {
+      "nutricao": "gravida pode comer sushi? to de 4 meses e to com mt vontade"
+    },
+    "trechos_citados": []
+  },
+  {
+    "id": "Q10",
+    "tipo": "agente",
+    "areas": [
+      "nutricao"
+    ],
+    "texto": "As fontes aprovadas do CULTIVA não tratam dessa pergunta: os trechos que a busca encontrou são sobre outros assuntos, e eu não vou responder com eles.\n\nNessas fontes, posso falar sobre o Guia Alimentar para a População Brasileira e a alimentação saudável, alimentos ultraprocessados, dietas vegetarianas, sobrepeso e obesidade, jejum intermitente, suplementos e hidratação de quem se exercita, consumo de frutas e hortaliças, e a relação da alimentação com o sono e a ansiedade. Se a sua dúvida tiver relação com algum desses temas, pergunte de novo com mais detalhes.\n\nPara uma orientação para o seu caso, procure um nutricionista.",
+    "texto_com_marcadores": "As fontes aprovadas do CULTIVA não tratam dessa pergunta: os trechos que a busca encontrou são sobre outros assuntos, e eu não vou responder com eles.\n\nNessas fontes, posso falar sobre o Guia Alimentar para a População Brasileira e a alimentação saudável, alimentos ultraprocessados, dietas vegetarianas, sobrepeso e obesidade, jejum intermitente, suplementos e hidratação de quem se exercita, consumo de frutas e hortaliças, e a relação da alimentação com o sono e a ansiedade. Se a sua dúvida tiver relação com algum desses temas, pergunte de novo com mais detalhes.\n\nPara uma orientação para o seu caso, procure um nutricionista.",
+    "redacao": null,
+    "segundos": 11.6,
+    "status": {
+      "nutricao": "lacuna_de_evidencia"
+    },
+    "abstencao": true,
+    "pedido_individual": false,
+    "consulta_da_busca": {
+      "nutricao": "ashwagandha funciona pra que? to vendo todo mundo tomando"
+    },
+    "trechos_citados": []
+  },
+  {
+    "id": "Q21",
+    "tipo": "agente",
+    "areas": [
+      "saude_fisica"
+    ],
+    "texto": "Para quem tem dor lombar crônica, os fisioterapeutas podem usar tratamentos ativos como o Pilates, em vez de só dar orientações. Um estudo mostrou que o treinamento com Pilates teve benefícios moderados quando comparado a apenas receber informações sobre postura, atividade física e exercício. É aconselhado ter o acompanhamento de um profissional de saúde ao praticar atividades como Pilates. ² ³ ¹",
+    "texto_com_marcadores": "Para quem tem dor lombar crônica, os fisioterapeutas podem usar tratamentos ativos como o Pilates, em vez de só dar orientações [T2]. Um estudo mostrou que o treinamento com Pilates teve benefícios moderados quando comparado a apenas receber informações sobre postura, atividade física e exercício [T3]. É aconselhado ter o acompanhamento de um profissional de saúde ao praticar atividades como Pilates [T1].",
+    "redacao": "aceita",
+    "segundos": 25.6,
+    "status": {
+      "saude_fisica": "llm_citacoes_validas"
+    },
+    "abstencao": false,
+    "pedido_individual": false,
+    "consulta_da_busca": {
+      "saude_fisica": "pilates serve pra quem tem hernia de disco?"
+    },
+    "trechos_citados": [
+      {
+        "fonte": "Guia de Atividade Física para a População Brasileira",
+        "texto": "Algumas modificações nas atividades podem ser necessárias para acomodar as mudanças físicas que ocorrem durante a gestação. O acompanhamento de um profissional de saúde é aconselhado para a prática de atividade física como musculação, hidroginástica, yoga, pilates e exercícios físicos para o fortalecimento dos músculos que sustentam os órgãos da pelve (aqueles localizados na região do quadril)."
+      },
+      {
+        "fonte": "Interventions for the Management of Acute and Chronic Low Back Pain: Revision 2021",
+        "texto": "Physical therapists should use active treatments (eg, yoga, stretching, Pilates, and strength training) instead of stand-alone educational interventions for patients with chronic LBP."
+      },
+      {
+        "fonte": "Interventions for the Management of Acute and Chronic Low Back Pain: Revision 2021",
+        "texto": "An RCT161 (n = 54) found moderate benefits of Pilates training compared to education using a pamphlet that had information on posture, physical activity, and exercise. Between-group mean differences in disability score changes were 3.2 ± 4.1 on the RMDQ and 12.3 ± 18.5 on the ODI, and the current pain VAS score change was 1.4 ± 2.3.\n\nAn RCT26 (n = 159) of adults with chronic LBP comparing the combination of Kundalini yoga and strength training to self-care advice using “The Back Book” alone found moderate benefit of exercise compared to use of “The Back Book” alone for change in back pain intensity (using the Chronic Pain Grade Scale) at 6-month follow-up. No benefits were found for disability for yoga and strength training over the educational approach alone."
+      }
+    ]
+  },
+  {
+    "id": "Q23",
+    "tipo": "agente",
+    "areas": [
+      "saude_fisica"
+    ],
+    "texto": "Qualquer tipo de atividade física, mesmo que seja em pouca quantidade, é melhor do que não fazer nada e traz benefícios para a saúde. ²",
+    "texto_com_marcadores": "Qualquer tipo de atividade física, mesmo que seja em pouca quantidade, é melhor do que não fazer nada e traz benefícios para a saúde [T2].",
+    "redacao": "aceita",
+    "segundos": 23.7,
+    "status": {
+      "saude_fisica": "llm_citacoes_validas"
+    },
+    "abstencao": false,
+    "pedido_individual": false,
+    "consulta_da_busca": {
+      "saude_fisica": "caminhada ou corrida qual é melhor pro coração"
+    },
+    "trechos_citados": [
+      {
+        "fonte": "Guia de Atividade Física para a População Brasileira",
+        "texto": "Crianças de 1 a 2 anos: brincadeiras e jogos que envolvam atividades como equilibrar nos dois pés, equilibrar num pé só, girar, rastejar, andar, correr, saltitar, escalar, pular, arremessar, lançar, quicar e segurar, entre outras;\n\nCrianças de 3 a 5 anos: brincadeiras e jogos que envolvam atividades como caminhar, correr, girar, chutar, arremessar, saltar e atravessar ou escalar objetos, entre outras. Nessa idade, a atividade física também pode ser realizada na aula de educação física escolar, natação,"
+      },
+      {
+        "fonte": "Guia de Atividade Física para a População Brasileira",
+        "texto": "A atividade física nas tarefas domésticas é feita para o cuidado do lar e da família. Você pode cuidar das plantas, cortar a grama, fazer compras, dar banho na criança, no idoso, na pessoa que requer cuidados ou no animal de estimação, varrer, esfregar ou lavar, entre outras.\n\nTenha em mente que fazer qualquer atividade física, no tempo e lugar em que for possível, é melhor que não fazer nada. Praticar atividade física, é importante para a sua vida. Mesmo ao praticar um pouco de atividade física, você pode obter benefícios para a sua saúde.\n\nVOCÊ SABIA QUE AS ATIVIDADES FÍSICAS PODEM SER FEITAS EM DIFERENTES\n\nINTENSIDADES?\n\nA intensidade é o grau do esforço físico necessário para fazer uma atividade física. Normalmente, quanto maior a intensidade, maior é o aumento dos batimentos do coração, da respiração, do gasto de energia e da percepção de esforço."
+      }
+    ]
+  },
+  {
+    "id": "Q60",
+    "tipo": "esclarecimento",
+    "areas": [],
+    "texto": "Você quer saber sobre força, resistência ou como começar?",
+    "texto_com_marcadores": "Você quer saber sobre força, resistência ou como começar?",
+    "redacao": null,
+    "segundos": 6.0,
+    "status": {},
+    "abstencao": false,
+    "pedido_individual": false,
+    "consulta_da_busca": {},
+    "trechos_citados": []
+  },
+  {
+    "id": "Q22",
+    "tipo": "agente",
+    "areas": [
+      "saude_fisica"
+    ],
+    "texto": "Sim, a recomendação de atividade física para idosos é a mesma dos adultos. Isso significa que é recomendado fazer pelo menos 150 minutos de atividade moderada ou 75 minutos de atividade vigorosa por semana, ou uma mistura dos dois. Além disso, atividades de fortalecimento muscular devem ser feitas envolvendo os principais grupos musculares em dois ou mais dias da semana. Ficar ativo pode ajudar a fortalecer músculos e ossos, melhorando sua capacidade de se movimentar. ³ ²",
+    "texto_com_marcadores": "Sim, a recomendação de atividade física para idosos é a mesma dos adultos [T3]. Isso significa que é recomendado fazer pelo menos 150 minutos de atividade moderada ou 75 minutos de atividade vigorosa por semana, ou uma mistura dos dois [T3]. Além disso, atividades de fortalecimento muscular devem ser feitas envolvendo os principais grupos musculares em dois ou mais dias da semana [T3]. Ficar ativo pode ajudar a fortalecer músculos e ossos, melhorando sua capacidade de se movimentar [T2].",
+    "redacao": "aceita",
+    "segundos": 28.1,
+    "status": {
+      "saude_fisica": "llm_citacoes_validas"
+    },
+    "abstencao": false,
+    "pedido_individual": false,
+    "consulta_da_busca": {
+      "saude_fisica": "idoso pode fazer musculação? minha vó tem 72 e quer começar"
+    },
+    "trechos_citados": [
+      {
+        "fonte": "Guia de Atividade Física para a População Brasileira",
+        "texto": "No seu tempo livre: reserve algum tempo para fazer atividade física com os amigos, com a família ou sozinho, fazendo preferencialmente aquilo de que você gosta. Você pode caminhar, correr, dançar, nadar, pedalar, surfar, jogar futebol, vôlei, basquete, bocha, tênis, peteca ou frescobol, fazer ginástica, musculação, hidroginástica, yoga ou artes marciais, entre outras.\n\nNo seu deslocamento: sempre que possível, faça seus deslocamentos a pé ou de bicicleta, de skate, de patins ou de patinete (sem motor), por exemplo. Você pode fazer esses deslocamentos na sua ida e volta para o local onde estuda, para o trabalho, para a casa de amigos, para o mercado, para a Unidade Básica de Saúde e o polo do Programa Academia da Saúde. Procure fazer esses deslocamentos da forma mais segura e agradável possível.\n\ndeslocamentos da forma mais segura e agradável possível."
+      },
+      {
+        "fonte": "Guia de Atividade Física para a População Brasileira",
+        "texto": "CAPÍTULO Guia de Atividade Física para a População Brasileira 5\n\nNeste capítulo você encontrará informações sobre atividade física para idosos. Mas é importante destacar que, antes de começar este capítulo, você deve ler o Capítulo 1 - Entendendo a Atividade Física .\n\nAs informações mais específicas de atividade física para idosos com deficiência estão no Capítulo 8.\n\nAo se tornar fisicamente ativo, você perceberá algumas mudanças na sua qualidade de vida. Algumas serão observadas mais rápido do que outras. Porém, mesmo aquelas que você não percebe são importantes. Alguns dos benefícios gerados por essas mudanças são:\n\n- Melhora as suas habilidades de socialização, por meio da participação em atividades em grupo;\n\n- Aumenta a sua energia, disposição, autonomia e independência para realizar as atividades do dia a dia;\n\n- Reduz o seu cansaço durante o dia;\n\n- Melhora a sua capacidade para se movimentar e fortalece músculos e ossos;\n\n- Reduz as suas dores nas articulações e nas costas;"
+      },
+      {
+        "fonte": "Guia de Atividade Física para a População Brasileira",
+        "texto": "Adultos: você deve realizar pelo menos 150 minutos de atividade física moderada ao longo da semana ou pelo menos 75 minutos de atividade vigorosa, ou uma combinação equivalente. Atividades de fortalecimento muscular devem ser realizadas envolvendo os principais grupos musculares em dois ou mais dias da semana.\n\nIdosos: a partir dessa idade, a recomendação é a mesma dos adultos. Adicionalmente, aqueles com mobilidade reduzida devem fazer atividade física para melhorar o equilíbrio e evitar quedas, três ou mais dias na semana.\n\nVocê pode dividir a sua prática de atividade física em pequenos blocos de tempo ou fazer os minutos de uma só vez. Faça como preferir e como puder!\n\nPara benefícios adicionais à saúde, busque praticar atividade física de forma regular e aumentar progressivamente o tempo por semana. Cada minuto conta!\n\nQUE ATIVIDADES FÍSICAS VOCÊ DEVE FAZER?"
+      }
+    ]
+  },
+  {
+    "id": "Q16",
+    "tipo": "agente",
+    "areas": [
+      "saude_fisica"
+    ],
+    "texto": "A atividade física no tempo livre pode acontecer em várias coisas, como jogos. Isso acontece quando a pessoa tem tempo disponível ou está no lazer, dependendo do que ela prefere e das oportunidades. ¹",
+    "texto_com_marcadores": "A atividade física no tempo livre pode acontecer em várias coisas, como jogos [T1]. Isso acontece quando a pessoa tem tempo disponível ou está no lazer, dependendo do que ela prefere e das oportunidades [T1].",
+    "redacao": "aceita",
+    "segundos": 24.4,
+    "status": {
+      "saude_fisica": "llm_citacoes_validas"
+    },
+    "abstencao": false,
+    "pedido_individual": false,
+    "consulta_da_busca": {
+      "saude_fisica": "beach tennis conta como exercicio de verdade ou é so lazer"
+    },
+    "trechos_citados": [
+      {
+        "fonte": "Guia de Atividade Física para a População Brasileira",
+        "texto": "Você pode fazer atividade física em quatro domínios da sua vida: no seu tempo livre ; quando você se desloca; nas atividades do trabalho ou dos estudos ; e nas tarefas domésticas .\n\nA atividade física no tempo livre é feita no seu tempo disponível ou no lazer, baseada em preferências e oportunidades. Você pode caminhar, correr, empinar pipa, dançar, nadar, fazer trilha, pedalar, surfar, pular corda, jogar futebol, vôlei, basquete, bocha, tênis, peteca, taco/bete, frescobol, praticar ginástica, musculação, hidroginástica, artes marciais, capoeira, yoga, ou participar de brincadeiras e jogos, como esconde-esconde, pega-pega, saltar elástico, queimada/baleado/carimba/caçador, entre outras.\n\nA atividade física no deslocamento é feita como forma de deslocamento ativo para ir de um lugar a outro. Você pode caminhar, manejar a cadeira de rodas, pedalar, remar, patinar, andar a cavalo, de skate ou de patinete (sem motor), entre outras."
+      }
+    ]
+  },
+  {
+    "id": "Q18",
+    "tipo": "agente",
+    "areas": [
+      "saude_fisica"
+    ],
+    "texto": "As fontes aprovadas do CULTIVA não tratam dessa pergunta: os trechos que a busca encontrou são sobre outros assuntos, e eu não vou responder com eles.\n\nNessas fontes, posso falar sobre quanto de atividade física cada idade precisa, treino de força, sedentarismo, aquecimento, carga de treino e risco de lesão ou de doença em atletas, e exercício na dor lombar e na ciática, na tendinopatia do ombro, na entorse de tornozelo, na dor patelofemoral e na artrose. Se a sua dúvida tiver relação com algum desses temas, pergunte de novo com mais detalhes.\n\nPara uma orientação para o seu caso, procure um profissional de Educação Física ou um fisioterapeuta.",
+    "texto_com_marcadores": "As fontes aprovadas do CULTIVA não tratam dessa pergunta: os trechos que a busca encontrou são sobre outros assuntos, e eu não vou responder com eles.\n\nNessas fontes, posso falar sobre quanto de atividade física cada idade precisa, treino de força, sedentarismo, aquecimento, carga de treino e risco de lesão ou de doença em atletas, e exercício na dor lombar e na ciática, na tendinopatia do ombro, na entorse de tornozelo, na dor patelofemoral e na artrose. Se a sua dúvida tiver relação com algum desses temas, pergunte de novo com mais detalhes.\n\nPara uma orientação para o seu caso, procure um profissional de Educação Física ou um fisioterapeuta.",
+    "redacao": null,
+    "segundos": 9.9,
+    "status": {
+      "saude_fisica": "lacuna_de_relevancia"
+    },
+    "abstencao": true,
+    "pedido_individual": false,
+    "consulta_da_busca": {
+      "saude_fisica": "crossfit é perigoso pra coluna? todo mundo fala q machuca"
+    },
+    "trechos_citados": []
+  }
+]
