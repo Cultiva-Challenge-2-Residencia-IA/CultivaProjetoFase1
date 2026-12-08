@@ -182,6 +182,50 @@ def test_contexto_ocultado_no_langfuse_com_compartilhar_texto(tmp_path):
     assert _contexto_app_atual.get() == ()
 
 
+def test_valor_alterado_pela_mascara_de_dados_pessoais_tambem_e_ocultado():
+    from src.guardrails.pii import mascarar_dados_pessoais
+    from src.observabilidade import mascarar_estrutura, ocultar_contexto_app
+    from src.orquestrador.contexto_app import formatar_contexto_para_prompt
+
+    contexto = {"nutricao": {"registros": ["jantar com fulano, telefone 11 98765-4321, peso 82 kg"]}}
+    prompt = mascarar_dados_pessoais(formatar_contexto_para_prompt(contexto))
+    with ocultar_contexto_app(contexto):
+        mascarado = mascarar_estrutura(prompt)
+    assert "jantar com fulano" not in mascarado
+    assert "82 kg" not in mascarado
+
+
+def test_contexto_segue_oculto_depois_dos_agentes_ate_o_fim_do_pedido(tmp_path, monkeypatch):
+    """Redação e saída do span raiz rodam depois do agente e podem repetir um valor do contexto."""
+    from src.observabilidade import _contexto_app_atual, mascarar_estrutura
+
+    db_path = tmp_path / "chat.sqlite3"
+    servico = ServicoDeChat(
+        agentes={AREA_NUTRICAO: _AgenteEspiao(AREA_NUTRICAO)},
+        historico=HistoricoSQLite(db_path),
+        fatos=FatosSQLite(db_path),
+        reescrita_com_llm=False,
+    )
+    vistos = []
+    monkeypatch.setattr(servico, "_extrair",
+                        lambda *a, **k: vistos.append(mascarar_estrutura("Você registrou bem e 2L hoje.")))
+    servico.enviar(
+        "nutricao", "u1", "c1", "Qual a importância das fibras?",
+        compartilhar_texto=True,
+        contexto=ContextoDoApp(checkin={"agua": "2L", "humor": "bem"}, tom="direto"),
+    )
+    assert vistos and "2L" not in vistos[0] and " bem " not in vistos[0]
+    assert "[contexto do App]" in vistos[0]
+    assert _contexto_app_atual.get() == ()
+
+
+def test_tom_nao_e_ocultado():
+    from src.observabilidade import mascarar_estrutura, ocultar_contexto_app
+
+    with ocultar_contexto_app(ContextoDoApp(checkin={"agua": "2L"}, tom="direto")):
+        assert mascarar_estrutura("Resposta direta e com direto ao ponto") == "Resposta direta e com direto ao ponto"
+
+
 def test_contexto_descarta_prompt_injection_e_abstencao_nao_registra_entrega(tmp_path):
     from src.orquestrador.contexto_app import projetar_para_area
 

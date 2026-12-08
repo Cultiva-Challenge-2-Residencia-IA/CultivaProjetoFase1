@@ -657,8 +657,10 @@ class ServicoDeChat:
             raise ConversaDeOutroUsuario("Esta Conversa pertence a outro Usuário.")
         # Sem o consentimento do texto, a sessão do trace também não leva o id da conversa (que traz o id do Usuário).
         sessao = conversa_id if texto_permitido() else _id_anonimo(conversa_id)
+        # O contexto inteiro fica oculto no trace até o fim do pedido: a redação e a saída do span raiz
+        # podem repetir um valor dele (adendo ao ADR 0005, decisão 8).
         with atributos_do_trace(trace_name=f"chat_{chat}", tags=["chat", chat], session_id=sessao,
-                                user_id=_id_anonimo(usuario_id)):
+                                user_id=_id_anonimo(usuario_id)), ocultar_contexto_app(contexto):
             inicio = time.perf_counter()
             fixa = self._portoes(chat, usuario_id, conversa_id, mensagem)
             portoes = time.perf_counter() - inicio

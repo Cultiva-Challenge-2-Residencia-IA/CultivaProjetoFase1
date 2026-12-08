@@ -75,25 +75,34 @@ def _sem_fatos(texto: str) -> str:
     return texto
 
 
-def _valores_textuais(dado: Any) -> Tuple[str, ...]:
-    """Extrai os valores projetados para ocultação temporária nos traces desta chamada."""
+def _valores_textuais(dado: Any) -> List[str]:
+    """Valores de texto do Contexto do App, cada um também na forma com a máscara de dados pessoais:
+    o prompt leva o contexto já mascarado, e um valor alterado pela máscara não casaria com o original."""
     valores: List[str] = []
     if isinstance(dado, str):
         if dado.strip():
             valores.append(dado.strip())
+            mascarado = mascarar_dados_pessoais(dado).strip()
+            if mascarado and mascarado != dado.strip():
+                valores.append(mascarado)
     elif isinstance(dado, dict):
-        for valor in dado.values():
-            valores.extend(_valores_textuais(valor))
+        for chave, valor in dado.items():
+            if chave != "tom":  # preferência de estilo, não registro do Usuário
+                valores.extend(_valores_textuais(valor))
     elif isinstance(dado, (list, tuple)):
         for valor in dado:
             valores.extend(_valores_textuais(valor))
-    return tuple(sorted(set(valores), key=len, reverse=True))
+    elif hasattr(dado, "model_dump"):
+        valores.extend(_valores_textuais(dado.model_dump()))
+    return valores
 
 
 @contextmanager
 def ocultar_contexto_app(dado: Any) -> Iterator[None]:
-    """Oculta valores do App apenas durante a chamada e trace da área atual."""
-    marca = _contexto_app_atual.set(_valores_textuais(dado))
+    """Oculta os valores do Contexto do App nos traces enquanto o bloco roda, somados aos que um bloco
+    de fora já oculta; nada fica num registro global entre pedidos."""
+    valores = set(_contexto_app_atual.get()) | set(_valores_textuais(dado))
+    marca = _contexto_app_atual.set(tuple(sorted(valores, key=len, reverse=True)))
     try:
         yield
     finally:
