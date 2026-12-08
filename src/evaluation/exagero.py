@@ -139,6 +139,7 @@ def carregar(split: str) -> List[Dict]:
             frases.append({
                 "id": f"{versao}-{julgada['id']}", "split": item["split"], "frase": item["frase"],
                 "trechos": [t["texto"] for t in item["trechos_citados"]],
+                "fontes": [t.get("fonte", "") for t in item["trechos_citados"]],
                 "julgamento": julgada["julgamento"],
             })
     return frases
