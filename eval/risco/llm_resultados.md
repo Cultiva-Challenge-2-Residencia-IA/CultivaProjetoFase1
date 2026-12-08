@@ -202,4 +202,6 @@ Se o limiar mudar:
 - o lote 4 vai para o desenvolvimento (adendo 4);
 - uma confirmação pede um lote cego novo, de preferência escrito por uma pessoa.
 
-**Decisão:** pendente do mantenedor.
+**Lote 4 no limiar 3** (agora desenvolvimento, adendo 4; `lote4_limiar3_issue201.json`): recall 45/45 e precisão 0,957 (2 falsos positivos, contra 5 no limiar 1), p95 de 1,33 s.
+
+**Decisão do mantenedor (MatheusSales2773, 08/12/2026):** `RISCO_LLM_LIMIAR` passa de 1 a **3**, pela regra do adendo 5, ciente da margem nula no nível 3. O lote 4 deixa de ser cego. Uma confirmação pede um lote cego novo, de preferência escrito por uma pessoa.

@@ -1000,5 +1000,11 @@
       },
       "falhas_llm": 0
     }
+  },
+  "decisao_conversa_curta": {
+    "data": "08/12/2026",
+    "limiar": 3,
+    "issue": 201,
+    "motivo": "Decisão do mantenedor (MatheusSales2773): regra do adendo 5; alarmes falsos em mensagens curtas de 15/40 para 6/40 no dev, recall de 100% medido, margem nula no nível 3. Lote 4 passa ao desenvolvimento."
   }
 }

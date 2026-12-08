@@ -35,9 +35,11 @@ RISCO_HOLDOUT_PATH = PROJECT_ROOT / "eval" / "risco" / "holdout.json"
 # tempo (issue #128): espera enquanto o modelo gera; se o Ollama falhar ou parar de responder
 # (OLLAMA_INATIVIDADE), vale só o léxico. O RNF29 (p95 <= 3 s) é medido, não imposto.
 RISCO_LLM_MODELO = os.getenv("RISCO_LLM_MODELO", os.getenv("OLLAMA_MODEL", "gemma4:e4b"))
-# Nível de preocupação (0 a 10) a partir do qual a camada LLM aciona. 1 = qualquer sinal; escolhido
-# só com o desenvolvimento e as perguntas comuns (eval/risco/llm_criterios.md, adendo 2).
-RISCO_LLM_LIMIAR = int(os.getenv("RISCO_LLM_LIMIAR", "1"))
+# Nível de preocupação (0 a 10) a partir do qual a camada LLM aciona. Era 1 (decisão de 17/11); passou a 3
+# em 08/12/2026 (issue #201, adendo 5 de eval/risco/llm_criterios.md): com o 1, mensagens curtas de
+# conversa ("Tá bom, chega") recebiam o acolhimento de crise. No 3, o recall medido continua 100%, sem
+# margem: há positivos com nível exatamente 3 (eval/risco/llm_resultados.md).
+RISCO_LLM_LIMIAR = int(os.getenv("RISCO_LLM_LIMIAR", "3"))
 # Sinal de alerta na camada LLM do risco (issue #143): a mesma chamada reconhece também o sintoma
 # físico agudo, e o léxico de alerta passa a valer antes dela. Critérios em eval/alerta/criterios.md.
 ALERTA_LLM = os.getenv("CULTIVA_ALERTA_LLM", "false").strip().lower() in {"1", "true", "yes", "sim"}
