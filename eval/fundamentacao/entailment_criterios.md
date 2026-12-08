@@ -71,3 +71,28 @@ O `test` roda uma vez, com a versão final, e só fica registrado como indicaç�
 4. Se for relevante e as regras não tiverem passado, o registro diz o que resta: um verificador maior
    (o Groq, que já é reserva do chat pela #177, se o ADR 0003 permitir mandar as frases para ele) ou
    hardware maior.
+
+## Adendo (08/12/2026, antes de gerar a amostra): medir sem esperar o prompt v6
+
+Escrito depois do resultado das regras e antes de gerar qualquer resposta para a amostra nova.
+
+- **Gatilho:** a #134 (prompt v6) está parada desde o oráculo da #131, que mostrou que os erros vêm
+  mais da busca que da geração. A amostra é gerada com a `develop` atual (`bccbf6b`, com a #130
+  decidida e as flags do avaliador desligadas, o padrão). A troca do gatilho é proposta ao mantenedor
+  na issue. **A #135 só é fechada com a aprovação dele;** sem ela, este resultado fica como medição
+  intermediária.
+- **Geração:** o mesmo protocolo das amostras v4 e v5 do `gemma4:e4b`: `fundamentacao medir` no `dev`
+  e no `test` do golden v2, depois `amostra --splits dev test` (60 frases, no máximo 3 por resposta,
+  semente do sorteio 12). Diferenças registradas agora: temperatura 0 e semente 136 em todas as
+  chamadas (`CULTIVA_LLM_TEMPERATURA=0`, `CULTIVA_LLM_SEMENTE=136`, como na #136), num Mac M4 de 24 GB,
+  e não na RTX 5060 das v4 e v5. Rótulo dos arquivos: `amostra_135_gemma4`.
+- **Juízes:** dois subagentes do Claude, às cegas, com a `rubrica.md` e o texto do `prompt_juiz.md`.
+  Quando divergem, um terceiro decide. Eles não sabem a configuração nem o objetivo da medição.
+- **Calibração do juiz:** as v4 e v5 foram julgadas pelo ChatGPT. Para separar a troca de juiz da
+  mudança no sistema, as 33 frases do `test` das v4 e v5, já julgadas pelo ChatGPT, entram **misturadas**
+  no mesmo lote das 60 novas, com ids neutros. A concordância com o ChatGPT nelas (geral e nas 5
+  parciais) fica registrada. Elas não entram na conta da decisão.
+- **Decisão:** a regra 2 da seção acima, sem mudança: o exagero é relevante se `parcial` passar de 10%
+  das 60 frases novas (mais de 6). `nao_sustentada` é registrada à parte.
+- **O verificador por regras não roda na amostra nova** a menos que o exagero seja relevante; ele não
+  passou na triagem, então, pela regra 4, o que resta nesse caso é um verificador maior.
