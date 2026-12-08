@@ -119,6 +119,7 @@ jobs:
               - 'src/guardrails/**'
               - 'src/ingestion/**'
               - 'src/models/**'
+              - 'src/orquestrador/**'
               - 'src/rag/**'
               - 'src/retrieval/**'
               - 'corpus/**'
