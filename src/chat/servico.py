@@ -43,9 +43,17 @@ from src.guardrails.injection import MENSAGEM_INJECAO, has_prompt_injection
 from src.guardrails.pii import mascarar_dados_pessoais
 from src.guardrails.portoes import avaliar_portoes_de_saude
 from src.models.schemas import ConsultantResponse
-from src.observabilidade import (atributos_do_trace, definir_texto_permitido, observacao, ocultar_fatos,
-                                 restaurar_texto_permitido, texto_do_chat_permitido, texto_permitido)
-from src.orquestrador.contexto_app import ContextoDoApp, itens_para_ocultar, projetar_para_area
+from src.observabilidade import (
+    atributos_do_trace,
+    definir_texto_permitido,
+    observacao,
+    ocultar_contexto_app,
+    ocultar_fatos,
+    restaurar_texto_permitido,
+    texto_do_chat_permitido,
+    texto_permitido,
+)
+from src.orquestrador.contexto_app import ContextoDoApp, projetar_para_area
 from src.orquestrador.conversa import resposta_social, resposta_social_valida, tipo_social
 from src.orquestrador.fatos import (CATEGORIA_CONDICAO_SAUDE, FatoDoUsuario, candidatos_em_texto, escolhidos,
                                     extrair_fatos)
@@ -803,14 +811,13 @@ class ServicoDeChat:
             contexto_area, campos_entregues = projetar_para_area(contexto, sub.area)
             agente = self.agentes[sub.area]
             aceita_contexto = "contexto_app" in inspect.signature(agente.responder).parameters
-            if contexto_area and aceita_contexto:
-                ocultar_fatos(itens_para_ocultar(contexto_area))
             inicio_area = time.perf_counter()
-            if contexto_area and aceita_contexto:
-                resposta = agente.responder(pergunta, top_k, extras, historico_da_area, fatos=fatos,
-                                            contexto_app=contexto_area)
-            else:
-                resposta = agente.responder(pergunta, top_k, extras, historico_da_area, fatos=fatos)
+            with ocultar_contexto_app(contexto_area if aceita_contexto else {}):
+                if contexto_area and aceita_contexto:
+                    resposta = agente.responder(pergunta, top_k, extras, historico_da_area, fatos=fatos,
+                                                contexto_app=contexto_area)
+                else:
+                    resposta = agente.responder(pergunta, top_k, extras, historico_da_area, fatos=fatos)
             if not (contexto_area and aceita_contexto) or getattr(resposta, "abstencao", False) or getattr(
                 resposta, "guardrail_triggered", False
             ):

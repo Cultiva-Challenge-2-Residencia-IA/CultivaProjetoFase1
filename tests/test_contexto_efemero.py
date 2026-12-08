@@ -149,11 +149,17 @@ def test_redigir_com_tom_muda_texto_e_preserva_citacoes():
 
 
 def test_contexto_ocultado_no_langfuse_com_compartilhar_texto(tmp_path):
-    from src.observabilidade import _sem_fatos
+    from src.observabilidade import _contexto_app_atual, mascarar_estrutura
     from src.orquestrador.contexto_app import formatar_contexto_para_prompt
 
+    class _AgenteComTraceEspiao(_AgenteEspiao):
+        def responder(self, pergunta, top_k, consultas_extras, historico, fatos=(), contexto_app=None):
+            resposta = super().responder(pergunta, top_k, consultas_extras, historico, fatos, contexto_app)
+            self.trace_mascarado = mascarar_estrutura(formatar_contexto_para_prompt(contexto_app))
+            return resposta
+
     db_path = tmp_path / "chat.sqlite3"
-    nutri = _AgenteEspiao(AREA_NUTRICAO)
+    nutri = _AgenteComTraceEspiao(AREA_NUTRICAO)
     servico = ServicoDeChat(
         agentes={AREA_NUTRICAO: nutri},
         historico=HistoricoSQLite(db_path),
@@ -161,19 +167,19 @@ def test_contexto_ocultado_no_langfuse_com_compartilhar_texto(tmp_path):
         reescrita_com_llm=False,
     )
     contexto = ContextoDoApp(
-        checkin={"agua": "2 L", "prioridade": "segredo-langfuse-999"},
+        checkin={"agua": "2L", "prioridade": "segredo-langfuse-999"},
         nutricao={"registros": ["segredo-refeicao-999"]},
     )
     servico.enviar(
         "nutricao", "u1", "c1", "Qual a importância das fibras?",
         compartilhar_texto=True, contexto=contexto,
     )
-    texto_prompt = formatar_contexto_para_prompt(nutri.recebidos[0])
-    mascarado = _sem_fatos(texto_prompt)
+    mascarado = nutri.trace_mascarado
     assert "segredo-langfuse-999" not in mascarado
     assert "segredo-refeicao-999" not in mascarado
-    assert "2 L" not in mascarado
-    assert "[fato do usuário: contexto." in mascarado
+    assert "2L" not in mascarado
+    assert "[contexto do App]" in mascarado
+    assert _contexto_app_atual.get() == ()
 
 
 def test_contexto_descarta_prompt_injection_e_abstencao_nao_registra_entrega(tmp_path):

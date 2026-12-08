@@ -29,6 +29,7 @@ Uso:
         obs.update(output=resumo)
 """
 
+import re
 import subprocess
 from contextvars import ContextVar
 import sys
@@ -54,6 +55,7 @@ _propagar: Any = None
 # processo carregou ou extraiu; a lista é lida pela máscara do SDK, possivelmente em outra thread.
 _fatos_ocultos: Dict[str, str] = {}
 _trava_fatos = threading.Lock()
+_contexto_app_atual: ContextVar[Tuple[str, ...]] = ContextVar("contexto_app_langfuse", default=())
 
 
 def ocultar_fatos(fatos: Any) -> None:
@@ -73,11 +75,47 @@ def _sem_fatos(texto: str) -> str:
     return texto
 
 
+def _valores_textuais(dado: Any) -> Tuple[str, ...]:
+    """Extrai os valores projetados para ocultação temporária nos traces desta chamada."""
+    valores: List[str] = []
+    if isinstance(dado, str):
+        if dado.strip():
+            valores.append(dado.strip())
+    elif isinstance(dado, dict):
+        for valor in dado.values():
+            valores.extend(_valores_textuais(valor))
+    elif isinstance(dado, (list, tuple)):
+        for valor in dado:
+            valores.extend(_valores_textuais(valor))
+    return tuple(sorted(set(valores), key=len, reverse=True))
+
+
+@contextmanager
+def ocultar_contexto_app(dado: Any) -> Iterator[None]:
+    """Oculta valores do App apenas durante a chamada e trace da área atual."""
+    marca = _contexto_app_atual.set(_valores_textuais(dado))
+    try:
+        yield
+    finally:
+        _contexto_app_atual.reset(marca)
+
+
+def _sem_contexto_app(texto: str) -> str:
+    for valor in _contexto_app_atual.get():
+        # Limites de palavra também cobrem valores curtos (ex.: "2L" ou "3") sem
+        # manter dados do usuário num registro global entre chamadas.
+        padrao = re.escape(valor)
+        if valor[0].isalnum() and valor[-1].isalnum():
+            padrao = rf"(?<!\w){padrao}(?!\w)"
+        texto = re.sub(padrao, "[contexto do App]", texto, flags=re.IGNORECASE)
+    return texto
+
+
 def mascarar_estrutura(dado: Any) -> Any:
     """Aplica a máscara de dados pessoais (e dos Fatos do Usuário) a todo texto dentro de
     dicionários, listas e tuplas."""
     if isinstance(dado, str):
-        return mascarar_dados_pessoais(_sem_fatos(dado))
+        return mascarar_dados_pessoais(_sem_contexto_app(_sem_fatos(dado)))
     if isinstance(dado, dict):
         return {chave: mascarar_estrutura(valor) for chave, valor in dado.items()}
     if isinstance(dado, (list, tuple)):

@@ -657,6 +657,12 @@ class LocalLLMClient:
             prompt_da_area = getattr(self, "system_prompt", SYSTEM_PROMPT_CONSULTANT)
             extra = {} if prompt_da_area == SYSTEM_PROMPT_CONSULTANT else {"system_prompt": prompt_da_area}
 
+        # O adendo ao ADR 0005 restringe o Groq à pergunta mascarada e aos Trechos. Histórico,
+        # Fatos, TACO, Grafo e Contexto do App permanecem apenas no caminho local do Ollama.
+        groq_user_prompt = user_prompt
+        if not sem_contexto:
+            groq_user_prompt = self._build_user_prompt(query, retrieved_chunks)
+
         def _processar(
             bruto: Dict[str, Any], modelo: str
         ) -> Optional[Tuple[Dict[str, Any], str]]:
@@ -703,7 +709,7 @@ class LocalLLMClient:
             for model_name in [self.groq_model, self.groq_fallback_model]:
                 if not model_name:
                     continue
-                llm_result = self._call_groq_model(model_name, user_prompt, **extra)
+                llm_result = self._call_groq_model(model_name, groq_user_prompt, **extra)
                 if llm_result:
                     resultado = _processar(llm_result, f"groq:{model_name}")
                     if resultado is None:
@@ -727,7 +733,7 @@ class LocalLLMClient:
             for model_name in [self.groq_model, self.groq_fallback_model]:
                 if not model_name:
                     continue
-                llm_result = self._call_groq_model(model_name, user_prompt, **extra)
+                llm_result = self._call_groq_model(model_name, groq_user_prompt, **extra)
                 if llm_result:
                     resultado = _processar(llm_result, f"groq:{model_name}")
                     if resultado is None:
