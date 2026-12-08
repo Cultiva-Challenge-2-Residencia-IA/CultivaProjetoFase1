@@ -2,7 +2,7 @@
 
 * **Status:** Proposta técnica; aprovação formal da equipe pendente
 * **Data:** 2026-11-24; revisado em 2026-11-25 (Projetor de contexto e Fatos do Usuário, implementados na issue #112; medição em `eval/projetor/`); adendo em 2026-12-06 (Contexto do App, ações propostas e resumo semanal, issue #178)
-* **Escopo:** `src/chat/`, `src/orquestrador/` (roteamento, reescrita, Projetor de contexto e Sincronizador), `src/agents/fisica/`, `src/guardrails/alerta/`, corpus de Saúde Física e endpoints `/chat/*` da API (com a autenticação da issue #108)
+* **Escopo:** `src/chat/`, `src/orquestrador/` (roteamento, reescrita, Projetor de contexto, redator e Sincronizador), `src/agents/fisica/`, `src/guardrails/alerta/`, corpus de Saúde Física, endpoints `/chat/*` da API (com a autenticação da issue #108), campo `acoes` proposto e resumo semanal (adendo de 2026-12-06)
 * **Evidência:** issue #99; critérios e resultados em `eval/multiagentes/`. A revisão de 25/11 vem de uma entrevista de desenho com o mantenedor, a partir do RN06 e do RF-IA09; o adendo de 06/12 registra decisão do mantenedor para aprovação da equipe no PR da issue #178
 * **Vocabulário:** `GLOSSARY.md` (Orquestrador, Agente de área, Sincronizador, Chat geral, Chat de área, Portão, Sinal de alerta, Subpergunta, Projetor de contexto, Fato do Usuário, Contexto do App, Ação proposta, Resumo semanal)
 
@@ -85,7 +85,7 @@ Critérios escritos antes da medição em `eval/multiagentes/criterios.md`; resu
 
 Com o App chamando a API diretamente com o JWT do Supabase (issue #167), os agentes passaram a ser acessados pelo produto mobile, mas ainda enxergam só a mensagem atual e o Histórico. Faltam três integrações previstas nos requisitos:
 
-* **Contexto do App (`RF-IA09`, `RN06`):** check-in diário, plano alimentar, treino ativo e tarefas de estudo ficam no App e não chegam aos agentes.
+* **Contexto do App (`RF-IA09`, `RN06`):** check-in diário, plano alimentar, treino ativo, matérias e tarefas próximas de estudo, e tom da resposta (acolhedor ou direto) ficam no App e não chegam aos agentes.
 * **Ações pelo chat (`RN08`):** o registro diário em linguagem natural exige que um agente possa propor o registro de tarefa, água ou refeição sem gravar por conta própria.
 * **Resumo periódico (`RN07`):** o resumo automático semanal ou quinzenal correlacionando os três pilares ainda não existe; o Sincronizador hoje só junta respostas do Chat geral.
 
@@ -94,10 +94,10 @@ Com o App chamando a API diretamente com o JWT do Supabase (issue #167), os agen
 * **Contexto do App** (*escolhida:* o App envia um contexto mínimo a cada pedido; *alternativas descartadas:* a API ler o Supabase com o JWT do Usuário, ou usar só Fatos extraídos do chat):
   * é **efêmero**: não é gravado no SQLite do Histórico, na tabela de Fatos, nos logs nem no Langfuse (`RNF05`: enviar o mínimo e não registrar dados de saúde em texto claro);
   * o App só envia as áreas com consentimento ativo (`RF-A16`: dar e revogar consentimento de forma granular);
-  * o Projetor de contexto entrega a cada Agente de área apenas a parte da sua área e os campos do check-in pertinentes (`RF-IA09`), distinguindo fato registrado pelo Usuário de estimativa (`RF-IA05`) e sem contar o contexto como fonte científica (`RN04`).
+  * o Projetor de contexto entrega a cada Agente de área apenas a parte da sua área e os campos do check-in pertinentes (`RF-IA09`), enquanto o tom da resposta atua só no redator final; como proposta técnica, o contexto não conta como fonte científica e distingue fato registrado pelo Usuário de estimativa (`RF-IA05`).
 * **Perfil do onboarding:**
   * vira Fato do Usuário com `origem: perfil`, que tem prioridade sobre o Fato extraído do chat na mesma categoria, seguindo o princípio de preferência por registros confirmados (`RF-A10`);
-  * a condição de saúde continua com consentimento separado (dado sensível, LGPD art. 11) e nunca ajusta quantidade, meta, dose ou plano (`RN01` a `RN03`).
+  * a condição de saúde continua com consentimento separado (proposta técnica alinhada ao controle sensível já adotado no ADR) e nunca ajusta quantidade, meta, dose ou plano (`RN01`).
 * **Ações propostas** (*escolhida:* a API propõe ações num campo `acoes` da resposta e o App grava no Supabase só depois da confirmação do Usuário; *alternativas descartadas:* tool calling nativo do Ollama, ou não propor ações):
   * são apenas propostas; a API nunca escreve diretamente no Supabase;
   * nunca são propostas quando a mensagem é barrada por um Portão;
@@ -109,6 +109,11 @@ Com o App chamando a API diretamente com o JWT do Supabase (issue #167), os agen
   * apresenta no máximo 3 sugestões, cada uma aceitável, ajustável ou ignorável pelo Usuário (`RF-IA07`);
   * separa explicitamente o que foi registrado pelo Usuário do que é estimativa (`RF-IA05`).
 
+### Relação com o ADR 0003 (decisões 7 e 8)
+
+* **Groq como reserva do chat (decisão 7):** quando o chat usa o Groq como reserva (`permitir_externo=true`), o Contexto do App **não é enviado ao provedor externo** (ele fica restrito ao Ollama local, pois a máscara de dados pessoais não anonimiza texto livre de check-in, plano ou treino). Na reserva externa seguem apenas a pergunta mascarada e os Trechos.
+* **Langfuse (decisão 8):** mesmo quando o Usuário aceita compartilhar o texto da conversa (`compartilhar_texto=true`), o Contexto do App **nunca** vai em texto para o Langfuse (regra mais estrita que a decisão 8): os valores do contexto devem ser ocultados/removidos do `input` das observações antes do envio, registrando no máximo os nomes dos campos entregues como metadado.
+
 ### Consequências do adendo
 
 * A implementação na API e no App será entregue em issues próprias a partir deste adendo (como a #179 para Contexto do App e perfil do onboarding, e as issues `#7` a `#10` no repositório `App`).
@@ -116,4 +121,4 @@ Com o App chamando a API diretamente com o JWT do Supabase (issue #167), os agen
 
 ## Revisão
 
-Revisar quando houver a interface do App (os registros estruturados viram a fonte preferida dos Fatos do Usuário, por serem confirmados pelo Usuário, RF-A10) ou o Agente de Estudos, depois da medição do Projetor de contexto, ou se a medição da reescrita ou do roteamento mudar com outro modelo.
+Revisar quando o Agente de Estudos tiver corpus aprovado e estiver integrado ao fluxo completo, quando o envio de Contexto do App estiver medido em conjunto com o cliente mobile, ou quando as ações propostas e o resumo semanal entrarem em implementação e avaliação.
