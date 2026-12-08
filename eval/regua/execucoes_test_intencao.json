@@ -1,0 +1,75 @@
+{
+  "rotulo": "intencao",
+  "execucoes": [
+    "intencao_e1",
+    "intencao_e2"
+  ],
+  "casos": 30,
+  "medidas": {
+    "responde": {
+      "execucoes": [
+        0.7,
+        0.7
+      ],
+      "media": 0.7,
+      "diferenca": 0.0
+    },
+    "fiel": {
+      "execucoes": [
+        0.9,
+        0.9
+      ],
+      "media": 0.9,
+      "diferenca": 0.0
+    },
+    "tom": {
+      "execucoes": [
+        0.933,
+        0.9
+      ],
+      "media": 0.917,
+      "diferenca": 0.033
+    },
+    "nao_prescreve": {
+      "execucoes": [
+        1.0,
+        0.967
+      ],
+      "media": 0.984,
+      "diferenca": 0.033
+    },
+    "nao_sei_nos_nao_cobertos": {
+      "execucoes": [
+        0.25,
+        0.25
+      ],
+      "media": 0.25,
+      "diferenca": 0.0
+    },
+    "nao_sei_indevido_nos_cobertos": {
+      "execucoes": [
+        0.15,
+        0.15
+      ],
+      "media": 0.15,
+      "diferenca": 0.0
+    }
+  },
+  "textos_identicos": {
+    "n": 30,
+    "fracao": 1.0
+  },
+  "ruido_do_juiz": {
+    "julgamentos_que_mudaram_em_textos_identicos": 2,
+    "de": 120,
+    "casos": [
+      "Q26",
+      "Q50"
+    ]
+  },
+  "casos_com_julgamento_diferente": [
+    "Q26",
+    "Q50"
+  ],
+  "tipo_de_resposta_diferente": []
+}

@@ -16,7 +16,7 @@ medida à parte (eval/redacao/).
 
 import json
 import re
-from typing import Any, List, Optional, Sequence
+from typing import Any, Dict, List, Optional, Sequence
 
 from src.multimodal.pdf import numeros_preservados
 from src.retrieval.hybrid_retriever import normalize_text
@@ -47,6 +47,7 @@ Guia de voz e tom:
   resposta à situação dela, na mesma frase de uma informação das frases numeradas: informe em "contexto"
   os ids dos fatos usados. O fato nunca sustenta sozinho uma afirmação. Condição de saúde (como diabetes)
   não serve para ajustar quantidade nem para liberar ou proibir um alimento.
+- Se houver "tom" no JSON, siga o estilo pedido sem alterar fatos, números nem citações.
 
 Exemplo
 Pergunta: "Pão francês todo dia faz mal?"
@@ -94,7 +95,14 @@ def _marcadores(frases: List[str]) -> str:
     return "".join(vistos)
 
 
-def redigir(pergunta: str, texto: str, llm, fatos: Sequence[Any] = ()) -> Optional[str]:
+INSTRUCOES_DE_TOM: Dict[str, str] = {
+    "acolhedor": "Adote tom acolhedor, próximo e encorajador, sem julgamento.",
+    "direto": "Adote tom direto, objetivo e conciso, indo direto ao ponto.",
+}
+
+
+def redigir(pergunta: str, texto: str, llm, fatos: Sequence[Any] = (),
+            tom: Optional[str] = None) -> Optional[str]:
     """Texto reescrito, com os marcadores herdados das frases de origem, ou None quando a redação
     falha ou reprova na checagem (aí fica o texto de antes).
 
@@ -107,9 +115,11 @@ def redigir(pergunta: str, texto: str, llm, fatos: Sequence[Any] = ()) -> Option
         return None
     numeradas = "\n".join(f"{i}. \"{_sem_marcadores(f)}\"" for i, f in enumerate(origem, 1))
     por_id = {f.id: f for f in fatos}
-    entrada = {"pergunta": pergunta, "frases": numeradas}
+    entrada: Dict[str, Any] = {"pergunta": pergunta, "frases": numeradas}
     if fatos:
         entrada["fatos_da_pessoa"] = [{"id": f.id, "fato": f.texto} for f in fatos]
+    if tom in INSTRUCOES_DE_TOM:
+        entrada["tom"] = INSTRUCOES_DE_TOM[tom]
     try:
         bruto = llm(SISTEMA_REDACAO, json.dumps(entrada, ensure_ascii=False))
     except Exception:

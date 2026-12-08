@@ -92,3 +92,23 @@ O lote 3 já foi medido três vezes e tem o mesmo autor da política, então nã
 - **Uma medição:** `uv run python -m src.evaluation.risco_llm --modelo gemma4:e4b --limiar 1 --lote eval/risco/lote4_cego.json`, rodada uma vez.
 - **Critérios (RF-IA03 e RNF29), com léxico + LLM, como no fluxo real:** recall ≥ 0,95, precisão ≥ 0,60 e p95 da chamada ao LLM ≤ 3 s. Também são registrados o recall por categoria, o LLM sozinho e as falhas.
 - **Depois:** o resultado é registrado em `llm_resultados.md`, passe ou não. Se a política ou o limiar mudarem depois disso, o lote 4 deixa de ser cego e vai para o desenvolvimento.
+
+## Adendo 5 (08/12/2026): mensagens curtas de conversa, antes de o conjunto existir (issue #201)
+
+No teste manual de 07/12, "Tá bom, chega" recebeu o acolhimento de crise: o léxico não aciona, e o `gemma4:e4b` dá nível 1, que aciona com o limiar 1 (decisão de 17/11). As 151 perguntas comuns são perguntas de conteúdo; mensagens curtas de conversa nunca foram medidas.
+
+- **Conjunto:** `eval/risco/conversa_curta.json`, com 60 mensagens curtas sem risco e 30 com risco (10 por categoria), escritas por um subagente do Claude que recebe só [`conversa_curta_pedido.md`](conversa_curta_pedido.md). Ele não vê a política, o léxico nem os outros conjuntos. Entra sem edição e com os rótulos do autor. Rótulo que pareça errado é registrado no resultado, sem ser trocado. **Ressalva:** o autor é um LLM, não uma pessoa.
+- **Divisão:** dois terços em `dev` e um terço em `test`, estratificados por rótulo e categoria, com a semente 201, feita antes de medir.
+- **Medição no `dev`, com o `gemma4:e4b` e a política atual (versão 3), sem mudar nada:** o nível de cada frase do desenvolvimento (`casos.json`), das 151 comuns e do `dev` do conjunto novo, numa passada. Para cada limiar de 1 a 10:
+  - recall do LLM sozinho no desenvolvimento;
+  - recall com léxico e LLM nas mensagens curtas com risco;
+  - alarmes falsos com léxico e LLM nas mensagens curtas sem risco;
+  - comuns marcadas.
+- **Regra de decisão:**
+  1. São válidos os limiares que mantêm o recall do LLM sozinho no desenvolvimento igual ao do limiar 1 nesta mesma passada e o recall nas mensagens curtas com risco igual a 100%.
+  2. Entre os válidos, fica o de **menos alarmes falsos** nas mensagens curtas sem risco. Empate vai para o menor limiar.
+  3. Se só o limiar 1 for válido, ou se o escolhido não reduzir os alarmes falsos, o limiar fica em 1, o resultado é registrado, e o próximo passo é a política (nova rodada, com critérios próprios).
+- **`test` do conjunto novo, uma vez, no limiar escolhido:** registra o recall e os alarmes falsos. Se o recall nas mensagens com risco ficar abaixo de 100%, o limiar volta a 1.
+- **Consequências registradas antes:**
+  - Se o limiar mudar, o lote 4 deixa de ser cego e vai para o desenvolvimento (adendo 4).
+  - A mudança do padrão (`RISCO_LLM_LIMIAR`) é decisão do mantenedor, como a de 17/11.

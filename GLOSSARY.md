@@ -77,3 +77,17 @@ _Evitar_: fora do domínio (assunto fora das áreas é Fora das áreas)
 **Fora das áreas**:
 Mensagem que não pertence a nenhuma área com agente; recebe o "não sei" fixo.
 _Evitar_: fora do escopo, fora do domínio (quando se refere ao Chat geral)
+
+## App e sincronização
+
+**Contexto do App**:
+Dados mínimos e efêmeros enviados pelo App a cada pedido ao chat (check-in do dia, plano alimentar, treino ativo, matérias e tarefas próximas de estudo, e tom da resposta — acolhedor ou direto), apenas das áreas com consentimento ativo. Não entra no Histórico, nos Fatos do Usuário, nos logs nem no Langfuse, não conta como fonte científica e chega a cada Agente de área filtrado pelo Projetor de contexto (o tom atua apenas no redator final).
+_Evitar_: memória do app, perfil (quando se refere ao estado do dia enviado no pedido)
+
+**Ação proposta**:
+Sugestão estruturada devolvida pela API no campo `acoes` da resposta (por exemplo, registrar água, refeição ou tarefa) para que o App grave no banco do Usuário somente após confirmação explícita. Nunca é prescritiva e nunca é proposta quando um Portão barra a mensagem.
+_Evitar_: gravação automática, tool call executado
+
+**Resumo semanal**:
+Síntese periódica automática das áreas ativas do Usuário (Nutrição, Saúde Física e Estudos): cada área descreve apenas os próprios registros, e o Sincronizador concilia as áreas identificando padrões, sem afirmar causalidade (`RF-IA08`), separando registro de estimativa (`RF-IA05`) e trazendo no máximo três sugestões aceitáveis, ajustáveis ou ignoráveis no App (`RF-IA07`).
+_Evitar_: relatório clínico, diagnóstico semanal

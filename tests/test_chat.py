@@ -544,8 +544,9 @@ def test_bloco_da_taco_no_texto_cita_a_taco_nas_fontes(tmp_path):
 
     agentes = {AREA_NUTRICAO: AgenteComTaco(AREA_NUTRICAO), AREA_SAUDE_FISICA: AgenteFalso(AREA_SAUDE_FISICA)}
     r = _servico(tmp_path, agentes).enviar(AREA_NUTRICAO, "u1", "c1", "O ovo tem quanta proteína?")
-    assert "13.29 g" in r.texto
-    assert any(c.startswith("[TACO_") for c in r.citacoes)
+    assert "proteína 13,3 g" in r.texto  # legível desde a #199
+    from src.chat.servico import FONTE_TACO_NO_CHAT
+    assert FONTE_TACO_NO_CHAT in r.citacoes
 
 
 def test_bloco_da_taco_no_lado_a_lado_cita_a_taco_nas_fontes(tmp_path):
@@ -566,8 +567,9 @@ def test_bloco_da_taco_no_lado_a_lado_cita_a_taco_nas_fontes(tmp_path):
     agentes = {AREA_NUTRICAO: AgenteComTaco(AREA_NUTRICAO), AREA_SAUDE_FISICA: AgenteFalso(AREA_SAUDE_FISICA)}
     r = _servico(tmp_path, agentes).enviar(CHAT_GERAL, "u1", "c1", "O que comer antes do treino de musculação?")
     assert r.areas == [AREA_NUTRICAO, AREA_SAUDE_FISICA] and r.modo_sincronizacao == "lado_a_lado"
-    assert "13.29 g" in r.texto
-    assert r.citacoes.count("[TACO_4ED_UNICAMP] Tabela Brasileira de Composição de Alimentos") == 1
+    assert "proteína 13,3 g" in r.texto  # legível desde a #199
+    from src.chat.servico import FONTE_TACO_NO_CHAT
+    assert r.citacoes.count(FONTE_TACO_NO_CHAT) == 1
 
 
 def test_rotulos_internos_nao_aparecem_no_texto_exibido(tmp_path):
@@ -582,7 +584,9 @@ def test_rotulos_internos_nao_aparecem_no_texto_exibido(tmp_path):
     agentes = {AREA_NUTRICAO: AgenteGrafoComTrecho(AREA_NUTRICAO), AREA_SAUDE_FISICA: AgenteFalso(AREA_SAUDE_FISICA)}
     r = _servico(tmp_path, agentes).enviar(AREA_NUTRICAO, "u1", "c1", "Creatina funciona?")
     assert "[GRAFO]" not in r.texto and "[TACO]" not in r.texto
-    assert "segundo os ensaios. O feijão tem proteína. ¹" in r.texto  # sem espaço sobrando antes do ponto
+    # Sem espaço sobrando antes do ponto. O agente falso não devolve Trechos: o [T1] não vira nota
+    # (desde a #199, nota sem fonte não aparece).
+    assert r.texto.endswith("segundo os ensaios. O feijão tem proteína.")
 
 
 def test_nao_sei_por_so_haver_frase_do_grafo_vira_lacuna(tmp_path):
