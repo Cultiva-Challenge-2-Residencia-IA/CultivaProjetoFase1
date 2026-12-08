@@ -21,11 +21,13 @@ def test_contexto_valido_aceita_todas_as_partes_e_tom():
         nutricao={"refeicoes": [{"id": "r1", "nome": "Café da manhã"}], "registros": ["aveia e banana"]},
         treino={"treino_ativo": "Força A", "progresso": "2 de 4"},
         estudos={"materias": ["Cálculo"], "tarefas_proximas": ["Lista 3"]},
+        data_local="2026-12-08",
         tom="acolhedor",
     )
     pedido = MensagemDoChat(conversa_id="conv-1", mensagem="Oi", contexto=contexto)
     assert pedido.contexto is not None
     assert pedido.contexto.tom == "acolhedor"
+    assert pedido.contexto.data_local == "2026-12-08"
 
 
 def test_contexto_rejeita_tom_invalido_e_excesso_de_tamanho():

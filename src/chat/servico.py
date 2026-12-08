@@ -45,7 +45,7 @@ from src.guardrails.portoes import avaliar_portoes_de_saude
 from src.models.schemas import ConsultantResponse
 from src.observabilidade import (atributos_do_trace, definir_texto_permitido, observacao, ocultar_fatos,
                                  restaurar_texto_permitido, texto_do_chat_permitido, texto_permitido)
-from src.orquestrador.contexto_app import ContextoDoApp, projetar_para_area
+from src.orquestrador.contexto_app import ContextoDoApp, itens_para_ocultar, projetar_para_area
 from src.orquestrador.conversa import resposta_social, resposta_social_valida, tipo_social
 from src.orquestrador.fatos import (CATEGORIA_CONDICAO_SAUDE, FatoDoUsuario, candidatos_em_texto, escolhidos,
                                     extrair_fatos)
@@ -331,6 +331,10 @@ class ConversaDeOutroUsuario(PermissionError):
     """O `conversa_id` já pertence a outro Usuário (issue #108; a API responde 403)."""
 
 
+class MemoriaNaoConsentida(Exception):
+    """Perfil do onboarding exige consentimento de memória ativo (issue #179, ADR 0005)."""
+
+
 FRASES_DA_RESPOSTA_NO_HISTORICO = 2
 
 
@@ -464,12 +468,16 @@ class ServicoDeChat:
         # Transparência (LGPD, art. 9º): a pessoa vê tudo o que está guardado, mesmo sem consentimento.
         return self.fatos.validos(usuario_id, self.relogio(), self.prazo_fatos_dias, incluir_saude=True)
 
-    def definir_perfil(self, usuario_id: str, itens: Sequence[tuple]) -> List[FatoDoUsuario]:
-        """Grava fatos do onboarding (`origem: perfil`); condição de saúde só com consentimento de saúde."""
+    def definir_perfil(self, usuario_id: str, itens: Sequence[tuple],
+                       categorias_limpar: Sequence[str] = ()) -> List[FatoDoUsuario]:
+        """Grava fatos do onboarding (`origem: perfil`); exige memória ativa e saúde para condição de saúde."""
         if self.fatos is None:
             return []
-        _, saude = self.consentimento(usuario_id)
-        self.fatos.definir_perfil(usuario_id, itens, self.relogio(), incluir_saude=saude)
+        memoria, saude = self.consentimento(usuario_id)
+        if not memoria:
+            raise MemoriaNaoConsentida("Aceite o consentimento de memória antes de salvar o perfil.")
+        self.fatos.definir_perfil(usuario_id, itens, self.relogio(), incluir_saude=saude,
+                                  categorias_limpar=categorias_limpar)
         return self.listar_fatos(usuario_id)
 
     def _candidatos(self, usuario_id: str) -> List[FatoDoUsuario]:
@@ -794,12 +802,19 @@ class ServicoDeChat:
             historico_da_area = [m for m in historico if m.e_da_area(sub.area)]
             contexto_area, campos_entregues = projetar_para_area(contexto, sub.area)
             agente = self.agentes[sub.area]
+            aceita_contexto = "contexto_app" in inspect.signature(agente.responder).parameters
+            if contexto_area and aceita_contexto:
+                ocultar_fatos(itens_para_ocultar(contexto_area))
             inicio_area = time.perf_counter()
-            if contexto_area and "contexto_app" in inspect.signature(agente.responder).parameters:
+            if contexto_area and aceita_contexto:
                 resposta = agente.responder(pergunta, top_k, extras, historico_da_area, fatos=fatos,
                                             contexto_app=contexto_area)
             else:
                 resposta = agente.responder(pergunta, top_k, extras, historico_da_area, fatos=fatos)
+            if not (contexto_area and aceita_contexto) or getattr(resposta, "abstencao", False) or getattr(
+                resposta, "guardrail_triggered", False
+            ):
+                campos_entregues = []
             return resposta, time.perf_counter() - inicio_area, fatos, campos_entregues
 
         inicio = time.perf_counter()

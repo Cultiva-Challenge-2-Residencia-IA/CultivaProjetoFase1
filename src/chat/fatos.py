@@ -18,6 +18,7 @@ from pathlib import Path
 import sqlite3
 from typing import List, Optional, Sequence, Tuple
 
+from src.config import FATOS_PRAZO_DIAS
 from src.orquestrador.fatos import (CATEGORIA_CONDICAO_SAUDE, CATEGORIAS_COM_VARIOS_VALORES,
                                     MAX_CARACTERES_DO_FATO, ORIGEM_CHAT, ORIGEM_PERFIL, ORIGENS_FATO,
                                     FatoDoUsuario, area_do_fato)
@@ -88,9 +89,11 @@ class FatosSQLite:
     # Fatos ------------------------------------------------------------------------------------
 
     def registrar(self, usuario_id: str, conversa_id: str, categoria: str, texto: str,
-                  agora: datetime, origem: str = ORIGEM_CHAT) -> None:
+                  agora: datetime, origem: str = ORIGEM_CHAT,
+                  prazo_dias: int = FATOS_PRAZO_DIAS) -> None:
         """Grava o fato e encerra a validade do anterior da mesma categoria (nas categorias de vários
-        valores, só do fato igual). Fato de `perfil` tem prioridade sobre fato de `chat` da mesma categoria."""
+        valores, só do fato igual). Fato de `perfil` vigente (dentro do prazo) tem prioridade sobre
+        fato de `chat` da mesma categoria."""
         area = area_do_fato(categoria)
         if area is None:
             raise ValueError(f"Categoria fora do esquema: {categoria!r}")
@@ -99,20 +102,21 @@ class FatosSQLite:
         texto = " ".join(texto.split())[:MAX_CARACTERES_DO_FATO]
         if not texto:
             return
+        limite = (agora - timedelta(days=prazo_dias)).isoformat()
         with self._conectar() as conexao:
             if origem == ORIGEM_CHAT:
                 if categoria in CATEGORIAS_COM_VARIOS_VALORES:
                     existe_perfil = conexao.execute(
                         "SELECT 1 FROM fatos WHERE usuario_id = ? AND categoria = ? AND origem = ? "
-                        "AND valido_ate IS NULL AND lower(texto) = lower(?)",
-                        (usuario_id, categoria, ORIGEM_PERFIL, texto)).fetchone()
+                        "AND valido_ate IS NULL AND valido_desde >= ? AND lower(texto) = lower(?)",
+                        (usuario_id, categoria, ORIGEM_PERFIL, limite, texto)).fetchone()
                     if existe_perfil:
                         return
                 else:
                     existe_perfil = conexao.execute(
                         "SELECT 1 FROM fatos WHERE usuario_id = ? AND categoria = ? AND origem = ? "
-                        "AND valido_ate IS NULL",
-                        (usuario_id, categoria, ORIGEM_PERFIL)).fetchone()
+                        "AND valido_ate IS NULL AND valido_desde >= ?",
+                        (usuario_id, categoria, ORIGEM_PERFIL, limite)).fetchone()
                     if existe_perfil:
                         return
             if categoria in CATEGORIAS_COM_VARIOS_VALORES:
@@ -130,8 +134,10 @@ class FatosSQLite:
                 (usuario_id, conversa_id, categoria, area, texto, agora.isoformat(), origem))
 
     def definir_perfil(self, usuario_id: str, itens: Sequence[Tuple[str, str]],
-                       agora: datetime, incluir_saude: bool) -> None:
-        """Grava fatos do onboarding (`origem: perfil`), substituindo os anteriores das categorias enviadas."""
+                       agora: datetime, incluir_saude: bool,
+                       categorias_limpar: Sequence[str] = ()) -> None:
+        """Grava fatos do onboarding (`origem: perfil`), substituindo os anteriores das categorias enviadas
+        e encerrando categorias explicitamente limpas (ex.: lista vazia `[]`)."""
         filtrados: List[Tuple[str, str, str]] = []
         for categoria, bruto in itens:
             area = area_do_fato(categoria)
@@ -142,19 +148,24 @@ class FatosSQLite:
             texto = " ".join(str(bruto).split())[:MAX_CARACTERES_DO_FATO]
             if texto:
                 filtrados.append((categoria, area, texto))
-        if not filtrados:
+        limpar_validas = [
+            c for c in categorias_limpar
+            if area_do_fato(c) is not None and (incluir_saude or c != CATEGORIA_CONDICAO_SAUDE)
+        ]
+        categorias_afetadas = sorted({cat for cat, _, _ in filtrados} | set(limpar_validas))
+        if not categorias_afetadas:
             return
-        categorias_enviadas = sorted({cat for cat, _, _ in filtrados})
         with self._conectar() as conexao:
-            for categoria in categorias_enviadas:
+            for categoria in categorias_afetadas:
                 conexao.execute(
                     "UPDATE fatos SET valido_ate = ? WHERE usuario_id = ? AND categoria = ? AND valido_ate IS NULL",
                     (agora.isoformat(), usuario_id, categoria))
-            conexao.executemany(
-                "INSERT INTO fatos (usuario_id, conversa_id, categoria, area, texto, valido_desde, origem) "
-                "VALUES (?, ?, ?, ?, ?, ?, ?)",
-                [(usuario_id, "perfil", cat, area, texto, agora.isoformat(), ORIGEM_PERFIL)
-                 for cat, area, texto in filtrados])
+            if filtrados:
+                conexao.executemany(
+                    "INSERT INTO fatos (usuario_id, conversa_id, categoria, area, texto, valido_desde, origem) "
+                    "VALUES (?, ?, ?, ?, ?, ?, ?)",
+                    [(usuario_id, "perfil", cat, area, texto, agora.isoformat(), ORIGEM_PERFIL)
+                     for cat, area, texto in filtrados])
 
     def validos(self, usuario_id: str, agora: datetime, prazo_dias: int, incluir_saude: bool) -> List[FatoDoUsuario]:
         """Fatos em vigor e não expirados; sem o consentimento de saúde, a condição de saúde não entra."""

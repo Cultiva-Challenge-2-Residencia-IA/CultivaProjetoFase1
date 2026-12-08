@@ -31,7 +31,7 @@ from src.chat.autenticacao import (
     verificar_token,
 )
 from src.chat.jwt_supabase import JwksIndisponivel, verificador_do_ambiente
-from src.chat.servico import CHATS, ConversaDeOutroUsuario, RespostaDoChat, ServicoDeChat
+from src.chat.servico import CHATS, ConversaDeOutroUsuario, MemoriaNaoConsentida, RespostaDoChat, ServicoDeChat
 from src.orquestrador.contexto_app import ContextoDoApp
 from src.multimodal.imagem import (MAX_BYTES_IMAGEM, MAX_FOTOS, ImagemInvalida, ler_rotulo, perguntar_fotos,
                                    resumir_fotos)
@@ -276,25 +276,32 @@ class PerfilDoOnboarding(BaseModel):
     objetivo_alimentar: Optional[str] = Field(default=None, max_length=160)
     padrao_alimentar: Optional[str] = Field(default=None, max_length=160)
     jejum_horarios: Optional[str] = Field(default=None, max_length=160)
-    restricao_alergia: List[str] = Field(default_factory=list, max_length=20)
+    restricao_alergia: Optional[List[str]] = Field(default=None, max_length=20)
     objetivo_treino: Optional[str] = Field(default=None, max_length=160)
     frequencia_treino: Optional[str] = Field(default=None, max_length=160)
-    atividade_praticada: List[str] = Field(default_factory=list, max_length=20)
-    limitacao_fisica: List[str] = Field(default_factory=list, max_length=20)
-    condicao_saude: List[str] = Field(default_factory=list, max_length=20)
+    atividade_praticada: Optional[List[str]] = Field(default=None, max_length=20)
+    limitacao_fisica: Optional[List[str]] = Field(default=None, max_length=20)
+    condicao_saude: Optional[List[str]] = Field(default=None, max_length=20)
 
-    def como_pares(self) -> List[tuple]:
+    def como_pares(self) -> tuple[List[tuple], List[str]]:
         pares: List[tuple] = []
+        limpar: List[str] = []
         for campo in ("objetivo_alimentar", "padrao_alimentar", "jejum_horarios",
                       "objetivo_treino", "frequencia_treino"):
             valor = getattr(self, campo)
             if valor and valor.strip():
                 pares.append((campo, valor.strip()))
         for campo in ("restricao_alergia", "atividade_praticada", "limitacao_fisica", "condicao_saude"):
-            for item in getattr(self, campo):
-                if item and item.strip():
-                    pares.append((campo, item.strip()))
-        return pares
+            lista = getattr(self, campo)
+            if lista is None:
+                continue
+            itens = [item.strip() for item in lista if item and item.strip()]
+            if not itens:
+                limpar.append(campo)
+            else:
+                for item in itens:
+                    pares.append((campo, item))
+        return pares, limpar
 
 
 @app.put("/chat/usuarios/{usuario_id}/perfil", dependencies=[Depends(limite_por_usuario)])
@@ -302,7 +309,11 @@ def definir_perfil(usuario_id: str, pedido: PerfilDoOnboarding,
                    autenticado: Optional[str] = Depends(usuario_autenticado)) -> dict:
     """Grava Fatos do Usuário vindos do onboarding (`origem: perfil`, issue #179)."""
     usuario_id = _usuario_do_pedido(autenticado, usuario_id)
-    fatos = get_servico_de_chat().definir_perfil(usuario_id, pedido.como_pares())
+    pares, limpar = pedido.como_pares()
+    try:
+        fatos = get_servico_de_chat().definir_perfil(usuario_id, pares, categorias_limpar=limpar)
+    except MemoriaNaoConsentida as erro:
+        return JSONResponse(status_code=409, content={"detail": str(erro), "codigo": "memoria_nao_consentida"})
     return {"fatos": [f.como_dict() for f in fatos if f.origem == "perfil"]}
 
 

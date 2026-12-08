@@ -233,6 +233,7 @@ class LocalLLMClient:
         graph_context_str: str = "",
         historico: str = "",
         fatos: str = "",
+        contexto_app: str = "",
     ) -> str:
         context_blocks: List[str] = []
         for idx, item in enumerate(retrieved_chunks, start=1):
@@ -255,19 +256,27 @@ class LocalLLMClient:
         # Fatos do Usuário (issue #112): só personalizam, nunca são fonte. Sem fatos, o prompt fica
         # igual ao de antes (mesma versão de prompt e mesmo benchmark).
         contexto_da_pessoa = (
-            "FATOS E REGISTROS DO USUÁRIO (o que a própria pessoa contou ou registrou no App; "
-            "contexto pessoal, nunca fonte científica — distinga sempre o que é registro do Usuário de "
-            "estimativas):\n"
+            "FATOS DO USUÁRIO (o que a própria pessoa contou; contexto da pessoa, nunca fonte):\n"
             f"{mascarar_dados_pessoais(fatos)}\n"
-            "Use um fato ou registro só para relacionar a evidência à situação da pessoa, na mesma frase de um trecho: "
+            "Use um fato só para relacionar a evidência à situação da pessoa, na mesma frase de um trecho: "
             "em \"trechos\", ponha \"CONTEXTO\" junto com o número do trecho, e a \"citacao\" sempre do trecho. "
             "Não use fato sem relação com a pergunta. Não prescreva quantidade, dose, meta ou plano a partir dos "
             "fatos. Condição de saúde serve só para escolher a evidência e para recomendar procurar um profissional.\n\n"
             if fatos else ""
         )
+        # Contexto do App (issue #179): efêmero, só entra quando enviado no pedido (sem contexto, nada muda).
+        bloco_contexto_app = (
+            "CONTEXTO DO APP (registros recentes do Usuário no aplicativo; nunca é fonte científica — "
+            "distinga sempre o que é registro do Usuário de estimativas):\n"
+            f"{mascarar_dados_pessoais(contexto_app)}\n"
+            "Use um registro do App só para relacionar a evidência à rotina da pessoa, na mesma frase de um trecho: "
+            "em \"trechos\", ponha \"CONTEXTO\" junto com o número do trecho, e a \"citacao\" sempre do trecho. "
+            "Não prescreva quantidade, dose, meta ou plano a partir dele.\n\n"
+            if contexto_app else ""
+        )
         rotulo = getattr(self, "rotulo_pergunta", "PERGUNTA DE CONSULTA NUTRICIONAL")
         return (
-            f"{contexto_conversa}{contexto_da_pessoa}{rotulo}:\n{mascarar_dados_pessoais(query)}\n\n"
+            f"{contexto_conversa}{contexto_da_pessoa}{bloco_contexto_app}{rotulo}:\n{mascarar_dados_pessoais(query)}\n\n"
             f"EVIDÊNCIAS RECUPERADAS PELO RAG HÍBRIDO:\n{evidencias}\n\n"
             "Elabore a resposta em JSON seguindo rigorosamente o esquema solicitado e usando os termos técnicos, cadeias do Grafo Causal e valores da Tabela TACO presentes nas fontes. "
             "Em cada frase, informe em \"trechos\" os números dos trechos que a sustentam (ou \"TACO\"/\"GRAFO\") e, em \"citacao\", um pedaço copiado sem alterar desse trecho."
@@ -581,6 +590,7 @@ class LocalLLMClient:
         sem_contexto: bool = False,
         historico: str = "",
         fatos: str = "",
+        contexto_app: str = "",
     ) -> Tuple[Dict[str, Any], str]:
         """
         Gera a síntese localmente por padrão; Groq exige opt-in explícito e
@@ -641,6 +651,7 @@ class LocalLLMClient:
                 graph_context_str=graph_context_str,
                 historico=historico,
                 fatos=fatos,
+                **({"contexto_app": contexto_app} if contexto_app else {}),
             )
             # Só outro agente (Saúde Física) troca o prompt; o de Nutrição segue com o padrão.
             prompt_da_area = getattr(self, "system_prompt", SYSTEM_PROMPT_CONSULTANT)
@@ -668,7 +679,7 @@ class LocalLLMClient:
             verificacao = verificar_citacoes(
                 resposta, len(retrieved_chunks),
                 tem_grafo=bool(graph_context_str), tem_taco=bool(taco_context_str),
-                tem_contexto=bool(fatos),
+                tem_contexto=bool(fatos or contexto_app),
             )
             # A medição (src/evaluation/fundamentacao.py) lê estas mesmas decisões, e não as recalcula.
             self.ultima_verificacao, self.ultima_resposta_aceita = verificacao, resposta

@@ -9,6 +9,7 @@ from typing import Any, Dict, List, Literal, Mapping, Optional, Tuple
 from pydantic import BaseModel, Field, field_validator
 
 from src.config import CONTEXTO_MAX_ITENS, CONTEXTO_MAX_TEXTO
+from src.guardrails.injection import has_prompt_injection
 from src.orquestrador.roteamento import AREA_ESTUDOS, AREA_NUTRICAO, AREA_SAUDE_FISICA
 
 
@@ -81,6 +82,7 @@ class ContextoDoApp(BaseModel):
     nutricao: Optional[ContextoNutricao] = None
     treino: Optional[ContextoTreino] = None
     estudos: Optional[ContextoEstudos] = None
+    data_local: Optional[str] = Field(default=None, max_length=CONTEXTO_MAX_TEXTO)
     tom: Optional[Literal["acolhedor", "direto"]] = None
 
 
@@ -99,10 +101,35 @@ CHECKIN_POR_AREA: Dict[str, Tuple[str, ...]] = {
 }
 
 
+def _limpar_valor(valor: Any) -> Any:
+    """Remove textos que acionam o portão de prompt injection (RNF04)."""
+    if isinstance(valor, str):
+        texto = valor.strip()
+        if not texto or has_prompt_injection(texto):
+            return None
+        return texto
+    if isinstance(valor, list):
+        itens = []
+        for item in valor:
+            if isinstance(item, Mapping):
+                nome = str(item.get("nome") or "").strip()
+                item_id = str(item.get("id") or "").strip()
+                if not nome or has_prompt_injection(nome) or has_prompt_injection(item_id):
+                    continue
+                itens.append({"id": item_id, "nome": nome})
+            else:
+                limpo = _limpar_valor(str(item))
+                if limpo is not None:
+                    itens.append(limpo)
+        return itens
+    return valor
+
+
 def projetar_para_area(contexto: Optional[ContextoDoApp], area: str) -> Tuple[Dict[str, Any], List[str]]:
     """Devolve (dados_da_area, nomes_dos_campos_entregues) apenas para a área pedida.
 
-    O `tom` não entra aqui: ele pertence apenas ao redator final.
+    O `tom` não entra aqui: ele pertence apenas ao redator final. Campos com prompt injection são
+    descartados antes de chegarem ao agente.
     """
     if contexto is None or area not in BLOCO_POR_AREA:
         return {}, []
@@ -110,12 +137,19 @@ def projetar_para_area(contexto: Optional[ContextoDoApp], area: str) -> Tuple[Di
     projetado: Dict[str, Any] = {}
     campos_entregues: List[str] = []
 
+    if contexto.data_local is not None:
+        data_limpa = _limpar_valor(contexto.data_local)
+        if data_limpa is not None:
+            projetado["data_local"] = data_limpa
+            campos_entregues.append("data_local")
+
     if contexto.checkin is not None:
         checkin_area: Dict[str, str] = {}
         for campo in CHECKIN_POR_AREA.get(area, ()):
             valor = getattr(contexto.checkin, campo, None)
-            if valor is not None and valor.strip():
-                checkin_area[campo] = valor.strip()
+            limpo = _limpar_valor(valor) if valor is not None else None
+            if limpo:
+                checkin_area[campo] = limpo
                 campos_entregues.append(f"checkin.{campo}")
         if checkin_area:
             projetado["checkin"] = checkin_area
@@ -124,22 +158,29 @@ def projetar_para_area(contexto: Optional[ContextoDoApp], area: str) -> Tuple[Di
     bloco = getattr(contexto, nome_bloco, None)
     if bloco is not None:
         dados_bloco = bloco.model_dump(exclude_none=True)
-        # Remove listas vazias para não poluir o prompt nem registrar entrega vazia.
-        dados_limpos = {k: v for k, v in dados_bloco.items() if v not in (None, [], "")}
+        dados_limpos: Dict[str, Any] = {}
+        for k, v in dados_bloco.items():
+            if v in (None, [], ""):
+                continue
+            limpo = _limpar_valor(v)
+            if limpo not in (None, [], ""):
+                dados_limpos[k] = limpo
+                campos_entregues.append(f"{nome_bloco}.{k}")
         if dados_limpos:
             projetado[nome_bloco] = dados_limpos
-            for campo in dados_limpos:
-                campos_entregues.append(f"{nome_bloco}.{campo}")
 
     return projetado, campos_entregues
 
 
-def formatar_contexto_para_prompt(contexto_area: Optional[Mapping[str, Any]]) -> str:
-    """Formata o contexto projetado da área para o prompt do agente, marcando como registro do Usuário."""
+def _linhas_formatadas(contexto_area: Optional[Mapping[str, Any]]) -> List[Tuple[str, str]]:
     if not contexto_area:
-        return ""
-    linhas: List[str] = []
+        return []
+    linhas: List[Tuple[str, str]] = []
     for secao, conteudo in contexto_area.items():
+        if isinstance(conteudo, str) and conteudo.strip():
+            linha = f"- [Registro do Usuário no App] {secao}: {conteudo}"
+            linhas.append((linha, f"contexto.{secao}"))
+            continue
         if not isinstance(conteudo, Mapping):
             continue
         for chave, valor in conteudo.items():
@@ -151,7 +192,37 @@ def formatar_contexto_para_prompt(contexto_area: Optional[Mapping[str, Any]]) ->
                     else:
                         itens.append(str(item))
                 if itens:
-                    linhas.append(f"- [Registro do Usuário no App] {secao}.{chave}: {', '.join(itens)}")
+                    linha = f"- [Registro do Usuário no App] {secao}.{chave}: {', '.join(itens)}"
+                    linhas.append((linha, f"contexto.{secao}.{chave}"))
             elif valor is not None and str(valor).strip():
-                linhas.append(f"- [Registro do Usuário no App] {secao}.{chave}: {valor}")
-    return "\n".join(linhas)
+                linha = f"- [Registro do Usuário no App] {secao}.{chave}: {valor}"
+                linhas.append((linha, f"contexto.{secao}.{chave}"))
+    return linhas
+
+
+def formatar_contexto_para_prompt(contexto_area: Optional[Mapping[str, Any]]) -> str:
+    """Formata o contexto projetado da área para o prompt do agente, marcando como registro do Usuário."""
+    return "\n".join(linha for linha, _ in _linhas_formatadas(contexto_area))
+
+
+def itens_para_ocultar(contexto_area: Optional[Mapping[str, Any]]) -> List[Tuple[str, str]]:
+    """Pares (texto, categoria) para `ocultar_fatos`, evitando vazamento no Langfuse (RNF05)."""
+    pares: List[Tuple[str, str]] = []
+    for linha, cat in _linhas_formatadas(contexto_area):
+        pares.append((linha, cat))
+    if not contexto_area:
+        return pares
+    for secao, conteudo in contexto_area.items():
+        if isinstance(conteudo, str) and conteudo.strip():
+            pares.append((conteudo, f"contexto.{secao}"))
+        elif isinstance(conteudo, Mapping):
+            for chave, valor in conteudo.items():
+                cat = f"contexto.{secao}.{chave}"
+                if isinstance(valor, list):
+                    for item in valor:
+                        texto = str(item.get("nome") if isinstance(item, Mapping) else item)
+                        if texto.strip():
+                            pares.append((texto, cat))
+                elif valor is not None and str(valor).strip():
+                    pares.append((str(valor), cat))
+    return pares

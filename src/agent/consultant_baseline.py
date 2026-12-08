@@ -225,15 +225,13 @@ class NutritionConsultantBaseline:
 
             subgrafo = self._subgrafo_compilado = construir_subgrafo(self)
         texto = "\n".join(f"{'Usuário' if m.papel == 'usuario' else 'Assistente'}: {m.texto}" for m in historico)
-        # Fatos do Usuário (#112) + Contexto efêmero do App (#179): só personalizam, nunca são fonte.
-        partes_fatos = [f"- {f.texto}" for f in fatos]
+        # Fatos do Usuário (#112) e Contexto efêmero do App (#179) seguem separados para não alterar o prompt sem contexto.
+        linhas_fatos = "\n".join(f"- {f.texto}" for f in fatos)
         texto_contexto = formatar_contexto_para_prompt(contexto_app)
-        if texto_contexto:
-            partes_fatos.append(texto_contexto)
-        linhas_fatos = "\n".join(partes_fatos)
         estado = subgrafo.invoke({"pergunta": pergunta, "top_k": top_k,
                                   "consultas_extras": list(consultas_extras), "historico": texto,
                                   "fatos": linhas_fatos,
+                                  "contexto_app": texto_contexto,
                                   "condicao_de_saude": any(getattr(f, "condicao_de_saude", False) for f in fatos)})
         return estado["resposta"]
 
