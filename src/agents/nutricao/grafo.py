@@ -57,6 +57,7 @@ class EstadoNutricao(TypedDict, total=False):
     consultas_extras: List[str]
     historico: str
     fatos: str  # Fatos do Usuário entregues pelo Projetor de contexto (issue #112)
+    contexto_app: str  # Contexto efêmero do App projetado para a área (issue #179)
     condicao_de_saude: bool  # um dos fatos entregues é condição de saúde (guardrail de prescrição, #39)
     # Internos do agente.
     avaliacao: GuardrailAssessment
@@ -251,6 +252,7 @@ def construir_subgrafo(consultor: Any) -> CompiledStateGraph:
                 # Histórico só quando vem do Chat: os clientes falsos dos testes não o recebem.
                 **({"historico": estado["historico"]} if estado.get("historico") else {}),
                 **({"fatos": estado["fatos"]} if estado.get("fatos") else {}),
+                **({"contexto_app": estado["contexto_app"]} if estado.get("contexto_app") else {}),
             )
             obs.update(output=resultado, metadata={"model_used": modelo})
             # Scores do trace para filtrar e montar painéis no Langfuse.

@@ -11,7 +11,7 @@ inicialização nem tentar gerar sem base.
 
 import hashlib
 import inspect
-from typing import List, Optional, Sequence
+from typing import Any, List, Mapping, Optional, Sequence
 
 from src.agent.consultant_baseline import NutritionConsultantBaseline
 from src.agent.llm_client import LocalLLMClient
@@ -119,6 +119,7 @@ class ConsultorEstudos(NutritionConsultantBaseline):
         consultas_extras: List[str],
         historico: List,
         fatos: Sequence = (),
+        contexto_app: Optional[Mapping[str, Any]] = None,
     ) -> ConsultantResponse:
         avaliacao = self.guardrail.assess_and_reframe(
             pergunta,
@@ -145,4 +146,5 @@ class ConsultorEstudos(NutritionConsultantBaseline):
                 similaridade_maxima=0.0,
                 retrieval_mode="ABSTENTION_FIXED_MESSAGE",
             )
-        return super().responder(pergunta, top_k, consultas_extras, historico, fatos=fatos)
+        return super().responder(pergunta, top_k, consultas_extras, historico, fatos=fatos,
+                                 contexto_app=contexto_app)

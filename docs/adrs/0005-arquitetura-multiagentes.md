@@ -111,7 +111,7 @@ Com o App chamando a API diretamente com o JWT do Supabase (issue #167), os agen
 
 ### Relação com o ADR 0003 (decisões 7 e 8)
 
-* **Groq como reserva do chat (decisão 7):** quando o chat usa o Groq como reserva (`permitir_externo=true`), o Contexto do App **não é enviado ao provedor externo** (ele fica restrito ao Ollama local, pois a máscara de dados pessoais não anonimiza texto livre de check-in, plano ou treino). Na reserva externa seguem apenas a pergunta mascarada e os Trechos.
+* **Groq como reserva do chat (decisão 7, revista em 08/12/2026 no PR #194):** quando o chat usa o Groq como reserva (`permitir_externo=true`), o Groq recebe o **mesmo prompt do Ollama**, com a máscara de dados pessoais: pergunta, Trechos, TACO, grafo, Histórico, Fatos e Contexto do App. A primeira versão desta decisão deixava o Contexto do App só no Ollama local e mandava à reserva apenas a pergunta e os Trechos; com isso, a resposta pela reserva perdia a TACO, o grafo e a personalização justamente quando o computador do Ollama está fora. Risco aceito: a máscara troca e-mail, CPF, telefone, CEP e nome declarado, mas não anonimiza texto livre de check-in, plano ou treino, que vai ao provedor externo. Por isso o envio continua exigindo o consentimento do Usuário no pedido (`permitir_externo=true`, depois do aviso no App) e `ALLOW_EXTERNAL_LLM=true` (ADR 0003).
 * **Langfuse (decisão 8):** mesmo quando o Usuário aceita compartilhar o texto da conversa (`compartilhar_texto=true`), o Contexto do App **nunca** vai em texto para o Langfuse (regra mais estrita que a decisão 8): os valores do contexto devem ser ocultados/removidos do `input` das observações antes do envio, registrando no máximo os nomes dos campos entregues como metadado.
 
 ### Consequências do adendo

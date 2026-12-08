@@ -76,6 +76,46 @@ def test_sem_groq_configurado_nao_oferece_o_externo(consultor, monkeypatch, sem_
     assert erro.value.externo_disponivel is False
 
 
+def test_groq_recebe_o_mesmo_prompt_do_ollama_com_a_mascara(monkeypatch):
+    """Decisão 7 do adendo ao ADR 0005, revista em 08/12/2026: a reserva não perde TACO, grafo,
+    Histórico, Fatos nem Contexto do App; só os dados pessoais saem."""
+    from src.agent.llm_client import LocalLLMClient
+
+    cliente = LocalLLMClient(enable_ollama=False, provider="groq")
+    cliente.allow_external_llm = True
+    cliente.groq_model = "fake-groq"
+    cliente.groq_fallback_model = ""
+    monkeypatch.setattr(cliente, "is_groq_available", lambda: True)
+    recebidos = []
+
+    def groq(modelo, prompt, **kwargs):
+        recebidos.append(prompt)
+        return None
+
+    monkeypatch.setattr(cliente, "_call_groq_model", groq)
+    marca = EXIGE_LLM.set(False)
+    try:
+        cliente.generate_structured_synthesis(
+            PERGUNTA,
+            [],
+            taco_context_str="SEGREDO_TACO",
+            graph_context_str="SEGREDO_GRAFO",
+            historico="SEGREDO_HISTORICO, me ligue em (11) 98765-4321",
+            fatos="SEGREDO_FATOS, CPF 123.456.789-09",
+            contexto_app="SEGREDO_APP, ana@exemplo.com",
+        )
+    finally:
+        EXIGE_LLM.reset(marca)
+
+    assert recebidos
+    assert PERGUNTA in recebidos[0]
+    for dado in ("SEGREDO_TACO", "SEGREDO_GRAFO", "SEGREDO_HISTORICO", "SEGREDO_FATOS", "SEGREDO_APP"):
+        assert dado in recebidos[0]
+    for pessoal in ("98765-4321", "123.456.789-09", "ana@exemplo.com"):
+        assert pessoal not in recebidos[0]
+    assert "[TELEFONE]" in recebidos[0] and "[CPF]" in recebidos[0] and "[EMAIL]" in recebidos[0]
+
+
 def test_ollama_fora_com_consentimento_usa_o_groq_com_a_mesma_checagem_de_citacao(
         consultor, monkeypatch, com_consentimento):
     monkeypatch.setattr(consultor.llm_client, "is_ollama_available", lambda: False)
