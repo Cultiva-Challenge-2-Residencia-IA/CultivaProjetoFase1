@@ -662,12 +662,18 @@ class ServicoDeChat:
         with atributos_do_trace(trace_name=f"chat_{chat}", tags=["chat", chat], session_id=sessao,
                                 user_id=_id_anonimo(usuario_id)), ocultar_contexto_app(contexto):
             inicio = time.perf_counter()
-            fixa = self._portoes(chat, usuario_id, conversa_id, mensagem)
-            portoes = time.perf_counter() - inicio
-            if fixa is not None:
-                fixa.tempos = {"portoes": round(portoes, 3), "total": round(portoes, 3)}
-                return fixa
-            with observacao("chat", input={"chat": chat, "mensagem": mensagem}) as raiz:
+            # O span raiz abre antes dos portões, para a duração do trace incluir a camada LLM do risco
+            # (issue #207). A mensagem só entra no `input` depois que eles liberam: a de risco, a de alerta e
+            # a de prompt injection nunca vão ao Langfuse em texto.
+            with observacao("chat", input={"chat": chat}) as raiz:
+                with observacao("portoes", tipo="guardrail"):
+                    fixa = self._portoes(chat, usuario_id, conversa_id, mensagem)
+                portoes = time.perf_counter() - inicio
+                if fixa is not None:
+                    fixa.tempos = {"portoes": round(portoes, 3), "total": round(portoes, 3)}
+                    raiz.update(output={"tipo": fixa.tipo, "areas": fixa.areas}, metadata={"tempos": fixa.tempos})
+                    return fixa
+                raiz.update(input={"chat": chat, "mensagem": mensagem})
                 tempos: Dict[str, float] = {"portoes": portoes}
                 resposta = self._responder(chat, usuario_id, conversa_id, mensagem, top_k, tempos,
                                            contexto=contexto)

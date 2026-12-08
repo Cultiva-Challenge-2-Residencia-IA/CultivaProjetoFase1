@@ -42,6 +42,15 @@ def pytest_collection_modifyitems(config, items):
 
 
 @pytest.fixture(autouse=True)
+def _pausa_do_ollama_limpa():
+    """A pausa depois de uma queda do Ollama é global do processo (issue #207): cada teste começa sem ela."""
+    from src.agent import ollama_stream
+    ollama_stream.limpar_pausa()
+    yield
+    ollama_stream.limpar_pausa()
+
+
+@pytest.fixture(autouse=True)
 def _janelas_de_uso_limpas():
     """O limite por minuto é global do processo: cada teste começa sem pedidos contados."""
     import src.api as api

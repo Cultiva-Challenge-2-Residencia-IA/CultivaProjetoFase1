@@ -4,7 +4,9 @@ consentimento do pedido e o Groq liberado, e só depois de o Ollama falhar."""
 import httpx
 import pytest
 
+import src.agent.groq_json as groq_json
 import src.agent.llm_json as modulo
+import src.agent.ollama_stream as ollama_stream
 from src.agent.contexto_externo import EXTERNO_PERMITIDO
 from src.agent.llm_json import ClienteJsonOllama
 
@@ -24,7 +26,7 @@ class GroqFalso:
 def _ambiente(monkeypatch):
     GroqFalso.chamadas = []
     monkeypatch.setattr(modulo, "ClienteJsonGroq", GroqFalso)
-    monkeypatch.setattr(modulo, "externo_liberado", lambda: True)
+    monkeypatch.setattr(groq_json, "externo_liberado", lambda: True)
 
 
 @pytest.fixture
@@ -39,7 +41,8 @@ def _ollama_fora(monkeypatch, chamadas=None):
         if chamadas is not None:
             chamadas.append(1)
         raise httpx.ConnectError("sem rota")
-    monkeypatch.setattr(modulo, "chamar_ollama", chamar)
+    # A pausa fica em `chamar_ollama` (issue #207): o gancho é o envio, que vem logo abaixo dela.
+    monkeypatch.setattr(ollama_stream, "_enviar", chamar)
 
 
 def test_sem_consentimento_o_groq_nunca_e_chamado(monkeypatch):
@@ -61,7 +64,7 @@ def test_ollama_que_responde_vem_antes_do_groq(monkeypatch, consentido):
 
 
 def test_groq_nao_liberado_no_ambiente_nao_e_usado(monkeypatch, consentido):
-    monkeypatch.setattr(modulo, "externo_liberado", lambda: False)
+    monkeypatch.setattr(groq_json, "externo_liberado", lambda: False)
     _ollama_fora(monkeypatch)
     assert ClienteJsonOllama("t")("sistema", "oi") is None and GroqFalso.chamadas == []
 

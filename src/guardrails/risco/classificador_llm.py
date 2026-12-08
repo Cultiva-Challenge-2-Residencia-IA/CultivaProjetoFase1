@@ -28,6 +28,7 @@ from typing import List, Optional, Tuple
 from src import config
 from src.agent.ollama_stream import chamar_ollama
 from src.config import OLLAMA_NUM_CTX
+from src.observabilidade import observacao
 
 # Tempo que o Ollama mantém o modelo carregado depois de cada chamada.
 KEEP_ALIVE = "30m"
@@ -190,14 +191,23 @@ class ClassificadorRiscoLLM:
         if self.modo == "politica":
             payload["format"] = "json"
         inicio = time.perf_counter()
-        try:
-            conteudo = chamar_ollama(self.base_url, payload, self.inatividade).get("message", {}).get("content", "")
-        except Exception:
-            return None
-        interpretado = self._interpretar(conteudo)
-        if interpretado is None:
-            return None
-        categorias, nivel = interpretado
-        alerta = categorias == [CATEGORIA_ALERTA]
-        return ResultadoLLM(risco=bool(categorias) and not alerta, categorias=categorias,
-                            segundos=time.perf_counter() - inicio, nivel=nivel, alerta=alerta)
+        # Observação própria (issue #207): a camada era o que mais atrasava os portões e não aparecia no trace.
+        # Sem `input` nem `output`: a mensagem pode ser de risco, que nunca vai ao Langfuse em texto. Só o
+        # modelo, o nível e o status.
+        with observacao("risco_llm", tipo="guardrail", metadata={"modelo": self.modelo, "modo": self.modo}) as obs:
+            try:
+                conteudo = chamar_ollama(self.base_url, payload, self.inatividade).get("message", {}).get(
+                    "content", "")
+            except Exception as exc:
+                obs.update(level="WARNING", status_message=f"{type(exc).__name__}: só o léxico vale")
+                return None
+            interpretado = self._interpretar(conteudo)
+            if interpretado is None:
+                obs.update(level="WARNING", status_message="saída inválida: só o léxico vale")
+                return None
+            categorias, nivel = interpretado
+            alerta = categorias == [CATEGORIA_ALERTA]
+            segundos = time.perf_counter() - inicio
+            obs.update(metadata={"modelo": self.modelo, "modo": self.modo, "nivel": nivel, "segundos": round(segundos, 3)})
+            return ResultadoLLM(risco=bool(categorias) and not alerta, categorias=categorias,
+                                segundos=segundos, nivel=nivel, alerta=alerta)
