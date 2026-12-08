@@ -39,6 +39,7 @@ from src.config import (AGENTES_EM_PARALELO, FATOS_PRAZO_DIAS, HYDE_NA_BUSCA, HY
                         INTENCAO_LLM, JANELA_HISTORICO, MEMORIA_PADRAO, ORCAMENTO_HISTORICO_TOKENS, REDACAO_LLM, REGISTRO_LACUNAS,
                         SUBPERGUNTA_NA_BUSCA_ESTUDOS, SUBPERGUNTA_NA_BUSCA_NUTRICAO,
                         SUBPERGUNTA_NA_BUSCA_SAUDE_FISICA, TOP_K_FINAL)
+from src.agent.estado_ollama import estado_por_mensagem
 from src.guardrails.injection import MENSAGEM_INJECAO, has_prompt_injection
 from src.guardrails.pii import mascarar_dados_pessoais
 from src.guardrails.portoes import avaliar_portoes_de_saude
@@ -641,7 +642,9 @@ class ServicoDeChat:
                   LIMITE_EXTERNO.set({"atingido": False}),
                   definir_texto_permitido(texto_do_chat_permitido(compartilhar_texto)))
         try:
-            return self._enviar(chat, usuario_id, conversa_id, mensagem, top_k, contexto=contexto)
+            # Estado do Ollama por mensagem (issue #207): só no produto, que exige o LLM.
+            with estado_por_mensagem(self.exigir_llm):
+                return self._enviar(chat, usuario_id, conversa_id, mensagem, top_k, contexto=contexto)
         finally:
             restaurar_texto_permitido(marcas[3])
             LIMITE_EXTERNO.reset(marcas[2])

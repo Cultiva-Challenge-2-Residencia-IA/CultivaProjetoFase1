@@ -12,6 +12,7 @@ from src.agent.contexto_externo import (  # noqa: F401
     limite_externo_atingido,
     marcar_limite_externo,
 )
+from src.agent.estado_ollama import marcar_fora, ollama_fora, tem_estado
 from src.agent.ollama_stream import chamar_ollama
 from src.config import (
     ALLOW_EXTERNAL_LLM,
@@ -222,6 +223,8 @@ class LocalLLMClient:
     def is_ollama_available(self) -> bool:
         if not self.enable_ollama:
             return False
+        if tem_estado():
+            return not ollama_fora(self.base_url)  # conferido uma vez por mensagem do chat (issue #207)
         try:
             with httpx.Client(timeout=2.0) as client:
                 resp = client.get(f"{self.base_url}/api/tags")
@@ -388,6 +391,8 @@ class LocalLLMClient:
                     return parsed
                 obs.update(level="WARNING", status_message="JSON fora do esquema esperado")
             except Exception as exc:
+                if isinstance(exc, httpx.TransportError):
+                    marcar_fora()  # o resto desta mensagem não tenta o Ollama de novo
                 if EXTERNO_PERMITIDO.get() and self.externo_configurado():
                     # O Groq assume em seguida: a falha do Ollama é esperada, e não um erro do pedido (issue #207).
                     obs.update(level="WARNING", status_message="Ollama indisponível, segue para o Groq")

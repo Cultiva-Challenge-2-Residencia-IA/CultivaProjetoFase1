@@ -15,39 +15,11 @@ inatividade precisa cobrir essa espera.
 """
 
 import json
-import threading
-import time
 from typing import Any, Dict, Optional
 
 import httpx
 
 from src.config import OLLAMA_CONEXAO, OLLAMA_INATIVIDADE
-
-# Pausa depois de uma queda do Ollama (issue #207): vale para todos os clientes do processo (reescrita,
-# Sincronizador, síntese e camada LLM do risco), por endereço. Sem ela, cada chamada do mesmo pedido
-# esperava a conexão estourar de novo. `ReadTimeout` fica de fora: pode ser um Ollama lento, mas vivo.
-PAUSA_APOS_FALHA_S = 15.0
-FALHAS_QUE_PAUSAM = (httpx.ConnectError, httpx.ConnectTimeout, httpx.ReadError, httpx.RemoteProtocolError)
-_pausa_ate: Dict[str, float] = {}
-_trava_pausa = threading.Lock()
-
-
-class OllamaEmPausa(Exception):
-    """O Ollama caiu há pouco: a chamada nem tenta (ver `PAUSA_APOS_FALHA_S`)."""
-
-
-def _chave(base_url: str) -> str:
-    return base_url.rstrip("/")
-
-
-def em_pausa(base_url: str) -> bool:
-    with _trava_pausa:
-        return time.monotonic() < _pausa_ate.get(_chave(base_url), 0.0)
-
-
-def limpar_pausa() -> None:
-    with _trava_pausa:
-        _pausa_ate.clear()
 
 
 def tempo_limite(inatividade: Optional[float] = None) -> httpx.Timeout:
@@ -84,21 +56,7 @@ def juntar_resposta(resposta: Any) -> Dict[str, Any]:
 
 
 def chamar_ollama(base_url: str, payload: Dict[str, Any], inatividade: Optional[float] = None) -> Dict[str, Any]:
-    """POST em `/api/chat` com streaming; devolve a resposta inteira, como sem streaming.
-
-    Depois de uma falha de conexão ou de leitura (`FALHAS_QUE_PAUSAM`), o endereço fica em pausa e as
-    chamadas seguintes levantam `OllamaEmPausa` sem esperar."""
-    if em_pausa(base_url):
-        raise OllamaEmPausa(f"Ollama em pausa por {PAUSA_APOS_FALHA_S:.0f} s depois de uma falha")
-    try:
-        return _enviar(base_url, payload, inatividade)
-    except FALHAS_QUE_PAUSAM:
-        with _trava_pausa:
-            _pausa_ate[_chave(base_url)] = time.monotonic() + PAUSA_APOS_FALHA_S
-        raise
-
-
-def _enviar(base_url: str, payload: Dict[str, Any], inatividade: Optional[float] = None) -> Dict[str, Any]:
+    """POST em `/api/chat` com streaming; devolve a resposta inteira, como sem streaming."""
     with httpx.Client(timeout=tempo_limite(inatividade)) as cliente:
         resposta = cliente.post(f"{base_url.rstrip('/')}/api/chat", json=com_streaming(payload))
         resposta.raise_for_status()

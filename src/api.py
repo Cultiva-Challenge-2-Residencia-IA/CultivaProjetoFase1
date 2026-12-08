@@ -13,13 +13,14 @@ from pydantic import BaseModel, Field
 from src.agent.consultant_baseline import NutritionConsultantBaseline
 from src.rag.corpus_loader import inventario_de_fontes
 from fastapi.responses import JSONResponse
+from src.agent.estado_ollama import ollama_no_ar_em_cache
 from src.agent.llm_client import IaIndisponivel
 from src.agent.groq_json import ClienteJsonGroq, externo_liberado
 from src.agent.llm_json import ClienteJsonOllama
 from src.multimodal.pdf import extrair_paginas
 from src.multimodal.plano_alimentar import IaLocalIndisponivel, PlanoInvalido, estruturar as estruturar_plano
 from src.multimodal.transcricao import transcrever, visao_externa, visao_ollama
-from src.config import GROQ_MODEL, GROQ_VISION_MODEL, OLLAMA_FALLBACK_MODEL, OLLAMA_MODEL
+from src.config import GROQ_MODEL, GROQ_VISION_MODEL, OLLAMA_BASE_URL, OLLAMA_FALLBACK_MODEL, OLLAMA_MODEL
 from src.config import CORS_ORIGENS, LIMITE_POR_MINUTO, TOP_K_FINAL
 from src.models.schemas import ConsultantResponse
 from src.agent.traceability import register_incorrect_feedback, save_response_trace
@@ -218,6 +219,14 @@ def incorrect_answer_feedback(request: IncorrectAnswerFeedback) -> dict:
     # RF-IA15: com o Langfuse ligado, o feedback vira o score "resposta_incorreta" no trace da resposta.
     registrar_feedback_incorreto(request.response_id, request.detail)
     return {"status": "registrado", "response_id": request.response_id}
+
+
+@app.get("/chat/status")
+def status_do_chat(_autenticado: Optional[str] = Depends(usuario_autenticado)) -> dict:
+    """O Ollama está no ar? O App consulta de tempos em tempos para avisar a pessoa quando ele volta, depois de
+    um período em que as respostas vieram do Groq (issue #207). Sem o limite por minuto do chat: o resultado
+    fica em cache por alguns segundos."""
+    return {"ia_local": ollama_no_ar_em_cache(OLLAMA_BASE_URL)}
 
 
 @app.post("/chat/{chat}", response_model=RespostaDoChat)

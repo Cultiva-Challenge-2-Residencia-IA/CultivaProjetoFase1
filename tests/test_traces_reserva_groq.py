@@ -8,7 +8,6 @@ import pytest
 
 import src.agent.groq_json as groq_json
 import src.agent.llm_json as llm_json
-import src.agent.ollama_stream as ollama_stream
 from src import observabilidade
 from src.agent.contexto_externo import EXTERNO_PERMITIDO
 from src.agent.llm_client import IaIndisponivel, LocalLLMClient
@@ -82,9 +81,10 @@ def reserva(monkeypatch):
 
 
 def _ollama_fora(monkeypatch, erro=None):
-    def enviar(*a, **k):
+    def chamar(*a, **k):
         raise erro or httpx.ConnectError("sem rota")
-    monkeypatch.setattr(ollama_stream, "_enviar", enviar)
+    monkeypatch.setattr(llm_json, "chamar_ollama", chamar)
+    monkeypatch.setattr("src.guardrails.risco.classificador_llm.chamar_ollama", chamar)
 
 
 class _GroqFalso:
@@ -216,54 +216,6 @@ def test_ia_indisponivel_em_spans_aninhados_marca_todos_como_warning(langfuse):
             with observabilidade.observacao("sintese"):
                 raise IaIndisponivel(externo_disponivel=False)
     assert [o.nivel() for o in langfuse.observacoes] == ["WARNING", "WARNING"]
-
-
-# --- Pausa compartilhada (passo 5) ----------------------------------------------------------------
-
-
-@pytest.mark.parametrize("erro", [httpx.ConnectError("x"), httpx.ConnectTimeout("x"), httpx.ReadError("x"),
-                                  httpx.RemoteProtocolError("x")])
-def test_falha_de_conexao_ou_leitura_poe_o_ollama_em_pausa(monkeypatch, erro):
-    tentativas = []
-    monkeypatch.setattr(ollama_stream, "_enviar", lambda *a, **k: (tentativas.append(1), (_ for _ in ()).throw(erro))[1])
-    with pytest.raises(type(erro)):
-        ollama_stream.chamar_ollama("http://ollama.exemplo:11434", {})
-    with pytest.raises(ollama_stream.OllamaEmPausa):
-        ollama_stream.chamar_ollama("http://ollama.exemplo:11434/", {})
-    assert len(tentativas) == 1
-
-
-def test_read_timeout_nao_poe_em_pausa_porque_o_ollama_pode_estar_lento_mas_vivo(monkeypatch):
-    _ollama_fora(monkeypatch, httpx.ReadTimeout("lento"))
-    for _ in range(2):
-        with pytest.raises(httpx.ReadTimeout):
-            ollama_stream.chamar_ollama("http://ollama.exemplo:11434", {})
-
-
-def test_a_pausa_vale_para_todos_os_clientes_do_mesmo_ollama(monkeypatch):
-    """Cai na reescrita: a camada LLM do risco e a síntese não esperam a conexão estourar de novo."""
-    tentativas = []
-
-    def enviar(*a, **k):
-        tentativas.append(1)
-        raise httpx.ReadError("caiu")
-
-    monkeypatch.setattr(ollama_stream, "_enviar", enviar)
-    url = "http://ollama.exemplo:11434"
-    assert llm_json.ClienteJsonOllama("reescrita", base_url=url)("s", "u") is None
-    assert ClassificadorRiscoLLM("gemma", base_url=url).classificar("oi") is None
-    cliente = LocalLLMClient(enable_ollama=True)
-    cliente.base_url = url
-    assert cliente._call_ollama_model("gemma", "pergunta") is None
-    assert len(tentativas) == 1
-
-
-def test_pausa_de_um_endereco_nao_afeta_outro(monkeypatch):
-    _ollama_fora(monkeypatch, httpx.ReadError("caiu"))
-    with pytest.raises(httpx.ReadError):
-        ollama_stream.chamar_ollama("http://a.exemplo:11434", {})
-    assert ollama_stream.em_pausa("http://a.exemplo:11434")
-    assert not ollama_stream.em_pausa("http://b.exemplo:11434")
 
 
 # --- Portões dentro do span raiz (passo 6) --------------------------------------------------------

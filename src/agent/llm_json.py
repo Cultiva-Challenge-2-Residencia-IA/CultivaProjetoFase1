@@ -11,7 +11,8 @@ from typing import Any, Dict, Optional
 import httpx
 
 from src.agent.groq_json import ClienteJsonGroq, reserva_do_groq_pronta
-from src.agent.ollama_stream import OllamaEmPausa, chamar_ollama, em_pausa
+from src.agent.estado_ollama import marcar_fora, ollama_fora
+from src.agent.ollama_stream import chamar_ollama
 from src.config import OLLAMA_BASE_URL, OLLAMA_MODEL, OLLAMA_NUM_CTX, OLLAMA_THINK, amostragem_llm
 from src.observabilidade import observacao
 
@@ -42,8 +43,8 @@ class ClienteJsonOllama:
         return resultado
 
     def _chamar_ollama(self, sistema: str, usuario: str) -> Optional[Dict[str, Any]]:
-        if em_pausa(self.base_url):
-            self.ultimo_erro = "ollama_em_pausa"  # caiu há pouco: não espera a conexão estourar a cada chamada
+        if ollama_fora(self.base_url):
+            self.ultimo_erro = "ollama_fora"  # fora nesta mensagem: nem tenta (issue #207)
             return None
         payload = {
             "model": self.modelo,
@@ -63,8 +64,9 @@ class ClienteJsonOllama:
                 bruto = json.loads(conteudo)
                 return bruto if isinstance(bruto, dict) else None
             except Exception as exc:
-                self.ultimo_erro = self.ultimo_erro or ("ollama_em_pausa" if isinstance(exc, OllamaEmPausa)
-                                                        else type(exc).__name__)
+                if isinstance(exc, httpx.TransportError):
+                    marcar_fora()  # o resto desta mensagem não tenta o Ollama de novo
+                self.ultimo_erro = self.ultimo_erro or type(exc).__name__
                 if reserva_do_groq_pronta():
                     # O Groq assume em seguida: a falha do Ollama é esperada, e não um erro do pedido (issue #207).
                     obs.update(level="WARNING", status_message="Ollama indisponível, segue para o Groq")
