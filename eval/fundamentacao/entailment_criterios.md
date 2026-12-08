@@ -1,0 +1,73 @@
+# Checagem de que a frase decorre da citação (issue #135): critérios definidos antes de medir
+
+Registrado em 08/12/2026, antes de escrever o verificador e antes de rodá-lo em qualquer frase. Este
+arquivo entra num commit próprio, antes do código; o histórico do Git mostra a ordem.
+
+## Situação
+
+A #135 é P3 e depende de duas issues anteriores:
+
+- **#130 (avaliador de evidência):** fechada com as flags desligadas (`eval/avaliador/resultados.md`).
+  A v3 passou na triagem do `dev`, mas ainda não passou pelo protocolo completo.
+- **#134 (prompt v6):** aberta e sem código.
+
+O critério de aceite da #135 ("decisão com base na amostra de fidelidade depois da #130 e do prompt
+v6") **não pode ser cumprido agora**. Este trabalho prepara a decisão: testa, fora do produto, um
+verificador de tipo diferente dos dois que já falharam na #86 (o `gemma4:e4b` conferindo a si mesmo,
+0 de 5 parciais no `test`; e o NLI `mDeBERTa`, 1 de 5). A decisão da issue continua esperando a #134.
+
+## Verificador: regras determinísticas, sem LLM
+
+A #86 mostrou que o NLI premia a sobreposição de palavras (mediana de 0,97 nas sustentadas e nas
+parciais) e que o modelo que perde a ressalva ao escrever também não a vê ao conferir. Regras olham
+justamente a diferença pequena que a sobreposição esconde. A primeira versão tem quatro regras; a
+frase é marcada se qualquer uma disparar:
+
+1. **Força:** a frase tem um marcador de obrigação ou de certeza ("deve", "é preciso", "é necessário",
+   "sempre", "nunca", "garante", "comprova", "obrigatório", "essencial", "fundamental", "causa") que
+   não aparece em nenhum dos Trechos citados.
+2. **Atribuição:** a frase cita uma sigla (três ou mais maiúsculas) ou o nome de uma instituição
+   ("Sociedade ...", "Ministério ...", "Organização ...", "Associação ...", "Academia ...", "Colégio
+   ...", "Instituto ...") que não aparece no texto nem no nome da fonte dos Trechos citados.
+3. **Ressalva perdida:** a sentença do Trecho com mais palavras em comum com a frase tem uma ressalva
+   ("pode", "sugere", "alguns", "em geral", "geralmente", "exceto", "salvo", "exceções", "desde que",
+   "após avaliação", "sob orientação", "em alguns casos") e a frase não tem nenhuma.
+4. **Número acrescentado:** a frase tem um número que não aparece em nenhum dos Trechos citados.
+
+## Conjuntos e contaminação
+
+As mesmas 120 frases da #86 (amostras v4 e v5 do `gemma4:e4b`, julgadas pelo ChatGPT com a
+`rubrica.md`): `dev` com 73 sustentadas e 14 parciais; `test` com 28 sustentadas e 5 parciais.
+
+**O `test` está contaminado para esta medição e não decide nada:**
+
+- é a terceira vez que ele é usado (o `gemma4:e4b` e o NLI na #86);
+- as categorias das regras 1 a 3 foram escolhidas por quem já tinha lido o motivo do juiz para as
+  5 parciais do `test`, publicado em `resultado_exagero.md` ("deve" no lugar de "evitar ou minimizar",
+  atribuição à SBME, "raras exceções" perdida, creatina sem a avaliação especializada).
+
+O `test` roda uma vez, com a versão final, e só fica registrado como indicação.
+
+## Regras da medição
+
+1. **Ajustes só no `dev`.** No máximo três versões das regras, todas registradas com os números do
+   `dev`. Ajustar listas de palavras conta como uma versão nova.
+2. **Métricas:** as da #86 (`exagero_criterios.md`): parciais achadas, remoção indevida, taxa
+   projetada e tempo por frase.
+3. **Passa na triagem** se, no `dev`, parciais achadas ≥ 50% **e** remoção indevida ≤ 10%.
+4. **Nada é ligado no produto com este trabalho.** Passar na triagem só indica que as regras merecem a
+   decisão da #135.
+
+## Decisão da #135, depois da #134 (registrada agora, para não ser ajustada depois)
+
+1. Com a #134 na `develop` (e a flag do avaliador ligada, se a v3 for aprovada), gerar uma amostra nova
+   de 60 frases no `dev` da fundamentação, com temperatura 0 e semente 136, na mesma máquina, e julgá-la
+   às cegas com a `rubrica.md`.
+2. **Exagero relevante** se `parcial` passar de 10% das frases julgadas (6 de 60). Se não passar, a
+   #135 é fechada sem verificador, com o resultado registrado.
+3. Se for relevante e as regras tiverem passado na triagem, elas rodam **uma vez** na amostra nova, que
+   nenhuma regra viu. Ligam no produto (atrás de uma flag, desligada por padrão até a revisão) só se
+   achar ≥ 50% das parciais com remoção indevida ≤ 10%.
+4. Se for relevante e as regras não tiverem passado, o registro diz o que resta: um verificador maior
+   (o Groq, que já é reserva do chat pela #177, se o ADR 0003 permitir mandar as frases para ele) ou
+   hardware maior.
