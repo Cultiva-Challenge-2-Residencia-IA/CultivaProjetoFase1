@@ -1,0 +1,941 @@
+{
+  "source_id": "pashler-organizing-instruction-study-2007",
+  "source_sha256": "5e6a7602f80c3856875e5461aab1b1d20404dcf8dd761d34b9cd8698b9196154",
+  "pdf_pages": 63,
+  "conversion_status": "concluida_com_ressalvas",
+  "script_sha256": "24bf426a3bd7927fc21ad34252418d0d1b024ec5bc46da082ab4a3960caca55c",
+  "config_sha256": null,
+  "versions": {
+    "PyMuPDF": "2.1",
+    "pymupdf4llm": "2.1",
+    "PyYAML": "6.0.3",
+    "Pillow": "13.0.0",
+    "onnxruntime": "1.31.1",
+    "numpy": "2.4.6"
+  },
+  "method": "PyMuPDF Layout local; texto nativo, OCR pontual e ajustes explícitos; imagens consultadas no PDF",
+  "sparse_threshold_characters": 150,
+  "ocr_model": {
+    "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/main/por.traineddata",
+    "sha256": "c4932b937207a9514b7514d518b931a99938c02a28a5a5a553f8599ed58b7deb"
+  },
+  "limitations": [
+    "Cobertura lexical não prova fidelidade, ordem, semântica ou ausência de erros.",
+    "Hierarquia de títulos, capitalização, colunas e composição gráfica são aproximadas.",
+    "Fotos e diagramas permanecem no PDF original, acessível pelos links de página; nenhum PNG é exportado.",
+    "A detecção de pouco texto é heurística; documentos mistos também exigem inspeção visual.",
+    "Conversão e conferência amostral não aprovam a fonte nem substituem revisão integral."
+  ],
+  "pages": [
+    {
+      "pdf_page": 1,
+      "native_characters": 126,
+      "method": "ocr_full_page",
+      "tables_detected": 0,
+      "warnings": [
+        "OCR automático: conferir integralmente; pode haver fotografia ou página sem texto.",
+        "Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa."
+      ],
+      "adjustments": [],
+      "ocr": [
+        {
+          "label": "Página inteira",
+          "raw_text": "Organizing Instruction and Study\nto Improve Student Learning\nA Practice Guide\ne\nni\n.\n[4\nil\nRi\n“\nRE\n/,\nW\n[|\n7\na/\n”\n—e\n|\no?\nU.S. DEPARTMENT OF EDUCATION\nInstitute\nof Education\nSciences\n"
+        }
+      ],
+      "sparse_page_decision": "OCR automático por pouco texto nativo",
+      "native_word_coverage": 0.68421,
+      "missing_native_tokens": {
+        "2004": 1,
+        "2007": 1,
+        "department": 1,
+        "education": 1,
+        "ncer": 1,
+        "of": 1
+      },
+      "markdown_characters": 264
+    },
+    {
+      "pdf_page": 2,
+      "native_characters": 464,
+      "method": "native",
+      "tables_detected": 0,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 1.0,
+      "missing_native_tokens": {},
+      "markdown_characters": 525
+    },
+    {
+      "pdf_page": 3,
+      "native_characters": 1972,
+      "method": "native",
+      "tables_detected": 0,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 1.0,
+      "missing_native_tokens": {},
+      "markdown_characters": 2048
+    },
+    {
+      "pdf_page": 4,
+      "native_characters": 2030,
+      "method": "native",
+      "tables_detected": 1,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 1.0,
+      "missing_native_tokens": {},
+      "markdown_characters": 2063
+    },
+    {
+      "pdf_page": 5,
+      "native_characters": 1337,
+      "method": "native",
+      "tables_detected": 1,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 1.0,
+      "missing_native_tokens": {},
+      "markdown_characters": 1337
+    },
+    {
+      "pdf_page": 6,
+      "native_characters": 4553,
+      "method": "native",
+      "tables_detected": 0,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 1.0,
+      "missing_native_tokens": {},
+      "markdown_characters": 4516
+    },
+    {
+      "pdf_page": 7,
+      "native_characters": 3826,
+      "method": "native",
+      "tables_detected": 0,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 0.99273,
+      "missing_native_tokens": {
+        "guide": 1,
+        "practice": 1,
+        "t": 1,
+        "testing3": 1
+      },
+      "markdown_characters": 3850
+    },
+    {
+      "pdf_page": 8,
+      "native_characters": 3514,
+      "method": "native",
+      "tables_detected": 0,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 1.0,
+      "missing_native_tokens": {},
+      "markdown_characters": 3473
+    },
+    {
+      "pdf_page": 9,
+      "native_characters": 9,
+      "method": "ocr_full_page",
+      "tables_detected": 0,
+      "warnings": [
+        "OCR automático: conferir integralmente; pode haver fotografia ou página sem texto."
+      ],
+      "adjustments": [],
+      "ocr": [
+        {
+          "label": "Página inteira",
+          "raw_text": "viii\n"
+        }
+      ],
+      "sparse_page_decision": "OCR automático por pouco texto nativo",
+      "native_word_coverage": 1.0,
+      "missing_native_tokens": {},
+      "markdown_characters": 4
+    },
+    {
+      "pdf_page": 10,
+      "native_characters": 3830,
+      "method": "native",
+      "tables_detected": 0,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 1.0,
+      "missing_native_tokens": {},
+      "markdown_characters": 3805
+    },
+    {
+      "pdf_page": 11,
+      "native_characters": 1828,
+      "method": "native",
+      "tables_detected": 0,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 1.0,
+      "missing_native_tokens": {},
+      "markdown_characters": 1825
+    },
+    {
+      "pdf_page": 12,
+      "native_characters": 4378,
+      "method": "native",
+      "tables_detected": 0,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 1.0,
+      "missing_native_tokens": {},
+      "markdown_characters": 4333
+    },
+    {
+      "pdf_page": 13,
+      "native_characters": 1801,
+      "method": "native",
+      "tables_detected": 1,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 0.99627,
+      "missing_native_tokens": {
+        "t": 1
+      },
+      "markdown_characters": 1975
+    },
+    {
+      "pdf_page": 14,
+      "native_characters": 4169,
+      "method": "native",
+      "tables_detected": 0,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 1.0,
+      "missing_native_tokens": {},
+      "markdown_characters": 4103
+    },
+    {
+      "pdf_page": 15,
+      "native_characters": 3503,
+      "method": "native",
+      "tables_detected": 0,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 1.0,
+      "missing_native_tokens": {},
+      "markdown_characters": 3585
+    },
+    {
+      "pdf_page": 16,
+      "native_characters": 4048,
+      "method": "native",
+      "tables_detected": 0,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 1.0,
+      "missing_native_tokens": {},
+      "markdown_characters": 4075
+    },
+    {
+      "pdf_page": 17,
+      "native_characters": 4288,
+      "method": "native",
+      "tables_detected": 0,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 1.0,
+      "missing_native_tokens": {},
+      "markdown_characters": 4412
+    },
+    {
+      "pdf_page": 18,
+      "native_characters": 846,
+      "method": "native",
+      "tables_detected": 0,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 1.0,
+      "missing_native_tokens": {},
+      "markdown_characters": 849
+    },
+    {
+      "pdf_page": 19,
+      "native_characters": 6,
+      "method": "ocr_full_page",
+      "tables_detected": 0,
+      "warnings": [
+        "OCR automático: conferir integralmente; pode haver fotografia ou página sem texto.",
+        "Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa."
+      ],
+      "adjustments": [],
+      "ocr": [
+        {
+          "label": "Página inteira",
+          "raw_text": ""
+        }
+      ],
+      "sparse_page_decision": "OCR automático por pouco texto nativo",
+      "native_word_coverage": 0.0,
+      "missing_native_tokens": {
+        "8": 1
+      },
+      "markdown_characters": 0
+    },
+    {
+      "pdf_page": 20,
+      "native_characters": 3420,
+      "method": "native",
+      "tables_detected": 0,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 0.998,
+      "missing_native_tokens": {
+        "study23": 1
+      },
+      "markdown_characters": 3455
+    },
+    {
+      "pdf_page": 21,
+      "native_characters": 3654,
+      "method": "native",
+      "tables_detected": 0,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 0.98953,
+      "missing_native_tokens": {
+        "2x": 4,
+        "3x": 1,
+        "studies24": 1
+      },
+      "markdown_characters": 3775
+    },
+    {
+      "pdf_page": 22,
+      "native_characters": 1845,
+      "method": "native",
+      "tables_detected": 0,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 1.0,
+      "missing_native_tokens": {},
+      "markdown_characters": 1849
+    },
+    {
+      "pdf_page": 23,
+      "native_characters": 7,
+      "method": "ocr_full_page",
+      "tables_detected": 0,
+      "warnings": [
+        "OCR automático: conferir integralmente; pode haver fotografia ou página sem texto."
+      ],
+      "adjustments": [],
+      "ocr": [
+        {
+          "label": "Página inteira",
+          "raw_text": "12\n"
+        }
+      ],
+      "sparse_page_decision": "OCR automático por pouco texto nativo",
+      "native_word_coverage": 1.0,
+      "missing_native_tokens": {},
+      "markdown_characters": 2
+    },
+    {
+      "pdf_page": 24,
+      "native_characters": 3354,
+      "method": "native",
+      "tables_detected": 0,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 0.99593,
+      "missing_native_tokens": {
+        "13": 2
+      },
+      "markdown_characters": 3434
+    },
+    {
+      "pdf_page": 25,
+      "native_characters": 4309,
+      "method": "native",
+      "tables_detected": 0,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 1.0,
+      "missing_native_tokens": {},
+      "markdown_characters": 4297
+    },
+    {
+      "pdf_page": 26,
+      "native_characters": 3639,
+      "method": "native",
+      "tables_detected": 0,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 0.99621,
+      "missing_native_tokens": {
+        "15": 2
+      },
+      "markdown_characters": 3658
+    },
+    {
+      "pdf_page": 27,
+      "native_characters": 4768,
+      "method": "native",
+      "tables_detected": 0,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 0.99862,
+      "missing_native_tokens": {
+        "2x": 1
+      },
+      "markdown_characters": 4808
+    },
+    {
+      "pdf_page": 28,
+      "native_characters": 3084,
+      "method": "native",
+      "tables_detected": 0,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 0.99797,
+      "missing_native_tokens": {
+        "3x": 1
+      },
+      "markdown_characters": 3068
+    },
+    {
+      "pdf_page": 29,
+      "native_characters": 7,
+      "method": "ocr_full_page",
+      "tables_detected": 0,
+      "warnings": [
+        "OCR automático: conferir integralmente; pode haver fotografia ou página sem texto."
+      ],
+      "adjustments": [],
+      "ocr": [
+        {
+          "label": "Página inteira",
+          "raw_text": "18\n"
+        }
+      ],
+      "sparse_page_decision": "OCR automático por pouco texto nativo",
+      "native_word_coverage": 1.0,
+      "missing_native_tokens": {},
+      "markdown_characters": 2
+    },
+    {
+      "pdf_page": 30,
+      "native_characters": 3360,
+      "method": "native",
+      "tables_detected": 0,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 0.99612,
+      "missing_native_tokens": {
+        "19": 2
+      },
+      "markdown_characters": 3352
+    },
+    {
+      "pdf_page": 31,
+      "native_characters": 3921,
+      "method": "native",
+      "tables_detected": 0,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 1.0,
+      "missing_native_tokens": {},
+      "markdown_characters": 3927
+    },
+    {
+      "pdf_page": 32,
+      "native_characters": 3800,
+      "method": "native",
+      "tables_detected": 0,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 1.0,
+      "missing_native_tokens": {},
+      "markdown_characters": 3816
+    },
+    {
+      "pdf_page": 33,
+      "native_characters": 3326,
+      "method": "native",
+      "tables_detected": 0,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 1.0,
+      "missing_native_tokens": {},
+      "markdown_characters": 3378
+    },
+    {
+      "pdf_page": 34,
+      "native_characters": 3780,
+      "method": "native",
+      "tables_detected": 0,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 0.99659,
+      "missing_native_tokens": {
+        "23": 2
+      },
+      "markdown_characters": 3783
+    },
+    {
+      "pdf_page": 35,
+      "native_characters": 4825,
+      "method": "native",
+      "tables_detected": 0,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 1.0,
+      "missing_native_tokens": {},
+      "markdown_characters": 4870
+    },
+    {
+      "pdf_page": 36,
+      "native_characters": 4389,
+      "method": "native",
+      "tables_detected": 0,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 1.0,
+      "missing_native_tokens": {},
+      "markdown_characters": 4380
+    },
+    {
+      "pdf_page": 37,
+      "native_characters": 7,
+      "method": "ocr_full_page",
+      "tables_detected": 0,
+      "warnings": [
+        "OCR automático: conferir integralmente; pode haver fotografia ou página sem texto."
+      ],
+      "adjustments": [],
+      "ocr": [
+        {
+          "label": "Página inteira",
+          "raw_text": "26\n"
+        }
+      ],
+      "sparse_page_decision": "OCR automático por pouco texto nativo",
+      "native_word_coverage": 1.0,
+      "missing_native_tokens": {},
+      "markdown_characters": 2
+    },
+    {
+      "pdf_page": 38,
+      "native_characters": 3275,
+      "method": "native",
+      "tables_detected": 0,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 1.0,
+      "missing_native_tokens": {},
+      "markdown_characters": 3339
+    },
+    {
+      "pdf_page": 39,
+      "native_characters": 2280,
+      "method": "native",
+      "tables_detected": 0,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 1.0,
+      "missing_native_tokens": {},
+      "markdown_characters": 2310
+    },
+    {
+      "pdf_page": 40,
+      "native_characters": 3876,
+      "method": "native",
+      "tables_detected": 0,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 0.99465,
+      "missing_native_tokens": {
+        "29": 2,
+        "analysis74": 1
+      },
+      "markdown_characters": 3882
+    },
+    {
+      "pdf_page": 41,
+      "native_characters": 4760,
+      "method": "native",
+      "tables_detected": 0,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 1.0,
+      "missing_native_tokens": {},
+      "markdown_characters": 4807
+    },
+    {
+      "pdf_page": 42,
+      "native_characters": 2263,
+      "method": "native",
+      "tables_detected": 0,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 1.0,
+      "missing_native_tokens": {},
+      "markdown_characters": 2278
+    },
+    {
+      "pdf_page": 43,
+      "native_characters": 7,
+      "method": "ocr_full_page",
+      "tables_detected": 0,
+      "warnings": [
+        "OCR automático: conferir integralmente; pode haver fotografia ou página sem texto."
+      ],
+      "adjustments": [],
+      "ocr": [
+        {
+          "label": "Página inteira",
+          "raw_text": "32\n"
+        }
+      ],
+      "sparse_page_decision": "OCR automático por pouco texto nativo",
+      "native_word_coverage": 1.0,
+      "missing_native_tokens": {},
+      "markdown_characters": 2
+    },
+    {
+      "pdf_page": 44,
+      "native_characters": 4698,
+      "method": "native",
+      "tables_detected": 0,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 1.0,
+      "missing_native_tokens": {},
+      "markdown_characters": 4628
+    },
+    {
+      "pdf_page": 45,
+      "native_characters": 7,
+      "method": "ocr_full_page",
+      "tables_detected": 0,
+      "warnings": [
+        "OCR automático: conferir integralmente; pode haver fotografia ou página sem texto."
+      ],
+      "adjustments": [],
+      "ocr": [
+        {
+          "label": "Página inteira",
+          "raw_text": "34\n"
+        }
+      ],
+      "sparse_page_decision": "OCR automático por pouco texto nativo",
+      "native_word_coverage": 1.0,
+      "missing_native_tokens": {},
+      "markdown_characters": 2
+    },
+    {
+      "pdf_page": 46,
+      "native_characters": 4158,
+      "method": "native",
+      "tables_detected": 0,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 1.0,
+      "missing_native_tokens": {},
+      "markdown_characters": 4308
+    },
+    {
+      "pdf_page": 47,
+      "native_characters": 4505,
+      "method": "native",
+      "tables_detected": 0,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 0.99856,
+      "missing_native_tokens": {
+        "interval94": 1
+      },
+      "markdown_characters": 4619
+    },
+    {
+      "pdf_page": 48,
+      "native_characters": 4346,
+      "method": "native",
+      "tables_detected": 0,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 0.99684,
+      "missing_native_tokens": {
+        "experiments107": 1,
+        "experiments108": 1
+      },
+      "markdown_characters": 4451
+    },
+    {
+      "pdf_page": 49,
+      "native_characters": 4667,
+      "method": "native",
+      "tables_detected": 0,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 1.0,
+      "missing_native_tokens": {},
+      "markdown_characters": 4665
+    },
+    {
+      "pdf_page": 50,
+      "native_characters": 4204,
+      "method": "native",
+      "tables_detected": 0,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 0.99837,
+      "missing_native_tokens": {
+        "behavior118": 1
+      },
+      "markdown_characters": 4319
+    },
+    {
+      "pdf_page": 51,
+      "native_characters": 4496,
+      "method": "native",
+      "tables_detected": 0,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 1.0,
+      "missing_native_tokens": {},
+      "markdown_characters": 4536
+    },
+    {
+      "pdf_page": 52,
+      "native_characters": 4109,
+      "method": "native",
+      "tables_detected": 0,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 1.0,
+      "missing_native_tokens": {},
+      "markdown_characters": 4162
+    },
+    {
+      "pdf_page": 53,
+      "native_characters": 5126,
+      "method": "native",
+      "tables_detected": 0,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 1.0,
+      "missing_native_tokens": {},
+      "markdown_characters": 5196
+    },
+    {
+      "pdf_page": 54,
+      "native_characters": 2747,
+      "method": "native",
+      "tables_detected": 0,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 1.0,
+      "missing_native_tokens": {},
+      "markdown_characters": 2834
+    },
+    {
+      "pdf_page": 55,
+      "native_characters": 3045,
+      "method": "native",
+      "tables_detected": 0,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 1.0,
+      "missing_native_tokens": {},
+      "markdown_characters": 3135
+    },
+    {
+      "pdf_page": 56,
+      "native_characters": 2851,
+      "method": "native",
+      "tables_detected": 0,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 0.99772,
+      "missing_native_tokens": {
+        "45": 1
+      },
+      "markdown_characters": 2928
+    },
+    {
+      "pdf_page": 57,
+      "native_characters": 3037,
+      "method": "native",
+      "tables_detected": 0,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 1.0,
+      "missing_native_tokens": {},
+      "markdown_characters": 3134
+    },
+    {
+      "pdf_page": 58,
+      "native_characters": 3192,
+      "method": "native",
+      "tables_detected": 0,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 1.0,
+      "missing_native_tokens": {},
+      "markdown_characters": 3262
+    },
+    {
+      "pdf_page": 59,
+      "native_characters": 2934,
+      "method": "native",
+      "tables_detected": 0,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 1.0,
+      "missing_native_tokens": {},
+      "markdown_characters": 3034
+    },
+    {
+      "pdf_page": 60,
+      "native_characters": 2935,
+      "method": "native",
+      "tables_detected": 0,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 0.99774,
+      "missing_native_tokens": {
+        "45th": 1
+      },
+      "markdown_characters": 3023
+    },
+    {
+      "pdf_page": 61,
+      "native_characters": 2779,
+      "method": "native",
+      "tables_detected": 0,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 1.0,
+      "missing_native_tokens": {},
+      "markdown_characters": 2879
+    },
+    {
+      "pdf_page": 62,
+      "native_characters": 2988,
+      "method": "native",
+      "tables_detected": 0,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 1.0,
+      "missing_native_tokens": {},
+      "markdown_characters": 3054
+    },
+    {
+      "pdf_page": 63,
+      "native_characters": 695,
+      "method": "native",
+      "tables_detected": 0,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 1.0,
+      "missing_native_tokens": {},
+      "markdown_characters": 735
+    }
+  ],
+  "markdown_sha256": "96dd23d9ced294bdb14dac80edc995995f0152304736218bed66b5b55333fe72",
+  "summary": {
+    "pages_converted": 63,
+    "sparse_pages": [
+      1,
+      9,
+      19,
+      23,
+      29,
+      37,
+      43,
+      45
+    ],
+    "ocr_pages": [
+      1,
+      9,
+      19,
+      23,
+      29,
+      37,
+      43,
+      45
+    ],
+    "pages_with_tables_detected": [
+      4,
+      5,
+      13
+    ],
+    "pages_with_warnings": [
+      1,
+      9,
+      19,
+      23,
+      29,
+      37,
+      43,
+      45
+    ],
+    "pages_with_adjustments": []
+  }
+}
