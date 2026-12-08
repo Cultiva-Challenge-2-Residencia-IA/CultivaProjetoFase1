@@ -10,10 +10,11 @@ Registrado em 08/12/2026. Critérios definidos antes de medir em
 no `dev` (36%), com 4 de 73 sustentadas removidas (5,5%). A triagem pedia ≥ 50%. É o mesmo nível do
 `gemma4:e4b` da #86 (36% no `dev`) e mais que o NLI (14%).
 
-**A #135 continua aberta, esperando a #134 (prompt v6).** A decisão segue a regra registrada nos
-critérios: com a #134 na `develop`, uma amostra nova de 60 frases julgada às cegas. Se `parcial` passar
-de 10% (6 de 60), o exagero é relevante. Como as regras não passaram na triagem, o caminho que resta é
-um verificador maior (o Groq, se o ADR 0003 permitir mandar as frases para ele) ou hardware maior.
+**Amostra nova (08/12/2026, [`resultado_amostra_135_gemma4.md`](resultado_amostra_135_gemma4.md)):**
+gerada com a `develop` atual, sem esperar o prompt v6 (adendo dos critérios, troca de gatilho ainda não
+aprovada pelo mantenedor). 8 das 60 frases são parciais (13,3%), acima do limite de 10%: o exagero
+continua relevante. Como as regras não passaram na triagem, o que resta é um verificador maior: um
+modelo local maior num hardware que o comporte, ou o Groq, se um adendo ao ADR 0003 permitir.
 
 ## Por que as regras não bastam
 
