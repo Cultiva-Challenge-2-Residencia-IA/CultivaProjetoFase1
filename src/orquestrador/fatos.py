@@ -17,6 +17,9 @@ from src.orquestrador.roteamento import AREA_NUTRICAO, AREA_SAUDE_FISICA
 
 AREA_TRANSVERSAL = "transversal"
 CATEGORIA_CONDICAO_SAUDE = "condicao_saude"
+ORIGEM_CHAT = "chat"
+ORIGEM_PERFIL = "perfil"
+ORIGENS_FATO = {ORIGEM_CHAT, ORIGEM_PERFIL}
 
 # categoria -> (área do assunto, descrição para o LLM)
 CATEGORIAS: Dict[str, Tuple[str, str]] = {
@@ -46,6 +49,7 @@ class FatoDoUsuario:
     texto: str
     conversa_id: str
     valido_desde: str
+    origem: str = ORIGEM_CHAT
 
     @property
     def condicao_de_saude(self) -> bool:
@@ -53,7 +57,7 @@ class FatoDoUsuario:
 
     def como_dict(self) -> Dict[str, Any]:
         return {"id": self.id, "categoria": self.categoria, "area": self.area, "texto": self.texto,
-                "valido_desde": self.valido_desde}
+                "valido_desde": self.valido_desde, "origem": self.origem}
 
 
 SISTEMA_EXTRACAO = "\n".join([

@@ -18,8 +18,9 @@ from pathlib import Path
 import sqlite3
 from typing import List, Optional, Sequence, Tuple
 
-from src.orquestrador.fatos import (CATEGORIA_CONDICAO_SAUDE, CATEGORIAS_COM_VARIOS_VALORES, FatoDoUsuario,
-                                    area_do_fato)
+from src.orquestrador.fatos import (CATEGORIA_CONDICAO_SAUDE, CATEGORIAS_COM_VARIOS_VALORES,
+                                    MAX_CARACTERES_DO_FATO, ORIGEM_CHAT, ORIGEM_PERFIL, ORIGENS_FATO,
+                                    FatoDoUsuario, area_do_fato)
 
 _ESQUEMA = [
     """CREATE TABLE IF NOT EXISTS consentimentos (
@@ -36,7 +37,8 @@ _ESQUEMA = [
         area TEXT NOT NULL,
         texto TEXT NOT NULL,
         valido_desde TEXT NOT NULL,
-        valido_ate TEXT
+        valido_ate TEXT,
+        origem TEXT NOT NULL DEFAULT 'chat'
     )""",
     """CREATE TABLE IF NOT EXISTS entregas (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -56,6 +58,9 @@ class FatosSQLite:
         with self._conectar() as conexao:
             for comando in _ESQUEMA:
                 conexao.execute(comando)
+            colunas = {linha[1] for linha in conexao.execute("PRAGMA table_info(fatos)").fetchall()}
+            if "origem" not in colunas:
+                conexao.execute("ALTER TABLE fatos ADD COLUMN origem TEXT NOT NULL DEFAULT 'chat'")
 
     @contextmanager
     def _conectar(self):
@@ -82,13 +87,34 @@ class FatosSQLite:
 
     # Fatos ------------------------------------------------------------------------------------
 
-    def registrar(self, usuario_id: str, conversa_id: str, categoria: str, texto: str, agora: datetime) -> None:
+    def registrar(self, usuario_id: str, conversa_id: str, categoria: str, texto: str,
+                  agora: datetime, origem: str = ORIGEM_CHAT) -> None:
         """Grava o fato e encerra a validade do anterior da mesma categoria (nas categorias de vários
-        valores, só do fato igual). Apagar o fato que substituiu outro não reabre o anterior."""
+        valores, só do fato igual). Fato de `perfil` tem prioridade sobre fato de `chat` da mesma categoria."""
         area = area_do_fato(categoria)
         if area is None:
             raise ValueError(f"Categoria fora do esquema: {categoria!r}")
+        if origem not in ORIGENS_FATO:
+            raise ValueError(f"Origem de fato inválida: {origem!r}")
+        texto = " ".join(texto.split())[:MAX_CARACTERES_DO_FATO]
+        if not texto:
+            return
         with self._conectar() as conexao:
+            if origem == ORIGEM_CHAT:
+                if categoria in CATEGORIAS_COM_VARIOS_VALORES:
+                    existe_perfil = conexao.execute(
+                        "SELECT 1 FROM fatos WHERE usuario_id = ? AND categoria = ? AND origem = ? "
+                        "AND valido_ate IS NULL AND lower(texto) = lower(?)",
+                        (usuario_id, categoria, ORIGEM_PERFIL, texto)).fetchone()
+                    if existe_perfil:
+                        return
+                else:
+                    existe_perfil = conexao.execute(
+                        "SELECT 1 FROM fatos WHERE usuario_id = ? AND categoria = ? AND origem = ? "
+                        "AND valido_ate IS NULL",
+                        (usuario_id, categoria, ORIGEM_PERFIL)).fetchone()
+                    if existe_perfil:
+                        return
             if categoria in CATEGORIAS_COM_VARIOS_VALORES:
                 # Vários valores: só o mesmo fato repetido é renovado.
                 conexao.execute(
@@ -99,16 +125,43 @@ class FatosSQLite:
                     "UPDATE fatos SET valido_ate = ? WHERE usuario_id = ? AND categoria = ? AND valido_ate IS NULL",
                     (agora.isoformat(), usuario_id, categoria))
             conexao.execute(
-                "INSERT INTO fatos (usuario_id, conversa_id, categoria, area, texto, valido_desde) "
-                "VALUES (?, ?, ?, ?, ?, ?)",
-                (usuario_id, conversa_id, categoria, area, texto, agora.isoformat()))
+                "INSERT INTO fatos (usuario_id, conversa_id, categoria, area, texto, valido_desde, origem) "
+                "VALUES (?, ?, ?, ?, ?, ?, ?)",
+                (usuario_id, conversa_id, categoria, area, texto, agora.isoformat(), origem))
+
+    def definir_perfil(self, usuario_id: str, itens: Sequence[Tuple[str, str]],
+                       agora: datetime, incluir_saude: bool) -> None:
+        """Grava fatos do onboarding (`origem: perfil`), substituindo os anteriores das categorias enviadas."""
+        filtrados: List[Tuple[str, str, str]] = []
+        for categoria, bruto in itens:
+            area = area_do_fato(categoria)
+            if area is None:
+                raise ValueError(f"Categoria fora do esquema: {categoria!r}")
+            if categoria == CATEGORIA_CONDICAO_SAUDE and not incluir_saude:
+                continue
+            texto = " ".join(str(bruto).split())[:MAX_CARACTERES_DO_FATO]
+            if texto:
+                filtrados.append((categoria, area, texto))
+        if not filtrados:
+            return
+        categorias_enviadas = sorted({cat for cat, _, _ in filtrados})
+        with self._conectar() as conexao:
+            for categoria in categorias_enviadas:
+                conexao.execute(
+                    "UPDATE fatos SET valido_ate = ? WHERE usuario_id = ? AND categoria = ? AND valido_ate IS NULL",
+                    (agora.isoformat(), usuario_id, categoria))
+            conexao.executemany(
+                "INSERT INTO fatos (usuario_id, conversa_id, categoria, area, texto, valido_desde, origem) "
+                "VALUES (?, ?, ?, ?, ?, ?, ?)",
+                [(usuario_id, "perfil", cat, area, texto, agora.isoformat(), ORIGEM_PERFIL)
+                 for cat, area, texto in filtrados])
 
     def validos(self, usuario_id: str, agora: datetime, prazo_dias: int, incluir_saude: bool) -> List[FatoDoUsuario]:
         """Fatos em vigor e não expirados; sem o consentimento de saúde, a condição de saúde não entra."""
         limite = (agora - timedelta(days=prazo_dias)).isoformat()
         with self._conectar() as conexao:
             linhas = conexao.execute(
-                "SELECT id, categoria, area, texto, conversa_id, valido_desde FROM fatos "
+                "SELECT id, categoria, area, texto, conversa_id, valido_desde, origem FROM fatos "
                 "WHERE usuario_id = ? AND valido_ate IS NULL AND valido_desde >= ? ORDER BY id",
                 (usuario_id, limite)).fetchall()
         fatos = [FatoDoUsuario(*linha) for linha in linhas]

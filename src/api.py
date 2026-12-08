@@ -269,6 +269,42 @@ class ConsentimentoDaMemoria(BaseModel):
     saude: bool = False
 
 
+class PerfilDoOnboarding(BaseModel):
+    """Perfil do onboarding enviado pelo App (issue #179, adendo ao ADR 0005)."""
+
+    objetivo_alimentar: Optional[str] = Field(default=None, max_length=160)
+    padrao_alimentar: Optional[str] = Field(default=None, max_length=160)
+    jejum_horarios: Optional[str] = Field(default=None, max_length=160)
+    restricao_alergia: List[str] = Field(default_factory=list, max_length=20)
+    objetivo_treino: Optional[str] = Field(default=None, max_length=160)
+    frequencia_treino: Optional[str] = Field(default=None, max_length=160)
+    atividade_praticada: List[str] = Field(default_factory=list, max_length=20)
+    limitacao_fisica: List[str] = Field(default_factory=list, max_length=20)
+    condicao_saude: List[str] = Field(default_factory=list, max_length=20)
+
+    def como_pares(self) -> List[tuple]:
+        pares: List[tuple] = []
+        for campo in ("objetivo_alimentar", "padrao_alimentar", "jejum_horarios",
+                      "objetivo_treino", "frequencia_treino"):
+            valor = getattr(self, campo)
+            if valor and valor.strip():
+                pares.append((campo, valor.strip()))
+        for campo in ("restricao_alergia", "atividade_praticada", "limitacao_fisica", "condicao_saude"):
+            for item in getattr(self, campo):
+                if item and item.strip():
+                    pares.append((campo, item.strip()))
+        return pares
+
+
+@app.put("/chat/usuarios/{usuario_id}/perfil", dependencies=[Depends(limite_por_usuario)])
+def definir_perfil(usuario_id: str, pedido: PerfilDoOnboarding,
+                   autenticado: Optional[str] = Depends(usuario_autenticado)) -> dict:
+    """Grava Fatos do Usuário vindos do onboarding (`origem: perfil`, issue #179)."""
+    usuario_id = _usuario_do_pedido(autenticado, usuario_id)
+    fatos = get_servico_de_chat().definir_perfil(usuario_id, pedido.como_pares())
+    return {"fatos": [f.como_dict() for f in fatos if f.origem == "perfil"]}
+
+
 @app.put("/chat/usuarios/{usuario_id}/memoria")
 def definir_memoria(usuario_id: str, pedido: ConsentimentoDaMemoria,
                     autenticado: Optional[str] = Depends(usuario_autenticado)) -> dict:

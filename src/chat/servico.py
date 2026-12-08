@@ -459,6 +459,14 @@ class ServicoDeChat:
         # Transparência (LGPD, art. 9º): a pessoa vê tudo o que está guardado, mesmo sem consentimento.
         return self.fatos.validos(usuario_id, self.relogio(), self.prazo_fatos_dias, incluir_saude=True)
 
+    def definir_perfil(self, usuario_id: str, itens: Sequence[tuple]) -> List[FatoDoUsuario]:
+        """Grava fatos do onboarding (`origem: perfil`); condição de saúde só com consentimento de saúde."""
+        if self.fatos is None:
+            return []
+        _, saude = self.consentimento(usuario_id)
+        self.fatos.definir_perfil(usuario_id, itens, self.relogio(), incluir_saude=saude)
+        return self.listar_fatos(usuario_id)
+
     def _candidatos(self, usuario_id: str) -> List[FatoDoUsuario]:
         """Fatos que podem ser entregues agora: só com consentimento, e saúde só com o aceite dela."""
         memoria, saude = self.consentimento(usuario_id)
