@@ -255,9 +255,11 @@ class LocalLLMClient:
         # Fatos do Usuário (issue #112): só personalizam, nunca são fonte. Sem fatos, o prompt fica
         # igual ao de antes (mesma versão de prompt e mesmo benchmark).
         contexto_da_pessoa = (
-            "FATOS DO USUÁRIO (o que a própria pessoa contou; contexto da pessoa, nunca fonte):\n"
+            "FATOS E REGISTROS DO USUÁRIO (o que a própria pessoa contou ou registrou no App; "
+            "contexto pessoal, nunca fonte científica — distinga sempre o que é registro do Usuário de "
+            "estimativas):\n"
             f"{mascarar_dados_pessoais(fatos)}\n"
-            "Use um fato só para relacionar a evidência à situação da pessoa, na mesma frase de um trecho: "
+            "Use um fato ou registro só para relacionar a evidência à situação da pessoa, na mesma frase de um trecho: "
             "em \"trechos\", ponha \"CONTEXTO\" junto com o número do trecho, e a \"citacao\" sempre do trecho. "
             "Não use fato sem relação com a pergunta. Não prescreva quantidade, dose, meta ou plano a partir dos "
             "fatos. Condição de saúde serve só para escolher a evidência e para recomendar procurar um profissional.\n\n"

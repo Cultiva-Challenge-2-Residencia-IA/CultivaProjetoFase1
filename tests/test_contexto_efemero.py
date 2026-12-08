@@ -93,3 +93,56 @@ def test_projetor_isola_contexto_por_area_e_nao_persiste(tmp_path, caplog):
             linhas = con.execute(f"SELECT * FROM {tabela}").fetchall()
             texto_tabela = repr(linhas)
             assert "segredo-" not in texto_tabela
+
+
+def test_formatar_contexto_e_citacao_com_contexto():
+    from src.orquestrador.contexto_app import formatar_contexto_para_prompt
+    from src.rag.verificador.citacoes import verificar_citacoes
+
+    texto = formatar_contexto_para_prompt({"checkin": {"agua": "2 L"}, "nutricao": {"registros": ["aveia"]}})
+    assert "[Registro do Usuário no App] checkin.agua: 2 L" in texto
+    assert "[Registro do Usuário no App] nutricao.registros: aveia" in texto
+
+    # [CONTEXTO] junto de [T1] é válido quando tem_contexto=True; sozinho, reprova (RN04).
+    ok = verificar_citacoes(
+        {"evidence_summary": "A aveia fornece fibras solúveis [T1][CONTEXTO].",
+         "physiological_mechanism": "", "protocol_findings": ""},
+        n_trechos=1, tem_contexto=True,
+    )
+    assert ok.valida
+
+    so_contexto = verificar_citacoes(
+        {"evidence_summary": "Você registrou aveia hoje [CONTEXTO].",
+         "physiological_mechanism": "", "protocol_findings": ""},
+        n_trechos=1, tem_contexto=True,
+    )
+    assert not so_contexto.valida
+    assert so_contexto.frases_so_contexto
+
+
+def test_redigir_com_tom_muda_texto_e_preserva_citacoes():
+    import json
+    from src.orquestrador.redator import redigir
+
+    chamadas = []
+
+    def llm_falso(sistema, usuario_json):
+        dados = json.loads(usuario_json)
+        chamadas.append(dados)
+        tom = dados.get("tom", "")
+        if "direto" in tom:
+            return {"frases": [{"frase": "Fibras ajudam na saciedade.", "origem": [1]}]}
+        if "acolhedor" in tom:
+            return {"frases": [{"frase": "Que bom cuidar disso: fibras ajudam na saciedade.", "origem": [1]}]}
+        return {"frases": [{"frase": "As fibras contribuem para a saciedade.", "origem": [1]}]}
+
+    base = "As fibras auxiliam na saciedade [T1][CONTEXTO]."
+    sem_tom = redigir("Fibras ajudam?", base, llm_falso)
+    direto = redigir("Fibras ajudam?", base, llm_falso, tom="direto")
+    acolhedor = redigir("Fibras ajudam?", base, llm_falso, tom="acolhedor")
+
+    assert "tom" not in chamadas[0]
+    assert direto != acolhedor
+    assert "[T1][CONTEXTO]" in direto
+    assert "[T1][CONTEXTO]" in acolhedor
+    assert "[T1][CONTEXTO]" in sem_tom

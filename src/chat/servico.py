@@ -831,6 +831,7 @@ class ServicoDeChat:
         self._registrar_lacunas(chat, usuario_id, conversa_id, subperguntas, respostas)
 
         motivo, detalhes = None, []
+        tom = contexto.tom if contexto is not None else None
         if len(respostas) > 1:
             inicio = time.perf_counter()
             sinc = sincronizar(
@@ -843,7 +844,8 @@ class ServicoDeChat:
             redacao, antes = None, None
             # Com nota legal no texto sincronizado, a redação não entra (a nota não pode ser reescrita).
             if self._pode_redigir(respostas) and not any(r.guardrail_triggered for r in respostas.values()):
-                redigido = redigir(reescrita.pergunta_completa or mensagem, texto, self.llm, fatos=fatos_usados)
+                redigido = redigir(reescrita.pergunta_completa or mensagem, texto, self.llm,
+                                   fatos=fatos_usados, tom=tom)
                 redacao = "aceita" if redigido else "recusada"
                 for area in areas:  # guardrail de saída de cada área, como na resposta de uma área
                     guardrail = getattr(self.agentes[area], "guardrail", None)
@@ -863,7 +865,8 @@ class ServicoDeChat:
             redacao, antes = None, None
             if self._pode_redigir(respostas) and corpo.strip():
                 # Redação final (issue #104): só o corpo; a nota legal segue fixa, por código.
-                redigido = redigir(reescrita.pergunta_completa or mensagem, corpo, self.llm, fatos=fatos_usados)
+                redigido = redigir(reescrita.pergunta_completa or mensagem, corpo, self.llm,
+                                   fatos=fatos_usados, tom=tom)
                 redacao = "aceita" if redigido else "recusada"
                 if redigido:
                     guardrail = getattr(self.agentes[areas[0]], "guardrail", None)

@@ -4,7 +4,7 @@ O Contexto do App é efêmero: entra no pedido do /chat, passa pelo Projetor de 
 área (RF-IA09) e não é gravado no SQLite, nos logs nem no Langfuse (RNF05).
 """
 
-from typing import Any, Dict, List, Literal, Optional, Tuple
+from typing import Any, Dict, List, Literal, Mapping, Optional, Tuple
 
 from pydantic import BaseModel, Field, field_validator
 
@@ -132,3 +132,26 @@ def projetar_para_area(contexto: Optional[ContextoDoApp], area: str) -> Tuple[Di
                 campos_entregues.append(f"{nome_bloco}.{campo}")
 
     return projetado, campos_entregues
+
+
+def formatar_contexto_para_prompt(contexto_area: Optional[Mapping[str, Any]]) -> str:
+    """Formata o contexto projetado da área para o prompt do agente, marcando como registro do Usuário."""
+    if not contexto_area:
+        return ""
+    linhas: List[str] = []
+    for secao, conteudo in contexto_area.items():
+        if not isinstance(conteudo, Mapping):
+            continue
+        for chave, valor in conteudo.items():
+            if isinstance(valor, list):
+                itens = []
+                for item in valor:
+                    if isinstance(item, Mapping):
+                        itens.append(str(item.get("nome") or item.get("id") or item))
+                    else:
+                        itens.append(str(item))
+                if itens:
+                    linhas.append(f"- [Registro do Usuário no App] {secao}.{chave}: {', '.join(itens)}")
+            elif valor is not None and str(valor).strip():
+                linhas.append(f"- [Registro do Usuário no App] {secao}.{chave}: {valor}")
+    return "\n".join(linhas)
