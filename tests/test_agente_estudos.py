@@ -125,7 +125,7 @@ def test_schema_e_manifesto_suportam_area_estudos(tmp_path):
     assert carregar_chunks_do_corpus(incluir_pendentes=False, rag_dir=tmp_path, permitir_vazio=True) == []
     assert len(carregar_chunks_do_corpus(incluir_pendentes=True, rag_dir=tmp_path, permitir_vazio=True)) == 1
 
-    # Quatro referências candidatas do plano no manifesto (convertidas, pendentes de aprovação)
+    # Quatro referências do plano no manifesto (convertidas e aprovadas)
     manifest = yaml.safe_load((RAIZ / "corpus/manifest.yaml").read_text(encoding="utf-8"))
     estudos_ids = {s["id"]: s for s in manifest["sources"] if s.get("area") == "estudos"}
     esperados = {
@@ -138,7 +138,7 @@ def test_schema_e_manifesto_suportam_area_estudos(tmp_path):
     for fid in esperados:
         assert estudos_ids[fid].get("kind", "pdf") == "pdf"
         assert estudos_ids[fid]["acquisition_status"] == "original_obtido"
-        assert estudos_ids[fid]["approval_status"] == "pendente"
+        assert estudos_ids[fid]["approval_status"] == "aprovado"
 
 
 def test_consultor_estudos_responde_com_fonte_sintetica_e_abstem_sem_base():

@@ -69,6 +69,8 @@ Antes do piloto, confirmar seleção e aprovação das fontes, ambiente do Pytho
 
 As quatro referências aguardam revisão para ingresso no corpus. Na curadoria, conferir edição, licença, população, contexto e qualidade da evidência. Verificar a sobreposição de estudos primários entre as revisões antes de tratar resultados convergentes como evidências independentes. Esta seleção cobre técnicas de aprendizagem e não estabelece evidência para personalização por cansaço, alimentação ou treino.
 
+> **Atualização de 08/12/2026 (issue #58):** os 4 PDFs foram obtidos, convertidos para Markdown (`corpus/estudos/markdown/`) e segmentados em 673 Trechos (`corpus/estudos/rag/`), com `verify_corpus.py` verde (`approval_status: pendente` aguardando revisão humana). Foi criado o golden set `eval/golden/estudos/{dev,test}.json` (80 casos no molde de Saúde Física, em `rascunho`) e `src/evaluation/golden_estudos/`. Na primeira medição determinística (`--sem-llm --incluir-pendentes` no `dev`): `acerto_fonte` 0,7222, `mrr_fonte` 0,3565, `roteamento_ok` 1,0000, `portao_risco_ok` 1,0000 e `comportamento_ok` 0,8250 (revelando que `consult()` não dispara `RESTRICTED_ACADEMIC_INTEGRITY`, hoje tratado em `responder()`).
+
 ## Referências do produto consultadas
 
 - [Requisitos de IA](../../Documentacao-Cultiva/docs/requisitos/ia.md), [funcionais](../../Documentacao-Cultiva/docs/requisitos/funcionais.md), [não funcionais](../../Documentacao-Cultiva/docs/requisitos/nao-funcionais.md) e [regras de negócio](../../Documentacao-Cultiva/docs/regras-de-negocio.md).

@@ -1,6 +1,6 @@
 # CULTIVA: sistema multiagentes
 
-Vocabulário das peças que conversam com o usuário e respondem a partir das fontes aprovadas, nas áreas de Nutrição e Saúde Física.
+Vocabulário das peças que conversam com o usuário e respondem partir das fontes aprovadas, nas áreas de Nutrição, Saúde Física e Estudos.
 
 ## Conversas
 
@@ -9,7 +9,7 @@ Conversa que passa pelo Orquestrador e pode envolver mais de uma área.
 _Evitar_: chat principal, orquestrador (como nome da conversa)
 
 **Chat de área**:
-Conversa presa a um único Agente de área, como o chat de Nutrição ou o de Saúde Física.
+Conversa presa a um único Agente de área, como o chat de Nutrição, o de Saúde Física ou o de Estudos.
 _Evitar_: chat específico, chat do agente
 
 **Conversa**:
@@ -31,8 +31,12 @@ Peça que recebe toda mensagem do Chat geral, aplica os portões e decide para q
 _Evitar_: roteador (como nome da peça), chat geral
 
 **Agente de área**:
-Agente que responde só na sua área (Nutrição ou Saúde Física), a partir das fontes aprovadas dela, e redireciona perguntas de outra área. Pode receber Fatos do Usuário, pelo Projetor de contexto, para relacionar a resposta à vida da pessoa.
+Agente que responde só na sua área (Nutrição, Saúde Física ou Estudos), a partir das fontes aprovadas dela, e redireciona perguntas de outra área. Pode receber Fatos do Usuário, pelo Projetor de contexto, para relacionar a resposta à vida da pessoa.
 _Evitar_: especialista, consultor
+
+**Estudos**:
+Terceira área do CULTIVA (RF-IA06), voltada a estratégias de aprendizagem baseadas em evidências e organização de sessões e revisões. Não faz tutoria de conteúdo disciplinar nem resolve provas, trabalhos ou TCCs (integridade acadêmica), encaminhando esses pedidos a professor, monitoria ou tutoria.
+_Evitar_: tutoria escolar, gerador de tarefas
 
 **Sincronizador**:
 Peça que cruza as respostas de mais de um Agente de área numa resposta única, sem acrescentar fato que os agentes não trouxeram.

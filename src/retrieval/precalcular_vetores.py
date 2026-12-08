@@ -12,6 +12,7 @@ import time
 
 from src.config import (
     CORPUS_RAG_DIR,
+    CORPUS_RAG_DIR_ESTUDOS,
     CORPUS_RAG_DIR_SAUDE_FISICA,
     EMBEDDING_CACHE_PATH,
     EMBEDDING_MODEL_NAME,
@@ -24,11 +25,12 @@ from src.retrieval.vector_store import CacheDeVetores, DenseMultilingualEmbedder
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--todas", action="store_true",
-                        help="Inclui as fontes pendentes e as de Saúde Física, além das aprovadas de Nutrição")
+                        help="Inclui as fontes pendentes, Saúde Física e Estudos, além das aprovadas de Nutrição")
     args = parser.parse_args()
     if EMBEDDING_CACHE_PATH is None:
         parser.error("EMBEDDING_CACHE_PATH está vazio: não há cache para pré-calcular.")
     chunks = carregar_chunks_do_corpus(incluir_pendentes=args.todas, rag_dir=CORPUS_RAG_DIR)
+    chunks += carregar_chunks_do_corpus(incluir_pendentes=args.todas, rag_dir=CORPUS_RAG_DIR_ESTUDOS, permitir_vazio=True)
     if args.todas:
         chunks += carregar_chunks_do_corpus(incluir_pendentes=True, rag_dir=CORPUS_RAG_DIR_SAUDE_FISICA)
     embedder = DenseMultilingualEmbedder(model_name=EMBEDDING_MODEL_NAME, normalizar_texto=EMBEDDING_NORMALIZAR_TEXTO)

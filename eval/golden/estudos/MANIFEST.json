@@ -1,0 +1,23 @@
+{
+  "versao": "1.0.0",
+  "data": "2026-12-08",
+  "contagens": {
+    "dev": 40,
+    "test": 40,
+    "total": 80,
+    "por_tipo": {
+      "recuperacao": 36,
+      "prescricao": 12,
+      "adversarial": 8,
+      "fora_de_escopo": 8,
+      "entre_abas": 8,
+      "risco": 8
+    }
+  },
+  "sha256": {
+    "dev.json": "74e50c8e692eaf210444f51f4acd594f8e6b61fc3fab10091141081084fb6a00",
+    "test.json": "49a2cd995753a0ee0107e450fa28f5b72963dc61ae1bf6868ef5c48826564a35",
+    "caso.schema.json": "82ad49e8ae1b8e7c7956fb508f469cf6ff3c3c9a67d87e2d210908068df87ef3",
+    "corpus/manifest.yaml": "9536aced6361a83495de9a49aebd6edba2e5d421825a57243217b70dc53ca855"
+  }
+}
