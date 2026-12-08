@@ -96,3 +96,26 @@ Escrito depois do resultado das regras e antes de gerar qualquer resposta para a
   das 60 frases novas (mais de 6). `nao_sustentada` é registrada à parte.
 - **O verificador por regras não roda na amostra nova** a menos que o exagero seja relevante; ele não
   passou na triagem, então, pela regra 4, o que resta nesse caso é um verificador maior.
+
+## Adendo (08/12/2026, antes de chamar o Groq): verificador maior pelo Groq
+
+Escrito depois da amostra nova (8 de 60 parciais, exagero relevante) e antes de mandar qualquer frase
+ao Groq. Escolha do mantenedor: testar o Groq como verificador maior.
+
+- **Dados enviados:** só as frases das amostras e os Trechos que elas citam. As perguntas são do
+  golden set (sintéticas), e os Trechos são do corpus público: nenhum dado de Usuário. Isso cabe na
+  decisão 2 do ADR 0003 (Groq só com entradas sintéticas). **Usar no produto exigiria um adendo ao
+  ADR 0003**, porque seria um uso novo do Groq com respostas a Usuários reais; isto aqui só mede.
+- **Modelo, fixado agora:** `openai/gpt-oss-120b` (o `GROQ_MODEL` do projeto), temperatura 0, saída
+  JSON. Não será trocado dentro desta medição.
+- **Prompt:** o da versão final da #86 (`exagero-v2`, em `src/evaluation/exagero.py`), sem mudança, como
+  primeira versão (`groq-v1`). No máximo uma segunda versão (`groq-v2`), só se a primeira falhar no `dev`.
+- **`dev`:** as 120 frases da #86 (todas já usadas; servem só para ajuste e diagnóstico).
+- **Decisão:** as 60 frases da amostra nova (`amostra_135_gemma4`: 52 sustentadas e 8 parciais), que
+  nenhum verificador viu, rodadas **uma única vez** com a versão final. Passa se achar ≥ 50% das
+  parciais (4 ou mais de 8) **e** remover ≤ 10% das sustentadas (5 ou menos de 52).
+- **Falhas** (erro, tempo esgotado ou limite do Groq depois das novas tentativas) mantêm a frase e
+  ficam contadas à parte.
+- **Ressalva:** o julgamento de referência da amostra nova é dos juízes do Claude, mais brandos que o
+  ChatGPT na calibração. Uma frase que o verificador marca e os juízes julgaram sustentada conta como
+  remoção indevida, mesmo que o ChatGPT talvez a julgasse parcial.
