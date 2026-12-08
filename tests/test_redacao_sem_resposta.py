@@ -1,7 +1,7 @@
 """Redação quando as frases não respondem à pergunta (issue #203): o caso do salmão do teste manual de
 08/12/2026, em que a resposta falou de ômega-3 na gestação e não disse nada sobre quantidade."""
 
-from src.orquestrador.redator import AVISO_SEM_RESPOSTA_DIRETA, SISTEMA_REDACAO, redigir
+from src.orquestrador.redator import AVISO_SEM_RESPOSTA_DIRETA, SISTEMA_REDACAO, SISTEMA_REDACAO_SEM_AVISO, redigir
 from src.orquestrador.roteamento import AREA_NUTRICAO, AREA_SAUDE_FISICA
 from tests.test_redacao import AgenteFalso, LLMFalso, _servico
 
@@ -53,3 +53,12 @@ def test_no_chat_a_resposta_sem_resposta_direta_indica_o_profissional_da_area(tm
 def test_prompt_nao_manda_mais_falar_do_tema_quando_nao_responde():
     assert "o que se sabe sobre o tema" not in SISTEMA_REDACAO
     assert "responde_a_pergunta" in SISTEMA_REDACAO
+
+
+def test_com_a_flag_desligada_volta_o_prompt_e_o_comportamento_de_antes():
+    # CULTIVA_REDACAO_AVISO_SEM_RESPOSTA=false: o prompt anterior à #203 e o campo ignorado.
+    assert "o que se sabe sobre o tema" in SISTEMA_REDACAO_SEM_AVISO
+    assert "responde_a_pergunta" not in SISTEMA_REDACAO_SEM_AVISO
+    texto = redigir("Posso comer 5kg de salmão?", TEXTO, _llm(_sem_resposta(
+        ("O salmão é fonte de ômega-3.", [1]))), com_aviso=False)
+    assert texto == "O salmão é fonte de ômega-3 [T1]."

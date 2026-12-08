@@ -18,6 +18,7 @@ import json
 import re
 from typing import Any, Dict, List, Optional, Sequence
 
+from src.config import REDACAO_AVISO_SEM_RESPOSTA
 from src.multimodal.pdf import numeros_preservados
 from src.retrieval.hybrid_retriever import normalize_text
 from src.rag.verificador.citacoes import MARCADOR, dividir_frases
@@ -33,6 +34,12 @@ _DADO_PESSOAL = re.compile(
     r"\b(pes[ao]s?|peso|idade|quantos anos|altura|imc|exames?|medicament\w*|remedios?|"
     r"nivel de atividade|quanto voce (treina|come|bebe)|quantas vezes voce|sua rotina|"
     r"objetivo (principal|de peso)|diagnostic\w*)\b")
+
+_GUIA_COM_AVISO = '- Antes de escrever, decida se as frases respondem ao que a pessoa perguntou e informe em\n  "responde_a_pergunta" (true ou false). Falar do mesmo alimento, exercício ou tema não basta: se a pessoa\n  pergunta quantidade, frequência, se pode ou se é melhor, e as frases não tratam disso, é false. Frases\n  sobre outro público (gestantes, idosos, crianças, atletas) que a pessoa não citou também não respondem.\n- Com false, escreva no máximo 2 frases com o que as frases trazem de mais próximo, sem dizer nem sugerir\n  que isso responde à pergunta. O aviso de que não há resposta direta é acrescentado pelo sistema: não o\n  escreva.\n- Nunca fale do material que você recebeu: nada de "as frases", "os trechos", "as fontes fornecidas",\n  "as informações apresentadas".'
+_GUIA_SEM_AVISO = '- Se as frases não respondem exatamente a pergunta, diga com honestidade o que se sabe sobre o tema, falando\n  com a pessoa. Nunca fale do material que você recebeu: nada de "as frases", "os trechos", "as fontes\n  fornecidas", "as informações apresentadas".'
+_EXEMPLO_SEM_RESPOSTA = 'Exemplo sem resposta direta\nPergunta: "Posso comer 1 kg de castanha por dia?"\nFrases: 1. "As castanhas são fontes de gorduras boas e de fibras."\nResposta: {"responde_a_pergunta": false, "frases": [\n  {"frase": "O que se sabe é que as castanhas são fontes de gorduras boas e de fibras.", "origem": [1]}]}\n\n'
+_JSON_COM_AVISO = '{"responde_a_pergunta": true, "frases": [{"frase": "...", "origem": [1, 2], "contexto": []}]}'
+_JSON_SEM_AVISO = '{"frases": [{"frase": "...", "origem": [1, 2], "contexto": []}]}'
 
 SISTEMA_REDACAO = """Você é o redator do CULTIVA, um aplicativo educativo de nutrição e atividade física.
 Recebe a pergunta da pessoa e frases numeradas, já conferidas com as fontes. Reescreva a resposta para a pessoa
@@ -75,6 +82,10 @@ Resposta: {"responde_a_pergunta": false, "frases": [
   {"frase": "O que se sabe é que as castanhas são fontes de gorduras boas e de fibras.", "origem": [1]}]}
 
 Responda só com JSON: {"responde_a_pergunta": true, "frases": [{"frase": "...", "origem": [1, 2], "contexto": []}]}"""
+
+# Sem o aviso (CULTIVA_REDACAO_AVISO_SEM_RESPOSTA=false): o prompt de antes da #203, sem o campo.
+SISTEMA_REDACAO_SEM_AVISO = (SISTEMA_REDACAO.replace(_GUIA_COM_AVISO, _GUIA_SEM_AVISO)
+                             .replace(_EXEMPLO_SEM_RESPOSTA, "").replace(_JSON_COM_AVISO, _JSON_SEM_AVISO))
 
 
 # Redação que fala do material recebido, e não com a pessoa (issue #128): "As frases fornecidas falam
@@ -119,14 +130,18 @@ INSTRUCOES_DE_TOM: Dict[str, str] = {
 
 
 def redigir(pergunta: str, texto: str, llm, fatos: Sequence[Any] = (),
-            tom: Optional[str] = None) -> Optional[str]:
+            tom: Optional[str] = None, com_aviso: Optional[bool] = None) -> Optional[str]:
     """Texto reescrito, com os marcadores herdados das frases de origem, ou None quando a redação
     falha ou reprova na checagem (aí fica o texto de antes).
 
     `fatos`: Fatos do Usuário entregues aos agentes (#112). A frase que usa um deles leva [CONTEXTO]
     além dos marcadores da origem; números do fato usado também valem na frase. Com condição de
     saúde usada, a frase não pode ter número. Com condição de saúde entregue, o encaminhamento a
-    profissional entra no fim, por código."""
+    profissional entra no fim, por código.
+
+    `com_aviso` (padrão: `CULTIVA_REDACAO_AVISO_SEM_RESPOSTA`, issue #203): o redator diz se as frases
+    respondem à pergunta; se não, a resposta começa por `AVISO_SEM_RESPOSTA_DIRETA`."""
+    com_aviso = REDACAO_AVISO_SEM_RESPOSTA if com_aviso is None else com_aviso
     origem = [f for f in dividir_frases(texto) if _sem_marcadores(f)]
     if not origem or llm is None:
         return None
@@ -138,7 +153,8 @@ def redigir(pergunta: str, texto: str, llm, fatos: Sequence[Any] = (),
     if tom in INSTRUCOES_DE_TOM:
         entrada["tom"] = INSTRUCOES_DE_TOM[tom]
     try:
-        bruto = llm(SISTEMA_REDACAO, json.dumps(entrada, ensure_ascii=False))
+        sistema = SISTEMA_REDACAO if com_aviso else SISTEMA_REDACAO_SEM_AVISO
+        bruto = llm(sistema, json.dumps(entrada, ensure_ascii=False))
     except Exception:
         return None
     itens = bruto.get("frases") if isinstance(bruto, dict) else None
@@ -146,7 +162,7 @@ def redigir(pergunta: str, texto: str, llm, fatos: Sequence[Any] = (),
         return None
     # Sem o campo, vale como resposta direta (o comportamento anterior à #203); valor que não é booleano
     # reprova a redação, e fica o texto checado de antes.
-    responde = bruto.get("responde_a_pergunta", True)
+    responde = bruto.get("responde_a_pergunta", True) if com_aviso else True
     if not isinstance(responde, bool):
         return None
     if not responde:

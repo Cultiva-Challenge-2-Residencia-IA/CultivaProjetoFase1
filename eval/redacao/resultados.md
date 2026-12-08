@@ -59,3 +59,14 @@ Critérios na nota de 08/12/2026 em [`criterios.md`](criterios.md), commitados a
 **Para uma próxima tentativa:** decidir "responde ou não" antes da síntese, e não no redator, junto com o avaliador de evidência (#130) ou o prompt v6 (#134). Com casos novos.
 
 **Arquivos:** `eval/regua/respostas|julgamento|resumo_{dev,test}_redacao203_*_e1*.json` e lotes `69e8856f`, `d6b099c8` e `b78816fd` em `eval/regua/juiz/`.
+
+### Decisão do mantenedor (MatheusSales2773, 08/12/2026): aviso ligado, atrás de flag
+
+O aviso entra, atrás de `CULTIVA_REDACAO_AVISO_SEM_RESPOSTA` (ligada por padrão; `false` volta o prompt anterior), apesar da regra 4.
+
+**Motivos registrados:**
+- As quedas do `test` vieram de casos **sem** o aviso: `responde` em Q42 e Q07, e `tom` em Q50, Q15 e Q17. Nos 6 casos com o aviso, `responde` subiu em Q36, e `fiel` subiu em Q12 e caiu em Q13. A diferença de 1 ou 2 casos, numa execução só, está no tamanho do ruído do juiz (cerca de 2 em 120 na #129).
+- Dizer que não há resposta direta, sem inventar, é preferível a responder sobre um tema vizinho como se fosse a resposta (RF-IA01).
+- O prompt v6 (#134) será medido com o aviso ligado.
+
+**Correção do registro:** o commit do resultado (`f9ef067`) trouxe de volta, por engano, o código revertido em `f00cbc1` (um `git stash` durante o cherry-pick). Ou seja, a branch publicada já tinha o código, apesar da descrição. A decisão acima torna isso intencional, agora com a flag.
