@@ -266,8 +266,23 @@ def observacao(nome: str, tipo: str = "span", trace_id: Optional[str] = None, **
         kwargs.pop("output", None)
     if trace_id:
         kwargs["trace_context"] = {"trace_id": trace_id}
+    esperada: Optional[BaseException] = None
     with _cliente.start_as_current_observation(name=nome, as_type=tipo, **kwargs) as obs:
-        yield _ObservacaoSemTexto(obs) if sem_texto else obs
+        alvo = _ObservacaoSemTexto(obs) if sem_texto else obs
+        try:
+            yield alvo
+        except Exception as exc:
+            nivel = getattr(exc, "nivel_no_trace", None)
+            if not nivel:
+                raise
+            # Exceção esperada (ex.: `IaIndisponivel`, o 503 do chat): fecha o span com o nível dela e não com
+            # ERROR. O erro é capturado dentro do bloco do SDK, que o marcaria como ERROR ao vê-lo passar, e
+            # relevantado depois dele, para seguir até a API (issue #207).
+            alvo.update(level=nivel, status_message=type(exc).__name__,
+                        metadata={getattr(exc, "marca_no_trace", type(exc).__name__): True})
+            esperada = exc
+    if esperada is not None:
+        raise esperada
 
 
 def id_do_trace(response_id: str) -> Optional[str]:

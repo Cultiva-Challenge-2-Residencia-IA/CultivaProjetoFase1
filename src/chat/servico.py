@@ -39,6 +39,7 @@ from src.config import (AGENTES_EM_PARALELO, FATOS_PRAZO_DIAS, HYDE_NA_BUSCA, HY
                         INTENCAO_LLM, JANELA_HISTORICO, MEMORIA_PADRAO, ORCAMENTO_HISTORICO_TOKENS, REDACAO_LLM, REGISTRO_LACUNAS,
                         SUBPERGUNTA_NA_BUSCA_ESTUDOS, SUBPERGUNTA_NA_BUSCA_NUTRICAO,
                         SUBPERGUNTA_NA_BUSCA_SAUDE_FISICA, TOP_K_FINAL)
+from src.agent.estado_ollama import estado_por_mensagem
 from src.guardrails.injection import MENSAGEM_INJECAO, has_prompt_injection
 from src.guardrails.pii import mascarar_dados_pessoais
 from src.guardrails.portoes import avaliar_portoes_de_saude
@@ -641,7 +642,9 @@ class ServicoDeChat:
                   LIMITE_EXTERNO.set({"atingido": False}),
                   definir_texto_permitido(texto_do_chat_permitido(compartilhar_texto)))
         try:
-            return self._enviar(chat, usuario_id, conversa_id, mensagem, top_k, contexto=contexto)
+            # Estado do Ollama por mensagem (issue #207): só no produto, que exige o LLM.
+            with estado_por_mensagem(self.exigir_llm):
+                return self._enviar(chat, usuario_id, conversa_id, mensagem, top_k, contexto=contexto)
         finally:
             restaurar_texto_permitido(marcas[3])
             LIMITE_EXTERNO.reset(marcas[2])
@@ -662,12 +665,18 @@ class ServicoDeChat:
         with atributos_do_trace(trace_name=f"chat_{chat}", tags=["chat", chat], session_id=sessao,
                                 user_id=_id_anonimo(usuario_id)), ocultar_contexto_app(contexto):
             inicio = time.perf_counter()
-            fixa = self._portoes(chat, usuario_id, conversa_id, mensagem)
-            portoes = time.perf_counter() - inicio
-            if fixa is not None:
-                fixa.tempos = {"portoes": round(portoes, 3), "total": round(portoes, 3)}
-                return fixa
-            with observacao("chat", input={"chat": chat, "mensagem": mensagem}) as raiz:
+            # O span raiz abre antes dos portões, para a duração do trace incluir a camada LLM do risco
+            # (issue #207). A mensagem só entra no `input` depois que eles liberam: a de risco, a de alerta e
+            # a de prompt injection nunca vão ao Langfuse em texto.
+            with observacao("chat", input={"chat": chat}) as raiz:
+                with observacao("portoes", tipo="guardrail"):
+                    fixa = self._portoes(chat, usuario_id, conversa_id, mensagem)
+                portoes = time.perf_counter() - inicio
+                if fixa is not None:
+                    fixa.tempos = {"portoes": round(portoes, 3), "total": round(portoes, 3)}
+                    raiz.update(output={"tipo": fixa.tipo, "areas": fixa.areas}, metadata={"tempos": fixa.tempos})
+                    return fixa
+                raiz.update(input={"chat": chat, "mensagem": mensagem})
                 tempos: Dict[str, float] = {"portoes": portoes}
                 resposta = self._responder(chat, usuario_id, conversa_id, mensagem, top_k, tempos,
                                            contexto=contexto)

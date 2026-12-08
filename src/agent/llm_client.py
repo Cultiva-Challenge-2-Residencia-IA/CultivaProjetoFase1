@@ -12,6 +12,7 @@ from src.agent.contexto_externo import (  # noqa: F401
     limite_externo_atingido,
     marcar_limite_externo,
 )
+from src.agent.estado_ollama import marcar_fora, ollama_fora, tem_estado
 from src.agent.ollama_stream import chamar_ollama
 from src.config import (
     ALLOW_EXTERNAL_LLM,
@@ -99,6 +100,10 @@ SYSTEM_PROMPT_SEM_CONTEXTO = _PAPEL_SEM_CONTEXTO + _REGRAS + _FORMATO_SEM_CONTEX
 class IaIndisponivel(Exception):
     """Nenhum LLM respondeu. `externo_disponivel`: o Groq está configurado e ainda não foi consentido,
     então o app pode pedir o consentimento e repetir o pedido."""
+
+    # Esperada: o 503 do chat, com o app pedindo o consentimento ao Groq. O trace a guarda como WARNING (issue #207).
+    nivel_no_trace = "WARNING"
+    marca_no_trace = "ia_indisponivel"
 
     def __init__(self, externo_disponivel: bool, limite_externo: bool = False) -> None:
         super().__init__("A IA não está disponível agora.")
@@ -218,6 +223,8 @@ class LocalLLMClient:
     def is_ollama_available(self) -> bool:
         if not self.enable_ollama:
             return False
+        if tem_estado():
+            return not ollama_fora(self.base_url)  # conferido uma vez por mensagem do chat (issue #207)
         try:
             with httpx.Client(timeout=2.0) as client:
                 resp = client.get(f"{self.base_url}/api/tags")
@@ -384,7 +391,13 @@ class LocalLLMClient:
                     return parsed
                 obs.update(level="WARNING", status_message="JSON fora do esquema esperado")
             except Exception as exc:
-                obs.update(level="ERROR", status_message=f"{type(exc).__name__}: {exc}")
+                if isinstance(exc, httpx.TransportError):
+                    marcar_fora()  # o resto desta mensagem não tenta o Ollama de novo
+                if EXTERNO_PERMITIDO.get() and self.externo_configurado():
+                    # O Groq assume em seguida: a falha do Ollama é esperada, e não um erro do pedido (issue #207).
+                    obs.update(level="WARNING", status_message="Ollama indisponível, segue para o Groq")
+                else:
+                    obs.update(level="ERROR", status_message=f"{type(exc).__name__}: {exc}")
                 # Sem o texto da pergunta no log (dados pessoais).
                 logger.warning("Ollama (%s) falhou na síntese: %s (inatividade máxima de %.0f s)",
                                model_name, type(exc).__name__, self.inatividade or OLLAMA_INATIVIDADE)
