@@ -32,6 +32,7 @@ from src.chat.autenticacao import (
 )
 from src.chat.jwt_supabase import JwksIndisponivel, verificador_do_ambiente
 from src.chat.servico import CHATS, ConversaDeOutroUsuario, RespostaDoChat, ServicoDeChat
+from src.orquestrador.contexto_app import ContextoDoApp
 from src.multimodal.imagem import (MAX_BYTES_IMAGEM, MAX_FOTOS, ImagemInvalida, ler_rotulo, perguntar_fotos,
                                    resumir_fotos)
 from src.multimodal.pdf import MAX_BYTES, PDFInvalido, perguntar_pdf, resumir_pdf
@@ -157,6 +158,8 @@ class MensagemDoChat(BaseModel):
     # O Usuário aceitou compartilhar o texto mascarado da conversa com a equipe, para melhorar o serviço
     # (traces do Langfuse, ADR 0003, decisão 8). Sem o aceite, os traces levam só metadados.
     compartilhar_texto: bool = False
+    # Contexto efêmero do App (issue #179, adendo ao ADR 0005): não é persistido na API.
+    contexto: Optional[ContextoDoApp] = None
 
 
 class ConsultRequest(BaseModel):

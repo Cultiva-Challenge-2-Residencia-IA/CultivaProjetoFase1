@@ -63,6 +63,9 @@ ORCAMENTO_HISTORICO_TOKENS = int(os.getenv("CULTIVA_HISTORICO_TOKENS", "2500"))
 MEMORIA_PADRAO = os.getenv("CULTIVA_MEMORIA_PADRAO", "desligada").strip().lower()
 # Fato sem atualização deixa de valer depois deste prazo (proposta).
 FATOS_PRAZO_DIAS = int(os.getenv("CULTIVA_FATOS_PRAZO_DIAS", "90"))
+# Limites do Contexto do App recebido no /chat (issue #179, adendo ao ADR 0005).
+CONTEXTO_MAX_TEXTO = int(os.getenv("CULTIVA_CONTEXTO_MAX_TEXTO", "200"))
+CONTEXTO_MAX_ITENS = int(os.getenv("CULTIVA_CONTEXTO_MAX_ITENS", "20"))
 # Guardrail de prescrição (issue #39): camada LLM local consultada quando as regras não acionam.
 # Sem Ollama (CI, benchmark), só as regras. Qualquer falha ou tempo esgotado faz valer só as regras.
 # Respostas mais humanas (issue #104): redação final a partir das frases checadas, com o LLM local.
