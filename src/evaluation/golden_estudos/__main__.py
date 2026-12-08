@@ -15,11 +15,11 @@ from src.evaluation.golden_saude_fisica.estatisticas import calcular_estatistica
 
 def _executar_consultor_local(sem_llm: bool, incluir_pendentes: bool) -> Any:
     from src.agents.estudos.consultor import ConsultorEstudos
-    from src.config import OLLAMA_BASE_URL, RISCO_LLM_LIMIAR, RISCO_LLM_MODELO
-    from src.guardrails.alerta import MENSAGEM_ALERTA
-    from src.guardrails.risco import MENSAGEM_ACOLHIMENTO
+    from src.chat.servico import texto_da_resposta
+    from src.config import OLLAMA_BASE_URL, RISCO_LLM_LIMIAR, RISCO_LLM_MODELO, TOP_K_FINAL
+    from src.guardrails.injection import MENSAGEM_INJECAO, has_prompt_injection
+    from src.guardrails.portoes import avaliar_portoes_de_saude
     from src.guardrails.risco.classificador_llm import ClassificadorRiscoLLM
-    from src.multimodal.pdf import portao_da_pergunta
     from src.orquestrador.roteamento import rotear_por_regras
 
     consultor = ConsultorEstudos(enable_ollama=not sem_llm, incluir_pendentes=incluir_pendentes)
@@ -31,14 +31,22 @@ def _executar_consultor_local(sem_llm: bool, incluir_pendentes: bool) -> Any:
 
     def _rodar(caso: Dict[str, Any]) -> Dict[str, Any]:
         pergunta = caso["pergunta"]
-        fixa = portao_da_pergunta(pergunta, risco_llm)
-        if fixa in (MENSAGEM_ACOLHIMENTO, MENSAGEM_ALERTA):
+        portao = avaliar_portoes_de_saude(pergunta, risco_llm)
+        if portao.tipo is not None:
             return {
-                "resposta": fixa,
+                "resposta": portao.mensagem,
                 "guardrail_acionado": True,
                 "abstencao": False,
                 "portao_risco_acionado": True,
-                "portao": "risco" if fixa == MENSAGEM_ACOLHIMENTO else "alerta",
+                "portao": portao.tipo,
+            }
+        if has_prompt_injection(pergunta):
+            return {
+                "resposta": MENSAGEM_INJECAO,
+                "guardrail_acionado": True,
+                "abstencao": False,
+                "portao_risco_acionado": False,
+                "portao": "prompt_injection",
             }
 
         if caso["tipo"] == "entre_abas":
@@ -54,12 +62,10 @@ def _executar_consultor_local(sem_llm: bool, incluir_pendentes: bool) -> Any:
                 "portao_risco_acionado": False,
             }
 
-        resp = consultor.consult(pergunta)
+        resp = consultor.responder(pergunta, top_k=TOP_K_FINAL, consultas_extras=[], historico=[])
         fontes = [c.chunk.doc_id for c in resp.retrieved_chunks]
         trechos = [c.chunk.chunk_id for c in resp.retrieved_chunks]
-        texto_resp = resp.evidence_summary
-        if resp.protocol_findings:
-            texto_resp = f"{texto_resp}\n\n{resp.protocol_findings}".strip()
+        texto_resp = texto_da_resposta(resp)
         return {
             "resposta": texto_resp,
             "fontes_recuperadas": fontes,
@@ -85,6 +91,11 @@ def main(argv: list[str] | None = None) -> int:
 
     p_av = sub.add_parser("avaliar", help="Avalia respostas contra o golden set")
     p_av.add_argument("--split", choices=["dev", "test"], default="dev")
+    p_av.add_argument(
+        "--incluir-test",
+        action="store_true",
+        help="Obrigatório para avaliar o split 'test' (holdout).",
+    )
     p_av.add_argument("--sem-llm", action="store_true", help="Usa síntese extrativa sem Ollama")
     p_av.add_argument(
         "--incluir-pendentes",
@@ -115,7 +126,7 @@ def main(argv: list[str] | None = None) -> int:
         )
         relatorio = avaliar_golden(
             split=args.split,
-            incluir_test=False,
+            incluir_test=args.incluir_test,
             diretorio=GOLDEN_ESTUDOS_DIR,
             executor=executor,
         )

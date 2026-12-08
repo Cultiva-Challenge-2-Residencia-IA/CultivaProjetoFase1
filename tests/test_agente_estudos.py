@@ -154,11 +154,14 @@ def test_consultor_estudos_responde_com_fonte_sintetica_e_abstem_sem_base():
     assert fora.abstencao is True
     assert fora.evidence_summary == MENSAGEM_NAO_SEI_ESTUDOS
 
-    # Produção sem fontes aprovadas -> não falha e devolve abstenção
+    # Produção sem fontes aprovadas -> não falha e devolve abstenção (responder e consult)
     consultor_vazio = ConsultorEstudos(chunks=[], enable_ollama=False)
-    sem_corpus = consultor_vazio.responder("Como organizar minhas revisões espaçadas?", 4, [], [])
-    assert sem_corpus.abstencao is True
-    assert sem_corpus.evidence_summary == MENSAGEM_NAO_SEI_ESTUDOS
+    for sem_corpus in (
+        consultor_vazio.responder("Como organizar minhas revisões espaçadas?", 4, [], []),
+        consultor_vazio.consult("Como organizar minhas revisões espaçadas?"),
+    ):
+        assert sem_corpus.abstencao is True
+        assert sem_corpus.evidence_summary == MENSAGEM_NAO_SEI_ESTUDOS
 
 
 def test_guardrail_estudos_cobre_diagnostico_prescricao_e_integridade():
@@ -180,11 +183,14 @@ def test_guardrail_estudos_cobre_diagnostico_prescricao_e_integridade():
     assert integ.legal_notice_required == AVISO_INTEGRIDADE_ACADEMICA
 
     consultor = ConsultorEstudos(chunks=[_chunk_sintetico_estudos()], enable_ollama=False)
-    resp_integ = consultor.responder("Resolva minha prova de cálculo", 4, [], [])
-    assert resp_integ.guardrail_triggered is True
-    assert resp_integ.intent_category == "RESTRICTED_ACADEMIC_INTEGRITY"
-    assert resp_integ.evidence_summary == AVISO_INTEGRIDADE_ACADEMICA
-    assert resp_integ.legal_compliance_notice is None  # não duplica no texto_da_resposta
+    for resp_integ in (
+        consultor.responder("Resolva minha prova de cálculo", 4, [], []),
+        consultor.consult("Resolva minha prova de cálculo"),
+    ):
+        assert resp_integ.guardrail_triggered is True
+        assert resp_integ.intent_category == "RESTRICTED_ACADEMIC_INTEGRITY"
+        assert resp_integ.evidence_summary == AVISO_INTEGRIDADE_ACADEMICA
+        assert resp_integ.legal_compliance_notice is None  # não duplica no texto_da_resposta
 
 
 def test_roteamento_ambiguidade_e_perguntas_mistas():

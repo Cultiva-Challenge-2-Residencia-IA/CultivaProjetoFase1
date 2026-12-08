@@ -1,6 +1,6 @@
 # CULTIVA: sistema multiagentes
 
-Vocabulário das peças que conversam com o usuário e respondem partir das fontes aprovadas, nas áreas de Nutrição, Saúde Física e Estudos.
+Vocabulário das peças que conversam com o usuário e respondem a partir das fontes aprovadas, nas áreas de Nutrição, Saúde Física e Estudos.
 
 ## Conversas
 

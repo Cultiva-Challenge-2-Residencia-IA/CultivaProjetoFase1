@@ -36,6 +36,6 @@ uv run python -m src.evaluation.golden_estudos validar [--incluir-test]
 # Estatísticas
 uv run python -m src.evaluation.golden_estudos estatisticas [--incluir-test]
 
-# Avaliar (use --incluir-pendentes enquanto as fontes estiverem pendentes; --sem-llm sem Ollama)
-uv run python -m src.evaluation.golden_estudos avaliar --split dev --incluir-pendentes [--sem-llm]
+# Avaliar (use --incluir-test para o holdout; --sem-llm sem Ollama; --incluir-pendentes opcional)
+uv run python -m src.evaluation.golden_estudos avaliar --split dev [--incluir-test] [--sem-llm]
 ```

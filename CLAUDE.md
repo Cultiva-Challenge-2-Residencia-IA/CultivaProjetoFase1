@@ -40,7 +40,7 @@ uv run ruff check .
 uv run pytest -q                                   # modelo de embeddings de teste, cerca de 30 s
 CULTIVA_TESTES_EMBEDDINGS_REAIS=true uv run pytest -m embeddings_reais -q   # e5-large real
 
-# Pré-calcular o cache de vetores (aprovadas de Nutrição; --todas inclui pendentes e Saúde Física)
+# Pré-calcular o cache de vetores (aprovadas de Nutrição e Estudos; --todas inclui pendentes e Saúde Física)
 uv run python -m src.retrieval.precalcular_vetores [--todas]
 
 # Benchmark offline, determinístico, sem LLM (regrava data/benchmark/baseline_report.json)
@@ -109,7 +109,7 @@ uv run python -m src.evaluation.golden_saude_fisica avaliar --split dev [--sem-l
 # Golden set de Estudos (issue #58; informativo; --incluir-test para ler o holdout)
 uv run python -m src.evaluation.golden_estudos validar [--incluir-test]
 uv run python -m src.evaluation.golden_estudos estatisticas [--incluir-test]
-uv run python -m src.evaluation.golden_estudos avaliar --split dev [--sem-llm]
+uv run python -m src.evaluation.golden_estudos avaliar --split dev [--incluir-test] [--sem-llm]
 
 # Demonstração da entrega (regrava entrega_semanal/ com --salvar-artefatos)
 uv run python -m src.demo_entrega --salvar-artefatos

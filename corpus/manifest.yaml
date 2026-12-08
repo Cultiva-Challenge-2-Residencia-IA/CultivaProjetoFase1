@@ -1929,7 +1929,7 @@ sources:
     acquisition_status: original_obtido
     acquisition_note: PDF oficial obtido do IES/NCER (https://ies.ed.gov/ncee/WWC/Docs/PracticeGuide/20072004.pdf) em 08/12/2026; aprovado pelo mantenedor em 08/12/2026 (distinguir recomendações para docentes das aplicáveis a universitários).
     approval_status: aprovado
-    intended_use_license_review: pendente
+    intended_use_license_review: compativel_dominio_publico
   - id: donoghue-hattie-meta-analysis-learning-2021
     area: estudos
     title: A Meta-Analysis of Ten Learning Techniques
@@ -1982,7 +1982,7 @@ sources:
     doi: 10.1177/1529100612453266
     source: https://doi.org/10.1177/1529100612453266
     download_url: https://doi.org/10.1177/1529100612453266
-    license: pendente
+    license: '© The Author(s) 2013; todos os direitos reservados (SAGE; sagepub.com/journalsPermissions.nav)'
     license_evidence:
       pdf_page: 1
       description: 'Página 1 imprime "© The Author(s) 2013" e "Reprints and permission: sagepub.com/journalsPermissions.nav", sem licença Creative Commons declarada.'
@@ -1994,12 +1994,13 @@ sources:
     conversion_status: concluida_com_ressalvas
     retrieved_on: '2026-12-08'
     acquisition_status: original_obtido
-    acquisition_note: PDF fornecido pelo usuário em 08/12/2026; aprovado pelo mantenedor em 08/12/2026 dentro do aceite de risco acadêmico.
+    acquisition_note: 'PDF do artigo publicado em Psychological Science in the Public Interest (DOI 10.1177/1529100612453266, http://pspi.sagepub.com), cópia local fornecida em 08/12/2026; aprovado em 08/12/2026 dentro do aceite de risco acadêmico.'
     approval_status: aprovado
     intended_use_license_review: risco_aceito_uso_academico_sem_fins_lucrativos
 
 # intended_use_license_review (decisão de 06/11/2026, ver corpus/README.md, seção "Decisão sobre licenças e uso das fontes"):
 #   compativel_cc_by: licença CC BY, que permite o uso com atribuição.
+#   compativel_dominio_publico: obra em domínio público (ex.: obra do governo dos EUA).
 #   compativel_uso_nao_comercial: licença ou permissão não comercial; compatível enquanto o projeto não tiver fins comerciais.
 #   risco_aceito_uso_academico_sem_fins_lucrativos: licença ausente, ambígua ou em conflito; o risco foi aceito para o uso acadêmico.
 # Nenhum valor aprova a fonte: o approval_status segue pendente, exceto em Martins et al. e Souza e Backes (revisão do issue #8).

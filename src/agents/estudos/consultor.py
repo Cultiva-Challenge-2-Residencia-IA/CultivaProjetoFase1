@@ -11,11 +11,11 @@ inicialização nem tentar gerar sem base.
 
 import hashlib
 import inspect
-from typing import Any, List, Mapping, Optional, Sequence
+from typing import List, Optional
 
 from src.agent.consultant_baseline import NutritionConsultantBaseline
 from src.agent.llm_client import LocalLLMClient
-from src.agents.estudos.guardrail import AVISO_INTEGRIDADE_ACADEMICA, GuardrailEstudos
+from src.agents.estudos.guardrail import GuardrailEstudos
 from src.agents.estudos.prompt import ROTULO_PERGUNTA_ESTUDOS, SYSTEM_PROMPT_ESTUDOS
 from src.config import (
     CORPUS_RAG_DIR_ESTUDOS,
@@ -25,7 +25,7 @@ from src.config import (
     RERANKER_ESTUDOS,
     TOP_K_FINAL,
 )
-from src.models.schemas import ConsultantResponse, DocumentChunk, RetrievedChunk
+from src.models.schemas import DocumentChunk, RetrievedChunk
 from src.orquestrador.roteamento import TERMOS_DE_ROTA_ESTUDOS
 from src.rag.corpus_loader import carregar_chunks_do_corpus
 
@@ -111,40 +111,3 @@ class ConsultorEstudos(NutritionConsultantBaseline):
             system_prompt=SYSTEM_PROMPT_ESTUDOS,
             rotulo_pergunta=ROTULO_PERGUNTA_ESTUDOS,
         )
-
-    def responder(
-        self,
-        pergunta: str,
-        top_k: int,
-        consultas_extras: List[str],
-        historico: List,
-        fatos: Sequence = (),
-        contexto_app: Optional[Mapping[str, Any]] = None,
-    ) -> ConsultantResponse:
-        avaliacao = self.guardrail.assess_and_reframe(
-            pergunta,
-            condicao_de_saude=any(getattr(f, "condicao_de_saude", False) for f in fatos),
-        )
-        if avaliacao.intent_category == "RESTRICTED_ACADEMIC_INTEGRITY":
-            return self._resposta_fixa(
-                pergunta,
-                AVISO_INTEGRIDADE_ACADEMICA,
-                guardrail_triggered=True,
-                intent_category="RESTRICTED_ACADEMIC_INTEGRITY",
-                legal_compliance_notice=None,
-                abstencao=False,
-                retrieval_mode="ACADEMIC_INTEGRITY_GUARDRAIL",
-            )
-        if not self.chunks:
-            return self._resposta_fixa(
-                pergunta,
-                self.mensagem_nao_sei,
-                guardrail_triggered=avaliacao.is_restricted_by_law_8234,
-                intent_category="NO_EVIDENCE",
-                legal_compliance_notice=avaliacao.legal_notice_required,
-                abstencao=True,
-                similaridade_maxima=0.0,
-                retrieval_mode="ABSTENTION_FIXED_MESSAGE",
-            )
-        return super().responder(pergunta, top_k, consultas_extras, historico, fatos=fatos,
-                                 contexto_app=contexto_app)

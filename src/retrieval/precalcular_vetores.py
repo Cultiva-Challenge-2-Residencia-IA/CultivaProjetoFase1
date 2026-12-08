@@ -1,8 +1,8 @@
 """Pré-calcula os vetores dos Trechos no cache de embeddings (issue #15, ADR 0006).
 
 O CI roda este módulo no job de avaliação: na `main`, o cache resultante é salvo e passa a ser
-restaurado pelos PRs, que só calculam os Trechos novos ou alterados. Por padrão, cobre o que o CI usa
-(fontes aprovadas de Nutrição); `--todas` inclui as pendentes e a Saúde Física, para uso local.
+restaurado pelos PRs, que só calculam os Trechos novos ou alterados. Por padrão, cobre as fontes
+aprovadas de Nutrição e Estudos; `--todas` inclui as pendentes e Saúde Física, para uso local.
 
     uv run python -m src.retrieval.precalcular_vetores [--todas]
 """
