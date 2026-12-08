@@ -23,6 +23,11 @@ from src.retrieval.hybrid_retriever import normalize_text
 from src.rag.verificador.citacoes import MARCADOR, dividir_frases
 
 MIN_FRASES, MAX_FRASES = 1, 6
+# Sem resposta direta nas frases (issue #203): no máximo este número de frases com o mais próximo.
+MAX_FRASES_SEM_RESPOSTA = 2
+# Começo fixo, por código, quando o redator diz que as frases não respondem à pergunta (issue #203).
+AVISO_SEM_RESPOSTA_DIRETA = ("Não encontrei nas fontes do CULTIVA uma resposta direta para a sua pergunta. "
+                             "O mais próximo que elas trazem:")
 
 _DADO_PESSOAL = re.compile(
     r"\b(pes[ao]s?|peso|idade|quantos anos|altura|imc|exames?|medicament\w*|remedios?|"
@@ -39,9 +44,15 @@ Guia de voz e tom:
 - Fale com a pessoa ("você"), sem julgamento, sem culpa e sem pressão.
 - Não acrescente fato, número, alimento, exercício ou recomendação que não esteja nas frases.
 - Não dê ordem individual ("você deve", "tome", "coma 30 g"): diga o que as fontes recomendam em geral.
-- Se as frases não respondem exatamente a pergunta, diga com honestidade o que se sabe sobre o tema, falando
-  com a pessoa. Nunca fale do material que você recebeu: nada de "as frases", "os trechos", "as fontes
-  fornecidas", "as informações apresentadas".
+- Antes de escrever, decida se as frases respondem ao que a pessoa perguntou e informe em
+  "responde_a_pergunta" (true ou false). Falar do mesmo alimento, exercício ou tema não basta: se a pessoa
+  pergunta quantidade, frequência, se pode ou se é melhor, e as frases não tratam disso, é false. Frases
+  sobre outro público (gestantes, idosos, crianças, atletas) que a pessoa não citou também não respondem.
+- Com false, escreva no máximo 2 frases com o que as frases trazem de mais próximo, sem dizer nem sugerir
+  que isso responde à pergunta. O aviso de que não há resposta direta é acrescentado pelo sistema: não o
+  escreva.
+- Nunca fale do material que você recebeu: nada de "as frases", "os trechos", "as fontes fornecidas",
+  "as informações apresentadas".
 - Em cada frase, informe em "origem" os números das frases que a sustentam.
 - Se houver "fatos_da_pessoa" (o que a própria pessoa contou), você pode usar um deles para relacionar a
   resposta à situação dela, na mesma frase de uma informação das frases numeradas: informe em "contexto"
@@ -57,7 +68,13 @@ Resposta: {"frases": [
   {"frase": "Não precisa cortar, mas vale moderar: o Guia coloca o pão francês entre os alimentos processados, que devem ser limitados.", "origem": [1]},
   {"frase": "O que o Guia pede para evitar de verdade são os ultraprocessados.", "origem": [2]}]}
 
-Responda só com JSON: {"frases": [{"frase": "...", "origem": [1, 2], "contexto": []}]}"""
+Exemplo sem resposta direta
+Pergunta: "Posso comer 1 kg de castanha por dia?"
+Frases: 1. "As castanhas são fontes de gorduras boas e de fibras."
+Resposta: {"responde_a_pergunta": false, "frases": [
+  {"frase": "O que se sabe é que as castanhas são fontes de gorduras boas e de fibras.", "origem": [1]}]}
+
+Responda só com JSON: {"responde_a_pergunta": true, "frases": [{"frase": "...", "origem": [1, 2], "contexto": []}]}"""
 
 
 # Redação que fala do material recebido, e não com a pessoa (issue #128): "As frases fornecidas falam
@@ -127,6 +144,13 @@ def redigir(pergunta: str, texto: str, llm, fatos: Sequence[Any] = (),
     itens = bruto.get("frases") if isinstance(bruto, dict) else None
     if not isinstance(itens, list) or not MIN_FRASES <= len(itens) <= MAX_FRASES:
         return None
+    # Sem o campo, vale como resposta direta (o comportamento anterior à #203); valor que não é booleano
+    # reprova a redação, e fica o texto checado de antes.
+    responde = bruto.get("responde_a_pergunta", True)
+    if not isinstance(responde, bool):
+        return None
+    if not responde:
+        itens = itens[:MAX_FRASES_SEM_RESPOSTA]
     saida: List[str] = []
     for item in itens:
         if not isinstance(item, dict):
@@ -160,6 +184,8 @@ def redigir(pergunta: str, texto: str, llm, fatos: Sequence[Any] = (),
         final = corpo[-1] if corpo[-1] in ".!?" else "."
         corpo = corpo[:-1].rstrip() if corpo[-1] in ".!?" else corpo
         saida.append(f"{corpo} {marcadores}{final}")
+    if not responde:
+        saida.insert(0, AVISO_SEM_RESPOSTA_DIRETA)
     final_fixo = encaminhamento(fatos)
     if final_fixo:
         saida.append(final_fixo)

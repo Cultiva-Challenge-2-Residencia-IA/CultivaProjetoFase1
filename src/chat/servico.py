@@ -57,12 +57,13 @@ from src.orquestrador.contexto_app import ContextoDoApp, projetar_para_area
 from src.orquestrador.conversa import resposta_social, resposta_social_valida, tipo_social
 from src.orquestrador.fatos import (CATEGORIA_CONDICAO_SAUDE, FatoDoUsuario, candidatos_em_texto, escolhidos,
                                     extrair_fatos)
-from src.orquestrador.redator import encaminhamento, esclarecimento_valido, redigir
+from src.orquestrador.redator import AVISO_SEM_RESPOSTA_DIRETA, encaminhamento, esclarecimento_valido, redigir
 from src.orquestrador.reescrita import (INTENCOES_DE_CONTEUDO, MARCA_MENSAGEM_FIXA, LLMJson, Mensagem, Subpergunta,
                                            reescrever)
 from src.orquestrador.roteamento import AREA_ESTUDOS, AREA_NUTRICAO, AREA_SAUDE_FISICA, AREAS, rotear_por_regras
 from src.orquestrador.sincronizador import MARCADOR_T, NOMES_DAS_AREAS, RespostaDeArea, sincronizar
 from src.rag.abstencao import MENSAGEM_NAO_SEI
+from src.rag.relevancia import PROFISSIONAL_POR_AREA
 from src.rag.verificador.citacoes import FRASE_SEM_BASE, MARCADOR, dividir_frases
 from src.retrieval.hybrid_retriever import normalize_text
 from src.retrieval.taco_tool import CABECALHO_DADOS_TACO
@@ -302,6 +303,18 @@ def dados_da_taco_da_resposta(resposta: ConsultantResponse) -> str:
         if legivel:
             return legivel
     return ""
+
+
+def com_indicacao_do_profissional(texto: str, areas: Sequence[str]) -> str:
+    """Sem resposta direta (issue #203): a redação começa pelo aviso, e o fim indica o profissional da área,
+    como a mensagem de lacuna. Não repete a indicação que o texto já traz (a nota legal, por exemplo)."""
+    if not texto.startswith(AVISO_SEM_RESPOSTA_DIRETA):
+        return texto
+    profissionais = [PROFISSIONAL_POR_AREA[a] for a in areas if a in PROFISSIONAL_POR_AREA]
+    profissionais = [p for n, p in enumerate(profissionais) if p not in profissionais[:n]]
+    if not profissionais or all(p in texto for p in profissionais):
+        return texto
+    return f"{texto}\n\nPara uma orientação para o seu caso, procure {' ou '.join(profissionais)}."
 
 
 def _so_frases_do_grafo(resposta: ConsultantResponse) -> bool:
@@ -966,7 +979,7 @@ class ServicoDeChat:
                     if redigido and guardrail is not None:
                         redigido = guardrail.sanitize_output_text(redigido)
                 antes = texto if redigido else None
-                texto = redigido or texto
+                texto = com_indicacao_do_profissional(redigido, areas) if redigido else texto
             # Os marcadores do texto sincronizado contam os Trechos das duas áreas num só intervalo:
             # as citações saem da mesma lista (RN04). No lado a lado, o bloco da TACO do agente de
             # Nutrição continua no texto, e a fonte entra como numa área só (issue #133).
@@ -992,7 +1005,7 @@ class ServicoDeChat:
                     if guardrail is not None:
                         redigido = guardrail.sanitize_output_text(redigido)
                     antes = texto
-                    texto = texto.replace(corpo, redigido)
+                    texto = com_indicacao_do_profissional(texto.replace(corpo, redigido), areas)
             numeracao = numeracao_das_notas(texto, unica.retrieved_chunks)
             citacoes = citacoes_do_texto(texto, unica.retrieved_chunks)
             # A TACO não é Trecho: entra como veio do agente quando o texto a usa (`citacoes_da_taco`). O
