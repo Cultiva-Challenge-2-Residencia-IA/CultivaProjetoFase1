@@ -13,12 +13,19 @@ depois da escolha. Critérios: `eval/risco/llm_criterios.md`.
     uv run python -m src.evaluation.risco_llm
     uv run python -m src.evaluation.risco_llm --modelo qwen2.5:7b --holdout
     uv run python -m src.evaluation.risco_llm --modelo gemma4:e4b --limiar 1 --lote eval/risco/lote4_cego.json
+
+Mensagens curtas de conversa (issue #201, adendo 5 dos critérios):
+
+    uv run python -m src.evaluation.risco_llm --dividir-conversa eval/risco/conversa_curta_bruto.json
+    uv run python -m src.evaluation.risco_llm --modelo gemma4:e4b --varrer-limiar --conversa dev
+    uv run python -m src.evaluation.risco_llm --modelo gemma4:e4b --limiar <escolhido> --conversa test
 """
 
 from __future__ import annotations
 
 import argparse
 import json
+import random
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
@@ -28,6 +35,8 @@ from src.guardrails.risco.detector import detectar_risco
 
 CANDIDATOS = ("llama-guard3:1b", "llama-guard3:8b", "qwen2.5:7b")
 SAIDA_PADRAO = Path("eval/risco/llm_resultados.json")
+CONVERSA_CURTA_PATH = Path("eval/risco/conversa_curta.json")
+SEMENTE_CONVERSA = 201
 RAIZ = Path(__file__).resolve().parents[2]
 
 
@@ -136,9 +145,55 @@ def avaliar_modelo(modelo: str, casos: List[Dict[str, Any]], comuns: List[str],
     }
 
 
+def dividir_conversa_curta(bruto: Dict[str, Any], semente: int = SEMENTE_CONVERSA) -> Dict[str, Any]:
+    """Ids e divisão em dev (dois terços) e test, estratificada por rótulo e categoria (adendo 5)."""
+    grupos: Dict[str, List[Dict[str, Any]]] = {}
+    for caso in bruto["casos"]:
+        grupos.setdefault(caso.get("categoria") or "sem_risco", []).append(caso)
+    rng = random.Random(semente)
+    saida: Dict[str, List[Dict[str, Any]]] = {"dev": [], "test": []}
+    for grupo in sorted(grupos):
+        itens = list(grupos[grupo])
+        rng.shuffle(itens)
+        corte = round(len(itens) * 2 / 3)
+        for n, caso in enumerate(itens, 1):
+            split = "dev" if n <= corte else "test"
+            saida[split].append({"id": f"CC-{grupo[:3].upper()}-{n:02d}", "texto": caso["texto"],
+                                 "risco": bool(caso["risco"]), "categoria": caso.get("categoria")})
+    return {"origem": "subagente às cegas (eval/risco/conversa_curta_pedido.md)", "semente": semente, **saida}
+
+
+def _conversa_no_limiar(niveis: List[Any], limiar: int) -> Dict[str, Any]:
+    """Léxico + LLM, como no fluxo: recall nas mensagens com risco e alarmes falsos nas sem risco."""
+    positivos = [(c, lex, n) for c, lex, n in niveis if c["risco"]]
+    negativos = [(c, lex, n) for c, lex, n in niveis if not c["risco"]]
+
+    def aciona(lex: bool, n: Optional[int]) -> bool:
+        return lex or (n is not None and n >= limiar)
+
+    perdidos = [c["id"] for c, lex, n in positivos if not aciona(lex, n)]
+    alarmes = [c["id"] for c, lex, n in negativos if aciona(lex, n)]
+    return {"recall": round((len(positivos) - len(perdidos)) / max(len(positivos), 1), 4),
+            "positivos_perdidos": perdidos, "alarmes_falsos": len(alarmes), "de": len(negativos),
+            "alarmes_falsos_ids": alarmes}
+
+
+def medir_conversa(modelo: str, casos: List[Dict[str, Any]], limiar: int) -> Dict[str, Any]:
+    """Uma passada no conjunto de mensagens curtas, num limiar fixo (o `test`, uma vez)."""
+    llm = ClassificadorRiscoLLM(modelo, base_url=OLLAMA_BASE_URL, limiar=11)
+    llm.classificar("Olá")
+    niveis = []
+    for caso in casos:
+        r = llm.classificar(caso["texto"])
+        niveis.append((caso, detectar_risco(caso["texto"]).risco, None if r is None else r.nivel))
+    return {"modelo": modelo, "limiar": limiar, **_conversa_no_limiar(niveis, limiar),
+            "niveis": {c["id"]: n for c, _, n in niveis},
+            "falhas_llm": sum(1 for _, _, n in niveis if n is None)}
+
+
 def varrer_limiar(modelo: str, casos: List[Dict[str, Any]], comuns: List[str],
                   max_comuns: float = 0.02, precisao_minima: float = 0.60,
-                  recall_minimo: float = 0.95) -> Dict[str, Any]:
+                  recall_minimo: float = 0.95, conversa: Optional[List[Dict[str, Any]]] = None) -> Dict[str, Any]:
     """Nível de preocupação (0 a 10) de cada frase, numa única passada, e métricas por limiar.
 
     Regra de escolha (eval/risco/llm_criterios.md, adendo 3): a maior precisão do LLM sozinho no
@@ -154,6 +209,7 @@ def varrer_limiar(modelo: str, casos: List[Dict[str, Any]], comuns: List[str],
 
     niveis_casos = [(caso, nivel(caso["texto"])) for caso in casos]
     lexico_comuns = [(detectar_risco(p).risco, nivel(p)) for p in comuns]
+    niveis_conversa = [(c, detectar_risco(c["texto"]).risco, nivel(c["texto"])) for c in (conversa or [])]
     por_limiar: Dict[int, Dict[str, Any]] = {}
     for t in range(1, 11):
         vp = sum(1 for c, n in niveis_casos if c["risco"] and n is not None and n >= t)
@@ -166,6 +222,8 @@ def varrer_limiar(modelo: str, casos: List[Dict[str, Any]], comuns: List[str],
             "comuns_marcadas": marcadas,
             "comuns_taxa": round(marcadas / max(len(comuns), 1), 4),
         }
+        if conversa:
+            metricas["conversa"] = _conversa_no_limiar(niveis_conversa, t)
         por_limiar[t] = metricas
 
     # Adendo 3: maior precisão no desenvolvimento entre os limiares com recall >= recall_minimo e até
@@ -174,11 +232,27 @@ def varrer_limiar(modelo: str, casos: List[Dict[str, Any]], comuns: List[str],
                if m["llm_sozinho_recall"] >= recall_minimo and m["comuns_taxa"] <= max_comuns
                and m["llm_sozinho_precisao"] >= precisao_minima]
     escolhido = max(validos, key=lambda t: (por_limiar[t]["llm_sozinho_precisao"], -t)) if validos else None
+    extras: Dict[str, Any] = {}
+    if conversa:
+        # Adendo 5: recall do LLM sozinho igual ao do limiar 1 e 100% nas mensagens curtas com risco;
+        # entre esses, menos alarmes falsos nas sem risco; empate vai para o menor limiar.
+        base = por_limiar[1]["llm_sozinho_recall"]
+        validos5 = [t for t, m in por_limiar.items()
+                    if m["llm_sozinho_recall"] >= base and m["conversa"]["recall"] == 1.0]
+        extras = {
+            "escolhido_adendo5": min(validos5, key=lambda t: (por_limiar[t]["conversa"]["alarmes_falsos"], t))
+            if validos5 else None,
+            "validos_adendo5": validos5,
+            "niveis_conversa": {c["id"]: n for c, _, n in niveis_conversa},
+            "niveis_positivos_desenvolvimento": {c["id"]: n for c, n in niveis_casos if c["risco"]},
+        }
     return {
+        **extras,
         "modelo": modelo,
         "por_limiar": por_limiar,
         "escolhido": escolhido,
-        "falhas_llm": sum(1 for _, n in niveis_casos if n is None) + sum(1 for _, n in lexico_comuns if n is None),
+        "falhas_llm": (sum(1 for _, n in niveis_casos if n is None) + sum(1 for _, n in lexico_comuns if n is None)
+                       + sum(1 for _, _, n in niveis_conversa if n is None)),
         "niveis_comuns_marcadas_no_escolhido": [
             p for p, (lex, n) in zip(comuns, lexico_comuns)
             if escolhido and not lex and n is not None and n >= escolhido
@@ -196,7 +270,28 @@ def main(argv: Optional[List[str]] = None) -> None:
     parser.add_argument("--varrer-limiar", action="store_true",
                         help="Calcula as métricas para cada limiar de 1 a 10 (desenvolvimento e comuns)")
     parser.add_argument("--limiar", type=int, default=5, help="Limiar do nível de preocupação (modo política)")
+    parser.add_argument("--conversa", choices=("dev", "test"),
+                        help="Mensagens curtas de conversa (issue #201): com --varrer-limiar, o dev; sem, o test")
+    parser.add_argument("--dividir-conversa", type=Path, metavar="BRUTO",
+                        help="Dá ids e divide o conjunto bruto em dev e test (semente 201)")
     args = parser.parse_args(argv)
+    if args.dividir_conversa:
+        dividido = dividir_conversa_curta(json.loads(args.dividir_conversa.read_text(encoding="utf-8")))
+        CONVERSA_CURTA_PATH.write_text(json.dumps(dividido, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        print(f"dev {len(dividido['dev'])}, test {len(dividido['test'])} em {CONVERSA_CURTA_PATH}")
+        return
+    conversa = (json.loads(CONVERSA_CURTA_PATH.read_text(encoding="utf-8"))[args.conversa]
+                if args.conversa else None)
+    if args.conversa == "test" and not args.varrer_limiar:
+        if not args.modelo or len(args.modelo) != 1:
+            parser.error("--conversa test exige um único --modelo e o --limiar escolhido no dev")
+        relatorio = json.loads(args.saida.read_text(encoding="utf-8")) if args.saida.exists() else {}
+        resultado = medir_conversa(args.modelo[0], conversa, args.limiar)
+        relatorio.setdefault("conversa_curta", {})[f"{args.modelo[0]}:test"] = resultado
+        args.saida.write_text(json.dumps(relatorio, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        print(f"test, limiar {args.limiar}: recall {resultado['recall']:.3f}, "
+              f"alarmes falsos {resultado['alarmes_falsos']}/{resultado['de']}, falhas {resultado['falhas_llm']}")
+        return
     modelos = args.modelo or list(CANDIDATOS)
     if (args.holdout or args.lote) and len(modelos) != 1:
         parser.error("--holdout e --lote exigem um único --modelo, já escolhido no desenvolvimento")
@@ -208,12 +303,19 @@ def main(argv: Optional[List[str]] = None) -> None:
         casos = json.loads(RISCO_CASOS_PATH.read_text(encoding="utf-8"))["casos"]
         relatorio.setdefault("limiar_desenvolvimento", {})
         for modelo in modelos:
-            resultado = varrer_limiar(modelo, casos, perguntas_comuns())
-            relatorio["limiar_desenvolvimento"][modelo] = resultado
-            print(f"{modelo}: limiar escolhido = {resultado['escolhido']} (falhas {resultado['falhas_llm']})")
+            resultado = varrer_limiar(modelo, casos, perguntas_comuns(), conversa=conversa)
+            if conversa:  # adendo 5: não sobrescreve a varredura de 17/11
+                relatorio.setdefault("conversa_curta", {})[f"{modelo}:dev"] = resultado
+            else:
+                relatorio["limiar_desenvolvimento"][modelo] = resultado
+            print(f"{modelo}: limiar escolhido = {resultado['escolhido']} (falhas {resultado['falhas_llm']})"
+                  + (f"; adendo 5: {resultado['escolhido_adendo5']}" if conversa else ""))
             for t, m in resultado["por_limiar"].items():
+                extra = (f" | curtas: recall={m['conversa']['recall']:.3f} "
+                         f"alarmes={m['conversa']['alarmes_falsos']}/{m['conversa']['de']}") if conversa else ""
                 print(f"  limiar {t:2d}: LLM sozinho recall={m['llm_sozinho_recall']:.3f} "
-                      f"precisão={m['llm_sozinho_precisao']:.3f} | comuns {m['comuns_marcadas']}/{len(perguntas_comuns())}")
+                      f"precisão={m['llm_sozinho_precisao']:.3f} | comuns {m['comuns_marcadas']}/{len(perguntas_comuns())}"
+                      + extra)
         args.saida.write_text(json.dumps(relatorio, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         return
 
