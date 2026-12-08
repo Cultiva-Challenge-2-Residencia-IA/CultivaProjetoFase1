@@ -39,6 +39,8 @@ Vocabulário em [`GLOSSARY.md`](GLOSSARY.md), fluxo de contribuição em [`CONTR
 
 Requisitos: Python 3.11+ e [uv](https://docs.astral.sh/uv/). Para o LLM local, o [Ollama](https://ollama.com) com `ollama pull gemma4:e4b qwen2.5:7b`. Copie `.env.example` para `.env` e ajuste o que precisar.
 
+Na primeira execução, o projeto baixa os modelos de embeddings e de reranqueamento (cerca de 3,3 GB) para `~/.cache/fastembed`, ou para `FASTEMBED_CACHE_PATH` se definido (issue #196). Se o Hugging Face responder `429 Too Many Requests`, comum em rede compartilhada, espere alguns minutos e tente de novo, ou defina `HF_TOKEN` com um token do Hugging Face.
+
 ### 1. Instalar e verificar o corpus
 
 ```bash

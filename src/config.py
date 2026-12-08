@@ -4,6 +4,22 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
+
+def pasta_dos_modelos(ambiente=os.environ, casa=None) -> Path:
+    """Pasta dos modelos do fastembed (e5-large e reranker, cerca de 3,3 GB; issue #196).
+
+    O padrão do fastembed é a pasta temporária do sistema, que o macOS limpa sozinho: os arquivos dos
+    modelos somem, e baixar de novo pode esbarrar no limite do Hugging Face (erro 429). Sem
+    `FASTEMBED_CACHE_PATH`, o projeto usa `~/.cache/fastembed`. CI e deploy definem a variável."""
+    definida = (ambiente.get("FASTEMBED_CACHE_PATH") or "").strip()
+    if definida:
+        return Path(definida)
+    return Path(casa or Path.home()) / ".cache" / "fastembed"
+
+
+# O fastembed lê a variável ao criar cada modelo: definida aqui, vale para todo o projeto.
+os.environ["FASTEMBED_CACHE_PATH"] = str(pasta_dos_modelos())
+
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = PROJECT_ROOT / "data"
 GUIDELINES_DIR = DATA_DIR / "raw" / "guidelines"
