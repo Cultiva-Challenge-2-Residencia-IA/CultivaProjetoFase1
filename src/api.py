@@ -230,9 +230,10 @@ def chat_endpoint(chat: str, pedido: MensagemDoChat,
     if chat not in CHATS:
         raise HTTPException(status_code=404, detail=f"Chat desconhecido. Use: {', '.join(CHATS)}.")
     try:
+        extras = {"contexto": pedido.contexto} if pedido.contexto is not None else {}
         resposta = get_servico_de_chat().enviar(chat, usuario_id, pedido.conversa_id, pedido.mensagem,
                                                 top_k=pedido.top_k, permitir_externo=pedido.permitir_externo,
-                                                compartilhar_texto=pedido.compartilhar_texto)
+                                                compartilhar_texto=pedido.compartilhar_texto, **extras)
     except ConversaDeOutroUsuario:
         raise HTTPException(status_code=403, detail="Esta conversa_id pertence a outro Usuário.") from None
     except IaIndisponivel as erro:

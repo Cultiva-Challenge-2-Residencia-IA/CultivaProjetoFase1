@@ -23,10 +23,11 @@ from concurrent.futures import ThreadPoolExecutor
 import contextvars
 from datetime import datetime, timezone
 import hashlib
+import inspect
 import logging
 import re
 import time
-from typing import Callable, Dict, Iterable, List, Mapping, Optional, Protocol, Sequence
+from typing import Any, Callable, Dict, Iterable, List, Mapping, Optional, Protocol, Sequence
 
 from pydantic import BaseModel, Field
 
@@ -44,6 +45,7 @@ from src.guardrails.portoes import avaliar_portoes_de_saude
 from src.models.schemas import ConsultantResponse
 from src.observabilidade import (atributos_do_trace, definir_texto_permitido, observacao, ocultar_fatos,
                                  restaurar_texto_permitido, texto_do_chat_permitido, texto_permitido)
+from src.orquestrador.contexto_app import ContextoDoApp, projetar_para_area
 from src.orquestrador.conversa import resposta_social, resposta_social_valida, tipo_social
 from src.orquestrador.fatos import (CATEGORIA_CONDICAO_SAUDE, FatoDoUsuario, candidatos_em_texto, escolhidos,
                                     extrair_fatos)
@@ -111,7 +113,8 @@ def mensagem_outra_area(area: str, *extras: str) -> str:
 
 class AgenteDeArea(Protocol):
     def responder(self, pergunta: str, top_k: int, consultas_extras: List[str],
-                  historico: List[Mensagem], fatos: Sequence[FatoDoUsuario] = ()) -> ConsultantResponse: ...
+                  historico: List[Mensagem], fatos: Sequence[FatoDoUsuario] = (),
+                  contexto_app: Optional[Mapping[str, Any]] = None) -> ConsultantResponse: ...
 
 
 class RespostaDoChat(BaseModel):
@@ -141,6 +144,8 @@ class RespostaDoChat(BaseModel):
     tempos: Dict[str, float] = Field(default_factory=dict)
     # Intenção da mensagem dada pela reescrita (issue #129); None pelas regras.
     intencao: Optional[str] = None
+    # Nomes dos campos do Contexto do App entregues por área (issue #179; nunca os valores).
+    contexto_campos_entregues: Dict[str, List[str]] = Field(default_factory=dict)
 
 
 def _chave_da_frase(frase: str) -> str:
@@ -521,7 +526,8 @@ class ServicoDeChat:
 
     def enviar(self, chat: str, usuario_id: str, conversa_id: str, mensagem: str,
                top_k: int = TOP_K_FINAL, permitir_externo: bool = False,
-               compartilhar_texto: bool = False) -> RespostaDoChat:
+               compartilhar_texto: bool = False,
+               contexto: Optional[ContextoDoApp] = None) -> RespostaDoChat:
         """`permitir_externo`: o Usuário consentiu o envio da mensagem ao Groq se o Ollama estiver fora (ADR 0003).
         Os portões de risco e de alerta respondem antes e nunca dependem do LLM."""
         # `compartilhar_texto`: o Usuário aceitou que o texto mascarado da conversa vá aos traces do Langfuse
@@ -530,14 +536,15 @@ class ServicoDeChat:
                   LIMITE_EXTERNO.set({"atingido": False}),
                   definir_texto_permitido(texto_do_chat_permitido(compartilhar_texto)))
         try:
-            return self._enviar(chat, usuario_id, conversa_id, mensagem, top_k)
+            return self._enviar(chat, usuario_id, conversa_id, mensagem, top_k, contexto=contexto)
         finally:
             restaurar_texto_permitido(marcas[3])
             LIMITE_EXTERNO.reset(marcas[2])
             EXTERNO_PERMITIDO.reset(marcas[1])
             EXIGE_LLM.reset(marcas[0])
 
-    def _enviar(self, chat: str, usuario_id: str, conversa_id: str, mensagem: str, top_k: int) -> RespostaDoChat:
+    def _enviar(self, chat: str, usuario_id: str, conversa_id: str, mensagem: str, top_k: int,
+                contexto: Optional[ContextoDoApp] = None) -> RespostaDoChat:
         if chat not in CHATS:
             raise ValueError(f"Chat desconhecido: {chat!r} (aceitos: {', '.join(CHATS)})")
         # Posse antes de tudo, inclusive dos portões, que também gravam no Histórico (issue #108).
@@ -555,7 +562,8 @@ class ServicoDeChat:
                 return fixa
             with observacao("chat", input={"chat": chat, "mensagem": mensagem}) as raiz:
                 tempos: Dict[str, float] = {"portoes": portoes}
-                resposta = self._responder(chat, usuario_id, conversa_id, mensagem, top_k, tempos)
+                resposta = self._responder(chat, usuario_id, conversa_id, mensagem, top_k, tempos,
+                                           contexto=contexto)
                 # Só a mensagem que passou pelos Portões pode virar Fato do Usuário.
                 self._extrair(usuario_id, conversa_id, mensagem)
                 tempos["total"] = time.perf_counter() - inicio
@@ -563,6 +571,7 @@ class ServicoDeChat:
                 raiz.update(output={"tipo": resposta.tipo, "areas": resposta.areas, "texto": resposta.texto},
                             metadata={"modo_sincronizacao": resposta.modo_sincronizacao,
                                       "motivo_sincronizacao": resposta.motivo_sincronizacao,
+                                      "contexto_campos_entregues": resposta.contexto_campos_entregues,
                                       "reescrita": resposta.reescrita, "tempos": resposta.tempos,
                                       # Fatos do Usuário: só contagem e categorias, nunca o texto (#112).
                                       "fatos_entregues": len(resposta.fatos_usados),
@@ -666,7 +675,8 @@ class ServicoDeChat:
         return False
 
     def _responder(self, chat: str, usuario_id: str, conversa_id: str, mensagem: str,
-                   top_k: int, tempos: Optional[Dict[str, float]] = None) -> RespostaDoChat:
+                   top_k: int, tempos: Optional[Dict[str, float]] = None,
+                   contexto: Optional[ContextoDoApp] = None) -> RespostaDoChat:
         tempos = {} if tempos is None else tempos
         # Conversa social: as regras respondem na hora na primeira mensagem da Conversa (a saudação
         # inicial não espera o LLM) e sempre que a reescrita não usa LLM; nas demais, a reescrita decide.
@@ -782,9 +792,15 @@ class ServicoDeChat:
                     and normalize_text(sub.texto) != normalize_text(mensagem) and sub.texto not in extras):
                 extras.insert(0, sub.texto)
             historico_da_area = [m for m in historico if m.e_da_area(sub.area)]
+            contexto_area, campos_entregues = projetar_para_area(contexto, sub.area)
+            agente = self.agentes[sub.area]
             inicio_area = time.perf_counter()
-            resposta = self.agentes[sub.area].responder(pergunta, top_k, extras, historico_da_area, fatos=fatos)
-            return resposta, time.perf_counter() - inicio_area, fatos
+            if contexto_area and "contexto_app" in inspect.signature(agente.responder).parameters:
+                resposta = agente.responder(pergunta, top_k, extras, historico_da_area, fatos=fatos,
+                                            contexto_app=contexto_area)
+            else:
+                resposta = agente.responder(pergunta, top_k, extras, historico_da_area, fatos=fatos)
+            return resposta, time.perf_counter() - inicio_area, fatos, campos_entregues
 
         inicio = time.perf_counter()
         if self.agentes_em_paralelo and len(subperguntas) > 1:
@@ -798,10 +814,13 @@ class ServicoDeChat:
         tempos["agentes"] = time.perf_counter() - inicio
         respostas: Dict[str, ConsultantResponse] = {}
         fatos_usados: List[FatoDoUsuario] = []
-        for sub, (resposta, segundos, fatos) in zip(subperguntas, resultados):
+        contexto_campos_entregues: Dict[str, List[str]] = {}
+        for sub, (resposta, segundos, fatos, campos_entregues) in zip(subperguntas, resultados):
             respostas[sub.area] = resposta
             tempos[f"agente_{sub.area}"] = segundos
             fatos_usados += [f for f in fatos if f not in fatos_usados]
+            if campos_entregues:
+                contexto_campos_entregues[sub.area] = campos_entregues
 
         areas = list(respostas)
         self.historico.adicionar(usuario_id, conversa_id, chat, "usuario", mensagem, areas)
@@ -877,7 +896,7 @@ class ServicoDeChat:
             modo_sincronizacao=modo, citacoes=citacoes, redirecionamento=redirecionamento,
             reescrita=reescrita.origem, fatos_usados=[f.como_dict() for f in fatos_usados], redacao=redacao,
             texto_antes_da_redacao=antes, motivo_sincronizacao=motivo, detalhes_sincronizacao=detalhes,
-            intencao=intencao,
+            intencao=intencao, contexto_campos_entregues=contexto_campos_entregues,
         )
 
     def _registrar_lacunas(self, chat: str, usuario_id: str, conversa_id: str, subperguntas: Sequence[Subpergunta],
