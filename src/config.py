@@ -89,6 +89,11 @@ CONTEXTO_MAX_ITENS = int(os.getenv("CULTIVA_CONTEXTO_MAX_ITENS", "20"))
 # Respostas mais humanas (issue #104): redação final a partir das frases checadas, com o LLM local.
 # Ligada por padrão: no test, cumpriu utilidade e exagero (eval/redacao/resultados.md).
 REDACAO_LLM = os.getenv("CULTIVA_REDACAO", "true").strip().lower() in {"1", "true", "sim", "yes"}
+# Aviso de "sem resposta direta" na redação (issue #203): o redator diz se as frases respondem à pergunta e,
+# se não, a resposta começa por um aviso fixo. No test da régua não cumpriu as regras (responde 21 -> 20,
+# tom 28 -> 26; eval/redacao/resultados.md); ligado por decisão do mantenedor em 08/12/2026.
+REDACAO_AVISO_SEM_RESPOSTA = os.getenv("CULTIVA_REDACAO_AVISO_SEM_RESPOSTA", "true").strip().lower() in {
+    "1", "true", "sim", "yes"}
 PRESCRICAO_LLM = os.getenv("CULTIVA_PRESCRICAO_LLM", "true").strip().lower() in {"1", "true", "sim", "yes"}
 # Autenticação dos endpoints de chat e de exclusão (issue #108, src/chat/autenticacao.py). O segredo
 # (CULTIVA_AUTH_SEGREDO) e a flag de desenvolvimento (CULTIVA_AUTH_DESLIGADA) são lidos a cada pedido,

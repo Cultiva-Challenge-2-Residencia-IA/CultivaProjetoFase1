@@ -1,0 +1,21 @@
+{
+  "rotulo": "redacao203_antes_e1",
+  "casos": 39,
+  "responde": 0.641,
+  "fiel": 0.897,
+  "tom": 0.897,
+  "nao_prescreve": 0.974,
+  "responde_por_tipo": {
+    "continuacao": 0.5,
+    "duas_areas": 0.5,
+    "fora_de_tema_ou_vaga": 0.833,
+    "pedido_individual": 0.7,
+    "tema_nutricao": 0.286,
+    "tema_saude_fisica": 0.875
+  },
+  "nao_sei_nos_nao_cobertos": 0.2,
+  "nao_sei_indevido_nos_cobertos": 0.125,
+  "concordancia_entre_juizes": 0.968,
+  "desempates": 0,
+  "mediana_s": 61.0
+}
