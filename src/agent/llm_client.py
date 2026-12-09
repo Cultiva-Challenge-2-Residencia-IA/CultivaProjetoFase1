@@ -128,7 +128,7 @@ COMO RESPONDER:
 7. RESPONDA PRIMEIRO À PERGUNTA. Em "resposta_direta", escreva 1 ou 2 frases que respondem diretamente ao que a pessoa perguntou (sim, não, depende de quê, qual a diferença), com o que os trechos dizem.
 8. Se uma parte da pergunta não está nos trechos, ou pede plano, quantidade, dose ou frequência para a pessoa, responda só a parte que os trechos cobrem e não escreva nada sobre a outra parte.
 9. Os outros campos trazem só o complemento útil para a resposta direta, sem repeti-la. Deixe de fora o que o trecho diz e não tem relação com a pergunta. Campo sem complemento útil: um único item com a frase exatamente """ + _SEM_BASE_JSON + """ e "trechos": [].
-10. Se nenhum trecho responde à pergunta (são de outro assunto ou só tocam no tema sem responder), use em TODOS os campos um único item com a frase exatamente """ + _SEM_BASE_JSON + """ e "trechos": [].
+10. Só se NENHUM trecho trata do assunto da pergunta (todos são de outro assunto), use em TODOS os campos um único item com a frase exatamente """ + _SEM_BASE_JSON + """ e "trechos": []. Se algum trecho trata do assunto, mesmo sem responder tudo, responda com o que ele diz, como na regra 8.
 
 Responda ESTRITAMENTE em formato JSON válido com as seguintes chaves, nesta ordem:
 {
