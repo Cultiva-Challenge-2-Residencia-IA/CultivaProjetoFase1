@@ -57,7 +57,7 @@ from src.observabilidade import (
 from src.orquestrador.contexto_app import ContextoDoApp, projetar_para_area
 from src.orquestrador.conversa import resposta_social, resposta_social_valida, tipo_social
 from src.orquestrador.fatos import (CATEGORIA_CONDICAO_SAUDE, FatoDoUsuario, candidatos_em_texto, escolhidos,
-                                    extrair_fatos)
+                                    extrair_fatos, fato_seguro)
 from src.orquestrador.redator import AVISO_SEM_RESPOSTA_DIRETA, encaminhamento, esclarecimento_valido, redigir
 from src.orquestrador.reescrita import (INTENCOES_DE_CONTEUDO, MARCA_MENSAGEM_FIXA, LLMJson, Mensagem, Subpergunta,
                                            reescrever)
@@ -598,7 +598,14 @@ class ServicoDeChat:
             return []
         candidatos = self.fatos.validos(usuario_id, self.relogio(), self.prazo_fatos_dias, incluir_saude=saude)
         ocultar_fatos((f.texto, f.categoria) for f in candidatos)
-        return candidatos
+        # Segunda barreira (issue #216): o que já estava gravado e dispara o detector de prompt injection não
+        # chega aos prompts. Só a categoria vai ao log, nunca o texto.
+        seguros = [f for f in candidatos if fato_seguro(f.texto)]
+        if len(seguros) < len(candidatos):
+            logger.warning("%d fato(s) do Usuário não entregue(s): possível prompt injection (categorias: %s)",
+                           len(candidatos) - len(seguros),
+                           sorted({f.categoria for f in candidatos if not fato_seguro(f.texto)}))
+        return seguros
 
     def apagar_fato(self, usuario_id: str, fato_id: int) -> int:
         return self.fatos.apagar_fato(usuario_id, fato_id) if self.fatos is not None else 0
@@ -612,6 +619,8 @@ class ServicoDeChat:
             try:
                 extraidos = extrair_fatos(mascarar_dados_pessoais(mensagem), self.llm, saude)
                 ocultar_fatos((texto, categoria) for categoria, texto in extraidos)
+                # O fato extraído também passa pelo detector de prompt injection (issue #216).
+                extraidos = [(categoria, texto) for categoria, texto in extraidos if fato_seguro(texto)]
                 # A extração roda depois: o Usuário pode ter revogado o aceite, apagado a Conversa ou a
                 # conta nesse meio-tempo (LGPD, art. 18). Reconfere antes de gravar.
                 ainda_memoria, ainda_saude = self.consentimento(usuario_id)
