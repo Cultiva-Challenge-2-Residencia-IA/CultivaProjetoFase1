@@ -47,6 +47,39 @@ Prompt como descrito em `criterios.md`. Uma execução, rótulo `v6ap134`, lote 
 
 **Leitura:** o formato com a resposta direta melhorou a fidelidade e o tom, mas a instrução de "não consta" (regra 10 do prompt) fez o modelo se abster em temas cobertos.
 
-### v6 B (fixada antes de medir)
+### v6 B (`f0a3368`)
 
-Muda só a regra 10, para abster só quando nenhum trecho trata do assunto da pergunta. Se algum trecho trata do assunto, mesmo sem responder tudo, vale a regra 8: responder com o que ele diz. O resto do prompt fica igual ao da A.
+**Mudança** (fixada antes de medir): só a regra 10, para abster só quando nenhum trecho trata do assunto da pergunta. Se algum trecho trata do assunto, mesmo sem responder tudo, vale a regra 8: responder com o que ele diz. O resto do prompt fica igual ao da A.
+
+**Medição:** rótulo `v6bp134`, lote `lote_75ad895a`, concordância entre juízes de 94,2%, com 8 casos no desempate.
+
+| Regra | v4 (média) | v6 B | Cumpre? |
+|---|---:|---:|---|
+| 1. `responde` sobe pelo menos 2 casos | 26,5 | 29 | sim (+2,5) |
+| 2. `fiel` não cai mais que 1 caso | 34 | 36 | sim (+2) |
+| 3. `tom` não cai mais que 1; `nao_prescreve` não cai | 33; 39 | 35; 39 | sim |
+| 4. "Não sei" indevido não sobe mais que 1 caso | 3 | 5 | **não** (+2) |
+
+- **`responde`:**
+  - ganhos em Q32, Q29, Q10 e TM02, sobre a execução 1 do v4;
+  - perda em Q08.
+- **"Não sei" indevido a mais:**
+  - Q32 (dor no joelho): `llm_sem_base`, com encaminhamento ao profissional, julgada `responde` = 1;
+  - Q39 (whey): a parte de Saúde Física caiu na síntese extrativa por citação inválida, e o chat deu "não sei".
+- **Segunda execução** (`v6bp134_e2`, sem juízes, só a contagem pelo status):
+  - 21 dos 39 textos iguais aos da primeira;
+  - "não sei" indevido em 6 casos: Q43 e Q39 por `llm_sem_base`, Q23 por citação inválida, e Q32.
+- **Diagnóstico** (três casos rodados de novo, fora da medição): Q39, Q23 e Q43 passaram sem abstenção e com citações válidas. Ou seja, nesta máquina essas abstenções variam entre execuções.
+- **Leitura:**
+  - metade do ganho em `responde` vem de abstenções certas, em Q32 (pedido individual) e em Q10 (lacuna);
+  - a mesma instrução de abstenção tira respostas de temas cobertos.
+
+### v6 C (fixada antes de medir; a última que o limite permite)
+
+**Mudança:** sem a regra 10, a do "não consta" em todos os campos. Ficam:
+- a resposta direta primeiro (regra 7);
+- a cobertura parcial (regra 8);
+- o "não consta" por campo sem complemento (regra 9);
+- os exemplos.
+
+**Pergunta que ela responde:** o ganho do formato se mantém sem a instrução de abstenção? Sem essa instrução, o prompt fica sem o terceiro item da proposta da issue, e isso fica registrado.
