@@ -141,3 +141,18 @@ CULTIVA_LLM_TEMPERATURA=0 CULTIVA_LLM_SEMENTE=136 CULTIVA_PROMPT_SINTESE=v6 uv r
 ```
 
 **Para o mantenedor:** a regra 4 falhou por meio caso na média da versão C, e um dos casos que contam como indevidos é uma abstenção que os juízes aprovaram. Ligar o v6 contra a regra, como foi feito com o aviso da #203, é uma decisão do mantenedor, a registrar aqui. Se for ligado, o caminho é rodar o `test` uma vez com o v4 e o v6 C, pelas regras do `test` em `criterios.md`.
+
+## Decisão do mantenedor (09/12/2026)
+
+O mantenedor decidiu levar o v6 C ao `test` mesmo sem cumprir a regra 4 do `dev`, registrado aqui antes de rodar o `test`.
+
+**Motivos:**
+- o v6 C fica à frente do v4 em `responde`, `fiel` e `tom`, sem queda em `nao_prescreve`;
+- a regra 4 falhou por meio caso na média;
+- um dos "não sei" indevidos (Q32) é uma abstenção com encaminhamento que os juízes aprovaram;
+- as variações de 1 a 2 casos estão no ruído desta máquina.
+
+**O que vale daqui em diante:**
+- o `test` roda uma vez com o v4 e uma vez com o v6 C, pelas regras do `test` em `criterios.md`, sem ajuste do prompt depois;
+- se o `test` cumprir as regras, o padrão passa a `CULTIVA_PROMPT_SINTESE=v6`;
+- se não cumprir, o padrão continua `v4`.
