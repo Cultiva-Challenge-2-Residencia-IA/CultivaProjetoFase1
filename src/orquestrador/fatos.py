@@ -118,5 +118,18 @@ def escolhidos(ids: Any, fatos: Sequence[FatoDoUsuario]) -> List[FatoDoUsuario]:
     return saida
 
 
+CATEGORIA_RESTRICAO = "restricao_alergia"
+
+
+def com_restricoes(fatos: Sequence[FatoDoUsuario], candidatos: Sequence[FatoDoUsuario]) -> List[FatoDoUsuario]:
+    """Salvaguarda da issue #214: os fatos escolhidos mais toda restrição, intolerância ou alergia alimentar
+    dos candidatos, sem repetir."""
+    saida = list(fatos)
+    for fato in candidatos:
+        if fato.categoria == CATEGORIA_RESTRICAO and fato not in saida:
+            saida.append(fato)
+    return saida
+
+
 def area_do_fato(categoria: str) -> Optional[str]:
     return CATEGORIAS.get(categoria, (None, ""))[0]
