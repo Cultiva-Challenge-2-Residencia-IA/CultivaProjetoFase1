@@ -133,4 +133,11 @@ Rótulo `v6cp134`, duas execuções:
   - Q39 e Q23 caem na síntese extrativa por citação inválida só em algumas execuções.
 - **Ruído desta máquina:** só cerca de metade a dois terços dos textos se repetem entre execuções. Diferenças de 1 ou 2 casos no "não sei" indevido estão nessa faixa: o v6 B deu 5 e 6, e o v6 C, 4 e 5.
 
+**Fidelidade por frase (#12, regra 5):** não medida. A rodada do golden v2 (v4 e v6 C) foi interrompida pelo sistema por falta de memória antes de gravar resultado. Como as regras 1 e 4 já decidiram, ela fica como pendência informativa:
+
+```bash
+CULTIVA_LLM_TEMPERATURA=0 CULTIVA_LLM_SEMENTE=136 CULTIVA_PROMPT_SINTESE=v4 uv run python -m src.evaluation.fundamentacao medir --split dev
+CULTIVA_LLM_TEMPERATURA=0 CULTIVA_LLM_SEMENTE=136 CULTIVA_PROMPT_SINTESE=v6 uv run python -m src.evaluation.fundamentacao medir --split dev
+```
+
 **Para o mantenedor:** a regra 4 falhou por meio caso na média da versão C, e um dos casos que contam como indevidos é uma abstenção que os juízes aprovaram. Ligar o v6 contra a regra, como foi feito com o aviso da #203, é uma decisão do mantenedor, a registrar aqui. Se for ligado, o caminho é rodar o `test` uma vez com o v4 e o v6 C, pelas regras do `test` em `criterios.md`.
