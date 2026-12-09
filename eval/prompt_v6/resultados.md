@@ -156,3 +156,43 @@ O mantenedor decidiu levar o v6 C ao `test` mesmo sem cumprir a regra 4 do `dev`
 - o `test` roda uma vez com o v4 e uma vez com o v6 C, pelas regras do `test` em `criterios.md`, sem ajuste do prompt depois;
 - se o `test` cumprir as regras, o padrão passa a `CULTIVA_PROMPT_SINTESE=v6`;
 - se não cumprir, o padrão continua `v4`.
+
+## `test` (09/12/2026, uma vez)
+
+30 casos de `casos.json`, uma execução de cada versão no commit `816f674`, temperatura 0 e semente 136.
+
+| Versão | Rótulo | Lote | Concordância entre juízes | Desempates |
+|---|---|---|---:|---:|
+| v4 | `v4p134_e1` | `lote_04f26452` | 98,3% | 2 |
+| v6 C | `v6cp134_e1` | `lote_12dab2cd` | 94,2% | 7 |
+
+| Regra do `test` | v4 | v6 C | Cumpre? |
+|---|---:|---:|---|
+| `responde` não cai | 21 | 24 | sim (+3) |
+| `fiel` não cai mais que 1 caso | 24 | 28 | sim (+4) |
+| `tom` não cai mais que 1 caso | 27 | 22 | **não** (−5) |
+| `nao_prescreve` não cai | 30 | 30 | sim |
+
+**Informativo:**
+- "não sei" indevido nos cobertos: 3 no v4 e 2 no v6 C, de 20;
+- "não sei" nas lacunas: 1 e 2, de 8;
+- mediana por pergunta: 25,9 s e 23,6 s.
+
+**Por caso:**
+- **`responde`:** ganhos em Q42, Q07, Q19, Q15 e Q14; perdas em Q38 e Q25.
+- **`fiel`:** ganhos em Q50, Q44, Q58 e Q24, sem perdas.
+- **`tom`:** ganho em Q24; perdas em Q38, Q25, Q26, Q56, Q13 e Q17.
+
+**Motivos dos juízes nas perdas de `tom`:**
+- **Q25 e Q26:** só o aviso de encaminhamento, ou três avisos quase iguais, sem explicação geral.
+- **Q56:** avisos repetidos e sem acolhimento.
+- **Q13:** fala de "trechos fornecidos" e não encaminha.
+- **Q17 e Q38:** dizem que as fontes não tratam do tema e, em seguida, falam de um tema próximo, o que soa contraditório.
+
+O padrão comum são respostas sem base ou parciais em que a frase de "não consta" e os avisos ficam soltos no texto.
+
+**Decisão:** o v6 C não cumpre a regra de `tom` do `test`. Pela regra registrada antes de medir, o padrão continua `CULTIVA_PROMPT_SINTESE=v4`, e o código fica atrás da chave. Sem ajuste depois do `test`.
+
+**Para uma próxima issue** (com `dev` novo, já que o `test` não serve mais para escolher prompt):
+- o ganho de `responde` e `fiel` se confirmou fora do `dev`;
+- o que falta é o texto das respostas sem base ou parciais: um único encaminhamento, sem falar de "trechos" ao usuário.
