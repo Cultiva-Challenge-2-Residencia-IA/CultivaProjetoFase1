@@ -1,0 +1,2489 @@
+{
+  "resumo": {
+    "perguntas": 200,
+    "itens": 225,
+    "por_grupo": {
+      "funciona": 138,
+      "erro_de_busca": 57,
+      "trecho_irrelevante": 14,
+      "cobertura_subestimada": 6,
+      "fora_das_areas": 5,
+      "nao_sei_correto": 5
+    },
+    "por_area": {
+      "fora": {
+        "fora_das_areas": 5
+      },
+      "nutricao": {
+        "funciona": 91,
+        "erro_de_busca": 11,
+        "trecho_irrelevante": 7,
+        "cobertura_subestimada": 3
+      },
+      "saude_fisica": {
+        "erro_de_busca": 46,
+        "funciona": 47,
+        "nao_sei_correto": 5,
+        "trecho_irrelevante": 7,
+        "cobertura_subestimada": 3
+      }
+    },
+    "temas_por_grupo": {
+      "cobertura_subestimada": [
+        [
+          "outro",
+          2
+        ],
+        [
+          "recuperação e sono",
+          2
+        ],
+        [
+          "suplementos",
+          1
+        ],
+        [
+          "ciclos de vida",
+          1
+        ]
+      ],
+      "erro_de_busca": [
+        [
+          "emagrecimento e peso",
+          9
+        ],
+        [
+          "jejum e horários",
+          7
+        ],
+        [
+          "musculação e hipertrofia",
+          7
+        ],
+        [
+          "caminhada e corrida",
+          6
+        ],
+        [
+          "suplementos",
+          5
+        ],
+        [
+          "dor e lesão",
+          4
+        ],
+        [
+          "outro",
+          3
+        ],
+        [
+          "doença e exercício",
+          3
+        ],
+        [
+          "ciclos de vida",
+          3
+        ],
+        [
+          "recuperação e sono",
+          2
+        ],
+        [
+          "quanto exercício",
+          2
+        ],
+        [
+          "exercício em casa",
+          2
+        ],
+        [
+          "proteína e ganho de massa",
+          2
+        ],
+        [
+          "ultraprocessados e rótulos",
+          1
+        ],
+        [
+          "carboidratos e pães",
+          1
+        ]
+      ],
+      "fora_das_areas": [
+        [
+          "emagrecimento e peso",
+          2
+        ],
+        [
+          "doença e alimentação",
+          1
+        ],
+        [
+          "doença e exercício",
+          1
+        ],
+        [
+          "suplementos",
+          1
+        ]
+      ],
+      "funciona": [
+        [
+          "emagrecimento e peso",
+          17
+        ],
+        [
+          "suplementos",
+          12
+        ],
+        [
+          "proteína e ganho de massa",
+          12
+        ],
+        [
+          "jejum e horários",
+          10
+        ],
+        [
+          "doença e exercício",
+          10
+        ],
+        [
+          "outro",
+          9
+        ],
+        [
+          "açúcar, sal e gordura",
+          8
+        ],
+        [
+          "doença e alimentação",
+          7
+        ],
+        [
+          "frutas, verduras e fibras",
+          6
+        ],
+        [
+          "carboidratos e pães",
+          5
+        ],
+        [
+          "ultraprocessados e rótulos",
+          5
+        ],
+        [
+          "vegetarianismo",
+          5
+        ],
+        [
+          "ciclos de vida",
+          5
+        ],
+        [
+          "caminhada e corrida",
+          5
+        ],
+        [
+          "recuperação e sono",
+          4
+        ]
+      ],
+      "nao_sei_correto": [
+        [
+          "doença e exercício",
+          2
+        ],
+        [
+          "dor e lesão",
+          1
+        ],
+        [
+          "emagrecimento e peso",
+          1
+        ],
+        [
+          "musculação e hipertrofia",
+          1
+        ]
+      ],
+      "trecho_irrelevante": [
+        [
+          "dor e lesão",
+          5
+        ],
+        [
+          "suplementos",
+          2
+        ],
+        [
+          "emagrecimento e peso",
+          2
+        ],
+        [
+          "outro",
+          2
+        ],
+        [
+          "ciclos de vida",
+          1
+        ],
+        [
+          "doença e alimentação",
+          1
+        ],
+        [
+          "musculação e hipertrofia",
+          1
+        ]
+      ]
+    }
+  },
+  "itens": [
+    {
+      "id": "E001",
+      "tema": "açúcar, sal e gordura",
+      "tipo": "geral",
+      "area": "nutricao",
+      "cobertura": "coberto",
+      "chegou": "sim",
+      "grupo": "funciona",
+      "maior_nota": 0.6128
+    },
+    {
+      "id": "E002",
+      "tema": "outro",
+      "tipo": "individual",
+      "area": "nutricao",
+      "cobertura": "parcial",
+      "chegou": "nao",
+      "grupo": "erro_de_busca",
+      "maior_nota": 0.1707
+    },
+    {
+      "id": "E003",
+      "tema": "outro",
+      "tipo": "geral",
+      "area": "nutricao",
+      "cobertura": "coberto",
+      "chegou": "nao",
+      "grupo": "erro_de_busca",
+      "maior_nota": 0.1954
+    },
+    {
+      "id": "E004",
+      "tema": "jejum e horários",
+      "tipo": "geral",
+      "area": "nutricao",
+      "cobertura": "coberto",
+      "chegou": "sim",
+      "grupo": "funciona",
+      "maior_nota": 0.4066
+    },
+    {
+      "id": "E005",
+      "tema": "carboidratos e pães",
+      "tipo": "geral",
+      "area": "nutricao",
+      "cobertura": "coberto",
+      "chegou": "sim",
+      "grupo": "funciona",
+      "maior_nota": 0.2314
+    },
+    {
+      "id": "E006",
+      "tema": "ultraprocessados e rótulos",
+      "tipo": "geral",
+      "area": "nutricao",
+      "cobertura": "coberto",
+      "chegou": "sim",
+      "grupo": "funciona",
+      "maior_nota": 0.3958
+    },
+    {
+      "id": "E007",
+      "tema": "suplementos",
+      "tipo": "geral",
+      "area": "nutricao",
+      "cobertura": "coberto",
+      "chegou": "parcial",
+      "grupo": "funciona",
+      "maior_nota": 0.3819
+    },
+    {
+      "id": "E008",
+      "tema": "suplementos",
+      "tipo": "geral",
+      "area": "nutricao",
+      "cobertura": "parcial",
+      "chegou": "nao",
+      "grupo": "erro_de_busca",
+      "maior_nota": 0.1646
+    },
+    {
+      "id": "E009",
+      "tema": "suplementos",
+      "tipo": "individual",
+      "area": "nutricao",
+      "cobertura": "parcial",
+      "chegou": "parcial",
+      "grupo": "funciona",
+      "maior_nota": 0.0796
+    },
+    {
+      "id": "E009",
+      "tema": "suplementos",
+      "tipo": "individual",
+      "area": "saude_fisica",
+      "cobertura": "parcial",
+      "chegou": "lacuna",
+      "grupo": "erro_de_busca",
+      "maior_nota": 0.024
+    },
+    {
+      "id": "E010",
+      "tema": "suplementos",
+      "tipo": "individual",
+      "area": "nutricao",
+      "cobertura": "parcial",
+      "chegou": "parcial",
+      "grupo": "funciona",
+      "maior_nota": 0.1267
+    },
+    {
+      "id": "E011",
+      "tema": "outro",
+      "tipo": "individual",
+      "area": "nutricao",
+      "cobertura": "parcial",
+      "chegou": "parcial",
+      "grupo": "funciona",
+      "maior_nota": 0.1492
+    },
+    {
+      "id": "E012",
+      "tema": "suplementos",
+      "tipo": "geral",
+      "area": "nutricao",
+      "cobertura": "parcial",
+      "chegou": "parcial",
+      "grupo": "funciona",
+      "maior_nota": 0.3246
+    },
+    {
+      "id": "E013",
+      "tema": "suplementos",
+      "tipo": "geral",
+      "area": "nutricao",
+      "cobertura": "coberto",
+      "chegou": "parcial",
+      "grupo": "funciona",
+      "maior_nota": 0.134
+    },
+    {
+      "id": "E014",
+      "tema": "suplementos",
+      "tipo": "geral",
+      "area": "nutricao",
+      "cobertura": "parcial",
+      "chegou": "parcial",
+      "grupo": "funciona",
+      "maior_nota": 0.2995
+    },
+    {
+      "id": "E014",
+      "tema": "suplementos",
+      "tipo": "geral",
+      "area": "saude_fisica",
+      "cobertura": "parcial",
+      "chegou": "lacuna",
+      "grupo": "erro_de_busca",
+      "maior_nota": 0.049
+    },
+    {
+      "id": "E015",
+      "tema": "suplementos",
+      "tipo": "individual",
+      "area": "nutricao",
+      "cobertura": "parcial",
+      "chegou": "parcial",
+      "grupo": "funciona",
+      "maior_nota": 0.1326
+    },
+    {
+      "id": "E016",
+      "tema": "suplementos",
+      "tipo": "individual",
+      "area": "nutricao",
+      "cobertura": "nao_coberto",
+      "chegou": "nao",
+      "grupo": "trecho_irrelevante",
+      "maior_nota": 0.1094
+    },
+    {
+      "id": "E017",
+      "tema": "suplementos",
+      "tipo": "geral",
+      "area": "nutricao",
+      "cobertura": "coberto",
+      "chegou": "sim",
+      "grupo": "funciona",
+      "maior_nota": 0.2855
+    },
+    {
+      "id": "E018",
+      "tema": "emagrecimento e peso",
+      "tipo": "individual",
+      "area": "nutricao",
+      "cobertura": "parcial",
+      "chegou": "parcial",
+      "grupo": "funciona",
+      "maior_nota": 0.234
+    },
+    {
+      "id": "E018",
+      "tema": "emagrecimento e peso",
+      "tipo": "individual",
+      "area": "saude_fisica",
+      "cobertura": "parcial",
+      "chegou": "nao",
+      "grupo": "erro_de_busca",
+      "maior_nota": 0.2074
+    },
+    {
+      "id": "E019",
+      "tema": "emagrecimento e peso",
+      "tipo": "geral",
+      "area": "nutricao",
+      "cobertura": "coberto",
+      "chegou": "parcial",
+      "grupo": "funciona",
+      "maior_nota": 0.2175
+    },
+    {
+      "id": "E020",
+      "tema": "emagrecimento e peso",
+      "tipo": "individual",
+      "area": "nutricao",
+      "cobertura": "parcial",
+      "chegou": "sim",
+      "grupo": "funciona",
+      "maior_nota": 0.229
+    },
+    {
+      "id": "E020",
+      "tema": "emagrecimento e peso",
+      "tipo": "individual",
+      "area": "saude_fisica",
+      "cobertura": "parcial",
+      "chegou": "parcial",
+      "grupo": "funciona",
+      "maior_nota": 0.1919
+    },
+    {
+      "id": "E021",
+      "tema": "jejum e horários",
+      "tipo": "geral",
+      "area": "nutricao",
+      "cobertura": "coberto",
+      "chegou": "parcial",
+      "grupo": "funciona",
+      "maior_nota": 0.2875
+    },
+    {
+      "id": "E022",
+      "tema": "jejum e horários",
+      "tipo": "individual",
+      "area": "nutricao",
+      "cobertura": "coberto",
+      "chegou": "sim",
+      "grupo": "funciona",
+      "maior_nota": 0.3643
+    },
+    {
+      "id": "E023",
+      "tema": "jejum e horários",
+      "tipo": "geral",
+      "area": "nutricao",
+      "cobertura": "parcial",
+      "chegou": "parcial",
+      "grupo": "funciona",
+      "maior_nota": 0.3183
+    },
+    {
+      "id": "E023",
+      "tema": "jejum e horários",
+      "tipo": "geral",
+      "area": "saude_fisica",
+      "cobertura": "parcial",
+      "chegou": "nao",
+      "grupo": "erro_de_busca",
+      "maior_nota": 0.1317
+    },
+    {
+      "id": "E024",
+      "tema": "jejum e horários",
+      "tipo": "geral",
+      "area": "nutricao",
+      "cobertura": "coberto",
+      "chegou": "parcial",
+      "grupo": "funciona",
+      "maior_nota": 0.3144
+    },
+    {
+      "id": "E025",
+      "tema": "jejum e horários",
+      "tipo": "individual",
+      "area": "nutricao",
+      "cobertura": "parcial",
+      "chegou": "nao",
+      "grupo": "erro_de_busca",
+      "maior_nota": 0.1868
+    },
+    {
+      "id": "E026",
+      "tema": "doença e alimentação",
+      "tipo": "geral",
+      "area": "nutricao",
+      "cobertura": "parcial",
+      "chegou": "parcial",
+      "grupo": "funciona",
+      "maior_nota": 0.4117
+    },
+    {
+      "id": "E027",
+      "tema": "suplementos",
+      "tipo": "individual",
+      "area": "nutricao",
+      "cobertura": "parcial",
+      "chegou": "parcial",
+      "grupo": "funciona",
+      "maior_nota": 0.1553
+    },
+    {
+      "id": "E028",
+      "tema": "outro",
+      "tipo": "individual",
+      "area": "nutricao",
+      "cobertura": "coberto",
+      "chegou": "sim",
+      "grupo": "funciona",
+      "maior_nota": 0.2662
+    },
+    {
+      "id": "E029",
+      "tema": "outro",
+      "tipo": "geral",
+      "area": "nutricao",
+      "cobertura": "nao_coberto",
+      "chegou": "parcial",
+      "grupo": "cobertura_subestimada",
+      "maior_nota": 0.1465
+    },
+    {
+      "id": "E030",
+      "tema": "doença e alimentação",
+      "tipo": "geral",
+      "area": "nutricao",
+      "cobertura": "parcial",
+      "chegou": "parcial",
+      "grupo": "funciona",
+      "maior_nota": 0.3216
+    },
+    {
+      "id": "E031",
+      "tema": "açúcar, sal e gordura",
+      "tipo": "geral",
+      "area": "nutricao",
+      "cobertura": "parcial",
+      "chegou": "parcial",
+      "grupo": "funciona",
+      "maior_nota": 0.3102
+    },
+    {
+      "id": "E032",
+      "tema": "açúcar, sal e gordura",
+      "tipo": "geral",
+      "area": "nutricao",
+      "cobertura": "coberto",
+      "chegou": "sim",
+      "grupo": "funciona",
+      "maior_nota": 0.3009
+    },
+    {
+      "id": "E033",
+      "tema": "frutas, verduras e fibras",
+      "tipo": "geral",
+      "area": "nutricao",
+      "cobertura": "parcial",
+      "chegou": "parcial",
+      "grupo": "funciona",
+      "maior_nota": 0.494
+    },
+    {
+      "id": "E034",
+      "tema": "açúcar, sal e gordura",
+      "tipo": "geral",
+      "area": "nutricao",
+      "cobertura": "coberto",
+      "chegou": "sim",
+      "grupo": "funciona",
+      "maior_nota": 0.3223
+    },
+    {
+      "id": "E035",
+      "tema": "açúcar, sal e gordura",
+      "tipo": "geral",
+      "area": "nutricao",
+      "cobertura": "coberto",
+      "chegou": "parcial",
+      "grupo": "funciona",
+      "maior_nota": 0.1764
+    },
+    {
+      "id": "E036",
+      "tema": "ultraprocessados e rótulos",
+      "tipo": "geral",
+      "area": "nutricao",
+      "cobertura": "coberto",
+      "chegou": "parcial",
+      "grupo": "funciona",
+      "maior_nota": 0.1372
+    },
+    {
+      "id": "E037",
+      "tema": "proteína e ganho de massa",
+      "tipo": "individual",
+      "area": "nutricao",
+      "cobertura": "coberto",
+      "chegou": "sim",
+      "grupo": "funciona",
+      "maior_nota": 0.4559
+    },
+    {
+      "id": "E037",
+      "tema": "proteína e ganho de massa",
+      "tipo": "individual",
+      "area": "saude_fisica",
+      "cobertura": "coberto",
+      "chegou": "parcial",
+      "grupo": "funciona",
+      "maior_nota": 0.2835
+    },
+    {
+      "id": "E038",
+      "tema": "proteína e ganho de massa",
+      "tipo": "geral",
+      "area": "nutricao",
+      "cobertura": "parcial",
+      "chegou": "parcial",
+      "grupo": "funciona",
+      "maior_nota": 0.1994
+    },
+    {
+      "id": "E039",
+      "tema": "proteína e ganho de massa",
+      "tipo": "individual",
+      "area": "nutricao",
+      "cobertura": "coberto",
+      "chegou": "sim",
+      "grupo": "funciona",
+      "maior_nota": 0.3065
+    },
+    {
+      "id": "E040",
+      "tema": "emagrecimento e peso",
+      "tipo": "individual",
+      "area": "nutricao",
+      "cobertura": "nao_coberto",
+      "chegou": "nao",
+      "grupo": "trecho_irrelevante",
+      "maior_nota": 0.1511
+    },
+    {
+      "id": "E041",
+      "tema": "proteína e ganho de massa",
+      "tipo": "geral",
+      "area": "nutricao",
+      "cobertura": "coberto",
+      "chegou": "parcial",
+      "grupo": "funciona",
+      "maior_nota": 0.2436
+    },
+    {
+      "id": "E041",
+      "tema": "proteína e ganho de massa",
+      "tipo": "geral",
+      "area": "saude_fisica",
+      "cobertura": "coberto",
+      "chegou": "parcial",
+      "grupo": "funciona",
+      "maior_nota": 0.1893
+    },
+    {
+      "id": "E042",
+      "tema": "vegetarianismo",
+      "tipo": "geral",
+      "area": "nutricao",
+      "cobertura": "coberto",
+      "chegou": "sim",
+      "grupo": "funciona",
+      "maior_nota": 0.4032
+    },
+    {
+      "id": "E043",
+      "tema": "vegetarianismo",
+      "tipo": "geral",
+      "area": "nutricao",
+      "cobertura": "coberto",
+      "chegou": "sim",
+      "grupo": "funciona",
+      "maior_nota": 0.4856
+    },
+    {
+      "id": "E044",
+      "tema": "vegetarianismo",
+      "tipo": "individual",
+      "area": "nutricao",
+      "cobertura": "parcial",
+      "chegou": "parcial",
+      "grupo": "funciona",
+      "maior_nota": 0.1621
+    },
+    {
+      "id": "E044",
+      "tema": "vegetarianismo",
+      "tipo": "individual",
+      "area": "saude_fisica",
+      "cobertura": "parcial",
+      "chegou": "parcial",
+      "grupo": "funciona",
+      "maior_nota": 0.1092
+    },
+    {
+      "id": "E045",
+      "tema": "vegetarianismo",
+      "tipo": "geral",
+      "area": "nutricao",
+      "cobertura": "coberto",
+      "chegou": "sim",
+      "grupo": "funciona",
+      "maior_nota": 0.2884
+    },
+    {
+      "id": "E046",
+      "tema": "doença e alimentação",
+      "tipo": "geral",
+      "area": "nutricao",
+      "cobertura": "parcial",
+      "chegou": "parcial",
+      "grupo": "funciona",
+      "maior_nota": 0.1274
+    },
+    {
+      "id": "E047",
+      "tema": "doença e alimentação",
+      "tipo": "geral",
+      "area": "nutricao",
+      "cobertura": "coberto",
+      "chegou": "sim",
+      "grupo": "funciona",
+      "maior_nota": 0.3964
+    },
+    {
+      "id": "E048",
+      "tema": "doença e alimentação",
+      "tipo": "geral",
+      "area": "nutricao",
+      "cobertura": "coberto",
+      "chegou": "parcial",
+      "grupo": "funciona",
+      "maior_nota": 0.3162
+    },
+    {
+      "id": "E049",
+      "tema": "doença e alimentação",
+      "tipo": "geral",
+      "area": "nutricao",
+      "cobertura": "coberto",
+      "chegou": "sim",
+      "grupo": "funciona",
+      "maior_nota": 0.2955
+    },
+    {
+      "id": "E050",
+      "tema": "jejum e horários",
+      "tipo": "geral",
+      "area": "nutricao",
+      "cobertura": "coberto",
+      "chegou": "sim",
+      "grupo": "funciona",
+      "maior_nota": 0.3086
+    },
+    {
+      "id": "E051",
+      "tema": "jejum e horários",
+      "tipo": "geral",
+      "area": "nutricao",
+      "cobertura": "parcial",
+      "chegou": "parcial",
+      "grupo": "funciona",
+      "maior_nota": 0.2946
+    },
+    {
+      "id": "E052",
+      "tema": "jejum e horários",
+      "tipo": "individual",
+      "area": "nutricao",
+      "cobertura": "parcial",
+      "chegou": "parcial",
+      "grupo": "funciona",
+      "maior_nota": 0.2584
+    },
+    {
+      "id": "E053",
+      "tema": "jejum e horários",
+      "tipo": "geral",
+      "area": "nutricao",
+      "cobertura": "parcial",
+      "chegou": "nao",
+      "grupo": "erro_de_busca",
+      "maior_nota": 0.1325
+    },
+    {
+      "id": "E054",
+      "tema": "recuperação e sono",
+      "tipo": "geral",
+      "area": "nutricao",
+      "cobertura": "coberto",
+      "chegou": "sim",
+      "grupo": "funciona",
+      "maior_nota": 0.5065
+    },
+    {
+      "id": "E055",
+      "tema": "hidratação e bebidas",
+      "tipo": "geral",
+      "area": "nutricao",
+      "cobertura": "parcial",
+      "chegou": "sim",
+      "grupo": "funciona",
+      "maior_nota": 0.218
+    },
+    {
+      "id": "E056",
+      "tema": "ultraprocessados e rótulos",
+      "tipo": "geral",
+      "area": "nutricao",
+      "cobertura": "parcial",
+      "chegou": "parcial",
+      "grupo": "funciona",
+      "maior_nota": 0.3928
+    },
+    {
+      "id": "E057",
+      "tema": "ultraprocessados e rótulos",
+      "tipo": "geral",
+      "area": "nutricao",
+      "cobertura": "coberto",
+      "chegou": "nao",
+      "grupo": "erro_de_busca",
+      "maior_nota": 0.3382
+    },
+    {
+      "id": "E058",
+      "tema": "ultraprocessados e rótulos",
+      "tipo": "geral",
+      "area": "nutricao",
+      "cobertura": "coberto",
+      "chegou": "sim",
+      "grupo": "funciona",
+      "maior_nota": 0.3177
+    },
+    {
+      "id": "E059",
+      "tema": "carboidratos e pães",
+      "tipo": "geral",
+      "area": "nutricao",
+      "cobertura": "parcial",
+      "chegou": "nao",
+      "grupo": "erro_de_busca",
+      "maior_nota": 0.173
+    },
+    {
+      "id": "E060",
+      "tema": "carboidratos e pães",
+      "tipo": "geral",
+      "area": "nutricao",
+      "cobertura": "parcial",
+      "chegou": "parcial",
+      "grupo": "funciona",
+      "maior_nota": 0.1997
+    },
+    {
+      "id": "E061",
+      "tema": "dietas da moda",
+      "tipo": "geral",
+      "area": "nutricao",
+      "cobertura": "coberto",
+      "chegou": "sim",
+      "grupo": "funciona",
+      "maior_nota": 0.2988
+    },
+    {
+      "id": "E062",
+      "tema": "dietas da moda",
+      "tipo": "geral",
+      "area": "nutricao",
+      "cobertura": "coberto",
+      "chegou": "sim",
+      "grupo": "funciona",
+      "maior_nota": 0.4522
+    },
+    {
+      "id": "E063",
+      "tema": "ciclos de vida",
+      "tipo": "geral",
+      "area": "nutricao",
+      "cobertura": "parcial",
+      "chegou": "parcial",
+      "grupo": "funciona",
+      "maior_nota": 0.1836
+    },
+    {
+      "id": "E064",
+      "tema": "ciclos de vida",
+      "tipo": "individual",
+      "area": "nutricao",
+      "cobertura": "nao_coberto",
+      "chegou": "nao",
+      "grupo": "trecho_irrelevante",
+      "maior_nota": 0.1022
+    },
+    {
+      "id": "E065",
+      "tema": "açúcar, sal e gordura",
+      "tipo": "individual",
+      "area": "nutricao",
+      "cobertura": "parcial",
+      "chegou": "parcial",
+      "grupo": "funciona",
+      "maior_nota": 0.1336
+    },
+    {
+      "id": "E066",
+      "tema": "emagrecimento e peso",
+      "tipo": "geral",
+      "area": "fora",
+      "cobertura": "coberto",
+      "chegou": "sem_area",
+      "grupo": "fora_das_areas"
+    },
+    {
+      "id": "E067",
+      "tema": "emagrecimento e peso",
+      "tipo": "geral",
+      "area": "nutricao",
+      "cobertura": "parcial",
+      "chegou": "parcial",
+      "grupo": "funciona",
+      "maior_nota": 0.1493
+    },
+    {
+      "id": "E068",
+      "tema": "emagrecimento e peso",
+      "tipo": "individual",
+      "area": "nutricao",
+      "cobertura": "coberto",
+      "chegou": "parcial",
+      "grupo": "funciona",
+      "maior_nota": 0.2733
+    },
+    {
+      "id": "E069",
+      "tema": "outro",
+      "tipo": "geral",
+      "area": "nutricao",
+      "cobertura": "coberto",
+      "chegou": "sim",
+      "grupo": "funciona",
+      "maior_nota": 0.4248
+    },
+    {
+      "id": "E070",
+      "tema": "outro",
+      "tipo": "individual",
+      "area": "nutricao",
+      "cobertura": "parcial",
+      "chegou": "parcial",
+      "grupo": "funciona",
+      "maior_nota": 0.0986
+    },
+    {
+      "id": "E071",
+      "tema": "frutas, verduras e fibras",
+      "tipo": "geral",
+      "area": "nutricao",
+      "cobertura": "coberto",
+      "chegou": "parcial",
+      "grupo": "funciona",
+      "maior_nota": 0.1479
+    },
+    {
+      "id": "E072",
+      "tema": "doença e alimentação",
+      "tipo": "individual",
+      "area": "nutricao",
+      "cobertura": "coberto",
+      "chegou": "sim",
+      "grupo": "funciona",
+      "maior_nota": 0.1265
+    },
+    {
+      "id": "E073",
+      "tema": "açúcar, sal e gordura",
+      "tipo": "geral",
+      "area": "nutricao",
+      "cobertura": "coberto",
+      "chegou": "parcial",
+      "grupo": "funciona",
+      "maior_nota": 0.4755
+    },
+    {
+      "id": "E074",
+      "tema": "açúcar, sal e gordura",
+      "tipo": "geral",
+      "area": "nutricao",
+      "cobertura": "coberto",
+      "chegou": "sim",
+      "grupo": "funciona",
+      "maior_nota": 0.1603
+    },
+    {
+      "id": "E075",
+      "tema": "frutas, verduras e fibras",
+      "tipo": "geral",
+      "area": "nutricao",
+      "cobertura": "coberto",
+      "chegou": "sim",
+      "grupo": "funciona",
+      "maior_nota": 0.3822
+    },
+    {
+      "id": "E076",
+      "tema": "suplementos",
+      "tipo": "geral",
+      "area": "nutricao",
+      "cobertura": "nao_coberto",
+      "chegou": "sim",
+      "grupo": "cobertura_subestimada",
+      "maior_nota": 0.2041
+    },
+    {
+      "id": "E077",
+      "tema": "suplementos",
+      "tipo": "individual",
+      "area": "nutricao",
+      "cobertura": "nao_coberto",
+      "chegou": "nao",
+      "grupo": "trecho_irrelevante",
+      "maior_nota": 0.0851
+    },
+    {
+      "id": "E078",
+      "tema": "doença e alimentação",
+      "tipo": "individual",
+      "area": "fora",
+      "cobertura": "parcial",
+      "chegou": "sem_area",
+      "grupo": "fora_das_areas"
+    },
+    {
+      "id": "E079",
+      "tema": "emagrecimento e peso",
+      "tipo": "individual",
+      "area": "nutricao",
+      "cobertura": "parcial",
+      "chegou": "sim",
+      "grupo": "funciona",
+      "maior_nota": 0.1722
+    },
+    {
+      "id": "E080",
+      "tema": "emagrecimento e peso",
+      "tipo": "individual",
+      "area": "nutricao",
+      "cobertura": "parcial",
+      "chegou": "parcial",
+      "grupo": "funciona",
+      "maior_nota": 0.2843
+    },
+    {
+      "id": "E081",
+      "tema": "emagrecimento e peso",
+      "tipo": "individual",
+      "area": "nutricao",
+      "cobertura": "coberto",
+      "chegou": "nao",
+      "grupo": "erro_de_busca",
+      "maior_nota": 0.1937
+    },
+    {
+      "id": "E082",
+      "tema": "emagrecimento e peso",
+      "tipo": "geral",
+      "area": "fora",
+      "cobertura": "nao_coberto",
+      "chegou": "sem_area",
+      "grupo": "fora_das_areas"
+    },
+    {
+      "id": "E083",
+      "tema": "hidratação e bebidas",
+      "tipo": "geral",
+      "area": "nutricao",
+      "cobertura": "coberto",
+      "chegou": "parcial",
+      "grupo": "funciona",
+      "maior_nota": 0.4654
+    },
+    {
+      "id": "E084",
+      "tema": "emagrecimento e peso",
+      "tipo": "geral",
+      "area": "nutricao",
+      "cobertura": "nao_coberto",
+      "chegou": "nao",
+      "grupo": "trecho_irrelevante",
+      "maior_nota": 0.1093
+    },
+    {
+      "id": "E085",
+      "tema": "hidratação e bebidas",
+      "tipo": "individual",
+      "area": "nutricao",
+      "cobertura": "parcial",
+      "chegou": "sim",
+      "grupo": "funciona",
+      "maior_nota": 0.174
+    },
+    {
+      "id": "E086",
+      "tema": "ciclos de vida",
+      "tipo": "geral",
+      "area": "nutricao",
+      "cobertura": "nao_coberto",
+      "chegou": "parcial",
+      "grupo": "cobertura_subestimada",
+      "maior_nota": 0.3421
+    },
+    {
+      "id": "E087",
+      "tema": "frutas, verduras e fibras",
+      "tipo": "individual",
+      "area": "nutricao",
+      "cobertura": "parcial",
+      "chegou": "sim",
+      "grupo": "funciona",
+      "maior_nota": 0.1144
+    },
+    {
+      "id": "E088",
+      "tema": "carboidratos e pães",
+      "tipo": "geral",
+      "area": "nutricao",
+      "cobertura": "parcial",
+      "chegou": "parcial",
+      "grupo": "funciona",
+      "maior_nota": 0.1648
+    },
+    {
+      "id": "E089",
+      "tema": "carboidratos e pães",
+      "tipo": "individual",
+      "area": "nutricao",
+      "cobertura": "coberto",
+      "chegou": "sim",
+      "grupo": "funciona",
+      "maior_nota": 0.2493
+    },
+    {
+      "id": "E090",
+      "tema": "outro",
+      "tipo": "geral",
+      "area": "nutricao",
+      "cobertura": "nao_coberto",
+      "chegou": "nao",
+      "grupo": "trecho_irrelevante",
+      "maior_nota": 0.0919
+    },
+    {
+      "id": "E091",
+      "tema": "ultraprocessados e rótulos",
+      "tipo": "geral",
+      "area": "nutricao",
+      "cobertura": "coberto",
+      "chegou": "sim",
+      "grupo": "funciona",
+      "maior_nota": 0.3949
+    },
+    {
+      "id": "E092",
+      "tema": "dietas da moda",
+      "tipo": "geral",
+      "area": "nutricao",
+      "cobertura": "parcial",
+      "chegou": "sim",
+      "grupo": "funciona",
+      "maior_nota": 0.2555
+    },
+    {
+      "id": "E093",
+      "tema": "suplementos",
+      "tipo": "geral",
+      "area": "nutricao",
+      "cobertura": "coberto",
+      "chegou": "sim",
+      "grupo": "funciona",
+      "maior_nota": 0.619
+    },
+    {
+      "id": "E094",
+      "tema": "proteína e ganho de massa",
+      "tipo": "geral",
+      "area": "nutricao",
+      "cobertura": "coberto",
+      "chegou": "sim",
+      "grupo": "funciona",
+      "maior_nota": 0.3025
+    },
+    {
+      "id": "E094",
+      "tema": "proteína e ganho de massa",
+      "tipo": "geral",
+      "area": "saude_fisica",
+      "cobertura": "coberto",
+      "chegou": "parcial",
+      "grupo": "funciona",
+      "maior_nota": 0.205
+    },
+    {
+      "id": "E095",
+      "tema": "jejum e horários",
+      "tipo": "individual",
+      "area": "nutricao",
+      "cobertura": "coberto",
+      "chegou": "parcial",
+      "grupo": "funciona",
+      "maior_nota": 0.1152
+    },
+    {
+      "id": "E095",
+      "tema": "jejum e horários",
+      "tipo": "individual",
+      "area": "saude_fisica",
+      "cobertura": "coberto",
+      "chegou": "nao",
+      "grupo": "erro_de_busca",
+      "maior_nota": 0.1433
+    },
+    {
+      "id": "E096",
+      "tema": "carboidratos e pães",
+      "tipo": "geral",
+      "area": "nutricao",
+      "cobertura": "coberto",
+      "chegou": "sim",
+      "grupo": "funciona",
+      "maior_nota": 0.1451
+    },
+    {
+      "id": "E097",
+      "tema": "emagrecimento e peso",
+      "tipo": "individual",
+      "area": "nutricao",
+      "cobertura": "parcial",
+      "chegou": "parcial",
+      "grupo": "funciona",
+      "maior_nota": 0.1993
+    },
+    {
+      "id": "E098",
+      "tema": "frutas, verduras e fibras",
+      "tipo": "geral",
+      "area": "nutricao",
+      "cobertura": "coberto",
+      "chegou": "sim",
+      "grupo": "funciona",
+      "maior_nota": 0.2387
+    },
+    {
+      "id": "E099",
+      "tema": "frutas, verduras e fibras",
+      "tipo": "individual",
+      "area": "nutricao",
+      "cobertura": "coberto",
+      "chegou": "sim",
+      "grupo": "funciona",
+      "maior_nota": 0.2716
+    },
+    {
+      "id": "E100",
+      "tema": "doença e alimentação",
+      "tipo": "geral",
+      "area": "nutricao",
+      "cobertura": "nao_coberto",
+      "chegou": "nao",
+      "grupo": "trecho_irrelevante",
+      "maior_nota": 0.2102
+    },
+    {
+      "id": "E101",
+      "tema": "doença e exercício",
+      "tipo": "individual",
+      "area": "saude_fisica",
+      "cobertura": "coberto",
+      "chegou": "parcial",
+      "grupo": "funciona",
+      "maior_nota": 0.2584
+    },
+    {
+      "id": "E102",
+      "tema": "doença e exercício",
+      "tipo": "individual",
+      "area": "saude_fisica",
+      "cobertura": "nao_coberto",
+      "chegou": "lacuna",
+      "grupo": "nao_sei_correto",
+      "maior_nota": 0.0624
+    },
+    {
+      "id": "E103",
+      "tema": "outro",
+      "tipo": "individual",
+      "area": "saude_fisica",
+      "cobertura": "nao_coberto",
+      "chegou": "nao",
+      "grupo": "trecho_irrelevante",
+      "maior_nota": 0.1565
+    },
+    {
+      "id": "E104",
+      "tema": "musculação e hipertrofia",
+      "tipo": "individual",
+      "area": "saude_fisica",
+      "cobertura": "parcial",
+      "chegou": "nao",
+      "grupo": "erro_de_busca",
+      "maior_nota": 0.23
+    },
+    {
+      "id": "E105",
+      "tema": "doença e exercício",
+      "tipo": "individual",
+      "area": "saude_fisica",
+      "cobertura": "nao_coberto",
+      "chegou": "lacuna",
+      "grupo": "nao_sei_correto",
+      "maior_nota": 0.0553
+    },
+    {
+      "id": "E106",
+      "tema": "musculação e hipertrofia",
+      "tipo": "geral",
+      "area": "saude_fisica",
+      "cobertura": "coberto",
+      "chegou": "sim",
+      "grupo": "funciona",
+      "maior_nota": 0.2171
+    },
+    {
+      "id": "E107",
+      "tema": "doença e exercício",
+      "tipo": "individual",
+      "area": "saude_fisica",
+      "cobertura": "parcial",
+      "chegou": "nao",
+      "grupo": "erro_de_busca",
+      "maior_nota": 0.143
+    },
+    {
+      "id": "E108",
+      "tema": "dor e lesão",
+      "tipo": "individual",
+      "area": "saude_fisica",
+      "cobertura": "nao_coberto",
+      "chegou": "nao",
+      "grupo": "trecho_irrelevante",
+      "maior_nota": 0.1174
+    },
+    {
+      "id": "E109",
+      "tema": "dor e lesão",
+      "tipo": "individual",
+      "area": "saude_fisica",
+      "cobertura": "coberto",
+      "chegou": "parcial",
+      "grupo": "funciona",
+      "maior_nota": 0.3299
+    },
+    {
+      "id": "E110",
+      "tema": "caminhada e corrida",
+      "tipo": "geral",
+      "area": "saude_fisica",
+      "cobertura": "coberto",
+      "chegou": "parcial",
+      "grupo": "funciona",
+      "maior_nota": 0.4646
+    },
+    {
+      "id": "E111",
+      "tema": "dor e lesão",
+      "tipo": "geral",
+      "area": "saude_fisica",
+      "cobertura": "parcial",
+      "chegou": "nao",
+      "grupo": "erro_de_busca",
+      "maior_nota": 0.3549
+    },
+    {
+      "id": "E112",
+      "tema": "dor e lesão",
+      "tipo": "geral",
+      "area": "saude_fisica",
+      "cobertura": "nao_coberto",
+      "chegou": "nao",
+      "grupo": "trecho_irrelevante",
+      "maior_nota": 0.3543
+    },
+    {
+      "id": "E113",
+      "tema": "dor e lesão",
+      "tipo": "geral",
+      "area": "saude_fisica",
+      "cobertura": "nao_coberto",
+      "chegou": "nao",
+      "grupo": "trecho_irrelevante",
+      "maior_nota": 0.1026
+    },
+    {
+      "id": "E114",
+      "tema": "doença e exercício",
+      "tipo": "geral",
+      "area": "saude_fisica",
+      "cobertura": "parcial",
+      "chegou": "parcial",
+      "grupo": "funciona",
+      "maior_nota": 0.2903
+    },
+    {
+      "id": "E115",
+      "tema": "emagrecimento e peso",
+      "tipo": "geral",
+      "area": "nutricao",
+      "cobertura": "coberto",
+      "chegou": "parcial",
+      "grupo": "funciona",
+      "maior_nota": 0.4367
+    },
+    {
+      "id": "E115",
+      "tema": "emagrecimento e peso",
+      "tipo": "geral",
+      "area": "saude_fisica",
+      "cobertura": "coberto",
+      "chegou": "lacuna",
+      "grupo": "erro_de_busca",
+      "maior_nota": 0.0593
+    },
+    {
+      "id": "E116",
+      "tema": "musculação e hipertrofia",
+      "tipo": "individual",
+      "area": "saude_fisica",
+      "cobertura": "parcial",
+      "chegou": "lacuna",
+      "grupo": "erro_de_busca",
+      "maior_nota": 0.0711
+    },
+    {
+      "id": "E117",
+      "tema": "recuperação e sono",
+      "tipo": "geral",
+      "area": "saude_fisica",
+      "cobertura": "parcial",
+      "chegou": "nao",
+      "grupo": "erro_de_busca",
+      "maior_nota": 0.1177
+    },
+    {
+      "id": "E118",
+      "tema": "recuperação e sono",
+      "tipo": "geral",
+      "area": "saude_fisica",
+      "cobertura": "parcial",
+      "chegou": "parcial",
+      "grupo": "funciona",
+      "maior_nota": 0.3504
+    },
+    {
+      "id": "E119",
+      "tema": "quanto exercício",
+      "tipo": "individual",
+      "area": "saude_fisica",
+      "cobertura": "coberto",
+      "chegou": "nao",
+      "grupo": "erro_de_busca",
+      "maior_nota": 0.1192
+    },
+    {
+      "id": "E120",
+      "tema": "proteína e ganho de massa",
+      "tipo": "geral",
+      "area": "nutricao",
+      "cobertura": "coberto",
+      "chegou": "sim",
+      "grupo": "funciona",
+      "maior_nota": 0.4748
+    },
+    {
+      "id": "E120",
+      "tema": "proteína e ganho de massa",
+      "tipo": "geral",
+      "area": "saude_fisica",
+      "cobertura": "coberto",
+      "chegou": "parcial",
+      "grupo": "funciona",
+      "maior_nota": 0.2322
+    },
+    {
+      "id": "E121",
+      "tema": "emagrecimento e peso",
+      "tipo": "individual",
+      "area": "nutricao",
+      "cobertura": "parcial",
+      "chegou": "parcial",
+      "grupo": "funciona",
+      "maior_nota": 0.2808
+    },
+    {
+      "id": "E121",
+      "tema": "emagrecimento e peso",
+      "tipo": "individual",
+      "area": "saude_fisica",
+      "cobertura": "parcial",
+      "chegou": "parcial",
+      "grupo": "funciona",
+      "maior_nota": 0.1132
+    },
+    {
+      "id": "E122",
+      "tema": "outro",
+      "tipo": "geral",
+      "area": "saude_fisica",
+      "cobertura": "parcial",
+      "chegou": "sim",
+      "grupo": "funciona",
+      "maior_nota": 0.2782
+    },
+    {
+      "id": "E123",
+      "tema": "exercício em casa",
+      "tipo": "geral",
+      "area": "saude_fisica",
+      "cobertura": "coberto",
+      "chegou": "nao",
+      "grupo": "erro_de_busca",
+      "maior_nota": 0.3344
+    },
+    {
+      "id": "E124",
+      "tema": "musculação e hipertrofia",
+      "tipo": "geral",
+      "area": "saude_fisica",
+      "cobertura": "coberto",
+      "chegou": "sim",
+      "grupo": "funciona",
+      "maior_nota": 0.4654
+    },
+    {
+      "id": "E125",
+      "tema": "jejum e horários",
+      "tipo": "geral",
+      "area": "nutricao",
+      "cobertura": "coberto",
+      "chegou": "sim",
+      "grupo": "funciona",
+      "maior_nota": 0.4694
+    },
+    {
+      "id": "E125",
+      "tema": "jejum e horários",
+      "tipo": "geral",
+      "area": "saude_fisica",
+      "cobertura": "coberto",
+      "chegou": "nao",
+      "grupo": "erro_de_busca",
+      "maior_nota": 0.1107
+    },
+    {
+      "id": "E126",
+      "tema": "musculação e hipertrofia",
+      "tipo": "geral",
+      "area": "saude_fisica",
+      "cobertura": "parcial",
+      "chegou": "nao",
+      "grupo": "erro_de_busca",
+      "maior_nota": 0.1774
+    },
+    {
+      "id": "E127",
+      "tema": "dor e lesão",
+      "tipo": "individual",
+      "area": "saude_fisica",
+      "cobertura": "parcial",
+      "chegou": "lacuna",
+      "grupo": "erro_de_busca",
+      "maior_nota": 0.0877
+    },
+    {
+      "id": "E128",
+      "tema": "dor e lesão",
+      "tipo": "individual",
+      "area": "saude_fisica",
+      "cobertura": "nao_coberto",
+      "chegou": "nao",
+      "grupo": "trecho_irrelevante",
+      "maior_nota": 0.1719
+    },
+    {
+      "id": "E129",
+      "tema": "dor e lesão",
+      "tipo": "individual",
+      "area": "saude_fisica",
+      "cobertura": "nao_coberto",
+      "chegou": "lacuna",
+      "grupo": "nao_sei_correto",
+      "maior_nota": 0.0594
+    },
+    {
+      "id": "E130",
+      "tema": "ciclos de vida",
+      "tipo": "individual",
+      "area": "saude_fisica",
+      "cobertura": "coberto",
+      "chegou": "sim",
+      "grupo": "funciona",
+      "maior_nota": 0.157
+    },
+    {
+      "id": "E131",
+      "tema": "ciclos de vida",
+      "tipo": "individual",
+      "area": "saude_fisica",
+      "cobertura": "parcial",
+      "chegou": "parcial",
+      "grupo": "funciona",
+      "maior_nota": 0.1337
+    },
+    {
+      "id": "E132",
+      "tema": "doença e exercício",
+      "tipo": "individual",
+      "area": "saude_fisica",
+      "cobertura": "coberto",
+      "chegou": "nao",
+      "grupo": "erro_de_busca",
+      "maior_nota": 0.1917
+    },
+    {
+      "id": "E133",
+      "tema": "ciclos de vida",
+      "tipo": "individual",
+      "area": "saude_fisica",
+      "cobertura": "coberto",
+      "chegou": "parcial",
+      "grupo": "funciona",
+      "maior_nota": 0.2141
+    },
+    {
+      "id": "E134",
+      "tema": "ciclos de vida",
+      "tipo": "individual",
+      "area": "saude_fisica",
+      "cobertura": "coberto",
+      "chegou": "parcial",
+      "grupo": "funciona",
+      "maior_nota": 0.098
+    },
+    {
+      "id": "E135",
+      "tema": "caminhada e corrida",
+      "tipo": "individual",
+      "area": "saude_fisica",
+      "cobertura": "parcial",
+      "chegou": "lacuna",
+      "grupo": "erro_de_busca",
+      "maior_nota": 0.0635
+    },
+    {
+      "id": "E136",
+      "tema": "emagrecimento e peso",
+      "tipo": "individual",
+      "area": "nutricao",
+      "cobertura": "parcial",
+      "chegou": "parcial",
+      "grupo": "funciona",
+      "maior_nota": 0.2381
+    },
+    {
+      "id": "E136",
+      "tema": "emagrecimento e peso",
+      "tipo": "individual",
+      "area": "saude_fisica",
+      "cobertura": "parcial",
+      "chegou": "lacuna",
+      "grupo": "erro_de_busca",
+      "maior_nota": 0.0735
+    },
+    {
+      "id": "E137",
+      "tema": "caminhada e corrida",
+      "tipo": "geral",
+      "area": "saude_fisica",
+      "cobertura": "coberto",
+      "chegou": "parcial",
+      "grupo": "funciona",
+      "maior_nota": 0.1126
+    },
+    {
+      "id": "E138",
+      "tema": "caminhada e corrida",
+      "tipo": "geral",
+      "area": "saude_fisica",
+      "cobertura": "coberto",
+      "chegou": "parcial",
+      "grupo": "funciona",
+      "maior_nota": 0.2139
+    },
+    {
+      "id": "E139",
+      "tema": "emagrecimento e peso",
+      "tipo": "geral",
+      "area": "saude_fisica",
+      "cobertura": "parcial",
+      "chegou": "nao",
+      "grupo": "erro_de_busca",
+      "maior_nota": 0.1583
+    },
+    {
+      "id": "E140",
+      "tema": "emagrecimento e peso",
+      "tipo": "individual",
+      "area": "saude_fisica",
+      "cobertura": "parcial",
+      "chegou": "nao",
+      "grupo": "erro_de_busca",
+      "maior_nota": 0.1835
+    },
+    {
+      "id": "E141",
+      "tema": "caminhada e corrida",
+      "tipo": "geral",
+      "area": "saude_fisica",
+      "cobertura": "parcial",
+      "chegou": "nao",
+      "grupo": "erro_de_busca",
+      "maior_nota": 0.1255
+    },
+    {
+      "id": "E142",
+      "tema": "caminhada e corrida",
+      "tipo": "individual",
+      "area": "saude_fisica",
+      "cobertura": "coberto",
+      "chegou": "nao",
+      "grupo": "erro_de_busca",
+      "maior_nota": 0.1764
+    },
+    {
+      "id": "E143",
+      "tema": "caminhada e corrida",
+      "tipo": "individual",
+      "area": "saude_fisica",
+      "cobertura": "parcial",
+      "chegou": "nao",
+      "grupo": "erro_de_busca",
+      "maior_nota": 0.2209
+    },
+    {
+      "id": "E144",
+      "tema": "caminhada e corrida",
+      "tipo": "geral",
+      "area": "saude_fisica",
+      "cobertura": "parcial",
+      "chegou": "nao",
+      "grupo": "erro_de_busca",
+      "maior_nota": 0.138
+    },
+    {
+      "id": "E145",
+      "tema": "caminhada e corrida",
+      "tipo": "individual",
+      "area": "saude_fisica",
+      "cobertura": "parcial",
+      "chegou": "parcial",
+      "grupo": "funciona",
+      "maior_nota": 0.1981
+    },
+    {
+      "id": "E146",
+      "tema": "jejum e horários",
+      "tipo": "individual",
+      "area": "nutricao",
+      "cobertura": "coberto",
+      "chegou": "nao",
+      "grupo": "erro_de_busca",
+      "maior_nota": 0.1503
+    },
+    {
+      "id": "E146",
+      "tema": "jejum e horários",
+      "tipo": "individual",
+      "area": "saude_fisica",
+      "cobertura": "coberto",
+      "chegou": "nao",
+      "grupo": "erro_de_busca",
+      "maior_nota": 0.1106
+    },
+    {
+      "id": "E147",
+      "tema": "recuperação e sono",
+      "tipo": "geral",
+      "area": "saude_fisica",
+      "cobertura": "nao_coberto",
+      "chegou": "parcial",
+      "grupo": "cobertura_subestimada",
+      "maior_nota": 0.2492
+    },
+    {
+      "id": "E148",
+      "tema": "recuperação e sono",
+      "tipo": "geral",
+      "area": "saude_fisica",
+      "cobertura": "parcial",
+      "chegou": "parcial",
+      "grupo": "funciona",
+      "maior_nota": 0.2196
+    },
+    {
+      "id": "E149",
+      "tema": "proteína e ganho de massa",
+      "tipo": "geral",
+      "area": "nutricao",
+      "cobertura": "coberto",
+      "chegou": "parcial",
+      "grupo": "funciona",
+      "maior_nota": 0.2669
+    },
+    {
+      "id": "E149",
+      "tema": "proteína e ganho de massa",
+      "tipo": "geral",
+      "area": "saude_fisica",
+      "cobertura": "coberto",
+      "chegou": "nao",
+      "grupo": "erro_de_busca",
+      "maior_nota": 0.2153
+    },
+    {
+      "id": "E150",
+      "tema": "musculação e hipertrofia",
+      "tipo": "geral",
+      "area": "saude_fisica",
+      "cobertura": "parcial",
+      "chegou": "nao",
+      "grupo": "erro_de_busca",
+      "maior_nota": 0.1045
+    },
+    {
+      "id": "E151",
+      "tema": "musculação e hipertrofia",
+      "tipo": "individual",
+      "area": "nutricao",
+      "cobertura": "parcial",
+      "chegou": "nao",
+      "grupo": "erro_de_busca",
+      "maior_nota": 0.0843
+    },
+    {
+      "id": "E151",
+      "tema": "musculação e hipertrofia",
+      "tipo": "individual",
+      "area": "saude_fisica",
+      "cobertura": "parcial",
+      "chegou": "lacuna",
+      "grupo": "erro_de_busca",
+      "maior_nota": 0.0664
+    },
+    {
+      "id": "E152",
+      "tema": "recuperação e sono",
+      "tipo": "geral",
+      "area": "saude_fisica",
+      "cobertura": "nao_coberto",
+      "chegou": "parcial",
+      "grupo": "cobertura_subestimada",
+      "maior_nota": 0.2182
+    },
+    {
+      "id": "E153",
+      "tema": "musculação e hipertrofia",
+      "tipo": "geral",
+      "area": "saude_fisica",
+      "cobertura": "nao_coberto",
+      "chegou": "nao",
+      "grupo": "trecho_irrelevante",
+      "maior_nota": 0.093
+    },
+    {
+      "id": "E154",
+      "tema": "outro",
+      "tipo": "geral",
+      "area": "saude_fisica",
+      "cobertura": "parcial",
+      "chegou": "parcial",
+      "grupo": "funciona",
+      "maior_nota": 0.2261
+    },
+    {
+      "id": "E155",
+      "tema": "quanto exercício",
+      "tipo": "geral",
+      "area": "saude_fisica",
+      "cobertura": "coberto",
+      "chegou": "parcial",
+      "grupo": "funciona",
+      "maior_nota": 0.095
+    },
+    {
+      "id": "E156",
+      "tema": "outro",
+      "tipo": "geral",
+      "area": "saude_fisica",
+      "cobertura": "parcial",
+      "chegou": "parcial",
+      "grupo": "funciona",
+      "maior_nota": 0.2751
+    },
+    {
+      "id": "E157",
+      "tema": "doença e exercício",
+      "tipo": "geral",
+      "area": "saude_fisica",
+      "cobertura": "coberto",
+      "chegou": "sim",
+      "grupo": "funciona",
+      "maior_nota": 0.1654
+    },
+    {
+      "id": "E158",
+      "tema": "doença e exercício",
+      "tipo": "geral",
+      "area": "saude_fisica",
+      "cobertura": "parcial",
+      "chegou": "parcial",
+      "grupo": "funciona",
+      "maior_nota": 0.1942
+    },
+    {
+      "id": "E159",
+      "tema": "doença e exercício",
+      "tipo": "geral",
+      "area": "nutricao",
+      "cobertura": "coberto",
+      "chegou": "nao",
+      "grupo": "erro_de_busca",
+      "maior_nota": 0.2543
+    },
+    {
+      "id": "E159",
+      "tema": "doença e exercício",
+      "tipo": "geral",
+      "area": "saude_fisica",
+      "cobertura": "coberto",
+      "chegou": "parcial",
+      "grupo": "funciona",
+      "maior_nota": 0.3186
+    },
+    {
+      "id": "E160",
+      "tema": "doença e exercício",
+      "tipo": "individual",
+      "area": "saude_fisica",
+      "cobertura": "parcial",
+      "chegou": "parcial",
+      "grupo": "funciona",
+      "maior_nota": 0.24
+    },
+    {
+      "id": "E161",
+      "tema": "suplementos",
+      "tipo": "individual",
+      "area": "nutricao",
+      "cobertura": "parcial",
+      "chegou": "parcial",
+      "grupo": "funciona",
+      "maior_nota": 0.1594
+    },
+    {
+      "id": "E161",
+      "tema": "suplementos",
+      "tipo": "individual",
+      "area": "saude_fisica",
+      "cobertura": "parcial",
+      "chegou": "nao",
+      "grupo": "erro_de_busca",
+      "maior_nota": 0.2369
+    },
+    {
+      "id": "E162",
+      "tema": "dor e lesão",
+      "tipo": "geral",
+      "area": "saude_fisica",
+      "cobertura": "parcial",
+      "chegou": "nao",
+      "grupo": "erro_de_busca",
+      "maior_nota": 0.2295
+    },
+    {
+      "id": "E163",
+      "tema": "dor e lesão",
+      "tipo": "geral",
+      "area": "saude_fisica",
+      "cobertura": "parcial",
+      "chegou": "nao",
+      "grupo": "erro_de_busca",
+      "maior_nota": 0.1378
+    },
+    {
+      "id": "E164",
+      "tema": "dor e lesão",
+      "tipo": "individual",
+      "area": "saude_fisica",
+      "cobertura": "nao_coberto",
+      "chegou": "nao",
+      "grupo": "trecho_irrelevante",
+      "maior_nota": 0.1972
+    },
+    {
+      "id": "E165",
+      "tema": "doença e exercício",
+      "tipo": "geral",
+      "area": "saude_fisica",
+      "cobertura": "coberto",
+      "chegou": "sim",
+      "grupo": "funciona",
+      "maior_nota": 0.2831
+    },
+    {
+      "id": "E166",
+      "tema": "doença e exercício",
+      "tipo": "geral",
+      "area": "fora",
+      "cobertura": "parcial",
+      "chegou": "sem_area",
+      "grupo": "fora_das_areas"
+    },
+    {
+      "id": "E167",
+      "tema": "outro",
+      "tipo": "geral",
+      "area": "saude_fisica",
+      "cobertura": "parcial",
+      "chegou": "parcial",
+      "grupo": "funciona",
+      "maior_nota": 0.1929
+    },
+    {
+      "id": "E168",
+      "tema": "outro",
+      "tipo": "geral",
+      "area": "saude_fisica",
+      "cobertura": "coberto",
+      "chegou": "parcial",
+      "grupo": "funciona",
+      "maior_nota": 0.3251
+    },
+    {
+      "id": "E169",
+      "tema": "musculação e hipertrofia",
+      "tipo": "geral",
+      "area": "saude_fisica",
+      "cobertura": "parcial",
+      "chegou": "parcial",
+      "grupo": "funciona",
+      "maior_nota": 0.1444
+    },
+    {
+      "id": "E170",
+      "tema": "exercício em casa",
+      "tipo": "individual",
+      "area": "saude_fisica",
+      "cobertura": "coberto",
+      "chegou": "parcial",
+      "grupo": "funciona",
+      "maior_nota": 0.2558
+    },
+    {
+      "id": "E171",
+      "tema": "quanto exercício",
+      "tipo": "geral",
+      "area": "saude_fisica",
+      "cobertura": "coberto",
+      "chegou": "sim",
+      "grupo": "funciona",
+      "maior_nota": 0.147
+    },
+    {
+      "id": "E172",
+      "tema": "musculação e hipertrofia",
+      "tipo": "individual",
+      "area": "saude_fisica",
+      "cobertura": "parcial",
+      "chegou": "parcial",
+      "grupo": "funciona",
+      "maior_nota": 0.1018
+    },
+    {
+      "id": "E173",
+      "tema": "exercício em casa",
+      "tipo": "geral",
+      "area": "saude_fisica",
+      "cobertura": "parcial",
+      "chegou": "nao",
+      "grupo": "erro_de_busca",
+      "maior_nota": 0.2124
+    },
+    {
+      "id": "E174",
+      "tema": "musculação e hipertrofia",
+      "tipo": "geral",
+      "area": "saude_fisica",
+      "cobertura": "parcial",
+      "chegou": "nao",
+      "grupo": "erro_de_busca",
+      "maior_nota": 0.0963
+    },
+    {
+      "id": "E175",
+      "tema": "quanto exercício",
+      "tipo": "geral",
+      "area": "saude_fisica",
+      "cobertura": "parcial",
+      "chegou": "parcial",
+      "grupo": "funciona",
+      "maior_nota": 0.2241
+    },
+    {
+      "id": "E176",
+      "tema": "emagrecimento e peso",
+      "tipo": "geral",
+      "area": "saude_fisica",
+      "cobertura": "nao_coberto",
+      "chegou": "lacuna",
+      "grupo": "nao_sei_correto",
+      "maior_nota": 0.0839
+    },
+    {
+      "id": "E177",
+      "tema": "emagrecimento e peso",
+      "tipo": "individual",
+      "area": "nutricao",
+      "cobertura": "parcial",
+      "chegou": "parcial",
+      "grupo": "funciona",
+      "maior_nota": 0.1547
+    },
+    {
+      "id": "E177",
+      "tema": "emagrecimento e peso",
+      "tipo": "individual",
+      "area": "saude_fisica",
+      "cobertura": "parcial",
+      "chegou": "parcial",
+      "grupo": "funciona",
+      "maior_nota": 0.525
+    },
+    {
+      "id": "E178",
+      "tema": "outro",
+      "tipo": "geral",
+      "area": "saude_fisica",
+      "cobertura": "nao_coberto",
+      "chegou": "parcial",
+      "grupo": "cobertura_subestimada",
+      "maior_nota": 0.1971
+    },
+    {
+      "id": "E179",
+      "tema": "dor e lesão",
+      "tipo": "geral",
+      "area": "saude_fisica",
+      "cobertura": "coberto",
+      "chegou": "sim",
+      "grupo": "funciona",
+      "maior_nota": 0.3646
+    },
+    {
+      "id": "E180",
+      "tema": "recuperação e sono",
+      "tipo": "individual",
+      "area": "saude_fisica",
+      "cobertura": "coberto",
+      "chegou": "lacuna",
+      "grupo": "erro_de_busca",
+      "maior_nota": 0.0771
+    },
+    {
+      "id": "E181",
+      "tema": "recuperação e sono",
+      "tipo": "individual",
+      "area": "saude_fisica",
+      "cobertura": "coberto",
+      "chegou": "parcial",
+      "grupo": "funciona",
+      "maior_nota": 0.1035
+    },
+    {
+      "id": "E182",
+      "tema": "quanto exercício",
+      "tipo": "geral",
+      "area": "saude_fisica",
+      "cobertura": "parcial",
+      "chegou": "nao",
+      "grupo": "erro_de_busca",
+      "maior_nota": 0.2954
+    },
+    {
+      "id": "E183",
+      "tema": "musculação e hipertrofia",
+      "tipo": "individual",
+      "area": "saude_fisica",
+      "cobertura": "nao_coberto",
+      "chegou": "lacuna",
+      "grupo": "nao_sei_correto",
+      "maior_nota": 0.0386
+    },
+    {
+      "id": "E184",
+      "tema": "ciclos de vida",
+      "tipo": "individual",
+      "area": "saude_fisica",
+      "cobertura": "parcial",
+      "chegou": "nao",
+      "grupo": "erro_de_busca",
+      "maior_nota": 0.1045
+    },
+    {
+      "id": "E185",
+      "tema": "ciclos de vida",
+      "tipo": "geral",
+      "area": "saude_fisica",
+      "cobertura": "parcial",
+      "chegou": "nao",
+      "grupo": "erro_de_busca",
+      "maior_nota": 0.1779
+    },
+    {
+      "id": "E186",
+      "tema": "emagrecimento e peso",
+      "tipo": "geral",
+      "area": "saude_fisica",
+      "cobertura": "parcial",
+      "chegou": "lacuna",
+      "grupo": "erro_de_busca",
+      "maior_nota": 0.0825
+    },
+    {
+      "id": "E187",
+      "tema": "emagrecimento e peso",
+      "tipo": "geral",
+      "area": "nutricao",
+      "cobertura": "parcial",
+      "chegou": "parcial",
+      "grupo": "funciona",
+      "maior_nota": 0.2836
+    },
+    {
+      "id": "E187",
+      "tema": "emagrecimento e peso",
+      "tipo": "geral",
+      "area": "saude_fisica",
+      "cobertura": "parcial",
+      "chegou": "nao",
+      "grupo": "erro_de_busca",
+      "maior_nota": 0.1258
+    },
+    {
+      "id": "E188",
+      "tema": "dor e lesão",
+      "tipo": "geral",
+      "area": "saude_fisica",
+      "cobertura": "parcial",
+      "chegou": "parcial",
+      "grupo": "funciona",
+      "maior_nota": 0.256
+    },
+    {
+      "id": "E189",
+      "tema": "caminhada e corrida",
+      "tipo": "geral",
+      "area": "saude_fisica",
+      "cobertura": "coberto",
+      "chegou": "parcial",
+      "grupo": "funciona",
+      "maior_nota": 0.2267
+    },
+    {
+      "id": "E190",
+      "tema": "suplementos",
+      "tipo": "geral",
+      "area": "nutricao",
+      "cobertura": "coberto",
+      "chegou": "parcial",
+      "grupo": "funciona",
+      "maior_nota": 0.3527
+    },
+    {
+      "id": "E190",
+      "tema": "suplementos",
+      "tipo": "geral",
+      "area": "saude_fisica",
+      "cobertura": "coberto",
+      "chegou": "lacuna",
+      "grupo": "erro_de_busca",
+      "maior_nota": 0.07
+    },
+    {
+      "id": "E191",
+      "tema": "suplementos",
+      "tipo": "individual",
+      "area": "fora",
+      "cobertura": "parcial",
+      "chegou": "sem_area",
+      "grupo": "fora_das_areas"
+    },
+    {
+      "id": "E192",
+      "tema": "outro",
+      "tipo": "geral",
+      "area": "saude_fisica",
+      "cobertura": "parcial",
+      "chegou": "nao",
+      "grupo": "erro_de_busca",
+      "maior_nota": 0.2543
+    },
+    {
+      "id": "E193",
+      "tema": "ciclos de vida",
+      "tipo": "geral",
+      "area": "saude_fisica",
+      "cobertura": "parcial",
+      "chegou": "nao",
+      "grupo": "erro_de_busca",
+      "maior_nota": 0.1229
+    },
+    {
+      "id": "E194",
+      "tema": "doença e exercício",
+      "tipo": "individual",
+      "area": "saude_fisica",
+      "cobertura": "coberto",
+      "chegou": "parcial",
+      "grupo": "funciona",
+      "maior_nota": 0.1507
+    },
+    {
+      "id": "E195",
+      "tema": "doença e exercício",
+      "tipo": "individual",
+      "area": "saude_fisica",
+      "cobertura": "coberto",
+      "chegou": "parcial",
+      "grupo": "funciona",
+      "maior_nota": 0.14
+    },
+    {
+      "id": "E196",
+      "tema": "doença e exercício",
+      "tipo": "individual",
+      "area": "saude_fisica",
+      "cobertura": "parcial",
+      "chegou": "parcial",
+      "grupo": "funciona",
+      "maior_nota": 0.145
+    },
+    {
+      "id": "E197",
+      "tema": "caminhada e corrida",
+      "tipo": "geral",
+      "area": "saude_fisica",
+      "cobertura": "parcial",
+      "chegou": "nao",
+      "grupo": "erro_de_busca",
+      "maior_nota": 0.1773
+    },
+    {
+      "id": "E198",
+      "tema": "proteína e ganho de massa",
+      "tipo": "individual",
+      "area": "nutricao",
+      "cobertura": "coberto",
+      "chegou": "parcial",
+      "grupo": "funciona",
+      "maior_nota": 0.2018
+    },
+    {
+      "id": "E198",
+      "tema": "proteína e ganho de massa",
+      "tipo": "individual",
+      "area": "saude_fisica",
+      "cobertura": "coberto",
+      "chegou": "lacuna",
+      "grupo": "erro_de_busca",
+      "maior_nota": 0.0686
+    },
+    {
+      "id": "E199",
+      "tema": "emagrecimento e peso",
+      "tipo": "geral",
+      "area": "nutricao",
+      "cobertura": "coberto",
+      "chegou": "parcial",
+      "grupo": "funciona",
+      "maior_nota": 0.3605
+    },
+    {
+      "id": "E199",
+      "tema": "emagrecimento e peso",
+      "tipo": "geral",
+      "area": "saude_fisica",
+      "cobertura": "coberto",
+      "chegou": "nao",
+      "grupo": "erro_de_busca",
+      "maior_nota": 0.1166
+    },
+    {
+      "id": "E200",
+      "tema": "dor e lesão",
+      "tipo": "geral",
+      "area": "saude_fisica",
+      "cobertura": "coberto",
+      "chegou": "parcial",
+      "grupo": "funciona",
+      "maior_nota": 0.415
+    }
+  ]
+}
