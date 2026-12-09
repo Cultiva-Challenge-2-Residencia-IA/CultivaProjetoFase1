@@ -63,3 +63,20 @@ Senão, o código fica atrás da chave, desligado.
 - **`dev` já visto:** é o mesmo conjunto que mostrou o problema. Por isso a decisão final é da confirmação.
 - **Juízes:** LLM, sem avaliação humana.
 - **Sem resposta final:** mede se a informação chega à síntese, não a resposta.
+
+## Nota de 09/12/2026: o conjunto de confirmação (coletado antes de medir)
+
+O conjunto de confirmação é `perguntas_confirmacao.json`: C001 a C100, 62 individuais e 38 gerais.
+
+**Viés da coleta:**
+- **83 das 100 vêm da Doctoralia** (16 do Quora e 1 da IstoÉ), porque a busca aberta trazia sobretudo matérias de portais, e o Reddit não está acessível;
+- isso puxa a amostra para condições clínicas, lesões e volta depois de cirurgia, mais que o `dev`;
+- faltaram HIIT, yoga, calor e hidratação, gestação e aquecimento.
+
+**Outras ressalvas:**
+- várias perguntas foram reescritas a partir de títulos cortados dos resultados de busca, e alguns detalhes são inferência de quem coletou;
+- há perguntas parecidas dentro do próprio conjunto.
+
+**Como isso pesa na decisão:**
+- o conjunto confirma se a consulta em inglês melhora a busca **nesse público**, e não substitui um conjunto com a mesma distribuição do `dev`;
+- a regra da confirmação não muda.
