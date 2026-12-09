@@ -28,6 +28,8 @@ EXPLORACAO = PROJECT_ROOT / "eval" / "exploracao"
 JUIZ = PASTA / "juiz"
 AREA = "saude_fisica"
 CONDICOES = ("base", "hyde", "ingles1", "ingles3")
+# Escolhida no `dev` (eval/consulta_ingles/resultados.md); a confirmação mede só ela contra a `base`.
+CONDICAO_ESCOLHIDA = "ingles1"
 TRECHOS_NO_LOTE = 4
 TAMANHO_DO_LOTE = 50
 
@@ -48,6 +50,10 @@ def perguntas_do_conjunto(conjunto: str) -> List[Dict[str, Any]]:
     else:
         perguntas = _ler(PASTA / "perguntas_confirmacao.json")
     return [p for p in perguntas if AREA in areas_da_pergunta(p)]
+
+
+def condicoes(conjunto: str) -> Tuple[str, ...]:
+    return CONDICOES if conjunto == "dev" else ("base", CONDICAO_ESCOLHIDA)
 
 
 def consultas_extras(condicao: str, consultas: Dict[str, Any]) -> List[str]:
@@ -96,7 +102,7 @@ def buscar(conjunto: str) -> int:
     reranker = RerankerCruzado(RERANKER_MODELO)
     consultas = _ler(PASTA / f"consultas_{conjunto}.json")["itens"]
     perguntas = perguntas_do_conjunto(conjunto)
-    for condicao in CONDICOES:
+    for condicao in condicoes(conjunto):
         saida = []
         for p in perguntas:
             inicio = time.perf_counter()
@@ -139,7 +145,7 @@ def lotes(conjunto: str) -> int:
     perguntas = {p["id"]: p for p in perguntas_do_conjunto(conjunto)}
     conhecidos = julgamentos_conhecidos(conjunto)
     a_julgar: Dict[str, Dict[str, Any]] = {}
-    for condicao in CONDICOES:
+    for condicao in condicoes(conjunto):
         for reg in _ler(PASTA / f"busca_{conjunto}_{condicao}.json"):
             k = chave(reg["id"], reg["trechos"])
             if reg["lacuna"] or not reg["trechos"] or k in conhecidos or k in a_julgar:
@@ -191,7 +197,7 @@ def relatorio(conjunto: str) -> int:
     consultas = _ler(PASTA / f"consultas_{conjunto}.json")["itens"]
     resumo: Dict[str, Any] = {}
     por_item: Dict[str, Dict[str, Tuple[str, str]]] = {}
-    for condicao in CONDICOES:
+    for condicao in condicoes(conjunto):
         grupos, chegou, faltam, tempos = Counter(), Counter(), 0, []
         for reg in _ler(PASTA / f"busca_{conjunto}_{condicao}.json"):
             if reg["lacuna"]:
@@ -216,7 +222,7 @@ def relatorio(conjunto: str) -> int:
                                      and v.get("base", ("", ""))[1] != "funciona"),
                     "perdeu": sorted(i for i, v in por_item.items() if c in v and v[c][1] != "funciona"
                                      and v.get("base", ("", ""))[1] == "funciona")}
-                for c in CONDICOES if c != "base"}
+                for c in condicoes(conjunto) if c != "base"}
     _gravar(PASTA / f"relatorio_{conjunto}.json", {"resumo": resumo, "mudancas": mudancas})
     print(json.dumps({"resumo": resumo, "mudancas": {c: {k: len(v) for k, v in m.items()} for c, m in mudancas.items()}},
                      ensure_ascii=False, indent=2))
