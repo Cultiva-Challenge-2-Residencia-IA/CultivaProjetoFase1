@@ -40,6 +40,8 @@ from src.config import (AGENTES_EM_PARALELO, FATOS_PRAZO_DIAS, HYDE_NA_BUSCA, HY
                         SUBPERGUNTA_NA_BUSCA_ESTUDOS, SUBPERGUNTA_NA_BUSCA_NUTRICAO,
                         SUBPERGUNTA_NA_BUSCA_SAUDE_FISICA, TOP_K_FINAL)
 from src.agent.estado_ollama import estado_por_mensagem
+from src.agent.guardrails import LAW_8234_COMPLIANCE_NOTICE
+from src.agents.fisica.guardrail import AVISO_LEI_9696
 from src.guardrails.injection import MENSAGEM_INJECAO, has_prompt_injection
 from src.guardrails.pii import mascarar_dados_pessoais
 from src.guardrails.portoes import avaliar_portoes_de_saude
@@ -78,6 +80,8 @@ MENSAGEM_FORA_DAS_AREAS = (
     "Não consigo ajudar com essa pergunta. O CULTIVA responde sobre Nutrição, Saúde Física e Estudos, "
     "sempre com base em fontes verificadas."
 )
+# Nota legal fixa de cada área (RN02): quando está no texto, o profissional já foi indicado (issue #219).
+NOTA_LEGAL_POR_AREA = {AREA_NUTRICAO: LAW_8234_COMPLIANCE_NOTICE, AREA_SAUDE_FISICA: AVISO_LEI_9696}
 # Pedido individual com condição de saúde (issue #129): o encaminhamento entra por código.
 ENCAMINHAMENTO_CONDICAO = (
     "Como você citou uma condição de saúde, converse com um profissional de saúde antes de mudar sua "
@@ -311,7 +315,10 @@ def com_indicacao_do_profissional(texto: str, areas: Sequence[str]) -> str:
     como a mensagem de lacuna. Não repete a indicação que o texto já traz (a nota legal, por exemplo)."""
     if not texto.startswith(AVISO_SEM_RESPOSTA_DIRETA):
         return texto
-    profissionais = [PROFISSIONAL_POR_AREA[a] for a in areas if a in PROFISSIONAL_POR_AREA]
+    # A nota legal da área já indica o profissional, com outra redação ("um(a) nutricionista"): sem
+    # isto, o fim repetia a indicação logo depois da nota (issue #219).
+    profissionais = [PROFISSIONAL_POR_AREA[a] for a in areas
+                     if a in PROFISSIONAL_POR_AREA and NOTA_LEGAL_POR_AREA.get(a, "\0") not in texto]
     profissionais = [p for n, p in enumerate(profissionais) if p not in profissionais[:n]]
     if not profissionais or all(p in texto for p in profissionais):
         return texto
