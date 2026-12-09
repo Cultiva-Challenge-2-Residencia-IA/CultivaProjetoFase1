@@ -167,12 +167,14 @@ def grupo(cobertura: str, chegou: str) -> str:
 
 def relatorio() -> int:
     perguntas = {p["id"]: p for p in _ler(PASTA / "perguntas.json")}
-    cobertura = _ler(PASTA / "cobertura.json")  # tema -> {"cobertura": ..., "evidencia": ...}
+    # id -> {"macrotema", "cobertura", "evidencia"}, decidido por subagentes que leem o corpus.
+    cobertura = _ler(PASTA / "cobertura.json")
     relevancia = _ler(PASTA / "relevancia.json")
     linhas = []
     for reg in _ler(PASTA / "busca.json"):
         p = perguntas[reg["id"]]
-        cob = cobertura.get(p["tema"], {}).get("cobertura", "sem_tema")
+        cob = cobertura.get(p["id"], {}).get("cobertura", "sem_cobertura_decidida")
+        p = {**p, "tema": cobertura.get(p["id"], {}).get("macrotema", p["tema"])}
         if not reg["areas"]:
             linhas.append({"id": p["id"], "tema": p["tema"], "tipo": p["tipo"], "area": "fora", "cobertura": cob,
                            "chegou": "sem_area", "grupo": "fora_das_areas"})

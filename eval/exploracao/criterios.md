@@ -61,3 +61,42 @@ Cruzando cobertura (1) e busca (2 e 3), cada pergunta cai num destes grupos:
 - **Sem resposta completa:** esta medição não mede a resposta final (fidelidade e tom); ela mede só se a informação certa chegaria ao modelo.
 - **Frequência:** reflete o que aparece nas páginas públicas, e não o uso do CULTIVA.
 - **Juízes:** LLM, sem avaliação humana independente.
+
+## Nota de 09/12/2026: cobertura por pergunta (depois da coleta, antes de medir)
+
+Na coleta de Nutrição, cada pergunta recebeu um tema próprio, e a cobertura por tema (item 1) não agruparia nada.
+
+**Mudança:**
+- a cobertura passa a ser decidida **por pergunta**, por subagentes que leem o corpus aprovado, em 4 partes de 50;
+- cada pergunta recebe também um **macrotema** de uma lista fixa, usado para agrupar o relatório.
+
+**Lista fixa de macrotemas:**
+- emagrecimento e peso;
+- proteína e ganho de massa;
+- suplementos;
+- açúcar, sal e gordura;
+- carboidratos e pães;
+- frutas, verduras e fibras;
+- jejum e horários;
+- dietas da moda;
+- vegetarianismo;
+- ultraprocessados e rótulos;
+- hidratação e bebidas;
+- doença e alimentação;
+- ciclos de vida (gestação, criança, idoso);
+- quanto exercício;
+- caminhada e corrida;
+- musculação e hipertrofia;
+- alongamento e aquecimento;
+- dor e lesão;
+- recuperação e sono;
+- doença e exercício;
+- exercício em casa;
+- outro.
+
+**A coleta:**
+- 200 perguntas: 125 gerais e 75 individuais;
+- quase todas do pt.quora.com e da doctoralia.com.br, porque o Reddit e várias páginas de notícias bloquearam a leitura;
+- a seção "as pessoas também perguntam" não apareceu nos resultados de busca.
+
+Isso concentra a amostra em perguntas de fórum e de consultório.
