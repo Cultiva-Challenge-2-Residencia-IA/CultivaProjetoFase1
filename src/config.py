@@ -158,9 +158,12 @@ EMBEDDINGS_GPU = os.getenv("CULTIVA_EMBEDDINGS_GPU", "false").strip().lower() in
 # máquina com duas placas, deixe o gemma do Ollama sozinho na maior e os embeddings na outra.
 EMBEDDINGS_GPU_ID = int(os.getenv("CULTIVA_EMBEDDINGS_GPU_ID", "0"))
 # Parâmetros do índice HNSW do ChromaDB. Com os padrões, a busca aproximada perdia vizinhos
-# e variava a cada carga do índice; com 200, o top-24 coincide com a busca exata no corpus atual.
+# e variava a cada carga do índice; com `ef_search` 200, o top-24 coincidia com a busca exata no corpus de
+# Nutrição e Saúde Física, mas com os 673 Trechos de Estudos (3.027 aprovados) o recall caiu a 98,7% no CI
+# (a construção do índice é multithread, então varia a cada vez). Com 400, 6 de 6 construções com 4 CPUs
+# acertaram 384 de 384 vizinhos, e a busca leva o mesmo tempo (o custo é o embedding da pergunta).
 HNSW_EF_CONSTRUCTION = int(os.getenv("HNSW_EF_CONSTRUCTION", "200"))
-HNSW_EF_SEARCH = int(os.getenv("HNSW_EF_SEARCH", "200"))
+HNSW_EF_SEARCH = int(os.getenv("HNSW_EF_SEARCH", "400"))
 
 # Provedor de LLM ("groq", "ollama" ou "auto")
 LLM_PROVIDER = os.getenv("LLM_PROVIDER", "ollama").lower()
