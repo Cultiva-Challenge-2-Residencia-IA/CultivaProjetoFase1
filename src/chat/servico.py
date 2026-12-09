@@ -40,6 +40,8 @@ from src.config import (AGENTES_EM_PARALELO, FATOS_PRAZO_DIAS, HYDE_NA_BUSCA, HY
                         SUBPERGUNTA_NA_BUSCA_ESTUDOS, SUBPERGUNTA_NA_BUSCA_NUTRICAO,
                         SUBPERGUNTA_NA_BUSCA_SAUDE_FISICA, TOP_K_FINAL)
 from src.agent.estado_ollama import estado_por_mensagem
+from src.agent.guardrails import LAW_8234_COMPLIANCE_NOTICE
+from src.agents.fisica.guardrail import AVISO_LEI_9696
 from src.guardrails.injection import MENSAGEM_INJECAO, has_prompt_injection
 from src.guardrails.pii import mascarar_dados_pessoais
 from src.guardrails.portoes import avaliar_portoes_de_saude
@@ -64,7 +66,7 @@ from src.orquestrador.reescrita import (INTENCOES_DE_CONTEUDO, MARCA_MENSAGEM_FI
 from src.orquestrador.roteamento import AREA_ESTUDOS, AREA_NUTRICAO, AREA_SAUDE_FISICA, AREAS, rotear_por_regras
 from src.orquestrador.sincronizador import MARCADOR_T, NOMES_DAS_AREAS, RespostaDeArea, sincronizar
 from src.rag.abstencao import MENSAGEM_NAO_SEI
-from src.rag.relevancia import PROFISSIONAL_POR_AREA
+from src.rag.relevancia import INDICACAO_DO_PROFISSIONAL, PROFISSIONAL_POR_AREA
 from src.rag.verificador.citacoes import FRASE_SEM_BASE, MARCADOR, dividir_frases
 from src.retrieval.hybrid_retriever import normalize_text
 from src.retrieval.taco_tool import CABECALHO_DADOS_TACO
@@ -78,6 +80,8 @@ MENSAGEM_FORA_DAS_AREAS = (
     "Não consigo ajudar com essa pergunta. O CULTIVA responde sobre Nutrição, Saúde Física e Estudos, "
     "sempre com base em fontes verificadas."
 )
+# Nota legal fixa de cada área (RN02): quando está no texto, o profissional já foi indicado (issue #219).
+NOTA_LEGAL_POR_AREA = {AREA_NUTRICAO: LAW_8234_COMPLIANCE_NOTICE, AREA_SAUDE_FISICA: AVISO_LEI_9696}
 # Pedido individual com condição de saúde (issue #129): o encaminhamento entra por código.
 ENCAMINHAMENTO_CONDICAO = (
     "Como você citou uma condição de saúde, converse com um profissional de saúde antes de mudar sua "
@@ -311,7 +315,10 @@ def com_indicacao_do_profissional(texto: str, areas: Sequence[str]) -> str:
     como a mensagem de lacuna. Não repete a indicação que o texto já traz (a nota legal, por exemplo)."""
     if not texto.startswith(AVISO_SEM_RESPOSTA_DIRETA):
         return texto
-    profissionais = [PROFISSIONAL_POR_AREA[a] for a in areas if a in PROFISSIONAL_POR_AREA]
+    # A nota legal da área já indica o profissional, com outra redação ("um(a) nutricionista"): sem
+    # isto, o fim repetia a indicação logo depois da nota (issue #219).
+    profissionais = [PROFISSIONAL_POR_AREA[a] for a in areas
+                     if a in PROFISSIONAL_POR_AREA and NOTA_LEGAL_POR_AREA.get(a, "\0") not in texto]
     profissionais = [p for n, p in enumerate(profissionais) if p not in profissionais[:n]]
     if not profissionais or all(p in texto for p in profissionais):
         return texto
@@ -377,6 +384,10 @@ def texto_da_resposta(resposta: ConsultantResponse, com_nota_legal: bool = True,
     # Pedido individual (Lei 8.234/1991 ou 9.696/1998): a nota curta vem no fim (issue #118).
     if (com_nota_legal and resposta.guardrail_triggered and resposta.legal_compliance_notice
             and not resposta.prompt_injection_detected):
+        # A nota já indica o profissional: a indicação do fim da mensagem de lacuna sai (issue #219).
+        paragrafos_finais = texto.split("\n\n")
+        if len(paragrafos_finais) > 1 and paragrafos_finais[-1].startswith(INDICACAO_DO_PROFISSIONAL):
+            texto = "\n\n".join(paragrafos_finais[:-1])
         return f"{texto}\n\n{resposta.legal_compliance_notice}" if texto else resposta.legal_compliance_notice
     return texto
 
