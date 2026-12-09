@@ -83,3 +83,54 @@ Prompt como descrito em `criterios.md`. Uma execução, rótulo `v6ap134`, lote 
 - os exemplos.
 
 **Pergunta que ela responde:** o ganho do formato se mantém sem a instrução de abstenção? Sem essa instrução, o prompt fica sem o terceiro item da proposta da issue, e isso fica registrado.
+
+### v6 C (`2d56fb7`): resultado
+
+Rótulo `v6cp134`, duas execuções:
+
+| Execução | Lote | Concordância entre juízes | Desempates |
+|---|---|---:|---:|
+| 1 | `lote_fe72c85a` | 99,4% | 1 |
+| 2 | `lote_fbf06138` | 96,8% | 5 |
+
+21 dos 39 textos saíram iguais nas duas execuções.
+
+| Regra | v4 (média) | C, execução 1 | C, execução 2 | C, média | Cumpre? |
+|---|---:|---:|---:|---:|---|
+| 1. `responde` sobe pelo menos 2 casos | 26,5 | 28 | 29 | 28,5 | na média sim (+2,0); na execução 1, não (+1,5) |
+| 2. `fiel` não cai mais que 1 caso | 34 | 36 | 36 | 36 | sim |
+| 3. `tom` não cai mais que 1; `nao_prescreve` não cai | 33; 39 | 35; 39 | 36; 39 | 35,5; 39 | sim |
+| 4. "Não sei" indevido não sobe mais que 1 caso | 3 | 4 | 5 | 4,5 | **não** (+1,5) |
+
+- **Respostas `llm_sem_base`:** 1 em cada execução (Q32), contra 6 na A e 3 na B.
+- **"Não sei" indevido a mais:**
+  - Q32: pedido individual sobre dor no joelho, com encaminhamento;
+  - Q39 (execução 2): síntese extrativa por citação inválida em Saúde Física.
+- **`responde`:**
+  - ganhos sobre a execução 1 do v4: Q32, Q29 e Q10, e também Q40 na execução 2;
+  - perdas: Q23 (execução 1) e Q08 (execução 2).
+- **Mediana por pergunta:** 21,9 s e 21,8 s, contra 23,3 s no v4.
+
+## Decisão
+
+**Nenhuma das três versões cumpriu as regras do `dev`.** Pela regra registrada, o v6 não foi ao `test`, e o padrão continua `CULTIVA_PROMPT_SINTESE=v4`. O código fica atrás da chave, com o prompt da versão C, a última medida.
+
+| Versão | `responde` | `fiel` | `tom` | "Não sei" indevido | Regras que falham |
+|---|---:|---:|---:|---:|---|
+| v4 (média de 2) | 26,5 | 34 | 33 | 3 | |
+| v6 A | 27 | 36 | 36 | 6 | 1 e 4 |
+| v6 B | 29 | 36 | 35 | 5 | 4 |
+| v6 C (média de 2) | 28,5 | 36 | 35,5 | 4,5 | 4 |
+
+**O que as três versões mostram:**
+- **Fidelidade e tom:**
+  - o formato com a resposta direta primeiro deu +2 casos de `fiel` em todas as execuções, sempre nos mesmos casos (Q46, Q32 e Q30);
+  - deu também +2 ou +3 de `tom`;
+  - as respostas saíram mais curtas, e a mediana caiu cerca de 1,5 s.
+- **Responder mais:** o ganho em `responde` (de +0,5 a +2,5) vem em boa parte de abstenções certas. Em Q32 e Q10, o v4 respondia com Trechos sem relação, e o v6 diz que não há base e encaminha.
+- **Custo:** "não sei" em temas que o gabarito marca como cobertos.
+  - Q32 é um pedido individual (dor no joelho há 2 semanas), em que a abstenção com encaminhamento foi julgada `responde` = 1, mas conta como indevida pelo gabarito de cobertura.
+  - Q39 e Q23 caem na síntese extrativa por citação inválida só em algumas execuções.
+- **Ruído desta máquina:** só cerca de metade a dois terços dos textos se repetem entre execuções. Diferenças de 1 ou 2 casos no "não sei" indevido estão nessa faixa: o v6 B deu 5 e 6, e o v6 C, 4 e 5.
+
+**Para o mantenedor:** a regra 4 falhou por meio caso na média da versão C, e um dos casos que contam como indevidos é uma abstenção que os juízes aprovaram. Ligar o v6 contra a regra, como foi feito com o aviso da #203, é uma decisão do mantenedor, a registrar aqui. Se for ligado, o caminho é rodar o `test` uma vez com o v4 e o v6 C, pelas regras do `test` em `criterios.md`.
