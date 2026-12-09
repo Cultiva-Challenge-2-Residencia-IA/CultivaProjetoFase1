@@ -29,6 +29,7 @@ Uso:
         obs.update(output=resumo)
 """
 
+import re
 import subprocess
 from contextvars import ContextVar
 import sys
@@ -54,6 +55,7 @@ _propagar: Any = None
 # processo carregou ou extraiu; a lista é lida pela máscara do SDK, possivelmente em outra thread.
 _fatos_ocultos: Dict[str, str] = {}
 _trava_fatos = threading.Lock()
+_contexto_app_atual: ContextVar[Tuple[str, ...]] = ContextVar("contexto_app_langfuse", default=())
 
 
 def ocultar_fatos(fatos: Any) -> None:
@@ -73,11 +75,56 @@ def _sem_fatos(texto: str) -> str:
     return texto
 
 
+def _valores_textuais(dado: Any) -> List[str]:
+    """Valores de texto do Contexto do App, cada um também na forma com a máscara de dados pessoais:
+    o prompt leva o contexto já mascarado, e um valor alterado pela máscara não casaria com o original."""
+    valores: List[str] = []
+    if isinstance(dado, str):
+        if dado.strip():
+            valores.append(dado.strip())
+            mascarado = mascarar_dados_pessoais(dado).strip()
+            if mascarado and mascarado != dado.strip():
+                valores.append(mascarado)
+    elif isinstance(dado, dict):
+        for chave, valor in dado.items():
+            if chave != "tom":  # preferência de estilo, não registro do Usuário
+                valores.extend(_valores_textuais(valor))
+    elif isinstance(dado, (list, tuple)):
+        for valor in dado:
+            valores.extend(_valores_textuais(valor))
+    elif hasattr(dado, "model_dump"):
+        valores.extend(_valores_textuais(dado.model_dump()))
+    return valores
+
+
+@contextmanager
+def ocultar_contexto_app(dado: Any) -> Iterator[None]:
+    """Oculta os valores do Contexto do App nos traces enquanto o bloco roda, somados aos que um bloco
+    de fora já oculta; nada fica num registro global entre pedidos."""
+    valores = set(_contexto_app_atual.get()) | set(_valores_textuais(dado))
+    marca = _contexto_app_atual.set(tuple(sorted(valores, key=len, reverse=True)))
+    try:
+        yield
+    finally:
+        _contexto_app_atual.reset(marca)
+
+
+def _sem_contexto_app(texto: str) -> str:
+    for valor in _contexto_app_atual.get():
+        # Limites de palavra também cobrem valores curtos (ex.: "2L" ou "3") sem
+        # manter dados do usuário num registro global entre chamadas.
+        padrao = re.escape(valor)
+        if valor[0].isalnum() and valor[-1].isalnum():
+            padrao = rf"(?<!\w){padrao}(?!\w)"
+        texto = re.sub(padrao, "[contexto do App]", texto, flags=re.IGNORECASE)
+    return texto
+
+
 def mascarar_estrutura(dado: Any) -> Any:
     """Aplica a máscara de dados pessoais (e dos Fatos do Usuário) a todo texto dentro de
     dicionários, listas e tuplas."""
     if isinstance(dado, str):
-        return mascarar_dados_pessoais(_sem_fatos(dado))
+        return mascarar_dados_pessoais(_sem_contexto_app(_sem_fatos(dado)))
     if isinstance(dado, dict):
         return {chave: mascarar_estrutura(valor) for chave, valor in dado.items()}
     if isinstance(dado, (list, tuple)):
@@ -219,8 +266,23 @@ def observacao(nome: str, tipo: str = "span", trace_id: Optional[str] = None, **
         kwargs.pop("output", None)
     if trace_id:
         kwargs["trace_context"] = {"trace_id": trace_id}
+    esperada: Optional[BaseException] = None
     with _cliente.start_as_current_observation(name=nome, as_type=tipo, **kwargs) as obs:
-        yield _ObservacaoSemTexto(obs) if sem_texto else obs
+        alvo = _ObservacaoSemTexto(obs) if sem_texto else obs
+        try:
+            yield alvo
+        except Exception as exc:
+            nivel = getattr(exc, "nivel_no_trace", None)
+            if not nivel:
+                raise
+            # Exceção esperada (ex.: `IaIndisponivel`, o 503 do chat): fecha o span com o nível dela e não com
+            # ERROR. O erro é capturado dentro do bloco do SDK, que o marcaria como ERROR ao vê-lo passar, e
+            # relevantado depois dele, para seguir até a API (issue #207).
+            alvo.update(level=nivel, status_message=type(exc).__name__,
+                        metadata={getattr(exc, "marca_no_trace", type(exc).__name__): True})
+            esperada = exc
+    if esperada is not None:
+        raise esperada
 
 
 def id_do_trace(response_id: str) -> Optional[str]:

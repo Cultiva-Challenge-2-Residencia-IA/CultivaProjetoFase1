@@ -10,7 +10,7 @@ As regras de trabalho estão em [AGENTS.md](AGENTS.md) e valem integralmente aqu
 
 - O CULTIVA é um app de apoio educativo/organizacional (18+) em Nutrição, Saúde Física e Estudos. A IA **não** diagnostica nem prescreve.
 - Requisitos (RN, RF-A, RF-IA, RNF) e a arquitetura vêm do repositório [Documentacao-Cultiva](https://github.com/Cultiva-Challenge-2-Residencia-IA/Documentacao-Cultiva). A arquitetura é uma **proposta provisória, ainda não validada**. Classifique as afirmações em: requisito aprovado / documentado, aprovação não confirmada / proposta técnica / hipótese.
-- Etapa funcional atual: **sistema multiagentes** (issue #99, ADR 0005): Agente de Nutrição (corpus e RAG da semana 2, PRs #30 a #33), **Agente de Saúde Física** (29 fontes aprovadas em `corpus/saudefisica/rag`: as 18 de 24/11/2026 e 11 artigos de treino de força e recuperação aprovados pelo mantenedor em 26/11/2026, issue #115) e **Agente de Estudos** (Etapa 1: `src/agents/estudos/`, `POST /chat/estudos`, 4 referências candidatas `pendente` no manifesto, sem fontes aprovadas ainda em `corpus/estudos/rag/` — responde com abstenção sem base aprovada e com guardrail de integridade acadêmica como proposta técnica pendente de aprovação), com Chat geral (Orquestrador e Sincronizador) e Chats de área com Histórico. Vocabulário em `GLOSSARY.md`. Deploy (issue #160): API em container numa VPS, LLM no Ollama de um computador com GPU pela tailnet, só `/chat` exposto pelo Tailscale Funnel; passo a passo em `infra/README.md`. O portão de risco (issue #9) existe só para texto; o léxico e a mensagem de acolhimento foram revisados pela equipe, sem profissional de saúde.
+- Etapa funcional atual: **sistema multiagentes** (issue #99, ADR 0005): Agente de Nutrição (corpus e RAG da semana 2, PRs #30 a #33), **Agente de Saúde Física** (29 fontes aprovadas em `corpus/saudefisica/rag`: as 18 de 24/11/2026 e 11 artigos de treino de força e recuperação aprovados pelo mantenedor em 26/11/2026, issue #115) e **Agente de Estudos** (issue #58: `src/agents/estudos/`, `POST /chat/estudos`, 4 fontes aprovadas pelo mantenedor em 08/12/2026 em `corpus/estudos/rag/` somando 673 Trechos, com guardrail de integridade acadêmica como proposta técnica pendente de aprovação), com Chat geral (Orquestrador e Sincronizador) e Chats de área com Histórico. Vocabulário em `GLOSSARY.md` (inclui Contexto do App, Ação proposta e Resumo semanal do adendo de 06/12/2026 ao ADR 0005, issue #178, pendente de implementação a partir da #179). Deploy (issue #160): API em container numa VPS, LLM no Ollama de um computador com GPU pela tailnet, só `/chat` exposto pelo Tailscale Funnel; passo a passo em `infra/README.md`. O portão de risco (issue #9) existe só para texto; o léxico e a mensagem de acolhimento foram revisados pela equipe, sem profissional de saúde.
 - Escreva em português do Brasil, como o restante do repositório.
 - Branches (issue #165): o trabalho entra na `develop`, a branch padrão; branch nova sai dela e o PR aponta para ela. A `main` é a produção: cada push nela atualiza a API na VPS (`.github/workflows/deploy.yml`), e ela só recebe PR da `develop` quando a equipe decide publicar.
 
@@ -27,7 +27,7 @@ Detalhe de cada módulo, decisões e números: [`docs/agentes/estado-do-codigo.m
 - `src/chat/`: serviço dos chats, Histórico, autenticação, Fatos do Usuário e lacunas; `src/api.py` expõe os endpoints.
 - `src/multimodal/`: PDF e foto enviados pelo usuário, só em memória (RNF26).
 - `src/evaluation/` e `eval/`: benchmarks, régua de perguntas reais, golden sets e resultados; `eval/holdouts.sha256.json` protege os `test`.
-- `src/observabilidade.py`: Langfuse opcional (ADR 0003, adendo de 20/11).
+- `src/observabilidade.py`: Langfuse opcional (ADR 0003); o Contexto do App é ocultado do início ao fim de cada pedido (inclusive valores curtos e a forma com a máscara de dados pessoais), sem armazenamento global. O span raiz `chat` abre antes dos portões; a reserva do Groq e o 503 saem como WARNING (issue #207).
 - ADRs em `docs/adrs/`; vocabulário em `GLOSSARY.md`; padrões de revisão em `CODING_STANDARDS.md`.
 
 ## Comandos (na raiz do repositório)
@@ -40,7 +40,7 @@ uv run ruff check .
 uv run pytest -q                                   # modelo de embeddings de teste, cerca de 30 s
 CULTIVA_TESTES_EMBEDDINGS_REAIS=true uv run pytest -m embeddings_reais -q   # e5-large real
 
-# Pré-calcular o cache de vetores (aprovadas de Nutrição; --todas inclui pendentes e Saúde Física)
+# Pré-calcular o cache de vetores (aprovadas de Nutrição e Estudos; --todas inclui pendentes e Saúde Física)
 uv run python -m src.retrieval.precalcular_vetores [--todas]
 
 # Benchmark offline, determinístico, sem LLM (regrava data/benchmark/baseline_report.json)
@@ -105,6 +105,11 @@ uv run python -m src.evaluation.relevancia busca|filtro|reformulacao|hyde|roteam
 uv run python -m src.evaluation.golden_saude_fisica validar [--incluir-test]
 uv run python -m src.evaluation.golden_saude_fisica estatisticas [--incluir-test]
 uv run python -m src.evaluation.golden_saude_fisica avaliar --split dev [--sem-llm | --respostas <arquivo.json>]
+
+# Golden set de Estudos (issue #58; informativo; --incluir-test para ler o holdout)
+uv run python -m src.evaluation.golden_estudos validar [--incluir-test]
+uv run python -m src.evaluation.golden_estudos estatisticas [--incluir-test]
+uv run python -m src.evaluation.golden_estudos avaliar --split dev [--incluir-test] [--sem-llm]
 
 # Demonstração da entrega (regrava entrega_semanal/ com --salvar-artefatos)
 uv run python -m src.demo_entrega --salvar-artefatos

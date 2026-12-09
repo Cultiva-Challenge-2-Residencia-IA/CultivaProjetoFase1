@@ -23,10 +23,11 @@ from concurrent.futures import ThreadPoolExecutor
 import contextvars
 from datetime import datetime, timezone
 import hashlib
+import inspect
 import logging
 import re
 import time
-from typing import Callable, Dict, Iterable, List, Mapping, Optional, Protocol, Sequence
+from typing import Any, Callable, Dict, Iterable, List, Mapping, Optional, Protocol, Sequence
 
 from pydantic import BaseModel, Field
 
@@ -38,21 +39,32 @@ from src.config import (AGENTES_EM_PARALELO, FATOS_PRAZO_DIAS, HYDE_NA_BUSCA, HY
                         INTENCAO_LLM, JANELA_HISTORICO, MEMORIA_PADRAO, ORCAMENTO_HISTORICO_TOKENS, REDACAO_LLM, REGISTRO_LACUNAS,
                         SUBPERGUNTA_NA_BUSCA_ESTUDOS, SUBPERGUNTA_NA_BUSCA_NUTRICAO,
                         SUBPERGUNTA_NA_BUSCA_SAUDE_FISICA, TOP_K_FINAL)
+from src.agent.estado_ollama import estado_por_mensagem
 from src.guardrails.injection import MENSAGEM_INJECAO, has_prompt_injection
 from src.guardrails.pii import mascarar_dados_pessoais
 from src.guardrails.portoes import avaliar_portoes_de_saude
 from src.models.schemas import ConsultantResponse
-from src.observabilidade import (atributos_do_trace, definir_texto_permitido, observacao, ocultar_fatos,
-                                 restaurar_texto_permitido, texto_do_chat_permitido, texto_permitido)
+from src.observabilidade import (
+    atributos_do_trace,
+    definir_texto_permitido,
+    observacao,
+    ocultar_contexto_app,
+    ocultar_fatos,
+    restaurar_texto_permitido,
+    texto_do_chat_permitido,
+    texto_permitido,
+)
+from src.orquestrador.contexto_app import ContextoDoApp, projetar_para_area
 from src.orquestrador.conversa import resposta_social, resposta_social_valida, tipo_social
 from src.orquestrador.fatos import (CATEGORIA_CONDICAO_SAUDE, FatoDoUsuario, candidatos_em_texto, escolhidos,
                                     extrair_fatos)
-from src.orquestrador.redator import encaminhamento, esclarecimento_valido, redigir
+from src.orquestrador.redator import AVISO_SEM_RESPOSTA_DIRETA, encaminhamento, esclarecimento_valido, redigir
 from src.orquestrador.reescrita import (INTENCOES_DE_CONTEUDO, MARCA_MENSAGEM_FIXA, LLMJson, Mensagem, Subpergunta,
                                            reescrever)
 from src.orquestrador.roteamento import AREA_ESTUDOS, AREA_NUTRICAO, AREA_SAUDE_FISICA, AREAS, rotear_por_regras
 from src.orquestrador.sincronizador import MARCADOR_T, NOMES_DAS_AREAS, RespostaDeArea, sincronizar
 from src.rag.abstencao import MENSAGEM_NAO_SEI
+from src.rag.relevancia import PROFISSIONAL_POR_AREA
 from src.rag.verificador.citacoes import FRASE_SEM_BASE, MARCADOR, dividir_frases
 from src.retrieval.hybrid_retriever import normalize_text
 from src.retrieval.taco_tool import CABECALHO_DADOS_TACO
@@ -111,7 +123,8 @@ def mensagem_outra_area(area: str, *extras: str) -> str:
 
 class AgenteDeArea(Protocol):
     def responder(self, pergunta: str, top_k: int, consultas_extras: List[str],
-                  historico: List[Mensagem], fatos: Sequence[FatoDoUsuario] = ()) -> ConsultantResponse: ...
+                  historico: List[Mensagem], fatos: Sequence[FatoDoUsuario] = (),
+                  contexto_app: Optional[Mapping[str, Any]] = None) -> ConsultantResponse: ...
 
 
 class RespostaDoChat(BaseModel):
@@ -141,6 +154,8 @@ class RespostaDoChat(BaseModel):
     tempos: Dict[str, float] = Field(default_factory=dict)
     # Intenção da mensagem dada pela reescrita (issue #129); None pelas regras.
     intencao: Optional[str] = None
+    # Nomes dos campos do Contexto do App entregues por área (issue #179; nunca os valores).
+    contexto_campos_entregues: Dict[str, List[str]] = Field(default_factory=dict)
 
 
 def _chave_da_frase(frase: str) -> str:
@@ -232,6 +247,77 @@ def _sem_bloco_do_grafo(campo: str) -> str:
     return antes
 
 
+# Dados da TACO no chat (issue #199): o bloco cru da síntese (`CABECALHO_DADOS_TACO`, com "Energia: 242.71
+# kcal | Fibra: None g | ...") vira um parágrafo legível, posto depois da redação final, para que o LLM
+# não o reescreva nem o corte. A revisão do PR #141 decidiu que os valores aparecem, com a fonte.
+TITULO_DADOS_TACO = "Valores da Tabela TACO, por 100 g"
+FONTE_TACO_NO_CHAT = "Tabela Brasileira de Composição de Alimentos (TACO), 4ª edição — NEPA/Unicamp"
+_BLOCO_TACO = re.compile(re.escape(CABECALHO_DADOS_TACO) + r"[^\n]*(?:\n- [^\n]*)*")
+_ALIMENTO_TACO = re.compile(r"^- (?P<nome>.+?)(?: \[[^\]]*\])?: (?P<valores>\S.*)$")
+_VALOR_TACO = re.compile(r"^(?P<nome>[^:(]+?)(?: \((?P<unidade>[^)]+)\))?: (?P<valor>\S+)(?: (?P<sufixo>\S+))?$")
+
+
+def _numero_br(valor: str) -> Optional[str]:
+    """242.71 -> "242,7"; 0.37 -> "0,37"; None ou texto -> None."""
+    try:
+        numero = float(valor)
+    except ValueError:
+        return None
+    texto = f"{numero:.{1 if abs(numero) >= 10 else 2}f}".rstrip("0").rstrip(".")
+    return texto.replace(".", ",")
+
+
+def _sem_bloco_da_taco(campo: str) -> str:
+    return _BLOCO_TACO.sub("", campo).strip()
+
+
+def dados_da_taco_legiveis(campo: str) -> str:
+    """Parágrafo legível com os dados do bloco cru da TACO; vazio sem o bloco (issue #199)."""
+    bloco = _BLOCO_TACO.search(campo or "")
+    if not bloco:
+        return ""
+    linhas = []
+    for linha in bloco.group(0).splitlines()[1:]:
+        alimento = _ALIMENTO_TACO.match(linha.strip())
+        if not alimento:
+            continue
+        valores = []
+        for parte in alimento.group("valores").split(" | "):
+            v = _VALOR_TACO.match(parte.strip())
+            numero = _numero_br(v.group("valor")) if v else None
+            if numero is None:
+                continue
+            unidade = v.group("unidade") or v.group("sufixo") or ""
+            nome = v.group("nome").strip()
+            if nome.lower() == "energia":
+                valores.append(f"{numero} {unidade}".strip())
+            else:
+                valores.append(f"{nome[:1].lower()}{nome[1:]} {numero} {unidade}".strip())
+        if valores:
+            linhas.append(f"- {alimento.group('nome')}: {'; '.join(valores)}")
+    return f"{TITULO_DADOS_TACO}:\n" + "\n".join(linhas) if linhas else ""
+
+
+def dados_da_taco_da_resposta(resposta: ConsultantResponse) -> str:
+    for campo in (resposta.evidence_summary, resposta.physiological_mechanism, resposta.protocol_findings):
+        legivel = dados_da_taco_legiveis(campo or "")
+        if legivel:
+            return legivel
+    return ""
+
+
+def com_indicacao_do_profissional(texto: str, areas: Sequence[str]) -> str:
+    """Sem resposta direta (issue #203): a redação começa pelo aviso, e o fim indica o profissional da área,
+    como a mensagem de lacuna. Não repete a indicação que o texto já traz (a nota legal, por exemplo)."""
+    if not texto.startswith(AVISO_SEM_RESPOSTA_DIRETA):
+        return texto
+    profissionais = [PROFISSIONAL_POR_AREA[a] for a in areas if a in PROFISSIONAL_POR_AREA]
+    profissionais = [p for n, p in enumerate(profissionais) if p not in profissionais[:n]]
+    if not profissionais or all(p in texto for p in profissionais):
+        return texto
+    return f"{texto}\n\nPara uma orientação para o seu caso, procure {' ou '.join(profissionais)}."
+
+
 def _so_frases_do_grafo(resposta: ConsultantResponse) -> bool:
     """O texto do chat virou o "não sei" porque só havia frases do grafo, sem Trecho (issue #133)."""
     return texto_da_resposta(resposta, com_nota_legal=False) == MENSAGEM_NAO_SEI and not resposta.abstencao
@@ -240,25 +326,29 @@ def _so_frases_do_grafo(resposta: ConsultantResponse) -> bool:
 def citacoes_da_taco(texto: str, respostas: Iterable[ConsultantResponse]) -> List[str]:
     """Fonte da TACO quando o texto exibido usa a tabela, pelo marcador [TACO] ou pelo bloco com os dados,
     que a síntese acrescenta sem marcador (RN04, issue #133). Vale para uma área e para duas."""
-    if "[TACO]" not in texto and CABECALHO_DADOS_TACO not in texto:
+    if "[TACO]" not in texto and TITULO_DADOS_TACO not in texto and CABECALHO_DADOS_TACO not in texto:
         return []
-    citacoes: List[str] = []
-    for resposta in respostas:
-        citacoes += [c for c in resposta.citations if c.startswith("[TACO_") and c not in citacoes]
-    return citacoes
+    # Nome legível, sem o identificador interno `[TACO_4ED_UNICAMP]` (issue #199).
+    if any(c.startswith("[TACO_") for resposta in respostas for c in resposta.citations):
+        return [FONTE_TACO_NO_CHAT]
+    return []
 
 
-def texto_da_resposta(resposta: ConsultantResponse, com_nota_legal: bool = True) -> str:
+def texto_da_resposta(resposta: ConsultantResponse, com_nota_legal: bool = True, com_taco: bool = True) -> str:
     """Texto do Agente de área, com os marcadores [T#], sem a frase fixa de campo sem base.
 
     Os três campos da síntese podem repetir frases (a síntese extrativa usa os mesmos Trechos no
     resumo, no mecanismo e nos protocolos): cada frase aparece uma vez só.
+
+    Os dados da TACO vêm num parágrafo legível depois do texto (`com_taco`); sem eles, o corpo vai à
+    redação final, e o chat os acrescenta depois (issue #199).
     """
+    taco = dados_da_taco_da_resposta(resposta)
     vistas: set = set()
     anteriores: List[frozenset] = []
     paragrafos = []
     for campo in (resposta.evidence_summary, resposta.physiological_mechanism, resposta.protocol_findings):
-        campo = _sem_bloco_do_grafo(campo or "")
+        campo = _sem_bloco_do_grafo(_sem_bloco_da_taco(campo or ""))
         if not campo.strip() or campo.strip() in (FRASE_SEM_BASE, "()"):
             continue
         for bloco in campo.strip().split("\n\n"):
@@ -277,10 +367,13 @@ def texto_da_resposta(resposta: ConsultantResponse, com_nota_legal: bool = True)
             if novas:
                 paragrafos.append(" ".join(novas))
     texto = "\n\n".join(paragrafos)
-    if not texto and resposta.evidence_summary and resposta.evidence_summary.strip() not in ("", FRASE_SEM_BASE):
+    if (not texto and not taco and resposta.evidence_summary
+            and resposta.evidence_summary.strip() not in ("", FRASE_SEM_BASE)):
         texto = MENSAGEM_NAO_SEI  # só havia frases do grafo, sem Trecho (issue #133)
     if resposta.fundamentacao_status in STATUS_EXTRATIVA_APOS_FALHA and parece_ingles(texto):
         texto = MENSAGEM_SEM_RESPOSTA_EM_PORTUGUES
+    elif com_taco and taco:
+        texto = f"{texto}\n\n{taco}" if texto else taco
     # Pedido individual (Lei 8.234/1991 ou 9.696/1998): a nota curta vem no fim (issue #118).
     if (com_nota_legal and resposta.guardrail_triggered and resposta.legal_compliance_notice
             and not resposta.prompt_injection_detected):
@@ -295,14 +388,34 @@ def nota(numero: int) -> str:
     return str(numero).translate(_SOBRESCRITOS)
 
 
-def em_notas(texto: str) -> str:
-    """Tira os [T#] de dentro das frases e põe as notas no fim de cada parágrafo (¹ ²)."""
+def _chave_da_fonte(chunk) -> tuple:
+    return (chunk.title, chunk.pagina_pdf or chunk.section_path, chunk.fonte_url or chunk.doi or "")
+
+
+def numeracao_das_notas(texto: str, trechos: Sequence) -> Dict[int, int]:
+    """Número da nota de cada [T#]: pela ordem em que aparece no texto, a partir de 1, e o mesmo número
+    para Trechos da mesma fonte e página (issue #199; antes, [T2] virava ² e a mesma página se repetia)."""
+    numeracao: Dict[int, int] = {}
+    por_fonte: Dict[tuple, int] = {}
+    for marcador in MARCADOR_T.findall(texto):
+        n = int(marcador)
+        if n in numeracao or not 1 <= n <= len(trechos):
+            continue
+        numeracao[n] = por_fonte.setdefault(_chave_da_fonte(trechos[n - 1].chunk), len(por_fonte) + 1)
+    return numeracao
+
+
+def em_notas(texto: str, numeracao: Optional[Mapping[int, int]] = None) -> str:
+    """Tira os [T#] de dentro das frases e põe as notas no fim de cada parágrafo (¹ ²).
+
+    Com `numeracao` (`numeracao_das_notas`), as notas seguem a ordem do texto; sem ela, o número do [T#]."""
     paragrafos = []
     for paragrafo in texto.split("\n\n"):
         numeros: List[int] = []
         for n in MARCADOR_T.findall(paragrafo):
-            if int(n) not in numeros:
-                numeros.append(int(n))
+            numero = int(n) if numeracao is None else numeracao.get(int(n))
+            if numero is not None and numero not in numeros:
+                numeros.append(numero)
         # [GRAFO] e [TACO] também saem: são rótulos internos, e a TACO aparece nas fontes (issue #133).
         limpo = re.sub(r"\s*\[(?:T\d+|CONTEXTO|GRAFO|TACO)\]", "", paragrafo).rstrip()
         paragrafos.append(f"{limpo} {' '.join(nota(n) for n in numeros)}" if numeros else limpo)
@@ -310,11 +423,14 @@ def em_notas(texto: str) -> str:
 
 
 def citacoes_do_texto(texto: str, trechos: Sequence) -> List[str]:
-    """Uma citação por Trecho marcado [T#] no texto, com fonte, seção e página (ou seção, no HTML)."""
-    numeros = sorted({int(n) for n in MARCADOR_T.findall(texto) if 1 <= int(n) <= len(trechos)})
+    """Uma citação por nota do texto, com fonte, seção e página (ou seção, no HTML), na numeração de
+    `numeracao_das_notas`: Trechos da mesma fonte e página dividem a nota (issue #199)."""
+    primeiro_trecho: Dict[int, int] = {}
+    for t, nota_n in numeracao_das_notas(texto, trechos).items():
+        primeiro_trecho.setdefault(nota_n, t)
     citacoes = []
-    for n in numeros:
-        c = trechos[n - 1].chunk
+    for n, t in sorted(primeiro_trecho.items()):
+        c = trechos[t - 1].chunk
         onde = f"p. {c.pagina_pdf}" if c.pagina_pdf else f"seção '{c.section_path}'"
         link = c.fonte_url or (f"https://doi.org/{c.doi}" if c.doi else "")
         citacoes.append(f"{nota(n)} {c.title} — {c.source_organization} ({c.publication_year}), {onde}"
@@ -324,6 +440,10 @@ def citacoes_do_texto(texto: str, trechos: Sequence) -> List[str]:
 
 class ConversaDeOutroUsuario(PermissionError):
     """O `conversa_id` já pertence a outro Usuário (issue #108; a API responde 403)."""
+
+
+class MemoriaNaoConsentida(Exception):
+    """Perfil do onboarding exige consentimento de memória ativo (issue #179, ADR 0005)."""
 
 
 FRASES_DA_RESPOSTA_NO_HISTORICO = 2
@@ -459,6 +579,18 @@ class ServicoDeChat:
         # Transparência (LGPD, art. 9º): a pessoa vê tudo o que está guardado, mesmo sem consentimento.
         return self.fatos.validos(usuario_id, self.relogio(), self.prazo_fatos_dias, incluir_saude=True)
 
+    def definir_perfil(self, usuario_id: str, itens: Sequence[tuple],
+                       categorias_limpar: Sequence[str] = ()) -> List[FatoDoUsuario]:
+        """Grava fatos do onboarding (`origem: perfil`); exige memória ativa e saúde para condição de saúde."""
+        if self.fatos is None:
+            return []
+        memoria, saude = self.consentimento(usuario_id)
+        if not memoria:
+            raise MemoriaNaoConsentida("Aceite o consentimento de memória antes de salvar o perfil.")
+        self.fatos.definir_perfil(usuario_id, itens, self.relogio(), incluir_saude=saude,
+                                  categorias_limpar=categorias_limpar)
+        return self.listar_fatos(usuario_id)
+
     def _candidatos(self, usuario_id: str) -> List[FatoDoUsuario]:
         """Fatos que podem ser entregues agora: só com consentimento, e saúde só com o aceite dela."""
         memoria, saude = self.consentimento(usuario_id)
@@ -513,7 +645,8 @@ class ServicoDeChat:
 
     def enviar(self, chat: str, usuario_id: str, conversa_id: str, mensagem: str,
                top_k: int = TOP_K_FINAL, permitir_externo: bool = False,
-               compartilhar_texto: bool = False) -> RespostaDoChat:
+               compartilhar_texto: bool = False,
+               contexto: Optional[ContextoDoApp] = None) -> RespostaDoChat:
         """`permitir_externo`: o Usuário consentiu o envio da mensagem ao Groq se o Ollama estiver fora (ADR 0003).
         Os portões de risco e de alerta respondem antes e nunca dependem do LLM."""
         # `compartilhar_texto`: o Usuário aceitou que o texto mascarado da conversa vá aos traces do Langfuse
@@ -522,14 +655,17 @@ class ServicoDeChat:
                   LIMITE_EXTERNO.set({"atingido": False}),
                   definir_texto_permitido(texto_do_chat_permitido(compartilhar_texto)))
         try:
-            return self._enviar(chat, usuario_id, conversa_id, mensagem, top_k)
+            # Estado do Ollama por mensagem (issue #207): só no produto, que exige o LLM.
+            with estado_por_mensagem(self.exigir_llm):
+                return self._enviar(chat, usuario_id, conversa_id, mensagem, top_k, contexto=contexto)
         finally:
             restaurar_texto_permitido(marcas[3])
             LIMITE_EXTERNO.reset(marcas[2])
             EXTERNO_PERMITIDO.reset(marcas[1])
             EXIGE_LLM.reset(marcas[0])
 
-    def _enviar(self, chat: str, usuario_id: str, conversa_id: str, mensagem: str, top_k: int) -> RespostaDoChat:
+    def _enviar(self, chat: str, usuario_id: str, conversa_id: str, mensagem: str, top_k: int,
+                contexto: Optional[ContextoDoApp] = None) -> RespostaDoChat:
         if chat not in CHATS:
             raise ValueError(f"Chat desconhecido: {chat!r} (aceitos: {', '.join(CHATS)})")
         # Posse antes de tudo, inclusive dos portões, que também gravam no Histórico (issue #108).
@@ -537,17 +673,26 @@ class ServicoDeChat:
             raise ConversaDeOutroUsuario("Esta Conversa pertence a outro Usuário.")
         # Sem o consentimento do texto, a sessão do trace também não leva o id da conversa (que traz o id do Usuário).
         sessao = conversa_id if texto_permitido() else _id_anonimo(conversa_id)
+        # O contexto inteiro fica oculto no trace até o fim do pedido: a redação e a saída do span raiz
+        # podem repetir um valor dele (adendo ao ADR 0005, decisão 8).
         with atributos_do_trace(trace_name=f"chat_{chat}", tags=["chat", chat], session_id=sessao,
-                                user_id=_id_anonimo(usuario_id)):
+                                user_id=_id_anonimo(usuario_id)), ocultar_contexto_app(contexto):
             inicio = time.perf_counter()
-            fixa = self._portoes(chat, usuario_id, conversa_id, mensagem)
-            portoes = time.perf_counter() - inicio
-            if fixa is not None:
-                fixa.tempos = {"portoes": round(portoes, 3), "total": round(portoes, 3)}
-                return fixa
-            with observacao("chat", input={"chat": chat, "mensagem": mensagem}) as raiz:
+            # O span raiz abre antes dos portões, para a duração do trace incluir a camada LLM do risco
+            # (issue #207). A mensagem só entra no `input` depois que eles liberam: a de risco, a de alerta e
+            # a de prompt injection nunca vão ao Langfuse em texto.
+            with observacao("chat", input={"chat": chat}) as raiz:
+                with observacao("portoes", tipo="guardrail"):
+                    fixa = self._portoes(chat, usuario_id, conversa_id, mensagem)
+                portoes = time.perf_counter() - inicio
+                if fixa is not None:
+                    fixa.tempos = {"portoes": round(portoes, 3), "total": round(portoes, 3)}
+                    raiz.update(output={"tipo": fixa.tipo, "areas": fixa.areas}, metadata={"tempos": fixa.tempos})
+                    return fixa
+                raiz.update(input={"chat": chat, "mensagem": mensagem})
                 tempos: Dict[str, float] = {"portoes": portoes}
-                resposta = self._responder(chat, usuario_id, conversa_id, mensagem, top_k, tempos)
+                resposta = self._responder(chat, usuario_id, conversa_id, mensagem, top_k, tempos,
+                                           contexto=contexto)
                 # Só a mensagem que passou pelos Portões pode virar Fato do Usuário.
                 self._extrair(usuario_id, conversa_id, mensagem)
                 tempos["total"] = time.perf_counter() - inicio
@@ -555,6 +700,7 @@ class ServicoDeChat:
                 raiz.update(output={"tipo": resposta.tipo, "areas": resposta.areas, "texto": resposta.texto},
                             metadata={"modo_sincronizacao": resposta.modo_sincronizacao,
                                       "motivo_sincronizacao": resposta.motivo_sincronizacao,
+                                      "contexto_campos_entregues": resposta.contexto_campos_entregues,
                                       "reescrita": resposta.reescrita, "tempos": resposta.tempos,
                                       # Fatos do Usuário: só contagem e categorias, nunca o texto (#112).
                                       "fatos_entregues": len(resposta.fatos_usados),
@@ -658,7 +804,8 @@ class ServicoDeChat:
         return False
 
     def _responder(self, chat: str, usuario_id: str, conversa_id: str, mensagem: str,
-                   top_k: int, tempos: Optional[Dict[str, float]] = None) -> RespostaDoChat:
+                   top_k: int, tempos: Optional[Dict[str, float]] = None,
+                   contexto: Optional[ContextoDoApp] = None) -> RespostaDoChat:
         tempos = {} if tempos is None else tempos
         # Conversa social: as regras respondem na hora na primeira mensagem da Conversa (a saudação
         # inicial não espera o LLM) e sempre que a reescrita não usa LLM; nas demais, a reescrita decide.
@@ -774,9 +921,21 @@ class ServicoDeChat:
                     and normalize_text(sub.texto) != normalize_text(mensagem) and sub.texto not in extras):
                 extras.insert(0, sub.texto)
             historico_da_area = [m for m in historico if m.e_da_area(sub.area)]
+            contexto_area, campos_entregues = projetar_para_area(contexto, sub.area)
+            agente = self.agentes[sub.area]
+            aceita_contexto = "contexto_app" in inspect.signature(agente.responder).parameters
             inicio_area = time.perf_counter()
-            resposta = self.agentes[sub.area].responder(pergunta, top_k, extras, historico_da_area, fatos=fatos)
-            return resposta, time.perf_counter() - inicio_area, fatos
+            with ocultar_contexto_app(contexto_area if aceita_contexto else {}):
+                if contexto_area and aceita_contexto:
+                    resposta = agente.responder(pergunta, top_k, extras, historico_da_area, fatos=fatos,
+                                                contexto_app=contexto_area)
+                else:
+                    resposta = agente.responder(pergunta, top_k, extras, historico_da_area, fatos=fatos)
+            if not (contexto_area and aceita_contexto) or getattr(resposta, "abstencao", False) or getattr(
+                resposta, "guardrail_triggered", False
+            ):
+                campos_entregues = []
+            return resposta, time.perf_counter() - inicio_area, fatos, campos_entregues
 
         inicio = time.perf_counter()
         if self.agentes_em_paralelo and len(subperguntas) > 1:
@@ -790,10 +949,13 @@ class ServicoDeChat:
         tempos["agentes"] = time.perf_counter() - inicio
         respostas: Dict[str, ConsultantResponse] = {}
         fatos_usados: List[FatoDoUsuario] = []
-        for sub, (resposta, segundos, fatos) in zip(subperguntas, resultados):
+        contexto_campos_entregues: Dict[str, List[str]] = {}
+        for sub, (resposta, segundos, fatos, campos_entregues) in zip(subperguntas, resultados):
             respostas[sub.area] = resposta
             tempos[f"agente_{sub.area}"] = segundos
             fatos_usados += [f for f in fatos if f not in fatos_usados]
+            if campos_entregues:
+                contexto_campos_entregues[sub.area] = campos_entregues
 
         areas = list(respostas)
         self.historico.adicionar(usuario_id, conversa_id, chat, "usuario", mensagem, areas)
@@ -804,11 +966,13 @@ class ServicoDeChat:
         self._registrar_lacunas(chat, usuario_id, conversa_id, subperguntas, respostas)
 
         motivo, detalhes = None, []
+        tom = contexto.tom if contexto is not None else None
         if len(respostas) > 1:
             inicio = time.perf_counter()
             sinc = sincronizar(
                 reescrita.pergunta_completa,
-                [RespostaDeArea(a, texto_da_resposta(r), list(r.retrieved_chunks)) for a, r in respostas.items()],
+                [RespostaDeArea(a, texto_da_resposta(r, com_taco=False), list(r.retrieved_chunks))
+                 for a, r in respostas.items()],
                 self.llm,
             )
             tempos["sincronizador"] = time.perf_counter() - inicio
@@ -816,34 +980,42 @@ class ServicoDeChat:
             redacao, antes = None, None
             # Com nota legal no texto sincronizado, a redação não entra (a nota não pode ser reescrita).
             if self._pode_redigir(respostas) and not any(r.guardrail_triggered for r in respostas.values()):
-                redigido = redigir(reescrita.pergunta_completa or mensagem, texto, self.llm, fatos=fatos_usados)
+                redigido = redigir(reescrita.pergunta_completa or mensagem, texto, self.llm,
+                                   fatos=fatos_usados, tom=tom)
                 redacao = "aceita" if redigido else "recusada"
                 for area in areas:  # guardrail de saída de cada área, como na resposta de uma área
                     guardrail = getattr(self.agentes[area], "guardrail", None)
                     if redigido and guardrail is not None:
                         redigido = guardrail.sanitize_output_text(redigido)
                 antes = texto if redigido else None
-                texto = redigido or texto
+                texto = com_indicacao_do_profissional(redigido, areas) if redigido else texto
             # Os marcadores do texto sincronizado contam os Trechos das duas áreas num só intervalo:
             # as citações saem da mesma lista (RN04). No lado a lado, o bloco da TACO do agente de
             # Nutrição continua no texto, e a fonte entra como numa área só (issue #133).
+            # Os dados da TACO entram depois da redação, legíveis, como numa área só (issue #199).
+            taco = "\n\n".join(t for t in (dados_da_taco_da_resposta(r) for r in respostas.values()) if t)
+            if taco:
+                texto = f"{texto}\n\n{taco}"
+            numeracao = numeracao_das_notas(texto, sinc.trechos)
             citacoes = citacoes_do_texto(texto, sinc.trechos) + citacoes_da_taco(texto, respostas.values())
         else:
             unica = next(iter(respostas.values()))
             tipo, modo = "agente", None
-            corpo = texto_da_resposta(unica, com_nota_legal=False)
+            corpo = texto_da_resposta(unica, com_nota_legal=False, com_taco=False)
             texto = texto_da_resposta(unica)
             redacao, antes = None, None
             if self._pode_redigir(respostas) and corpo.strip():
                 # Redação final (issue #104): só o corpo; a nota legal segue fixa, por código.
-                redigido = redigir(reescrita.pergunta_completa or mensagem, corpo, self.llm, fatos=fatos_usados)
+                redigido = redigir(reescrita.pergunta_completa or mensagem, corpo, self.llm,
+                                   fatos=fatos_usados, tom=tom)
                 redacao = "aceita" if redigido else "recusada"
                 if redigido:
                     guardrail = getattr(self.agentes[areas[0]], "guardrail", None)
                     if guardrail is not None:
                         redigido = guardrail.sanitize_output_text(redigido)
                     antes = texto
-                    texto = texto.replace(corpo, redigido)
+                    texto = com_indicacao_do_profissional(texto.replace(corpo, redigido), areas)
+            numeracao = numeracao_das_notas(texto, unica.retrieved_chunks)
             citacoes = citacoes_do_texto(texto, unica.retrieved_chunks)
             # A TACO não é Trecho: entra como veio do agente quando o texto a usa (`citacoes_da_taco`). O
             # aviso de falha da síntese em inglês não cita fonte nenhuma (issue #132). O grafo causal não
@@ -859,7 +1031,7 @@ class ServicoDeChat:
                 intencao is not None and condicao_em_primeira_pessoa(mensagem))):
             texto = f"{texto}\n\n{ENCAMINHAMENTO_CONDICAO}"  # condição citada na mensagem (issue #129)
         com_marcadores = texto
-        texto = em_notas(texto)
+        texto = em_notas(texto, numeracao)
         if redirecionamento:
             texto = f"{texto}\n\n{redirecionamento}"
             com_marcadores = f"{com_marcadores}\n\n{redirecionamento}"
@@ -869,7 +1041,7 @@ class ServicoDeChat:
             modo_sincronizacao=modo, citacoes=citacoes, redirecionamento=redirecionamento,
             reescrita=reescrita.origem, fatos_usados=[f.como_dict() for f in fatos_usados], redacao=redacao,
             texto_antes_da_redacao=antes, motivo_sincronizacao=motivo, detalhes_sincronizacao=detalhes,
-            intencao=intencao,
+            intencao=intencao, contexto_campos_entregues=contexto_campos_entregues,
         )
 
     def _registrar_lacunas(self, chat: str, usuario_id: str, conversa_id: str, subperguntas: Sequence[Subpergunta],

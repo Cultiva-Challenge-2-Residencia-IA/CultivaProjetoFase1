@@ -26,9 +26,14 @@ env:
   FASTEMBED_CACHE_PATH: ${{ github.workspace }}/.cache/fastembed
   VETORES_CACHE: data/vector_store/vetores_cache.sqlite3
 
+# PR de promoção (develop para main): a origem é a própria develop, e o mesmo commit já passou pelo CI no evento
+# push. Sem a condição abaixo, os jobs rodariam duas vezes (pull_request e push). Os checks exigidos são
+# associados ao commit e ao nome do job, então o resultado do push vale para o PR. O job de avaliação depende de
+# `mudancas`, que fica pulado, e portanto também é pulado.
 jobs:
   lint:
     name: Lint (ruff)
+    if: ${{ !(github.event_name == 'pull_request' && github.head_ref == 'develop') }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -42,6 +47,7 @@ jobs:
 
   testes:
     name: Testes (pytest)
+    if: ${{ !(github.event_name == 'pull_request' && github.head_ref == 'develop') }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -66,6 +72,7 @@ jobs:
 
   corpus:
     name: Integridade do corpus
+    if: ${{ !(github.event_name == 'pull_request' && github.head_ref == 'develop') }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -89,6 +96,7 @@ jobs:
   # vivos (o GitHub apaga cache sem uso há 7 dias) e pegam o que o filtro deixar passar.
   mudancas:
     name: Mudanças que afetam a avaliação
+    if: ${{ !(github.event_name == 'pull_request' && github.head_ref == 'develop') }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -111,6 +119,7 @@ jobs:
               - 'src/guardrails/**'
               - 'src/ingestion/**'
               - 'src/models/**'
+              - 'src/orquestrador/**'
               - 'src/rag/**'
               - 'src/retrieval/**'
               - 'corpus/**'

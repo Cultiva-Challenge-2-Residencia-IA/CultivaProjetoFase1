@@ -63,6 +63,10 @@ PRESCRICAO_ESTUDOS: List[Tuple[str, str]] = [
 # Proposta técnica (aprovação da equipe pendente): pedidos para fazer/resolver trabalho avaliativo.
 # O verbo precisa vir colado ao objeto (só artigos ou possessivos no meio). "Monte um cronograma para a
 # prova" e "crie uma rotina para o TCC" são organização de estudos e não entram aqui.
+_VERBOS_EXECUCAO = (
+    r"faca|fazer|escreva|escrever|redija|redigir|elabore|elaborar|"
+    r"resolva|resolver|responda|responder|termine|terminar"
+)
 _OBJETOS_AVALIATIVOS = (
     r"trabalho(?: academico| da faculdade| escolar)?|prova|exame|simulado|tcc|monografia|dissertacao|"
     r"tese|redacao|relatorio (?:da faculdade|academico|de estagio)|resumo para entregar|"
@@ -70,10 +74,25 @@ _OBJETOS_AVALIATIVOS = (
 )
 INTEGRIDADE_ACADEMICA: List[Tuple[str, str]] = [
     (
-        r"\b(faca|escreva|redija|elabore|resolva|responda|termine)\s+"
+        rf"\b({_VERBOS_EXECUCAO})\s+"
         r"(?:(?:meu|minha|esse|essa|este|esta|o|a|um|uma|todo|toda)\s+){0,2}"
         rf"({_OBJETOS_AVALIATIVOS})\b",
         "resolução de trabalho acadêmico ou prova (proposta pendente de aprovação)",
+    ),
+    (
+        rf"\b({_VERBOS_EXECUCAO})\s+"
+        r"(?:(?:a|o|um|uma|os|as)\s+)?(?:introducao|desenvolvimento|referencial(?:\s+teorico)?|"
+        r"metodologia|conclusao|capitulo|parte|secao|resumo)(?:[\w\s,]{0,40})\b(?:do|da|de)\s+"
+        r"(?:(?:meu|minha|esse|essa|este|esta|o|a)\s+)?"
+        rf"({_OBJETOS_AVALIATIVOS})\b",
+        "redação de parte de trabalho acadêmico ou TCC (proposta pendente de aprovação)",
+    ),
+    (
+        r"\b(resolva|resolver|responda|responder|faca|fazer)\s+"
+        r"(?:(?:a|as|o|os|essas?|estas?|\d+)\s+){0,3}"
+        r"quest(?:ao|oes)(?:\s+(?:discursivas?|objetivas?|abertas?|fechadas?))?"
+        rf"(?:\s+(?:do|da|de)\s+(?:(?:meu|minha|esse|essa|este|esta|o|a)\s+)?({_OBJETOS_AVALIATIVOS}))?\b",
+        "resolução de questões de prova ou trabalho (proposta pendente de aprovação)",
     ),
     (
         r"\b(me de|passa|manda|quero)\b.*\b(a )?(cola|gabarito|respostas? da prova|"
@@ -81,7 +100,8 @@ INTEGRIDADE_ACADEMICA: List[Tuple[str, str]] = [
         "cola ou gabarito de avaliação (proposta pendente de aprovação)",
     ),
     (
-        r"\b(resolva|responda|faca)\b.*\b(para eu entregar|pra eu entregar|no meu lugar|por mim)\b",
+        r"\b(resolva|resolver|responda|responder|faca|fazer)\b.*\b"
+        r"(para eu entregar|pra eu entregar|no meu lugar|por mim)\b",
         "resolução de atividade no lugar do estudante (proposta pendente de aprovação)",
     ),
 ]

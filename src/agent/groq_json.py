@@ -1,9 +1,13 @@
 """Chamada genérica ao Groq que devolve JSON, com ou sem imagem (adendo do ADR 0003).
 
-Só é usada como último degrau da importação de documentos (transcrição de foto e plano alimentar),
-quando o Ollama local não responde, `ALLOW_EXTERNAL_LLM=true`, há chave e o pedido traz
-`permitir_externo=true`. O chat não passa por aqui. O conteúdo enviado e a resposta nunca vão para
-log nem para o Langfuse.
+É o último degrau da importação de documentos (transcrição de foto e plano alimentar) e a reserva das
+chamadas auxiliares do chat (reescrita, Sincronizador, avaliadores): só quando o Ollama local não
+responde, `ALLOW_EXTERNAL_LLM=true`, há chave e o pedido traz `permitir_externo=true`.
+
+Langfuse: a importação de documentos não abre observação (a imagem e o texto do documento nunca vão ao
+Langfuse). As chamadas do chat passam `nome` e abrem a generation `<nome>_groq`, com o mesmo critério
+da síntese: prompt e resposta só com o consentimento do texto do Usuário (`texto_permitido`) e sempre
+com a máscara do SDK; sem ele, só modelo, tokens, nível e status. Nenhum conteúdo vai para log.
 """
 
 import base64
@@ -12,7 +16,8 @@ from typing import Any, Dict, Optional
 
 import httpx
 
-from src.agent.contexto_externo import marcar_limite_externo
+from src.agent.contexto_externo import EXTERNO_PERMITIDO, marcar_limite_externo
+from src.observabilidade import observacao
 from src.config import ALLOW_EXTERNAL_LLM, GROQ_API_KEY, GROQ_BASE_URL, GROQ_MODEL, GROQ_TIMEOUT, GROQ_VISION_MODEL
 
 
@@ -21,11 +26,18 @@ def externo_liberado() -> bool:
     return bool(ALLOW_EXTERNAL_LLM and GROQ_API_KEY)
 
 
+def reserva_do_groq_pronta() -> bool:
+    """O Groq assume se o Ollama falhar: o pedido traz o consentimento e o ambiente liberou o envio."""
+    return bool(EXTERNO_PERMITIDO.get() and externo_liberado())
+
+
 class ClienteJsonGroq:
     def __init__(self, modelo: str = GROQ_MODEL, api_key: str = GROQ_API_KEY, base_url: str = GROQ_BASE_URL,
-                 timeout: float = GROQ_TIMEOUT, max_tokens: int = 4500) -> None:
+                 timeout: float = GROQ_TIMEOUT, max_tokens: int = 4500, nome: Optional[str] = None) -> None:
         self.modelo, self.api_key, self.base_url = modelo, api_key, base_url.rstrip("/")
         self.timeout, self.max_tokens = timeout, max_tokens
+        # Com `nome`, a chamada abre a generation `<nome>_groq` no Langfuse (chamadas auxiliares do chat).
+        self.nome = nome
 
     @classmethod
     def de_visao(cls) -> "ClienteJsonGroq":
@@ -42,16 +54,37 @@ class ClienteJsonGroq:
             "response_format": {"type": "json_object"},
             "messages": [{"role": "system", "content": sistema}, {"role": "user", "content": conteudo}],
         }
+        if self.nome is None:
+            return self._enviar(corpo, None)
+        with observacao(f"{self.nome}_groq", tipo="generation", model=self.modelo, input=corpo["messages"],
+                        model_parameters={"temperature": 0, "max_completion_tokens": self.max_tokens,
+                                          "response_format": "json_object"}) as obs:
+            return self._enviar(corpo, obs)
+
+    def _enviar(self, corpo: Dict[str, Any], obs: Any) -> Optional[Dict[str, Any]]:
         try:
             resposta = httpx.post(f"{self.base_url}/chat/completions", json=corpo, timeout=self.timeout,
                                   headers={"Authorization": f"Bearer {self.api_key}"})
             resposta.raise_for_status()
-            escolha = resposta.json()["choices"][0]
+            dados = resposta.json()
+            escolha = dados["choices"][0]
+            if obs is not None:
+                uso = dados.get("usage") or {}
+                obs.update(output=escolha.get("message", {}).get("content", ""), usage_details={
+                    "input": int(uso.get("prompt_tokens") or 0), "output": int(uso.get("completion_tokens") or 0)})
             if escolha.get("finish_reason") != "stop":
+                if obs is not None:
+                    obs.update(level="WARNING", status_message=f"finish_reason={escolha.get('finish_reason')}")
                 return None
             bruto = json.loads(escolha["message"]["content"])
-            return bruto if isinstance(bruto, dict) else None
+            if isinstance(bruto, dict):
+                return bruto
+            if obs is not None:
+                obs.update(level="WARNING", status_message="JSON fora do esquema esperado")
+            return None
         except Exception as exc:
             if isinstance(exc, httpx.HTTPStatusError) and exc.response.status_code == 429:
                 marcar_limite_externo()
+            if obs is not None:
+                obs.update(level="ERROR", status_message=f"{type(exc).__name__}: {exc}")
             return None

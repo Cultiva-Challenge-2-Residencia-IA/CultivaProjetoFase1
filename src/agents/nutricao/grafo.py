@@ -57,6 +57,7 @@ class EstadoNutricao(TypedDict, total=False):
     consultas_extras: List[str]
     historico: str
     fatos: str  # Fatos do Usuário entregues pelo Projetor de contexto (issue #112)
+    contexto_app: str  # Contexto efêmero do App projetado para a área (issue #179)
     condicao_de_saude: bool  # um dos fatos entregues é condição de saúde (guardrail de prescrição, #39)
     # Internos do agente.
     avaliacao: GuardrailAssessment
@@ -103,7 +104,38 @@ def construir_subgrafo(consultor: Any) -> CompiledStateGraph:
                     "query_reformulada": avaliacao.reframed_population_query,
                 }
             )
-        return {"avaliacao": avaliacao, "pergunta_efetiva": pergunta, "consulta_busca": pergunta}
+        atualizacao: Dict[str, Any] = {
+            "avaliacao": avaliacao,
+            "pergunta_efetiva": pergunta,
+            "consulta_busca": pergunta,
+        }
+        if avaliacao.intent_category == "RESTRICTED_ACADEMIC_INTEGRITY":
+            atualizacao["resposta"] = consultor._resposta_fixa(
+                pergunta,
+                avaliacao.legal_notice_required or "",
+                guardrail_triggered=True,
+                intent_category="RESTRICTED_ACADEMIC_INTEGRITY",
+                legal_compliance_notice=None,
+                abstencao=False,
+                retrieval_mode="ACADEMIC_INTEGRITY_GUARDRAIL",
+            )
+        elif (
+            getattr(consultor, "enable_rag", True)
+            and not getattr(consultor, "chunks", None)
+            and consultor.taco_tool is None
+            and consultor.graph_engine is None
+        ):
+            atualizacao["resposta"] = consultor._resposta_fixa(
+                pergunta,
+                getattr(consultor, "mensagem_nao_sei", MENSAGEM_NAO_SEI),
+                guardrail_triggered=avaliacao.is_restricted_by_law_8234,
+                intent_category="NO_EVIDENCE",
+                legal_compliance_notice=avaliacao.legal_notice_required,
+                abstencao=True,
+                similaridade_maxima=0.0,
+                retrieval_mode="ABSTENTION_FIXED_MESSAGE",
+            )
+        return atualizacao
 
     def busca_hibrida(estado: EstadoNutricao) -> dict:
         # BM25 + vetorial local + RRF (ADR 0001). Sem busca só na linha de base "LLM puro" da ablação.
@@ -251,6 +283,7 @@ def construir_subgrafo(consultor: Any) -> CompiledStateGraph:
                 # Histórico só quando vem do Chat: os clientes falsos dos testes não o recebem.
                 **({"historico": estado["historico"]} if estado.get("historico") else {}),
                 **({"fatos": estado["fatos"]} if estado.get("fatos") else {}),
+                **({"contexto_app": estado["contexto_app"]} if estado.get("contexto_app") else {}),
             )
             obs.update(output=resultado, metadata={"model_used": modelo})
             # Scores do trace para filtrar e montar painéis no Langfuse.
@@ -312,7 +345,8 @@ def construir_subgrafo(consultor: Any) -> CompiledStateGraph:
     ):
         grafo.add_node(nome, no)
     grafo.add_edge(START, "guardrail_entrada")
-    grafo.add_edge("guardrail_entrada", "busca_hibrida")
+    grafo.add_conditional_edges("guardrail_entrada", lambda e: END if _respondido(e) else "busca_hibrida",
+                                ["busca_hibrida", END])
     grafo.add_edge("busca_hibrida", "tabela_taco")
     grafo.add_edge("tabela_taco", "grafo_causal")
     grafo.add_edge("grafo_causal", "abstencao")

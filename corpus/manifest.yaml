@@ -1866,7 +1866,6 @@ sources:
     intended_use_license_review: pendente
   - id: weinstein-teaching-science-learning-2018
     area: estudos
-    kind: original_only
     title: Teaching the science of learning
     authors:
       - Yana Weinstein
@@ -1882,15 +1881,24 @@ sources:
     source_type: revisao
     doi: 10.1186/s41235-017-0087-y
     source: https://doi.org/10.1186/s41235-017-0087-y
-    download_url: https://doi.org/10.1186/s41235-017-0087-y
-    license: pendente
-    acquisition_status: original_indisponivel
-    acquisition_note: Referência candidata para o corpus inicial de Estudos (docs/plano-agente-estudos.md); aguarda obtenção do original, conferência de licença e curadoria.
-    approval_status: pendente
-    intended_use_license_review: pendente
+    download_url: https://link.springer.com/content/pdf/10.1186/s41235-017-0087-y.pdf
+    license: CC-BY-4.0
+    license_evidence:
+      pdf_page: 1
+      description: 'Página 1 declara "Open Access This article is distributed under the terms of the Creative Commons Attribution 4.0 International License (http://creativecommons.org/licenses/by/4.0/)".'
+    original_path: corpus/estudos/originais/weinstein-teaching-science-learning-2018.pdf
+    markdown_path: corpus/estudos/markdown/weinstein-teaching-science-learning-2018.md
+    report_path: corpus/estudos/relatorios/weinstein-teaching-science-learning-2018.json
+    sha256: 45b97e958185e4074e1d1bfed82ea7f05a618014fd48a46f592b74c8e71b262f
+    pdf_pages: 17
+    conversion_status: concluida
+    retrieved_on: '2026-12-08'
+    acquisition_status: original_obtido
+    acquisition_note: PDF oficial obtido da SpringerOpen (https://link.springer.com/content/pdf/10.1186/s41235-017-0087-y.pdf) em 08/12/2026; aprovado pelo mantenedor em 08/12/2026.
+    approval_status: aprovado
+    intended_use_license_review: compativel_cc_by
   - id: pashler-organizing-instruction-study-2007
     area: estudos
-    kind: original_only
     title: Organizing Instruction and Study to Improve Student Learning
     authors:
       - Harold Pashler
@@ -1907,14 +1915,23 @@ sources:
     source_type: diretriz
     source: https://ies.ed.gov/ncee/WWC/Docs/PracticeGuide/20072004.pdf
     download_url: https://ies.ed.gov/ncee/WWC/Docs/PracticeGuide/20072004.pdf
-    license: pendente
-    acquisition_status: original_indisponivel
-    acquisition_note: Referência candidata para o corpus inicial de Estudos (docs/plano-agente-estudos.md); aguarda obtenção do original, conferência de licença e curadoria (distinguir recomendações para docentes das aplicáveis a universitários).
-    approval_status: pendente
-    intended_use_license_review: pendente
+    license: Domínio público (obra do governo dos EUA)
+    license_evidence:
+      pdf_page: 3
+      description: 'Página 3 declara "This report is in the public domain. While permission to reprint this publication is not necessary...".'
+    original_path: corpus/estudos/originais/pashler-organizing-instruction-study-2007.pdf
+    markdown_path: corpus/estudos/markdown/pashler-organizing-instruction-study-2007.md
+    report_path: corpus/estudos/relatorios/pashler-organizing-instruction-study-2007.json
+    sha256: 5e6a7602f80c3856875e5461aab1b1d20404dcf8dd761d34b9cd8698b9196154
+    pdf_pages: 63
+    conversion_status: concluida_com_ressalvas
+    retrieved_on: '2026-12-08'
+    acquisition_status: original_obtido
+    acquisition_note: PDF oficial obtido do IES/NCER (https://ies.ed.gov/ncee/WWC/Docs/PracticeGuide/20072004.pdf) em 08/12/2026; aprovado pelo mantenedor em 08/12/2026 (distinguir recomendações para docentes das aplicáveis a universitários).
+    approval_status: aprovado
+    intended_use_license_review: compativel_dominio_publico
   - id: donoghue-hattie-meta-analysis-learning-2021
     area: estudos
-    kind: original_only
     title: A Meta-Analysis of Ten Learning Techniques
     authors:
       - Gregory M. Donoghue
@@ -1927,15 +1944,24 @@ sources:
     source_type: metanalise
     doi: 10.3389/feduc.2021.581216
     source: https://doi.org/10.3389/feduc.2021.581216
-    download_url: https://doi.org/10.3389/feduc.2021.581216
-    license: pendente
-    acquisition_status: original_indisponivel
-    acquisition_note: Referência candidata para o corpus inicial de Estudos (docs/plano-agente-estudos.md); aguarda obtenção do original, conferência de licença e curadoria.
-    approval_status: pendente
-    intended_use_license_review: pendente
+    download_url: https://www.frontiersin.org/journals/education/articles/10.3389/feduc.2021.581216/pdf
+    license: CC-BY-4.0
+    license_evidence:
+      pdf_page: 9
+      description: 'Página 9 declara "Copyright © 2021 Donoghue and Hattie. This is an open-access article distributed under the terms of the Creative Commons Attribution License (CC BY).".'
+    original_path: corpus/estudos/originais/donoghue-hattie-meta-analysis-learning-2021.pdf
+    markdown_path: corpus/estudos/markdown/donoghue-hattie-meta-analysis-learning-2021.md
+    report_path: corpus/estudos/relatorios/donoghue-hattie-meta-analysis-learning-2021.json
+    sha256: 5857649d7d474eff22edaef926672ab2719cd341fd8d0e68f96c7083ee61a6b4
+    pdf_pages: 9
+    conversion_status: concluida_com_ressalvas
+    retrieved_on: '2026-12-08'
+    acquisition_status: original_obtido
+    acquisition_note: PDF oficial obtido da Frontiers in Education (https://www.frontiersin.org/journals/education/articles/10.3389/feduc.2021.581216/pdf) em 08/12/2026; aprovado pelo mantenedor em 08/12/2026.
+    approval_status: aprovado
+    intended_use_license_review: compativel_cc_by
   - id: dunlosky-effective-learning-techniques-2013
     area: estudos
-    kind: original_only
     title: "Improving Students' Learning With Effective Learning Techniques: Promising Directions From Cognitive and Educational Psychology"
     authors:
       - John Dunlosky
@@ -1950,19 +1976,31 @@ sources:
       - University of Virginia
     journal: Psychological Science in the Public Interest
     year: 2013
+    edition: 'v. 14, n. 1, p. 4-58'
     version: 2013-article-en
     source_type: revisao
     doi: 10.1177/1529100612453266
     source: https://doi.org/10.1177/1529100612453266
     download_url: https://doi.org/10.1177/1529100612453266
-    license: pendente
-    acquisition_status: original_indisponivel
-    acquisition_note: Referência candidata para o corpus inicial de Estudos (docs/plano-agente-estudos.md); aguarda obtenção do original, conferência de licença e curadoria.
-    approval_status: pendente
-    intended_use_license_review: pendente
+    license: '© The Author(s) 2013; todos os direitos reservados (SAGE; sagepub.com/journalsPermissions.nav)'
+    license_evidence:
+      pdf_page: 1
+      description: 'Página 1 imprime "© The Author(s) 2013" e "Reprints and permission: sagepub.com/journalsPermissions.nav", sem licença Creative Commons declarada.'
+    original_path: corpus/estudos/originais/dunlosky-effective-learning-techniques-2013.pdf
+    markdown_path: corpus/estudos/markdown/dunlosky-effective-learning-techniques-2013.md
+    report_path: corpus/estudos/relatorios/dunlosky-effective-learning-techniques-2013.json
+    sha256: be66d098e32d9b2ac9f3c5bafef49ab5670950153b791254a61a9e6c818c1465
+    pdf_pages: 55
+    conversion_status: concluida_com_ressalvas
+    retrieved_on: '2026-12-08'
+    acquisition_status: original_obtido
+    acquisition_note: 'PDF do artigo publicado em Psychological Science in the Public Interest (DOI 10.1177/1529100612453266, http://pspi.sagepub.com), cópia local fornecida em 08/12/2026; aprovado em 08/12/2026 dentro do aceite de risco acadêmico.'
+    approval_status: aprovado
+    intended_use_license_review: risco_aceito_uso_academico_sem_fins_lucrativos
 
 # intended_use_license_review (decisão de 06/11/2026, ver corpus/README.md, seção "Decisão sobre licenças e uso das fontes"):
 #   compativel_cc_by: licença CC BY, que permite o uso com atribuição.
+#   compativel_dominio_publico: obra em domínio público (ex.: obra do governo dos EUA).
 #   compativel_uso_nao_comercial: licença ou permissão não comercial; compatível enquanto o projeto não tiver fins comerciais.
 #   risco_aceito_uso_academico_sem_fins_lucrativos: licença ausente, ambígua ou em conflito; o risco foi aceito para o uso acadêmico.
 # Nenhum valor aprova a fonte: o approval_status segue pendente, exceto em Martins et al. e Souza e Backes (revisão do issue #8).

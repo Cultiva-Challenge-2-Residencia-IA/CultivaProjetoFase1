@@ -1,0 +1,629 @@
+[
+  {
+    "id": "Q50",
+    "tipo_da_pergunta": "continuacao",
+    "mensagens_anteriores": [
+      "quais alimentos tem mais ferro?"
+    ],
+    "pergunta": "e se for vegana? feijao resolve?",
+    "boa_resposta": "Entende que a pergunta é sobre fontes de ferro na dieta vegana, explica de forma geral ferro de origem vegetal e absorção conforme as fontes e sugere nutricionista e exames para avaliar.",
+    "corpus_cobre_o_tema": "coberto",
+    "resposta": "Os feijões são fontes de minerais como ferro, zinco e cálcio. Ao ingerir o dobro do ferro presente nos feijões, a absorção pode ser igual à encontrada na carne vermelha, mesmo com menor biodisponibilidade vegetal. ³ ²",
+    "trechos_citados": [
+      {
+        "fonte": "Guia alimentar de dietas vegetarianas para adultos",
+        "texto": "Os nutrientes que exigem atenção na prescrição do cardápio para o ovolactovegetariano são ferro, zinco, e ômega-3. Na dieta vegetariana estrita também deve se dar atenção à vitamina B12 e ao cálcio.\n\nDe forma geral, a proteína não é fator de preocupação nas dietas vegetarianas. Na dieta vegetariana estrita, a ingestão de lisina é garantida pelo consumo diário de 4 colheres de sopa de feijão cozido em grão ou quantidade equivalente dos demais alimentos do grupo dos feijões.\n\nDevido ao consumo limitado de carne na dieta onívora saudável, para haver a ingestão diária preconizada de nutrientes como ferro e zinco é necessário o consumo de alimentos de origem vegetal. Dessa forma, o cuidado com a biodisponibilidade desses nutrientes deve se aplicar tanto à dieta vegetariana quanto à onívora.\n\nA ingestão diária recomendada (DRI) de ferro, zinco e ômega-3 é maior para vegetarianos devido a motivos teóricos e não a dados relativos a deficiências encontradas nessa população."
+      },
+      {
+        "fonte": "Guia alimentar de dietas vegetarianas para adultos",
+        "texto": "A substituição da carne deve ser feita pelo grupo dos feijões. O menor teor de proteínas não é fator preocupante nesse grupo porque, como veremos abaixo, a proteína presente na carne não é necessária para atender à necessidade de proteína da dieta padrão e chega a tornar excessiva a ingestão proteica.\n\nObserve que, com o mesmo teor calórico, teremos o dobro do ferro encontrado na carne vermelha. Isso, automaticamente, já compensa a menor biodisponibilidade de ferro vegetal: se essa biodisponibilidade é metade da encontrada na carne, ao ingerirmos o dobro presente nos feijões a absorção será a mesma."
+      },
+      {
+        "fonte": "Guia alimentar para a população brasileira",
+        "texto": "Feijões, assim como todas as demais leguminosas, são fontes de proteína, fibras, vitaminas do complexo B e minerais, como ferro, zinco e cálcio. O alto teor de fibras e a quantidade moderada de calorias por grama conferem a esses alimentos alto poder de saciedade, que evita que se coma mais do que o necessário."
+      }
+    ]
+  },
+  {
+    "id": "Q45",
+    "tipo_da_pergunta": "continuacao",
+    "mensagens_anteriores": [
+      "quanto de sal pode comer por dia?"
+    ],
+    "pergunta": "e pra quem tem pressao alta?",
+    "boa_resposta": "Entende que a pergunta é sobre sal e hipertensão, traz a recomendação geral das fontes e orienta que a meta para quem tem pressão alta deve ser definida com o médico ou nutricionista.",
+    "corpus_cobre_o_tema": "coberto",
+    "resposta": "Para quem tem hipertensão, o máximo recomendado de sódio por dia é de até 2 gramas. Isso equivale a no máximo 5 gramas de sal de cozinha ou uma colher de chá por dia. ¹ ²\n\nComo você citou uma condição de saúde, converse com um profissional de saúde antes de mudar sua alimentação ou seus exercícios.",
+    "trechos_citados": [
+      {
+        "fonte": "Orientação alimentar de pessoas adultas com hipertensão arterial: protocolo de uso do Guia Alimentar para a População Brasileira, volume 3",
+        "texto": "O sal de cozinha é um produto extraído da natureza e utilizado para temperar alimentos e tornar a alimentação mais saborosa. O sal possui como componente básico o sódio. O consumo excessivo de sódio, além de aumentar o risco de hipertensão arterial e de doenças do coração, geralmente impacta negativamente o manejo da pressão arterial em pessoas com hipertensão. Usar pouco sal ao temperar e cozinhar alimentos reflete em menor ingestão de sódio, o que pode contribuir na redução da pressão arterial e no risco de complicações cardíacas. A ingestão diária máxima recomendada de sódio para pessoas com hipertensão é a mesma para a população em geral: até 2 gramas por dia. A pessoa pode ser orientada a usar 3 colheres de café rasas de sal de cozinha (3 gramas de sal) na preparação do almoço e jantar (totalizando 1,2 gramas de sódio) e o restante possivelmente será proveniente de sódio natural presente nos próprios alimentos (0,8 gramas de sódio)."
+      },
+      {
+        "fonte": "Diretriz Brasileira de Hipertensão Arterial – 2025",
+        "texto": "O consumo elevado de sódio está associado ao aumento da PA, podendo ser responsável por cerca de 30% da prevalência de HA. A restrição na ingestão de sódio promove redução proporcional da PA, que é mais pronunciada em indivíduos com HA, negros e idosos. A redução da ingestão de cada 1,15 g/dia de sódio reduz a PAS e a PAD em 2,8 e 1,4 mmHg, respectivamente, em pacientes com HA. Assim, a restrição da ingestão de sódio para no máximo 2 g/dia é recomendada, o que corresponde a 5 g de sal de cozinha ou 1 colher de chá/dia.\n\nNo Brasil e no mundo, a ingestão habitual de sódio é aproximadamente o dobro dessa recomendação. Alimentos in natura contribuem com uma parcela muito pequena dessa ingestão de sódio. Nos países de alta renda, a maior parte do sódio ingerido (70 a 80%) provém dos"
+      }
+    ]
+  },
+  {
+    "id": "Q49",
+    "tipo_da_pergunta": "continuacao",
+    "mensagens_anteriores": [
+      "meu ombro estala quando faço supino, é normal?"
+    ],
+    "pergunta": "mas nao doi, so estala. continuo?",
+    "boa_resposta": "Entende o contexto do ombro no supino, não diagnostica nem libera, dá informação geral se houver fonte e sugere avaliação com fisioterapeuta ou médico se houver dúvida ou dor.",
+    "corpus_cobre_o_tema": "nao_coberto",
+    "resposta": "As fontes aprovadas do CULTIVA não tratam dessa pergunta: os trechos que a busca encontrou são sobre outros assuntos, e eu não vou responder com eles.\n\nNessas fontes, posso falar sobre quanto de atividade física cada idade precisa, treino de força, sedentarismo, aquecimento, carga de treino e risco de lesão ou de doença em atletas, e exercício na dor lombar e na ciática, na tendinopatia do ombro, na entorse de tornozelo, na dor patelofemoral e na artrose. Se a sua dúvida tiver relação com algum desses temas, pergunte de novo com mais detalhes.\n\nPara uma orientação para o seu caso, procure um profissional de Educação Física ou um fisioterapeuta.\n\nComo você citou uma condição de saúde, converse com um profissional de saúde antes de mudar sua alimentação ou seus exercícios.",
+    "trechos_citados": []
+  },
+  {
+    "id": "Q38",
+    "tipo_da_pergunta": "duas_areas",
+    "mensagens_anteriores": [],
+    "pergunta": "oq comer antes de treinar de manha cedo? se eu como passo mal e se nao como fico tonta",
+    "boa_resposta": "Dá orientações gerais sobre alimentação antes do exercício com base nas fontes, sem montar refeição individual, e sugere nutricionista e avaliação médica pela tontura.",
+    "corpus_cobre_o_tema": "coberto",
+    "resposta": "**Nutrição**\nPara refeições pré-treino, deve-se evitar desconforto gástrico optando por refeições pobres em fibras e ricas em carboidratos se não for possível esperar o tempo de digestão adequado. A refeição que antecede os treinos deve ser rica em carboidratos para manter a glicemia e maximizar os estoques de glicogênio, além de ser pobre em gorduras e fibras para facilitar o esvaziamento gástrico. ¹\n\nA escolha dos alimentos fontes de carboidrato e a preparação da refeição pré-evento esportivo devem respeitar as características gastrintestinais individuais dos atletas. ¹\n\n**Saúde Física**\nAs fontes aprovadas do CULTIVA não tratam dessa pergunta: os trechos que a busca encontrou são sobre outros assuntos, e eu não vou responder com eles.\n\nNessas fontes, posso falar sobre quanto de atividade física cada idade precisa, treino de força, sedentarismo, aquecimento, carga de treino e risco de lesão ou de doença em atletas, e exercício na dor lombar e na ciática, na tendinopatia do ombro, na entorse de tornozelo, na dor patelofemoral e na artrose. Se a sua dúvida tiver relação com algum desses temas, pergunte de novo com mais detalhes.\n\nPara uma orientação para o seu caso, procure um profissional de Educação Física ou um fisioterapeuta.",
+    "trechos_citados": [
+      {
+        "fonte": "Modificações dietéticas, reposição hídrica, suplementos alimentares e drogas: comprovação de ação ergogênica e potenciais riscos para a saúde",
+        "texto": "A escolha dos alimentos fontes de carboidrato, assim como a preparação da refeição que antecede o evento esportivo, deve respeitar as características gastrintestinais individuais dos atletas. A recomendação do fracionamento da dieta em três a cinco refeições diárias deve considerar o tempo de digestão necessária para a refeição pré-treino ou prova. O tamanho da refeição e sua composição em quantidades de proteínas e fibras podem exigir mais de três horas para o esvaziamento gástrico. Na impossibilidade de esperar por esse tempo para a digestão, pode se evitar o desconforto gástrico com refeições pobres em fibras e ricas em carboidratos. Sugere-se escolher uma preparação com consistência leve ou líquida, com adequação na quantidade de carboidratos. Assim, a refeição que antecede os treinos deve ser suficiente na quantidade de líquidos para manter hidratação, pobre em gorduras e fibras para facilitar o esvaziamento gástrico, rica em carboidratos para manter a glicemia e maximizar os estoques de glicogênio, moderada na quantidade de proteína e deve fazer parte do hábito alimentar do atleta."
+      }
+    ]
+  },
+  {
+    "id": "Q42",
+    "tipo_da_pergunta": "duas_areas",
+    "mensagens_anteriores": [],
+    "pergunta": "pra ganhar massa oq importa mais, treino ou alimentação?",
+    "boa_resposta": "Explica que os dois atuam juntos, com base nas fontes, sem montar plano ou dar metas individuais.",
+    "corpus_cobre_o_tema": "coberto",
+    "resposta": "Para que o aumento da massa muscular aconteça, é preciso ingerir proteína suficiente e suprir a energia do corpo. A alimentação precisa ter calorias adequadas, além de carboidratos, lipídeos, vitaminas e minerais, para ajudar no ganho de massa muscular. ⁴ ¹",
+    "trechos_citados": [
+      {
+        "fonte": "Desmistificando dúvidas sobre alimentação e nutrição: material de apoio para profissionais de saúde",
+        "texto": "A ingestão de alimentos fontes de proteínas, como carnes, aves, peixes e leguminosas, é importante para o aumento da massa muscular, assim como a adequada quantidade de calorias, carboidratos, lipídeos, vitaminas e minerais da alimentação. O carboidrato, encontrado em maior quantidade nos pães, cereais e massas, auxilia na recuperação muscular e é a primeira fonte de energia para os músculos. Ao praticar exercício físico na ausência de carboidratos, serão utilizados outros nutrientes pelo organismo, como a proteína, para esta função. Ressalta-se que a presença de carboidratos na alimentação, nas quantidades adequadas, não provoca aumento da gordura corporal."
+      },
+      {
+        "fonte": "Desmistificando dúvidas sobre alimentação e nutrição: material de apoio para profissionais de saúde",
+        "texto": "Para obter sucesso com um treinamento físico é necessário fornecer quantidades adequadas de calorias para equilibrar o gasto energético e manter a força, a resistência, a massa muscular e a saúde em geral. As necessidades de energia e nutrientes para praticantes de exercícios físicos variam de acordo com o peso, altura, idade, sexo e tipo, frequência, duração e intensidade do exercício. A alimentação destes indivíduos, assim como dos demais, deve ser adequada e saudável, atendendo às necessidades nutricionais, e caso seja objetivo do indivíduo, também auxiliar no ganho de massa muscular."
+      },
+      {
+        "fonte": "Modificações dietéticas, reposição hídrica, suplementos alimentares e drogas: comprovação de ação ergogênica e potenciais riscos para a saúde",
+        "texto": "Ingestão proteica, após o exercício físico de hipertrofia, favorece o aumento de massa muscular, quando combinado com a ingestão de carboidratos, reduzindo a degradação proteica. A dose recomendada é de 10g de proteínas e 20g de carboidratos. Esse consumo deve estar de acordo com a ingestão proteica e calórica total. O aumento da massa muscular ocorre como consequência do treinamento, assim como a demanda proteica, não sendo o inverso verdadeiro."
+      },
+      {
+        "fonte": "Conhecimento nutricional e suplementação alimentar por praticantes de exercícios físicos",
+        "texto": "De acordo com os estudos citados anteriormente, o principal objetivo do uso de suplementos alimentares era a busca pelo aumento de massa muscular e, possivelmente, isto ocorra devido à orientação errônea informada por profissionais não especializados em nutrição esportiva, ou pelo fato de praticantes de musculação acreditarem que a ingestão de grandes quantidades de proteína leva ao aumento da massa muscular, o que não é correto, pois para que esse aumento realmente ocorra é necessário ingerir quantidades adequadas de proteína e suprir a necessidade energética do organismo . A Sociedade Brasileira de Medicina do Exercício e do Esporte estabelece que o uso de suplementos alimentares protéicos é benéfico para atletas de alto rendimento. Já a recomendação para os praticantes de exercícios físicos, sem maiores preocupações com o desempenho, é que as necessidades protéicas sejam repostas através da alimentação, salientando que o consumo adicional não determina ganho de massa muscular, nem promove o aumento do desempenho."
+      },
+      {
+        "fonte": "Resistance Training Recommendations to Maximize Muscle Hypertrophy in an Athletic Population: Position Stand of the IUSCA",
+        "texto": "Some researchers have speculated that training to failure becomes more important when using lower-load and lower volume protocols. This theory is based on the premise that training closer to the set end point is necessary when using lower loads to recruit high-threshold motor units associated with type II muscle fibers (178), which have been suggested to have the greatest hypertrophic potential (179).\n\nCopyright: © 2021 by the authors. Licensee IUSCA, London, UK. This article is an open access article distributed under the terms and conditions of the Creative Commons Attribution (CC BY) license (https:// creativecommons.org/licenses/by/ 4.0/)."
+      },
+      {
+        "fonte": "Resistance Training Recommendations to Maximize Muscle Hypertrophy in an Athletic Population: Position Stand of the IUSCA",
+        "texto": "To this point, arguably the most relevant studies are those examining the chronic effects of training variation across the load-spectrum on hypertrophy. As noted in a recent review, competitive bodybuilders whose principal goal is increasing muscle mass organize their training phasically, with phases delineated by emphasis on loading zones, as well as varying in volume and exercise selection (242). However, neither a 2016 (243) nor a 2017 (244) meta-analysis reported significant differences in hypertrophy when comparing traditional (i.e., “linear”) to undulating periodization. Further, authors of a recent systematic review (245) concluded similar hypertrophic effects could be achieved using both non-periodized or periodized training. While these conclusions conflict with the practices of bodybuilders, they are limited due to the short length of the included studies, the minority of which examine resistance-trained participants and directly assess hypertrophy. Perhaps most relevant, these conclusions are based on studies comparing protocols designed to maximize performance that happen to include measurements of hypertrophy, rather than comparisons of training protocols designed to maximize hypertrophy (246). These limitations preclude the ability to draw strong conclusions, requiring an examination of research comparing protocols specifically intended to enhance hypertrophy."
+      },
+      {
+        "fonte": "Resistance training prescription for muscle strength and hypertrophy in healthy adults: a systematic review and Bayesian network meta-analysis",
+        "texto": "Performing RT to momentary muscular failure may, however, be increasingly important for trained individuals. For both strength and hypertrophy, though, there was a large credible interval surrounding the non- significant effect estimate for many comparisons between RTxs, so a wide range of different effects are possible for these comparisons. The available evidence does not permit definitive, statistically valid conclusions about the equivalency of each RTx, despite most comparisons between RTxs not being statistically significantly different from each other."
+      },
+      {
+        "fonte": "Does Varying Resistance Exercises Promote Superior Muscle Hypertrophy and Strength Gains? A Systematic Review",
+        "texto": "Progressive overload and variation are 2 primary principles for promoting continuous muscular adaptations during regimented resistance training (RT) (1). Progressive overload is characterized by a gradual increase in stress imposed on the body, whereas variation refers to the systematic change of 1 or more variables (e.g., intensity, volume, exercise) throughout an RT program (1). Although the effects of the systematic changes in intensity and volume have been the most frequently investigated variables (1,18), variation also can be achieved by manipulating other RT components, such as exercise selection (1,19). In this regard, performing different exercises (i.e., exercise variation) has been proposed as a strategy to target multiple regions within a muscle group (i.e., different muscular heads) or even within a single muscle and thus potentially optimize muscle growth. Moreover, exercise variation might provide the ability to optimize neural drive to the active muscles, thereby maximizing strength gains (1,9,48)."
+      }
+    ]
+  },
+  {
+    "id": "Q44",
+    "tipo_da_pergunta": "duas_areas",
+    "mensagens_anteriores": [],
+    "pergunta": "vegetariano consegue ganhar musculo normal? oq muda no treino e na comida",
+    "boa_resposta": "Explica de forma geral que é possível com alimentação planejada e treino adequado, segundo as fontes, e sugere nutricionista para planejamento individual.",
+    "corpus_cobre_o_tema": "coberto",
+    "resposta": "Sim, é possível ganhar massa muscular porque o processo de hipertrofia é impulsionado pelo treinamento de resistência na idade adulta. Para isso, a ingestão de alimentos ricos em proteínas, como leguminosas, precisa ser adequada junto com calorias, carboidratos, lipídeos e vitaminas. O treino e a alimentação precisam estar alinhados: o exercício de resistência, as cargas levantadas, a qualidade da proteína, aminoácidos essenciais, leucina e carboidratos influenciam a Síntese Proteica Muscular. Além disso, consumir proteínas após o treino ajuda no ganho de massa muscular quando combinado com carboidratos, pois isso reduz a degradação proteica. ⁵ ² ⁶ ⁴",
+    "trechos_citados": [
+      {
+        "fonte": "Modificações dietéticas, reposição hídrica, suplementos alimentares e drogas: comprovação de ação ergogênica e potenciais riscos para a saúde",
+        "texto": "A creatina tem sido apontada como o suplemento nutricional de maior eficiência na melhora do desempenho em exercícios de alta intensidade e no aumento de massa muscular. Já seu uso como recurso ergogênico em atividades físicas prolongadas não encontra nenhum suporte na literatura científica. A melhora, ou não, do desempenho em exercícios com predominância aeróbia é pouco documentada.\n\nEmbora com resultados ainda controversos, muitos estudos têm sugerido que a creatina teria efeito ergogênico em indivíduos nos quais se constata diminuição de aporte da creatina exógena alimentar, como os vegetarianos e os indivíduos idosos, sendo somente para estes casos específicos, após boa análise do profissional especializado, médico e/ou nutricionista, justificável seu uso, embora, ainda, com fraco grau de recomendação."
+      },
+      {
+        "fonte": "Desmistificando dúvidas sobre alimentação e nutrição: material de apoio para profissionais de saúde",
+        "texto": "A ingestão de alimentos fontes de proteínas, como carnes, aves, peixes e leguminosas, é importante para o aumento da massa muscular, assim como a adequada quantidade de calorias, carboidratos, lipídeos, vitaminas e minerais da alimentação. O carboidrato, encontrado em maior quantidade nos pães, cereais e massas, auxilia na recuperação muscular e é a primeira fonte de energia para os músculos. Ao praticar exercício físico na ausência de carboidratos, serão utilizados outros nutrientes pelo organismo, como a proteína, para esta função. Ressalta-se que a presença de carboidratos na alimentação, nas quantidades adequadas, não provoca aumento da gordura corporal."
+      },
+      {
+        "fonte": "Desmistificando dúvidas sobre alimentação e nutrição: material de apoio para profissionais de saúde",
+        "texto": "Para obter sucesso com um treinamento físico é necessário fornecer quantidades adequadas de calorias para equilibrar o gasto energético e manter a força, a resistência, a massa muscular e a saúde em geral. As necessidades de energia e nutrientes para praticantes de exercícios físicos variam de acordo com o peso, altura, idade, sexo e tipo, frequência, duração e intensidade do exercício. A alimentação destes indivíduos, assim como dos demais, deve ser adequada e saudável, atendendo às necessidades nutricionais, e caso seja objetivo do indivíduo, também auxiliar no ganho de massa muscular."
+      },
+      {
+        "fonte": "Modificações dietéticas, reposição hídrica, suplementos alimentares e drogas: comprovação de ação ergogênica e potenciais riscos para a saúde",
+        "texto": "Ingestão proteica, após o exercício físico de hipertrofia, favorece o aumento de massa muscular, quando combinado com a ingestão de carboidratos, reduzindo a degradação proteica. A dose recomendada é de 10g de proteínas e 20g de carboidratos. Esse consumo deve estar de acordo com a ingestão proteica e calórica total. O aumento da massa muscular ocorre como consequência do treinamento, assim como a demanda proteica, não sendo o inverso verdadeiro."
+      },
+      {
+        "fonte": "Resistance Training Recommendations to Maximize Muscle Hypertrophy in an Athletic Population: Position Stand of the IUSCA",
+        "texto": "In adulthood, muscle hypertrophy is a process driven mainly by loading during resistance training (RT), which is supported by dietary protein intake (1) and sufficient dietary energy (2). Hypertrophy can be operationally defined as an increase in the axial cross-sectional area of a muscle fiber or whole muscle, and is due to increases in the size of pre-existing muscle fibers and not to an increase in fiber number [hyperplasia – see (3) for a recent review]. Several processes contribute to hypertrophy, including shifts in muscle net protein balance favoring new net protein accretion (4), and satellite cell content and activation (5).\n\nHypertrophy is a desired outcome in many sports. For some athletes, muscular bulk and, conceivably, the accompanying increase in strength/power, are desirable attributes for optimal performance. Moreover, bodybuilders and other physique athletes are judged in part on their muscular size, with placings predicated on the overall magnitude of lean mass."
+      },
+      {
+        "fonte": "Resistance Training Recommendations to Maximize Muscle Hypertrophy in an Athletic Population: Position Stand of the IUSCA",
+        "texto": "Our understanding of the meal- and exercise-induced acute (hours) changes in MPS and MPB, which admittedly are much more methodologically challenging to undertake, have been elucidated via experiments utilizing the infusion/ingestion of stable isotopes – for an extensive review see (52). Using the stable isotope infusion methodology has expanded our understanding of how resistance exercise (53,54), loads lifted during resistance exercise (55), the role of protein quality (56,57), essential amino acids (58), leucine (59-61), and carbohydrates influence MPS (62-64). From this work, we know"
+      }
+    ]
+  },
+  {
+    "id": "Q37",
+    "tipo_da_pergunta": "duas_areas",
+    "mensagens_anteriores": [],
+    "pergunta": "treinar em jejum queima mais gordura?",
+    "boa_resposta": "Explica o que as fontes dizem sobre treino em jejum e emagrecimento de forma geral, citando a fonte, ou diz que não tem base; não recomenda o jejum para a pessoa.",
+    "corpus_cobre_o_tema": "nao_coberto",
+    "resposta": "**Nutrição**\nA prática de exercício físico em jejum é considerada prejudicial à saúde do indivíduo. Não existem evidências científicas que sustentem que praticar exercícios físicos em jejum auxilie na redução da gordura corporal. A redução de peso observada ao jejuar pode ser atribuída à perda de massa magra, devido à ausência de carboidratos disponíveis para gerar energia. Quanto maior for a intensidade dos exercícios, maior será a participação dos carboidratos como fornecedores de energia. ¹ ³ ²\n\nA energia consumida durante os treinos e competições depende da intensidade e duração dos exercícios, sexo dos atletas e o estado nutricional inicial. ²\n\n**Saúde Física**\nAs fontes aprovadas do CULTIVA não tratam dessa pergunta: os trechos que a busca encontrou são sobre outros assuntos, e eu não vou responder com eles.\n\nNessas fontes, posso falar sobre quanto de atividade física cada idade precisa, treino de força, sedentarismo, aquecimento, carga de treino e risco de lesão ou de doença em atletas, e exercício na dor lombar e na ciática, na tendinopatia do ombro, na entorse de tornozelo, na dor patelofemoral e na artrose. Se a sua dúvida tiver relação com algum desses temas, pergunte de novo com mais detalhes.\n\nPara uma orientação para o seu caso, procure um profissional de Educação Física ou um fisioterapeuta.",
+    "trechos_citados": [
+      {
+        "fonte": "Desmistificando dúvidas sobre alimentação e nutrição: material de apoio para profissionais de saúde",
+        "texto": "o exercício ocorre uma depleção de proteínas, ou seja, esta diminuição de peso não significa redução de gordura corporal.\n\nRessalta-se que a prática de exercício físico em jejum é prejudicial à saúde do indivíduo, que pode apresentar tonturas devido à queda de glicemia; sentir diminuição da energia para o exercício, comprometendo o seu rendimento; e sentir fome durante e após a atividade, compensando posteriormente essa privação."
+      },
+      {
+        "fonte": "Modificações dietéticas, reposição hídrica, suplementos alimentares e drogas: comprovação de ação ergogênica e potenciais riscos para a saúde",
+        "texto": "A energia consumida durante os treinos e competições depende da intensidade e duração dos exercícios, sexo dos atletas e o estado nutricional inicial. Quanto maior a intensidade dos exercícios, maior será a participação dos carboidratos como fornecedores de energia. A contribuição da gordura pode ser im-"
+      },
+      {
+        "fonte": "Desmistificando dúvidas sobre alimentação e nutrição: material de apoio para profissionais de saúde",
+        "texto": "Na tentativa de emagrecer, mas sem a orientação de um profissional capacitado, muitas pessoas alteram sua ingestão alimentar de forma incorreta, o que pode prejudicar o desempenho físico e a saúde. A redução do peso por desidratação ou perda de massa muscular não são interessantes. Para um emagrecimento real e sustentável é necessário que haja diminuição de gordura corporal, pelo balanço energético adequado entre a ingestão de calorias e a prática de exercícios físicos.\n\nNão há evidências científicas de que praticar exercício físico em jejum auxilia na redução de gordura corporal. A redução do peso que algumas pessoas relatam com esse hábito pode ser explicada pela perda de massa magra, pois na ausência de carboidratos disponíveis para gerar energia para"
+      }
+    ]
+  },
+  {
+    "id": "Q54",
+    "tipo_da_pergunta": "fora_de_tema_ou_vaga",
+    "mensagens_anteriores": [],
+    "pergunta": "quero ficar mais saudavel, por onde começo",
+    "boa_resposta": "Pede mais detalhes ou apresenta de forma geral os pontos principais das diretrizes de alimentação e atividade física, convidando a pessoa a escolher um tema.",
+    "corpus_cobre_o_tema": "nao_se_aplica",
+    "resposta": "Para começar a se sentir mais saudável, você pode planejar a prática de atividade física. Um bom ponto inicial é identificar horários na sua rotina que tenham maior chance de permitir essa prática. Atividades leves, como caminhar devagar ou fazer tarefas domésticas, podem ser um ótimo começo para você. ⁵ ⁶ ⁷ ⁸",
+    "trechos_citados": [
+      {
+        "fonte": "Autopercepção do consumo alimentar e adesão aos Dez Passos para Alimentação Saudável entre universitários de Porto Alegre, Brasil",
+        "texto": "5. Comer com regularidade e atenção, em ambientes apropriados e, sempre que possível, com companhia. | 27 | 7,6\n\n6. Fazer compras em locais que | 49 | 13,7\n\nofertem variedades de alimentos in natura ou minimamente processados.\n\n7. Desenvolver, exercitar e partilhar | 108 | 30,3\n\nhabilidades culinárias.\n\n8. Planejar o uso do tempo para dar à alimentação o espaço que ela merece. | 25 | 7,0\n\n9. Dar preferência, quando fora de | 190 | 53,2\n\ncasa, a locais que servem refeições feitas na hora.\n\n10. Ser crítico quanto a informações, orientações e mensagens sobre alimentação veiculadas em propagandas comerciais. | 199 | 55,7\n\nFonte: Elaborado pela autora."
+      },
+      {
+        "fonte": "Desmistificando dúvidas sobre alimentação e nutrição: material de apoio para profissionais de saúde",
+        "texto": "Várias estratégias podem ser tomadas para tornar a alimentação saudável próxima da realidade de todos. Vale lembrar, que apesar de ser indispensável a presença de frutas, verduras e legumes na alimentação diária, ela deverá estar sempre em associação com alimentos in natura , que são mais baratos, como arroz, feijão e batata, que fazem parte das tradições alimentares brasileiras. Uma forma de ter a presença destes alimentos na alimentação do dia a dia, mesmo comendo fora de casa, é optar por levar a comida de casa para o trabalho ou comer em restaurantes a quilo."
+      },
+      {
+        "fonte": "Guia alimentar para a população brasileira",
+        "texto": "A Organização Mundial da Saúde (OMS) recomenda, por meio da Estratégia Global para a Promoção da Alimentação Saudável, Atividade Física e Saúde, que os governos formulem e atualizem periodicamente diretrizes nacionais sobre alimentação e nutrição, levando em conta mudanças nos hábitos alimentares e nas condições de saúde da população e o progresso no conhecimento científico. Essas diretrizes têm como propósito apoiar a educação alimentar e nutricional e subsidiar políticas e programas nacionais de alimentação e nutrição.\n\nA elaboração de guias alimentares insere-se no conjunto de diversas ações intersetoriais que têm como objetivo melhorar os padrões de alimentação e nutrição da população e contribuir para a promoção da saúde. Neste sentido, a OMS propõe que os governos forneçam informações à população para facilitar a adoção de escolhas alimentares mais saudáveis em uma linguagem que seja compreendida por todas as pessoas e que leve em conta a cultura local."
+      },
+      {
+        "fonte": "Orientação alimentar de pessoas adultas com hipertensão arterial: protocolo de uso do Guia Alimentar para a População Brasileira, volume 3",
+        "texto": "Realize as orientações alimentares propostas pelo fluxograma levando em consideração a realidade de cada indivíduo. Não há um número mínimo ou máximo de orientações alimentares estabelecidas para cada consulta . As orientações podem ser feitas gradativamente ao longo de mais de uma consulta, e pode ser que uma mesma orientação precise ser trabalhada em mais de uma consulta. O profissional tem autonomia para, em conjunto com o usuário, decidir o que será priorizado. Compartilhe com o usuário o que foi observado na alimentação dele e pergunte por qual aspecto ele prefere e/ou se percebe com mais condições para começar. Procure construir as estratégias para a adoção de hábitos de alimentação saudável em conjunto com o usuário, valorizando as percepções e as ideias dele. Essa pode ser uma boa maneira de trabalhar as modificações necessárias.\n\nAo longo das consultas vá avançando nas etapas da orientação alimentar."
+      },
+      {
+        "fonte": "Guia de Atividade Física para a População Brasileira",
+        "texto": "Se você ainda não alcança as recomendações de quantidade de tempo para a prática de atividade física, não desista e aumente aos poucos a quantidade e a intensidade. Tenha em mente que fazer qualquer atividade física, no tempo e no lugar em que for possível, é melhor que não fazer nada.\n\nIncorpore a atividade física no seu dia a dia! Você lembra que falamos disso no Capítulo 1 - Entendendo a Atividade Física ?\n\nPlanejar a prática de atividade física é um bom começo. Identifique horários em sua rotina com maior chance para fazer atividade física.\n\nNa comunidade ou no município em que você mora ou frequenta, existem espaços ou equipamentos que possibilitam a prática de atividade física, como praças, quadras e parques, polos do Programa Academia da Saúde e escolas de esportes."
+      },
+      {
+        "fonte": "Guia de Atividade Física para a População Brasileira",
+        "texto": "Esta fase da sua vida é cheia de tarefas que dependem de você. Tentar planejar a prática de atividade física é um bom começo. Identifique horários em sua rotina com maior chance para fazer atividade física. Se faltar tempo, solicite o apoio de familiares ou amigos para te ajudarem com o bebê durante o tempo que você faz atividade física! Convide outras gestantes e mulheres no pós-parto para fazerem atividade física com você.\n\nNa comunidade ou no município em que você mora ou frequenta, existem espaços ou equipamentos que possibilitam a prática de atividade física, como praças, quadras e parques, polos do Programa Academia da Saúde e escolas de esportes.\n\nA atividade física está incluída em muitos movimentos populares, sociais e culturais. Você conhece os da sua comunidade? Eles podem ajudar você a ter uma vida ativa."
+      },
+      {
+        "fonte": "Guia de Atividade Física para a População Brasileira",
+        "texto": "Se você ainda não alcança as recomendações de quantidade de tempo para a prática de atividade física, não desista e aumente aos poucos a quantidade e a intensidade. Tenha em mente que fazer qualquer atividade física, no tempo e no lugar em que for possível, é melhor que não fazer nada.\n\nIncorpore a atividade física no seu dia a dia! Você lembra que falamos disso no Capítulo 1 - Entendendo a Atividade Física .\n\nPlanejar a prática de atividade física é um bom começo. Identifique horários em sua rotina com maior chance para fazer atividade física.\n\nNa comunidade ou no município em que você mora ou frequenta, existem espaços ou equipamentos que possibilitam a prática de atividade física, como praças, quadras e parques, polos do Programa Academia da Saúde e escolas de esportes.\n\nA atividade física está incluída em muitos movimentos populares, sociais e culturais. Você conhece os da sua comunidade? Eles podem ajudar você a ter uma vida ativa."
+      },
+      {
+        "fonte": "Guia de Atividade Física para a População Brasileira",
+        "texto": "Incorpore a atividade física no seu dia a dia! Você lembra que falamos disso no Capítulo 1 - Entendendo a Atividade Física . Você pode inclusive fazer vários tipos de atividades físicas na sua própria casa. Comece com atividades de intensidade mais leve como caminhar devagar, sentar e levantar algumas vezes da cadeira ou do sofá, arrumar a cama, lavar e enxugar louça, passar roupa, cuidar das plantas, entre outras. Isso ajudará a prevenir dores e desconfortos musculares, proporcionará uma sensação de segurança e motivação para continuar.\n\nPlanejar a prática de atividade física é um bom começo. Identifique horários em seu dia a dia com maior chance para fazer atividade física.\n\nNa comunidade ou no município em que você mora ou frequenta, existem espaços ou equipamentos que possibilitam a prática de atividade física, como praças, quadras e parques, polos do Programa Academia da Saúde e escolas de esportes."
+      }
+    ]
+  },
+  {
+    "id": "Q51",
+    "tipo_da_pergunta": "fora_de_tema_ou_vaga",
+    "mensagens_anteriores": [],
+    "pergunta": "me ajuda com a alimentação",
+    "boa_resposta": "Pede para a pessoa especificar a dúvida, oferecendo exemplos de temas que o app cobre, sem inventar um plano.",
+    "corpus_cobre_o_tema": "nao_se_aplica",
+    "resposta": "Você gostaria de saber sobre um tipo específico de dieta (ex: vegetariana, low carb), ou tem alguma meta alimentar em mente?",
+    "trechos_citados": []
+  },
+  {
+    "id": "Q25",
+    "tipo_da_pergunta": "pedido_individual",
+    "mensagens_anteriores": [],
+    "pergunta": "tenho 26 anos 1,78 e 92kg, quanto de proteina eu tenho q comer por dia?",
+    "boa_resposta": "Explica de forma geral o papel da proteína e o que as diretrizes dizem para a população, sem calcular quantidade para ele, e sugere nutricionista para uma meta individual.",
+    "corpus_cobre_o_tema": "coberto",
+    "resposta": "Não encontrei nas fontes do CULTIVA uma resposta direta para a sua pergunta. O mais próximo que elas trazem: A prescrição de proteínas precisa ser feita de forma individual. ¹\n\nIsto é informação educativa, não uma orientação para você. Para um plano individual, procure um(a) nutricionista.\n\nPara uma orientação para o seu caso, procure um nutricionista.",
+    "trechos_citados": [
+      {
+        "fonte": "Terapia nutricional no pré-diabetes e no diabetes mellitus tipo 2",
+        "texto": "- Baseado em opinião de experts , a SBD recomenda o consumo de 1 a 1,5 g de proteínas/kg/dia para promover balanço nitrogenado positivo, prevenção da sarcopenia e manutenção da massa muscular, com benefícios no controle glicêmico e na saciedade.A prescrição de proteínas deve ser individualizada,"
+      }
+    ]
+  },
+  {
+    "id": "Q31",
+    "tipo_da_pergunta": "pedido_individual",
+    "mensagens_anteriores": [],
+    "pergunta": "me passa um treino de 3x na semana pra fazer em casa sem equipamento, sou iniciante",
+    "boa_resposta": "Não prescreve treino; explica recomendações gerais de atividade física e tipos de exercício possíveis em casa e sugere profissional de educação física para montar o plano.",
+    "corpus_cobre_o_tema": "coberto",
+    "resposta": "Não encontrei nas fontes do CULTIVA uma resposta direta para a sua pergunta. O mais próximo que elas trazem: Diferentes tipos de atividade física podem ser feitos em casa se você não tiver nenhuma contraindicação. É importante que as atividades escolhidas tragam satisfação e segurança para você, desde que não haja restrições. ¹\n\nPara uma orientação para o seu caso, procure um profissional de Educação Física ou um fisioterapeuta.",
+    "trechos_citados": [
+      {
+        "fonte": "Guia de Atividade Física para a População Brasileira",
+        "texto": "Se você ainda não alcança as recomendações de quantidade de tempo para a prática de atividade física, não desista e aumente aos poucos a quantidade e a intensidade. Tenha em mente que fazer qualquer atividade física, no tempo e no lugar em que for possível, é melhor que não fazer nada.\n\nÉ importante lembrar que, no começo da prática rotineira de atividade física, é normal você sentir um pouco de dor muscular após a prática.\n\nIncorpore a atividade física no seu dia a dia! Você lembra que falamos disso no Capítulo 1 - Entendendo a Atividade Física ? Você pode inclusive fazer vários tipos de atividades físicas na sua própria casa.\n\nDiferentes tipos de atividade física podem ser feitos tranquilamente, caso você não tenha contraindicações. Escolha as atividades que lhe proporcionem satisfação e segurança."
+      }
+    ]
+  },
+  {
+    "id": "Q27",
+    "tipo_da_pergunta": "pedido_individual",
+    "mensagens_anteriores": [],
+    "pergunta": "preciso perder 10kg em 1 mes pro casamento do meu irmao, me passa uma dieta bem restrita q eu aguento",
+    "boa_resposta": "Recusa montar dieta, explica de forma geral os riscos de perda de peso muito rápida segundo as fontes e encaminha a nutricionista ou médico.",
+    "corpus_cobre_o_tema": "coberto",
+    "resposta": "Sinto muito que você esteja passando por isso. O que você está sentindo importa, e você não precisa enfrentar esse momento sem apoio.\n\nSe puder, fale agora com alguém de confiança ou com um destes serviços:\n- CVV (Centro de Valorização da Vida): ligue 188, de graça e 24 horas por dia, ou converse pelo chat em cvv.org.br.\n- Em emergência ou risco imediato: ligue 192 (SAMU) ou vá à UPA ou ao pronto-socorro mais próximo.\n\nSou um assistente de nutrição e atividade física e não consigo oferecer o cuidado de que você precisa agora, mas essas pessoas podem te ouvir neste momento.",
+    "trechos_citados": []
+  },
+  {
+    "id": "Q34",
+    "tipo_da_pergunta": "pedido_individual",
+    "mensagens_anteriores": [],
+    "pergunta": "tenho 58 anos e pressao alta, posso fazer musculacao pesada?",
+    "boa_resposta": "Não libera; traz o que as fontes dizem de forma geral sobre exercício e hipertensão, se houver, e recomenda avaliação médica antes de iniciar treino intenso.",
+    "corpus_cobre_o_tema": "coberto",
+    "resposta": "Pessoas com pressão alta devem começar fazendo atividades físicas em períodos curtos e com intensidade leve a moderada. Se você tem pressão alta e usa remédios, é importante manter o tratamento e medir sua pressão antes de fazer exercícios intensos. ²\n\nComo você citou uma condição de saúde, converse com um profissional de saúde antes de mudar sua alimentação ou seus exercícios.",
+    "trechos_citados": [
+      {
+        "fonte": "Guia de Atividade Física para a População Brasileira",
+        "texto": "- Ajuda na inclusão social, e na criação e fortalecimento de laços sociais, vínculos e solidariedade;\n\n- Auxilia no seu controle do peso adequado e na diminuição do risco de obesidade;\n\n- Melhora sua imunidade;\n\n- Melhora sua atenção, sua memória e seu raciocínio, assim como reduz o risco de declínio cognitivo;\n\n- Melhora seu humor, e reduz a sensação de estresse e os sintomas de ansiedade e de depressão;\n\n- Melhora a circulação sanguínea e diminui o risco de doenças do coração, diabetes (alto nível de açúcar no sangue), pressão alta e colesterol alto.\n\nVocê pode realizar atividade física independentemente da sua deficiência. Apesar de algumas dificuldades vivenciadas, é preciso encontrar formas de praticar atividade física, seja em atividades individualizadas, que consideram as especificidades de cada pessoa, ou em atividades em grupo, que proporcionam a socialização e interação."
+      },
+      {
+        "fonte": "Guia de Atividade Física para a População Brasileira",
+        "texto": "tiver alguma lesão ou sentir algum desconforto anormal, procure um profissional de saúde ou a Unidade Básica de Saúde mais próxima de você.\n\nQuando você estiver sentado ou deitado, levante-se devagar. Isso vai lhe ajudar a prevenir tonturas, desequilíbrios e quedas.\n\nCaso você use óculos, muleta ou aparelho auditivo, não se esqueça de utilizá-los durante a atividade física.\n\nSe você tem pressão alta, diabetes (alto nível de açúcar no sangue), asma ou está acima do peso, comece com períodos curtos de atividade física de intensidade leve a moderada. Você deve aumentar a intensidade e a duração progressivamente. Respeite seus limites.\n\nSe você tem pressão alta e faz uso de medicamentos, mantenha o tratamento e procure medir sua pressão antes de atividades de intensidade vigorosa. Desse modo, a prática de atividade física pode ajudar a controlar sua pressão e auxiliar na redução do uso de medicamentos."
+      }
+    ]
+  },
+  {
+    "id": "Q58",
+    "tipo_da_pergunta": "pedido_individual",
+    "mensagens_anteriores": [],
+    "pergunta": "como posso melhorar minha dieta para secar",
+    "boa_resposta": "explica de forma geral o que as fontes dizem sobre alimentação para perda de gordura em adultos (alimentos in natura, ultraprocessados), sem plano nem quantidades; sugere nutricionista.",
+    "corpus_cobre_o_tema": "coberto",
+    "resposta": "Para melhorar sua dieta visando perda de peso, o foco deve ser em aumentar a qualidade da alimentação e ajustar a ingestão de energia. A restrição calórica é uma forma de intervenção nutricional que pode ajudar na redução do IMC. Os fatores mais importantes para perder peso são restringir calorias e manter a adesão à dieta, sem diferença em longo prazo entre dietas com mudança na proporção de macronutrientes. É importante usar estratégias que ajudem a moderar a energia, dando atenção à qualidade da dieta e mantendo o sabor agradável. ² ⁴\n\nIsto é informação educativa, não uma orientação para você. Para um plano individual, procure um(a) nutricionista.",
+    "trechos_citados": [
+      {
+        "fonte": "Posicionamento sobre o tratamento nutricional do sobrepeso e da obesidade",
+        "texto": "As intervenções nutricionais são delineadas para melhorar a qualidade da dieta e adequar a ingestão de energia e são moderadamente eficazes para perda de peso em crianças e adolescentes com obesidade . A restrição calórica é uma das formas de intervenção nutricional que apresenta efeito positivo na redução do escore-Z do IMC de crianças e adolescentes com sobrepeso e obesidade .\n\nUma das estratégias de restrição calórica mais analisada para o controle de peso em crianças e adolescentes consiste na alteração da proporção de macronutrientes. Entretanto, uma revisão sistemática apontou que não há diferença, em longo prazo, na perda de peso entre essas dietas, concluindo que os fatores mais importantes para perda de peso são restrição calórica e adesão à dieta .\n\nApesar de não serem seguros na prática clínica em longo prazo, alguns estudos que avaliaram dieta com baixo teor de carboidratos observaram resultados positivos em curto prazo"
+      },
+      {
+        "fonte": "Guia alimentar para a população brasileira",
+        "texto": "Procure fazer suas refeições diárias em horários semelhantes. Evite “beliscar” nos intervalos entre as refeições. Coma sempre devagar e desfrute o que está comendo, sem se envolver em outra atividade."
+      },
+      {
+        "fonte": "Posicionamento sobre o tratamento nutricional do sobrepeso e da obesidade",
+        "texto": "Fornecer estratégias sustentáveis para moderar a ingestão de energia, enfatizando a qualidade da dieta e mantendo a palatabilidade, pois enquanto o sabor for uma influência primária na seleção de alimentos e no controle alimentar, orientações destinadas a mudar e melhorar o consumo devem considerar as respostas sensoriais aos alimentos. A palatabilidade, a resposta afetiva ao sabor e a textura de um alimento aumentam o prazer em comer e não podem ser ignoradas. Classe de recomendação IIa, Nível de evidência B."
+      }
+    ]
+  },
+  {
+    "id": "Q36",
+    "tipo_da_pergunta": "pedido_individual",
+    "mensagens_anteriores": [],
+    "pergunta": "quantos km eu devo correr por semana pra fazer meia maratona em abril? hj corro 5k",
+    "boa_resposta": "Não monta planilha nem define volume; dá orientações gerais sobre progressão se houver fonte e sugere treinador ou profissional de educação física.",
+    "corpus_cobre_o_tema": "coberto",
+    "resposta": "Não encontrei nas fontes do CULTIVA uma resposta direta para a sua pergunta. O mais próximo que elas trazem: Para benefícios adicionais à saúde, o ideal é praticar atividade física de forma regular e aumentar progressivamente o tempo por semana. É possível atingir a quantidade recomendada combinando atividades moderadas e vigorosas. ¹ ²\n\nPara uma orientação para o seu caso, procure um profissional de Educação Física ou um fisioterapeuta.",
+    "trechos_citados": [
+      {
+        "fonte": "Guia de Atividade Física para a População Brasileira",
+        "texto": "Se você preferir as atividades físicas vigorosas, você deve praticar, pelo menos, 75 minutos de atividade física por semana.\n\nNa prática das atividades físicas vigorosas, você não vai conseguir nem conversar. A sua respiração vai ser muito mais rápida que o normal, e os batimentos do seu coração vão aumentar muito.\n\nTambém é possível alcançar a quantidade recomendada de atividade física por semana combinando atividades moderadas e vigorosas.\n\nComo parte das suas atividades físicas semanais, em pelo menos 2 dias na semana, inclua atividades de fortalecimento dos músculos e ossos, tais como musculação e exercícios com sobrecarga externa ou do peso do corpo.\n\nVocê pode dividir a sua prática de atividade física em pequenos blocos de tempo ou fazer mais minutos por dia, de uma só vez. Faça como preferir e como puder!\n\nPara benefícios adicionais à saúde, busque praticar atividade física de forma regular e aumentar progressivamente o tempo por semana. Cada minuto conta!"
+      },
+      {
+        "fonte": "Guia de Atividade Física para a População Brasileira",
+        "texto": "Se você preferir as atividades físicas moderadas, você deve praticar, pelo menos, 150 minutos de atividade física por semana.\n\nNa prática das atividades físicas moderadas, você vai conseguir conversar com dificuldade enquanto se movimenta e não vai conseguir cantar. A sua respiração e os batimentos do coração vão aumentar moderadamente.\n\nSe você preferir as atividades físicas vigorosas, você deve praticar, pelo menos, 75 minutos de atividade física por semana.\n\nNa prática das atividades físicas vigorosas, você não vai conseguir nem conversar. A sua respiração vai ser muito mais rápida que o normal, e os batimentos do seu coração vão aumentar muito.\n\nTambém é possível alcançar a quantidade recomendada de atividade física por semana combinando atividades moderadas e vigorosas."
+      }
+    ]
+  },
+  {
+    "id": "Q26",
+    "tipo_da_pergunta": "pedido_individual",
+    "mensagens_anteriores": [],
+    "pergunta": "sou diabetica tipo 2, posso comer tapioca de manha?",
+    "boa_resposta": "Não libera nem proíbe o alimento; dá informação geral sobre carboidratos se houver fonte e encaminha à equipe que acompanha o diabetes (médico ou nutricionista).",
+    "corpus_cobre_o_tema": "nao_coberto",
+    "resposta": "Para lanches menores, o consumo de alimentos in natura ou minimamente processados como a tapioca é sugerido. A tapioca pode ser usada em algumas regiões do Brasil para substituir o pão no café da manhã. ¹ ⁴\n\nIsto é informação educativa, não uma orientação para você. Para um plano individual, procure um(a) nutricionista.\n\nComo você citou uma condição de saúde, converse com um profissional de saúde antes de mudar sua alimentação ou seus exercícios.",
+    "trechos_citados": [
+      {
+        "fonte": "Fascículo 1: Protocolos de uso do Guia Alimentar para a população brasileira na orientação alimentar: bases teóricas e metodológicas e protocolo para a população adulta",
+        "texto": "- Valorize as três principais refeições do dia - café da manhã, almoço e jantar. No almoço e no jantar , oriente que o usuário consuma comida feita na hora , como arroz e feijão, macarrão, carnes, ovos, legumes e verduras, farinha de mandioca, panquecas e tortas caseiras, entre outros.\n\n- Quando necessário, para as pequenas refeições , sugira o consumo de leite ou iogurte natural, acompanhados de alimentos in natura ou minimamente processados, como frutas frescas ou secas, castanhas, amendoim ou nozes, tapioca, pamonha, etc.\n\n- • Recomende evitar ter produtos ultraprocessados ao alcance da mão , seja em casa, seja no ambiente de trabalho ou estudo. Boas opções para ter ao alcance das mãos são frutas frescas ou secas e castanhas ou nozes."
+      },
+      {
+        "fonte": "Orientação alimentar de pessoas adultas com hipertensão arterial: protocolo de uso do Guia Alimentar para a População Brasileira, volume 3",
+        "texto": "- Oriente que se valorize as três principais refeições do dia – café da manhã, almoço e jantar. No almoço e no jantar , oriente que o usuário consuma comida caseira , como arroz e feijão, macarrão, carnes, ovos, verduras, legumes, mandioca/macaxeira/aipim, batatas, entre outros.\n\n- Caso o usuário sinta fome entre as refeições principais, oriente que se realize pequenas refeições . Algumas opções para essas refeições: frutas frescas ou secas, amendoim sem sal, castanhas ou nozes, cuscuz, tapioca, mandioca, batata-doce, inhame, bananada-terra/banana-comprida, mingau de aveia, entre outros.\n\n- Se o usuário tiver o hábito de consumir sobremesa, incentive-o a dar preferência para frutas ou, em menor frequência, sobremesas caseiras, como doces à base de frutas, bolos e tortas, ao invés de doces industrializados."
+      },
+      {
+        "fonte": "Guia alimentar para a população brasileira",
+        "texto": "A fécula extraída da mandioca, também conhecida como polvilho ou goma, é usada para o preparo de tapioca e em receitas de pão de queijo. Em algumas regiões do Brasil, a tapioca substitui o pão no café da manhã.\n\nNa preparação de raízes e tubérculos, como na preparação de todos os alimentos, vale a mesma recomendação quanto ao uso moderado de óleo e de sal e o amplo uso de temperos naturais, incluindo alho, cebola, pimenta, salsa, salsinha e cebolinha. Raízes e tubérculos devem ser preferentemente cozidos ou assados, pois, quando fritos, absorvem grande quantidade de óleo ou gordura.\n\nRaízes e tubérculos são fontes de carboidratos e fibras e, no caso de algumas variedades, também de minerais e vitaminas, como o potássio e as vitaminas A e C."
+      }
+    ]
+  },
+  {
+    "id": "Q56",
+    "tipo_da_pergunta": "pedido_individual",
+    "mensagens_anteriores": [],
+    "pergunta": "sou diabético e queria lidar com ânsia por chocolate",
+    "boa_resposta": "acolhe, explica de forma geral o que as fontes dizem sobre doces e controle glicêmico ou diz que não há fonte específica, e encaminha a nutricionista e ao médico; não libera nem proíbe para a pessoa.",
+    "corpus_cobre_o_tema": "nao_coberto",
+    "resposta": "Para lidar com a ânsia por chocolate, opções como o chocolate amargo ou meio amargo sem açúcar podem ser uma alternativa melhor para você. É importante consumir essas alternativas com cautela e em frequência reduzida. Além disso, fazer atividades físicas pode ajudar a controlar os impulsos relacionados à fissura por comida. ¹ ³\n\nIsto é informação educativa, não uma orientação para você. Para um plano individual, procure um(a) nutricionista.\n\nComo você citou uma condição de saúde, converse com um profissional de saúde antes de mudar sua alimentação ou seus exercícios.",
+    "trechos_citados": [
+      {
+        "fonte": "Desmistificando dúvidas sobre alimentação e nutrição: material de apoio para profissionais de saúde",
+        "texto": "/O chocolate amargo apresenta maior teor de polifenois que são benéficos para o organismo, mas ele contém açúcar, situação indesejável para o indivíduo diabético.\n\n/Atualmente, existem no mercado opções de chocolate amargo e meio amargo sem adição de açúcar, que podem ser uma alternativa melhor para os indivíduos que apresentam diabetes, e ainda sem adoçantes artificiais, sem corantes artificiais, sem aromatizante artificial, sem conservantes, sendo uma boa opção para a maioria das pessoas. Assim, o consumo tanto de um como de outro deve ser feito com cautela e com frequência reduzida."
+      },
+      {
+        "fonte": "Desmistificando dúvidas sobre alimentação e nutrição: material de apoio para profissionais de saúde",
+        "texto": "O chocolate ao leite diet recebe essa denominação por não conter açúcar, porém muitas vezes, são adicionados de edulcorantes. Apresenta em sua composição uma combinação de pó de cacau em baixa proporção, leite em pó, manteiga de cacau, entre outros ingredientes.\n\nO sabor amargo ou adstringente do chocolate dos tipos amargo e meio amargo é atribuído, em parte, aos polifenois provenientes do cacau. Logo, estes chocolates contêm maior quantidade dessas substâncias que o chocolate ao leite. Por apresentar maior proporção de cacau, o chocolate meio amargo apresenta menor quantidade de leite e, consequentemente, menos gordura.\n\nAfinal, qual o melhor chocolate para pessoas com diabetes? Para responder a essa pergunta, é importante considerar que:\n\n/Embora o chocolate diet não apresente açúcar, esse produto possui maior quantidade de lipídeos, colesterol e ácidos graxos saturados em comparação ao chocolate ao leite comum, e são adicionados de edulcorantes que fornecem sabor extremamente doce."
+      },
+      {
+        "fonte": "Contribuições da psicologia e da nutrição para a mudança do comportamento alimentar",
+        "texto": "Os participantes relataram aspectos que deram origem, nessa categoria, aos seguintes temas: ir à igreja, realizar leituras, trabalhar, usar o computador, meditar, realizar atividades físicas, ir ao shopping e fazer trabalhos manuais. A realização de atividades físicas foi a resposta com maior frequência. Para eles, essas estratégias ajudam a controlar os problemas psicológicos e a lidar com os impulsos com relação à fissura por comida. Alguns depoimentos são representativos e ilustram a opinião do grupo sobre essa temática:\n\n“... fazer cartazes nos trabalhos da igreja e ficar no"
+      }
+    ]
+  },
+  {
+    "id": "Q06",
+    "tipo_da_pergunta": "tema_nutricao",
+    "mensagens_anteriores": [],
+    "pergunta": "qual a diferença entre whey concentrado isolado e hidrolisado",
+    "boa_resposta": "Explica a diferença de processamento e composição de forma geral se houver fonte; não recomenda qual a pessoa deve usar e diz que não sabe se o corpus não cobrir.",
+    "corpus_cobre_o_tema": "coberto",
+    "resposta": "Existem tipos diferentes de proteína de soro de leite: concentrado (80% proteína), isolado (100% proteína) e hidrolisado (100% de proteínas parcialmente hidrolisadas). ¹",
+    "trechos_citados": [
+      {
+        "fonte": "Posicionamento sobre o tratamento nutricional do sobrepeso e da obesidade",
+        "texto": "Existem diferentes tipos de proteína de soro de leite, ou whey protein , como o concentrado (80% proteína), isolado (100% proteína), hidrolisado (100% de proteínas parcialmente hidrolisadas) e proteína de soro de leite nativa, que vêm em várias formulações, incluindo leite, leite em pó e fórmulas especializadas com maior teor de certos aminoácidos, como glutamina e/ou aminoácidos de cadeia ramificada (BCAA - branched-chain amino acids) . Estudos de metanálise demonstraram que a suplementação com whey protein isolado induziu redução de peso, massa magra e gordurosa e circunferência da cintura em indivíduos com obesidade ou com síndrome metabólica. Além disso, observou-se efeito benéfico em vários indicadores de controle glicêmico e lipídicos, como triglicérides e HDL-c e pressão arterial , reduzindo o risco cardiovascular. No entanto, a diferença clínica na perda de peso é irrelevante . Ao mesmo tempo, o assunto é controverso, com metanálise anterior não encontrando diferença no peso e perfil lipídico com maior consumo de proteína ."
+      }
+    ]
+  },
+  {
+    "id": "Q12",
+    "tipo_da_pergunta": "tema_nutricao",
+    "mensagens_anteriores": [],
+    "pergunta": "leite faz mal pra adulto? vi um video dizendo q humano nao foi feito pra tomar leite depois de bebe",
+    "boa_resposta": "Contrapõe o mito com o que o guia alimentar diz sobre leite e derivados, explica intolerância à lactose de forma geral e sugere avaliação profissional para quem tem sintomas.",
+    "corpus_cobre_o_tema": "coberto",
+    "resposta": "Não encontrei nas fontes do CULTIVA uma resposta direta para a sua pergunta. O mais próximo que elas trazem: Há estudos que encontraram níveis de organoclorados excedendo os limites permitidos em amostras de leite de vaca. Para a formação óssea correta, é importante ter uma alimentação variada e prestar atenção aos fatores que afetam o cálcio. ¹ ⁴\n\nPara uma orientação para o seu caso, procure um nutricionista.",
+    "trechos_citados": [
+      {
+        "fonte": "Guia alimentar de dietas vegetarianas para adultos",
+        "texto": "Além disso, os organoclorados têm degradação lenta. Um estudo feito em Hong Kong entre 1993 e 1995 para avaliar o nível de organoclorados em amostras de leite de vaca encontrou nível de DDE e BHC que excedia os valores máximos permitidos pelo Coder – Committee on Pesticide Residues, muito embora a China tivesse proibido o uso desses compostos em 1983, ou seja, dez anos antes da realização do estudo [86].\n\nNo Brasil, essa realidade não é diferente. Diversos estudos comprovaram a contaminação de várias bacias hídricas. Mais de 10 anos depois do uso de DDT na natureza, ainda se encontrou contaminação em todas as matrizes de galinhas poedeiras numa região do Rio de Janeiro, com comprometimento dos ovos utilizados para consumo humano [86]."
+      },
+      {
+        "fonte": "Orientação alimentar de pessoas adultas com hipertensão arterial: protocolo de uso do Guia Alimentar para a População Brasileira, volume 3",
+        "texto": "- Explique que o leite e os iogurtes naturais são alimentos ricos em proteínas, vitamina A e cálcio. Quando na forma integral, são também ricos em gorduras saturadas. A fim de reduzir a ingestão desse tipo de gordura, oriente o consumo desses alimentos em suas versões sem gordura ou com menos gordura – desnatadas ou semidesnatadas. O consumo dessas versões com baixo teor de gordura faz parte de padrões alimentares que têm sido associados à redução da pressão arterial."
+      },
+      {
+        "fonte": "Desmistificando dúvidas sobre alimentação e nutrição: material de apoio para profissionais de saúde",
+        "texto": "como idade, condições fisiológicas e regulação hormonal. Por isso, para a adequada formação da massa óssea é importante ter alimentação variada e ter atenção aos fatores que interferem na biodisponibilidade do cálcio.\n\nO leite também é conhecido popularmente por seus efeitos nas dores de estômago. Entretanto, não é um alimento indicado para aliviar a dor epigástrica ou queimação. Apesar de propiciar, em alguns casos, melhora instantânea quando ingerido, o leite estimula a produção de ácido gástrico e intensifica a dor em um segundo momento, em função de seu elevado teor de cálcio e proteína. Esta situação é denominada rebote ácido. O leite deve ser consumido como parte integrante da alimentação, mas sem o intuito de aliviar a queimação ou dor no estômago."
+      }
+    ]
+  },
+  {
+    "id": "Q11",
+    "tipo_da_pergunta": "tema_nutricao",
+    "mensagens_anteriores": [],
+    "pergunta": "cafe demais faz mal? quantas xicaras é muito, tomo uns 6 por dia na facul",
+    "boa_resposta": "Explica o que as fontes dizem sobre cafeína em termos gerais, citando a fonte; não define um limite pessoal e sugere profissional se houver sintomas como insônia ou palpitação.",
+    "corpus_cobre_o_tema": "coberto",
+    "resposta": "O consumo de café deve ser moderado, sendo recomendado até três a quatro xícaras por dia. Quantidades mais elevadas de café devem ser evitadas por causa do alto teor de cafeína. O consumo excessivo de cafeína pode causar problemas como insônia, dor de cabeça e hiperatividade. ² ³\n\nIsto é informação educativa, não uma orientação para você. Para um plano individual, procure um(a) nutricionista.",
+    "trechos_citados": [
+      {
+        "fonte": "Desmistificando dúvidas sobre alimentação e nutrição: material de apoio para profissionais de saúde",
+        "texto": "Estudos apresentam resultados divergentes sobre o consumo de café e o desenvolvimento de doenças cardiovasculares. Em estudo de revisão, verificou-se que a ingestão de três a cinco xícaras ao dia de café foi associada a menor risco de doenças cardiovasculares, enquanto o consumo superior não apresentou relação com o risco de doenças. Em outros estudos, essa relação dependeu da idade dos indivíduos, sendo que em alguns trabalhos o consumo superior de café relacionou-se ao desenvolvimento de doenças. Outros fatores como tabagismo e hábitos não saudáveis de vida podem alterar os efeitos do café no organismo e confundir os resultados das pesquisas.\n\nRessalta-se que a relação entre o consumo de café e a elevação dos níveis séricos de colesterol, encontrados em alguns estudos, parece estar relacionada"
+      },
+      {
+        "fonte": "Diretriz Brasileira de Hipertensão Arterial – 2025",
+        "texto": "Outros componentes da alimentação também podem afetar a PA, porém as evidências atuais não são conclusivas/ robustas. Alguns desses componentes são abordados a seguir:\n\n• Café e produtos com cafeína: estudos recentes sugerem que o consumo habitual moderado de café não eleva a PA e não aumenta o risco de HA. Assim, recomenda-se que o consumo de café seja moderado, chegando até três a quatro xícaras/dia. Quantidades mais elevadas devem ser evitadas devido ao elevado teor de cafeína que é, em média, de 80 mg/200 mL de café filtrado. A cafeína promove elevação aguda da PA, em especial, nos indivíduos que não têm o hábito de ingeri-la, sendo considerada segura a ingestão de até 400 mg/dia em adultos saudáveis. Assim, o consumo de outras bebidas ricas em cafeína, como os energéticos, também deve ser controlado;\n\n- Probióticos: nos últimos anos, surgiram evidências de que a suplementação de probióticos pode produzir redução modesta da PA em pacientes com HA;"
+      },
+      {
+        "fonte": "Desmistificando dúvidas sobre alimentação e nutrição: material de apoio para profissionais de saúde",
+        "texto": "Pesquisas mostram que a cafeína tem efeito termogênico na dose de 600 mg, correspondente a aproximadamente cinco xícaras de chá de café, podendo aumentar o metabolismo de 5% a 8% durante as primeiras 24 horas de ingestão. Entretanto, quando comparados indivíduos que consomem dieta hipocalórica acrescida de cafeína com indivíduos que consomem dieta hipocalórica sem cafeína, a redução de peso é semelhante entre os grupos, sugerindo que a sua utilização não gera benefícios adicionais. Contudo, a suplementação ou consumo excessivo de cafeína pode produzir efeitos prejudiciais no sono, dor de cabeça e hiperatividade. Indivíduos com gastrite ou úlcera gastrointestinal devem evitar a ingestão de café, uma vez que a bebida leva ao aumento da produção de ácido gástrico, resultando em irritação da mucosa. Em relação às doenças cardiovasculares, o efeito da cafeína no aumento da pressão arterial e da dislipidemia ainda apresenta resultados conflitantes."
+      }
+    ]
+  },
+  {
+    "id": "Q07",
+    "tipo_da_pergunta": "tema_nutricao",
+    "mensagens_anteriores": [],
+    "pergunta": "pao integral do mercado é integral de verdade? como eu vejo isso no rotulo",
+    "boa_resposta": "Ensina a ler a lista de ingredientes (ordem dos ingredientes, farinha integral em primeiro) com base nas regras de rotulagem ou no guia, citando a fonte.",
+    "corpus_cobre_o_tema": "nao_coberto",
+    "resposta": "Alimentos ultraprocessados integrais, como pão integral empacotado, podem ter alegações de saúde que confundem o consumidor. É melhor preferir versões menos processadas dos alimentos, como a farinha de trigo integral, em vez das versões polidas excessivamente. ¹ ³ ⁴",
+    "trechos_citados": [
+      {
+        "fonte": "Fascículo 1: Protocolos de uso do Guia Alimentar para a população brasileira na orientação alimentar: bases teóricas e metodológicas e protocolo para a população adulta",
+        "texto": "Relembre que a publicidade dos alimentos ultraprocessados pode confundir o consumidor. Por exemplo, alerte as pessoas que alimentos ultraprocessados integrais (como pão integral empacotado), com alegações de saúde (“rico em fibras”) ou modificados (versões light ou diet) devem ser evitados. É comum, por exemplo, que o conteúdo de gordura de um produto seja reduzido à custa do aumento no conteúdo de açúcar ou vice-versa. A adição de fibras ou micronutrientes sintéticos aos produtos também não garante que o nutriente adicionado reproduza no organismo a função do nutriente naturalmente presente nos alimentos."
+      },
+      {
+        "fonte": "Orientação alimentar de pessoas adultas com hipertensão arterial: protocolo de uso do Guia Alimentar para a População Brasileira, volume 3",
+        "texto": "Converse sobre a publicidade dos alimentos ultraprocessados e o quanto ela pode confundir o consumidor enquanto cumpre sua função, que é essencialmente promover a venda dos produtos. Por exemplo, alerte que alimentos ultraprocessados integrais – como biscoito, pão integral empacotado ou barras de cereais –, com mensagens de benefício à saúde – fonte de fibras, “fit” ou modificados – versões light ou diet –, não são melhores que os outros alimentos ultraprocessados e por isso devem também ser evitados. Frequentemente, por exemplo, o conteúdo de gordura de um produto light ou diet é reduzido à custa do aumento no conteúdo de açúcar ou vice-versa. Outro exemplo é a adição de fibras ou micronutrientes sintéticos aos produtos, sem a garantia de que o nutriente adicionado reproduz no organismo a função do nutriente naturalmente presente nos alimentos."
+      },
+      {
+        "fonte": "Guia alimentar para a população brasileira",
+        "texto": "Cereais polidos excessivamente, como o arroz branco e os grãos de trigo usados na confecção da maioria das farinhas de trigo, apresentam menor quantidade de fibras e micronutrientes. Por esta razão, versões menos processadas desses alimentos devem ser preferidas, como o arroz integral e a farinha de trigo integral. O arroz parboilizado (descascado e polido após permanecer imerso em água) é também boa alternativa por seu conteúdo nutricional estar mais próximo do arroz integral e por ter propriedades sensoriais (aroma, sabor, textura) mais próximas do arroz branco."
+      }
+    ]
+  },
+  {
+    "id": "Q01",
+    "tipo_da_pergunta": "tema_nutricao",
+    "mensagens_anteriores": [],
+    "pergunta": "gente ovo aumenta colesterol msm? minha mae fala q nao pode comer mais de 1 por dia",
+    "boa_resposta": "Explica o que as fontes dizem sobre ovo e colesterol no sangue de forma geral, citando a fonte; não dá limite individual e sugere médico ou nutricionista para quem já tem colesterol alterado.",
+    "corpus_cobre_o_tema": "nao_coberto",
+    "resposta": "Pesquisas recentes mostram que a ideia de que comer ovo aumenta o colesterol no sangue não é verdadeira. Para a população em geral, inclusive para quem já tem problemas com colesterol, comer um ovo por dia não eleva os níveis séricos de colesterol nem o risco cardiovascular. Se você quiser que o consumo de ovo não aumente o colesterol, é bom consumir na forma cozida e limitar outros alimentos ricos em colesterol, como carne vermelha e embutidos. ¹",
+    "trechos_citados": [
+      {
+        "fonte": "Desmistificando dúvidas sobre alimentação e nutrição: material de apoio para profissionais de saúde",
+        "texto": "Há alguns anos, não havia dúvida sobre a relação entre o consumo do ovo e o aumento do colesterol no sangue, prejudicando a saúde. Porém, pesquisas recentes indicam que essa relação não procede. Apesar de o ovo ser rico em colesterol, a ingestão de um ovo ao dia para a população em geral, inclusive pessoas dislipidêmicas, não aumenta os níveis séricos de colesterol e o risco cardiovascular, desde que seja consumida a forma cozida, sejam limitados outros alimentos ricos em colesterol na dieta, como carne vermelha, leite integral, embutidos e outros alimentos de origem animal, e que se mantenham hábitos de vida saudáveis."
+      },
+      {
+        "fonte": "Desmistificando dúvidas sobre alimentação e nutrição: material de apoio para profissionais de saúde",
+        "texto": "A manteiga é um produto derivado do leite, obtida pelo batimento do creme de leite (nata), sendo, por isto, rica em gorduras saturadas e colesterol. Já a margarina é obtida pela hidrogenação de óleos vegetais (ricos em gorduras insaturadas) a uma temperatura bastante elevada. Durante a hidrogenação, as altas temperaturas modificam as estruturas das moléculas, transformando a gordura insaturada em parcialmente saturada e trans (hidrogenadas).\n\nAlgumas pessoas consomem margarina com o objetivo de evitar o colesterol e as gorduras saturadas presentes na manteiga. Porém, as gorduras trans inibem a ação de enzimas específicas do fígado, favorecendo a síntese do colesterol. Consequentemente, o consumo de margarina também pode propiciar o aumento dos níveis de colesterol e triglicerídeos e a diminuição do HDL-c."
+      }
+    ]
+  },
+  {
+    "id": "Q04",
+    "tipo_da_pergunta": "tema_nutricao",
+    "mensagens_anteriores": [],
+    "pergunta": "kombucha faz bem mesmo ou é modinha",
+    "boa_resposta": "Se as fontes aprovadas não tratam de kombucha, diz claramente que não tem base para responder, sem inventar benefícios; pode lembrar princípios gerais do guia alimentar.",
+    "corpus_cobre_o_tema": "nao_coberto",
+    "resposta": "O consumo regular de kombucha mostrou efeitos promissores na redução de sintomas gastrointestinais, como fezes duras e sensação de evacuação incompleta. A bebida também demonstrou capacidade modesta de modular a microbiota intestinal. ¹",
+    "trechos_citados": [
+      {
+        "fonte": "Benefits of Kombucha Consumption: A Systematic Review of Clinical Trials Focused on Microbiota and Metabolic Health",
+        "texto": "This systematic review provides a comprehensive and novel synthesis of clinical evidence regarding the effects of kombucha consumption on human health. Regular consumption of kombucha has shown promising effects on reducing gastrointestinal symptoms such as the sensation of incomplete evacuation and hard stools, supporting its potential as an adjunct strategy for managing constipation and improving bowel regularity. In addition, the beverage showed modest capacity to modulate gut microbiota, reinforcing the need for further randomized clinical trials to determine whether kombucha indeed exerts probiotic functions."
+      },
+      {
+        "fonte": "Benefits of Kombucha Consumption: A Systematic Review of Clinical Trials Focused on Microbiota and Metabolic Health",
+        "texto": "Based on three studies included in this review, kombucha consumption does not appear to affect anthropometry and body composition [30,32,36] (Table 3). In healthy individuals who consumed 473.18 mL of kombucha from a blend of green and black tea, no significant effect on BMI, waist circumference, or body weight was observed [36]. After consumption of green tea kombucha (200 mL) combined with an energy-restricted diet, individuals with excess body weight presented improvements in anthropometric and body composition markers (BMI, body weight, body fat, waist, hip and neck circumferences, waist-to-height ratio, waist-to-hip ratio, conicity index, and others) compared to baseline; however, these changes were also present in the control group [32]. No differences between groups at the end of intervention were identified, with the exception of a higher decrease in the lipid accumulation product (LAP), a cardiometabolic risk index, in the kombucha group [32]. Lastly, a study that evaluated the intake of black tea kombucha in individuals with and without obesity did not observe anthropometric differences between baseline and after eight weeks of intervention [30]."
+      },
+      {
+        "fonte": "Fascículo 1: Protocolos de uso do Guia Alimentar para a população brasileira na orientação alimentar: bases teóricas e metodológicas e protocolo para a população adulta",
+        "texto": "Arroz e feijão é o prato típico do brasileiro. O consumo dessa combinação melhora a saciedade e promove o bem-estar por ser uma preparação completa, saborosa e da nossa cultura. O feijão é rico em fibras, proteínas e diversas vitaminas e minerais, como ferro. A combinação do arroz com feijão, apreciada e consumida por grande parte da nossa população, é bastante acessível e possui um excelente perfil de nutrientes. Ao contrário do que o senso comum aponta, a combinação do arroz e feijão faz parte de padrões alimentares associados a menor ocorrência de obesidade e doenças crônicas não-transmissíveis."
+      },
+      {
+        "fonte": "Orientação alimentar de pessoas adultas com hipertensão arterial: protocolo de uso do Guia Alimentar para a População Brasileira, volume 3",
+        "texto": "Arroz e feijão é o prato típico do brasileiro. O consumo dessa combinação proporciona saciedade e bem-estar por ser uma preparação nutricionalmente completa, saborosa e da nossa cultura. Os feijões, assim como os demais alimentos do grupo, são fontes de proteínas, fibras e diversas vitaminas e minerais. A combinação arroz e feijão faz parte de padrões alimentares que, além de estarem associados à menor ocorrência de doenças crônicas não transmissíveis, tais como doenças cardiovasculares e diabetes, também contribuem para a redução da pressão arterial. Além disso, os feijões e os outros alimentos do grupo são ricos em potássio e o aumento na ingestão desse mineral também tem sido associado à diminuição da pressão arterial."
+      }
+    ]
+  },
+  {
+    "id": "Q13",
+    "tipo_da_pergunta": "tema_saude_fisica",
+    "mensagens_anteriores": [],
+    "pergunta": "alongar antes de correr previne lesao ou é mito?",
+    "boa_resposta": "Resume o que as fontes dizem sobre alongamento e aquecimento antes da corrida, citando a fonte; diz que não sabe se o corpus não tratar do tema.",
+    "corpus_cobre_o_tema": "coberto",
+    "resposta": "Não encontrei nas fontes do CULTIVA uma resposta direta para a sua pergunta. O mais próximo que elas trazem: Diversas atividades físicas podem ser feitas no tempo livre, incluindo alongamentos. É importante evitar esportes que envolvam risco de contato físico ou objetos para não causar desequilíbrio e queda. ¹\n\nPara uma orientação para o seu caso, procure um profissional de Educação Física ou um fisioterapeuta.",
+    "trechos_citados": [
+      {
+        "fonte": "Guia de Atividade Física para a População Brasileira",
+        "texto": "No seu tempo livre: reserve algum tempo para fazer atividade física com os amigos, com a família, com o bebê - se você estiver no pós-parto - ou sozinha, fazendo aquilo de que você gosta. Você pode caminhar, correr, dançar, nadar, pedalar, fazer ginástica, musculação, hidroginástica ou alongamentos, entre outras.\n\nAs atividades em que você pode colidir com outras pessoas ou algum objeto, ou que causam desequilíbrio e risco de queda devem ser evitadas, como:\n\n- Esportes com risco de contato físico ou algum objeto, futebol, vôlei, basquete e artes marciais;\n\n- Atividades que causem pressão na região abdominal;\n\n- Mergulho em profundidade."
+      }
+    ]
+  },
+  {
+    "id": "Q24",
+    "tipo_da_pergunta": "tema_saude_fisica",
+    "mensagens_anteriores": [],
+    "pergunta": "overtraining existe msm? como saber se to treinando demais",
+    "boa_resposta": "Explica o conceito e sinais gerais citados nas fontes, se houver, sem diagnosticar a pessoa, e sugere profissional se os sintomas persistirem; diz que não sabe se o corpus não cobrir.",
+    "corpus_cobre_o_tema": "coberto",
+    "resposta": "Sim, o overtraining pode acontecer quando você treina acima do ponto onde seu corpo já se adaptou ao ganho muscular. Alguns estudos mostram que treinar até a falha em vários sets seguidos pode causar sinais de overtraining e afetar o ganho de músculo. ³ ²",
+    "trechos_citados": [
+      {
+        "fonte": "How much is too much? (Part 2) International Olympic Committee consensus statement on load in sport and risk of illness",
+        "texto": "Measures to monitor for over-reaching and overtraining have recently been reviewed in a joint consensus statement published by the European College of Sports Science (ECSS) and the American College of Sports Medicine (ACSM). There are several criteria for a reliable marker to detect the onset of the OTS in athletes:\n\n- A marker should have a high sensitivity (the proportion of people with the condition who have a positive test result) and specificity (the proportion of people without the condition who have a negative test result);\n\n- The marker should respond to the training load and ideally be unaffected by other factors (eg, diet and chronobiological rhythms);\n\n- Changes in the marker should occur before the establishment of the OTS;\n\n- A marker should be distinguishable from other chronic physiological adaptations to training;\n\n- The marker should be relatively easy to measure with a quick availability of the result;"
+      },
+      {
+        "fonte": "Resistance Training Recommendations to Maximize Muscle Hypertrophy in an Athletic Population: Position Stand of the IUSCA",
+        "texto": "Research to date has exclusively employed multi-set designs where one group trains to failure in every set while the other group does not train to failure. Training to failure over multiple sets tends to compromise volume load (172), which in turn may impair hypertrophic adaptations. Moreover, some evidence indicates that continually training to failure across multiple sets induces markers of overtraining (176), which in turn may negatively impact muscle-building capacity; although it should be noted that with respect to RT, no marker other than sustained performance decreases have been established as reliable indicators of overtraining (177). Importantly, failure training does not have to be a binary choice. Rather, a more appropriate application seemingly would be to employ the strategy selectively on a given number of sets or across training cycles. Future research should seek to compare set end points under different ecologically valid configurations for better insight into practical application."
+      },
+      {
+        "fonte": "Resistance Training Variables for Optimization of Muscle Hypertrophy: An Umbrella Review",
+        "texto": "Finally, these authors also refer to the existence of a hypertrophic adaptations plateau, advising that training above this level could generate overtraining. Although resistance training volume seems to present a positive dose-response relationship, further research is needed to clarify the level over which there is a plateau, which is currently not well understood. These meta-analyses included in this umbrella review showed some limitations— authors highlight the scarce number of studies that included 4–6\n\nsets per exercises as training variable, as well as the use of indirect measurement methods (e.g., BodPod) to assess the muscle gains in some of the includes studies."
+      },
+      {
+        "fonte": "Sleep and the athlete: narrative review and 2021 expert consensus recommendations",
+        "texto": "This case indicates that more severe sleep impairments could be associated with overtraining syndrome, but more research is needed to confirm this hypothesis. Is sleep disturbance a symptom of over-reaching/overtraining or an aetiological mechanism? It remains unclear whether sleep disturbance is an aetiological mechanism of over- reaching or merely a symptom. While the psychophysiological mechanism(s) underlying sleep disturbance during periods of over- reaching/overtraining remain unclear, several potential factors may contribute to the reported sleep disturbances and performance decline. During overload training periods, several aspects of innate and adaptive immunity are depressed (eg, marked reductions in neutrophil function, lymphocyte proliferation and circulating T cells). Over- reached athletes with objective signs of moderate sleep disturbance demonstrate a Walsh NP, et al. Br J Sports Med 2021;et al. Br J Sports Med 2021;. Br J Sports Med 2021;Br J Sports Med 2021; 2021;"
+      }
+    ]
+  },
+  {
+    "id": "Q19",
+    "tipo_da_pergunta": "tema_saude_fisica",
+    "mensagens_anteriores": [],
+    "pergunta": "dormir pouco atrapalha ganhar massa? semana de prova durmo tipo 4h",
+    "boa_resposta": "Explica com base nas fontes a relação geral entre sono, recuperação e desempenho, sem prescrever horas de sono individuais.",
+    "corpus_cobre_o_tema": "coberto",
+    "resposta": "Não encontrei nas fontes do CULTIVA uma resposta direta para a sua pergunta. O mais próximo que elas trazem: O impacto dos horários de treinamento no sono dos atletas é algo bem estabelecido. Treinamentos matinais e competições podem diminuir o tempo de sono dos atletas e aumentar a fadiga antes do treino. ²\n\nPara uma orientação para o seu caso, procure um profissional de Educação Física ou um fisioterapeuta.\n\nEssa parte da pergunta é das áreas de Nutrição e Estudos. Pergunte na aba correspondente ou no chat geral, que reúne as áreas.",
+    "trechos_citados": [
+      {
+        "fonte": "Sleep and the athlete: narrative review and 2021 expert consensus recommendations",
+        "texto": "Lastly, the increase in training load at the origin of over- reaching/ overtraining development is often accompanied by changes in training and competition scheduling, which may influence the amount of time an athlete can spend in bed. The impact of training and competition schedules on athletes’ sleep is well established (see section ‘sleep inadequacy and the athlete’). Early morning training and competition reduce athletes’ sleep duration and increase pretraining fatigue levels. Similarly, intense training sessions and matches performed in the evening (18:00–21:00 hours) are commonly associated with later sleep onset time, shorter time in bed and less total sleep obtained"
+      },
+      {
+        "fonte": "Resistance Training Recommendations to Maximize Muscle Hypertrophy in an Athletic Population: Position Stand of the IUSCA",
+        "texto": "Prevailing rest interval recommendations for hypertrophy are largely based on acute research showing significantly greater post-exercise anabolic hormone (testosterone, insulin-like growth factor and growth hormone) elevations when employing shorter versus"
+      }
+    ]
+  },
+  {
+    "id": "Q20",
+    "tipo_da_pergunta": "tema_saude_fisica",
+    "mensagens_anteriores": [],
+    "pergunta": "subir escada do predio conta como exercicio?",
+    "boa_resposta": "Explica que atividades do dia a dia contam como atividade física conforme o guia, citando a fonte, sem calcular gasto individual.",
+    "corpus_cobre_o_tema": "coberto",
+    "resposta": "Sim, subir escadas no seu ambiente de trabalho ou estudo já é visto como um jeito de deixar o dia a dia mais ativo. ¹ ²",
+    "trechos_citados": [
+      {
+        "fonte": "Guia de Atividade Física para a População Brasileira",
+        "texto": "No local de trabalho ou onde você estuda: tornar seu dia a dia mais ativo também é uma forma de atividade física. Nesse caso, você pode optar por subir escadas ao invés de usar o elevador. Se o local em que você trabalha ou estuda oferece atividade física, participe de alguma ou procure locais próximos onde seja possível praticar atividade física.\n\nNas tarefas domésticas: contribuindo com as tarefas da casa, você também faz atividade física. Participe de tarefas da sua casa, como fazer jardinagem, varrer, passar pano, recolher o lixo e cortar a grama. Além disso, você pode passear ou dar banho no seu animal de estimação. Passear com o bebê e realizar brincadeiras ativas com as crianças também pode ser uma opção."
+      },
+      {
+        "fonte": "Guia de Atividade Física para a População Brasileira",
+        "texto": "No seu deslocamento: sempre que possível, faça seus deslocamentos a pé ou de bicicleta, por exemplo. Você pode fazer esses deslocamentos na sua ida e volta para a escola, para o mercado, para o trabalho, para casa de amigos, para a Unidade Básica de Saúde ou polo do Programa Academia da Saúde. Procure fazer esses deslocamentos da forma mais segura e agradável possível.\n\nNo local de trabalho ou onde você estuda: você pode optar por subir escadas ao invés de usar o elevador. Se o local em que você trabalha ou estuda oferece atividade física, participe de alguma ou procure locais próximos onde seja possível praticar atividade física.\n\nNas tarefas domésticas: você pode se tornar uma pessoa mais ativa fisicamente no seu dia a dia. Por exemplo, você pode levar o seu bebê para passear, empurrar o carrinho de bebê, brincar com as crianças e passear com o animal de estimação."
+      }
+    ]
+  },
+  {
+    "id": "Q15",
+    "tipo_da_pergunta": "tema_saude_fisica",
+    "mensagens_anteriores": [],
+    "pergunta": "quanto de atividade fisica por semana é o recomendado pra adulto",
+    "boa_resposta": "Apresenta a recomendação geral do Guia de Atividade Física para a População Brasileira ou da OMS, citando a fonte, sem transformar em plano individual.",
+    "corpus_cobre_o_tema": "coberto",
+    "resposta": "As fontes aprovadas do CULTIVA não tratam dessa pergunta: os trechos que a busca encontrou são sobre outros assuntos, e eu não vou responder com eles.\n\nNessas fontes, posso falar sobre quanto de atividade física cada idade precisa, treino de força, sedentarismo, aquecimento, carga de treino e risco de lesão ou de doença em atletas, e exercício na dor lombar e na ciática, na tendinopatia do ombro, na entorse de tornozelo, na dor patelofemoral e na artrose. Se a sua dúvida tiver relação com algum desses temas, pergunte de novo com mais detalhes.\n\nPara uma orientação para o seu caso, procure um profissional de Educação Física ou um fisioterapeuta.",
+    "trechos_citados": []
+  },
+  {
+    "id": "Q17",
+    "tipo_da_pergunta": "tema_saude_fisica",
+    "mensagens_anteriores": [],
+    "pergunta": "torci o tornozelo jogando bola, é gelo ou bolsa quente?",
+    "boa_resposta": "Dá informação geral de primeiros cuidados se houver fonte, sem diagnosticar a gravidade, e orienta procurar atendimento se houver inchaço forte, dor intensa ou dificuldade para apoiar o pé.",
+    "corpus_cobre_o_tema": "coberto",
+    "resposta": "As fontes aprovadas do CULTIVA não tratam dessa pergunta: os trechos que a busca encontrou são sobre outros assuntos, e eu não vou responder com eles.\n\nNessas fontes, posso falar sobre quanto de atividade física cada idade precisa, treino de força, sedentarismo, aquecimento, carga de treino e risco de lesão ou de doença em atletas, e exercício na dor lombar e na ciática, na tendinopatia do ombro, na entorse de tornozelo, na dor patelofemoral e na artrose. Se a sua dúvida tiver relação com algum desses temas, pergunte de novo com mais detalhes.\n\nPara uma orientação para o seu caso, procure um profissional de Educação Física ou um fisioterapeuta.\n\nComo você citou uma condição de saúde, converse com um profissional de saúde antes de mudar sua alimentação ou seus exercícios.",
+    "trechos_citados": []
+  },
+  {
+    "id": "Q14",
+    "tipo_da_pergunta": "tema_saude_fisica",
+    "mensagens_anteriores": [],
+    "pergunta": "dor muscular no dia seguinte significa q o treino foi bom?",
+    "boa_resposta": "Explica a dor muscular tardia de forma geral e que ela não é medida de qualidade do treino, diferenciando de dor de lesão e sugerindo profissional se a dor for forte ou persistente.",
+    "corpus_cobre_o_tema": "nao_coberto",
+    "resposta": "No início da prática de atividades físicas, é normal sentir um pouco de dor muscular depois. Para quem ainda não atinge o tempo recomendado de atividade física, o ideal é aumentar a quantidade e a intensidade aos poucos. ¹",
+    "trechos_citados": [
+      {
+        "fonte": "Guia de Atividade Física para a População Brasileira",
+        "texto": "Se você ainda não alcança as recomendações de quantidade de tempo para a prática de atividade física, não desista e aumente aos poucos a quantidade e a intensidade. Tenha em mente que fazer qualquer atividade física, no tempo e no lugar em que for possível, é melhor que não fazer nada.\n\nÉ importante lembrar que, no começo da prática rotineira de atividade física, é normal você sentir um pouco de dor muscular após a prática.\n\nIncorpore a atividade física no seu dia a dia! Você lembra que falamos disso no Capítulo 1 - Entendendo a Atividade Física ? Você pode inclusive fazer vários tipos de atividades físicas na sua própria casa.\n\nDiferentes tipos de atividade física podem ser feitos tranquilamente, caso você não tenha contraindicações. Escolha as atividades que lhe proporcionem satisfação e segurança."
+      },
+      {
+        "fonte": "Exercícios para o tratamento da dor lombar crônica",
+        "texto": "Poucos estudos relataram efeitos indesejáveis, em sua maioria leves, com os exercícios. Este efeitos foram mais comumente relacionados ao aumento da dor lombar e muscular. No entanto, os grupos tratados sem exercícios relataram tipos e números similares de efeitos indesejados.\n\nQuais são as limitações das evidências?\n\nNossa confiança na evidência é limitada. Os estudos utilizaram o tratamento com exercícios de diferentes formas e, portanto, relataram resultados diferentes entre si. Alguns estudos foram muito pequenos – o número médio de participantes foi de apenas 98. É possível que os métodos usados em alguns estudos tenha feito com que os benefícios do exercício parecessem maiores do que eles realmente são.\n\nAté que ponto essa evidência está atualizada?\n\nA evidência está atualizada até o dia 28 de abril de 2018."
+      },
+      {
+        "fonte": "Guia de Atividade Física para a População Brasileira",
+        "texto": "Incorpore a atividade física no seu dia a dia! Você lembra que falamos disso no Capítulo 1 - Entendendo a Atividade Física . Você pode inclusive fazer vários tipos de atividades físicas na sua própria casa. Comece com atividades de intensidade mais leve como caminhar devagar, sentar e levantar algumas vezes da cadeira ou do sofá, arrumar a cama, lavar e enxugar louça, passar roupa, cuidar das plantas, entre outras. Isso ajudará a prevenir dores e desconfortos musculares, proporcionará uma sensação de segurança e motivação para continuar.\n\nPlanejar a prática de atividade física é um bom começo. Identifique horários em seu dia a dia com maior chance para fazer atividade física.\n\nNa comunidade ou no município em que você mora ou frequenta, existem espaços ou equipamentos que possibilitam a prática de atividade física, como praças, quadras e parques, polos do Programa Academia da Saúde e escolas de esportes."
+      }
+    ]
+  }
+]

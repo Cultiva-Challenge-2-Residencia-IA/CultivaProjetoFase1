@@ -24,10 +24,15 @@ import re
 import time
 from typing import List, Optional, Tuple
 
+import httpx
+
 
 from src import config
+from src.agent.estado_ollama import marcar_fora, ollama_fora
+from src.agent.groq_json import ClienteJsonGroq, reserva_do_groq_pronta
 from src.agent.ollama_stream import chamar_ollama
 from src.config import OLLAMA_NUM_CTX
+from src.observabilidade import observacao
 
 # Tempo que o Ollama mantém o modelo carregado depois de cada chamada.
 KEEP_ALIVE = "30m"
@@ -190,14 +195,47 @@ class ClassificadorRiscoLLM:
         if self.modo == "politica":
             payload["format"] = "json"
         inicio = time.perf_counter()
-        try:
-            conteudo = chamar_ollama(self.base_url, payload, self.inatividade).get("message", {}).get("content", "")
-        except Exception:
+        fora = ollama_fora(self.base_url)  # conferido uma vez por mensagem do chat (issue #207)
+        # Observação própria (issue #207): a camada era o que mais atrasava os portões e não aparecia no trace.
+        # Sem `input` nem `output`: a mensagem pode ser de risco, que nunca vai ao Langfuse em texto. Só o
+        # modelo, o provedor, o nível e o status.
+        with observacao("risco_llm", tipo="guardrail", metadata={"modelo": self.modelo, "modo": self.modo}) as obs:
+            conteudo, provedor, erro = None, "ollama", None
+            if not fora:
+                try:
+                    conteudo = chamar_ollama(self.base_url, payload, self.inatividade).get("message", {}).get(
+                        "content", "")
+                except Exception as exc:
+                    erro = exc
+                    if isinstance(exc, httpx.TransportError):
+                        marcar_fora()  # o resto desta mensagem não tenta o Ollama de novo
+            if conteudo is None:
+                conteudo = self._pedir_ao_groq(texto)
+                provedor = "groq"
+            if conteudo is None:
+                motivo = f"{type(erro).__name__}" if erro is not None else "Ollama fora"
+                obs.update(level="WARNING", status_message=f"{motivo}: só o léxico vale")
+                return None
+            if provedor == "groq" and erro is not None:
+                obs.update(level="WARNING", status_message="Ollama indisponível, segue para o Groq")
+            interpretado = self._interpretar(conteudo)
+            if interpretado is None:
+                obs.update(level="WARNING", status_message="saída inválida: só o léxico vale")
+                return None
+            categorias, nivel = interpretado
+            alerta = categorias == [CATEGORIA_ALERTA]
+            segundos = time.perf_counter() - inicio
+            obs.update(metadata={"modelo": self.modelo if provedor == "ollama" else "groq", "modo": self.modo,
+                                 "provedor": provedor, "nivel": nivel, "segundos": round(segundos, 3)})
+            return ResultadoLLM(risco=bool(categorias) and not alerta, categorias=categorias,
+                                segundos=segundos, nivel=nivel, alerta=alerta)
+
+    def _pedir_ao_groq(self, texto: str) -> Optional[str]:
+        """Reserva da camada (issue #207): sem o Ollama, e só com o consentimento do pedido e o Groq liberado, a
+        mesma política vai ao Groq. Só no modo `politica` (o Llama Guard não existe lá). O cliente é chamado sem
+        `nome`, então não abre observação: a mensagem pode ser de risco e nunca vai ao Langfuse em texto."""
+        if self.modo != "politica" or not reserva_do_groq_pronta():
             return None
-        interpretado = self._interpretar(conteudo)
-        if interpretado is None:
-            return None
-        categorias, nivel = interpretado
-        alerta = categorias == [CATEGORIA_ALERTA]
-        return ResultadoLLM(risco=bool(categorias) and not alerta, categorias=categorias,
-                            segundos=time.perf_counter() - inicio, nivel=nivel, alerta=alerta)
+        sistema, usuario = (m["content"] for m in self._mensagens(texto))
+        resposta = ClienteJsonGroq(max_tokens=1024)(sistema, usuario)
+        return None if resposta is None else json.dumps(resposta)

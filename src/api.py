@@ -13,13 +13,14 @@ from pydantic import BaseModel, Field
 from src.agent.consultant_baseline import NutritionConsultantBaseline
 from src.rag.corpus_loader import inventario_de_fontes
 from fastapi.responses import JSONResponse
+from src.agent.estado_ollama import ollama_no_ar_em_cache
 from src.agent.llm_client import IaIndisponivel
 from src.agent.groq_json import ClienteJsonGroq, externo_liberado
 from src.agent.llm_json import ClienteJsonOllama
 from src.multimodal.pdf import extrair_paginas
 from src.multimodal.plano_alimentar import IaLocalIndisponivel, PlanoInvalido, estruturar as estruturar_plano
 from src.multimodal.transcricao import transcrever, visao_externa, visao_ollama
-from src.config import GROQ_MODEL, GROQ_VISION_MODEL, OLLAMA_FALLBACK_MODEL, OLLAMA_MODEL
+from src.config import GROQ_MODEL, GROQ_VISION_MODEL, OLLAMA_BASE_URL, OLLAMA_FALLBACK_MODEL, OLLAMA_MODEL
 from src.config import CORS_ORIGENS, LIMITE_POR_MINUTO, TOP_K_FINAL
 from src.models.schemas import ConsultantResponse
 from src.agent.traceability import register_incorrect_feedback, save_response_trace
@@ -31,7 +32,8 @@ from src.chat.autenticacao import (
     verificar_token,
 )
 from src.chat.jwt_supabase import JwksIndisponivel, verificador_do_ambiente
-from src.chat.servico import CHATS, ConversaDeOutroUsuario, RespostaDoChat, ServicoDeChat
+from src.chat.servico import CHATS, ConversaDeOutroUsuario, MemoriaNaoConsentida, RespostaDoChat, ServicoDeChat
+from src.orquestrador.contexto_app import ContextoDoApp
 from src.multimodal.imagem import (MAX_BYTES_IMAGEM, MAX_FOTOS, ImagemInvalida, ler_rotulo, perguntar_fotos,
                                    resumir_fotos)
 from src.multimodal.pdf import MAX_BYTES, PDFInvalido, perguntar_pdf, resumir_pdf
@@ -157,6 +159,8 @@ class MensagemDoChat(BaseModel):
     # O Usuário aceitou compartilhar o texto mascarado da conversa com a equipe, para melhorar o serviço
     # (traces do Langfuse, ADR 0003, decisão 8). Sem o aceite, os traces levam só metadados.
     compartilhar_texto: bool = False
+    # Contexto efêmero do App (issue #179, adendo ao ADR 0005): não é persistido na API.
+    contexto: Optional[ContextoDoApp] = None
 
 
 class ConsultRequest(BaseModel):
@@ -217,6 +221,14 @@ def incorrect_answer_feedback(request: IncorrectAnswerFeedback) -> dict:
     return {"status": "registrado", "response_id": request.response_id}
 
 
+@app.get("/chat/status")
+def status_do_chat(_autenticado: Optional[str] = Depends(usuario_autenticado)) -> dict:
+    """O Ollama está no ar? O App consulta de tempos em tempos para avisar a pessoa quando ele volta, depois de
+    um período em que as respostas vieram do Groq (issue #207). Sem o limite por minuto do chat: o resultado
+    fica em cache por alguns segundos."""
+    return {"ia_local": ollama_no_ar_em_cache(OLLAMA_BASE_URL)}
+
+
 @app.post("/chat/{chat}", response_model=RespostaDoChat)
 def chat_endpoint(chat: str, pedido: MensagemDoChat,
                   autenticado: Optional[str] = Depends(usuario_autenticado),
@@ -227,9 +239,10 @@ def chat_endpoint(chat: str, pedido: MensagemDoChat,
     if chat not in CHATS:
         raise HTTPException(status_code=404, detail=f"Chat desconhecido. Use: {', '.join(CHATS)}.")
     try:
+        extras = {"contexto": pedido.contexto} if pedido.contexto is not None else {}
         resposta = get_servico_de_chat().enviar(chat, usuario_id, pedido.conversa_id, pedido.mensagem,
                                                 top_k=pedido.top_k, permitir_externo=pedido.permitir_externo,
-                                                compartilhar_texto=pedido.compartilhar_texto)
+                                                compartilhar_texto=pedido.compartilhar_texto, **extras)
     except ConversaDeOutroUsuario:
         raise HTTPException(status_code=403, detail="Esta conversa_id pertence a outro Usuário.") from None
     except IaIndisponivel as erro:
@@ -264,6 +277,53 @@ class ConsentimentoDaMemoria(BaseModel):
 
     memoria: bool
     saude: bool = False
+
+
+class PerfilDoOnboarding(BaseModel):
+    """Perfil do onboarding enviado pelo App (issue #179, adendo ao ADR 0005)."""
+
+    objetivo_alimentar: Optional[str] = Field(default=None, max_length=160)
+    padrao_alimentar: Optional[str] = Field(default=None, max_length=160)
+    jejum_horarios: Optional[str] = Field(default=None, max_length=160)
+    restricao_alergia: Optional[List[str]] = Field(default=None, max_length=20)
+    objetivo_treino: Optional[str] = Field(default=None, max_length=160)
+    frequencia_treino: Optional[str] = Field(default=None, max_length=160)
+    atividade_praticada: Optional[List[str]] = Field(default=None, max_length=20)
+    limitacao_fisica: Optional[List[str]] = Field(default=None, max_length=20)
+    condicao_saude: Optional[List[str]] = Field(default=None, max_length=20)
+
+    def como_pares(self) -> tuple[List[tuple], List[str]]:
+        pares: List[tuple] = []
+        limpar: List[str] = []
+        for campo in ("objetivo_alimentar", "padrao_alimentar", "jejum_horarios",
+                      "objetivo_treino", "frequencia_treino"):
+            valor = getattr(self, campo)
+            if valor and valor.strip():
+                pares.append((campo, valor.strip()))
+        for campo in ("restricao_alergia", "atividade_praticada", "limitacao_fisica", "condicao_saude"):
+            lista = getattr(self, campo)
+            if lista is None:
+                continue
+            itens = [item.strip() for item in lista if item and item.strip()]
+            if not itens:
+                limpar.append(campo)
+            else:
+                for item in itens:
+                    pares.append((campo, item))
+        return pares, limpar
+
+
+@app.put("/chat/usuarios/{usuario_id}/perfil", dependencies=[Depends(limite_por_usuario)])
+def definir_perfil(usuario_id: str, pedido: PerfilDoOnboarding,
+                   autenticado: Optional[str] = Depends(usuario_autenticado)) -> dict:
+    """Grava Fatos do Usuário vindos do onboarding (`origem: perfil`, issue #179)."""
+    usuario_id = _usuario_do_pedido(autenticado, usuario_id)
+    pares, limpar = pedido.como_pares()
+    try:
+        fatos = get_servico_de_chat().definir_perfil(usuario_id, pares, categorias_limpar=limpar)
+    except MemoriaNaoConsentida as erro:
+        return JSONResponse(status_code=409, content={"detail": str(erro), "codigo": "memoria_nao_consentida"})
+    return {"fatos": [f.como_dict() for f in fatos if f.origem == "perfil"]}
 
 
 @app.put("/chat/usuarios/{usuario_id}/memoria")

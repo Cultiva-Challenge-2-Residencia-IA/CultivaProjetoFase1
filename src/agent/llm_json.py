@@ -6,19 +6,16 @@ mascarado de quem chama (RNF05).
 """
 
 import json
-import time
 from typing import Any, Dict, Optional
 
 import httpx
 
-from src.agent.contexto_externo import EXTERNO_PERMITIDO
-from src.agent.groq_json import ClienteJsonGroq, externo_liberado
+from src.agent.groq_json import ClienteJsonGroq, reserva_do_groq_pronta
+from src.agent.estado_ollama import marcar_fora, ollama_fora
 from src.agent.ollama_stream import chamar_ollama
 from src.config import OLLAMA_BASE_URL, OLLAMA_MODEL, OLLAMA_NUM_CTX, OLLAMA_THINK, amostragem_llm
 from src.observabilidade import observacao
 
-
-PAUSA_APOS_FALHA_DE_CONEXAO_S = 15.0
 
 
 class ClienteJsonOllama:
@@ -29,7 +26,6 @@ class ClienteJsonOllama:
         self.inatividade, self.num_predict = inatividade, num_predict
         # Tipo do erro da última chamada que devolveu None (diagnóstico do Sincronizador, issue #107).
         self.ultimo_erro: Optional[str] = None
-        self._pausa_ate = 0.0
 
     def disponivel(self) -> bool:
         try:
@@ -40,14 +36,15 @@ class ClienteJsonOllama:
 
     def __call__(self, sistema: str, usuario: str) -> Optional[Dict[str, Any]]:
         resultado = self._chamar_ollama(sistema, usuario)
-        if resultado is None and EXTERNO_PERMITIDO.get() and externo_liberado():
+        if resultado is None and reserva_do_groq_pronta():
             # Reserva do chat (ADR 0003, adendo de 2026-12-06): o Usuário consentiu o envio ao Groq neste pedido.
-            return ClienteJsonGroq(max_tokens=max(self.num_predict, 1024))(sistema, usuario)
+            # A generation `<nome>_groq` entra no trace (issue #207).
+            return ClienteJsonGroq(max_tokens=max(self.num_predict, 1024), nome=self.nome)(sistema, usuario)
         return resultado
 
     def _chamar_ollama(self, sistema: str, usuario: str) -> Optional[Dict[str, Any]]:
-        if time.monotonic() < self._pausa_ate:
-            self.ultimo_erro = "ollama_em_pausa"  # caiu há pouco: não espera a conexão estourar a cada chamada
+        if ollama_fora(self.base_url):
+            self.ultimo_erro = "ollama_fora"  # fora nesta mensagem: nem tenta (issue #207)
             return None
         payload = {
             "model": self.modelo,
@@ -67,8 +64,12 @@ class ClienteJsonOllama:
                 bruto = json.loads(conteudo)
                 return bruto if isinstance(bruto, dict) else None
             except Exception as exc:
-                if isinstance(exc, (httpx.ConnectError, httpx.ConnectTimeout)):
-                    self._pausa_ate = time.monotonic() + PAUSA_APOS_FALHA_DE_CONEXAO_S
+                if isinstance(exc, httpx.TransportError):
+                    marcar_fora()  # o resto desta mensagem não tenta o Ollama de novo
                 self.ultimo_erro = self.ultimo_erro or type(exc).__name__
-                obs.update(level="ERROR", status_message=f"{type(exc).__name__}: {exc}")
+                if reserva_do_groq_pronta():
+                    # O Groq assume em seguida: a falha do Ollama é esperada, e não um erro do pedido (issue #207).
+                    obs.update(level="WARNING", status_message="Ollama indisponível, segue para o Groq")
+                else:
+                    obs.update(level="ERROR", status_message=f"{type(exc).__name__}: {exc}")
                 return None

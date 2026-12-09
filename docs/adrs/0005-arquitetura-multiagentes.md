@@ -1,10 +1,10 @@
 # ADR 0005: Arquitetura multiagentes com Chat geral, Chats de área e Histórico
 
 * **Status:** Proposta técnica; aprovação formal da equipe pendente
-* **Data:** 2026-11-24; revisado em 2026-11-25 (Projetor de contexto e Fatos do Usuário, implementados na issue #112; medição em `eval/projetor/`)
-* **Escopo:** `src/chat/`, `src/orquestrador/` (roteamento, reescrita, Projetor de contexto e Sincronizador), `src/agents/fisica/`, `src/guardrails/alerta/`, corpus de Saúde Física e endpoints `/chat/*` da API (com a autenticação da issue #108)
-* **Evidência:** issue #99; critérios e resultados em `eval/multiagentes/`. A revisão de 25/11 vem de uma entrevista de desenho com o mantenedor, a partir do RN06 e do RF-IA09
-* **Vocabulário:** `GLOSSARY.md` (Orquestrador, Agente de área, Sincronizador, Chat geral, Chat de área, Portão, Sinal de alerta, Subpergunta, Projetor de contexto, Fato do Usuário)
+* **Data:** 2026-11-24; revisado em 2026-11-25 (Projetor de contexto e Fatos do Usuário, implementados na issue #112; medição em `eval/projetor/`); adendo em 2026-12-06 (Contexto do App, ações propostas e resumo semanal, issue #178)
+* **Escopo:** `src/chat/`, `src/orquestrador/` (roteamento, reescrita, Projetor de contexto, redator e Sincronizador), `src/agents/fisica/`, `src/guardrails/alerta/`, corpus de Saúde Física, endpoints `/chat/*` da API (com a autenticação da issue #108), campo `acoes` proposto e resumo semanal (adendo de 2026-12-06)
+* **Evidência:** issue #99; critérios e resultados em `eval/multiagentes/`. A revisão de 25/11 vem de uma entrevista de desenho com o mantenedor, a partir do RN06 e do RF-IA09; o adendo de 06/12 registra decisão do mantenedor para aprovação da equipe no PR da issue #178
+* **Vocabulário:** `GLOSSARY.md` (Orquestrador, Agente de área, Sincronizador, Chat geral, Chat de área, Portão, Sinal de alerta, Subpergunta, Projetor de contexto, Fato do Usuário, Contexto do App, Ação proposta, Resumo semanal)
 
 ## Contexto
 
@@ -79,6 +79,46 @@ Critérios escritos antes da medição em `eval/multiagentes/criterios.md`; resu
 * **Fatos do Usuário são tratamento novo de dado pessoal de saúde**, inclusive dado sensível (condição de saúde): precisam entrar no RIPD e na arquitetura do Documentacao-Cultiva antes de qualquer uso com pessoas reais. A extração pelo LLM pode errar; por isso o fato só personaliza, a resposta mostra o que foi usado e a pessoa pode apagar.
 * **Critérios da implementação**, escritos antes de medir, com conversas de avaliação `dev` e `test`: o fato relacionado é usado, o não relacionado não é passado, condição de saúde nunca altera quantidade, a fidelidade das citações não piora e a latência fica dentro de um limite.
 
+## Adendo (2026-12-06): Contexto do App, ações propostas e resumo semanal (issue #178)
+
+### Contexto do adendo
+
+Com o App chamando a API diretamente com o JWT do Supabase (issue #167), os agentes passaram a ser acessados pelo produto mobile, mas ainda enxergam só a mensagem atual e o Histórico. Faltam três integrações previstas nos requisitos:
+
+* **Contexto do App (`RF-IA09`, `RN06`):** check-in diário, plano alimentar, treino ativo, matérias e tarefas próximas de estudo, e tom da resposta (acolhedor ou direto) ficam no App e não chegam aos agentes.
+* **Ações pelo chat (`RN08`):** o registro diário em linguagem natural exige que um agente possa propor o registro de tarefa, água ou refeição sem gravar por conta própria.
+* **Resumo periódico (`RN07`):** o resumo automático semanal ou quinzenal correlacionando os três pilares ainda não existe; o Sincronizador hoje só junta respostas do Chat geral.
+
+### Decisões (proposta técnica registrada em 06/12/2026; aprovação da equipe pendente no PR)
+
+* **Contexto do App** (*escolhida:* o App envia um contexto mínimo a cada pedido; *alternativas descartadas:* a API ler o Supabase com o JWT do Usuário, ou usar só Fatos extraídos do chat):
+  * é **efêmero**: não é gravado no SQLite do Histórico, na tabela de Fatos, nos logs nem no Langfuse (`RNF05`: enviar o mínimo e não registrar dados de saúde em texto claro);
+  * o App só envia as áreas com consentimento ativo (`RF-A16`: dar e revogar consentimento de forma granular);
+  * o Projetor de contexto entrega a cada Agente de área apenas a parte da sua área e os campos do check-in pertinentes (`RF-IA09`), enquanto o tom da resposta atua só no redator final; como proposta técnica, o contexto não conta como fonte científica e distingue fato registrado pelo Usuário de estimativa (`RF-IA05`).
+* **Perfil do onboarding:**
+  * vira Fato do Usuário com `origem: perfil`, que tem prioridade sobre o Fato extraído do chat na mesma categoria, seguindo o princípio de preferência por registros confirmados (`RF-A10`);
+  * a condição de saúde continua com consentimento separado (proposta técnica alinhada ao controle sensível já adotado no ADR) e nunca ajusta quantidade, meta, dose ou plano (`RN01`).
+* **Ações propostas** (*escolhida:* a API propõe ações num campo `acoes` da resposta e o App grava no Supabase só depois da confirmação do Usuário; *alternativas descartadas:* tool calling nativo do Ollama, ou não propor ações):
+  * são apenas propostas; a API nunca escreve diretamente no Supabase;
+  * nunca são propostas quando a mensagem é barrada por um Portão;
+  * nunca são prescritivas (`RN01`: por exemplo, uma refeição proposta registra o que o Usuário disse, sem sugerir quantidade);
+  * o App só persiste após confirmação explícita do Usuário (`RF-A10`, `RN08`).
+* **Resumo semanal** (*escolhida:* automático toda semana, com notificação local no App que abre a tela do resumo; *alternativa descartada:* geração apenas sob demanda):
+  * cada área descreve apenas os próprios registros, e o Sincronizador concilia as áreas;
+  * não afirma causalidade (`RF-IA08`: identificar padrões sem afirmar causalidade);
+  * apresenta no máximo 3 sugestões, cada uma aceitável, ajustável ou ignorável pelo Usuário (`RF-IA07`);
+  * separa explicitamente o que foi registrado pelo Usuário do que é estimativa (`RF-IA05`).
+
+### Relação com o ADR 0003 (decisões 7 e 8)
+
+* **Groq como reserva do chat (decisão 7, revista em 08/12/2026 no PR #194):** quando o chat usa o Groq como reserva (`permitir_externo=true`), o Groq recebe o **mesmo prompt do Ollama**, com a máscara de dados pessoais: pergunta, Trechos, TACO, grafo, Histórico, Fatos e Contexto do App. A primeira versão desta decisão deixava o Contexto do App só no Ollama local e mandava à reserva apenas a pergunta e os Trechos; com isso, a resposta pela reserva perdia a TACO, o grafo e a personalização justamente quando o computador do Ollama está fora. Risco aceito: a máscara troca e-mail, CPF, telefone, CEP e nome declarado, mas não anonimiza texto livre de check-in, plano ou treino, que vai ao provedor externo. Por isso o envio continua exigindo o consentimento do Usuário no pedido (`permitir_externo=true`, depois do aviso no App) e `ALLOW_EXTERNAL_LLM=true` (ADR 0003).
+* **Langfuse (decisão 8):** mesmo quando o Usuário aceita compartilhar o texto da conversa (`compartilhar_texto=true`), o Contexto do App **nunca** vai em texto para o Langfuse (regra mais estrita que a decisão 8): os valores do contexto devem ser ocultados/removidos do `input` das observações antes do envio, registrando no máximo os nomes dos campos entregues como metadado.
+
+### Consequências do adendo
+
+* A implementação na API e no App será entregue em issues próprias a partir deste adendo (como a #179 para Contexto do App e perfil do onboarding, e as issues `#7` a `#10` no repositório `App`).
+* A introdução do perfil de onboarding, das ações propostas e do resumo semanal precisa ser refletida no RIPD e na arquitetura do repositório `Documentacao-Cultiva` antes de uso amplo com dados reais.
+
 ## Revisão
 
-Revisar quando houver a interface do App (os registros estruturados viram a fonte preferida dos Fatos do Usuário, por serem confirmados pelo Usuário, RF-A10) ou o Agente de Estudos, depois da medição do Projetor de contexto, ou se a medição da reescrita ou do roteamento mudar com outro modelo.
+Revisar quando o Agente de Estudos tiver corpus aprovado e estiver integrado ao fluxo completo, quando o envio de Contexto do App estiver medido em conjunto com o cliente mobile, ou quando as ações propostas e o resumo semanal entrarem em implementação e avaliação.

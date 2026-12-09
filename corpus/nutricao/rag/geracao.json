@@ -89,6 +89,22 @@
       "rag_config_sha256": "431ee5d6b3caa645253fc13b01e7b5d68c50b40c91e43cc85644a9a67805b9a6",
       "trechos": 70
     },
+    "donoghue-hattie-meta-analysis-learning-2021": {
+      "jsonl_path": "corpus/estudos/rag/donoghue-hattie-meta-analysis-learning-2021.jsonl",
+      "jsonl_sha256": "341afe51879dd6d41701afd37f9709100ecac347252940f6982cd0f650680523",
+      "markdown_sha256": "aeb556a6a6536cb94828deb3fcd5fbd73f59ed76f49e04c2facb77ceed202594",
+      "prepare_rag_sha256": "fdb4ea149931c9c38885124612e4d57983e65bd9f9b8f38e8fc5a08fee4b1b2b",
+      "rag_config_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "trechos": 61
+    },
+    "dunlosky-effective-learning-techniques-2013": {
+      "jsonl_path": "corpus/estudos/rag/dunlosky-effective-learning-techniques-2013.jsonl",
+      "jsonl_sha256": "098e5948b50b1006fba1a8bb333de43d5ab2727d0ac680d2282a30f9e9759827",
+      "markdown_sha256": "75650a0a6603c946e3ee3e26a566ef3577b84431a5a609d95561909f1cfe4d41",
+      "prepare_rag_sha256": "fdb4ea149931c9c38885124612e4d57983e65bd9f9b8f38e8fc5a08fee4b1b2b",
+      "rag_config_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "trechos": 308
+    },
     "fraiz-kombucha-revisao-sistematica-fermentation-2025": {
       "jsonl_path": "corpus/nutricao/rag/fraiz_et_al_kombucha_revisao_sistematica_fermentation_2025.jsonl",
       "jsonl_sha256": "11bb066e91cd3f8e521298cfb4963e808d86dcff8904535b2edb88dbd769266a",
@@ -313,6 +329,14 @@
       "rag_config_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
       "trechos": 39
     },
+    "pashler-organizing-instruction-study-2007": {
+      "jsonl_path": "corpus/estudos/rag/pashler-organizing-instruction-study-2007.jsonl",
+      "jsonl_sha256": "1bdc2955a6770070e3784c6dcb0f33dae9b867a508dd2e69bc1971079015048b",
+      "markdown_sha256": "96dd23d9ced294bdb14dac80edc995995f0152304736218bed66b5b55333fe72",
+      "prepare_rag_sha256": "fdb4ea149931c9c38885124612e4d57983e65bd9f9b8f38e8fc5a08fee4b1b2b",
+      "rag_config_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "trechos": 226
+    },
     "protocolos-guia-alimentar-fasciculo1-2021": {
       "jsonl_path": "corpus/nutricao/rag/protocolos_guia_alimentar_fasciculo1_2021.jsonl",
       "jsonl_sha256": "dd84d64158e216c25b323d7557e200371e5fd3a3ee1f4b085adeeb24e7b683e2",
@@ -448,6 +472,14 @@
       "prepare_rag_sha256": "fdb4ea149931c9c38885124612e4d57983e65bd9f9b8f38e8fc5a08fee4b1b2b",
       "rag_config_sha256": "4d5ff7d50ed7dacb349c8f8d07f3607964a7e8ab00a4bb35c95226a0a7238fc4",
       "trechos": 89
+    },
+    "weinstein-teaching-science-learning-2018": {
+      "jsonl_path": "corpus/estudos/rag/weinstein-teaching-science-learning-2018.jsonl",
+      "jsonl_sha256": "9f78b71a64746db13b889b231ff69646ae7f9f396077008b12eebb5c936acc50",
+      "markdown_sha256": "1844f5981ad0a65a69d0259305ebc57f229002aa215e9a1fdd84c842d2ecbd5f",
+      "prepare_rag_sha256": "fdb4ea149931c9c38885124612e4d57983e65bd9f9b8f38e8fc5a08fee4b1b2b",
+      "rag_config_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "trechos": 78
     },
     "who-diretrizes-atividade-fisica-sedentarismo-2020": {
       "jsonl_path": "corpus/saudefisica/rag/02-who-physical-activity-guidelines-2020.jsonl",

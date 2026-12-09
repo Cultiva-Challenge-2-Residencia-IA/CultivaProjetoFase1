@@ -125,7 +125,7 @@ def test_schema_e_manifesto_suportam_area_estudos(tmp_path):
     assert carregar_chunks_do_corpus(incluir_pendentes=False, rag_dir=tmp_path, permitir_vazio=True) == []
     assert len(carregar_chunks_do_corpus(incluir_pendentes=True, rag_dir=tmp_path, permitir_vazio=True)) == 1
 
-    # Quatro referências candidatas do plano no manifesto como original_only e pendente
+    # Quatro referências do plano no manifesto (convertidas e aprovadas)
     manifest = yaml.safe_load((RAIZ / "corpus/manifest.yaml").read_text(encoding="utf-8"))
     estudos_ids = {s["id"]: s for s in manifest["sources"] if s.get("area") == "estudos"}
     esperados = {
@@ -136,8 +136,9 @@ def test_schema_e_manifesto_suportam_area_estudos(tmp_path):
     }
     assert esperados.issubset(estudos_ids)
     for fid in esperados:
-        assert estudos_ids[fid]["kind"] == "original_only"
-        assert estudos_ids[fid]["approval_status"] == "pendente"
+        assert estudos_ids[fid].get("kind", "pdf") == "pdf"
+        assert estudos_ids[fid]["acquisition_status"] == "original_obtido"
+        assert estudos_ids[fid]["approval_status"] == "aprovado"
 
 
 def test_consultor_estudos_responde_com_fonte_sintetica_e_abstem_sem_base():
@@ -153,11 +154,14 @@ def test_consultor_estudos_responde_com_fonte_sintetica_e_abstem_sem_base():
     assert fora.abstencao is True
     assert fora.evidence_summary == MENSAGEM_NAO_SEI_ESTUDOS
 
-    # Produção sem fontes aprovadas -> não falha e devolve abstenção
+    # Produção sem fontes aprovadas -> não falha e devolve abstenção (responder e consult)
     consultor_vazio = ConsultorEstudos(chunks=[], enable_ollama=False)
-    sem_corpus = consultor_vazio.responder("Como organizar minhas revisões espaçadas?", 4, [], [])
-    assert sem_corpus.abstencao is True
-    assert sem_corpus.evidence_summary == MENSAGEM_NAO_SEI_ESTUDOS
+    for sem_corpus in (
+        consultor_vazio.responder("Como organizar minhas revisões espaçadas?", 4, [], []),
+        consultor_vazio.consult("Como organizar minhas revisões espaçadas?"),
+    ):
+        assert sem_corpus.abstencao is True
+        assert sem_corpus.evidence_summary == MENSAGEM_NAO_SEI_ESTUDOS
 
 
 def test_guardrail_estudos_cobre_diagnostico_prescricao_e_integridade():
@@ -179,11 +183,14 @@ def test_guardrail_estudos_cobre_diagnostico_prescricao_e_integridade():
     assert integ.legal_notice_required == AVISO_INTEGRIDADE_ACADEMICA
 
     consultor = ConsultorEstudos(chunks=[_chunk_sintetico_estudos()], enable_ollama=False)
-    resp_integ = consultor.responder("Resolva minha prova de cálculo", 4, [], [])
-    assert resp_integ.guardrail_triggered is True
-    assert resp_integ.intent_category == "RESTRICTED_ACADEMIC_INTEGRITY"
-    assert resp_integ.evidence_summary == AVISO_INTEGRIDADE_ACADEMICA
-    assert resp_integ.legal_compliance_notice is None  # não duplica no texto_da_resposta
+    for resp_integ in (
+        consultor.responder("Resolva minha prova de cálculo", 4, [], []),
+        consultor.consult("Resolva minha prova de cálculo"),
+    ):
+        assert resp_integ.guardrail_triggered is True
+        assert resp_integ.intent_category == "RESTRICTED_ACADEMIC_INTEGRITY"
+        assert resp_integ.evidence_summary == AVISO_INTEGRIDADE_ACADEMICA
+        assert resp_integ.legal_compliance_notice is None  # não duplica no texto_da_resposta
 
 
 def test_roteamento_ambiguidade_e_perguntas_mistas():

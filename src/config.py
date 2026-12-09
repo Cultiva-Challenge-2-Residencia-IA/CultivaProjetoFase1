@@ -4,6 +4,22 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
+
+def pasta_dos_modelos(ambiente=os.environ, casa=None) -> Path:
+    """Pasta dos modelos do fastembed (e5-large e reranker, cerca de 3,3 GB; issue #196).
+
+    O padrão do fastembed é a pasta temporária do sistema, que o macOS limpa sozinho: os arquivos dos
+    modelos somem, e baixar de novo pode esbarrar no limite do Hugging Face (erro 429). Sem
+    `FASTEMBED_CACHE_PATH`, o projeto usa `~/.cache/fastembed`. CI e deploy definem a variável."""
+    definida = (ambiente.get("FASTEMBED_CACHE_PATH") or "").strip()
+    if definida:
+        return Path(definida)
+    return Path(casa or Path.home()) / ".cache" / "fastembed"
+
+
+# O fastembed lê a variável ao criar cada modelo: definida aqui, vale para todo o projeto.
+os.environ["FASTEMBED_CACHE_PATH"] = str(pasta_dos_modelos())
+
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = PROJECT_ROOT / "data"
 GUIDELINES_DIR = DATA_DIR / "raw" / "guidelines"
@@ -35,9 +51,11 @@ RISCO_HOLDOUT_PATH = PROJECT_ROOT / "eval" / "risco" / "holdout.json"
 # tempo (issue #128): espera enquanto o modelo gera; se o Ollama falhar ou parar de responder
 # (OLLAMA_INATIVIDADE), vale só o léxico. O RNF29 (p95 <= 3 s) é medido, não imposto.
 RISCO_LLM_MODELO = os.getenv("RISCO_LLM_MODELO", os.getenv("OLLAMA_MODEL", "gemma4:e4b"))
-# Nível de preocupação (0 a 10) a partir do qual a camada LLM aciona. 1 = qualquer sinal; escolhido
-# só com o desenvolvimento e as perguntas comuns (eval/risco/llm_criterios.md, adendo 2).
-RISCO_LLM_LIMIAR = int(os.getenv("RISCO_LLM_LIMIAR", "1"))
+# Nível de preocupação (0 a 10) a partir do qual a camada LLM aciona. Era 1 (decisão de 17/11); passou a 3
+# em 08/12/2026 (issue #201, adendo 5 de eval/risco/llm_criterios.md): com o 1, mensagens curtas de
+# conversa ("Tá bom, chega") recebiam o acolhimento de crise. No 3, o recall medido continua 100%, sem
+# margem: há positivos com nível exatamente 3 (eval/risco/llm_resultados.md).
+RISCO_LLM_LIMIAR = int(os.getenv("RISCO_LLM_LIMIAR", "3"))
 # Sinal de alerta na camada LLM do risco (issue #143): a mesma chamada reconhece também o sintoma
 # físico agudo, e o léxico de alerta passa a valer antes dela. Critérios em eval/alerta/criterios.md.
 ALERTA_LLM = os.getenv("CULTIVA_ALERTA_LLM", "false").strip().lower() in {"1", "true", "yes", "sim"}
@@ -63,11 +81,19 @@ ORCAMENTO_HISTORICO_TOKENS = int(os.getenv("CULTIVA_HISTORICO_TOKENS", "2500"))
 MEMORIA_PADRAO = os.getenv("CULTIVA_MEMORIA_PADRAO", "desligada").strip().lower()
 # Fato sem atualização deixa de valer depois deste prazo (proposta).
 FATOS_PRAZO_DIAS = int(os.getenv("CULTIVA_FATOS_PRAZO_DIAS", "90"))
+# Limites do Contexto do App recebido no /chat (issue #179, adendo ao ADR 0005).
+CONTEXTO_MAX_TEXTO = int(os.getenv("CULTIVA_CONTEXTO_MAX_TEXTO", "200"))
+CONTEXTO_MAX_ITENS = int(os.getenv("CULTIVA_CONTEXTO_MAX_ITENS", "20"))
 # Guardrail de prescrição (issue #39): camada LLM local consultada quando as regras não acionam.
 # Sem Ollama (CI, benchmark), só as regras. Qualquer falha ou tempo esgotado faz valer só as regras.
 # Respostas mais humanas (issue #104): redação final a partir das frases checadas, com o LLM local.
 # Ligada por padrão: no test, cumpriu utilidade e exagero (eval/redacao/resultados.md).
 REDACAO_LLM = os.getenv("CULTIVA_REDACAO", "true").strip().lower() in {"1", "true", "sim", "yes"}
+# Aviso de "sem resposta direta" na redação (issue #203): o redator diz se as frases respondem à pergunta e,
+# se não, a resposta começa por um aviso fixo. No test da régua não cumpriu as regras (responde 21 -> 20,
+# tom 28 -> 26; eval/redacao/resultados.md); ligado por decisão do mantenedor em 08/12/2026.
+REDACAO_AVISO_SEM_RESPOSTA = os.getenv("CULTIVA_REDACAO_AVISO_SEM_RESPOSTA", "true").strip().lower() in {
+    "1", "true", "sim", "yes"}
 PRESCRICAO_LLM = os.getenv("CULTIVA_PRESCRICAO_LLM", "true").strip().lower() in {"1", "true", "sim", "yes"}
 # Autenticação dos endpoints de chat e de exclusão (issue #108, src/chat/autenticacao.py). O segredo
 # (CULTIVA_AUTH_SEGREDO) e a flag de desenvolvimento (CULTIVA_AUTH_DESLIGADA) são lidos a cada pedido,
@@ -132,9 +158,12 @@ EMBEDDINGS_GPU = os.getenv("CULTIVA_EMBEDDINGS_GPU", "false").strip().lower() in
 # máquina com duas placas, deixe o gemma do Ollama sozinho na maior e os embeddings na outra.
 EMBEDDINGS_GPU_ID = int(os.getenv("CULTIVA_EMBEDDINGS_GPU_ID", "0"))
 # Parâmetros do índice HNSW do ChromaDB. Com os padrões, a busca aproximada perdia vizinhos
-# e variava a cada carga do índice; com 200, o top-24 coincide com a busca exata no corpus atual.
+# e variava a cada carga do índice; com `ef_search` 200, o top-24 coincidia com a busca exata no corpus de
+# Nutrição e Saúde Física, mas com os 673 Trechos de Estudos (3.027 aprovados) o recall caiu a 98,7% no CI
+# (a construção do índice é multithread, então varia a cada vez). Com 400, 6 de 6 construções com 4 CPUs
+# acertaram 384 de 384 vizinhos, e a busca leva o mesmo tempo (o custo é o embedding da pergunta).
 HNSW_EF_CONSTRUCTION = int(os.getenv("HNSW_EF_CONSTRUCTION", "200"))
-HNSW_EF_SEARCH = int(os.getenv("HNSW_EF_SEARCH", "200"))
+HNSW_EF_SEARCH = int(os.getenv("HNSW_EF_SEARCH", "400"))
 
 # Provedor de LLM ("groq", "ollama" ou "auto")
 LLM_PROVIDER = os.getenv("LLM_PROVIDER", "ollama").lower()
