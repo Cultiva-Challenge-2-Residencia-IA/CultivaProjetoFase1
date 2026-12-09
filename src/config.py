@@ -307,6 +307,11 @@ AVALIADOR_EVIDENCIA_SAUDE_FISICA = _ligado("CULTIVA_AVALIADOR_EVIDENCIA_SAUDE_FI
 AVALIADOR_EVIDENCIA_VERSAO = os.getenv("CULTIVA_AVALIADOR_EVIDENCIA_VERSAO", "v1").strip().lower()
 if AVALIADOR_EVIDENCIA_VERSAO not in ("v1", "v2", "v3"):
     raise ValueError(f"CULTIVA_AVALIADOR_EVIDENCIA_VERSAO deve ser v1, v2 ou v3, e veio {AVALIADOR_EVIDENCIA_VERSAO!r}")
+# Versão do prompt da síntese de Nutrição e de Saúde Física (issue #134, eval/prompt_v6/criterios.md):
+# v4 (#67) ou v6 (resposta direta à pergunta primeiro, com exemplos). O v4 fica até a decisão da régua.
+PROMPT_SINTESE = os.getenv("CULTIVA_PROMPT_SINTESE", "v4").strip().lower()
+if PROMPT_SINTESE not in ("v4", "v6"):
+    raise ValueError(f"CULTIVA_PROMPT_SINTESE deve ser v4 ou v6, e veio {PROMPT_SINTESE!r}")
 # Trecho hipotético (HyDE) na busca só do Agente de Saúde Física (CULTIVA_HYDE_NA_BUSCA vale para as
 # duas). Desligado pela regra do dev: com o e5-large, MRR da fonte +0,037 (a regra pede +0,05), e as
 # duas consultas extras levam o agente de cerca de 1,3 s para 4,2 s. Com o MiniLM: +0,075 no dev, −0,042 no test.
