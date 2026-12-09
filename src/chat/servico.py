@@ -66,7 +66,7 @@ from src.orquestrador.reescrita import (INTENCOES_DE_CONTEUDO, MARCA_MENSAGEM_FI
 from src.orquestrador.roteamento import AREA_ESTUDOS, AREA_NUTRICAO, AREA_SAUDE_FISICA, AREAS, rotear_por_regras
 from src.orquestrador.sincronizador import MARCADOR_T, NOMES_DAS_AREAS, RespostaDeArea, sincronizar
 from src.rag.abstencao import MENSAGEM_NAO_SEI
-from src.rag.relevancia import PROFISSIONAL_POR_AREA
+from src.rag.relevancia import INDICACAO_DO_PROFISSIONAL, PROFISSIONAL_POR_AREA
 from src.rag.verificador.citacoes import FRASE_SEM_BASE, MARCADOR, dividir_frases
 from src.retrieval.hybrid_retriever import normalize_text
 from src.retrieval.taco_tool import CABECALHO_DADOS_TACO
@@ -384,6 +384,10 @@ def texto_da_resposta(resposta: ConsultantResponse, com_nota_legal: bool = True,
     # Pedido individual (Lei 8.234/1991 ou 9.696/1998): a nota curta vem no fim (issue #118).
     if (com_nota_legal and resposta.guardrail_triggered and resposta.legal_compliance_notice
             and not resposta.prompt_injection_detected):
+        # A nota já indica o profissional: a indicação do fim da mensagem de lacuna sai (issue #219).
+        paragrafos_finais = texto.split("\n\n")
+        if len(paragrafos_finais) > 1 and paragrafos_finais[-1].startswith(INDICACAO_DO_PROFISSIONAL):
+            texto = "\n\n".join(paragrafos_finais[:-1])
         return f"{texto}\n\n{resposta.legal_compliance_notice}" if texto else resposta.legal_compliance_notice
     return texto
 

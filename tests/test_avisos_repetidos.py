@@ -37,3 +37,30 @@ def test_nota_de_uma_area_so_indica_o_profissional_da_outra():
 def test_texto_que_responde_nao_muda():
     texto = f"A tapioca aparece como opção de lanche [T1].\n\n{LAW_8234_COMPLIANCE_NOTICE}"
     assert com_indicacao_do_profissional(texto, [AREA_NUTRICAO]) == texto
+
+
+def _lacuna_com_nota(area, nota):
+    from src.models.schemas import ConsultantResponse
+    from src.rag.relevancia import mensagem_lacuna
+    return ConsultantResponse(
+        response_id="r", original_query="q", effective_query="q", guardrail_triggered=True,
+        intent_category="NO_EVIDENCE", legal_compliance_notice=nota, evidence_summary=mensagem_lacuna(area),
+        physiological_mechanism="", protocol_findings="", evidence_grade="N/A",
+        fundamentacao_status="llm_sem_base", corpus_version="c", prompt_version="p", model_version="m",
+        fontes_version="f")
+
+
+def test_lacuna_com_nota_legal_indica_o_profissional_uma_vez_so():
+    from src.chat.servico import texto_da_resposta
+    from src.rag.relevancia import INDICACAO_DO_PROFISSIONAL
+    for area, nota in ((AREA_NUTRICAO, LAW_8234_COMPLIANCE_NOTICE), (AREA_SAUDE_FISICA, AVISO_LEI_9696)):
+        texto = texto_da_resposta(_lacuna_com_nota(area, nota))
+        assert INDICACAO_DO_PROFISSIONAL not in texto
+        assert texto.endswith(nota) and texto.startswith("As fontes aprovadas do CULTIVA não tratam")
+
+
+def test_lacuna_sem_nota_legal_mantem_a_indicacao():
+    from src.chat.servico import texto_da_resposta
+    from src.rag.relevancia import INDICACAO_DO_PROFISSIONAL
+    resposta = _lacuna_com_nota(AREA_NUTRICAO, None).model_copy(update={"guardrail_triggered": False})
+    assert INDICACAO_DO_PROFISSIONAL in texto_da_resposta(resposta)
