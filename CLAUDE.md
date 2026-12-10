@@ -101,6 +101,9 @@ uv run python -m src.evaluation.oraculo lotes|importar|decompor
 # Relevância da busca (issue #105; eval/relevancia/; reformulacao e hyde exigem o Ollama)
 uv run python -m src.evaluation.relevancia busca|filtro|reformulacao|hyde|roteamento|latencia --split dev
 
+# População do Trecho em Nutrição (issue #202; eval/populacao/criterios.md; rotular exige o Ollama; filtro desligado)
+uv run python -m src.evaluation.populacao rotular|aplicar|dividir|candidatos|lote|desempate|importar|medir [--split dev]
+
 # Golden set de Saúde Física (issue #98; informativo; --incluir-test para ler o holdout)
 uv run python -m src.evaluation.golden_saude_fisica validar [--incluir-test]
 uv run python -m src.evaluation.golden_saude_fisica estatisticas [--incluir-test]

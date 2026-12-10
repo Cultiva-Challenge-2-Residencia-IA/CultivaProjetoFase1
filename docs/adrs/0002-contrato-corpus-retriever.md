@@ -31,6 +31,7 @@ O Trecho é uma linha de `corpus/nutricao/rag/*.jsonl`, descrita por [`corpus/sc
 | `licenca` | manifesto (`license`) | Metadado. **Não entra no gate.** |
 | `approval_status` | manifesto | `pendente` ou `aprovado`. O gate só deixa passar `aprovado`. |
 | `area` | manifesto (`area`; sem o campo, `nutricao`) | `nutricao` ou `saude_fisica`. Vai para o cabeçalho contextual ("Domínio:"). Adendo de 26/11/2026. |
+| `populacao` | `corpus/scripts/config/populacao.yaml` (sem regra, `["geral"]`) | Público do Trecho. Não entra no cabeçalho nem nos vetores; serve ao filtro de população. Adendo de 10/12/2026. |
 
 Os valores de `source_type` são `diretriz`, `norma`, `metanalise`, `revisao` e `estudo`, definidos no esquema e descritos no fim do `manifest.yaml`. O `prepare_rag.py` falha se uma fonte não tiver um tipo válido.
 
@@ -129,3 +130,13 @@ O cabeçalho contextual de todo Trecho dizia "Domínio: nutricao", porque o dom�
 **Alternativas:** inferir a área da pasta `rag/` no carregamento (sem mudar o JSONL, mas com a área implícita no caminho) ou consultar o manifesto no carregamento (o carregador passaria a depender do manifesto). Ficou o metadado gravado na ingestão, que é o padrão de mercado e deixa o contrato explícito.
 
 **Consequências:** todos os JSONL foram regenerados. Os Trechos de Nutrição mantêm o mesmo texto contextualizado, então os vetores deles não mudam; os de Saúde Física mudam e são recalculados. O padrão do `id` passou a aceitar 3 dígitos no número do Trecho, porque uma seção HTML da diretriz JOSPT de dor lombar tem mais de 99 Trechos (os testes do contrato não validavam os Trechos de Saúde Física até este adendo).
+
+## Adendo de 10/12/2026: campo `populacao` no Trecho (issue #202)
+
+Em Nutrição, um Trecho escrito para um público específico respondia a pergunta geral: "Posso comer 5kg de salmão?" recebeu a frase do MS/UFMG (2016, p. 111) sobre ômega-3 na gestação. Nada no Trecho dizia a que público ele se refere.
+
+**Decisão (proposta técnica, a confirmar pelo mantenedor):** o Trecho ganha o campo obrigatório `populacao`, uma lista com `geral` ou categorias (`gestacao_lactacao`, `criancas`, `adolescentes`, `idosos`, `diabetes`, `hipertensao`, `dislipidemia`). O `prepare_rag.py` o preenche a partir do `corpus/scripts/config/populacao.yaml`, juntado à seção da fonte no `rag.yaml`, então o `verify_trechos.py` já detecta rótulo mudado sem regeneração. Ordem: rótulo do Trecho pelo id, padrão de seção, fonte inteira, `geral`. O campo não entra no cabeçalho contextual: o texto e os vetores não mudam.
+
+**Alternativas:** um arquivo à parte lido na carga (sem mudar o contrato, mas com o rótulo fora da cadeia de hashes) ou inferir a população na consulta, Trecho a Trecho (uma chamada ao LLM por Trecho e por pergunta). Ficou o metadado gravado na ingestão, como o `area`.
+
+**Consequências:** todos os JSONL foram regenerados, com o mesmo texto. O filtro que usa o campo (`src/rag/populacao.py`, `CULTIVA_FILTRO_POPULACAO_NUTRICAO`) fica desligado: na medição da #202, o rótulo do LLM em lote teve precisão abaixo do critério (`eval/populacao/resultados.md`).

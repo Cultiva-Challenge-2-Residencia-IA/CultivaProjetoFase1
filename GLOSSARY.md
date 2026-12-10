@@ -74,6 +74,10 @@ _Evitar_: pergunta restrita, prescrição (como nome da mensagem)
 Tema de uma área que as fontes aprovadas não cobrem. Recebe "não sei" e a indicação de a quem procurar, em vez de Trechos sem relação. Cada "não sei" de Agente de área entra no registro de lacunas (issue #106), que orienta a curadoria a buscar fontes novas.
 _Evitar_: fora do domínio (assunto fora das áreas é Fora das áreas)
 
+**População do Trecho**:
+Público a que um Trecho se refere: `geral` ou uma categoria como gestação e lactação, crianças, idosos, diabetes ou hipertensão (campo `populacao`, issue #202). Um Trecho de população específica só deveria responder quando a pergunta ou os Fatos do Usuário citam essa população. O filtro existe em Nutrição, desligado até os rótulos passarem na revisão.
+_Evitar_: público-alvo da fonte (o rótulo é por Trecho; a fonte inteira só define o padrão)
+
 **Fora das áreas**:
 Mensagem que não pertence a nenhuma área com agente; recebe o "não sei" fixo.
 _Evitar_: fora do escopo, fora do domínio (quando se refere ao Chat geral)
