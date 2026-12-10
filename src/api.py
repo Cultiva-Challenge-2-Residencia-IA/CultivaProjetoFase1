@@ -35,6 +35,7 @@ from src.chat.jwt_supabase import JwksIndisponivel, verificador_do_ambiente
 from src.chat.servico import CHATS, ConversaDeOutroUsuario, MemoriaNaoConsentida, RespostaDoChat, ServicoDeChat
 from src.orquestrador.contexto_app import ContextoDoApp
 from src.orquestrador.fatos import fato_seguro
+from src.orquestrador.resumo_semanal import PedidoResumoSemanal, RespostaResumoSemanal, gerar_resumo_semanal
 from src.multimodal.imagem import (MAX_BYTES_IMAGEM, MAX_FOTOS, ImagemInvalida, ler_rotulo, perguntar_fotos,
                                    resumir_fotos)
 from src.multimodal.pdf import MAX_BYTES, PDFInvalido, perguntar_pdf, resumir_pdf
@@ -365,6 +366,42 @@ def apagar_fato(usuario_id: str, fato_id: int, autenticado: Optional[str] = Depe
     """Apaga um Fato do Usuário (LGPD, art. 18); fato de outro Usuário não é apagado."""
     usuario_id = _usuario_do_pedido(autenticado, usuario_id)
     return {"apagados": get_servico_de_chat().apagar_fato(usuario_id, fato_id)}
+
+
+def _gerar_resumo_semanal_sync(pedido: PedidoResumoSemanal, usuario_id: str) -> RespostaResumoSemanal:
+    servico = get_servico_de_chat()
+    return gerar_resumo_semanal(
+        pedido=pedido,
+        usuario_id=usuario_id,
+        llm=servico.llm,
+        agentes=servico.agentes,
+        fatos_store=servico.fatos,
+        memoria_padrao=servico.memoria_padrao,
+        prazo_fatos_dias=servico.prazo_fatos_dias,
+        relogio=servico.relogio,
+        exigir_llm=True,
+    )
+
+
+@app.post("/resumo/semanal", response_model=RespostaResumoSemanal, dependencies=[Depends(limite_por_usuario)])
+async def resumo_semanal(
+    pedido: PedidoResumoSemanal,
+    autenticado: Optional[str] = Depends(usuario_autenticado),
+) -> RespostaResumoSemanal:
+    """Resumo semanal sincronizado entre as áreas consentidas (issue #181, adendo ao ADR 0005)."""
+    usuario_id = _usuario_do_pedido(autenticado, pedido.usuario_id)
+    try:
+        return await run_in_threadpool(_gerar_resumo_semanal_sync, pedido, usuario_id)
+    except IaIndisponivel as erro:
+        return JSONResponse(
+            status_code=503,
+            content={
+                "detail": "A IA não está disponível agora.",
+                "codigo": "ia_local_indisponivel",
+                "externo_disponivel": erro.externo_disponivel,
+                "limite_externo": erro.limite_externo,
+            },
+        )
 
 
 async def _ler_pdf(arquivo: UploadFile) -> bytes:
