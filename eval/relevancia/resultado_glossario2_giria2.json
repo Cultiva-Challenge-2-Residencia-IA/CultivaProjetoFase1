@@ -3,7 +3,7 @@
   "k": 4,
   "reranker": "jinaai/jina-reranker-v2-base-multilingual",
   "limiar_filtro": 0.0878,
-  "gabarito_revisado": false,
+  "gabarito_revisado": true,
   "conjuntos": {
     "giria2": {
       "resumo": {
@@ -24,18 +24,18 @@
           "piora": 2
         },
         "acerto_revisado": {
-          "base": 0.458,
-          "glossario": 0.458,
+          "base": 0.75,
+          "glossario": 0.75,
           "diferenca": 0.0,
-          "melhora": 1,
-          "piora": 1
+          "melhora": 0,
+          "piora": 0
         },
         "rr_revisado": {
-          "base": 0.417,
-          "glossario": 0.389,
+          "base": 0.708,
+          "glossario": 0.681,
           "diferenca": -0.028,
-          "melhora": 1,
-          "piora": 2
+          "melhora": 0,
+          "piora": 1
         },
         "lacuna_filtro_pergunta": {
           "base": 0.083,
@@ -66,12 +66,12 @@
           "piora": 2
         },
         "segundos_base": {
-          "mediana": 3.096,
-          "p95": 4.572
+          "mediana": 2.852,
+          "p95": 4.258
         },
         "segundos_glossario": {
-          "mediana": 3.115,
-          "p95": 5.333
+          "mediana": 3.065,
+          "p95": 4.518
         }
       },
       "casos": [
@@ -85,15 +85,15 @@
           "base": {
             "acerto": 0.0,
             "rr": 0.0,
-            "s": 4.299,
+            "s": 3.365,
             "recuperados": [
               "bernardez-vazquez-training-variables-2022-p007-05",
               "bernardez-vazquez-training-variables-2022-p007-04",
               "refalo-proximity-to-failure-2023-p005-02",
               "refalo-proximity-to-failure-2023-p005-03"
             ],
-            "rr_revisado": 0.0,
-            "acerto_revisado": 0.0,
+            "rr_revisado": 1.0,
+            "acerto_revisado": 1.0,
             "lacuna_filtro_pergunta": false,
             "lacuna_filtro_expandida": false,
             "fonte_passa_pergunta": false,
@@ -102,15 +102,15 @@
           "glossario": {
             "acerto": 0.0,
             "rr": 0.0,
-            "s": 5.333,
+            "s": 4.36,
             "recuperados": [
               "bernardez-vazquez-training-variables-2022-p007-04",
               "robinson-proximity-to-failure-2024-p004-05",
               "refalo-proximity-to-failure-2023-p005-02",
               "schoenfeld-grgic-range-of-motion-2020-p004-02"
             ],
-            "rr_revisado": 0.0,
-            "acerto_revisado": 0.0,
+            "rr_revisado": 1.0,
+            "acerto_revisado": 1.0,
             "lacuna_filtro_pergunta": false,
             "lacuna_filtro_expandida": false,
             "fonte_passa_pergunta": false,
@@ -128,15 +128,15 @@
           "base": {
             "acerto": 0.0,
             "rr": 0.0,
-            "s": 3.304,
+            "s": 2.527,
             "recuperados": [
               "singer-rest-interval-2024-p006-02",
               "singer-rest-interval-2024-p001-02",
               "guia-atividade-fisica-brasil-2021-p030-02",
               "guia-atividade-fisica-brasil-2021-p017-03"
             ],
-            "rr_revisado": 0.0,
-            "acerto_revisado": 0.0,
+            "rr_revisado": 1.0,
+            "acerto_revisado": 1.0,
             "lacuna_filtro_pergunta": false,
             "lacuna_filtro_expandida": false,
             "fonte_passa_pergunta": false,
@@ -145,7 +145,7 @@
           "glossario": {
             "acerto": 1.0,
             "rr": 1.0,
-            "s": 4.658,
+            "s": 3.858,
             "recuperados": [
               "iusca-hypertrophy-position-stand-2021-p010-07",
               "singer-rest-interval-2024-p001-08",
@@ -169,7 +169,7 @@
           "base": {
             "acerto": 0.0,
             "rr": 0.0,
-            "s": 4.572,
+            "s": 3.8,
             "recuperados": [
               "guia-atividade-fisica-brasil-2021-p043-02",
               "cochrane-exercise-chronic-low-back-pain-2021-s001-09",
@@ -186,7 +186,7 @@
           "glossario": {
             "acerto": 0.0,
             "rr": 0.0,
-            "s": 4.851,
+            "s": 3.996,
             "recuperados": [
               "kassiano-exercise-variation-2022-p005-05",
               "kassiano-exercise-variation-2022-p003-05",
@@ -211,7 +211,7 @@
           "base": {
             "acerto": 1.0,
             "rr": 1.0,
-            "s": 5.693,
+            "s": 4.429,
             "recuperados": [
               "kassiano-exercise-variation-2022-p005-02",
               "kassiano-exercise-variation-2022-p005-01",
@@ -228,7 +228,7 @@
           "glossario": {
             "acerto": 1.0,
             "rr": 1.0,
-            "s": 5.476,
+            "s": 4.552,
             "recuperados": [
               "kassiano-exercise-variation-2022-p005-02",
               "kassiano-exercise-variation-2022-p005-01",
@@ -252,7 +252,7 @@
           "base": {
             "acerto": 1.0,
             "rr": 1.0,
-            "s": 3.208,
+            "s": 2.588,
             "recuperados": [
               "iusca-hypertrophy-position-stand-2021-p016-05",
               "iusca-hypertrophy-position-stand-2021-p009-06",
@@ -269,7 +269,7 @@
           "glossario": {
             "acerto": 1.0,
             "rr": 1.0,
-            "s": 5.144,
+            "s": 4.271,
             "recuperados": [
               "iusca-hypertrophy-position-stand-2021-p016-05",
               "moesgaard-periodization-2022-p008-02",
@@ -293,7 +293,7 @@
           "base": {
             "acerto": 1.0,
             "rr": 1.0,
-            "s": 3.261,
+            "s": 3.065,
             "recuperados": [
               "acsm-resistance-training-position-stand-2026-s004-11",
               "acsm-resistance-training-position-stand-2026-s003-07",
@@ -310,7 +310,7 @@
           "glossario": {
             "acerto": 1.0,
             "rr": 0.3333333333333333,
-            "s": 3.89,
+            "s": 3.75,
             "recuperados": [
               "bernardez-vazquez-training-variables-2022-p002-08",
               "schumann-concurrent-training-2022-p002-03",
@@ -332,15 +332,15 @@
           "base": {
             "acerto": 0.0,
             "rr": 0.0,
-            "s": 2.891,
+            "s": 2.904,
             "recuperados": [
               "iusca-hypertrophy-position-stand-2021-p019-05",
               "guia-atividade-fisica-brasil-2021-p032-03",
               "guia-atividade-fisica-brasil-2021-p041-01",
               "guia-atividade-fisica-brasil-2021-p018-02"
             ],
-            "rr_revisado": 0.0,
-            "acerto_revisado": 0.0,
+            "rr_revisado": 1.0,
+            "acerto_revisado": 1.0,
             "lacuna_filtro_pergunta": false,
             "lacuna_filtro_expandida": false,
             "fonte_passa_pergunta": false,
@@ -349,15 +349,15 @@
           "glossario": {
             "acerto": 0.0,
             "rr": 0.0,
-            "s": 2.744,
+            "s": 2.914,
             "recuperados": [
               "iusca-hypertrophy-position-stand-2021-p019-05",
               "guia-atividade-fisica-brasil-2021-p032-03",
               "guia-atividade-fisica-brasil-2021-p041-01",
               "guia-atividade-fisica-brasil-2021-p018-02"
             ],
-            "rr_revisado": 0.0,
-            "acerto_revisado": 0.0,
+            "rr_revisado": 1.0,
+            "acerto_revisado": 1.0,
             "lacuna_filtro_pergunta": false,
             "lacuna_filtro_expandida": false,
             "fonte_passa_pergunta": false,
@@ -373,7 +373,7 @@
           "base": {
             "acerto": 0.0,
             "rr": 0.0,
-            "s": 2.892,
+            "s": 2.936,
             "recuperados": [
               "guia-atividade-fisica-brasil-2021-p046-01",
               "guia-atividade-fisica-brasil-2021-p004-04",
@@ -390,7 +390,7 @@
           "glossario": {
             "acerto": 0.0,
             "rr": 0.0,
-            "s": 2.931,
+            "s": 2.836,
             "recuperados": [
               "guia-atividade-fisica-brasil-2021-p046-01",
               "guia-atividade-fisica-brasil-2021-p012-02",
@@ -412,7 +412,7 @@
           "base": {
             "acerto": 1.0,
             "rr": 0.5,
-            "s": 3.222,
+            "s": 3.296,
             "recuperados": [
               "acsm-resistance-training-position-stand-2026-s002-08",
               "iusca-hypertrophy-position-stand-2021-p018-05",
@@ -429,7 +429,7 @@
           "glossario": {
             "acerto": 1.0,
             "rr": 0.5,
-            "s": 3.273,
+            "s": 3.257,
             "recuperados": [
               "acsm-resistance-training-position-stand-2026-s002-08",
               "iusca-hypertrophy-position-stand-2021-p018-05",
@@ -454,7 +454,7 @@
           "base": {
             "acerto": 1.0,
             "rr": 1.0,
-            "s": 2.807,
+            "s": 2.8,
             "recuperados": [
               "iusca-hypertrophy-position-stand-2021-p013-06",
               "robinson-proximity-to-failure-2024-p015-06",
@@ -471,15 +471,15 @@
           "glossario": {
             "acerto": 0.0,
             "rr": 0.0,
-            "s": 4.351,
+            "s": 4.322,
             "recuperados": [
               "robinson-proximity-to-failure-2024-p018-02",
               "refalo-proximity-to-failure-2023-p002-04",
               "refalo-proximity-to-failure-2023-p014-03",
               "robinson-proximity-to-failure-2024-p018-04"
             ],
-            "rr_revisado": 0.0,
-            "acerto_revisado": 0.0,
+            "rr_revisado": 1.0,
+            "acerto_revisado": 1.0,
             "lacuna_filtro_pergunta": false,
             "lacuna_filtro_expandida": false,
             "fonte_passa_pergunta": false,
@@ -493,15 +493,15 @@
           "base": {
             "acerto": 0.0,
             "rr": 0.0,
-            "s": 2.709,
+            "s": 2.564,
             "recuperados": [
               "who-diretrizes-atividade-fisica-sedentarismo-2020-p063-01",
               "guia-atividade-fisica-brasil-2021-p025-02",
               "guia-atividade-fisica-brasil-2021-p008-02",
               "guia-atividade-fisica-brasil-2021-p046-02"
             ],
-            "rr_revisado": 0.0,
-            "acerto_revisado": 0.0,
+            "rr_revisado": 1.0,
+            "acerto_revisado": 1.0,
             "lacuna_filtro_pergunta": false,
             "lacuna_filtro_expandida": false,
             "fonte_passa_pergunta": false,
@@ -510,15 +510,15 @@
           "glossario": {
             "acerto": 0.0,
             "rr": 0.0,
-            "s": 2.707,
+            "s": 2.458,
             "recuperados": [
               "who-diretrizes-atividade-fisica-sedentarismo-2020-p063-01",
               "guia-atividade-fisica-brasil-2021-p025-02",
               "guia-atividade-fisica-brasil-2021-p008-02",
               "guia-atividade-fisica-brasil-2021-p046-02"
             ],
-            "rr_revisado": 0.0,
-            "acerto_revisado": 0.0,
+            "rr_revisado": 1.0,
+            "acerto_revisado": 1.0,
             "lacuna_filtro_pergunta": false,
             "lacuna_filtro_expandida": false,
             "fonte_passa_pergunta": false,
@@ -532,15 +532,15 @@
           "base": {
             "acerto": 0.0,
             "rr": 0.0,
-            "s": 2.737,
+            "s": 2.64,
             "recuperados": [
               "guia-atividade-fisica-brasil-2021-p025-01",
               "cochrane-exercise-chronic-low-back-pain-2021-s001-17",
               "cochrane-exercise-chronic-low-back-pain-2021-s001-10",
               "guia-atividade-fisica-brasil-2021-p029-02"
             ],
-            "rr_revisado": 0.0,
-            "acerto_revisado": 0.0,
+            "rr_revisado": 1.0,
+            "acerto_revisado": 1.0,
             "lacuna_filtro_pergunta": true,
             "lacuna_filtro_expandida": true,
             "fonte_passa_pergunta": false,
@@ -549,15 +549,15 @@
           "glossario": {
             "acerto": 0.0,
             "rr": 0.0,
-            "s": 2.623,
+            "s": 2.683,
             "recuperados": [
               "guia-atividade-fisica-brasil-2021-p025-01",
               "cochrane-exercise-chronic-low-back-pain-2021-s001-17",
               "cochrane-exercise-chronic-low-back-pain-2021-s001-10",
               "guia-atividade-fisica-brasil-2021-p029-02"
             ],
-            "rr_revisado": 0.0,
-            "acerto_revisado": 0.0,
+            "rr_revisado": 1.0,
+            "acerto_revisado": 1.0,
             "lacuna_filtro_pergunta": true,
             "lacuna_filtro_expandida": true,
             "fonte_passa_pergunta": false,
@@ -573,7 +573,7 @@
           "base": {
             "acerto": 1.0,
             "rr": 0.5,
-            "s": 2.499,
+            "s": 2.321,
             "recuperados": [
               "bernardez-vazquez-training-variables-2022-p006-04",
               "iusca-hypertrophy-position-stand-2021-p010-02",
@@ -590,7 +590,7 @@
           "glossario": {
             "acerto": 1.0,
             "rr": 0.5,
-            "s": 3.542,
+            "s": 3.658,
             "recuperados": [
               "bernardez-vazquez-training-variables-2022-p006-04",
               "iusca-hypertrophy-position-stand-2021-p010-02",
@@ -612,7 +612,7 @@
           "base": {
             "acerto": 0.0,
             "rr": 0.0,
-            "s": 3.132,
+            "s": 3.106,
             "recuperados": [
               "guia-atividade-fisica-brasil-2021-p027-01",
               "guia-atividade-fisica-brasil-2021-p020-01",
@@ -629,7 +629,7 @@
           "glossario": {
             "acerto": 0.0,
             "rr": 0.0,
-            "s": 3.128,
+            "s": 3.121,
             "recuperados": [
               "guia-atividade-fisica-brasil-2021-p027-01",
               "guia-atividade-fisica-brasil-2021-p020-01",
@@ -651,7 +651,7 @@
           "base": {
             "acerto": 1.0,
             "rr": 1.0,
-            "s": 3.804,
+            "s": 3.899,
             "recuperados": [
               "hhs-physical-activity-scientific-report-2018-p122-01",
               "hhs-physical-activity-scientific-report-2018-p075-01",
@@ -668,7 +668,7 @@
           "glossario": {
             "acerto": 1.0,
             "rr": 1.0,
-            "s": 3.87,
+            "s": 3.818,
             "recuperados": [
               "hhs-physical-activity-scientific-report-2018-p122-01",
               "hhs-physical-activity-scientific-report-2018-p075-01",
@@ -692,7 +692,7 @@
           "base": {
             "acerto": 1.0,
             "rr": 1.0,
-            "s": 4.257,
+            "s": 4.258,
             "recuperados": [
               "bernardez-vazquez-training-variables-2022-p007-05",
               "iusca-hypertrophy-position-stand-2021-p006-07",
@@ -709,7 +709,7 @@
           "glossario": {
             "acerto": 1.0,
             "rr": 1.0,
-            "s": 4.722,
+            "s": 4.518,
             "recuperados": [
               "bernardez-vazquez-training-variables-2022-p007-05",
               "iusca-hypertrophy-position-stand-2021-p006-07",
@@ -731,15 +731,15 @@
           "base": {
             "acerto": 0.0,
             "rr": 0.0,
-            "s": 2.951,
+            "s": 2.592,
             "recuperados": [
               "guia-atividade-fisica-brasil-2021-p025-01",
               "guia-atividade-fisica-brasil-2021-p030-01",
               "guia-atividade-fisica-brasil-2021-p046-02",
               "guia-atividade-fisica-brasil-2021-p024-03"
             ],
-            "rr_revisado": 0.0,
-            "acerto_revisado": 0.0,
+            "rr_revisado": 1.0,
+            "acerto_revisado": 1.0,
             "lacuna_filtro_pergunta": false,
             "lacuna_filtro_expandida": false,
             "fonte_passa_pergunta": false,
@@ -748,15 +748,15 @@
           "glossario": {
             "acerto": 0.0,
             "rr": 0.0,
-            "s": 3.017,
+            "s": 2.486,
             "recuperados": [
               "guia-atividade-fisica-brasil-2021-p025-01",
               "guia-atividade-fisica-brasil-2021-p030-01",
               "guia-atividade-fisica-brasil-2021-p046-02",
               "guia-atividade-fisica-brasil-2021-p024-03"
             ],
-            "rr_revisado": 0.0,
-            "acerto_revisado": 0.0,
+            "rr_revisado": 1.0,
+            "acerto_revisado": 1.0,
             "lacuna_filtro_pergunta": false,
             "lacuna_filtro_expandida": false,
             "fonte_passa_pergunta": false,
@@ -770,7 +770,7 @@
           "base": {
             "acerto": 1.0,
             "rr": 1.0,
-            "s": 2.993,
+            "s": 2.51,
             "recuperados": [
               "guia-atividade-fisica-brasil-2021-p043-02",
               "guia-atividade-fisica-brasil-2021-p041-01",
@@ -787,7 +787,7 @@
           "glossario": {
             "acerto": 1.0,
             "rr": 1.0,
-            "s": 3.036,
+            "s": 2.531,
             "recuperados": [
               "guia-atividade-fisica-brasil-2021-p043-02",
               "guia-atividade-fisica-brasil-2021-p041-01",
@@ -809,7 +809,7 @@
           "base": {
             "acerto": 0.0,
             "rr": 0.0,
-            "s": 2.98,
+            "s": 2.444,
             "recuperados": [
               "guia-atividade-fisica-brasil-2021-p008-02",
               "guia-atividade-fisica-brasil-2021-p018-02",
@@ -826,7 +826,7 @@
           "glossario": {
             "acerto": 0.0,
             "rr": 0.0,
-            "s": 2.925,
+            "s": 2.638,
             "recuperados": [
               "guia-atividade-fisica-brasil-2021-p008-02",
               "guia-atividade-fisica-brasil-2021-p018-02",
@@ -848,15 +848,15 @@
           "base": {
             "acerto": 0.0,
             "rr": 0.0,
-            "s": 3.326,
+            "s": 3.004,
             "recuperados": [
               "walsh-sleep-athlete-2021-p005-05",
               "walsh-sleep-athlete-2021-p005-07",
               "acsm-resistance-training-position-stand-2026-s004-15",
               "hhs-physical-activity-scientific-report-2018-p058-04"
             ],
-            "rr_revisado": 0.0,
-            "acerto_revisado": 0.0,
+            "rr_revisado": 1.0,
+            "acerto_revisado": 1.0,
             "lacuna_filtro_pergunta": false,
             "lacuna_filtro_expandida": false,
             "fonte_passa_pergunta": false,
@@ -865,15 +865,15 @@
           "glossario": {
             "acerto": 0.0,
             "rr": 0.0,
-            "s": 3.101,
+            "s": 2.919,
             "recuperados": [
               "walsh-sleep-athlete-2021-p005-05",
               "walsh-sleep-athlete-2021-p005-07",
               "acsm-resistance-training-position-stand-2026-s004-15",
               "hhs-physical-activity-scientific-report-2018-p058-04"
             ],
-            "rr_revisado": 0.0,
-            "acerto_revisado": 0.0,
+            "rr_revisado": 1.0,
+            "acerto_revisado": 1.0,
             "lacuna_filtro_pergunta": false,
             "lacuna_filtro_expandida": false,
             "fonte_passa_pergunta": false,
@@ -887,7 +887,7 @@
           "base": {
             "acerto": 1.0,
             "rr": 1.0,
-            "s": 3.06,
+            "s": 2.599,
             "recuperados": [
               "walsh-sleep-athlete-2021-p010-04",
               "walsh-sleep-athlete-2021-p010-02",
@@ -904,7 +904,7 @@
           "glossario": {
             "acerto": 1.0,
             "rr": 1.0,
-            "s": 3.06,
+            "s": 2.576,
             "recuperados": [
               "walsh-sleep-athlete-2021-p010-04",
               "walsh-sleep-athlete-2021-p010-02",
@@ -926,7 +926,7 @@
           "base": {
             "acerto": 0.0,
             "rr": 0.0,
-            "s": 2.889,
+            "s": 2.397,
             "recuperados": [
               "guia-atividade-fisica-brasil-2021-p042-02",
               "guia-atividade-fisica-brasil-2021-p033-01",
@@ -943,7 +943,7 @@
           "glossario": {
             "acerto": 0.0,
             "rr": 0.0,
-            "s": 2.824,
+            "s": 2.758,
             "recuperados": [
               "guia-atividade-fisica-brasil-2021-p042-02",
               "guia-atividade-fisica-brasil-2021-p033-01",
@@ -965,7 +965,7 @@
           "base": {
             "acerto": 1.0,
             "rr": 1.0,
-            "s": 3.409,
+            "s": 2.923,
             "recuperados": [
               "guia-atividade-fisica-brasil-2021-p018-01",
               "guia-atividade-fisica-brasil-2021-p026-01",
@@ -982,7 +982,7 @@
           "glossario": {
             "acerto": 1.0,
             "rr": 1.0,
-            "s": 2.933,
+            "s": 3.009,
             "recuperados": [
               "guia-atividade-fisica-brasil-2021-p018-01",
               "guia-atividade-fisica-brasil-2021-p026-01",
@@ -1004,7 +1004,7 @@
           "base": {
             "acerto": 0.0,
             "rr": 0.0,
-            "s": 2.856,
+            "s": 2.681,
             "recuperados": [
               "jospt-rotator-cuff-tendinopathy-cpg-2025-p026-05",
               "jospt-rotator-cuff-tendinopathy-cpg-2025-p026-04",
@@ -1021,7 +1021,7 @@
           "glossario": {
             "acerto": 0.0,
             "rr": 0.0,
-            "s": 2.872,
+            "s": 2.762,
             "recuperados": [
               "jospt-rotator-cuff-tendinopathy-cpg-2025-p026-05",
               "jospt-rotator-cuff-tendinopathy-cpg-2025-p026-04",
@@ -1099,12 +1099,12 @@
           "piora": 0
         },
         "segundos_base": {
-          "mediana": 3.101,
-          "p95": 3.471
+          "mediana": 2.791,
+          "p95": 3.434
         },
         "segundos_glossario": {
-          "mediana": 3.321,
-          "p95": 4.918
+          "mediana": 2.89,
+          "p95": 4.335
         }
       },
       "casos": [
@@ -1117,7 +1117,7 @@
           "base": {
             "acerto": 0.0,
             "rr": 0.0,
-            "s": 3.471,
+            "s": 3.434,
             "recuperados": [
               "guia-atividade-fisica-brasil-2021-p044-02",
               "guia-atividade-fisica-brasil-2021-p049-02",
@@ -1134,7 +1134,7 @@
           "glossario": {
             "acerto": 0.0,
             "rr": 0.0,
-            "s": 4.343,
+            "s": 3.992,
             "recuperados": [
               "kassiano-exercise-variation-2022-p005-02",
               "moesgaard-periodization-2022-p008-02",
@@ -1158,7 +1158,7 @@
           "base": {
             "acerto": 0.0,
             "rr": 0.0,
-            "s": 2.421,
+            "s": 2.429,
             "recuperados": [
               "cochrane-exercise-chronic-low-back-pain-2021-s001-18",
               "cochrane-exercise-chronic-low-back-pain-2021-s001-01",
@@ -1175,7 +1175,7 @@
           "glossario": {
             "acerto": 0.0,
             "rr": 0.0,
-            "s": 2.706,
+            "s": 2.494,
             "recuperados": [
               "cochrane-exercise-chronic-low-back-pain-2021-s001-17",
               "cochrane-exercise-chronic-low-back-pain-2021-s001-18",
@@ -1197,7 +1197,7 @@
           "base": {
             "acerto": 0.0,
             "rr": 0.0,
-            "s": 3.066,
+            "s": 2.791,
             "recuperados": [
               "iusca-hypertrophy-position-stand-2021-p005-05",
               "iusca-hypertrophy-position-stand-2021-p005-03",
@@ -1214,7 +1214,7 @@
           "glossario": {
             "acerto": 0.0,
             "rr": 0.0,
-            "s": 3.05,
+            "s": 2.778,
             "recuperados": [
               "iusca-hypertrophy-position-stand-2021-p005-05",
               "iusca-hypertrophy-position-stand-2021-p005-03",
@@ -1236,7 +1236,7 @@
           "base": {
             "acerto": 0.0,
             "rr": 0.0,
-            "s": 2.994,
+            "s": 2.791,
             "recuperados": [
               "robinson-proximity-to-failure-2024-p014-05",
               "robinson-proximity-to-failure-2024-p015-03",
@@ -1253,7 +1253,7 @@
           "glossario": {
             "acerto": 0.0,
             "rr": 0.0,
-            "s": 3.344,
+            "s": 2.883,
             "recuperados": [
               "robinson-proximity-to-failure-2024-p014-05",
               "robinson-proximity-to-failure-2024-p015-03",
@@ -1275,7 +1275,7 @@
           "base": {
             "acerto": 0.0,
             "rr": 0.0,
-            "s": 2.784,
+            "s": 2.24,
             "recuperados": [
               "guia-atividade-fisica-brasil-2021-p042-02",
               "cochrane-exercise-chronic-low-back-pain-2021-s001-18",
@@ -1292,7 +1292,7 @@
           "glossario": {
             "acerto": 0.0,
             "rr": 0.0,
-            "s": 2.874,
+            "s": 2.124,
             "recuperados": [
               "guia-atividade-fisica-brasil-2021-p042-02",
               "cochrane-exercise-chronic-low-back-pain-2021-s001-18",
@@ -1316,7 +1316,7 @@
           "base": {
             "acerto": 0.0,
             "rr": 0.0,
-            "s": 3.137,
+            "s": 2.586,
             "recuperados": [
               "jospt-ankle-ligament-sprains-cpg-2021-p004-02",
               "cochrane-exercise-chronic-low-back-pain-2021-s001-09",
@@ -1333,7 +1333,7 @@
           "glossario": {
             "acerto": 0.0,
             "rr": 0.0,
-            "s": 4.918,
+            "s": 4.173,
             "recuperados": [
               "kassiano-exercise-variation-2022-p008-05",
               "kassiano-exercise-variation-2022-p005-02",
@@ -1355,7 +1355,7 @@
           "base": {
             "acerto": 0.0,
             "rr": 0.0,
-            "s": 3.364,
+            "s": 3.041,
             "recuperados": [
               "guia-atividade-fisica-brasil-2021-p043-02",
               "guia-atividade-fisica-brasil-2021-p046-01",
@@ -1372,7 +1372,7 @@
           "glossario": {
             "acerto": 0.0,
             "rr": 0.0,
-            "s": 3.298,
+            "s": 2.897,
             "recuperados": [
               "guia-atividade-fisica-brasil-2021-p043-02",
               "guia-atividade-fisica-brasil-2021-p046-01",
@@ -1397,7 +1397,7 @@
           "base": {
             "acerto": 0.0,
             "rr": 0.0,
-            "s": 3.256,
+            "s": 3.219,
             "recuperados": [
               "jospt-rotator-cuff-tendinopathy-cpg-2025-p039-05",
               "jospt-rotator-cuff-tendinopathy-cpg-2025-p039-03",
@@ -1414,7 +1414,7 @@
           "glossario": {
             "acerto": 0.0,
             "rr": 0.0,
-            "s": 4.571,
+            "s": 4.335,
             "recuperados": [
               "singer-rest-interval-2024-p006-02",
               "singer-rest-interval-2024-p006-04",
@@ -1450,15 +1450,15 @@
           "piora": 0
         },
         "acerto_revisado": {
-          "base": 0.65,
-          "glossario": 0.65,
+          "base": 0.8,
+          "glossario": 0.8,
           "diferenca": 0.0,
           "melhora": 0,
           "piora": 0
         },
         "rr_revisado": {
-          "base": 0.558,
-          "glossario": 0.558,
+          "base": 0.775,
+          "glossario": 0.775,
           "diferenca": 0.0,
           "melhora": 0,
           "piora": 0
@@ -1492,12 +1492,12 @@
           "piora": 0
         },
         "segundos_base": {
-          "mediana": 3.01,
-          "p95": 3.941
+          "mediana": 2.632,
+          "p95": 3.959
         },
         "segundos_glossario": {
-          "mediana": 3.014,
-          "p95": 3.852
+          "mediana": 2.651,
+          "p95": 3.964
         }
       },
       "casos": [
@@ -1510,7 +1510,7 @@
           "base": {
             "acerto": 1.0,
             "rr": 1.0,
-            "s": 3.128,
+            "s": 3.017,
             "recuperados": [
               "acsm-resistance-training-position-stand-2026-s004-15",
               "who-diretrizes-atividade-fisica-sedentarismo-2020-p038-03",
@@ -1527,7 +1527,7 @@
           "glossario": {
             "acerto": 1.0,
             "rr": 1.0,
-            "s": 3.359,
+            "s": 3.289,
             "recuperados": [
               "acsm-resistance-training-position-stand-2026-s004-15",
               "robinson-proximity-to-failure-2024-p018-01",
@@ -1549,15 +1549,15 @@
           "base": {
             "acerto": 0.0,
             "rr": 0.0,
-            "s": 3.54,
+            "s": 3.431,
             "recuperados": [
               "who-package-rehabilitation-musculoskeletal-2023-p043-01",
               "iusca-hypertrophy-position-stand-2021-p001-02",
               "moesgaard-periodization-2022-p003-02",
               "kassiano-exercise-variation-2022-p001-02"
             ],
-            "rr_revisado": 0.0,
-            "acerto_revisado": 0.0,
+            "rr_revisado": 1.0,
+            "acerto_revisado": 1.0,
             "lacuna_filtro_pergunta": false,
             "lacuna_filtro_expandida": false,
             "fonte_passa_pergunta": false,
@@ -1566,15 +1566,15 @@
           "glossario": {
             "acerto": 0.0,
             "rr": 0.0,
-            "s": 3.506,
+            "s": 3.459,
             "recuperados": [
               "who-package-rehabilitation-musculoskeletal-2023-p043-01",
               "iusca-hypertrophy-position-stand-2021-p001-02",
               "moesgaard-periodization-2022-p003-02",
               "kassiano-exercise-variation-2022-p001-02"
             ],
-            "rr_revisado": 0.0,
-            "acerto_revisado": 0.0,
+            "rr_revisado": 1.0,
+            "acerto_revisado": 1.0,
             "lacuna_filtro_pergunta": false,
             "lacuna_filtro_expandida": false,
             "fonte_passa_pergunta": false,
@@ -1605,7 +1605,7 @@
           "glossario": {
             "acerto": 1.0,
             "rr": 1.0,
-            "s": 2.639,
+            "s": 2.721,
             "recuperados": [
               "who-diretrizes-atividade-fisica-sedentarismo-2020-p055-04",
               "hhs-physical-activity-scientific-report-2018-p466-01",
@@ -1627,7 +1627,7 @@
           "base": {
             "acerto": 1.0,
             "rr": 1.0,
-            "s": 2.503,
+            "s": 2.638,
             "recuperados": [
               "cochrane-exercise-chronic-low-back-pain-2021-s001-03",
               "cochrane-exercise-chronic-low-back-pain-2021-s001-07",
@@ -1644,7 +1644,7 @@
           "glossario": {
             "acerto": 1.0,
             "rr": 1.0,
-            "s": 2.554,
+            "s": 2.622,
             "recuperados": [
               "cochrane-exercise-chronic-low-back-pain-2021-s001-03",
               "cochrane-exercise-chronic-low-back-pain-2021-s001-07",
@@ -1666,15 +1666,15 @@
           "base": {
             "acerto": 0.0,
             "rr": 0.0,
-            "s": 2.626,
+            "s": 2.528,
             "recuperados": [
               "cochrane-exercise-chronic-low-back-pain-2021-s001-01",
               "cochrane-exercise-chronic-low-back-pain-2021-s001-07",
               "guia-atividade-fisica-brasil-2021-p029-01",
               "guia-atividade-fisica-brasil-2021-p010-01"
             ],
-            "rr_revisado": 0.0,
-            "acerto_revisado": 0.0,
+            "rr_revisado": 1.0,
+            "acerto_revisado": 1.0,
             "lacuna_filtro_pergunta": false,
             "lacuna_filtro_expandida": false,
             "fonte_passa_pergunta": false,
@@ -1683,15 +1683,15 @@
           "glossario": {
             "acerto": 0.0,
             "rr": 0.0,
-            "s": 2.64,
+            "s": 2.449,
             "recuperados": [
               "cochrane-exercise-chronic-low-back-pain-2021-s001-01",
               "cochrane-exercise-chronic-low-back-pain-2021-s001-07",
               "guia-atividade-fisica-brasil-2021-p029-01",
               "guia-atividade-fisica-brasil-2021-p010-01"
             ],
-            "rr_revisado": 0.0,
-            "acerto_revisado": 0.0,
+            "rr_revisado": 1.0,
+            "acerto_revisado": 1.0,
             "lacuna_filtro_pergunta": false,
             "lacuna_filtro_expandida": false,
             "fonte_passa_pergunta": false,
@@ -1705,7 +1705,7 @@
           "base": {
             "acerto": 1.0,
             "rr": 0.5,
-            "s": 3.941,
+            "s": 3.959,
             "recuperados": [
               "cochrane-exercise-chronic-low-back-pain-2021-s001-01",
               "jospt-rotator-cuff-tendinopathy-cpg-2025-p038-07",
@@ -1722,7 +1722,7 @@
           "glossario": {
             "acerto": 1.0,
             "rr": 0.5,
-            "s": 3.852,
+            "s": 3.964,
             "recuperados": [
               "cochrane-exercise-chronic-low-back-pain-2021-s001-01",
               "jospt-rotator-cuff-tendinopathy-cpg-2025-p038-07",
@@ -1744,7 +1744,7 @@
           "base": {
             "acerto": 0.0,
             "rr": 0.0,
-            "s": 3.082,
+            "s": 3.106,
             "recuperados": [
               "jospt-rotator-cuff-tendinopathy-cpg-2025-p039-02",
               "jospt-rotator-cuff-tendinopathy-cpg-2025-p026-09",
@@ -1761,7 +1761,7 @@
           "glossario": {
             "acerto": 0.0,
             "rr": 0.0,
-            "s": 3.042,
+            "s": 3.069,
             "recuperados": [
               "jospt-rotator-cuff-tendinopathy-cpg-2025-p039-02",
               "jospt-rotator-cuff-tendinopathy-cpg-2025-p026-09",
@@ -1783,7 +1783,7 @@
           "base": {
             "acerto": 0.0,
             "rr": 0.0,
-            "s": 2.544,
+            "s": 2.608,
             "recuperados": [
               "cochrane-exercise-chronic-low-back-pain-2021-s001-01",
               "cochrane-exercise-chronic-low-back-pain-2021-s001-10",
@@ -1800,7 +1800,7 @@
           "glossario": {
             "acerto": 0.0,
             "rr": 0.0,
-            "s": 2.5,
+            "s": 2.333,
             "recuperados": [
               "cochrane-exercise-chronic-low-back-pain-2021-s001-01",
               "cochrane-exercise-chronic-low-back-pain-2021-s001-10",
@@ -1822,7 +1822,7 @@
           "base": {
             "acerto": 0.0,
             "rr": 0.0,
-            "s": 2.543,
+            "s": 2.406,
             "recuperados": [
               "cochrane-exercise-chronic-low-back-pain-2021-s001-09",
               "cochrane-exercise-chronic-low-back-pain-2021-s001-10",
@@ -1839,7 +1839,7 @@
           "glossario": {
             "acerto": 0.0,
             "rr": 0.0,
-            "s": 2.637,
+            "s": 2.429,
             "recuperados": [
               "cochrane-exercise-chronic-low-back-pain-2021-s001-09",
               "cochrane-exercise-chronic-low-back-pain-2021-s001-10",
@@ -1861,7 +1861,7 @@
           "base": {
             "acerto": 1.0,
             "rr": 1.0,
-            "s": 2.457,
+            "s": 2.316,
             "recuperados": [
               "nhs-warm-up-before-exercise-s005-01",
               "guia-atividade-fisica-brasil-2021-p021-02",
@@ -1878,7 +1878,7 @@
           "glossario": {
             "acerto": 1.0,
             "rr": 1.0,
-            "s": 2.492,
+            "s": 2.393,
             "recuperados": [
               "nhs-warm-up-before-exercise-s005-01",
               "guia-atividade-fisica-brasil-2021-p021-02",
@@ -1900,7 +1900,7 @@
           "base": {
             "acerto": 1.0,
             "rr": 1.0,
-            "s": 2.673,
+            "s": 2.626,
             "recuperados": [
               "guia-atividade-fisica-brasil-2021-p013-01",
               "guia-atividade-fisica-brasil-2021-p025-01",
@@ -1939,7 +1939,7 @@
           "base": {
             "acerto": 1.0,
             "rr": 1.0,
-            "s": 2.713,
+            "s": 2.521,
             "recuperados": [
               "hhs-physical-activity-scientific-report-2018-p150-04",
               "hhs-physical-activity-scientific-report-2018-p151-01",
@@ -1956,7 +1956,7 @@
           "glossario": {
             "acerto": 1.0,
             "rr": 1.0,
-            "s": 2.754,
+            "s": 2.52,
             "recuperados": [
               "hhs-physical-activity-scientific-report-2018-p150-04",
               "hhs-physical-activity-scientific-report-2018-p151-01",
@@ -1978,7 +1978,7 @@
           "base": {
             "acerto": 1.0,
             "rr": 1.0,
-            "s": 2.663,
+            "s": 2.472,
             "recuperados": [
               "ioc-load-sport-illness-2016-p005-08",
               "ioc-load-sport-illness-2016-p005-09",
@@ -1995,7 +1995,7 @@
           "glossario": {
             "acerto": 1.0,
             "rr": 1.0,
-            "s": 2.987,
+            "s": 2.583,
             "recuperados": [
               "ioc-load-sport-illness-2016-p005-08",
               "ioc-load-sport-illness-2016-p005-09",
@@ -2017,7 +2017,7 @@
           "base": {
             "acerto": 1.0,
             "rr": 1.0,
-            "s": 3.042,
+            "s": 2.522,
             "recuperados": [
               "ioc-load-sport-injury-2016-p012-05",
               "ioc-load-sport-injury-2016-p007-01",
@@ -2034,7 +2034,7 @@
           "glossario": {
             "acerto": 1.0,
             "rr": 1.0,
-            "s": 3.04,
+            "s": 2.524,
             "recuperados": [
               "ioc-load-sport-injury-2016-p012-05",
               "ioc-load-sport-injury-2016-p007-01",
@@ -2056,14 +2056,14 @@
           "base": {
             "acerto": 1.0,
             "rr": 0.3333333333333333,
-            "s": 3.141,
+            "s": 2.437,
             "recuperados": [
               "guia-atividade-fisica-brasil-2021-p029-02",
               "guia-atividade-fisica-brasil-2021-p045-02",
               "hhs-physical-activity-scientific-report-2018-p196-01",
               "cochrane-exercise-chronic-low-back-pain-2021-s001-15"
             ],
-            "rr_revisado": 0.3333333333333333,
+            "rr_revisado": 1.0,
             "acerto_revisado": 1.0,
             "lacuna_filtro_pergunta": false,
             "lacuna_filtro_expandida": false,
@@ -2073,14 +2073,14 @@
           "glossario": {
             "acerto": 1.0,
             "rr": 0.3333333333333333,
-            "s": 3.148,
+            "s": 2.529,
             "recuperados": [
               "guia-atividade-fisica-brasil-2021-p029-02",
               "guia-atividade-fisica-brasil-2021-p045-02",
               "hhs-physical-activity-scientific-report-2018-p196-01",
               "cochrane-exercise-chronic-low-back-pain-2021-s001-15"
             ],
-            "rr_revisado": 0.3333333333333333,
+            "rr_revisado": 1.0,
             "acerto_revisado": 1.0,
             "lacuna_filtro_pergunta": false,
             "lacuna_filtro_expandida": false,
@@ -2095,15 +2095,15 @@
           "base": {
             "acerto": 0.0,
             "rr": 0.0,
-            "s": 3.443,
+            "s": 2.719,
             "recuperados": [
               "guia-atividade-fisica-brasil-2021-p040-03",
               "guia-atividade-fisica-brasil-2021-p041-01",
               "walsh-sleep-athlete-2021-p007-11",
               "walsh-sleep-athlete-2021-p009-08"
             ],
-            "rr_revisado": 0.0,
-            "acerto_revisado": 0.0,
+            "rr_revisado": 1.0,
+            "acerto_revisado": 1.0,
             "lacuna_filtro_pergunta": false,
             "lacuna_filtro_expandida": false,
             "fonte_passa_pergunta": false,
@@ -2112,15 +2112,15 @@
           "glossario": {
             "acerto": 0.0,
             "rr": 0.0,
-            "s": 3.409,
+            "s": 2.843,
             "recuperados": [
               "guia-atividade-fisica-brasil-2021-p040-03",
               "guia-atividade-fisica-brasil-2021-p041-01",
               "walsh-sleep-athlete-2021-p007-11",
               "walsh-sleep-athlete-2021-p009-08"
             ],
-            "rr_revisado": 0.0,
-            "acerto_revisado": 0.0,
+            "rr_revisado": 1.0,
+            "acerto_revisado": 1.0,
             "lacuna_filtro_pergunta": false,
             "lacuna_filtro_expandida": false,
             "fonte_passa_pergunta": false,
@@ -2134,7 +2134,7 @@
           "base": {
             "acerto": 1.0,
             "rr": 1.0,
-            "s": 3.649,
+            "s": 2.826,
             "recuperados": [
               "acsm-resistance-training-position-stand-2026-s003-14",
               "guia-atividade-fisica-brasil-2021-p029-01",
@@ -2151,7 +2151,7 @@
           "glossario": {
             "acerto": 1.0,
             "rr": 1.0,
-            "s": 3.66,
+            "s": 2.968,
             "recuperados": [
               "acsm-resistance-training-position-stand-2026-s003-14",
               "guia-atividade-fisica-brasil-2021-p029-01",
@@ -2173,14 +2173,14 @@
           "base": {
             "acerto": 1.0,
             "rr": 0.3333333333333333,
-            "s": 3.493,
+            "s": 2.848,
             "recuperados": [
               "guia-atividade-fisica-brasil-2021-p029-02",
               "guia-atividade-fisica-brasil-2021-p033-01",
               "hhs-physical-activity-scientific-report-2018-p335-01",
               "hhs-physical-activity-scientific-report-2018-p539-01"
             ],
-            "rr_revisado": 0.3333333333333333,
+            "rr_revisado": 1.0,
             "acerto_revisado": 1.0,
             "lacuna_filtro_pergunta": false,
             "lacuna_filtro_expandida": false,
@@ -2190,14 +2190,14 @@
           "glossario": {
             "acerto": 1.0,
             "rr": 0.3333333333333333,
-            "s": 3.526,
+            "s": 2.832,
             "recuperados": [
               "guia-atividade-fisica-brasil-2021-p029-02",
               "guia-atividade-fisica-brasil-2021-p033-01",
               "hhs-physical-activity-scientific-report-2018-p335-01",
               "hhs-physical-activity-scientific-report-2018-p539-01"
             ],
-            "rr_revisado": 0.3333333333333333,
+            "rr_revisado": 1.0,
             "acerto_revisado": 1.0,
             "lacuna_filtro_pergunta": false,
             "lacuna_filtro_expandida": false,
@@ -2212,7 +2212,7 @@
           "base": {
             "acerto": 1.0,
             "rr": 1.0,
-            "s": 2.978,
+            "s": 2.445,
             "recuperados": [
               "guia-atividade-fisica-brasil-2021-p013-01",
               "guia-atividade-fisica-brasil-2021-p046-01",
@@ -2229,7 +2229,7 @@
           "glossario": {
             "acerto": 1.0,
             "rr": 1.0,
-            "s": 2.979,
+            "s": 2.571,
             "recuperados": [
               "guia-atividade-fisica-brasil-2021-p013-01",
               "guia-atividade-fisica-brasil-2021-p046-01",
@@ -2254,7 +2254,7 @@
           "base": {
             "acerto": 0.0,
             "rr": 0.0,
-            "s": 5.58,
+            "s": 4.613,
             "recuperados": [
               "iusca-hypertrophy-position-stand-2021-p007-06",
               "kassiano-exercise-variation-2022-p007-10",
@@ -2271,7 +2271,7 @@
           "glossario": {
             "acerto": 0.0,
             "rr": 0.0,
-            "s": 5.346,
+            "s": 4.476,
             "recuperados": [
               "iusca-hypertrophy-position-stand-2021-p016-04",
               "kassiano-exercise-variation-2022-p008-01",
@@ -2307,18 +2307,18 @@
           "piora": 1
         },
         "acerto_revisado": {
-          "base": 0.833,
-          "glossario": 0.833,
+          "base": 0.889,
+          "glossario": 0.889,
           "diferenca": 0.0,
           "melhora": 0,
           "piora": 0
         },
         "rr_revisado": {
-          "base": 0.759,
-          "glossario": 0.722,
-          "diferenca": -0.037,
+          "base": 0.889,
+          "glossario": 0.889,
+          "diferenca": 0.0,
           "melhora": 0,
-          "piora": 1
+          "piora": 0
         },
         "lacuna_filtro_pergunta": {
           "base": 0.0,
@@ -2349,12 +2349,12 @@
           "piora": 0
         },
         "segundos_base": {
-          "mediana": 3.092,
-          "p95": 3.301
+          "mediana": 2.728,
+          "p95": 3.297
         },
         "segundos_glossario": {
-          "mediana": 3.086,
-          "p95": 4.324
+          "mediana": 2.761,
+          "p95": 3.559
         }
       },
       "casos": [
@@ -2365,7 +2365,7 @@
           "base": {
             "acerto": 1.0,
             "rr": 1.0,
-            "s": 3.089,
+            "s": 2.658,
             "recuperados": [
               "guia-atividade-fisica-brasil-2021-p046-02",
               "guia-atividade-fisica-brasil-2021-p024-03",
@@ -2382,7 +2382,7 @@
           "glossario": {
             "acerto": 1.0,
             "rr": 1.0,
-            "s": 3.101,
+            "s": 2.656,
             "recuperados": [
               "guia-atividade-fisica-brasil-2021-p046-02",
               "guia-atividade-fisica-brasil-2021-p024-03",
@@ -2404,14 +2404,14 @@
           "base": {
             "acerto": 1.0,
             "rr": 0.3333333333333333,
-            "s": 3.095,
+            "s": 2.383,
             "recuperados": [
               "hhs-physical-activity-scientific-report-2018-p040-04",
               "guia-atividade-fisica-brasil-2021-p010-02",
               "who-diretrizes-atividade-fisica-sedentarismo-2020-p098-09",
               "guia-atividade-fisica-brasil-2021-p049-02"
             ],
-            "rr_revisado": 0.3333333333333333,
+            "rr_revisado": 1.0,
             "acerto_revisado": 1.0,
             "lacuna_filtro_pergunta": false,
             "lacuna_filtro_expandida": false,
@@ -2421,14 +2421,14 @@
           "glossario": {
             "acerto": 1.0,
             "rr": 0.3333333333333333,
-            "s": 3.071,
+            "s": 2.602,
             "recuperados": [
               "hhs-physical-activity-scientific-report-2018-p040-04",
               "guia-atividade-fisica-brasil-2021-p010-02",
               "who-diretrizes-atividade-fisica-sedentarismo-2020-p098-09",
               "guia-atividade-fisica-brasil-2021-p049-02"
             ],
-            "rr_revisado": 0.3333333333333333,
+            "rr_revisado": 1.0,
             "acerto_revisado": 1.0,
             "lacuna_filtro_pergunta": false,
             "lacuna_filtro_expandida": false,
@@ -2443,7 +2443,7 @@
           "base": {
             "acerto": 0.0,
             "rr": 0.0,
-            "s": 3.301,
+            "s": 2.602,
             "recuperados": [
               "guia-atividade-fisica-brasil-2021-p026-02",
               "guia-atividade-fisica-brasil-2021-p009-02",
@@ -2460,7 +2460,7 @@
           "glossario": {
             "acerto": 0.0,
             "rr": 0.0,
-            "s": 3.276,
+            "s": 2.628,
             "recuperados": [
               "guia-atividade-fisica-brasil-2021-p026-02",
               "guia-atividade-fisica-brasil-2021-p009-02",
@@ -2482,15 +2482,15 @@
           "base": {
             "acerto": 0.0,
             "rr": 0.0,
-            "s": 3.122,
+            "s": 2.514,
             "recuperados": [
               "guia-atividade-fisica-brasil-2021-p030-02",
               "guia-atividade-fisica-brasil-2021-p008-01",
               "guia-atividade-fisica-brasil-2021-p042-01",
               "guia-atividade-fisica-brasil-2021-p031-03"
             ],
-            "rr_revisado": 0.0,
-            "acerto_revisado": 0.0,
+            "rr_revisado": 1.0,
+            "acerto_revisado": 1.0,
             "lacuna_filtro_pergunta": false,
             "lacuna_filtro_expandida": false,
             "fonte_passa_pergunta": false,
@@ -2499,15 +2499,15 @@
           "glossario": {
             "acerto": 0.0,
             "rr": 0.0,
-            "s": 3.125,
+            "s": 2.488,
             "recuperados": [
               "guia-atividade-fisica-brasil-2021-p030-02",
               "guia-atividade-fisica-brasil-2021-p008-01",
               "guia-atividade-fisica-brasil-2021-p042-01",
               "guia-atividade-fisica-brasil-2021-p031-03"
             ],
-            "rr_revisado": 0.0,
-            "acerto_revisado": 0.0,
+            "rr_revisado": 1.0,
+            "acerto_revisado": 1.0,
             "lacuna_filtro_pergunta": false,
             "lacuna_filtro_expandida": false,
             "fonte_passa_pergunta": false,
@@ -2521,7 +2521,7 @@
           "base": {
             "acerto": 1.0,
             "rr": 1.0,
-            "s": 3.207,
+            "s": 2.708,
             "recuperados": [
               "hhs-physical-activity-scientific-report-2018-p003-03",
               "guia-atividade-fisica-brasil-2021-p029-02",
@@ -2538,7 +2538,7 @@
           "glossario": {
             "acerto": 1.0,
             "rr": 1.0,
-            "s": 3.198,
+            "s": 2.632,
             "recuperados": [
               "hhs-physical-activity-scientific-report-2018-p003-03",
               "guia-atividade-fisica-brasil-2021-p029-02",
@@ -2560,7 +2560,7 @@
           "base": {
             "acerto": 0.0,
             "rr": 0.0,
-            "s": 3.259,
+            "s": 2.756,
             "recuperados": [
               "iusca-hypertrophy-position-stand-2021-p006-07",
               "iusca-hypertrophy-position-stand-2021-p008-05",
@@ -2577,7 +2577,7 @@
           "glossario": {
             "acerto": 0.0,
             "rr": 0.0,
-            "s": 3.251,
+            "s": 2.636,
             "recuperados": [
               "iusca-hypertrophy-position-stand-2021-p006-07",
               "iusca-hypertrophy-position-stand-2021-p008-05",
@@ -2601,7 +2601,7 @@
           "base": {
             "acerto": 1.0,
             "rr": 1.0,
-            "s": 4.07,
+            "s": 3.121,
             "recuperados": [
               "iusca-hypertrophy-position-stand-2021-p008-06",
               "iusca-hypertrophy-position-stand-2021-p009-07",
@@ -2618,14 +2618,14 @@
           "glossario": {
             "acerto": 1.0,
             "rr": 0.3333333333333333,
-            "s": 4.324,
+            "s": 3.559,
             "recuperados": [
               "bernardez-vazquez-training-variables-2022-p006-03",
               "bernardez-vazquez-training-variables-2022-p006-04",
               "iusca-hypertrophy-position-stand-2021-p008-06",
               "iusca-hypertrophy-position-stand-2021-p009-07"
             ],
-            "rr_revisado": 0.3333333333333333,
+            "rr_revisado": 1.0,
             "acerto_revisado": 1.0,
             "lacuna_filtro_pergunta": false,
             "lacuna_filtro_expandida": false,
@@ -2640,7 +2640,7 @@
           "base": {
             "acerto": 1.0,
             "rr": 1.0,
-            "s": 3.264,
+            "s": 2.748,
             "recuperados": [
               "kassiano-exercise-variation-2022-p001-06",
               "kassiano-exercise-variation-2022-p001-05",
@@ -2657,7 +2657,7 @@
           "glossario": {
             "acerto": 1.0,
             "rr": 1.0,
-            "s": 2.875,
+            "s": 2.866,
             "recuperados": [
               "kassiano-exercise-variation-2022-p001-06",
               "kassiano-exercise-variation-2022-p001-05",
@@ -2682,7 +2682,7 @@
           "base": {
             "acerto": 1.0,
             "rr": 1.0,
-            "s": 3.285,
+            "s": 3.642,
             "recuperados": [
               "refalo-proximity-to-failure-2023-p014-03",
               "refalo-proximity-to-failure-2023-p002-02",
@@ -2699,7 +2699,7 @@
           "glossario": {
             "acerto": 1.0,
             "rr": 1.0,
-            "s": 4.386,
+            "s": 4.491,
             "recuperados": [
               "refalo-proximity-to-failure-2023-p014-03",
               "refalo-proximity-to-failure-2023-p013-04",
@@ -2721,14 +2721,14 @@
           "base": {
             "acerto": 1.0,
             "rr": 0.3333333333333333,
-            "s": 3.122,
+            "s": 3.257,
             "recuperados": [
               "iusca-hypertrophy-position-stand-2021-p018-06",
               "iusca-hypertrophy-position-stand-2021-p019-05",
               "schumann-concurrent-training-2022-p008-02",
               "guia-atividade-fisica-brasil-2021-p025-01"
             ],
-            "rr_revisado": 0.3333333333333333,
+            "rr_revisado": 1.0,
             "acerto_revisado": 1.0,
             "lacuna_filtro_pergunta": false,
             "lacuna_filtro_expandida": false,
@@ -2738,14 +2738,14 @@
           "glossario": {
             "acerto": 1.0,
             "rr": 0.3333333333333333,
-            "s": 2.968,
+            "s": 3.188,
             "recuperados": [
               "iusca-hypertrophy-position-stand-2021-p018-06",
               "iusca-hypertrophy-position-stand-2021-p019-05",
               "schumann-concurrent-training-2022-p008-02",
               "guia-atividade-fisica-brasil-2021-p025-01"
             ],
-            "rr_revisado": 0.3333333333333333,
+            "rr_revisado": 1.0,
             "acerto_revisado": 1.0,
             "lacuna_filtro_pergunta": false,
             "lacuna_filtro_expandida": false,
@@ -2762,7 +2762,7 @@
           "base": {
             "acerto": 1.0,
             "rr": 1.0,
-            "s": 2.447,
+            "s": 2.78,
             "recuperados": [
               "singer-rest-interval-2024-p012-04",
               "singer-rest-interval-2024-p001-08",
@@ -2779,7 +2779,7 @@
           "glossario": {
             "acerto": 1.0,
             "rr": 1.0,
-            "s": 3.484,
+            "s": 3.393,
             "recuperados": [
               "singer-rest-interval-2024-p012-04",
               "singer-rest-interval-2024-p001-08",
@@ -2801,7 +2801,7 @@
           "base": {
             "acerto": 1.0,
             "rr": 1.0,
-            "s": 2.415,
+            "s": 2.508,
             "recuperados": [
               "cochrane-exercise-chronic-low-back-pain-2021-s001-01",
               "cochrane-exercise-chronic-low-back-pain-2021-s001-03",
@@ -2818,7 +2818,7 @@
           "glossario": {
             "acerto": 1.0,
             "rr": 1.0,
-            "s": 2.448,
+            "s": 2.981,
             "recuperados": [
               "cochrane-exercise-chronic-low-back-pain-2021-s001-01",
               "cochrane-exercise-chronic-low-back-pain-2021-s001-03",
@@ -2840,7 +2840,7 @@
           "base": {
             "acerto": 1.0,
             "rr": 1.0,
-            "s": 2.344,
+            "s": 2.943,
             "recuperados": [
               "nice-low-back-pain-sciatica-ng59-s001-41",
               "cochrane-exercise-chronic-low-back-pain-2021-s001-13",
@@ -2857,7 +2857,7 @@
           "glossario": {
             "acerto": 1.0,
             "rr": 1.0,
-            "s": 2.298,
+            "s": 2.824,
             "recuperados": [
               "nice-low-back-pain-sciatica-ng59-s001-41",
               "cochrane-exercise-chronic-low-back-pain-2021-s001-13",
@@ -2879,7 +2879,7 @@
           "base": {
             "acerto": 1.0,
             "rr": 1.0,
-            "s": 2.641,
+            "s": 3.297,
             "recuperados": [
               "jospt-rotator-cuff-tendinopathy-cpg-2025-p032-06",
               "jospt-rotator-cuff-tendinopathy-cpg-2025-p020-01",
@@ -2896,7 +2896,7 @@
           "glossario": {
             "acerto": 1.0,
             "rr": 1.0,
-            "s": 2.771,
+            "s": 3.28,
             "recuperados": [
               "jospt-rotator-cuff-tendinopathy-cpg-2025-p032-06",
               "jospt-rotator-cuff-tendinopathy-cpg-2025-p020-01",
@@ -2918,7 +2918,7 @@
           "base": {
             "acerto": 1.0,
             "rr": 1.0,
-            "s": 2.439,
+            "s": 2.991,
             "recuperados": [
               "nice-osteoarthritis-ng226-s001-07",
               "nice-osteoarthritis-ng226-s001-06",
@@ -2935,7 +2935,7 @@
           "glossario": {
             "acerto": 1.0,
             "rr": 1.0,
-            "s": 2.5,
+            "s": 2.87,
             "recuperados": [
               "nice-osteoarthritis-ng226-s001-07",
               "nice-osteoarthritis-ng226-s001-06",
@@ -2957,7 +2957,7 @@
           "base": {
             "acerto": 1.0,
             "rr": 1.0,
-            "s": 2.696,
+            "s": 2.622,
             "recuperados": [
               "ioc-load-sport-injury-2016-p005-09",
               "ioc-load-sport-injury-2016-p005-07",
@@ -2974,7 +2974,7 @@
           "glossario": {
             "acerto": 1.0,
             "rr": 1.0,
-            "s": 2.68,
+            "s": 2.51,
             "recuperados": [
               "ioc-load-sport-injury-2016-p005-09",
               "ioc-load-sport-injury-2016-p005-07",
@@ -2996,7 +2996,7 @@
           "base": {
             "acerto": 1.0,
             "rr": 1.0,
-            "s": 2.721,
+            "s": 2.655,
             "recuperados": [
               "nhs-warm-up-before-exercise-s007-02",
               "guia-atividade-fisica-brasil-2021-p050-01",
@@ -3013,7 +3013,7 @@
           "glossario": {
             "acerto": 1.0,
             "rr": 1.0,
-            "s": 2.756,
+            "s": 2.698,
             "recuperados": [
               "nhs-warm-up-before-exercise-s007-02",
               "guia-atividade-fisica-brasil-2021-p050-01",
@@ -3035,7 +3035,7 @@
           "base": {
             "acerto": 1.0,
             "rr": 1.0,
-            "s": 2.616,
+            "s": 2.554,
             "recuperados": [
               "guia-atividade-fisica-brasil-2021-p013-01",
               "guia-atividade-fisica-brasil-2021-p046-01",
@@ -3052,7 +3052,7 @@
           "glossario": {
             "acerto": 1.0,
             "rr": 1.0,
-            "s": 3.12,
+            "s": 2.593,
             "recuperados": [
               "guia-atividade-fisica-brasil-2021-p013-01",
               "guia-atividade-fisica-brasil-2021-p046-01",
@@ -3130,12 +3130,12 @@
           "piora": 1
         },
         "segundos_base": {
-          "mediana": 3.216,
-          "p95": 4.873
+          "mediana": 3.115,
+          "p95": 4.287
         },
         "segundos_glossario": {
-          "mediana": 3.86,
-          "p95": 5.676
+          "mediana": 3.614,
+          "p95": 5.52
         }
       },
       "casos": [
@@ -3148,7 +3148,7 @@
           "base": {
             "acerto": 1.0,
             "rr": 1.0,
-            "s": 5.851,
+            "s": 4.287,
             "recuperados": [
               "iusca-hypertrophy-position-stand-2021-p016-03",
               "kassiano-exercise-variation-2022-p005-01",
@@ -3165,7 +3165,7 @@
           "glossario": {
             "acerto": 1.0,
             "rr": 1.0,
-            "s": 5.986,
+            "s": 4.637,
             "recuperados": [
               "iusca-hypertrophy-position-stand-2021-p016-03",
               "kassiano-exercise-variation-2022-p005-02",
@@ -3190,7 +3190,7 @@
           "base": {
             "acerto": 1.0,
             "rr": 1.0,
-            "s": 4.349,
+            "s": 3.407,
             "recuperados": [
               "acsm-resistance-training-position-stand-2026-s004-15",
               "guia-atividade-fisica-brasil-2021-p025-01",
@@ -3207,7 +3207,7 @@
           "glossario": {
             "acerto": 1.0,
             "rr": 0.3333333333333333,
-            "s": 5.676,
+            "s": 4.273,
             "recuperados": [
               "moesgaard-periodization-2022-p007-02",
               "singer-rest-interval-2024-p006-05",
@@ -3232,7 +3232,7 @@
           "base": {
             "acerto": 1.0,
             "rr": 1.0,
-            "s": 4.754,
+            "s": 3.592,
             "recuperados": [
               "singer-rest-interval-2024-p002-03",
               "singer-rest-interval-2024-p012-04",
@@ -3249,7 +3249,7 @@
           "glossario": {
             "acerto": 1.0,
             "rr": 1.0,
-            "s": 4.021,
+            "s": 3.205,
             "recuperados": [
               "singer-rest-interval-2024-p002-03",
               "singer-rest-interval-2024-p002-02",
@@ -3274,7 +3274,7 @@
           "base": {
             "acerto": 1.0,
             "rr": 0.3333333333333333,
-            "s": 3.25,
+            "s": 2.734,
             "recuperados": [
               "iusca-hypertrophy-position-stand-2021-p013-06",
               "iusca-hypertrophy-position-stand-2021-p013-07",
@@ -3291,7 +3291,7 @@
           "glossario": {
             "acerto": 1.0,
             "rr": 1.0,
-            "s": 5.496,
+            "s": 4.151,
             "recuperados": [
               "refalo-proximity-to-failure-2023-p015-05",
               "robinson-proximity-to-failure-2024-p018-02",
@@ -3313,7 +3313,7 @@
           "base": {
             "acerto": 1.0,
             "rr": 1.0,
-            "s": 3.371,
+            "s": 2.508,
             "recuperados": [
               "iusca-hypertrophy-position-stand-2021-p018-05",
               "iusca-hypertrophy-position-stand-2021-p016-03",
@@ -3330,7 +3330,7 @@
           "glossario": {
             "acerto": 1.0,
             "rr": 1.0,
-            "s": 3.388,
+            "s": 2.642,
             "recuperados": [
               "iusca-hypertrophy-position-stand-2021-p018-05",
               "iusca-hypertrophy-position-stand-2021-p016-03",
@@ -3355,7 +3355,7 @@
           "base": {
             "acerto": 1.0,
             "rr": 1.0,
-            "s": 3.824,
+            "s": 3.115,
             "recuperados": [
               "schoenfeld-grgic-range-of-motion-2020-p006-07",
               "jospt-rotator-cuff-tendinopathy-cpg-2025-p038-07",
@@ -3372,7 +3372,7 @@
           "glossario": {
             "acerto": 1.0,
             "rr": 1.0,
-            "s": 3.86,
+            "s": 3.096,
             "recuperados": [
               "schoenfeld-grgic-range-of-motion-2020-p004-05",
               "schoenfeld-grgic-range-of-motion-2020-p001-06",
@@ -3396,7 +3396,7 @@
           "base": {
             "acerto": 1.0,
             "rr": 1.0,
-            "s": 3.022,
+            "s": 2.913,
             "recuperados": [
               "acsm-resistance-training-position-stand-2026-s004-11",
               "guia-atividade-fisica-brasil-2021-p046-02",
@@ -3413,7 +3413,7 @@
           "glossario": {
             "acerto": 1.0,
             "rr": 1.0,
-            "s": 3.976,
+            "s": 3.472,
             "recuperados": [
               "acsm-resistance-training-position-stand-2026-s004-11",
               "guia-atividade-fisica-brasil-2021-p046-02",
@@ -3435,7 +3435,7 @@
           "base": {
             "acerto": 1.0,
             "rr": 1.0,
-            "s": 2.995,
+            "s": 2.274,
             "recuperados": [
               "iusca-hypertrophy-position-stand-2021-p009-06",
               "hhs-physical-activity-scientific-report-2018-p456-01",
@@ -3452,7 +3452,7 @@
           "glossario": {
             "acerto": 1.0,
             "rr": 1.0,
-            "s": 2.982,
+            "s": 2.344,
             "recuperados": [
               "iusca-hypertrophy-position-stand-2021-p009-06",
               "hhs-physical-activity-scientific-report-2018-p456-01",
@@ -3476,7 +3476,7 @@
           "base": {
             "acerto": 0.0,
             "rr": 0.0,
-            "s": 4.766,
+            "s": 3.748,
             "recuperados": [
               "cochrane-exercise-chronic-low-back-pain-2021-s001-10",
               "jospt-rotator-cuff-tendinopathy-cpg-2025-p040-01",
@@ -3493,7 +3493,7 @@
           "glossario": {
             "acerto": 0.0,
             "rr": 0.0,
-            "s": 4.692,
+            "s": 3.797,
             "recuperados": [
               "kassiano-exercise-variation-2022-p008-05",
               "kassiano-exercise-variation-2022-p007-02",
@@ -3517,7 +3517,7 @@
           "base": {
             "acerto": 1.0,
             "rr": 0.3333333333333333,
-            "s": 3.201,
+            "s": 2.711,
             "recuperados": [
               "cochrane-exercise-chronic-low-back-pain-2021-s001-10",
               "cochrane-exercise-chronic-low-back-pain-2021-s001-01",
@@ -3534,7 +3534,7 @@
           "glossario": {
             "acerto": 1.0,
             "rr": 0.3333333333333333,
-            "s": 5.573,
+            "s": 4.509,
             "recuperados": [
               "cochrane-exercise-chronic-low-back-pain-2021-s001-01",
               "cochrane-exercise-chronic-low-back-pain-2021-s001-12",
@@ -3560,7 +3560,7 @@
           "base": {
             "acerto": 0.0,
             "rr": 0.0,
-            "s": 4.124,
+            "s": 3.318,
             "recuperados": [
               "currier-resistance-training-prescription-2023-p005-03",
               "cochrane-exercise-chronic-low-back-pain-2021-s001-16",
@@ -3577,7 +3577,7 @@
           "glossario": {
             "acerto": 1.0,
             "rr": 0.3333333333333333,
-            "s": 5.659,
+            "s": 4.287,
             "recuperados": [
               "kassiano-exercise-variation-2022-p005-02",
               "kassiano-exercise-variation-2022-p008-05",
@@ -3601,7 +3601,7 @@
           "base": {
             "acerto": 0.0,
             "rr": 0.0,
-            "s": 4.389,
+            "s": 3.333,
             "recuperados": [
               "bernardez-vazquez-training-variables-2022-p007-04",
               "refalo-proximity-to-failure-2023-p005-02",
@@ -3618,7 +3618,7 @@
           "glossario": {
             "acerto": 0.0,
             "rr": 0.0,
-            "s": 4.907,
+            "s": 3.971,
             "recuperados": [
               "bernardez-vazquez-training-variables-2022-p007-05",
               "bernardez-vazquez-training-variables-2022-p007-04",
@@ -3640,7 +3640,7 @@
           "base": {
             "acerto": 1.0,
             "rr": 0.5,
-            "s": 2.833,
+            "s": 2.698,
             "recuperados": [
               "iusca-hypertrophy-position-stand-2021-p019-05",
               "schumann-concurrent-training-2022-p007-03",
@@ -3657,7 +3657,7 @@
           "glossario": {
             "acerto": 1.0,
             "rr": 0.5,
-            "s": 2.749,
+            "s": 2.9,
             "recuperados": [
               "iusca-hypertrophy-position-stand-2021-p019-05",
               "schumann-concurrent-training-2022-p007-03",
@@ -3681,7 +3681,7 @@
           "base": {
             "acerto": 1.0,
             "rr": 1.0,
-            "s": 2.964,
+            "s": 2.807,
             "recuperados": [
               "bernardez-vazquez-training-variables-2022-p008-08",
               "iusca-hypertrophy-position-stand-2021-p012-04",
@@ -3698,7 +3698,7 @@
           "glossario": {
             "acerto": 1.0,
             "rr": 1.0,
-            "s": 3.771,
+            "s": 3.614,
             "recuperados": [
               "bernardez-vazquez-training-variables-2022-p008-08",
               "iusca-hypertrophy-position-stand-2021-p014-02",
@@ -3722,7 +3722,7 @@
           "base": {
             "acerto": 1.0,
             "rr": 1.0,
-            "s": 4.873,
+            "s": 4.613,
             "recuperados": [
               "bernardez-vazquez-training-variables-2022-p007-05",
               "bernardez-vazquez-training-variables-2022-p007-04",
@@ -3739,7 +3739,7 @@
           "glossario": {
             "acerto": 1.0,
             "rr": 1.0,
-            "s": 5.002,
+            "s": 4.755,
             "recuperados": [
               "bernardez-vazquez-training-variables-2022-p007-05",
               "bernardez-vazquez-training-variables-2022-p007-04",
@@ -3763,7 +3763,7 @@
           "base": {
             "acerto": 0.0,
             "rr": 0.0,
-            "s": 2.314,
+            "s": 2.036,
             "recuperados": [
               "guia-atividade-fisica-brasil-2021-p042-02",
               "cochrane-exercise-chronic-low-back-pain-2021-s001-01",
@@ -3780,7 +3780,7 @@
           "glossario": {
             "acerto": 0.0,
             "rr": 0.0,
-            "s": 2.425,
+            "s": 2.322,
             "recuperados": [
               "cochrane-exercise-chronic-low-back-pain-2021-s001-17",
               "cochrane-exercise-chronic-low-back-pain-2021-s001-01",
@@ -3802,7 +3802,7 @@
           "base": {
             "acerto": 0.0,
             "rr": 0.0,
-            "s": 2.886,
+            "s": 2.589,
             "recuperados": [
               "singer-rest-interval-2024-p006-03",
               "singer-rest-interval-2024-p006-02",
@@ -3819,7 +3819,7 @@
           "glossario": {
             "acerto": 0.0,
             "rr": 0.0,
-            "s": 2.84,
+            "s": 2.665,
             "recuperados": [
               "singer-rest-interval-2024-p006-03",
               "singer-rest-interval-2024-p006-02",
@@ -3841,7 +3841,7 @@
           "base": {
             "acerto": 1.0,
             "rr": 1.0,
-            "s": 2.565,
+            "s": 2.449,
             "recuperados": [
               "guia-atividade-fisica-brasil-2021-p025-02",
               "guia-atividade-fisica-brasil-2021-p046-03",
@@ -3858,7 +3858,7 @@
           "glossario": {
             "acerto": 1.0,
             "rr": 1.0,
-            "s": 2.394,
+            "s": 2.32,
             "recuperados": [
               "guia-atividade-fisica-brasil-2021-p025-02",
               "guia-atividade-fisica-brasil-2021-p046-03",
@@ -3880,7 +3880,7 @@
           "base": {
             "acerto": 1.0,
             "rr": 1.0,
-            "s": 2.121,
+            "s": 2.027,
             "recuperados": [
               "hhs-physical-activity-scientific-report-2018-p225-01",
               "hhs-physical-activity-scientific-report-2018-p020-01",
@@ -3897,7 +3897,7 @@
           "glossario": {
             "acerto": 1.0,
             "rr": 1.0,
-            "s": 2.146,
+            "s": 2.677,
             "recuperados": [
               "hhs-physical-activity-scientific-report-2018-p225-01",
               "hhs-physical-activity-scientific-report-2018-p020-01",
@@ -3919,7 +3919,7 @@
           "base": {
             "acerto": 1.0,
             "rr": 1.0,
-            "s": 2.513,
+            "s": 3.066,
             "recuperados": [
               "guia-atividade-fisica-brasil-2021-p030-01",
               "guia-atividade-fisica-brasil-2021-p046-02",
@@ -3936,7 +3936,7 @@
           "glossario": {
             "acerto": 1.0,
             "rr": 1.0,
-            "s": 2.545,
+            "s": 3.045,
             "recuperados": [
               "guia-atividade-fisica-brasil-2021-p030-01",
               "guia-atividade-fisica-brasil-2021-p046-02",
@@ -3961,7 +3961,7 @@
           "base": {
             "acerto": 0.0,
             "rr": 0.0,
-            "s": 3.118,
+            "s": 3.848,
             "recuperados": [
               "guia-atividade-fisica-brasil-2021-p043-02",
               "jospt-rotator-cuff-tendinopathy-cpg-2025-p039-03",
@@ -3978,7 +3978,7 @@
           "glossario": {
             "acerto": 1.0,
             "rr": 1.0,
-            "s": 4.568,
+            "s": 5.633,
             "recuperados": [
               "kassiano-exercise-variation-2022-p006-09",
               "kassiano-exercise-variation-2022-p004-05",
@@ -4003,7 +4003,7 @@
           "base": {
             "acerto": 0.0,
             "rr": 0.0,
-            "s": 3.216,
+            "s": 3.818,
             "recuperados": [
               "jospt-rotator-cuff-tendinopathy-cpg-2025-p039-05",
               "jospt-ankle-ligament-sprains-cpg-2021-p029-07",
@@ -4020,7 +4020,7 @@
           "glossario": {
             "acerto": 1.0,
             "rr": 1.0,
-            "s": 4.575,
+            "s": 5.52,
             "recuperados": [
               "kassiano-exercise-variation-2022-p004-02",
               "kassiano-exercise-variation-2022-p005-04",
@@ -4044,7 +4044,7 @@
           "base": {
             "acerto": 1.0,
             "rr": 1.0,
-            "s": 3.525,
+            "s": 4.17,
             "recuperados": [
               "hhs-physical-activity-scientific-report-2018-p075-01",
               "hhs-physical-activity-scientific-report-2018-p136-01",
@@ -4061,7 +4061,7 @@
           "glossario": {
             "acerto": 1.0,
             "rr": 1.0,
-            "s": 3.268,
+            "s": 3.992,
             "recuperados": [
               "hhs-physical-activity-scientific-report-2018-p136-01",
               "hhs-physical-activity-scientific-report-2018-p075-01",
@@ -4083,7 +4083,7 @@
           "base": {
             "acerto": 1.0,
             "rr": 1.0,
-            "s": 3.199,
+            "s": 3.535,
             "recuperados": [
               "guia-atividade-fisica-brasil-2021-p029-02",
               "guia-atividade-fisica-brasil-2021-p039-02",
@@ -4100,7 +4100,7 @@
           "glossario": {
             "acerto": 1.0,
             "rr": 1.0,
-            "s": 3.028,
+            "s": 3.524,
             "recuperados": [
               "guia-atividade-fisica-brasil-2021-p029-02",
               "guia-atividade-fisica-brasil-2021-p039-02",
@@ -4122,7 +4122,7 @@
           "base": {
             "acerto": 0.0,
             "rr": 0.0,
-            "s": 3.39,
+            "s": 4.006,
             "recuperados": [
               "kassiano-exercise-variation-2022-p004-02",
               "kassiano-exercise-variation-2022-p004-04",
@@ -4139,7 +4139,7 @@
           "glossario": {
             "acerto": 0.0,
             "rr": 0.0,
-            "s": 3.341,
+            "s": 4.003,
             "recuperados": [
               "kassiano-exercise-variation-2022-p004-02",
               "kassiano-exercise-variation-2022-p004-04",
@@ -4167,12 +4167,12 @@
       "glossario": 0.636
     },
     "acerto_revisado": {
-      "base": 0.737,
-      "glossario": 0.737
+      "base": 0.842,
+      "glossario": 0.842
     },
     "rr_revisado": {
-      "base": 0.654,
-      "glossario": 0.636
+      "base": 0.829,
+      "glossario": 0.829
     }
   }
 }
