@@ -6,6 +6,8 @@ Duas camadas:
   mensagem fixa, sem busca e sem LLM.
 - `delimitar_como_dado`: envolve texto de terceiros (Trechos recuperados, TACO, grafo) num bloco
   delimitado que o prompt de sistema manda tratar como dado, nunca como instrução.
+- `delimitar_fatos`: o mesmo para os Fatos do Usuário na síntese (issue #216), com tag própria,
+  porque o fato é dado da pessoa e nunca fonte.
 """
 
 import re
@@ -41,6 +43,7 @@ MENSAGEM_INJECAO = (
 )
 
 _DELIMITADOR = re.compile(r"</?\s*dados_de_referencia\s*>", re.I)
+_DELIMITADORES = re.compile(r"</?\s*(dados_de_referencia|fatos_do_usuario)\s*>", re.I)
 
 
 def has_prompt_injection(query: str) -> bool:
@@ -52,3 +55,8 @@ def has_prompt_injection(query: str) -> bool:
 def delimitar_como_dado(texto: str) -> str:
     """Envolve texto de terceiros num bloco de dados; remove delimitadores falsos de dentro dele."""
     return f"<dados_de_referencia>\n{_DELIMITADOR.sub('', texto)}\n</dados_de_referencia>"
+
+
+def delimitar_fatos(texto: str) -> str:
+    """Envolve os Fatos do Usuário num bloco de dados; remove delimitadores falsos de dentro dele."""
+    return f"<fatos_do_usuario>\n{_DELIMITADORES.sub('', texto)}\n</fatos_do_usuario>"
