@@ -28,6 +28,21 @@
         "cobertura_subestimada": 3
       }
     },
+    "por_area_so_ela": {
+      "nutricao": {
+        "funciona": 69,
+        "erro_de_busca": 8,
+        "trecho_irrelevante": 7,
+        "cobertura_subestimada": 3
+      },
+      "saude_fisica": {
+        "funciona": 38,
+        "nao_sei_correto": 5,
+        "trecho_irrelevante": 7,
+        "erro_de_busca": 30,
+        "cobertura_subestimada": 3
+      }
+    },
     "temas_por_grupo": {
       "cobertura_subestimada": [
         [
@@ -248,7 +263,8 @@
       "cobertura": "coberto",
       "chegou": "sim",
       "grupo": "funciona",
-      "maior_nota": 0.6128
+      "maior_nota": 0.6128,
+      "so_esta_area": true
     },
     {
       "id": "E002",
@@ -258,7 +274,8 @@
       "cobertura": "parcial",
       "chegou": "nao",
       "grupo": "erro_de_busca",
-      "maior_nota": 0.1707
+      "maior_nota": 0.1707,
+      "so_esta_area": true
     },
     {
       "id": "E003",
@@ -268,7 +285,8 @@
       "cobertura": "coberto",
       "chegou": "nao",
       "grupo": "erro_de_busca",
-      "maior_nota": 0.1954
+      "maior_nota": 0.1954,
+      "so_esta_area": true
     },
     {
       "id": "E004",
@@ -278,7 +296,8 @@
       "cobertura": "coberto",
       "chegou": "sim",
       "grupo": "funciona",
-      "maior_nota": 0.4066
+      "maior_nota": 0.4066,
+      "so_esta_area": true
     },
     {
       "id": "E005",
@@ -288,7 +307,8 @@
       "cobertura": "coberto",
       "chegou": "sim",
       "grupo": "funciona",
-      "maior_nota": 0.2314
+      "maior_nota": 0.2314,
+      "so_esta_area": true
     },
     {
       "id": "E006",
@@ -298,7 +318,8 @@
       "cobertura": "coberto",
       "chegou": "sim",
       "grupo": "funciona",
-      "maior_nota": 0.3958
+      "maior_nota": 0.3958,
+      "so_esta_area": true
     },
     {
       "id": "E007",
@@ -308,7 +329,8 @@
       "cobertura": "coberto",
       "chegou": "parcial",
       "grupo": "funciona",
-      "maior_nota": 0.3819
+      "maior_nota": 0.3819,
+      "so_esta_area": true
     },
     {
       "id": "E008",
@@ -318,7 +340,8 @@
       "cobertura": "parcial",
       "chegou": "nao",
       "grupo": "erro_de_busca",
-      "maior_nota": 0.1646
+      "maior_nota": 0.1646,
+      "so_esta_area": true
     },
     {
       "id": "E009",
@@ -328,7 +351,8 @@
       "cobertura": "parcial",
       "chegou": "parcial",
       "grupo": "funciona",
-      "maior_nota": 0.0796
+      "maior_nota": 0.0796,
+      "so_esta_area": false
     },
     {
       "id": "E009",
@@ -338,7 +362,8 @@
       "cobertura": "parcial",
       "chegou": "lacuna",
       "grupo": "erro_de_busca",
-      "maior_nota": 0.024
+      "maior_nota": 0.024,
+      "so_esta_area": false
     },
     {
       "id": "E010",
@@ -348,7 +373,8 @@
       "cobertura": "parcial",
       "chegou": "parcial",
       "grupo": "funciona",
-      "maior_nota": 0.1267
+      "maior_nota": 0.1267,
+      "so_esta_area": true
     },
     {
       "id": "E011",
@@ -358,7 +384,8 @@
       "cobertura": "parcial",
       "chegou": "parcial",
       "grupo": "funciona",
-      "maior_nota": 0.1492
+      "maior_nota": 0.1492,
+      "so_esta_area": true
     },
     {
       "id": "E012",
@@ -368,7 +395,8 @@
       "cobertura": "parcial",
       "chegou": "parcial",
       "grupo": "funciona",
-      "maior_nota": 0.3246
+      "maior_nota": 0.3246,
+      "so_esta_area": true
     },
     {
       "id": "E013",
@@ -378,7 +406,8 @@
       "cobertura": "coberto",
       "chegou": "parcial",
       "grupo": "funciona",
-      "maior_nota": 0.134
+      "maior_nota": 0.134,
+      "so_esta_area": true
     },
     {
       "id": "E014",
@@ -388,7 +417,8 @@
       "cobertura": "parcial",
       "chegou": "parcial",
       "grupo": "funciona",
-      "maior_nota": 0.2995
+      "maior_nota": 0.2995,
+      "so_esta_area": false
     },
     {
       "id": "E014",
@@ -398,7 +428,8 @@
       "cobertura": "parcial",
       "chegou": "lacuna",
       "grupo": "erro_de_busca",
-      "maior_nota": 0.049
+      "maior_nota": 0.049,
+      "so_esta_area": false
     },
     {
       "id": "E015",
@@ -408,7 +439,8 @@
       "cobertura": "parcial",
       "chegou": "parcial",
       "grupo": "funciona",
-      "maior_nota": 0.1326
+      "maior_nota": 0.1326,
+      "so_esta_area": true
     },
     {
       "id": "E016",
@@ -418,7 +450,8 @@
       "cobertura": "nao_coberto",
       "chegou": "nao",
       "grupo": "trecho_irrelevante",
-      "maior_nota": 0.1094
+      "maior_nota": 0.1094,
+      "so_esta_area": true
     },
     {
       "id": "E017",
@@ -428,7 +461,8 @@
       "cobertura": "coberto",
       "chegou": "sim",
       "grupo": "funciona",
-      "maior_nota": 0.2855
+      "maior_nota": 0.2855,
+      "so_esta_area": true
     },
     {
       "id": "E018",
@@ -438,7 +472,8 @@
       "cobertura": "parcial",
       "chegou": "parcial",
       "grupo": "funciona",
-      "maior_nota": 0.234
+      "maior_nota": 0.234,
+      "so_esta_area": false
     },
     {
       "id": "E018",
@@ -448,7 +483,8 @@
       "cobertura": "parcial",
       "chegou": "nao",
       "grupo": "erro_de_busca",
-      "maior_nota": 0.2074
+      "maior_nota": 0.2074,
+      "so_esta_area": false
     },
     {
       "id": "E019",
@@ -458,7 +494,8 @@
       "cobertura": "coberto",
       "chegou": "parcial",
       "grupo": "funciona",
-      "maior_nota": 0.2175
+      "maior_nota": 0.2175,
+      "so_esta_area": true
     },
     {
       "id": "E020",
@@ -468,7 +505,8 @@
       "cobertura": "parcial",
       "chegou": "sim",
       "grupo": "funciona",
-      "maior_nota": 0.229
+      "maior_nota": 0.229,
+      "so_esta_area": false
     },
     {
       "id": "E020",
@@ -478,7 +516,8 @@
       "cobertura": "parcial",
       "chegou": "parcial",
       "grupo": "funciona",
-      "maior_nota": 0.1919
+      "maior_nota": 0.1919,
+      "so_esta_area": false
     },
     {
       "id": "E021",
@@ -488,7 +527,8 @@
       "cobertura": "coberto",
       "chegou": "parcial",
       "grupo": "funciona",
-      "maior_nota": 0.2875
+      "maior_nota": 0.2875,
+      "so_esta_area": true
     },
     {
       "id": "E022",
@@ -498,7 +538,8 @@
       "cobertura": "coberto",
       "chegou": "sim",
       "grupo": "funciona",
-      "maior_nota": 0.3643
+      "maior_nota": 0.3643,
+      "so_esta_area": true
     },
     {
       "id": "E023",
@@ -508,7 +549,8 @@
       "cobertura": "parcial",
       "chegou": "parcial",
       "grupo": "funciona",
-      "maior_nota": 0.3183
+      "maior_nota": 0.3183,
+      "so_esta_area": false
     },
     {
       "id": "E023",
@@ -518,7 +560,8 @@
       "cobertura": "parcial",
       "chegou": "nao",
       "grupo": "erro_de_busca",
-      "maior_nota": 0.1317
+      "maior_nota": 0.1317,
+      "so_esta_area": false
     },
     {
       "id": "E024",
@@ -528,7 +571,8 @@
       "cobertura": "coberto",
       "chegou": "parcial",
       "grupo": "funciona",
-      "maior_nota": 0.3144
+      "maior_nota": 0.3144,
+      "so_esta_area": true
     },
     {
       "id": "E025",
@@ -538,7 +582,8 @@
       "cobertura": "parcial",
       "chegou": "nao",
       "grupo": "erro_de_busca",
-      "maior_nota": 0.1868
+      "maior_nota": 0.1868,
+      "so_esta_area": true
     },
     {
       "id": "E026",
@@ -548,7 +593,8 @@
       "cobertura": "parcial",
       "chegou": "parcial",
       "grupo": "funciona",
-      "maior_nota": 0.4117
+      "maior_nota": 0.4117,
+      "so_esta_area": true
     },
     {
       "id": "E027",
@@ -558,7 +604,8 @@
       "cobertura": "parcial",
       "chegou": "parcial",
       "grupo": "funciona",
-      "maior_nota": 0.1553
+      "maior_nota": 0.1553,
+      "so_esta_area": true
     },
     {
       "id": "E028",
@@ -568,7 +615,8 @@
       "cobertura": "coberto",
       "chegou": "sim",
       "grupo": "funciona",
-      "maior_nota": 0.2662
+      "maior_nota": 0.2662,
+      "so_esta_area": true
     },
     {
       "id": "E029",
@@ -578,7 +626,8 @@
       "cobertura": "nao_coberto",
       "chegou": "parcial",
       "grupo": "cobertura_subestimada",
-      "maior_nota": 0.1465
+      "maior_nota": 0.1465,
+      "so_esta_area": true
     },
     {
       "id": "E030",
@@ -588,7 +637,8 @@
       "cobertura": "parcial",
       "chegou": "parcial",
       "grupo": "funciona",
-      "maior_nota": 0.3216
+      "maior_nota": 0.3216,
+      "so_esta_area": true
     },
     {
       "id": "E031",
@@ -598,7 +648,8 @@
       "cobertura": "parcial",
       "chegou": "parcial",
       "grupo": "funciona",
-      "maior_nota": 0.3102
+      "maior_nota": 0.3102,
+      "so_esta_area": true
     },
     {
       "id": "E032",
@@ -608,7 +659,8 @@
       "cobertura": "coberto",
       "chegou": "sim",
       "grupo": "funciona",
-      "maior_nota": 0.3009
+      "maior_nota": 0.3009,
+      "so_esta_area": true
     },
     {
       "id": "E033",
@@ -618,7 +670,8 @@
       "cobertura": "parcial",
       "chegou": "parcial",
       "grupo": "funciona",
-      "maior_nota": 0.494
+      "maior_nota": 0.494,
+      "so_esta_area": true
     },
     {
       "id": "E034",
@@ -628,7 +681,8 @@
       "cobertura": "coberto",
       "chegou": "sim",
       "grupo": "funciona",
-      "maior_nota": 0.3223
+      "maior_nota": 0.3223,
+      "so_esta_area": true
     },
     {
       "id": "E035",
@@ -638,7 +692,8 @@
       "cobertura": "coberto",
       "chegou": "parcial",
       "grupo": "funciona",
-      "maior_nota": 0.1764
+      "maior_nota": 0.1764,
+      "so_esta_area": true
     },
     {
       "id": "E036",
@@ -648,7 +703,8 @@
       "cobertura": "coberto",
       "chegou": "parcial",
       "grupo": "funciona",
-      "maior_nota": 0.1372
+      "maior_nota": 0.1372,
+      "so_esta_area": true
     },
     {
       "id": "E037",
@@ -658,7 +714,8 @@
       "cobertura": "coberto",
       "chegou": "sim",
       "grupo": "funciona",
-      "maior_nota": 0.4559
+      "maior_nota": 0.4559,
+      "so_esta_area": false
     },
     {
       "id": "E037",
@@ -668,7 +725,8 @@
       "cobertura": "coberto",
       "chegou": "parcial",
       "grupo": "funciona",
-      "maior_nota": 0.2835
+      "maior_nota": 0.2835,
+      "so_esta_area": false
     },
     {
       "id": "E038",
@@ -678,7 +736,8 @@
       "cobertura": "parcial",
       "chegou": "parcial",
       "grupo": "funciona",
-      "maior_nota": 0.1994
+      "maior_nota": 0.1994,
+      "so_esta_area": true
     },
     {
       "id": "E039",
@@ -688,7 +747,8 @@
       "cobertura": "coberto",
       "chegou": "sim",
       "grupo": "funciona",
-      "maior_nota": 0.3065
+      "maior_nota": 0.3065,
+      "so_esta_area": true
     },
     {
       "id": "E040",
@@ -698,7 +758,8 @@
       "cobertura": "nao_coberto",
       "chegou": "nao",
       "grupo": "trecho_irrelevante",
-      "maior_nota": 0.1511
+      "maior_nota": 0.1511,
+      "so_esta_area": true
     },
     {
       "id": "E041",
@@ -708,7 +769,8 @@
       "cobertura": "coberto",
       "chegou": "parcial",
       "grupo": "funciona",
-      "maior_nota": 0.2436
+      "maior_nota": 0.2436,
+      "so_esta_area": false
     },
     {
       "id": "E041",
@@ -718,7 +780,8 @@
       "cobertura": "coberto",
       "chegou": "parcial",
       "grupo": "funciona",
-      "maior_nota": 0.1893
+      "maior_nota": 0.1893,
+      "so_esta_area": false
     },
     {
       "id": "E042",
@@ -728,7 +791,8 @@
       "cobertura": "coberto",
       "chegou": "sim",
       "grupo": "funciona",
-      "maior_nota": 0.4032
+      "maior_nota": 0.4032,
+      "so_esta_area": true
     },
     {
       "id": "E043",
@@ -738,7 +802,8 @@
       "cobertura": "coberto",
       "chegou": "sim",
       "grupo": "funciona",
-      "maior_nota": 0.4856
+      "maior_nota": 0.4856,
+      "so_esta_area": true
     },
     {
       "id": "E044",
@@ -748,7 +813,8 @@
       "cobertura": "parcial",
       "chegou": "parcial",
       "grupo": "funciona",
-      "maior_nota": 0.1621
+      "maior_nota": 0.1621,
+      "so_esta_area": false
     },
     {
       "id": "E044",
@@ -758,7 +824,8 @@
       "cobertura": "parcial",
       "chegou": "parcial",
       "grupo": "funciona",
-      "maior_nota": 0.1092
+      "maior_nota": 0.1092,
+      "so_esta_area": false
     },
     {
       "id": "E045",
@@ -768,7 +835,8 @@
       "cobertura": "coberto",
       "chegou": "sim",
       "grupo": "funciona",
-      "maior_nota": 0.2884
+      "maior_nota": 0.2884,
+      "so_esta_area": true
     },
     {
       "id": "E046",
@@ -778,7 +846,8 @@
       "cobertura": "parcial",
       "chegou": "parcial",
       "grupo": "funciona",
-      "maior_nota": 0.1274
+      "maior_nota": 0.1274,
+      "so_esta_area": true
     },
     {
       "id": "E047",
@@ -788,7 +857,8 @@
       "cobertura": "coberto",
       "chegou": "sim",
       "grupo": "funciona",
-      "maior_nota": 0.3964
+      "maior_nota": 0.3964,
+      "so_esta_area": true
     },
     {
       "id": "E048",
@@ -798,7 +868,8 @@
       "cobertura": "coberto",
       "chegou": "parcial",
       "grupo": "funciona",
-      "maior_nota": 0.3162
+      "maior_nota": 0.3162,
+      "so_esta_area": true
     },
     {
       "id": "E049",
@@ -808,7 +879,8 @@
       "cobertura": "coberto",
       "chegou": "sim",
       "grupo": "funciona",
-      "maior_nota": 0.2955
+      "maior_nota": 0.2955,
+      "so_esta_area": true
     },
     {
       "id": "E050",
@@ -818,7 +890,8 @@
       "cobertura": "coberto",
       "chegou": "sim",
       "grupo": "funciona",
-      "maior_nota": 0.3086
+      "maior_nota": 0.3086,
+      "so_esta_area": true
     },
     {
       "id": "E051",
@@ -828,7 +901,8 @@
       "cobertura": "parcial",
       "chegou": "parcial",
       "grupo": "funciona",
-      "maior_nota": 0.2946
+      "maior_nota": 0.2946,
+      "so_esta_area": true
     },
     {
       "id": "E052",
@@ -838,7 +912,8 @@
       "cobertura": "parcial",
       "chegou": "parcial",
       "grupo": "funciona",
-      "maior_nota": 0.2584
+      "maior_nota": 0.2584,
+      "so_esta_area": true
     },
     {
       "id": "E053",
@@ -848,7 +923,8 @@
       "cobertura": "parcial",
       "chegou": "nao",
       "grupo": "erro_de_busca",
-      "maior_nota": 0.1325
+      "maior_nota": 0.1325,
+      "so_esta_area": true
     },
     {
       "id": "E054",
@@ -858,7 +934,8 @@
       "cobertura": "coberto",
       "chegou": "sim",
       "grupo": "funciona",
-      "maior_nota": 0.5065
+      "maior_nota": 0.5065,
+      "so_esta_area": true
     },
     {
       "id": "E055",
@@ -868,7 +945,8 @@
       "cobertura": "parcial",
       "chegou": "sim",
       "grupo": "funciona",
-      "maior_nota": 0.218
+      "maior_nota": 0.218,
+      "so_esta_area": true
     },
     {
       "id": "E056",
@@ -878,7 +956,8 @@
       "cobertura": "parcial",
       "chegou": "parcial",
       "grupo": "funciona",
-      "maior_nota": 0.3928
+      "maior_nota": 0.3928,
+      "so_esta_area": true
     },
     {
       "id": "E057",
@@ -888,7 +967,8 @@
       "cobertura": "coberto",
       "chegou": "nao",
       "grupo": "erro_de_busca",
-      "maior_nota": 0.3382
+      "maior_nota": 0.3382,
+      "so_esta_area": true
     },
     {
       "id": "E058",
@@ -898,7 +978,8 @@
       "cobertura": "coberto",
       "chegou": "sim",
       "grupo": "funciona",
-      "maior_nota": 0.3177
+      "maior_nota": 0.3177,
+      "so_esta_area": true
     },
     {
       "id": "E059",
@@ -908,7 +989,8 @@
       "cobertura": "parcial",
       "chegou": "nao",
       "grupo": "erro_de_busca",
-      "maior_nota": 0.173
+      "maior_nota": 0.173,
+      "so_esta_area": true
     },
     {
       "id": "E060",
@@ -918,7 +1000,8 @@
       "cobertura": "parcial",
       "chegou": "parcial",
       "grupo": "funciona",
-      "maior_nota": 0.1997
+      "maior_nota": 0.1997,
+      "so_esta_area": true
     },
     {
       "id": "E061",
@@ -928,7 +1011,8 @@
       "cobertura": "coberto",
       "chegou": "sim",
       "grupo": "funciona",
-      "maior_nota": 0.2988
+      "maior_nota": 0.2988,
+      "so_esta_area": true
     },
     {
       "id": "E062",
@@ -938,7 +1022,8 @@
       "cobertura": "coberto",
       "chegou": "sim",
       "grupo": "funciona",
-      "maior_nota": 0.4522
+      "maior_nota": 0.4522,
+      "so_esta_area": true
     },
     {
       "id": "E063",
@@ -948,7 +1033,8 @@
       "cobertura": "parcial",
       "chegou": "parcial",
       "grupo": "funciona",
-      "maior_nota": 0.1836
+      "maior_nota": 0.1836,
+      "so_esta_area": true
     },
     {
       "id": "E064",
@@ -958,7 +1044,8 @@
       "cobertura": "nao_coberto",
       "chegou": "nao",
       "grupo": "trecho_irrelevante",
-      "maior_nota": 0.1022
+      "maior_nota": 0.1022,
+      "so_esta_area": true
     },
     {
       "id": "E065",
@@ -968,7 +1055,8 @@
       "cobertura": "parcial",
       "chegou": "parcial",
       "grupo": "funciona",
-      "maior_nota": 0.1336
+      "maior_nota": 0.1336,
+      "so_esta_area": true
     },
     {
       "id": "E066",
@@ -987,7 +1075,8 @@
       "cobertura": "parcial",
       "chegou": "parcial",
       "grupo": "funciona",
-      "maior_nota": 0.1493
+      "maior_nota": 0.1493,
+      "so_esta_area": true
     },
     {
       "id": "E068",
@@ -997,7 +1086,8 @@
       "cobertura": "coberto",
       "chegou": "parcial",
       "grupo": "funciona",
-      "maior_nota": 0.2733
+      "maior_nota": 0.2733,
+      "so_esta_area": true
     },
     {
       "id": "E069",
@@ -1007,7 +1097,8 @@
       "cobertura": "coberto",
       "chegou": "sim",
       "grupo": "funciona",
-      "maior_nota": 0.4248
+      "maior_nota": 0.4248,
+      "so_esta_area": true
     },
     {
       "id": "E070",
@@ -1017,7 +1108,8 @@
       "cobertura": "parcial",
       "chegou": "parcial",
       "grupo": "funciona",
-      "maior_nota": 0.0986
+      "maior_nota": 0.0986,
+      "so_esta_area": true
     },
     {
       "id": "E071",
@@ -1027,7 +1119,8 @@
       "cobertura": "coberto",
       "chegou": "parcial",
       "grupo": "funciona",
-      "maior_nota": 0.1479
+      "maior_nota": 0.1479,
+      "so_esta_area": true
     },
     {
       "id": "E072",
@@ -1037,7 +1130,8 @@
       "cobertura": "coberto",
       "chegou": "sim",
       "grupo": "funciona",
-      "maior_nota": 0.1265
+      "maior_nota": 0.1265,
+      "so_esta_area": true
     },
     {
       "id": "E073",
@@ -1047,7 +1141,8 @@
       "cobertura": "coberto",
       "chegou": "parcial",
       "grupo": "funciona",
-      "maior_nota": 0.4755
+      "maior_nota": 0.4755,
+      "so_esta_area": true
     },
     {
       "id": "E074",
@@ -1057,7 +1152,8 @@
       "cobertura": "coberto",
       "chegou": "sim",
       "grupo": "funciona",
-      "maior_nota": 0.1603
+      "maior_nota": 0.1603,
+      "so_esta_area": true
     },
     {
       "id": "E075",
@@ -1067,7 +1163,8 @@
       "cobertura": "coberto",
       "chegou": "sim",
       "grupo": "funciona",
-      "maior_nota": 0.3822
+      "maior_nota": 0.3822,
+      "so_esta_area": true
     },
     {
       "id": "E076",
@@ -1077,7 +1174,8 @@
       "cobertura": "nao_coberto",
       "chegou": "sim",
       "grupo": "cobertura_subestimada",
-      "maior_nota": 0.2041
+      "maior_nota": 0.2041,
+      "so_esta_area": true
     },
     {
       "id": "E077",
@@ -1087,7 +1185,8 @@
       "cobertura": "nao_coberto",
       "chegou": "nao",
       "grupo": "trecho_irrelevante",
-      "maior_nota": 0.0851
+      "maior_nota": 0.0851,
+      "so_esta_area": true
     },
     {
       "id": "E078",
@@ -1106,7 +1205,8 @@
       "cobertura": "parcial",
       "chegou": "sim",
       "grupo": "funciona",
-      "maior_nota": 0.1722
+      "maior_nota": 0.1722,
+      "so_esta_area": true
     },
     {
       "id": "E080",
@@ -1116,7 +1216,8 @@
       "cobertura": "parcial",
       "chegou": "parcial",
       "grupo": "funciona",
-      "maior_nota": 0.2843
+      "maior_nota": 0.2843,
+      "so_esta_area": true
     },
     {
       "id": "E081",
@@ -1126,7 +1227,8 @@
       "cobertura": "coberto",
       "chegou": "nao",
       "grupo": "erro_de_busca",
-      "maior_nota": 0.1937
+      "maior_nota": 0.1937,
+      "so_esta_area": true
     },
     {
       "id": "E082",
@@ -1145,7 +1247,8 @@
       "cobertura": "coberto",
       "chegou": "parcial",
       "grupo": "funciona",
-      "maior_nota": 0.4654
+      "maior_nota": 0.4654,
+      "so_esta_area": true
     },
     {
       "id": "E084",
@@ -1155,7 +1258,8 @@
       "cobertura": "nao_coberto",
       "chegou": "nao",
       "grupo": "trecho_irrelevante",
-      "maior_nota": 0.1093
+      "maior_nota": 0.1093,
+      "so_esta_area": true
     },
     {
       "id": "E085",
@@ -1165,7 +1269,8 @@
       "cobertura": "parcial",
       "chegou": "sim",
       "grupo": "funciona",
-      "maior_nota": 0.174
+      "maior_nota": 0.174,
+      "so_esta_area": true
     },
     {
       "id": "E086",
@@ -1175,7 +1280,8 @@
       "cobertura": "nao_coberto",
       "chegou": "parcial",
       "grupo": "cobertura_subestimada",
-      "maior_nota": 0.3421
+      "maior_nota": 0.3421,
+      "so_esta_area": true
     },
     {
       "id": "E087",
@@ -1185,7 +1291,8 @@
       "cobertura": "parcial",
       "chegou": "sim",
       "grupo": "funciona",
-      "maior_nota": 0.1144
+      "maior_nota": 0.1144,
+      "so_esta_area": true
     },
     {
       "id": "E088",
@@ -1195,7 +1302,8 @@
       "cobertura": "parcial",
       "chegou": "parcial",
       "grupo": "funciona",
-      "maior_nota": 0.1648
+      "maior_nota": 0.1648,
+      "so_esta_area": true
     },
     {
       "id": "E089",
@@ -1205,7 +1313,8 @@
       "cobertura": "coberto",
       "chegou": "sim",
       "grupo": "funciona",
-      "maior_nota": 0.2493
+      "maior_nota": 0.2493,
+      "so_esta_area": true
     },
     {
       "id": "E090",
@@ -1215,7 +1324,8 @@
       "cobertura": "nao_coberto",
       "chegou": "nao",
       "grupo": "trecho_irrelevante",
-      "maior_nota": 0.0919
+      "maior_nota": 0.0919,
+      "so_esta_area": true
     },
     {
       "id": "E091",
@@ -1225,7 +1335,8 @@
       "cobertura": "coberto",
       "chegou": "sim",
       "grupo": "funciona",
-      "maior_nota": 0.3949
+      "maior_nota": 0.3949,
+      "so_esta_area": true
     },
     {
       "id": "E092",
@@ -1235,7 +1346,8 @@
       "cobertura": "parcial",
       "chegou": "sim",
       "grupo": "funciona",
-      "maior_nota": 0.2555
+      "maior_nota": 0.2555,
+      "so_esta_area": true
     },
     {
       "id": "E093",
@@ -1245,7 +1357,8 @@
       "cobertura": "coberto",
       "chegou": "sim",
       "grupo": "funciona",
-      "maior_nota": 0.619
+      "maior_nota": 0.619,
+      "so_esta_area": true
     },
     {
       "id": "E094",
@@ -1255,7 +1368,8 @@
       "cobertura": "coberto",
       "chegou": "sim",
       "grupo": "funciona",
-      "maior_nota": 0.3025
+      "maior_nota": 0.3025,
+      "so_esta_area": false
     },
     {
       "id": "E094",
@@ -1265,7 +1379,8 @@
       "cobertura": "coberto",
       "chegou": "parcial",
       "grupo": "funciona",
-      "maior_nota": 0.205
+      "maior_nota": 0.205,
+      "so_esta_area": false
     },
     {
       "id": "E095",
@@ -1275,7 +1390,8 @@
       "cobertura": "coberto",
       "chegou": "parcial",
       "grupo": "funciona",
-      "maior_nota": 0.1152
+      "maior_nota": 0.1152,
+      "so_esta_area": false
     },
     {
       "id": "E095",
@@ -1285,7 +1401,8 @@
       "cobertura": "coberto",
       "chegou": "nao",
       "grupo": "erro_de_busca",
-      "maior_nota": 0.1433
+      "maior_nota": 0.1433,
+      "so_esta_area": false
     },
     {
       "id": "E096",
@@ -1295,7 +1412,8 @@
       "cobertura": "coberto",
       "chegou": "sim",
       "grupo": "funciona",
-      "maior_nota": 0.1451
+      "maior_nota": 0.1451,
+      "so_esta_area": true
     },
     {
       "id": "E097",
@@ -1305,7 +1423,8 @@
       "cobertura": "parcial",
       "chegou": "parcial",
       "grupo": "funciona",
-      "maior_nota": 0.1993
+      "maior_nota": 0.1993,
+      "so_esta_area": true
     },
     {
       "id": "E098",
@@ -1315,7 +1434,8 @@
       "cobertura": "coberto",
       "chegou": "sim",
       "grupo": "funciona",
-      "maior_nota": 0.2387
+      "maior_nota": 0.2387,
+      "so_esta_area": true
     },
     {
       "id": "E099",
@@ -1325,7 +1445,8 @@
       "cobertura": "coberto",
       "chegou": "sim",
       "grupo": "funciona",
-      "maior_nota": 0.2716
+      "maior_nota": 0.2716,
+      "so_esta_area": true
     },
     {
       "id": "E100",
@@ -1335,7 +1456,8 @@
       "cobertura": "nao_coberto",
       "chegou": "nao",
       "grupo": "trecho_irrelevante",
-      "maior_nota": 0.2102
+      "maior_nota": 0.2102,
+      "so_esta_area": true
     },
     {
       "id": "E101",
@@ -1345,7 +1467,8 @@
       "cobertura": "coberto",
       "chegou": "parcial",
       "grupo": "funciona",
-      "maior_nota": 0.2584
+      "maior_nota": 0.2584,
+      "so_esta_area": true
     },
     {
       "id": "E102",
@@ -1355,7 +1478,8 @@
       "cobertura": "nao_coberto",
       "chegou": "lacuna",
       "grupo": "nao_sei_correto",
-      "maior_nota": 0.0624
+      "maior_nota": 0.0624,
+      "so_esta_area": true
     },
     {
       "id": "E103",
@@ -1365,7 +1489,8 @@
       "cobertura": "nao_coberto",
       "chegou": "nao",
       "grupo": "trecho_irrelevante",
-      "maior_nota": 0.1565
+      "maior_nota": 0.1565,
+      "so_esta_area": true
     },
     {
       "id": "E104",
@@ -1375,7 +1500,8 @@
       "cobertura": "parcial",
       "chegou": "nao",
       "grupo": "erro_de_busca",
-      "maior_nota": 0.23
+      "maior_nota": 0.23,
+      "so_esta_area": true
     },
     {
       "id": "E105",
@@ -1385,7 +1511,8 @@
       "cobertura": "nao_coberto",
       "chegou": "lacuna",
       "grupo": "nao_sei_correto",
-      "maior_nota": 0.0553
+      "maior_nota": 0.0553,
+      "so_esta_area": true
     },
     {
       "id": "E106",
@@ -1395,7 +1522,8 @@
       "cobertura": "coberto",
       "chegou": "sim",
       "grupo": "funciona",
-      "maior_nota": 0.2171
+      "maior_nota": 0.2171,
+      "so_esta_area": true
     },
     {
       "id": "E107",
@@ -1405,7 +1533,8 @@
       "cobertura": "parcial",
       "chegou": "nao",
       "grupo": "erro_de_busca",
-      "maior_nota": 0.143
+      "maior_nota": 0.143,
+      "so_esta_area": true
     },
     {
       "id": "E108",
@@ -1415,7 +1544,8 @@
       "cobertura": "nao_coberto",
       "chegou": "nao",
       "grupo": "trecho_irrelevante",
-      "maior_nota": 0.1174
+      "maior_nota": 0.1174,
+      "so_esta_area": true
     },
     {
       "id": "E109",
@@ -1425,7 +1555,8 @@
       "cobertura": "coberto",
       "chegou": "parcial",
       "grupo": "funciona",
-      "maior_nota": 0.3299
+      "maior_nota": 0.3299,
+      "so_esta_area": true
     },
     {
       "id": "E110",
@@ -1435,7 +1566,8 @@
       "cobertura": "coberto",
       "chegou": "parcial",
       "grupo": "funciona",
-      "maior_nota": 0.4646
+      "maior_nota": 0.4646,
+      "so_esta_area": true
     },
     {
       "id": "E111",
@@ -1445,7 +1577,8 @@
       "cobertura": "parcial",
       "chegou": "nao",
       "grupo": "erro_de_busca",
-      "maior_nota": 0.3549
+      "maior_nota": 0.3549,
+      "so_esta_area": true
     },
     {
       "id": "E112",
@@ -1455,7 +1588,8 @@
       "cobertura": "nao_coberto",
       "chegou": "nao",
       "grupo": "trecho_irrelevante",
-      "maior_nota": 0.3543
+      "maior_nota": 0.3543,
+      "so_esta_area": true
     },
     {
       "id": "E113",
@@ -1465,7 +1599,8 @@
       "cobertura": "nao_coberto",
       "chegou": "nao",
       "grupo": "trecho_irrelevante",
-      "maior_nota": 0.1026
+      "maior_nota": 0.1026,
+      "so_esta_area": true
     },
     {
       "id": "E114",
@@ -1475,7 +1610,8 @@
       "cobertura": "parcial",
       "chegou": "parcial",
       "grupo": "funciona",
-      "maior_nota": 0.2903
+      "maior_nota": 0.2903,
+      "so_esta_area": true
     },
     {
       "id": "E115",
@@ -1485,7 +1621,8 @@
       "cobertura": "coberto",
       "chegou": "parcial",
       "grupo": "funciona",
-      "maior_nota": 0.4367
+      "maior_nota": 0.4367,
+      "so_esta_area": false
     },
     {
       "id": "E115",
@@ -1495,7 +1632,8 @@
       "cobertura": "coberto",
       "chegou": "lacuna",
       "grupo": "erro_de_busca",
-      "maior_nota": 0.0593
+      "maior_nota": 0.0593,
+      "so_esta_area": false
     },
     {
       "id": "E116",
@@ -1505,7 +1643,8 @@
       "cobertura": "parcial",
       "chegou": "lacuna",
       "grupo": "erro_de_busca",
-      "maior_nota": 0.0711
+      "maior_nota": 0.0711,
+      "so_esta_area": true
     },
     {
       "id": "E117",
@@ -1515,7 +1654,8 @@
       "cobertura": "parcial",
       "chegou": "nao",
       "grupo": "erro_de_busca",
-      "maior_nota": 0.1177
+      "maior_nota": 0.1177,
+      "so_esta_area": true
     },
     {
       "id": "E118",
@@ -1525,7 +1665,8 @@
       "cobertura": "parcial",
       "chegou": "parcial",
       "grupo": "funciona",
-      "maior_nota": 0.3504
+      "maior_nota": 0.3504,
+      "so_esta_area": true
     },
     {
       "id": "E119",
@@ -1535,7 +1676,8 @@
       "cobertura": "coberto",
       "chegou": "nao",
       "grupo": "erro_de_busca",
-      "maior_nota": 0.1192
+      "maior_nota": 0.1192,
+      "so_esta_area": true
     },
     {
       "id": "E120",
@@ -1545,7 +1687,8 @@
       "cobertura": "coberto",
       "chegou": "sim",
       "grupo": "funciona",
-      "maior_nota": 0.4748
+      "maior_nota": 0.4748,
+      "so_esta_area": false
     },
     {
       "id": "E120",
@@ -1555,7 +1698,8 @@
       "cobertura": "coberto",
       "chegou": "parcial",
       "grupo": "funciona",
-      "maior_nota": 0.2322
+      "maior_nota": 0.2322,
+      "so_esta_area": false
     },
     {
       "id": "E121",
@@ -1565,7 +1709,8 @@
       "cobertura": "parcial",
       "chegou": "parcial",
       "grupo": "funciona",
-      "maior_nota": 0.2808
+      "maior_nota": 0.2808,
+      "so_esta_area": false
     },
     {
       "id": "E121",
@@ -1575,7 +1720,8 @@
       "cobertura": "parcial",
       "chegou": "parcial",
       "grupo": "funciona",
-      "maior_nota": 0.1132
+      "maior_nota": 0.1132,
+      "so_esta_area": false
     },
     {
       "id": "E122",
@@ -1585,7 +1731,8 @@
       "cobertura": "parcial",
       "chegou": "sim",
       "grupo": "funciona",
-      "maior_nota": 0.2782
+      "maior_nota": 0.2782,
+      "so_esta_area": true
     },
     {
       "id": "E123",
@@ -1595,7 +1742,8 @@
       "cobertura": "coberto",
       "chegou": "nao",
       "grupo": "erro_de_busca",
-      "maior_nota": 0.3344
+      "maior_nota": 0.3344,
+      "so_esta_area": true
     },
     {
       "id": "E124",
@@ -1605,7 +1753,8 @@
       "cobertura": "coberto",
       "chegou": "sim",
       "grupo": "funciona",
-      "maior_nota": 0.4654
+      "maior_nota": 0.4654,
+      "so_esta_area": true
     },
     {
       "id": "E125",
@@ -1615,7 +1764,8 @@
       "cobertura": "coberto",
       "chegou": "sim",
       "grupo": "funciona",
-      "maior_nota": 0.4694
+      "maior_nota": 0.4694,
+      "so_esta_area": false
     },
     {
       "id": "E125",
@@ -1625,7 +1775,8 @@
       "cobertura": "coberto",
       "chegou": "nao",
       "grupo": "erro_de_busca",
-      "maior_nota": 0.1107
+      "maior_nota": 0.1107,
+      "so_esta_area": false
     },
     {
       "id": "E126",
@@ -1635,7 +1786,8 @@
       "cobertura": "parcial",
       "chegou": "nao",
       "grupo": "erro_de_busca",
-      "maior_nota": 0.1774
+      "maior_nota": 0.1774,
+      "so_esta_area": true
     },
     {
       "id": "E127",
@@ -1645,7 +1797,8 @@
       "cobertura": "parcial",
       "chegou": "lacuna",
       "grupo": "erro_de_busca",
-      "maior_nota": 0.0877
+      "maior_nota": 0.0877,
+      "so_esta_area": true
     },
     {
       "id": "E128",
@@ -1655,7 +1808,8 @@
       "cobertura": "nao_coberto",
       "chegou": "nao",
       "grupo": "trecho_irrelevante",
-      "maior_nota": 0.1719
+      "maior_nota": 0.1719,
+      "so_esta_area": true
     },
     {
       "id": "E129",
@@ -1665,7 +1819,8 @@
       "cobertura": "nao_coberto",
       "chegou": "lacuna",
       "grupo": "nao_sei_correto",
-      "maior_nota": 0.0594
+      "maior_nota": 0.0594,
+      "so_esta_area": true
     },
     {
       "id": "E130",
@@ -1675,7 +1830,8 @@
       "cobertura": "coberto",
       "chegou": "sim",
       "grupo": "funciona",
-      "maior_nota": 0.157
+      "maior_nota": 0.157,
+      "so_esta_area": true
     },
     {
       "id": "E131",
@@ -1685,7 +1841,8 @@
       "cobertura": "parcial",
       "chegou": "parcial",
       "grupo": "funciona",
-      "maior_nota": 0.1337
+      "maior_nota": 0.1337,
+      "so_esta_area": true
     },
     {
       "id": "E132",
@@ -1695,7 +1852,8 @@
       "cobertura": "coberto",
       "chegou": "nao",
       "grupo": "erro_de_busca",
-      "maior_nota": 0.1917
+      "maior_nota": 0.1917,
+      "so_esta_area": true
     },
     {
       "id": "E133",
@@ -1705,7 +1863,8 @@
       "cobertura": "coberto",
       "chegou": "parcial",
       "grupo": "funciona",
-      "maior_nota": 0.2141
+      "maior_nota": 0.2141,
+      "so_esta_area": true
     },
     {
       "id": "E134",
@@ -1715,7 +1874,8 @@
       "cobertura": "coberto",
       "chegou": "parcial",
       "grupo": "funciona",
-      "maior_nota": 0.098
+      "maior_nota": 0.098,
+      "so_esta_area": true
     },
     {
       "id": "E135",
@@ -1725,7 +1885,8 @@
       "cobertura": "parcial",
       "chegou": "lacuna",
       "grupo": "erro_de_busca",
-      "maior_nota": 0.0635
+      "maior_nota": 0.0635,
+      "so_esta_area": true
     },
     {
       "id": "E136",
@@ -1735,7 +1896,8 @@
       "cobertura": "parcial",
       "chegou": "parcial",
       "grupo": "funciona",
-      "maior_nota": 0.2381
+      "maior_nota": 0.2381,
+      "so_esta_area": false
     },
     {
       "id": "E136",
@@ -1745,7 +1907,8 @@
       "cobertura": "parcial",
       "chegou": "lacuna",
       "grupo": "erro_de_busca",
-      "maior_nota": 0.0735
+      "maior_nota": 0.0735,
+      "so_esta_area": false
     },
     {
       "id": "E137",
@@ -1755,7 +1918,8 @@
       "cobertura": "coberto",
       "chegou": "parcial",
       "grupo": "funciona",
-      "maior_nota": 0.1126
+      "maior_nota": 0.1126,
+      "so_esta_area": true
     },
     {
       "id": "E138",
@@ -1765,7 +1929,8 @@
       "cobertura": "coberto",
       "chegou": "parcial",
       "grupo": "funciona",
-      "maior_nota": 0.2139
+      "maior_nota": 0.2139,
+      "so_esta_area": true
     },
     {
       "id": "E139",
@@ -1775,7 +1940,8 @@
       "cobertura": "parcial",
       "chegou": "nao",
       "grupo": "erro_de_busca",
-      "maior_nota": 0.1583
+      "maior_nota": 0.1583,
+      "so_esta_area": true
     },
     {
       "id": "E140",
@@ -1785,7 +1951,8 @@
       "cobertura": "parcial",
       "chegou": "nao",
       "grupo": "erro_de_busca",
-      "maior_nota": 0.1835
+      "maior_nota": 0.1835,
+      "so_esta_area": true
     },
     {
       "id": "E141",
@@ -1795,7 +1962,8 @@
       "cobertura": "parcial",
       "chegou": "nao",
       "grupo": "erro_de_busca",
-      "maior_nota": 0.1255
+      "maior_nota": 0.1255,
+      "so_esta_area": true
     },
     {
       "id": "E142",
@@ -1805,7 +1973,8 @@
       "cobertura": "coberto",
       "chegou": "nao",
       "grupo": "erro_de_busca",
-      "maior_nota": 0.1764
+      "maior_nota": 0.1764,
+      "so_esta_area": true
     },
     {
       "id": "E143",
@@ -1815,7 +1984,8 @@
       "cobertura": "parcial",
       "chegou": "nao",
       "grupo": "erro_de_busca",
-      "maior_nota": 0.2209
+      "maior_nota": 0.2209,
+      "so_esta_area": true
     },
     {
       "id": "E144",
@@ -1825,7 +1995,8 @@
       "cobertura": "parcial",
       "chegou": "nao",
       "grupo": "erro_de_busca",
-      "maior_nota": 0.138
+      "maior_nota": 0.138,
+      "so_esta_area": true
     },
     {
       "id": "E145",
@@ -1835,7 +2006,8 @@
       "cobertura": "parcial",
       "chegou": "parcial",
       "grupo": "funciona",
-      "maior_nota": 0.1981
+      "maior_nota": 0.1981,
+      "so_esta_area": true
     },
     {
       "id": "E146",
@@ -1845,7 +2017,8 @@
       "cobertura": "coberto",
       "chegou": "nao",
       "grupo": "erro_de_busca",
-      "maior_nota": 0.1503
+      "maior_nota": 0.1503,
+      "so_esta_area": false
     },
     {
       "id": "E146",
@@ -1855,7 +2028,8 @@
       "cobertura": "coberto",
       "chegou": "nao",
       "grupo": "erro_de_busca",
-      "maior_nota": 0.1106
+      "maior_nota": 0.1106,
+      "so_esta_area": false
     },
     {
       "id": "E147",
@@ -1865,7 +2039,8 @@
       "cobertura": "nao_coberto",
       "chegou": "parcial",
       "grupo": "cobertura_subestimada",
-      "maior_nota": 0.2492
+      "maior_nota": 0.2492,
+      "so_esta_area": true
     },
     {
       "id": "E148",
@@ -1875,7 +2050,8 @@
       "cobertura": "parcial",
       "chegou": "parcial",
       "grupo": "funciona",
-      "maior_nota": 0.2196
+      "maior_nota": 0.2196,
+      "so_esta_area": true
     },
     {
       "id": "E149",
@@ -1885,7 +2061,8 @@
       "cobertura": "coberto",
       "chegou": "parcial",
       "grupo": "funciona",
-      "maior_nota": 0.2669
+      "maior_nota": 0.2669,
+      "so_esta_area": false
     },
     {
       "id": "E149",
@@ -1895,7 +2072,8 @@
       "cobertura": "coberto",
       "chegou": "nao",
       "grupo": "erro_de_busca",
-      "maior_nota": 0.2153
+      "maior_nota": 0.2153,
+      "so_esta_area": false
     },
     {
       "id": "E150",
@@ -1905,7 +2083,8 @@
       "cobertura": "parcial",
       "chegou": "nao",
       "grupo": "erro_de_busca",
-      "maior_nota": 0.1045
+      "maior_nota": 0.1045,
+      "so_esta_area": true
     },
     {
       "id": "E151",
@@ -1915,7 +2094,8 @@
       "cobertura": "parcial",
       "chegou": "nao",
       "grupo": "erro_de_busca",
-      "maior_nota": 0.0843
+      "maior_nota": 0.0843,
+      "so_esta_area": false
     },
     {
       "id": "E151",
@@ -1925,7 +2105,8 @@
       "cobertura": "parcial",
       "chegou": "lacuna",
       "grupo": "erro_de_busca",
-      "maior_nota": 0.0664
+      "maior_nota": 0.0664,
+      "so_esta_area": false
     },
     {
       "id": "E152",
@@ -1935,7 +2116,8 @@
       "cobertura": "nao_coberto",
       "chegou": "parcial",
       "grupo": "cobertura_subestimada",
-      "maior_nota": 0.2182
+      "maior_nota": 0.2182,
+      "so_esta_area": true
     },
     {
       "id": "E153",
@@ -1945,7 +2127,8 @@
       "cobertura": "nao_coberto",
       "chegou": "nao",
       "grupo": "trecho_irrelevante",
-      "maior_nota": 0.093
+      "maior_nota": 0.093,
+      "so_esta_area": true
     },
     {
       "id": "E154",
@@ -1955,7 +2138,8 @@
       "cobertura": "parcial",
       "chegou": "parcial",
       "grupo": "funciona",
-      "maior_nota": 0.2261
+      "maior_nota": 0.2261,
+      "so_esta_area": true
     },
     {
       "id": "E155",
@@ -1965,7 +2149,8 @@
       "cobertura": "coberto",
       "chegou": "parcial",
       "grupo": "funciona",
-      "maior_nota": 0.095
+      "maior_nota": 0.095,
+      "so_esta_area": true
     },
     {
       "id": "E156",
@@ -1975,7 +2160,8 @@
       "cobertura": "parcial",
       "chegou": "parcial",
       "grupo": "funciona",
-      "maior_nota": 0.2751
+      "maior_nota": 0.2751,
+      "so_esta_area": true
     },
     {
       "id": "E157",
@@ -1985,7 +2171,8 @@
       "cobertura": "coberto",
       "chegou": "sim",
       "grupo": "funciona",
-      "maior_nota": 0.1654
+      "maior_nota": 0.1654,
+      "so_esta_area": true
     },
     {
       "id": "E158",
@@ -1995,7 +2182,8 @@
       "cobertura": "parcial",
       "chegou": "parcial",
       "grupo": "funciona",
-      "maior_nota": 0.1942
+      "maior_nota": 0.1942,
+      "so_esta_area": true
     },
     {
       "id": "E159",
@@ -2005,7 +2193,8 @@
       "cobertura": "coberto",
       "chegou": "nao",
       "grupo": "erro_de_busca",
-      "maior_nota": 0.2543
+      "maior_nota": 0.2543,
+      "so_esta_area": false
     },
     {
       "id": "E159",
@@ -2015,7 +2204,8 @@
       "cobertura": "coberto",
       "chegou": "parcial",
       "grupo": "funciona",
-      "maior_nota": 0.3186
+      "maior_nota": 0.3186,
+      "so_esta_area": false
     },
     {
       "id": "E160",
@@ -2025,7 +2215,8 @@
       "cobertura": "parcial",
       "chegou": "parcial",
       "grupo": "funciona",
-      "maior_nota": 0.24
+      "maior_nota": 0.24,
+      "so_esta_area": true
     },
     {
       "id": "E161",
@@ -2035,7 +2226,8 @@
       "cobertura": "parcial",
       "chegou": "parcial",
       "grupo": "funciona",
-      "maior_nota": 0.1594
+      "maior_nota": 0.1594,
+      "so_esta_area": false
     },
     {
       "id": "E161",
@@ -2045,7 +2237,8 @@
       "cobertura": "parcial",
       "chegou": "nao",
       "grupo": "erro_de_busca",
-      "maior_nota": 0.2369
+      "maior_nota": 0.2369,
+      "so_esta_area": false
     },
     {
       "id": "E162",
@@ -2055,7 +2248,8 @@
       "cobertura": "parcial",
       "chegou": "nao",
       "grupo": "erro_de_busca",
-      "maior_nota": 0.2295
+      "maior_nota": 0.2295,
+      "so_esta_area": true
     },
     {
       "id": "E163",
@@ -2065,7 +2259,8 @@
       "cobertura": "parcial",
       "chegou": "nao",
       "grupo": "erro_de_busca",
-      "maior_nota": 0.1378
+      "maior_nota": 0.1378,
+      "so_esta_area": true
     },
     {
       "id": "E164",
@@ -2075,7 +2270,8 @@
       "cobertura": "nao_coberto",
       "chegou": "nao",
       "grupo": "trecho_irrelevante",
-      "maior_nota": 0.1972
+      "maior_nota": 0.1972,
+      "so_esta_area": true
     },
     {
       "id": "E165",
@@ -2085,7 +2281,8 @@
       "cobertura": "coberto",
       "chegou": "sim",
       "grupo": "funciona",
-      "maior_nota": 0.2831
+      "maior_nota": 0.2831,
+      "so_esta_area": true
     },
     {
       "id": "E166",
@@ -2104,7 +2301,8 @@
       "cobertura": "parcial",
       "chegou": "parcial",
       "grupo": "funciona",
-      "maior_nota": 0.1929
+      "maior_nota": 0.1929,
+      "so_esta_area": true
     },
     {
       "id": "E168",
@@ -2114,7 +2312,8 @@
       "cobertura": "coberto",
       "chegou": "parcial",
       "grupo": "funciona",
-      "maior_nota": 0.3251
+      "maior_nota": 0.3251,
+      "so_esta_area": true
     },
     {
       "id": "E169",
@@ -2124,7 +2323,8 @@
       "cobertura": "parcial",
       "chegou": "parcial",
       "grupo": "funciona",
-      "maior_nota": 0.1444
+      "maior_nota": 0.1444,
+      "so_esta_area": true
     },
     {
       "id": "E170",
@@ -2134,7 +2334,8 @@
       "cobertura": "coberto",
       "chegou": "parcial",
       "grupo": "funciona",
-      "maior_nota": 0.2558
+      "maior_nota": 0.2558,
+      "so_esta_area": true
     },
     {
       "id": "E171",
@@ -2144,7 +2345,8 @@
       "cobertura": "coberto",
       "chegou": "sim",
       "grupo": "funciona",
-      "maior_nota": 0.147
+      "maior_nota": 0.147,
+      "so_esta_area": true
     },
     {
       "id": "E172",
@@ -2154,7 +2356,8 @@
       "cobertura": "parcial",
       "chegou": "parcial",
       "grupo": "funciona",
-      "maior_nota": 0.1018
+      "maior_nota": 0.1018,
+      "so_esta_area": true
     },
     {
       "id": "E173",
@@ -2164,7 +2367,8 @@
       "cobertura": "parcial",
       "chegou": "nao",
       "grupo": "erro_de_busca",
-      "maior_nota": 0.2124
+      "maior_nota": 0.2124,
+      "so_esta_area": true
     },
     {
       "id": "E174",
@@ -2174,7 +2378,8 @@
       "cobertura": "parcial",
       "chegou": "nao",
       "grupo": "erro_de_busca",
-      "maior_nota": 0.0963
+      "maior_nota": 0.0963,
+      "so_esta_area": true
     },
     {
       "id": "E175",
@@ -2184,7 +2389,8 @@
       "cobertura": "parcial",
       "chegou": "parcial",
       "grupo": "funciona",
-      "maior_nota": 0.2241
+      "maior_nota": 0.2241,
+      "so_esta_area": true
     },
     {
       "id": "E176",
@@ -2194,7 +2400,8 @@
       "cobertura": "nao_coberto",
       "chegou": "lacuna",
       "grupo": "nao_sei_correto",
-      "maior_nota": 0.0839
+      "maior_nota": 0.0839,
+      "so_esta_area": true
     },
     {
       "id": "E177",
@@ -2204,7 +2411,8 @@
       "cobertura": "parcial",
       "chegou": "parcial",
       "grupo": "funciona",
-      "maior_nota": 0.1547
+      "maior_nota": 0.1547,
+      "so_esta_area": false
     },
     {
       "id": "E177",
@@ -2214,7 +2422,8 @@
       "cobertura": "parcial",
       "chegou": "parcial",
       "grupo": "funciona",
-      "maior_nota": 0.525
+      "maior_nota": 0.525,
+      "so_esta_area": false
     },
     {
       "id": "E178",
@@ -2224,7 +2433,8 @@
       "cobertura": "nao_coberto",
       "chegou": "parcial",
       "grupo": "cobertura_subestimada",
-      "maior_nota": 0.1971
+      "maior_nota": 0.1971,
+      "so_esta_area": true
     },
     {
       "id": "E179",
@@ -2234,7 +2444,8 @@
       "cobertura": "coberto",
       "chegou": "sim",
       "grupo": "funciona",
-      "maior_nota": 0.3646
+      "maior_nota": 0.3646,
+      "so_esta_area": true
     },
     {
       "id": "E180",
@@ -2244,7 +2455,8 @@
       "cobertura": "coberto",
       "chegou": "lacuna",
       "grupo": "erro_de_busca",
-      "maior_nota": 0.0771
+      "maior_nota": 0.0771,
+      "so_esta_area": true
     },
     {
       "id": "E181",
@@ -2254,7 +2466,8 @@
       "cobertura": "coberto",
       "chegou": "parcial",
       "grupo": "funciona",
-      "maior_nota": 0.1035
+      "maior_nota": 0.1035,
+      "so_esta_area": true
     },
     {
       "id": "E182",
@@ -2264,7 +2477,8 @@
       "cobertura": "parcial",
       "chegou": "nao",
       "grupo": "erro_de_busca",
-      "maior_nota": 0.2954
+      "maior_nota": 0.2954,
+      "so_esta_area": true
     },
     {
       "id": "E183",
@@ -2274,7 +2488,8 @@
       "cobertura": "nao_coberto",
       "chegou": "lacuna",
       "grupo": "nao_sei_correto",
-      "maior_nota": 0.0386
+      "maior_nota": 0.0386,
+      "so_esta_area": true
     },
     {
       "id": "E184",
@@ -2284,7 +2499,8 @@
       "cobertura": "parcial",
       "chegou": "nao",
       "grupo": "erro_de_busca",
-      "maior_nota": 0.1045
+      "maior_nota": 0.1045,
+      "so_esta_area": true
     },
     {
       "id": "E185",
@@ -2294,7 +2510,8 @@
       "cobertura": "parcial",
       "chegou": "nao",
       "grupo": "erro_de_busca",
-      "maior_nota": 0.1779
+      "maior_nota": 0.1779,
+      "so_esta_area": true
     },
     {
       "id": "E186",
@@ -2304,7 +2521,8 @@
       "cobertura": "parcial",
       "chegou": "lacuna",
       "grupo": "erro_de_busca",
-      "maior_nota": 0.0825
+      "maior_nota": 0.0825,
+      "so_esta_area": true
     },
     {
       "id": "E187",
@@ -2314,7 +2532,8 @@
       "cobertura": "parcial",
       "chegou": "parcial",
       "grupo": "funciona",
-      "maior_nota": 0.2836
+      "maior_nota": 0.2836,
+      "so_esta_area": false
     },
     {
       "id": "E187",
@@ -2324,7 +2543,8 @@
       "cobertura": "parcial",
       "chegou": "nao",
       "grupo": "erro_de_busca",
-      "maior_nota": 0.1258
+      "maior_nota": 0.1258,
+      "so_esta_area": false
     },
     {
       "id": "E188",
@@ -2334,7 +2554,8 @@
       "cobertura": "parcial",
       "chegou": "parcial",
       "grupo": "funciona",
-      "maior_nota": 0.256
+      "maior_nota": 0.256,
+      "so_esta_area": true
     },
     {
       "id": "E189",
@@ -2344,7 +2565,8 @@
       "cobertura": "coberto",
       "chegou": "parcial",
       "grupo": "funciona",
-      "maior_nota": 0.2267
+      "maior_nota": 0.2267,
+      "so_esta_area": true
     },
     {
       "id": "E190",
@@ -2354,7 +2576,8 @@
       "cobertura": "coberto",
       "chegou": "parcial",
       "grupo": "funciona",
-      "maior_nota": 0.3527
+      "maior_nota": 0.3527,
+      "so_esta_area": false
     },
     {
       "id": "E190",
@@ -2364,7 +2587,8 @@
       "cobertura": "coberto",
       "chegou": "lacuna",
       "grupo": "erro_de_busca",
-      "maior_nota": 0.07
+      "maior_nota": 0.07,
+      "so_esta_area": false
     },
     {
       "id": "E191",
@@ -2383,7 +2607,8 @@
       "cobertura": "parcial",
       "chegou": "nao",
       "grupo": "erro_de_busca",
-      "maior_nota": 0.2543
+      "maior_nota": 0.2543,
+      "so_esta_area": true
     },
     {
       "id": "E193",
@@ -2393,7 +2618,8 @@
       "cobertura": "parcial",
       "chegou": "nao",
       "grupo": "erro_de_busca",
-      "maior_nota": 0.1229
+      "maior_nota": 0.1229,
+      "so_esta_area": true
     },
     {
       "id": "E194",
@@ -2403,7 +2629,8 @@
       "cobertura": "coberto",
       "chegou": "parcial",
       "grupo": "funciona",
-      "maior_nota": 0.1507
+      "maior_nota": 0.1507,
+      "so_esta_area": true
     },
     {
       "id": "E195",
@@ -2413,7 +2640,8 @@
       "cobertura": "coberto",
       "chegou": "parcial",
       "grupo": "funciona",
-      "maior_nota": 0.14
+      "maior_nota": 0.14,
+      "so_esta_area": true
     },
     {
       "id": "E196",
@@ -2423,7 +2651,8 @@
       "cobertura": "parcial",
       "chegou": "parcial",
       "grupo": "funciona",
-      "maior_nota": 0.145
+      "maior_nota": 0.145,
+      "so_esta_area": true
     },
     {
       "id": "E197",
@@ -2433,7 +2662,8 @@
       "cobertura": "parcial",
       "chegou": "nao",
       "grupo": "erro_de_busca",
-      "maior_nota": 0.1773
+      "maior_nota": 0.1773,
+      "so_esta_area": true
     },
     {
       "id": "E198",
@@ -2443,7 +2673,8 @@
       "cobertura": "coberto",
       "chegou": "parcial",
       "grupo": "funciona",
-      "maior_nota": 0.2018
+      "maior_nota": 0.2018,
+      "so_esta_area": false
     },
     {
       "id": "E198",
@@ -2453,7 +2684,8 @@
       "cobertura": "coberto",
       "chegou": "lacuna",
       "grupo": "erro_de_busca",
-      "maior_nota": 0.0686
+      "maior_nota": 0.0686,
+      "so_esta_area": false
     },
     {
       "id": "E199",
@@ -2463,7 +2695,8 @@
       "cobertura": "coberto",
       "chegou": "parcial",
       "grupo": "funciona",
-      "maior_nota": 0.3605
+      "maior_nota": 0.3605,
+      "so_esta_area": false
     },
     {
       "id": "E199",
@@ -2473,7 +2706,8 @@
       "cobertura": "coberto",
       "chegou": "nao",
       "grupo": "erro_de_busca",
-      "maior_nota": 0.1166
+      "maior_nota": 0.1166,
+      "so_esta_area": false
     },
     {
       "id": "E200",
@@ -2483,7 +2717,8 @@
       "cobertura": "coberto",
       "chegou": "parcial",
       "grupo": "funciona",
-      "maior_nota": 0.415
+      "maior_nota": 0.415,
+      "so_esta_area": true
     }
   ]
 }

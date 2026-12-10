@@ -182,12 +182,18 @@ def relatorio() -> int:
         for area, dados in reg["areas"].items():
             chegou = "lacuna" if dados["lacuna"] else relevancia.get(f"{reg['id']}-{area}", "nao")
             linhas.append({"id": p["id"], "tema": p["tema"], "tipo": p["tipo"], "area": area, "cobertura": cob,
-                           "chegou": chegou, "grupo": grupo(cob, chegou), "maior_nota": dados["maior_nota"]})
+                           "chegou": chegou, "grupo": grupo(cob, chegou), "maior_nota": dados["maior_nota"],
+                           "so_esta_area": len(reg["areas"]) == 1})
     resumo = {
         "perguntas": len(perguntas), "itens": len(linhas),
         "por_grupo": dict(Counter(linha["grupo"] for linha in linhas)),
         "por_area": {a: dict(Counter(linha["grupo"] for linha in linhas if linha["area"] == a))
                      for a in sorted({linha["area"] for linha in linhas})},
+        # A cobertura é decidida por pergunta: numa pergunta de duas áreas coberta só pelas fontes de uma, o
+        # item da outra conta como erro de busca (revisão do PR #223). Este recorte deixa só as de uma área.
+        "por_area_so_ela": {a: dict(Counter(linha["grupo"] for linha in linhas
+                                            if linha["area"] == a and linha.get("so_esta_area")))
+                            for a in sorted({linha["area"] for linha in linhas}) if a != "fora"},
         "temas_por_grupo": {g: Counter(linha["tema"] for linha in linhas if linha["grupo"] == g).most_common(15)
                             for g in sorted({linha["grupo"] for linha in linhas})},
     }
