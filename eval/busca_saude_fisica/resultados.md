@@ -77,6 +77,10 @@ Ela vai para a confirmação, uma vez, com o mantenedor, contra a `base` no limi
    - a reescrita, que já existe e traz o trecho hipotético do HyDE, tem 4,23 s;
    - as medianas de busca por condição (`relatorio_dev.json`) **não são comparáveis**: as condições rodaram em sequência, com cache aquecido em umas e não em outras (o `glossario`, por exemplo, deu 0,06 s).
 
+## Nota de 10/12/2026: glossário ligado no produto
+
+Depois do `dev`, o mantenedor ligou o glossário por padrão (`eval/relevancia/resultados.md`, seção 10), porque não pesa. A confirmação segue como registrada (`base` contra `ingles`, ambas sem o glossário). No `dev`, o glossário não mudou nenhum grupo, nem sozinho nem com a consulta em inglês, então a comparação vale para o produto com o glossário ligado.
+
 ## Limitações
 
 - O `dev` já tinha sido visto na #222.

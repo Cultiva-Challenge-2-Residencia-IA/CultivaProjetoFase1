@@ -1,7 +1,8 @@
 """Montagem da busca do Agente de Saúde Física num lugar só (issue #228).
 
 As fontes de Saúde Física estão quase todas em inglês, e a pergunta chega em português. Quatro peças
-mexem na busca; cada uma foi medida sozinha, e todas ficam desligadas por padrão:
+mexem na busca; cada uma foi medida sozinha. Só o glossário fica ligado por padrão (decisão do mantenedor
+em 10/12/2026); as outras ficam desligadas:
 
 - `hyde`: o trecho hipotético da reescrita, em inglês, e a pergunta completa, como consultas extras
   (#105; `CULTIVA_HYDE_NA_BUSCA_SAUDE_FISICA`);

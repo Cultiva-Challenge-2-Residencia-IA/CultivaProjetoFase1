@@ -16,10 +16,11 @@ def _llm(consultas):
     return llm
 
 
-def test_padrao_desliga_as_quatro_pecas():
+def test_padrao_liga_so_o_glossario():
     busca = BuscaSaudeFisica()
-    assert (busca.hyde, busca.ingles, busca.glossario, busca.glossario_no_filtro) == (False, False, False, False)
-    assert busca.expansao() is None
+    assert (busca.hyde, busca.ingles, busca.glossario, busca.glossario_no_filtro) == (False, False, True, False)
+    assert busca.expansao() is expandir_consulta_academia
+    assert busca.consulta_do_filtro("stiff") == "stiff"
     assert busca.consultas_extras("p", "p", "p", "hyde", _llm(["x"])) == []
 
 

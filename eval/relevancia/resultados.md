@@ -219,6 +219,8 @@ Critérios na seção 8 de [`criterios.md`](criterios.md), com a nota de 10/12. 
    - mas só melhora num conjunto, o antigo;
    - a decisão de ligá-lo é do mantenedor.
 
+**Decisão do mantenedor (10/12/2026):** o glossário liga por padrão (`CULTIVA_GLOSSARIO_ACADEMIA=true`), porque não pesa (cerca de 0,1 ms por pergunta, sem LLM) e pode ajudar nos nomes de aparelho. A variante do filtro (`CULTIVA_GLOSSARIO_NO_FILTRO`) continua desligada.
+
 ## Exemplo da issue
 
 "Gostaria de treinar perna, pode me ajudar" **continua sem resposta boa**. Sem HyDE, a diretriz do ACSM não está nos 20 candidatos da busca híbrida, e o reranker só reordena o que a busca trouxe. Com o HyDE ("A well-rounded leg workout should incorporate compound movements like squats..."), entra um Trecho da Discussão do ACSM, mas o jina dá a ele nota 0,05, e passam no filtro o aquecimento do NHS (0,168), o treino de equilíbrio do HHS (0,187) e o treino de marcha da OMS (0,155). O problema de fundo é a busca densa: o MiniLM não aproxima "perna" de "lower body resistance training". A troca para o e5-large da #15 deve ser medida com estes casos depois da mesclagem.
