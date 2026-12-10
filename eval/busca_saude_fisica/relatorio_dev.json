@@ -1,0 +1,228 @@
+{
+  "limiar_do_produto": 0.0878,
+  "base_limiar_do_produto": {
+    "grupos": {
+      "erro_de_busca": 52,
+      "funciona": 41,
+      "nao_sei_correto": 5,
+      "trecho_irrelevante": 7,
+      "cobertura_subestimada": 3
+    },
+    "chegou": {
+      "lacuna": 17,
+      "nao": 47,
+      "parcial": 35,
+      "sim": 9
+    },
+    "sem_julgamento": 0
+  },
+  "condicoes": {
+    "base": {
+      "limiar": 0.07,
+      "grupos": {
+        "erro_de_busca": 51,
+        "funciona": 42,
+        "nao_sei_correto": 4,
+        "trecho_irrelevante": 8,
+        "cobertura_subestimada": 3
+      },
+      "chegou": {
+        "lacuna": 10,
+        "nao": 53,
+        "parcial": 36,
+        "sim": 9
+      },
+      "sem_julgamento": 0,
+      "mediana_busca_s": 3.729,
+      "mudou_de_grupo": {
+        "ganhou": [
+          "E119"
+        ],
+        "perdeu": []
+      }
+    },
+    "glossario": {
+      "limiar": 0.07,
+      "grupos": {
+        "erro_de_busca": 51,
+        "funciona": 42,
+        "nao_sei_correto": 4,
+        "trecho_irrelevante": 8,
+        "cobertura_subestimada": 3
+      },
+      "chegou": {
+        "lacuna": 10,
+        "nao": 53,
+        "parcial": 36,
+        "sim": 9
+      },
+      "sem_julgamento": 0,
+      "mediana_busca_s": 0.059,
+      "mudou_de_grupo": {
+        "ganhou": [
+          "E119"
+        ],
+        "perdeu": []
+      }
+    },
+    "ingles": {
+      "limiar": 0.08,
+      "grupos": {
+        "erro_de_busca": 34,
+        "funciona": 59,
+        "nao_sei_correto": 4,
+        "trecho_irrelevante": 8,
+        "cobertura_subestimada": 3
+      },
+      "chegou": {
+        "lacuna": 8,
+        "nao": 38,
+        "parcial": 43,
+        "sim": 19
+      },
+      "sem_julgamento": 0,
+      "mediana_busca_s": 4.045,
+      "mudou_de_grupo": {
+        "ganhou": [
+          "E109",
+          "E111",
+          "E115",
+          "E123",
+          "E135",
+          "E137",
+          "E141",
+          "E163",
+          "E173",
+          "E180",
+          "E181",
+          "E182",
+          "E186",
+          "E189",
+          "E192",
+          "E194",
+          "E197",
+          "E198",
+          "E199"
+        ],
+        "perdeu": [
+          "E044"
+        ]
+      }
+    },
+    "hyde": {
+      "limiar": 0.07,
+      "grupos": {
+        "erro_de_busca": 44,
+        "funciona": 49,
+        "nao_sei_correto": 4,
+        "trecho_irrelevante": 7,
+        "cobertura_subestimada": 4
+      },
+      "chegou": {
+        "lacuna": 10,
+        "nao": 45,
+        "parcial": 40,
+        "sim": 13
+      },
+      "sem_julgamento": 0,
+      "mediana_busca_s": 10.388,
+      "mudou_de_grupo": {
+        "ganhou": [
+          "E117",
+          "E119",
+          "E126",
+          "E173",
+          "E175",
+          "E184",
+          "E193",
+          "E197",
+          "E199"
+        ],
+        "perdeu": [
+          "E020"
+        ]
+      }
+    },
+    "glossario+ingles": {
+      "limiar": 0.08,
+      "grupos": {
+        "erro_de_busca": 34,
+        "funciona": 59,
+        "nao_sei_correto": 4,
+        "trecho_irrelevante": 8,
+        "cobertura_subestimada": 3
+      },
+      "chegou": {
+        "lacuna": 8,
+        "nao": 38,
+        "parcial": 43,
+        "sim": 19
+      },
+      "sem_julgamento": 0,
+      "mediana_busca_s": 6.953,
+      "mudou_de_grupo": {
+        "ganhou": [
+          "E109",
+          "E111",
+          "E115",
+          "E123",
+          "E135",
+          "E137",
+          "E141",
+          "E163",
+          "E173",
+          "E180",
+          "E181",
+          "E182",
+          "E186",
+          "E189",
+          "E192",
+          "E194",
+          "E197",
+          "E198",
+          "E199"
+        ],
+        "perdeu": [
+          "E044"
+        ]
+      }
+    },
+    "glossario+hyde": {
+      "limiar": 0.07,
+      "grupos": {
+        "erro_de_busca": 43,
+        "funciona": 50,
+        "nao_sei_correto": 4,
+        "trecho_irrelevante": 7,
+        "cobertura_subestimada": 4
+      },
+      "chegou": {
+        "lacuna": 9,
+        "nao": 45,
+        "parcial": 41,
+        "sim": 13
+      },
+      "sem_julgamento": 0,
+      "mediana_busca_s": 10.37,
+      "mudou_de_grupo": {
+        "ganhou": [
+          "E117",
+          "E119",
+          "E126",
+          "E173",
+          "E175",
+          "E184",
+          "E193",
+          "E197",
+          "E198",
+          "E199"
+        ],
+        "perdeu": [
+          "E020"
+        ]
+      }
+    }
+  },
+  "mediana_reescrita_s": 4.23,
+  "mediana_ingles_s": 2.65
+}
