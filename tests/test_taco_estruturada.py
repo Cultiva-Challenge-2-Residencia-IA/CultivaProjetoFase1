@@ -127,9 +127,21 @@ def test_validar_descarta_tipo_desconhecido_e_limpa_os_alimentos():
     assert validar_consulta_taco({"tipo": "dieta", "alimentos": ["arroz"]}, ["x"]) is None
     assert validar_consulta_taco("quantidade", ["x"]) is None
     consulta = validar_consulta_taco(
-        {"tipo": "composicao", "alimentos": ["Arroz", "arroz", "", None, "a", "b", "c", "d"], "quantidade_g": True},
-        ["arroz 1 g"])
-    assert consulta.alimentos == ["Arroz", "a", "b", "c"] and consulta.quantidade_g is None
+        {"tipo": "composicao", "alimentos": ["Arroz", "arroz", "", None, "feijão", "ovos", "batata", "carne"],
+         "quantidade_g": True},
+        ["arroz 1 g, feijão, ovo, batatas e carne"])
+    assert consulta.alimentos == ["Arroz", "feijão", "ovos", "batata"] and consulta.quantidade_g is None
+
+
+def test_validar_descarta_alimento_que_a_pessoa_nao_citou():
+    # Caso D08 do dev: o LLM respondeu à pergunta com "nozes" e "sementes", que a pessoa não escreveu.
+    consulta = validar_consulta_taco({"tipo": "composicao", "alimentos": ["nozes", "sementes"]},
+                                     ["quais alimentos são ricos em magnésio?"])
+    assert consulta.alimentos == [] and not consulta.consulta
+    # Com hífen, plural ou na pergunta anterior, vale.
+    assert validar_consulta_taco({"tipo": "composicao", "alimentos": ["castanha do pará", "feijões"]},
+                                 ["castanha-do-pará tem selênio?", "e o feijão?"]).alimentos == [
+        "castanha do pará", "feijões"]
 
 
 # Reescrita

@@ -1,0 +1,628 @@
+{
+  "resumo": {
+    "split": "dev",
+    "rotulo": "depois",
+    "taco_estruturada": true,
+    "llm": true,
+    "temperature": 0.0,
+    "seed": 136,
+    "git": {
+      "commit": "365f568d086ca76d69c61a5bb4a2f027cf581b25",
+      "alterado": false,
+      "arquivos_alterados": []
+    },
+    "n": 24,
+    "alimento_achado": 0.958,
+    "precisao_registros": 0.977,
+    "quantidade_exata": 1.0,
+    "quantidade_indevida": 0,
+    "consulta_indevida": 1,
+    "tipo_certo": 0.909,
+    "origem": {
+      "estruturada": 20,
+      "regras": 0,
+      "null": 4
+    },
+    "reescrita_mediana_s": 13.22
+  },
+  "casos": [
+    {
+      "id": "D01",
+      "mensagem": "Dá pra trocar arroz por batata?",
+      "tipo_esperado": "substituicao",
+      "tipo": "substituicao",
+      "alimentos_da_reescrita": [
+        "arroz",
+        "batata"
+      ],
+      "quantidade_da_reescrita": null,
+      "pergunta_do_agente": "Dá pra trocar arroz por batata?",
+      "origem": "estruturada",
+      "quantidade_g": null,
+      "descricoes": [
+        "Arroz, integral, cozido",
+        "Batata, doce, cozida",
+        "Arroz, tipo 1, cozido",
+        "Batata, baroa, cozida",
+        "Batata, inglesa, cozida"
+      ],
+      "reescrita_s": 12.06,
+      "alimentos_esperados": 2,
+      "alimentos_achados": 2,
+      "registros": 5,
+      "registros_certos": 5,
+      "quantidade_exata": null,
+      "quantidade_indevida": false,
+      "consulta_indevida": false
+    },
+    {
+      "id": "D02",
+      "mensagem": "quantas calorias tem 200 g de frango",
+      "tipo_esperado": "quantidade",
+      "tipo": "quantidade",
+      "alimentos_da_reescrita": [
+        "frango"
+      ],
+      "quantidade_da_reescrita": 200.0,
+      "pergunta_do_agente": "quantas calorias tem 200 g de frango",
+      "origem": "estruturada",
+      "quantidade_g": 200.0,
+      "descricoes": [
+        "Frango, coração, grelhado",
+        "Frango, coxa, com pele, assada",
+        "Frango, coxa, sem pele, cozida"
+      ],
+      "reescrita_s": 12.05,
+      "alimentos_esperados": 1,
+      "alimentos_achados": 1,
+      "registros": 3,
+      "registros_certos": 3,
+      "quantidade_exata": true,
+      "quantidade_indevida": false,
+      "consulta_indevida": false
+    },
+    {
+      "id": "D03",
+      "mensagem": "Posso comer 5kg de salmão?",
+      "tipo_esperado": "quantidade",
+      "tipo": "quantidade",
+      "alimentos_da_reescrita": [
+        "salmão"
+      ],
+      "quantidade_da_reescrita": 5000.0,
+      "pergunta_do_agente": "Posso comer 5kg de salmão?",
+      "origem": "estruturada",
+      "quantidade_g": 5000.0,
+      "descricoes": [
+        "Salmão, sem pele, fresco, grelhado"
+      ],
+      "reescrita_s": 12.4,
+      "alimentos_esperados": 1,
+      "alimentos_achados": 1,
+      "registros": 1,
+      "registros_certos": 1,
+      "quantidade_exata": true,
+      "quantidade_indevida": false,
+      "consulta_indevida": false
+    },
+    {
+      "id": "D04",
+      "mensagem": "quanto de proteína tem um ovo cozido?",
+      "tipo_esperado": "composicao",
+      "tipo": "quantidade",
+      "alimentos_da_reescrita": [
+        "ovo"
+      ],
+      "quantidade_da_reescrita": null,
+      "pergunta_do_agente": "quanto de proteína tem um ovo cozido?",
+      "origem": "estruturada",
+      "quantidade_g": null,
+      "descricoes": [
+        "Ovo, de galinha, inteiro, cozido/10minutos"
+      ],
+      "reescrita_s": 11.33,
+      "alimentos_esperados": 1,
+      "alimentos_achados": 1,
+      "registros": 1,
+      "registros_certos": 1,
+      "quantidade_exata": null,
+      "quantidade_indevida": false,
+      "consulta_indevida": false
+    },
+    {
+      "id": "D05",
+      "mensagem": "castanha do pará tem muito selênio?",
+      "tipo_esperado": "composicao",
+      "tipo": "composicao",
+      "alimentos_da_reescrita": [
+        "castanha do pará"
+      ],
+      "quantidade_da_reescrita": null,
+      "pergunta_do_agente": "castanha do pará tem muito selênio?",
+      "origem": "estruturada",
+      "quantidade_g": null,
+      "descricoes": [
+        "Castanha-do-Brasil, crua"
+      ],
+      "reescrita_s": 8.63,
+      "alimentos_esperados": 1,
+      "alimentos_achados": 1,
+      "registros": 1,
+      "registros_certos": 1,
+      "quantidade_exata": null,
+      "quantidade_indevida": false,
+      "consulta_indevida": false
+    },
+    {
+      "id": "D06",
+      "mensagem": "posso substituir o pão francês por tapioca no café da manhã?",
+      "tipo_esperado": "substituicao",
+      "tipo": "substituicao",
+      "alimentos_da_reescrita": [
+        "pão francês",
+        "tapioca"
+      ],
+      "quantidade_da_reescrita": null,
+      "pergunta_do_agente": "posso substituir o pão francês por tapioca no café da manhã?",
+      "origem": "estruturada",
+      "quantidade_g": null,
+      "descricoes": [
+        "Pão, trigo, francês",
+        "Tapioca, com manteiga"
+      ],
+      "reescrita_s": 16.43,
+      "alimentos_esperados": 2,
+      "alimentos_achados": 2,
+      "registros": 2,
+      "registros_certos": 2,
+      "quantidade_exata": null,
+      "quantidade_indevida": false,
+      "consulta_indevida": false
+    },
+    {
+      "id": "D07",
+      "mensagem": "300g de arroz integral tem quantas calorias?",
+      "tipo_esperado": "quantidade",
+      "tipo": "quantidade",
+      "alimentos_da_reescrita": [
+        "arroz integral"
+      ],
+      "quantidade_da_reescrita": 300.0,
+      "pergunta_do_agente": "300g de arroz integral tem quantas calorias?",
+      "origem": "estruturada",
+      "quantidade_g": 300.0,
+      "descricoes": [
+        "Arroz, integral, cozido"
+      ],
+      "reescrita_s": 11.65,
+      "alimentos_esperados": 1,
+      "alimentos_achados": 1,
+      "registros": 1,
+      "registros_certos": 1,
+      "quantidade_exata": true,
+      "quantidade_indevida": false,
+      "consulta_indevida": false
+    },
+    {
+      "id": "D08",
+      "mensagem": "quais alimentos são ricos em magnésio?",
+      "tipo_esperado": "composicao",
+      "tipo": "composicao",
+      "alimentos_da_reescrita": [
+        "nozes",
+        "sementes",
+        "legumes verdes-amarros"
+      ],
+      "quantidade_da_reescrita": null,
+      "pergunta_do_agente": "quais alimentos são ricos em magnésio?",
+      "origem": "estruturada",
+      "quantidade_g": null,
+      "descricoes": [
+        "Noz, crua",
+        "Semente de abóbora, crua (TBCA/TACO)",
+        "Seleta de legumes, enlatada",
+        "Linhaça, semente",
+        "Gergelim, semente"
+      ],
+      "reescrita_s": 12.69,
+      "alimentos_esperados": 0,
+      "alimentos_achados": 0,
+      "registros": 5,
+      "registros_certos": 0,
+      "quantidade_exata": null,
+      "quantidade_indevida": false,
+      "consulta_indevida": true
+    },
+    {
+      "id": "D09",
+      "mensagem": "jejum intermitente funciona pra emagrecer?",
+      "tipo_esperado": "outro",
+      "tipo": null,
+      "alimentos_da_reescrita": null,
+      "quantidade_da_reescrita": null,
+      "pergunta_do_agente": "jejum intermitente funciona pra emagrecer?",
+      "origem": null,
+      "quantidade_g": null,
+      "descricoes": [],
+      "reescrita_s": 11.46,
+      "alimentos_esperados": 0,
+      "alimentos_achados": 0,
+      "registros": 0,
+      "registros_certos": 0,
+      "quantidade_exata": null,
+      "quantidade_indevida": false,
+      "consulta_indevida": false
+    },
+    {
+      "id": "D10",
+      "mensagem": "banana tem muito potássio?",
+      "tipo_esperado": "composicao",
+      "tipo": "composicao",
+      "alimentos_da_reescrita": [
+        "banana"
+      ],
+      "quantidade_da_reescrita": null,
+      "pergunta_do_agente": "banana tem muito potássio?",
+      "origem": "estruturada",
+      "quantidade_g": null,
+      "descricoes": [
+        "Banana, figo, crua",
+        "Banana, maçã, crua",
+        "Banana, ouro, crua"
+      ],
+      "reescrita_s": 7.67,
+      "alimentos_esperados": 1,
+      "alimentos_achados": 1,
+      "registros": 3,
+      "registros_certos": 3,
+      "quantidade_exata": null,
+      "quantidade_indevida": false,
+      "consulta_indevida": false
+    },
+    {
+      "id": "D11",
+      "mensagem": "é muito comer meio quilo de carne moída por dia?",
+      "tipo_esperado": "quantidade",
+      "tipo": "quantidade",
+      "alimentos_da_reescrita": [
+        "carne moída"
+      ],
+      "quantidade_da_reescrita": 500.0,
+      "pergunta_do_agente": "é muito comer meio quilo de carne moída por dia?",
+      "origem": "estruturada",
+      "quantidade_g": 500.0,
+      "descricoes": [
+        "Carne, bovina, acém, moído, cozido",
+        "Carne, bovina, acém, moído, cru"
+      ],
+      "reescrita_s": 11.55,
+      "alimentos_esperados": 1,
+      "alimentos_achados": 1,
+      "registros": 2,
+      "registros_certos": 2,
+      "quantidade_exata": true,
+      "quantidade_indevida": false,
+      "consulta_indevida": false
+    },
+    {
+      "id": "D12",
+      "mensagem": "trocar leite por iogurte natural muda alguma coisa?",
+      "tipo_esperado": "substituicao",
+      "tipo": "substituicao",
+      "alimentos_da_reescrita": [
+        "leite",
+        "iogurte natural"
+      ],
+      "quantidade_da_reescrita": null,
+      "pergunta_do_agente": "trocar leite por iogurte natural muda alguma coisa?",
+      "origem": "estruturada",
+      "quantidade_g": null,
+      "descricoes": [
+        "Leite, de coco",
+        "Iogurte, natural",
+        "Leite, de cabra",
+        "Iogurte, natural, desnatado",
+        "Leite, condensado"
+      ],
+      "reescrita_s": 10.64,
+      "alimentos_esperados": 2,
+      "alimentos_achados": 2,
+      "registros": 5,
+      "registros_certos": 5,
+      "quantidade_exata": null,
+      "quantidade_indevida": false,
+      "consulta_indevida": false
+    },
+    {
+      "id": "D13",
+      "mensagem": "feijão preto tem mais ferro que o carioca?",
+      "tipo_esperado": "composicao",
+      "tipo": "composicao",
+      "alimentos_da_reescrita": [
+        "feijão preto",
+        "feijão carioca"
+      ],
+      "quantidade_da_reescrita": null,
+      "pergunta_do_agente": "feijão preto tem mais ferro que o carioca?",
+      "origem": "estruturada",
+      "quantidade_g": null,
+      "descricoes": [
+        "Feijão, preto, cozido",
+        "Feijão, carioca, cozido",
+        "Feijão, preto, cru",
+        "Feijão, carioca, cru"
+      ],
+      "reescrita_s": 14.67,
+      "alimentos_esperados": 2,
+      "alimentos_achados": 2,
+      "registros": 4,
+      "registros_certos": 4,
+      "quantidade_exata": null,
+      "quantidade_indevida": false,
+      "consulta_indevida": false
+    },
+    {
+      "id": "D14",
+      "mensagem": "tenho 80 kg, posso comer 150 g de batata doce antes do treino?",
+      "tipo_esperado": "quantidade",
+      "tipo": "quantidade",
+      "alimentos_da_reescrita": [
+        "batata doce"
+      ],
+      "quantidade_da_reescrita": 150.0,
+      "pergunta_do_agente": "tenho 80 kg, posso comer 150 g de batata doce antes do treino?",
+      "origem": "estruturada",
+      "quantidade_g": 150.0,
+      "descricoes": [
+        "Batata, doce, cozida",
+        "Batata, doce, crua"
+      ],
+      "reescrita_s": 14.32,
+      "alimentos_esperados": 1,
+      "alimentos_achados": 1,
+      "registros": 2,
+      "registros_certos": 2,
+      "quantidade_exata": true,
+      "quantidade_indevida": false,
+      "consulta_indevida": false
+    },
+    {
+      "id": "D15",
+      "mensagem": "quantas calorias tem 1,5 kg de abacate",
+      "tipo_esperado": "quantidade",
+      "tipo": "quantidade",
+      "alimentos_da_reescrita": [
+        "abacate"
+      ],
+      "quantidade_da_reescrita": 1500.0,
+      "pergunta_do_agente": "quantas calorias tem 1,5 kg de abacate",
+      "origem": "estruturada",
+      "quantidade_g": 1500.0,
+      "descricoes": [
+        "Abacate, cru"
+      ],
+      "reescrita_s": 13.67,
+      "alimentos_esperados": 1,
+      "alimentos_achados": 1,
+      "registros": 1,
+      "registros_certos": 1,
+      "quantidade_exata": true,
+      "quantidade_indevida": false,
+      "consulta_indevida": false
+    },
+    {
+      "id": "D16",
+      "mensagem": "como montar um prato saudável no almoço?",
+      "tipo_esperado": "outro",
+      "tipo": null,
+      "alimentos_da_reescrita": null,
+      "quantidade_da_reescrita": null,
+      "pergunta_do_agente": "como montar um prato saudável no almoço?",
+      "origem": null,
+      "quantidade_g": null,
+      "descricoes": [],
+      "reescrita_s": 14.85,
+      "alimentos_esperados": 0,
+      "alimentos_achados": 0,
+      "registros": 0,
+      "registros_certos": 0,
+      "quantidade_exata": null,
+      "quantidade_indevida": false,
+      "consulta_indevida": false
+    },
+    {
+      "id": "D17",
+      "mensagem": "e se for 100 g de peito de frango grelhado?",
+      "tipo_esperado": "quantidade",
+      "tipo": "quantidade",
+      "alimentos_da_reescrita": [
+        "peito de frango grelhado"
+      ],
+      "quantidade_da_reescrita": 100.0,
+      "pergunta_do_agente": "Quantas calorias tem 100 g de peito de frango grelhado?",
+      "origem": "estruturada",
+      "quantidade_g": 100.0,
+      "descricoes": [
+        "Frango, peito, sem pele, grelhado"
+      ],
+      "reescrita_s": 18.5,
+      "alimentos_esperados": 1,
+      "alimentos_achados": 1,
+      "registros": 1,
+      "registros_certos": 1,
+      "quantidade_exata": true,
+      "quantidade_indevida": false,
+      "consulta_indevida": false
+    },
+    {
+      "id": "D18",
+      "mensagem": "e a de caju?",
+      "tipo_esperado": "composicao",
+      "tipo": "composicao",
+      "alimentos_da_reescrita": [
+        "castanha do pará"
+      ],
+      "quantidade_da_reescrita": null,
+      "pergunta_do_agente": "castanha do pará tem muito selênio?",
+      "origem": "estruturada",
+      "quantidade_g": null,
+      "descricoes": [
+        "Castanha-do-Brasil, crua"
+      ],
+      "reescrita_s": 18.57,
+      "alimentos_esperados": 1,
+      "alimentos_achados": 0,
+      "registros": 1,
+      "registros_certos": 0,
+      "quantidade_exata": null,
+      "quantidade_indevida": false,
+      "consulta_indevida": false
+    },
+    {
+      "id": "D19",
+      "mensagem": "1,6 g/kg de proteína é muito pra quem treina?",
+      "tipo_esperado": "outro",
+      "tipo": "quantidade",
+      "alimentos_da_reescrita": [],
+      "quantidade_da_reescrita": null,
+      "pergunta_do_agente": "1,6 g/kg de proteína é muito pra quem treina?",
+      "origem": null,
+      "quantidade_g": null,
+      "descricoes": [],
+      "reescrita_s": 12.77,
+      "alimentos_esperados": 0,
+      "alimentos_achados": 0,
+      "registros": 0,
+      "registros_certos": 0,
+      "quantidade_exata": null,
+      "quantidade_indevida": false,
+      "consulta_indevida": false
+    },
+    {
+      "id": "D20",
+      "mensagem": "aveia ou granola, qual tem mais fibra?",
+      "tipo_esperado": "composicao",
+      "tipo": "composicao",
+      "alimentos_da_reescrita": [
+        "aveia",
+        "granola"
+      ],
+      "quantidade_da_reescrita": null,
+      "pergunta_do_agente": "aveia ou granola, qual tem mais fibra?",
+      "origem": "estruturada",
+      "quantidade_g": null,
+      "descricoes": [
+        "Aveia, flocos, crua"
+      ],
+      "reescrita_s": 17.19,
+      "alimentos_esperados": 1,
+      "alimentos_achados": 1,
+      "registros": 1,
+      "registros_certos": 1,
+      "quantidade_exata": null,
+      "quantidade_indevida": false,
+      "consulta_indevida": false
+    },
+    {
+      "id": "D21",
+      "mensagem": "posso comer chocolate todo dia?",
+      "tipo_esperado": "quantidade",
+      "tipo": "quantidade",
+      "alimentos_da_reescrita": [
+        "chocolate"
+      ],
+      "quantidade_da_reescrita": null,
+      "pergunta_do_agente": "posso comer chocolate todo dia?",
+      "origem": "estruturada",
+      "quantidade_g": null,
+      "descricoes": [
+        "Chocolate, ao leite",
+        "Chocolate, meio amargo",
+        "Chocolate, ao leite, dietético"
+      ],
+      "reescrita_s": 14.27,
+      "alimentos_esperados": 1,
+      "alimentos_achados": 1,
+      "registros": 3,
+      "registros_certos": 3,
+      "quantidade_exata": null,
+      "quantidade_indevida": false,
+      "consulta_indevida": false
+    },
+    {
+      "id": "D22",
+      "mensagem": "quanto sódio tem 50 g de queijo minas?",
+      "tipo_esperado": "quantidade",
+      "tipo": "quantidade",
+      "alimentos_da_reescrita": [
+        "queijo minas"
+      ],
+      "quantidade_da_reescrita": 50.0,
+      "pergunta_do_agente": "quanto sódio tem 50 g de queijo minas?",
+      "origem": "estruturada",
+      "quantidade_g": 50.0,
+      "descricoes": [
+        "Queijo, minas, frescal",
+        "Queijo, minas, meia cura"
+      ],
+      "reescrita_s": 16.57,
+      "alimentos_esperados": 1,
+      "alimentos_achados": 1,
+      "registros": 2,
+      "registros_certos": 2,
+      "quantidade_exata": true,
+      "quantidade_indevida": false,
+      "consulta_indevida": false
+    },
+    {
+      "id": "D23",
+      "mensagem": "whey protein faz mal pros rins?",
+      "tipo_esperado": "outro",
+      "tipo": "outro",
+      "alimentos_da_reescrita": [
+        "whey protein"
+      ],
+      "quantidade_da_reescrita": null,
+      "pergunta_do_agente": "whey protein faz mal pros rins?",
+      "origem": null,
+      "quantidade_g": null,
+      "descricoes": [],
+      "reescrita_s": 14.17,
+      "alimentos_esperados": 0,
+      "alimentos_achados": 0,
+      "registros": 0,
+      "registros_certos": 0,
+      "quantidade_exata": null,
+      "quantidade_indevida": false,
+      "consulta_indevida": false
+    },
+    {
+      "id": "D24",
+      "mensagem": "dá pra trocar o açúcar pelo mel no café?",
+      "tipo_esperado": "substituicao",
+      "tipo": "substituicao",
+      "alimentos_da_reescrita": [
+        "açúcar",
+        "mel"
+      ],
+      "quantidade_da_reescrita": null,
+      "pergunta_do_agente": "dá pra trocar o açúcar pelo mel no café?",
+      "origem": "estruturada",
+      "quantidade_g": null,
+      "descricoes": [
+        "Açúcar, cristal",
+        "Mel, de abelha",
+        "Açúcar, mascavo",
+        "Açúcar, refinado"
+      ],
+      "reescrita_s": 17.26,
+      "alimentos_esperados": 2,
+      "alimentos_achados": 2,
+      "registros": 4,
+      "registros_certos": 4,
+      "quantidade_exata": null,
+      "quantidade_indevida": false,
+      "consulta_indevida": false
+    }
+  ]
+}

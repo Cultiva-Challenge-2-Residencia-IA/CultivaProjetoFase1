@@ -36,6 +36,36 @@ def _normalizar(texto: str) -> str:
     return "".join(c for c in nfkd if not unicodedata.combining(c))
 
 
+def singular(palavra: str) -> str:
+    """Plural simples do português: "batatas" -> "batata", "feijoes" -> "feijao", "paes" -> "pao"."""
+    if len(palavra) <= 3:
+        return palavra
+    for fim, troca in (("oes", "ao"), ("aes", "ao"), ("ns", "m"), ("is", "l")):
+        if palavra.endswith(fim):
+            return palavra[: -len(fim)] + troca
+    return palavra[:-1] if palavra.endswith("s") else palavra
+
+
+def radical(palavra: str) -> str:
+    """Singular e sem a vogal do gênero: "moída" e "moído" -> "moid", "batatas" -> "batat"."""
+    palavra = singular(palavra)
+    return palavra[:-1] if len(palavra) > 3 and palavra[-1] in "aoe" else palavra
+
+
+_PALAVRAS_VAZIAS = {"de", "da", "do", "das", "dos", "e", "a", "o", "as", "os", "um", "uma", "com", "em", "no", "na"}
+
+
+def _radicais(texto: str) -> set:
+    return {radical(p) for p in re.findall(r"[a-z0-9]+", _normalizar(texto)) if p not in _PALAVRAS_VAZIAS}
+
+
+def citado_pela_pessoa(alimento: str, textos_da_pessoa: Sequence[str]) -> bool:
+    """O alimento tem alguma palavra no que a pessoa escreveu: o LLM não acrescenta alimento por conta
+    própria ("quais alimentos são ricos em magnésio?" não vira "nozes" e "sementes")."""
+    escritos = set().union(*(_radicais(t) for t in textos_da_pessoa)) if textos_da_pessoa else set()
+    return bool(_radicais(alimento) & escritos)
+
+
 def quantidade_em_gramas(texto: str) -> List[float]:
     """Quantidades em gramas escritas no texto, na ordem em que aparecem ("5kg" -> 5000.0)."""
     norm = _normalizar(texto or "")
@@ -65,8 +95,8 @@ class ConsultaTaco:
 def validar_consulta_taco(bruto: Any, textos_da_pessoa: Sequence[str]) -> Optional[ConsultaTaco]:
     """Valida o campo `taco` da reescrita; None quando não há tipo conhecido.
 
-    - alimentos: textos curtos, sem repetição, no máximo `MAX_ALIMENTOS` (a existência na TACO é
-      conferida na consulta);
+    - alimentos: textos curtos, sem repetição, com alguma palavra escrita pela pessoa, no máximo
+      `MAX_ALIMENTOS` (a existência na TACO é conferida na consulta);
     - quantidade: número positivo que a pessoa escreveu em algum dos `textos_da_pessoa`.
     """
     if not isinstance(bruto, dict) or bruto.get("tipo") not in TIPOS_CONSULTA_TACO:
@@ -74,7 +104,8 @@ def validar_consulta_taco(bruto: Any, textos_da_pessoa: Sequence[str]) -> Option
     alimentos: List[str] = []
     for item in bruto.get("alimentos") if isinstance(bruto.get("alimentos"), list) else []:
         nome = str(item or "").strip()
-        if nome and len(nome) <= 60 and nome.lower() not in (a.lower() for a in alimentos):
+        if (nome and len(nome) <= 60 and nome.lower() not in (a.lower() for a in alimentos)
+                and citado_pela_pessoa(nome, textos_da_pessoa)):
             alimentos.append(nome)
     quantidade: Optional[float] = None
     valor = bruto.get("quantidade_g")

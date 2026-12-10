@@ -6,7 +6,7 @@ from typing import Any, Dict, List, Optional, Tuple
 from src.config import TACO_RAW_PATH
 from src.models.schemas import TacoFoodNutrientRecord
 from src.retrieval.hybrid_retriever import normalize_text
-from src.retrieval.taco_consulta import ConsultaTaco, quantidade_pelas_regras
+from src.retrieval.taco_consulta import ConsultaTaco, quantidade_pelas_regras, radical
 
 # Mapeamento de termos em português para os campos exatos da Tabela TACO (por 100g de parte comestível)
 NUTRIENT_ALIASES: Dict[str, Tuple[str, str]] = {
@@ -120,24 +120,8 @@ REGISTROS_POR_ALIMENTO = 3
 MAX_REGISTROS = 6
 
 
-def _singular(palavra: str) -> str:
-    """Plural simples do português: "batatas" -> "batata", "feijoes" -> "feijao", "paes" -> "pao"."""
-    if len(palavra) <= 3:
-        return palavra
-    for fim, troca in (("oes", "ao"), ("aes", "ao"), ("ns", "m"), ("is", "l")):
-        if palavra.endswith(fim):
-            return palavra[: -len(fim)] + troca
-    return palavra[:-1] if palavra.endswith("s") else palavra
-
-
-def _radical(palavra: str) -> str:
-    """Singular e sem a vogal do gênero: "moída" e "moído" -> "moid", "batatas" -> "batat"."""
-    palavra = _singular(palavra)
-    return palavra[:-1] if len(palavra) > 3 and palavra[-1] in "aoe" else palavra
-
-
 def _palavras(texto: str) -> List[str]:
-    return [_radical(p) for p in re.findall(r"[a-z0-9]+(?:-[a-z0-9]+)*", normalize_text(texto))]
+    return [radical(p) for p in re.findall(r"[a-z0-9]+(?:-[a-z0-9]+)*", normalize_text(texto))]
 
 
 def _parse_float(val: Any) -> Optional[float]:
