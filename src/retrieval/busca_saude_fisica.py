@@ -27,7 +27,7 @@ O serviço de chat, o consultor e as avaliações (`src/evaluation/consulta_ingl
 """
 
 from dataclasses import dataclass
-from typing import Any, Callable, Dict, List, Optional
+from typing import Any, Callable, Dict, List, Optional, Sequence
 
 from src.config import (CONSULTA_INGLES_SAUDE_FISICA, GLOSSARIO_ACADEMIA, GLOSSARIO_NO_FILTRO,
                         HYDE_NA_BUSCA_SAUDE_FISICA)
@@ -72,14 +72,25 @@ class BuscaSaudeFisica:
     def consultas_extras(self, pergunta: str, subpergunta: str, pergunta_completa: str,
                          trecho_hipotetico: Optional[str], llm: Optional[LLMJson],
                          ja_incluidas: List[str] = (),
-                         consulta_ingles_pronta: Optional[List[str]] = None) -> List[str]:
-        """As consultas extras desta configuração, na ordem do passo 1 (HyDE e depois inglês), sem repetir
-        as `ja_incluidas`. O serviço de chat intercala aqui as extras de outras origens (condição de saúde,
-        Subpergunta), na mesma ordem de antes. A avaliação passa a consulta em inglês já gerada
-        (`consulta_ingles_pronta`), para todas as condições usarem a mesma."""
+                         consulta_ingles_pronta: Optional[List[str]] = None,
+                         de_outras_origens: Sequence[str] = (),
+                         primeira: Optional[str] = None) -> List[str]:
+        """As consultas extras, na ordem do passo 1, sem repetir as `ja_incluidas`. É o único lugar da
+        ordem, usado pelo serviço de chat e pelas avaliações:
+
+        1. `primeira` (a Subpergunta da #138), quando ainda não está entre as outras;
+        2. HyDE;
+        3. `de_outras_origens` (a condição de saúde dos Fatos do Usuário);
+        4. a consulta em inglês, sem repetir.
+
+        A avaliação passa a consulta em inglês já gerada (`consulta_ingles_pronta`), para todas as
+        condições usarem a mesma."""
         extras = list(ja_incluidas)
         if self.hyde:
             extras += consultas_hyde(trecho_hipotetico, subpergunta, pergunta_completa)
+        extras += list(de_outras_origens)
+        if primeira and primeira not in extras[len(ja_incluidas):]:
+            extras.insert(len(ja_incluidas), primeira)
         if self.ingles:
             ingles = consulta_ingles_pronta if consulta_ingles_pronta is not None else consulta_em_ingles(pergunta, llm)
             extras += [c for c in ingles[:1] if c not in extras]

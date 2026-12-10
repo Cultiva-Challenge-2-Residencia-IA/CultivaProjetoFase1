@@ -39,6 +39,18 @@ def test_ordem_das_extras_hyde_depois_ingles_sem_repetir():
     assert BuscaSaudeFisica(ingles=True).consultas_extras("p", "p", "p", None, _llm(["leg press"])) == ["leg press"]
 
 
+def test_ordem_completa_subpergunta_hyde_condicao_e_ingles():
+    """A ordem que o serviço de chat usa está só no módulo (revisão do #231)."""
+    busca = BuscaSaudeFisica(hyde=True, ingles=True)
+    extras = busca.consultas_extras("dói o joelho", "dor no joelho", "dor no joelho ao correr", "Knee pain.",
+                                    _llm(["knee pain running"]), de_outras_origens=["dor no joelho artrose"],
+                                    primeira="dor no joelho")
+    assert extras == ["dor no joelho", "Knee pain.", "dor no joelho ao correr", "dor no joelho artrose",
+                      "knee pain running"]
+    # A Subpergunta que já está entre as outras extras não entra de novo.
+    assert busca.consultas_extras("p", "s", "s", None, _llm([]), de_outras_origens=["s"], primeira="s") == ["s"]
+
+
 def test_extras_nao_repetem_as_ja_incluidas():
     busca = BuscaSaudeFisica(ingles=True)
     assert busca.consultas_extras("p", "p", "p", None, _llm(["leg press"]), ja_incluidas=["leg press"]) == []

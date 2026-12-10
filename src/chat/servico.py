@@ -68,7 +68,7 @@ from src.orquestrador.roteamento import AREA_ESTUDOS, AREA_NUTRICAO, AREA_SAUDE_
 from src.orquestrador.sincronizador import MARCADOR_T, NOMES_DAS_AREAS, RespostaDeArea, sincronizar
 from src.rag.abstencao import MENSAGEM_NAO_SEI
 from src.rag.relevancia import INDICACAO_DO_PROFISSIONAL, PROFISSIONAL_POR_AREA
-from src.retrieval.busca_saude_fisica import BuscaSaudeFisica, consulta_em_ingles, consultas_hyde
+from src.retrieval.busca_saude_fisica import BuscaSaudeFisica
 from src.rag.verificador.citacoes import FRASE_SEM_BASE, MARCADOR, dividir_frases
 from src.retrieval.hybrid_retriever import normalize_text
 from src.retrieval.taco_tool import CABECALHO_DADOS_TACO
@@ -942,13 +942,7 @@ class ServicoDeChat:
             subperguntas = proprias
 
         def responder_area(sub: Subpergunta):
-            extras: List[str] = []
-            # Busca de Saúde Física montada em src/retrieval/busca_saude_fisica.py (issue #228), na ordem de lá.
-            if self.hyde_na_busca or (self.busca_saude_fisica.hyde and sub.area == AREA_SAUDE_FISICA):
-                extras = consultas_hyde(sub.trecho_hipotetico, sub.texto, reescrita.pergunta_completa)
             fatos = escolhidos(sub.fatos_ids, candidatos)
-            # Condição de saúde só orienta a busca para a evidência da população certa.
-            extras += [f"{sub.texto} {f.texto}" for f in fatos if f.condicao_de_saude]
             if fatos:
                 self.fatos.registrar_entregas(usuario_id, conversa_id, sub.area, fatos, self.relogio())
             # Pergunta de uma área só, sem Histórico desta Conversa: vai como o usuário escreveu, a mesma
@@ -956,12 +950,21 @@ class ServicoDeChat:
             pergunta = mensagem if not varias_areas and not historico_proprio else sub.texto
             # Issue #138: a Subpergunta, quando a reescrita escreveu a pergunta de outro jeito (por exemplo,
             # com o nome do exercício em inglês), entra também, fundida por RRF com a frase da pessoa.
+            primeira = None
             if (pergunta == mensagem and self.subpergunta_na_busca.get(sub.area)
-                    and normalize_text(sub.texto) != normalize_text(mensagem) and sub.texto not in extras):
-                extras.insert(0, sub.texto)
-            # Issue #222: a consulta em inglês, depois das outras extras e sem repetir (ordem no módulo da #228).
-            if self.busca_saude_fisica.ingles and sub.area == AREA_SAUDE_FISICA:
-                extras += [c for c in consulta_em_ingles(pergunta, self.llm) if c not in extras]
+                    and normalize_text(sub.texto) != normalize_text(mensagem)):
+                primeira = sub.texto
+            # A ordem das extras está só em src/retrieval/busca_saude_fisica.py (issue #228), a mesma das
+            # avaliações. Nas outras áreas, só o HyDE geral (`hyde_na_busca`) e as extras daqui.
+            busca = self.busca_saude_fisica if sub.area == AREA_SAUDE_FISICA else BuscaSaudeFisica(hyde=False,
+                                                                                                    ingles=False)
+            if self.hyde_na_busca:
+                busca = replace(busca, hyde=True)
+            extras = busca.consultas_extras(
+                pergunta, sub.texto, reescrita.pergunta_completa, sub.trecho_hipotetico, self.llm,
+                # Condição de saúde só orienta a busca para a evidência da população certa.
+                de_outras_origens=[f"{sub.texto} {f.texto}" for f in fatos if f.condicao_de_saude],
+                primeira=primeira)
             historico_da_area = [m for m in historico if m.e_da_area(sub.area)]
             contexto_area, campos_entregues = projetar_para_area(contexto, sub.area)
             agente = self.agentes[sub.area]
