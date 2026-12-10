@@ -39,11 +39,16 @@ modelo fica fora desta issue.
 
 **Linha de base:** `pergunta` + `contextualizado` + τ = 0,0878, medida nos mesmos casos.
 
+**Casos que não chegam ao filtro:** o "não sei" por cosseno (`fora_do_dominio`) roda antes do filtro.
+O caso em que ele dispara fica registrado e fora das métricas do filtro, porque nenhuma variante o
+alcança.
+
 ## Regra de decisão (só com o `dev`)
 
-1. Para cada combinação, o τ é o **maior** valor com lacuna nos sem base de pelo menos a da linha de
-   base menos 1 caso **e** lacuna indevida de no máximo 5%. Se nenhum τ cumprir as duas, a combinação
-   fica de fora.
+1. Para cada combinação, o τ é o **menor** valor (o que mantém mais Trechos e dá mais recall) com
+   lacuna nos sem base de pelo menos a da linha de base menos 1 caso, contada em casos. Os valores
+   possíveis de τ são as notas observadas no `dev` (mantém o Trecho com nota ≥ τ). A combinação só
+   concorre se, nesse τ, a lacuna indevida for de no máximo 5%.
 2. Ganha a combinação com maior recall do filtro. Empate (diferença de até 1 par): menor lacuna
    indevida; depois, a mais próxima do produto (`pergunta` antes de `maior` antes de `subpergunta`;
    `contextualizado` antes de `trecho`).
