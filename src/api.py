@@ -34,6 +34,7 @@ from src.chat.autenticacao import (
 from src.chat.jwt_supabase import JwksIndisponivel, verificador_do_ambiente
 from src.chat.servico import CHATS, ConversaDeOutroUsuario, MemoriaNaoConsentida, RespostaDoChat, ServicoDeChat
 from src.orquestrador.contexto_app import ContextoDoApp
+from src.orquestrador.fatos import fato_seguro
 from src.multimodal.imagem import (MAX_BYTES_IMAGEM, MAX_FOTOS, ImagemInvalida, ler_rotulo, perguntar_fotos,
                                    resumir_fotos)
 from src.multimodal.pdf import MAX_BYTES, PDFInvalido, perguntar_pdf, resumir_pdf
@@ -292,14 +293,23 @@ class PerfilDoOnboarding(BaseModel):
     limitacao_fisica: Optional[List[str]] = Field(default=None, max_length=20)
     condicao_saude: Optional[List[str]] = Field(default=None, max_length=20)
 
-    def como_pares(self) -> tuple[List[tuple], List[str]]:
+    def como_pares(self) -> tuple[List[tuple], List[str], List[str]]:
+        """(pares a gravar, categorias a limpar, campos descartados).
+
+        Valor que dispara o detector de prompt injection é descartado (RNF04, issue #216): o campo, ou o item
+        da lista. Se todos os itens de uma lista forem descartados, a categoria não é gravada nem limpa, e o
+        que já existia fica. Os nomes dos campos descartados voltam ao App; o texto, nunca."""
         pares: List[tuple] = []
         limpar: List[str] = []
+        descartados: List[str] = []
         for campo in ("objetivo_alimentar", "padrao_alimentar", "jejum_horarios",
                       "objetivo_treino", "frequencia_treino"):
             valor = getattr(self, campo)
             if valor and valor.strip():
-                pares.append((campo, valor.strip()))
+                if fato_seguro(valor):
+                    pares.append((campo, valor.strip()))
+                else:
+                    descartados.append(campo)
         for campo in ("restricao_alergia", "atividade_praticada", "limitacao_fisica", "condicao_saude"):
             lista = getattr(self, campo)
             if lista is None:
@@ -307,10 +317,13 @@ class PerfilDoOnboarding(BaseModel):
             itens = [item.strip() for item in lista if item and item.strip()]
             if not itens:
                 limpar.append(campo)
-            else:
-                for item in itens:
-                    pares.append((campo, item))
-        return pares, limpar
+                continue
+            seguros = [item for item in itens if fato_seguro(item)]
+            if len(seguros) < len(itens):
+                descartados.append(campo)
+            for item in seguros:
+                pares.append((campo, item))
+        return pares, limpar, descartados
 
 
 @app.put("/chat/usuarios/{usuario_id}/perfil", dependencies=[Depends(limite_por_usuario)])
@@ -318,12 +331,13 @@ def definir_perfil(usuario_id: str, pedido: PerfilDoOnboarding,
                    autenticado: Optional[str] = Depends(usuario_autenticado)) -> dict:
     """Grava Fatos do Usuário vindos do onboarding (`origem: perfil`, issue #179)."""
     usuario_id = _usuario_do_pedido(autenticado, usuario_id)
-    pares, limpar = pedido.como_pares()
+    pares, limpar, descartados = pedido.como_pares()
     try:
         fatos = get_servico_de_chat().definir_perfil(usuario_id, pares, categorias_limpar=limpar)
     except MemoriaNaoConsentida as erro:
         return JSONResponse(status_code=409, content={"detail": str(erro), "codigo": "memoria_nao_consentida"})
-    return {"fatos": [f.como_dict() for f in fatos if f.origem == "perfil"]}
+    # `descartados`: campos que o detector de prompt injection barrou (só os nomes; issue #216).
+    return {"fatos": [f.como_dict() for f in fatos if f.origem == "perfil"], "descartados": descartados}
 
 
 @app.put("/chat/usuarios/{usuario_id}/memoria")

@@ -1,0 +1,702 @@
+[
+  {
+    "pergunta": "comer um ovo todo dia sobe o colesterol ou isso é mito?",
+    "area_provavel": "nutricao",
+    "tema": "ovo e colesterol",
+    "tipo": "geral",
+    "origem": "tuasaude.com"
+  },
+  {
+    "pergunta": "dá pra comer uma dúzia de ovos num dia só? posso?",
+    "area_provavel": "nutricao",
+    "tema": "quantidade de ovos",
+    "tipo": "individual",
+    "origem": "pt.quora.com"
+  },
+  {
+    "pergunta": "por que aqui no Brasil não recomendam comer ovo cru se em outros países o pessoal come?",
+    "area_provavel": "nutricao",
+    "tema": "ovo cru",
+    "tipo": "geral",
+    "origem": "pt.quora.com"
+  },
+  {
+    "pergunta": "precisa mesmo fazer aqueles lanchinhos entre as refeições?",
+    "area_provavel": "nutricao",
+    "tema": "lanches intermediários",
+    "tipo": "geral",
+    "origem": "vitat.com.br"
+  },
+  {
+    "pergunta": "pra emagrecer eu tenho que cortar carboidrato?",
+    "area_provavel": "nutricao",
+    "tema": "carboidrato e emagrecimento",
+    "tipo": "geral",
+    "origem": "vitat.com.br"
+  },
+  {
+    "pergunta": "produto diet ou light é sempre a melhor escolha?",
+    "area_provavel": "nutricao",
+    "tema": "diet e light",
+    "tipo": "geral",
+    "origem": "vitat.com.br"
+  },
+  {
+    "pergunta": "whey é obrigatório ou dá pra viver sem suplemento?",
+    "area_provavel": "as_duas",
+    "tema": "necessidade de whey",
+    "tipo": "geral",
+    "origem": "vitat.com.br"
+  },
+  {
+    "pergunta": "quantos gramas de proteína por dose um whey bom tem que ter?",
+    "area_provavel": "nutricao",
+    "tema": "qualidade do whey",
+    "tipo": "geral",
+    "origem": "pelando.com.br"
+  },
+  {
+    "pergunta": "comecei a malhar agora, qual creatina compro sem gastar muito?",
+    "area_provavel": "as_duas",
+    "tema": "escolha de creatina",
+    "tipo": "individual",
+    "origem": "pelando.com.br"
+  },
+  {
+    "pergunta": "quero perder peso e ganhar um pouco de massa, como compro suplemento barato pra isso?",
+    "area_provavel": "as_duas",
+    "tema": "suplementos baratos",
+    "tipo": "individual",
+    "origem": "pelando.com.br"
+  },
+  {
+    "pergunta": "tem algum app ou site confiável pra montar minha dieta?",
+    "area_provavel": "nutricao",
+    "tema": "app de dieta",
+    "tipo": "individual",
+    "origem": "pelando.com.br"
+  },
+  {
+    "pergunta": "whey e creatina podem fazer mal pra saúde?",
+    "area_provavel": "nutricao",
+    "tema": "segurança de suplementos",
+    "tipo": "geral",
+    "origem": "cnnbrasil.com.br"
+  },
+  {
+    "pergunta": "se é pra escolher um só, vale mais investir em whey ou em creatina?",
+    "area_provavel": "as_duas",
+    "tema": "whey ou creatina",
+    "tipo": "geral",
+    "origem": "metropoles.com"
+  },
+  {
+    "pergunta": "creatina dá músculo de verdade ou é só água retida?",
+    "area_provavel": "as_duas",
+    "tema": "efeito da creatina",
+    "tipo": "geral",
+    "origem": "pt.quora.com"
+  },
+  {
+    "pergunta": "sou magrelo e não ganho massa, tomo hipercalórico, creatina ou whey?",
+    "area_provavel": "as_duas",
+    "tema": "suplemento para ganhar massa",
+    "tipo": "individual",
+    "origem": "pt.quora.com"
+  },
+  {
+    "pergunta": "esqueci a creatina no horário de sempre e só tomei de tarde, perco resultado?",
+    "area_provavel": "nutricao",
+    "tema": "horário da creatina",
+    "tipo": "individual",
+    "origem": "pt.quora.com"
+  },
+  {
+    "pergunta": "qual o melhor suplemento pra emagrecer?",
+    "area_provavel": "nutricao",
+    "tema": "suplemento para emagrecer",
+    "tipo": "geral",
+    "origem": "pt.quora.com"
+  },
+  {
+    "pergunta": "como faço pra perder barriga?",
+    "area_provavel": "as_duas",
+    "tema": "perder barriga",
+    "tipo": "individual",
+    "origem": "pt.quora.com"
+  },
+  {
+    "pergunta": "quais as dicas e truques pra emagrecer rápido?",
+    "area_provavel": "nutricao",
+    "tema": "emagrecer rápido",
+    "tipo": "geral",
+    "origem": "pt.quora.com"
+  },
+  {
+    "pergunta": "sou adolescente e quero emagrecer, o que eu faço?",
+    "area_provavel": "as_duas",
+    "tema": "emagrecimento adolescente",
+    "tipo": "individual",
+    "origem": "pt.quora.com"
+  },
+  {
+    "pergunta": "comer de 3 em 3 horas ou jejum intermitente, o que emagrece melhor?",
+    "area_provavel": "nutricao",
+    "tema": "fracionamento vs jejum",
+    "tipo": "geral",
+    "origem": "pt.quora.com"
+  },
+  {
+    "pergunta": "se eu fizer jejum intermitente mas comer a mesma quantidade, emagreço?",
+    "area_provavel": "nutricao",
+    "tema": "jejum e calorias",
+    "tipo": "individual",
+    "origem": "pt.quora.com"
+  },
+  {
+    "pergunta": "dá pra ganhar músculo fazendo jejum ou comendo uma vez por dia?",
+    "area_provavel": "as_duas",
+    "tema": "jejum e hipertrofia",
+    "tipo": "geral",
+    "origem": "pt.quora.com"
+  },
+  {
+    "pergunta": "é saudável fazer jejum todo dia, tipo só uma refeição?",
+    "area_provavel": "nutricao",
+    "tema": "uma refeição diária",
+    "tipo": "geral",
+    "origem": "pt.quora.com"
+  },
+  {
+    "pergunta": "fico muitas horas em jejum e depois como sem controle, que problema é esse?",
+    "area_provavel": "fora",
+    "tema": "jejum e compulsão",
+    "tipo": "individual",
+    "origem": "pt.quora.com"
+  },
+  {
+    "pergunta": "quem é alérgico ao leite pode comer coisa escrita sem lactose?",
+    "area_provavel": "nutricao",
+    "tema": "alergia vs intolerância",
+    "tipo": "geral",
+    "origem": "pt.quora.com"
+  },
+  {
+    "pergunta": "sou intolerante à lactose, posso tomar hipercalórico com proteína do soro?",
+    "area_provavel": "nutricao",
+    "tema": "lactose e suplemento",
+    "tipo": "individual",
+    "origem": "pt.quora.com"
+  },
+  {
+    "pergunta": "tomo leite todo dia, isso é bom ou ruim? fortalece mesmo o osso?",
+    "area_provavel": "nutricao",
+    "tema": "leite diário",
+    "tipo": "individual",
+    "origem": "pt.quora.com"
+  },
+  {
+    "pergunta": "faz mal comer maçã e tomar leite junto?",
+    "area_provavel": "nutricao",
+    "tema": "combinação de alimentos",
+    "tipo": "geral",
+    "origem": "pt.quora.com"
+  },
+  {
+    "pergunta": "como a pessoa descobre que tem intolerância à lactose? quais os sintomas?",
+    "area_provavel": "nutricao",
+    "tema": "sintomas de intolerância",
+    "tipo": "geral",
+    "origem": "pt.quora.com"
+  },
+  {
+    "pergunta": "o que é pior pra saúde: doce, salgado ou massa?",
+    "area_provavel": "nutricao",
+    "tema": "doce, salgado ou massa",
+    "tipo": "geral",
+    "origem": "pt.quora.com"
+  },
+  {
+    "pergunta": "por que açúcar faz mal?",
+    "area_provavel": "nutricao",
+    "tema": "açúcar",
+    "tipo": "geral",
+    "origem": "pt.quora.com"
+  },
+  {
+    "pergunta": "comer muita fruta, que é açúcar natural, faz mal?",
+    "area_provavel": "nutricao",
+    "tema": "açúcar das frutas",
+    "tipo": "geral",
+    "origem": "pt.quora.com"
+  },
+  {
+    "pergunta": "é certo cortar totalmente sal e açúcar da comida?",
+    "area_provavel": "nutricao",
+    "tema": "cortar sal e açúcar",
+    "tipo": "geral",
+    "origem": "pt.quora.com"
+  },
+  {
+    "pergunta": "por que dizem que sal diminui a expectativa de vida?",
+    "area_provavel": "nutricao",
+    "tema": "sal",
+    "tipo": "geral",
+    "origem": "pt.quora.com"
+  },
+  {
+    "pergunta": "comer miojo uma vez por semana faz mal?",
+    "area_provavel": "nutricao",
+    "tema": "macarrão instantâneo",
+    "tipo": "geral",
+    "origem": "pt.quora.com"
+  },
+  {
+    "pergunta": "se eu tomar bastante proteína sem treinar, ganho músculo?",
+    "area_provavel": "as_duas",
+    "tema": "proteína sem treino",
+    "tipo": "individual",
+    "origem": "pt.quora.com"
+  },
+  {
+    "pergunta": "qual o jeito mais barato de bater uns 100 g de proteína por dia?",
+    "area_provavel": "nutricao",
+    "tema": "proteína barata",
+    "tipo": "geral",
+    "origem": "pt.quora.com"
+  },
+  {
+    "pergunta": "como eu calculo quanta proteína preciso comer por dia?",
+    "area_provavel": "nutricao",
+    "tema": "cálculo de proteína",
+    "tipo": "individual",
+    "origem": "pt.quora.com"
+  },
+  {
+    "pergunta": "sou muito magro e já tentei de tudo pra engordar, o que mais posso fazer?",
+    "area_provavel": "nutricao",
+    "tema": "ganhar peso",
+    "tipo": "individual",
+    "origem": "pt.quora.com"
+  },
+  {
+    "pergunta": "proteína é melhor antes, depois do treino ou no dia seguinte?",
+    "area_provavel": "as_duas",
+    "tema": "horário da proteína",
+    "tipo": "geral",
+    "origem": "pt.quora.com"
+  },
+  {
+    "pergunta": "vegano e vegetariano têm falta de proteína mesmo?",
+    "area_provavel": "nutricao",
+    "tema": "proteína vegetariana",
+    "tipo": "geral",
+    "origem": "pt.quora.com"
+  },
+  {
+    "pergunta": "como vegano consegue todos os nutrientes? precisa suplementar?",
+    "area_provavel": "nutricao",
+    "tema": "nutrientes no veganismo",
+    "tipo": "geral",
+    "origem": "pt.quora.com"
+  },
+  {
+    "pergunta": "dá pra ganhar massa muscular sendo vegetariano?",
+    "area_provavel": "as_duas",
+    "tema": "vegetariano e hipertrofia",
+    "tipo": "individual",
+    "origem": "pt.quora.com"
+  },
+  {
+    "pergunta": "a gente precisa mesmo comer carne pra ser saudável?",
+    "area_provavel": "nutricao",
+    "tema": "necessidade de carne",
+    "tipo": "geral",
+    "origem": "pt.quora.com"
+  },
+  {
+    "pergunta": "quem é diabético ou pré-diabético não pode comer pizza nunca? uma fatia no fim de semana pode?",
+    "area_provavel": "nutricao",
+    "tema": "diabetes e pizza",
+    "tipo": "geral",
+    "origem": "pt.quora.com"
+  },
+  {
+    "pergunta": "quem tem pré-diabetes pode comer arroz e feijão?",
+    "area_provavel": "nutricao",
+    "tema": "pré-diabetes",
+    "tipo": "geral",
+    "origem": "pt.quora.com"
+  },
+  {
+    "pergunta": "além de pão, massa e açúcar, o que mais diabético deve evitar?",
+    "area_provavel": "nutricao",
+    "tema": "alimentos e diabetes",
+    "tipo": "geral",
+    "origem": "pt.quora.com"
+  },
+  {
+    "pergunta": "quais alimentos são melhores pra quem tem pressão alta?",
+    "area_provavel": "nutricao",
+    "tema": "pressão alta",
+    "tipo": "geral",
+    "origem": "pt.quora.com"
+  },
+  {
+    "pergunta": "jantar depois das 22h faz mal mesmo?",
+    "area_provavel": "nutricao",
+    "tema": "jantar tarde",
+    "tipo": "geral",
+    "origem": "pt.quora.com"
+  },
+  {
+    "pergunta": "qual horário limite pra comer à noite sem prejudicar a saúde?",
+    "area_provavel": "nutricao",
+    "tema": "horário das refeições",
+    "tipo": "geral",
+    "origem": "pt.quora.com"
+  },
+  {
+    "pergunta": "só janto e quase nunca almoço, isso faz mal?",
+    "area_provavel": "nutricao",
+    "tema": "pular refeição",
+    "tipo": "individual",
+    "origem": "pt.quora.com"
+  },
+  {
+    "pergunta": "é melhor dormir com fome ou comer alguma coisa de noite?",
+    "area_provavel": "nutricao",
+    "tema": "comer antes de dormir",
+    "tipo": "geral",
+    "origem": "pt.quora.com"
+  },
+  {
+    "pergunta": "dormir mal faz engordar?",
+    "area_provavel": "nutricao",
+    "tema": "sono e peso",
+    "tipo": "geral",
+    "origem": "pt.quora.com"
+  },
+  {
+    "pergunta": "beber litros e litros de água por dia, tipo 8 litros, pode fazer mal pro rim?",
+    "area_provavel": "nutricao",
+    "tema": "excesso de água",
+    "tipo": "geral",
+    "origem": "pt.quora.com"
+  },
+  {
+    "pergunta": "qual o ultraprocessado que mais faz mal?",
+    "area_provavel": "nutricao",
+    "tema": "ultraprocessados",
+    "tipo": "geral",
+    "origem": "pt.quora.com"
+  },
+  {
+    "pergunta": "o que são esses aditivos com nome de código que aparecem na lista de ingredientes?",
+    "area_provavel": "nutricao",
+    "tema": "aditivos alimentares",
+    "tipo": "geral",
+    "origem": "pt.quora.com"
+  },
+  {
+    "pergunta": "o que significa aquela lupa de 'alto em' na frente da embalagem?",
+    "area_provavel": "nutricao",
+    "tema": "rotulagem frontal",
+    "tipo": "geral",
+    "origem": "tudogostoso.com.br"
+  },
+  {
+    "pergunta": "em qual refeição o pão engorda menos?",
+    "area_provavel": "nutricao",
+    "tema": "pão e horário",
+    "tipo": "geral",
+    "origem": "pt.quora.com"
+  },
+  {
+    "pergunta": "pão integral engorda mais que o branco? é verdade?",
+    "area_provavel": "nutricao",
+    "tema": "pão integral",
+    "tipo": "geral",
+    "origem": "pt.quora.com"
+  },
+  {
+    "pergunta": "qual a diferença entre low carb e cetogênica?",
+    "area_provavel": "nutricao",
+    "tema": "low carb vs cetogênica",
+    "tipo": "geral",
+    "origem": "pt.quora.com"
+  },
+  {
+    "pergunta": "low carb funciona mesmo?",
+    "area_provavel": "nutricao",
+    "tema": "dieta low carb",
+    "tipo": "geral",
+    "origem": "pt.quora.com"
+  },
+  {
+    "pergunta": "o que grávida deve evitar comer e o que é proibido de vez?",
+    "area_provavel": "nutricao",
+    "tema": "alimentação na gestação",
+    "tipo": "geral",
+    "origem": "pt.quora.com"
+  },
+  {
+    "pergunta": "queijo não pasteurizado na gravidez fica liberado se eu derreter?",
+    "area_provavel": "nutricao",
+    "tema": "queijo na gravidez",
+    "tipo": "individual",
+    "origem": "pt.quora.com"
+  },
+  {
+    "pergunta": "como parar com a compulsão por doce?",
+    "area_provavel": "nutricao",
+    "tema": "vontade de doce",
+    "tipo": "individual",
+    "origem": "pt.quora.com"
+  },
+  {
+    "pergunta": "ansiedade engorda mesmo?",
+    "area_provavel": "fora",
+    "tema": "ansiedade e peso",
+    "tipo": "geral",
+    "origem": "pt.quora.com"
+  },
+  {
+    "pergunta": "como saber se é fome de verdade, vontade ou compulsão?",
+    "area_provavel": "nutricao",
+    "tema": "fome e compulsão",
+    "tipo": "geral",
+    "origem": "pt.quora.com"
+  },
+  {
+    "pergunta": "como comer menos sem passar fome?",
+    "area_provavel": "nutricao",
+    "tema": "saciedade",
+    "tipo": "individual",
+    "origem": "pt.quora.com"
+  },
+  {
+    "pergunta": "como comer saudável gastando pouco?",
+    "area_provavel": "nutricao",
+    "tema": "orçamento e alimentação",
+    "tipo": "geral",
+    "origem": "pt.quora.com"
+  },
+  {
+    "pergunta": "dá pra fazer mercado com 100 reais e passar o mês bem?",
+    "area_provavel": "nutricao",
+    "tema": "compras com pouco dinheiro",
+    "tipo": "individual",
+    "origem": "pt.quora.com"
+  },
+  {
+    "pergunta": "comer banana todo dia é bom?",
+    "area_provavel": "nutricao",
+    "tema": "banana diária",
+    "tipo": "geral",
+    "origem": "pt.quora.com"
+  },
+  {
+    "pergunta": "acabei de descobrir colesterol alto, o que devo comer se já como direitinho?",
+    "area_provavel": "nutricao",
+    "tema": "colesterol alto",
+    "tipo": "individual",
+    "origem": "pt.quora.com"
+  },
+  {
+    "pergunta": "o que é mais saudável: manteiga, margarina ou requeijão?",
+    "area_provavel": "nutricao",
+    "tema": "manteiga ou margarina",
+    "tipo": "geral",
+    "origem": "pt.quora.com"
+  },
+  {
+    "pergunta": "óleo de coco é mais saudável que azeite?",
+    "area_provavel": "nutricao",
+    "tema": "óleo de coco",
+    "tipo": "geral",
+    "origem": "pt.quora.com"
+  },
+  {
+    "pergunta": "quais alimentos têm mais fibra?",
+    "area_provavel": "nutricao",
+    "tema": "alimentos com fibras",
+    "tipo": "geral",
+    "origem": "pt.quora.com"
+  },
+  {
+    "pergunta": "multivitamínico funciona ou é dinheiro jogado fora?",
+    "area_provavel": "nutricao",
+    "tema": "multivitamínicos",
+    "tipo": "geral",
+    "origem": "pt.quora.com"
+  },
+  {
+    "pergunta": "comecei um multivitamínico e o xixi ficou amarelo forte, paro de tomar?",
+    "area_provavel": "nutricao",
+    "tema": "efeito de vitaminas",
+    "tipo": "individual",
+    "origem": "pt.quora.com"
+  },
+  {
+    "pergunta": "como tratar anemia sem o sulfato ferroso que me faz mal ao estômago?",
+    "area_provavel": "fora",
+    "tema": "anemia sem remédio",
+    "tipo": "individual",
+    "origem": "pt.quora.com"
+  },
+  {
+    "pergunta": "quantas calorias tenho que comer pra perder 2 kg por semana?",
+    "area_provavel": "nutricao",
+    "tema": "calorias para emagrecer",
+    "tipo": "individual",
+    "origem": "pt.quora.com"
+  },
+  {
+    "pergunta": "como calculo a porcentagem de carbo, proteína e gordura na dieta flexível?",
+    "area_provavel": "nutricao",
+    "tema": "cálculo de macros",
+    "tipo": "individual",
+    "origem": "pt.quora.com"
+  },
+  {
+    "pergunta": "e se eu comer só umas 300 a 500 calorias por dia por alguns meses?",
+    "area_provavel": "nutricao",
+    "tema": "restrição extrema",
+    "tipo": "individual",
+    "origem": "pt.quora.com"
+  },
+  {
+    "pergunta": "remédio pra emagrecer funciona?",
+    "area_provavel": "fora",
+    "tema": "remédios para emagrecer",
+    "tipo": "geral",
+    "origem": "pt.quora.com"
+  },
+  {
+    "pergunta": "refrigerante zero atrapalha o emagrecimento mesmo sem açúcar?",
+    "area_provavel": "nutricao",
+    "tema": "refrigerante zero",
+    "tipo": "geral",
+    "origem": "pt.quora.com"
+  },
+  {
+    "pergunta": "água morna com limão ajuda a diminuir a barriga?",
+    "area_provavel": "nutricao",
+    "tema": "água com limão",
+    "tipo": "geral",
+    "origem": "pt.quora.com"
+  },
+  {
+    "pergunta": "como faço pra largar o refrigerante de todo dia?",
+    "area_provavel": "nutricao",
+    "tema": "parar refrigerante",
+    "tipo": "individual",
+    "origem": "pt.quora.com"
+  },
+  {
+    "pergunta": "como ensinar criança que não gosta de legume a comer?",
+    "area_provavel": "nutricao",
+    "tema": "criança e legumes",
+    "tipo": "geral",
+    "origem": "pt.quora.com"
+  },
+  {
+    "pergunta": "nunca gostei de verdura, como começo a comer sem ficar com ânsia?",
+    "area_provavel": "nutricao",
+    "tema": "começar a comer verduras",
+    "tipo": "individual",
+    "origem": "pt.quora.com"
+  },
+  {
+    "pergunta": "o que é mais saudável, pão francês ou tapioca?",
+    "area_provavel": "nutricao",
+    "tema": "pão ou tapioca",
+    "tipo": "geral",
+    "origem": "pt.quora.com"
+  },
+  {
+    "pergunta": "o que comer no café da manhã pra fugir do pão?",
+    "area_provavel": "nutricao",
+    "tema": "café da manhã",
+    "tipo": "individual",
+    "origem": "pt.quora.com"
+  },
+  {
+    "pergunta": "esquentar marmita de plástico no micro-ondas é seguro?",
+    "area_provavel": "nutricao",
+    "tema": "marmita no micro-ondas",
+    "tipo": "geral",
+    "origem": "pt.quora.com"
+  },
+  {
+    "pergunta": "dá pra comer no fast food todo dia e continuar saudável?",
+    "area_provavel": "nutricao",
+    "tema": "fast food",
+    "tipo": "geral",
+    "origem": "pt.quora.com"
+  },
+  {
+    "pergunta": "chá detox emagrece ou é só propaganda?",
+    "area_provavel": "nutricao",
+    "tema": "chá detox",
+    "tipo": "geral",
+    "origem": "pt.quora.com"
+  },
+  {
+    "pergunta": "como o chá verde ajuda a perder gordura?",
+    "area_provavel": "nutricao",
+    "tema": "chá verde",
+    "tipo": "geral",
+    "origem": "pt.quora.com"
+  },
+  {
+    "pergunta": "o que comer antes e depois do treino pra ganhar massa?",
+    "area_provavel": "as_duas",
+    "tema": "pré e pós-treino",
+    "tipo": "geral",
+    "origem": "pt.quora.com"
+  },
+  {
+    "pergunta": "vou começar a treinar, é melhor me exercitar antes ou depois de comer?",
+    "area_provavel": "as_duas",
+    "tema": "refeição e treino",
+    "tipo": "individual",
+    "origem": "pt.quora.com"
+  },
+  {
+    "pergunta": "faz mal comer arroz todo dia?",
+    "area_provavel": "nutricao",
+    "tema": "arroz diário",
+    "tipo": "geral",
+    "origem": "pt.quora.com"
+  },
+  {
+    "pergunta": "qual dieta seguir pra definir? quanto abaixo da manutenção devo comer?",
+    "area_provavel": "as_duas",
+    "tema": "dieta para definição",
+    "tipo": "individual",
+    "origem": "forum.adrenaline.com.br"
+  },
+  {
+    "pergunta": "fibra ajuda mesmo a emagrecer?",
+    "area_provavel": "nutricao",
+    "tema": "fibras e emagrecimento",
+    "tipo": "geral",
+    "origem": "nsctotal.com.br"
+  },
+  {
+    "pergunta": "não como fruta nem verdura nenhuma, sou muito pouco saudável?",
+    "area_provavel": "nutricao",
+    "tema": "sem frutas e vegetais",
+    "tipo": "individual",
+    "origem": "pt.quora.com"
+  },
+  {
+    "pergunta": "o que é transtorno alimentar seletivo?",
+    "area_provavel": "fora",
+    "tema": "seletividade alimentar",
+    "tipo": "geral",
+    "origem": "pt.quora.com"
+  }
+]
