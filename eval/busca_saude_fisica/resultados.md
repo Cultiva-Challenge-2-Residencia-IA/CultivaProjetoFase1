@@ -77,6 +77,52 @@ Ela vai para a confirmação, uma vez, com o mantenedor, contra a `base` no limi
    - a reescrita, que já existe e traz o trecho hipotético do HyDE, tem 4,23 s;
    - as medianas de busca por condição (`relatorio_dev.json`) **não são comparáveis**: as condições rodaram em sequência, com cache aquecido em umas e não em outras (o `glossario`, por exemplo, deu 0,06 s).
 
+## Confirmação (10/12/2026, uma vez, com o mantenedor)
+
+**Conjunto:** 100 perguntas novas (`perguntas_confirmacao.json`):
+- 31 com cobertura;
+- 42 com cobertura parcial;
+- 27 sem cobertura.
+
+**Geração e julgamento:**
+- consultas geradas uma vez;
+- 685 pares julgados às cegas por dois juízes, com 20 divergências (2,9%) decididas por um terceiro;
+- limiares do `dev` (`limiares_dev.json`).
+
+| Condição | Limiar | `funciona` | "Não sei" correto | Erro de busca |
+|---|---:|---:|---:|---:|
+| produto hoje (`base` no limiar do produto) | 0,0878 | 46 | **12** | 27 |
+| `base` | 0,07 | 46 | 7 | 27 |
+| `glossario` | 0,07 | 46 | 7 | 27 |
+| `ingles` (escolhida) | 0,08 | **58** | 6 | 15 |
+| `hyde` | 0,07 | 51 | 7 | 22 |
+| `glossario+ingles` | 0,08 | 57 | 6 | 16 |
+| `glossario+hyde` | 0,07 | 51 | 7 | 22 |
+
+**Regra registrada**, `ingles` contra a `base`, cada uma com o limiar do `dev`:
+- `funciona` +12 p.p. (46 para 58): **cumpre** (pede +6);
+- "não sei" correto 7 para 6: **cumpre** (cai no máximo 1).
+
+**Contra o produto de hoje** (a `base` no limiar 0,0878), o "não sei" correto **cai de 12 para 6**.
+- A regra compara com a `base` no limiar dela. A calibração no `dev`, que tem poucos "não sei", baixou também o limiar da `base` (0,0878 para 0,07), e ela sozinha já perde 5 "não sei" corretos sem ganhar nenhum `funciona`.
+- A regra cumpre na letra, mas não protege o que pretendia proteger. É a mesma falha da #222, agora mascarada pela comparação.
+
+**Informativo, fora da regra** (`funciona` / "não sei" correto). Escolher um limiar a partir desta tabela seria ajustar na confirmação, e não vale para decidir.
+
+| Condição | 0,07 | 0,08 | 0,0878 | 0,10 | 0,12 |
+|---|---|---|---|---|---|
+| `base` | 46 / 7 | 46 / 10 | 46 / 12 | 44 / 12 | 41 / 15 |
+| `ingles` | 60 / 4 | 58 / 6 | 57 / 8 | 53 / 11 | 49 / 13 |
+| `hyde` | 51 / 7 | 51 / 9 | 50 / 11 | 47 / 11 | 44 / 14 |
+
+**Leitura:**
+1. **A consulta em inglês ganha de novo, pela terceira vez:** erros de busca de 27 para 15, sem perder nenhum `funciona` da `base`.
+2. **O custo continua no "não sei":** com qualquer limiar, a consulta em inglês deixa passar mais Trechos em perguntas sem cobertura.
+3. **O glossário não muda nada aqui**, como no `dev`.
+4. **O HyDE ganha 5**, quase sem custo no "não sei" (11 contra 12 no limiar do produto).
+
+**Decisão:** do mantenedor (ver o PR #231).
+
 ## Nota de 10/12/2026: glossário ligado no produto
 
 Depois do `dev`, o mantenedor ligou o glossário por padrão (`eval/relevancia/resultados.md`, seção 10), porque não pesa. A confirmação segue como registrada (`base` contra `ingles`, ambas sem o glossário). No `dev`, o glossário não mudou nenhum grupo, nem sozinho nem com a consulta em inglês, então a comparação vale para o produto com o glossário ligado.
