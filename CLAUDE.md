@@ -101,6 +101,10 @@ uv run python -m src.evaluation.oraculo lotes|importar|decompor
 # Relevância da busca (issue #105; eval/relevancia/; reformulacao e hyde exigem o Ollama)
 uv run python -m src.evaluation.relevancia busca|filtro|reformulacao|hyde|roteamento|latencia --split dev
 
+# Consulta em inglês na busca de Saúde Física (issue #222; eval/consulta_ingles/criterios.md; gerar exige o Ollama;
+# os juízes de relevância seguem eval/exploracao/prompt_juiz.md; a confirmação já foi rodada, uma vez)
+uv run python -m src.evaluation.consulta_ingles gerar|buscar|lotes|importar|relatorio --conjunto dev|confirmacao
+
 # Golden set de Saúde Física (issue #98; informativo; --incluir-test para ler o holdout)
 uv run python -m src.evaluation.golden_saude_fisica validar [--incluir-test]
 uv run python -m src.evaluation.golden_saude_fisica estatisticas [--incluir-test]
