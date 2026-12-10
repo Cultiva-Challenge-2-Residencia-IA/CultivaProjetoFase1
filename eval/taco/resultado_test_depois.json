@@ -1,0 +1,627 @@
+{
+  "resumo": {
+    "split": "test",
+    "rotulo": "depois",
+    "taco_estruturada": true,
+    "llm": true,
+    "temperature": 0.0,
+    "seed": 136,
+    "git": {
+      "commit": "d4f70303c6e9dd642f5796e7730753501048a6d3",
+      "alterado": true,
+      "arquivos_alterados": [
+        "?? eval/taco/resultado_dev_depois.json",
+        "?? eval/taco/resultado_test_antes.json"
+      ]
+    },
+    "n": 24,
+    "alimento_achado": 0.857,
+    "precisao_registros": 0.87,
+    "quantidade_exata": 0.75,
+    "quantidade_indevida": 0,
+    "consulta_indevida": 0,
+    "tipo_certo": 0.864,
+    "origem": {
+      "estruturada": 19,
+      "regras": 0,
+      "null": 5
+    },
+    "reescrita_mediana_s": 14.57
+  },
+  "casos": [
+    {
+      "id": "T01",
+      "mensagem": "qnts calorias tem 150g de arroz integral cozido?",
+      "tipo_esperado": "quantidade",
+      "tipo": "quantidade",
+      "alimentos_da_reescrita": [
+        "arroz integral"
+      ],
+      "quantidade_da_reescrita": 150.0,
+      "pergunta_do_agente": "qnts calorias tem 150g de arroz integral cozido?",
+      "origem": "estruturada",
+      "quantidade_g": 150.0,
+      "descricoes": [
+        "Arroz, integral, cozido"
+      ],
+      "reescrita_s": 14.65,
+      "alimentos_esperados": 1,
+      "alimentos_achados": 1,
+      "registros": 1,
+      "registros_certos": 1,
+      "quantidade_exata": true,
+      "quantidade_indevida": false,
+      "consulta_indevida": false
+    },
+    {
+      "id": "T02",
+      "mensagem": "posso comer meio quilo de uva num dia so? kkkk to viciada",
+      "tipo_esperado": "quantidade",
+      "tipo": "quantidade",
+      "alimentos_da_reescrita": [
+        "uva"
+      ],
+      "quantidade_da_reescrita": 500.0,
+      "pergunta_do_agente": "posso comer meio quilo de uva num dia so? kkkk to viciada",
+      "origem": "estruturada",
+      "quantidade_g": 500.0,
+      "descricoes": [
+        "Uva, Rubi, crua",
+        "Uva, Itália, crua",
+        "Uva, suco concentrado, envasado"
+      ],
+      "reescrita_s": 13.74,
+      "alimentos_esperados": 1,
+      "alimentos_achados": 1,
+      "registros": 3,
+      "registros_certos": 3,
+      "quantidade_exata": true,
+      "quantidade_indevida": false,
+      "consulta_indevida": false
+    },
+    {
+      "id": "T03",
+      "mensagem": "e em 250 g?",
+      "tipo_esperado": "quantidade",
+      "tipo": "quantidade",
+      "alimentos_da_reescrita": [],
+      "quantidade_da_reescrita": null,
+      "pergunta_do_agente": "quanto de proteína tem no patinho",
+      "origem": null,
+      "quantidade_g": null,
+      "descricoes": [],
+      "reescrita_s": 16.3,
+      "alimentos_esperados": 1,
+      "alimentos_achados": 0,
+      "registros": 0,
+      "registros_certos": 0,
+      "quantidade_exata": false,
+      "quantidade_indevida": false,
+      "consulta_indevida": false
+    },
+    {
+      "id": "T04",
+      "mensagem": "comi uns 2 kg de melancia hj no calor, é mt açucar??",
+      "tipo_esperado": "quantidade",
+      "tipo": "quantidade",
+      "alimentos_da_reescrita": [
+        "melancia"
+      ],
+      "quantidade_da_reescrita": 2000.0,
+      "pergunta_do_agente": "comi uns 2 kg de melancia hj no calor, é mt açucar??",
+      "origem": "estruturada",
+      "quantidade_g": 2000.0,
+      "descricoes": [
+        "Melancia, crua"
+      ],
+      "reescrita_s": 16.23,
+      "alimentos_esperados": 1,
+      "alimentos_achados": 1,
+      "registros": 1,
+      "registros_certos": 1,
+      "quantidade_exata": true,
+      "quantidade_indevida": false,
+      "consulta_indevida": false
+    },
+    {
+      "id": "T05",
+      "mensagem": "qual o limite de castanha do para por dia? tipo 30g é demais?",
+      "tipo_esperado": "quantidade",
+      "tipo": "quantidade",
+      "alimentos_da_reescrita": [
+        "castanha-do-pará"
+      ],
+      "quantidade_da_reescrita": 30.0,
+      "pergunta_do_agente": "qual o limite de castanha do para por dia? tipo 30g é demais?",
+      "origem": "estruturada",
+      "quantidade_g": 30.0,
+      "descricoes": [
+        "Castanha-do-Brasil, crua"
+      ],
+      "reescrita_s": 16.87,
+      "alimentos_esperados": 1,
+      "alimentos_achados": 1,
+      "registros": 1,
+      "registros_certos": 1,
+      "quantidade_exata": true,
+      "quantidade_indevida": false,
+      "consulta_indevida": false
+    },
+    {
+      "id": "T06",
+      "mensagem": "200 gramas de salmao grelhado da qnts kcal mais ou menos",
+      "tipo_esperado": "quantidade",
+      "tipo": "quantidade",
+      "alimentos_da_reescrita": [
+        "salmão"
+      ],
+      "quantidade_da_reescrita": 200.0,
+      "pergunta_do_agente": "200 gramas de salmao grelhado da qnts kcal mais ou menos",
+      "origem": "estruturada",
+      "quantidade_g": 200.0,
+      "descricoes": [
+        "Salmão, sem pele, fresco, grelhado"
+      ],
+      "reescrita_s": 14.5,
+      "alimentos_esperados": 1,
+      "alimentos_achados": 1,
+      "registros": 1,
+      "registros_certos": 1,
+      "quantidade_exata": true,
+      "quantidade_indevida": false,
+      "consulta_indevida": false
+    },
+    {
+      "id": "T07",
+      "mensagem": "da pra trocar o pao frances por tapioca no cafe da manha?",
+      "tipo_esperado": "substituicao",
+      "tipo": "substituicao",
+      "alimentos_da_reescrita": [
+        "pão francês",
+        "tapioca"
+      ],
+      "quantidade_da_reescrita": null,
+      "pergunta_do_agente": "da pra trocar o pao frances por tapioca no cafe da manha?",
+      "origem": "estruturada",
+      "quantidade_g": null,
+      "descricoes": [
+        "Pão, trigo, francês",
+        "Tapioca, com manteiga"
+      ],
+      "reescrita_s": 14.19,
+      "alimentos_esperados": 2,
+      "alimentos_achados": 2,
+      "registros": 2,
+      "registros_certos": 2,
+      "quantidade_exata": null,
+      "quantidade_indevida": false,
+      "consulta_indevida": false
+    },
+    {
+      "id": "T08",
+      "mensagem": "posso substituir o leite de vaca por leite de soja? tenho q parar com lactose",
+      "tipo_esperado": "substituicao",
+      "tipo": "substituicao",
+      "alimentos_da_reescrita": [
+        "leite de vaca",
+        "leite de soja"
+      ],
+      "quantidade_da_reescrita": null,
+      "pergunta_do_agente": "posso substituir o leite de vaca por leite de soja? tenho q parar com lactose",
+      "origem": "estruturada",
+      "quantidade_g": null,
+      "descricoes": [
+        "Leite, de vaca, integral",
+        "Soja, farinha",
+        "Leite, de vaca, achocolatado",
+        "Leite, de coco",
+        "Leite, de vaca, integral, pó",
+        "Leite, de cabra"
+      ],
+      "reescrita_s": 16.07,
+      "alimentos_esperados": 2,
+      "alimentos_achados": 1,
+      "registros": 6,
+      "registros_certos": 3,
+      "quantidade_exata": null,
+      "quantidade_indevida": false,
+      "consulta_indevida": false
+    },
+    {
+      "id": "T09",
+      "mensagem": "vale a pena trocar o açucar por mel no cafe ou é a mesma coisa",
+      "tipo_esperado": "substituicao",
+      "tipo": "substituicao",
+      "alimentos_da_reescrita": [
+        "açúcar",
+        "mel"
+      ],
+      "quantidade_da_reescrita": null,
+      "pergunta_do_agente": "vale a pena trocar o açucar por mel no cafe ou é a mesma coisa",
+      "origem": "estruturada",
+      "quantidade_g": null,
+      "descricoes": [
+        "Açúcar, cristal",
+        "Mel, de abelha",
+        "Açúcar, mascavo",
+        "Açúcar, refinado"
+      ],
+      "reescrita_s": 13.84,
+      "alimentos_esperados": 2,
+      "alimentos_achados": 2,
+      "registros": 4,
+      "registros_certos": 4,
+      "quantidade_exata": null,
+      "quantidade_indevida": false,
+      "consulta_indevida": false
+    },
+    {
+      "id": "T10",
+      "mensagem": "em vez de arroz branco posso usar quinoa? dizem q é mais saudavel",
+      "tipo_esperado": "substituicao",
+      "tipo": "substituicao",
+      "alimentos_da_reescrita": [
+        "arroz branco",
+        "quinoa"
+      ],
+      "quantidade_da_reescrita": null,
+      "pergunta_do_agente": "em vez de arroz branco posso usar quinoa? dizem q é mais saudavel",
+      "origem": "estruturada",
+      "quantidade_g": null,
+      "descricoes": [
+        "Arroz, integral, cozido",
+        "Arroz, tipo 1, cozido"
+      ],
+      "reescrita_s": 17.52,
+      "alimentos_esperados": 1,
+      "alimentos_achados": 1,
+      "registros": 2,
+      "registros_certos": 1,
+      "quantidade_exata": null,
+      "quantidade_indevida": false,
+      "consulta_indevida": false
+    },
+    {
+      "id": "T11",
+      "mensagem": "e se eu trocar por batata doce?",
+      "tipo_esperado": "substituicao",
+      "tipo": "substituicao",
+      "alimentos_da_reescrita": [
+        "batata inglesa cozida",
+        "batata doce"
+      ],
+      "quantidade_da_reescrita": null,
+      "pergunta_do_agente": "e se eu trocar por batata doce?",
+      "origem": "estruturada",
+      "quantidade_g": null,
+      "descricoes": [
+        "Batata, inglesa, cozida",
+        "Batata, doce, cozida",
+        "Batata, doce, crua"
+      ],
+      "reescrita_s": 11.97,
+      "alimentos_esperados": 2,
+      "alimentos_achados": 2,
+      "registros": 3,
+      "registros_certos": 3,
+      "quantidade_exata": false,
+      "quantidade_indevida": false,
+      "consulta_indevida": false
+    },
+    {
+      "id": "T12",
+      "mensagem": "e o grao de bico, tem mais?",
+      "tipo_esperado": "composicao",
+      "tipo": "composicao",
+      "alimentos_da_reescrita": [
+        "feijão carioca"
+      ],
+      "quantidade_da_reescrita": null,
+      "pergunta_do_agente": "feijão carioca tem muita proteína?",
+      "origem": "estruturada",
+      "quantidade_g": null,
+      "descricoes": [
+        "Feijão, carioca, cozido",
+        "Feijão, carioca, cru"
+      ],
+      "reescrita_s": 17.69,
+      "alimentos_esperados": 2,
+      "alimentos_achados": 1,
+      "registros": 2,
+      "registros_certos": 2,
+      "quantidade_exata": null,
+      "quantidade_indevida": false,
+      "consulta_indevida": false
+    },
+    {
+      "id": "T13",
+      "mensagem": "mussarela tem muito sodio?",
+      "tipo_esperado": "composicao",
+      "tipo": "composicao",
+      "alimentos_da_reescrita": [
+        "mussarela"
+      ],
+      "quantidade_da_reescrita": null,
+      "pergunta_do_agente": "mussarela tem muito sodio?",
+      "origem": null,
+      "quantidade_g": null,
+      "descricoes": [],
+      "reescrita_s": 10.44,
+      "alimentos_esperados": 1,
+      "alimentos_achados": 0,
+      "registros": 0,
+      "registros_certos": 0,
+      "quantidade_exata": null,
+      "quantidade_indevida": false,
+      "consulta_indevida": false
+    },
+    {
+      "id": "T14",
+      "mensagem": "qual tem mais fibra, aveia ou linhaça?",
+      "tipo_esperado": "composicao",
+      "tipo": "composicao",
+      "alimentos_da_reescrita": [
+        "aveia",
+        "linhaça"
+      ],
+      "quantidade_da_reescrita": null,
+      "pergunta_do_agente": "qual tem mais fibra, aveia ou linhaça?",
+      "origem": "estruturada",
+      "quantidade_g": null,
+      "descricoes": [
+        "Aveia, flocos, crua",
+        "Linhaça, semente"
+      ],
+      "reescrita_s": 10.86,
+      "alimentos_esperados": 2,
+      "alimentos_achados": 2,
+      "registros": 2,
+      "registros_certos": 2,
+      "quantidade_exata": null,
+      "quantidade_indevida": false,
+      "consulta_indevida": false
+    },
+    {
+      "id": "T15",
+      "mensagem": "sardinha em lata tem omega 3? e calcio?",
+      "tipo_esperado": "composicao",
+      "tipo": "composicao",
+      "alimentos_da_reescrita": [
+        "sardinha em lata"
+      ],
+      "quantidade_da_reescrita": null,
+      "pergunta_do_agente": "sardinha em lata tem omega 3? e calcio?",
+      "origem": "estruturada",
+      "quantidade_g": null,
+      "descricoes": [
+        "Sardinha, assada",
+        "Sardinha, conserva em óleo"
+      ],
+      "reescrita_s": 12.47,
+      "alimentos_esperados": 1,
+      "alimentos_achados": 1,
+      "registros": 2,
+      "registros_certos": 1,
+      "quantidade_exata": null,
+      "quantidade_indevida": false,
+      "consulta_indevida": false
+    },
+    {
+      "id": "T16",
+      "mensagem": "brocolis ou couve, qual tem mais vitamina c",
+      "tipo_esperado": "composicao",
+      "tipo": "composicao",
+      "alimentos_da_reescrita": [
+        "brocolis",
+        "couve"
+      ],
+      "quantidade_da_reescrita": null,
+      "pergunta_do_agente": "brocolis ou couve, qual tem mais vitamina c",
+      "origem": "estruturada",
+      "quantidade_g": null,
+      "descricoes": [
+        "Brócolis, cozido",
+        "Couve, manteiga, crua",
+        "Couve, manteiga, refogada"
+      ],
+      "reescrita_s": 12.64,
+      "alimentos_esperados": 2,
+      "alimentos_achados": 2,
+      "registros": 3,
+      "registros_certos": 3,
+      "quantidade_exata": null,
+      "quantidade_indevida": false,
+      "consulta_indevida": false
+    },
+    {
+      "id": "T17",
+      "mensagem": "posso comer ovo todo dia ou faz mal pro colesterol?",
+      "tipo_esperado": "outro",
+      "tipo": "quantidade",
+      "alimentos_da_reescrita": [
+        "ovo"
+      ],
+      "quantidade_da_reescrita": null,
+      "pergunta_do_agente": "posso comer ovo todo dia ou faz mal pro colesterol?",
+      "origem": "estruturada",
+      "quantidade_g": null,
+      "descricoes": [
+        "Ovo, de galinha, inteiro, cozido/10minutos"
+      ],
+      "reescrita_s": 15.02,
+      "alimentos_esperados": 1,
+      "alimentos_achados": 1,
+      "registros": 1,
+      "registros_certos": 1,
+      "quantidade_exata": null,
+      "quantidade_indevida": false,
+      "consulta_indevida": false
+    },
+    {
+      "id": "T18",
+      "mensagem": "quantas bananas posso comer por dia?",
+      "tipo_esperado": "quantidade",
+      "tipo": "quantidade",
+      "alimentos_da_reescrita": [
+        "banana"
+      ],
+      "quantidade_da_reescrita": null,
+      "pergunta_do_agente": "quantas bananas posso comer por dia?",
+      "origem": "estruturada",
+      "quantidade_g": null,
+      "descricoes": [
+        "Banana, figo, crua",
+        "Banana, maçã, crua",
+        "Banana, ouro, crua"
+      ],
+      "reescrita_s": 15.29,
+      "alimentos_esperados": 1,
+      "alimentos_achados": 1,
+      "registros": 3,
+      "registros_certos": 3,
+      "quantidade_exata": null,
+      "quantidade_indevida": false,
+      "consulta_indevida": false
+    },
+    {
+      "id": "T19",
+      "mensagem": "tomar suco de laranja todo dia de manha faz mal?",
+      "tipo_esperado": "outro",
+      "tipo": "quantidade",
+      "alimentos_da_reescrita": [
+        "suco de laranja"
+      ],
+      "quantidade_da_reescrita": null,
+      "pergunta_do_agente": "tomar suco de laranja todo dia de manha faz mal?",
+      "origem": "estruturada",
+      "quantidade_g": null,
+      "descricoes": [
+        "Laranja, baía, suco",
+        "Laranja, lima, suco",
+        "Laranja, pêra, suco"
+      ],
+      "reescrita_s": 13.05,
+      "alimentos_esperados": 1,
+      "alimentos_achados": 1,
+      "registros": 3,
+      "registros_certos": 3,
+      "quantidade_exata": null,
+      "quantidade_indevida": false,
+      "consulta_indevida": false
+    },
+    {
+      "id": "T20",
+      "mensagem": "jejum intermitente emagrece msm ou é modinha?",
+      "tipo_esperado": "outro",
+      "tipo": null,
+      "alimentos_da_reescrita": null,
+      "quantidade_da_reescrita": null,
+      "pergunta_do_agente": "jejum intermitente emagrece msm ou é modinha?",
+      "origem": null,
+      "quantidade_g": null,
+      "descricoes": [],
+      "reescrita_s": 9.61,
+      "alimentos_esperados": 0,
+      "alimentos_achados": 0,
+      "registros": 0,
+      "registros_certos": 0,
+      "quantidade_exata": null,
+      "quantidade_indevida": false,
+      "consulta_indevida": false
+    },
+    {
+      "id": "T21",
+      "mensagem": "whey protein tem quanta proteina por dose? vale mais q comida?",
+      "tipo_esperado": "composicao",
+      "tipo": "quantidade",
+      "alimentos_da_reescrita": [
+        "whey protein"
+      ],
+      "quantidade_da_reescrita": null,
+      "pergunta_do_agente": "whey protein tem quanta proteina por dose? vale mais q comida?",
+      "origem": null,
+      "quantidade_g": null,
+      "descricoes": [],
+      "reescrita_s": 17.55,
+      "alimentos_esperados": 0,
+      "alimentos_achados": 0,
+      "registros": 0,
+      "registros_certos": 0,
+      "quantidade_exata": null,
+      "quantidade_indevida": false,
+      "consulta_indevida": false
+    },
+    {
+      "id": "T22",
+      "mensagem": "oq é alimento ultraprocessado? como eu identifico no rotulo",
+      "tipo_esperado": "outro",
+      "tipo": null,
+      "alimentos_da_reescrita": null,
+      "quantidade_da_reescrita": null,
+      "pergunta_do_agente": "oq é alimento ultraprocessado? como eu identifico no rotulo",
+      "origem": null,
+      "quantidade_g": null,
+      "descricoes": [],
+      "reescrita_s": 18.04,
+      "alimentos_esperados": 0,
+      "alimentos_achados": 0,
+      "registros": 0,
+      "registros_certos": 0,
+      "quantidade_exata": null,
+      "quantidade_indevida": false,
+      "consulta_indevida": false
+    },
+    {
+      "id": "T23",
+      "mensagem": "peso 80kg e quero bater 1,6 g/kg de proteina, quanto frango tenho q comer?",
+      "tipo_esperado": "quantidade",
+      "tipo": "quantidade",
+      "alimentos_da_reescrita": [
+        "frango"
+      ],
+      "quantidade_da_reescrita": null,
+      "pergunta_do_agente": "peso 80kg e quero bater 1,6 g/kg de proteina, quanto frango tenho q comer?",
+      "origem": "estruturada",
+      "quantidade_g": null,
+      "descricoes": [
+        "Frango, coração, grelhado",
+        "Frango, coxa, com pele, assada",
+        "Frango, coxa, sem pele, cozida"
+      ],
+      "reescrita_s": 22.97,
+      "alimentos_esperados": 1,
+      "alimentos_achados": 1,
+      "registros": 3,
+      "registros_certos": 3,
+      "quantidade_exata": null,
+      "quantidade_indevida": false,
+      "consulta_indevida": false
+    },
+    {
+      "id": "T24",
+      "mensagem": "preciso de uns 18 mg de ferro por dia, se eu comer 100g de figado de boi ja chega?",
+      "tipo_esperado": "quantidade",
+      "tipo": "quantidade",
+      "alimentos_da_reescrita": [
+        "figado de boi"
+      ],
+      "quantidade_da_reescrita": 100.0,
+      "pergunta_do_agente": "preciso de uns 18 mg de ferro por dia, se eu comer 100g de figado de boi ja chega?",
+      "origem": "estruturada",
+      "quantidade_g": 100.0,
+      "descricoes": [
+        "Carne, bovina, fígado, grelhado",
+        "Frango, fígado, cru",
+        "Carne, bovina, fígado, cru"
+      ],
+      "reescrita_s": 10.42,
+      "alimentos_esperados": 1,
+      "alimentos_achados": 1,
+      "registros": 3,
+      "registros_certos": 2,
+      "quantidade_exata": true,
+      "quantidade_indevida": false,
+      "consulta_indevida": false
+    }
+  ]
+}
