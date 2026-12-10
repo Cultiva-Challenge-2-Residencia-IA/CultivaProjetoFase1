@@ -74,6 +74,14 @@ A confirmação da #222 já foi usada e não entra.
 - Os juízes são LLM, sem avaliação humana.
 - Mede se a informação chega à síntese, não a resposta.
 
+## Nota de 10/12/2026, depois da confirmação: falha do critério
+
+O piso de "não sei" correto do limiar e a regra da confirmação comparavam com a `base` recalibrada no `dev`, e não com o produto. Como o `dev` quase não tem "não sei", a calibração baixou o limiar da própria `base` (0,0878 para 0,07), e a comparação deixou passar uma queda de 12 para 6 contra o produto.
+
+Em ciclos novos:
+- o piso compara com o produto (o limiar em uso);
+- o conjunto que calibra o limiar precisa ter perguntas sem cobertura em número parecido com o da confirmação.
+
 ## Nota de 10/12/2026: o conjunto de confirmação (coletado antes de medir)
 
 O conjunto é `perguntas_confirmacao.json`: K001 a K100, 79 gerais e 21 individuais.

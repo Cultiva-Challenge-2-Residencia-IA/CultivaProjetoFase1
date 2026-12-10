@@ -121,7 +121,11 @@ Ela vai para a confirmação, uma vez, com o mantenedor, contra a `base` no limi
 3. **O glossário não muda nada aqui**, como no `dev`.
 4. **O HyDE ganha 5**, quase sem custo no "não sei" (11 contra 12 no limiar do produto).
 
-**Decisão:** do mantenedor (ver o PR #231).
+**Decisão do mantenedor (10/12/2026):**
+- a consulta em inglês **não liga**;
+- o critério tinha uma falha: o piso de "não sei" comparava com a `base` recalibrada no `dev`, e não com o produto;
+- num ciclo novo, com conjunto novo, a consulta em inglês será testada com o piso contra o produto e um limiar mais alto, escolhido no `dev`;
+- este conjunto de confirmação já foi usado e não serve para escolher limiar.
 
 ## Nota de 10/12/2026: glossário ligado no produto
 
