@@ -233,3 +233,70 @@ def test_pedido_so_de_registro_fora_das_areas_nao_traz_a_recusa_junto_da_acao(se
     vazia = servico(criar_llm([])).enviar(CHAT_GERAL, "u2", "c2", "me lembra de comprar frutas amanhã",
                                           contexto=CONTEXTO)
     assert vazia.texto == MENSAGEM_FORA_DAS_AREAS and vazia.acoes == []
+
+
+@pytest.mark.parametrize("item", [
+    {"tipo": "agua.registrar", "quantidade": "NaN", "unidade": "ml"},
+    {"tipo": "agua.registrar", "quantidade": "Infinity", "unidade": "litro"},
+    {"tipo": "agua.registrar", "quantidade": [], "unidade": "copo"},
+    {"tipo": "refeicao.registrar", "refeicao_id": "m-almoco", "status": []},
+    {"tipo": "refeicao.registrar", "refeicao_id": "m-almoco", "status": {"x": 1}},
+    {"tipo": "tarefa.criar", "titulo": "Estudar", "data": "2026-12-11", "categoria": ["Estudos"]},
+    {"tipo": "tarefa.criar", "titulo": "Estudar", "data": ["2026-12-11"], "hora": {"h": 1}},
+    {"tipo": ["agua.registrar"]},
+])
+def test_saida_estranha_do_llm_e_descartada_sem_derrubar_as_validas(item):
+    validas = [{"tipo": "agua.registrar", "quantidade": 500, "unidade": "ml"}]
+    acoes = validar_acoes({"acoes": [item] + validas}, HOJE, PLANO)
+    assert [a.argumentos for a in acoes if a.tipo == "agua.registrar"][-1] == {"amount": 2}
+    assert all(a.argumentos != {} for a in acoes)
+
+
+def test_saida_estranha_nao_derruba_o_chat(servico):
+    llm = _llm([{"tipo": "agua.registrar", "quantidade": "NaN", "unidade": "ml"}])
+    resposta = servico(llm).enviar(AREA_NUTRICAO, "u1", "c1", "bebi água agora", contexto=CONTEXTO)
+    assert resposta.texto and resposta.acoes == []
+
+
+@pytest.mark.parametrize("quantidade, unidade, copos", [
+    ("2,6", "litro", None),   # 2.600 ml passa do limite antes de arredondar
+    ("2,5", "litro", 10),
+    (375, "ml", 2),           # meio copo arredonda para cima
+    (100, "ml", None),        # menos de meio copo não vira registro
+    (11, "copo", None),
+])
+def test_limite_de_agua_vale_em_ml_antes_de_arredondar(quantidade, unidade, copos):
+    acoes = validar_acoes({"acoes": [{"tipo": "agua.registrar", "quantidade": quantidade, "unidade": unidade}]},
+                          HOJE, PLANO)
+    assert [a.argumentos["amount"] for a in acoes] == ([copos] if copos else [])
+
+
+def test_chamada_das_acoes_nao_leva_texto_ao_trace_mesmo_com_consentimento(monkeypatch):
+    from src import observabilidade as obs
+
+    vistos = []
+
+    class Obs:
+        def update(self, **kwargs):
+            vistos.append(("update", kwargs))
+
+    class Cliente:
+        def start_as_current_observation(self, **kwargs):
+            from contextlib import nullcontext
+            vistos.append(("abre", kwargs))
+            return nullcontext(Obs())
+
+    monkeypatch.setattr(obs, "_cliente", Cliente())
+    marca = obs.definir_texto_permitido(True)
+    try:
+        def llm(sistema, usuario):
+            with obs.observacao("acoes", tipo="generation", input=[usuario]) as o:
+                o.update(output='{"acoes": [{"titulo": "Ligar para a Ana"}]}', usage_details={"input": 1})
+            return {"acoes": [{"tipo": "tarefa.criar", "titulo": "Ligar para a Ana", "data": "2026-12-11"}]}
+        acoes = propor_acoes("me lembra de ligar pra Ana amanhã", CONTEXTO, llm)
+        assert obs.texto_permitido()  # o consentimento do resto do pedido continua valendo
+    finally:
+        obs.restaurar_texto_permitido(marca)
+    assert acoes and acoes[0].argumentos["label"] == "Ligar para a Ana"
+    enviado = repr(vistos)
+    assert "Ana" not in enviado and "usage_details" in enviado

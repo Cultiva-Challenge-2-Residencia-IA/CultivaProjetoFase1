@@ -19,6 +19,7 @@ tarefa que a pessoa não pediu (RN01). Sem LLM, nenhuma ação. Quem chama só c
 
 import datetime as dt
 import json
+import math
 import re
 from typing import Any, Callable, Dict, List, Literal, Optional, Sequence, Tuple
 
@@ -26,6 +27,7 @@ from pydantic import BaseModel
 
 from src.guardrails.injection import has_prompt_injection
 from src.guardrails.pii import PADROES_PII
+from src.observabilidade import definir_texto_permitido, restaurar_texto_permitido
 from src.retrieval.hybrid_retriever import normalize_text
 
 LLMJson = Callable[[str, str], Optional[Dict[str, Any]]]
@@ -167,7 +169,8 @@ def _tarefa(item: Dict[str, Any], hoje: Optional[dt.date],
         hora = str(hora).strip()
         if not re.fullmatch(r"([01]\d|2[0-3]):[0-5]\d", hora):
             return None
-    categoria = item.get("categoria") if item.get("categoria") in CATEGORIAS_TAREFA else "Pessoal"
+    categoria = item.get("categoria")
+    categoria = categoria if isinstance(categoria, str) and categoria in CATEGORIAS_TAREFA else "Pessoal"
     quando = data.strftime("%d/%m/%Y") + (f" às {hora}" if hora else "")
     return AcaoProposta(tipo="tarefa.criar",
                         argumentos={"label": label, "due_date": data.isoformat(), "due_time": hora,
@@ -189,11 +192,16 @@ def _agua(item: Dict[str, Any]) -> Optional[AcaoProposta]:
         quantidade = float(str(item.get("quantidade")).replace(",", "."))
     except (TypeError, ValueError):
         return None
-    if unidade not in por_unidade or quantidade <= 0:
+    # NaN e infinito ("NaN", "Infinity") passam pelo float(): saem aqui, antes de qualquer conta.
+    if unidade not in por_unidade or not math.isfinite(quantidade) or quantidade <= 0:
         return None
     ml = quantidade * por_unidade[unidade]
-    copos = round(ml / ML_POR_COPO)
-    if not 1 <= copos <= COPOS_MAXIMO:
+    # O limite vale em ml, antes de arredondar: 2,6 litros (2.600 ml) passa de 10 copos e sai. Dentro dele,
+    # arredonda para o copo mais próximo (meio copo para cima); menos de meio copo não vira registro.
+    if ml > COPOS_MAXIMO * ML_POR_COPO:
+        return None
+    copos = math.floor(ml / ML_POR_COPO + 0.5)
+    if copos < 1:
         return None
     plural = "copo" if copos == 1 else "copos"
     return AcaoProposta(tipo="agua.registrar", argumentos={"amount": copos},
@@ -202,7 +210,7 @@ def _agua(item: Dict[str, Any]) -> Optional[AcaoProposta]:
 
 def _refeicao(item: Dict[str, Any], refeicoes: Dict[str, str]) -> Optional[AcaoProposta]:
     meal_id, status = str(item.get("refeicao_id") or "").strip(), item.get("status")
-    if not _de_hoje(item) or meal_id not in refeicoes or status not in STATUS_REFEICAO:
+    if not _de_hoje(item) or meal_id not in refeicoes or not isinstance(status, str) or status not in STATUS_REFEICAO:
         return None
     return AcaoProposta(tipo="refeicao.registrar", argumentos={"mealId": meal_id, "status": status},
                         texto=f"Marcar “{refeicoes[meal_id]}” de hoje como {STATUS_REFEICAO[status]}.")
@@ -219,13 +227,16 @@ def validar_acoes(bruto: Any, hoje: Optional[dt.date], refeicoes: Dict[str, str]
         if not isinstance(item, dict):
             continue
         tipo = item.get("tipo")
-        if tipo == "tarefa.criar":
-            acao = _tarefa(item, hoje, mascarados)
-        elif tipo == "agua.registrar":
-            acao = _agua(item)
-        elif tipo == "refeicao.registrar":
-            acao = _refeicao(item, refeicoes)
-        else:
+        try:
+            if tipo == "tarefa.criar":
+                acao = _tarefa(item, hoje, mascarados)
+            elif tipo == "agua.registrar":
+                acao = _agua(item)
+            elif tipo == "refeicao.registrar":
+                acao = _refeicao(item, refeicoes)
+            else:
+                acao = None
+        except (TypeError, ValueError, OverflowError):  # tipo inesperado que escapou das conferências
             acao = None
         chave = acao and (acao.tipo, json.dumps(acao.argumentos, sort_keys=True))
         if acao is not None and chave not in vistas:
@@ -261,8 +272,16 @@ def propor_acoes(mensagem: str, contexto: Any, llm: Optional[LLMJson],
         "calendario": calendario(hoje),
         "refeicoes_do_plano": [{"id": i, "nome": n} for i, n in refeicoes.items()],
     }
+    # Só os tipos das ações vão ao Langfuse: a generation desta chamada (Ollama ou reserva do Groq) sai sem
+    # entrada nem saída, mesmo com o consentimento do texto (revisão do #235).
+    marca = definir_texto_permitido(False)
     try:
         bruto = llm(SISTEMA_ACOES, json.dumps(entrada, ensure_ascii=False))
     except Exception:  # LLM fora ou tempo esgotado: sem ações, a resposta segue igual
         return []
-    return validar_acoes(bruto, hoje, refeicoes, mascarados)
+    finally:
+        restaurar_texto_permitido(marca)
+    try:
+        return validar_acoes(bruto, hoje, refeicoes, mascarados)
+    except Exception:  # noqa: BLE001 - saída inesperada do LLM nunca derruba a resposta do chat
+        return []

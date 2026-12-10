@@ -79,7 +79,8 @@ Consequências práticas do RAG:
   - o código confere cada ação e descarta formato errado, data fora do calendário, refeição fora do plano, quantidade fora do limite e registro de outro dia;
   - as datas vêm de um calendário de 7 dias montado pela `data_local` do contexto, e sem ela nenhuma tarefa é proposta;
   - no `test2` (`eval/acoes/resultados.md`): tipo 1,00, argumentos 0,92, nenhuma ação indevida e 2,6 s de mediana por chamada; só com o pré-filtro, 0,80, 0,76 e 0,067;
-  - no Langfuse vão só os tipos das ações.
+  - no Langfuse vão só os tipos das ações: a generation do LLM das ações (Ollama ou reserva do Groq) sai sem entrada nem saída, mesmo com o consentimento do texto;
+  - saída estranha do LLM (NaN, infinito, lista no lugar de texto) descarta só o item, sem derrubar a resposta; o limite de água vale em ml antes de arredondar (2,6 litros sai), e dentro dele arredonda para o copo mais próximo, com menos de meio copo descartado;
   - a mensagem vai ao LLM com a máscara de dados pessoais, e o valor mascarado volta ao rótulo da tarefa depois (é a conta da própria pessoa); marcador sem valor único na mensagem descarta a tarefa;
   - pedido só de registro classificado como fora das áreas: as ações saem antes da mensagem fixa, e, com ação válida, o texto é `TEXTO_SO_ACOES` em vez da recusa;
   - o App grava `messages.actions`: as migrações `202612100001_general_chat` e `202612100002_chat_actions` precisam estar no Supabase antes da release do App que usa o campo.

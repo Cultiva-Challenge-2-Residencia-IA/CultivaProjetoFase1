@@ -39,7 +39,7 @@ uv run python -m src.evaluation.acoes medir --split dev|test --execucao N
    - "salva aí", numa tarefa;
    - "lembra eu de...";
    - "almoço do plano ok ✅".
-   
+
    O pré-filtro foi ampliado olhando o `dev`, e o `test` trouxe formas de pedir que o `dev` não tinha. Uma lista de palavras sempre vai perder algo.
 2. **Quando o LLM é chamado, ele acerta:**
    - o tipo certo em todos os 22 casos com ação que passaram;
