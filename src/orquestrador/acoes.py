@@ -20,12 +20,12 @@ tarefa que a pessoa não pediu (RN01). Sem LLM, nenhuma ação. Quem chama só c
 import datetime as dt
 import json
 import re
-from typing import Any, Callable, Dict, List, Literal, Optional, Sequence
+from typing import Any, Callable, Dict, List, Literal, Optional, Sequence, Tuple
 
 from pydantic import BaseModel
 
 from src.guardrails.injection import has_prompt_injection
-from src.guardrails.pii import mascarar_dados_pessoais
+from src.guardrails.pii import PADROES_PII
 from src.retrieval.hybrid_retriever import normalize_text
 
 LLMJson = Callable[[str, str], Optional[Dict[str, Any]]]
@@ -113,15 +113,50 @@ def calendario(hoje: Optional[dt.date], dias: int = 7) -> List[str]:
     return linhas
 
 
-def _rotulo(texto: Any) -> Optional[str]:
-    rotulo = " ".join(str(texto or "").split())
+_MARCADOR_PII = re.compile(r"\[[A-Z]+\]")
+MARCADORES_PII = frozenset(_MARCADOR_PII.search(m).group(0) for _, m in PADROES_PII)
+
+
+def mascarar_guardando(texto: str) -> Tuple[str, Dict[str, List[str]]]:
+    """A máscara de dados pessoais do LLM, guardando o valor original de cada marcador.
+
+    O rótulo da tarefa é gravado na conta da própria pessoa: o telefone que ela pediu para lembrar
+    volta ao lugar do `[TELEFONE]` depois do LLM (revisão do #235)."""
+    valores: Dict[str, List[str]] = {}
+    for padrao, modelo in PADROES_PII:
+        marcador = _MARCADOR_PII.search(modelo).group(0)
+
+        def trocar(m: re.Match, marcador: str = marcador, modelo: str = modelo, padrao: re.Pattern = padrao) -> str:
+            prefixo = m.group(1) if padrao.groups else ""
+            valores.setdefault(marcador, []).append(m.group(0)[len(prefixo):])
+            return m.expand(modelo)
+
+        texto = padrao.sub(trocar, texto)
+    return texto, valores
+
+
+def restaurar_mascara(texto: str, valores: Dict[str, List[str]]) -> Optional[str]:
+    """Devolve os valores mascarados; None se um marcador não tiver valor único na mensagem."""
+    for marcador in set(_MARCADOR_PII.findall(texto)) & MARCADORES_PII:
+        originais = set(valores.get(marcador, []))
+        if len(originais) != 1:
+            return None
+        texto = texto.replace(marcador, originais.pop())
+    return texto
+
+
+def _rotulo(texto: Any, mascarados: Optional[Dict[str, List[str]]] = None) -> Optional[str]:
+    rotulo = restaurar_mascara(" ".join(str(texto or "").split()), mascarados or {})
+    if rotulo is None:
+        return None
     if not rotulo or len(rotulo) > TAMANHO_MAXIMO_DO_LABEL or has_prompt_injection(rotulo):
         return None
     return rotulo
 
 
-def _tarefa(item: Dict[str, Any], hoje: Optional[dt.date]) -> Optional[AcaoProposta]:
-    label = _rotulo(item.get("titulo"))
+def _tarefa(item: Dict[str, Any], hoje: Optional[dt.date],
+            mascarados: Optional[Dict[str, List[str]]] = None) -> Optional[AcaoProposta]:
+    label = _rotulo(item.get("titulo"), mascarados)
     data = _data_local(item.get("data"))
     if hoje is None or label is None or data is None or not 0 <= (data - hoje).days <= DIAS_MAXIMO_TAREFA:
         return None
@@ -173,8 +208,10 @@ def _refeicao(item: Dict[str, Any], refeicoes: Dict[str, str]) -> Optional[AcaoP
                         texto=f"Marcar “{refeicoes[meal_id]}” de hoje como {STATUS_REFEICAO[status]}.")
 
 
-def validar_acoes(bruto: Any, hoje: Optional[dt.date], refeicoes: Dict[str, str]) -> List[AcaoProposta]:
-    """Confere a saída do LLM; o que estiver fora do formato é descartado."""
+def validar_acoes(bruto: Any, hoje: Optional[dt.date], refeicoes: Dict[str, str],
+                  mascarados: Optional[Dict[str, List[str]]] = None) -> List[AcaoProposta]:
+    """Confere a saída do LLM; o que estiver fora do formato é descartado. `mascarados` traz os valores
+    que a máscara de dados pessoais tirou da mensagem, para voltarem ao rótulo da tarefa."""
     itens = bruto.get("acoes") if isinstance(bruto, dict) else None
     acoes: List[AcaoProposta] = []
     vistas = set()
@@ -183,7 +220,7 @@ def validar_acoes(bruto: Any, hoje: Optional[dt.date], refeicoes: Dict[str, str]
             continue
         tipo = item.get("tipo")
         if tipo == "tarefa.criar":
-            acao = _tarefa(item, hoje)
+            acao = _tarefa(item, hoje, mascarados)
         elif tipo == "agua.registrar":
             acao = _agua(item)
         elif tipo == "refeicao.registrar":
@@ -218,8 +255,9 @@ def propor_acoes(mensagem: str, contexto: Any, llm: Optional[LLMJson],
     hoje = _data_local(getattr(contexto, "data_local", None))
     nutricao = getattr(contexto, "nutricao", None)
     refeicoes = _refeicoes_do_plano(getattr(nutricao, "refeicoes", None) or [])
+    mascarada, mascarados = mascarar_guardando(mensagem)
     entrada = {
-        "mensagem": mascarar_dados_pessoais(mensagem),
+        "mensagem": mascarada,
         "calendario": calendario(hoje),
         "refeicoes_do_plano": [{"id": i, "nome": n} for i, n in refeicoes.items()],
     }
@@ -227,4 +265,4 @@ def propor_acoes(mensagem: str, contexto: Any, llm: Optional[LLMJson],
         bruto = llm(SISTEMA_ACOES, json.dumps(entrada, ensure_ascii=False))
     except Exception:  # LLM fora ou tempo esgotado: sem ações, a resposta segue igual
         return []
-    return validar_acoes(bruto, hoje, refeicoes)
+    return validar_acoes(bruto, hoje, refeicoes, mascarados)

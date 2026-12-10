@@ -81,6 +81,9 @@ MENSAGEM_FORA_DAS_AREAS = (
     "Não consigo ajudar com essa pergunta. O CULTIVA responde sobre Nutrição, Saúde Física e Estudos, "
     "sempre com base em fontes verificadas."
 )
+# Pedido só de registro, fora das áreas ("me lembra de pagar a conta amanhã"): com ação proposta, a
+# recusa daria a entender que nada foi feito; o texto apresenta o cartão da ação (#180).
+TEXTO_SO_ACOES = "Posso anotar isso para você no app. Confira abaixo e confirme se estiver certo."
 # Nota legal fixa de cada área (RN02): quando está no texto, o profissional já foi indicado (issue #219).
 NOTA_LEGAL_POR_AREA = {AREA_NUTRICAO: LAW_8234_COMPLIANCE_NOTICE, AREA_SAUDE_FISICA: AVISO_LEI_9696}
 # Pedido individual com condição de saúde (issue #129): o encaminhamento entra por código.
@@ -722,7 +725,9 @@ class ServicoDeChat:
                                            contexto=contexto, sinais=sinais)
                 # Só a mensagem que passou pelos Portões pode virar Fato do Usuário ou ação proposta.
                 self._extrair(usuario_id, conversa_id, mensagem)
-                if self.acoes_propostas:
+                if "acoes" in sinais:  # já propostas antes da mensagem fixa de fora das áreas
+                    resposta.acoes = sinais["acoes"]
+                elif self.acoes_propostas:
                     inicio_acoes = time.perf_counter()
                     resposta.acoes = propor_acoes(mensagem, contexto, self.llm, sinais.get("registro"))
                     tempos["acoes"] = time.perf_counter() - inicio_acoes
@@ -921,8 +926,14 @@ class ServicoDeChat:
                 return self._fixa(chat, usuario_id, conversa_id, "fora_das_areas", mensagem, MENSAGEM_ESTUDOS, intencao)
             # Chat de área: pergunta de conteúdo sem área vai ao agente do próprio chat, como sem a intenção.
             if (chat == CHAT_GERAL and not sem_llm) or (intencao is not None and intencao not in INTENCOES_DE_CONTEUDO):
-                return self._fixa(chat, usuario_id, conversa_id, "fora_das_areas", mensagem,
-                                  MENSAGEM_FORA_DAS_AREAS, intencao)
+                texto = MENSAGEM_FORA_DAS_AREAS
+                if self.acoes_propostas:
+                    # As ações saem antes da mensagem fixa, para a recusa não acompanhar o cartão (#180).
+                    inicio_acoes = time.perf_counter()
+                    sinais["acoes"] = propor_acoes(mensagem, contexto, self.llm, reescrita.registro)
+                    tempos["acoes"] = time.perf_counter() - inicio_acoes
+                    texto = TEXTO_SO_ACOES if sinais["acoes"] else texto
+                return self._fixa(chat, usuario_id, conversa_id, "fora_das_areas", mensagem, texto, intencao)
             # Sem termo de área e sem LLM: o agente do chat (no geral, o de Nutrição) responde ou dá o
             # "não sei" fora do domínio, como antes da issue #99.
             area = chat if chat != CHAT_GERAL else AREA_NUTRICAO

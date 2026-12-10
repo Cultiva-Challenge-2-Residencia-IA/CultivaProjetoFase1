@@ -189,3 +189,47 @@ def test_validar_le_o_registro_so_quando_e_booleano():
                       com_registro=True).registro is True
     assert reescrever("x", [], lambda s, u: {"pergunta_completa": "x", "subperguntas": [], "registro": True}
                       ).registro is None
+
+
+def test_rotulo_da_tarefa_recebe_de_volta_o_dado_mascarado():
+    from src.guardrails.pii import mascarar_dados_pessoais
+    from src.orquestrador.acoes import mascarar_guardando
+
+    mensagem = "me lembra de ligar pro (11) 98765-4321 amanhã e de responder ana@x.com"
+    mascarada, _ = mascarar_guardando(mensagem)
+    assert mascarada == mascarar_dados_pessoais(mensagem)  # o LLM recebe a mesma máscara de sempre
+    tarefa = [{"tipo": "tarefa.criar", "titulo": "Ligar para [TELEFONE]", "data": "2026-12-11"}]
+    llm = _llm(tarefa)
+    acoes = propor_acoes(mensagem, CONTEXTO, llm)
+    assert "98765-4321" not in llm.chamadas[0][1]
+    assert acoes[0].argumentos["label"] == "Ligar para (11) 98765-4321"
+    # Marcador sem valor único na mensagem: a tarefa é descartada, sem gravar o marcador no App.
+    dois = "me lembra de ligar pro (11) 98765-4321 ou pro (21) 91234-5678 amanhã"
+    assert propor_acoes(dois, CONTEXTO, _llm(tarefa)) == []
+    sem = [{"tipo": "tarefa.criar", "titulo": "Responder [EMAIL]", "data": "2026-12-11"}]
+    assert propor_acoes("me lembra de responder amanhã", CONTEXTO, _llm(sem)) == []
+
+
+def test_pedido_so_de_registro_fora_das_areas_nao_traz_a_recusa_junto_da_acao(servico):
+    from src.chat.servico import MENSAGEM_FORA_DAS_AREAS, TEXTO_SO_ACOES
+
+    tarefa = [{"tipo": "tarefa.criar", "titulo": "Comprar frutas", "data": "2026-12-11"}]
+
+    def criar_llm(acoes):
+        def llm(sistema, usuario):
+            if sistema == SISTEMA_ACOES:
+                return {"acoes": acoes}
+            return {"pergunta_completa": "me lembra de comprar frutas amanhã", "subperguntas": [],
+                    "intencao": "fora_do_tema", "registro": True}
+        return llm
+    servico(criar_llm(tarefa)).enviar(CHAT_GERAL, "u1", "c1", "oi")
+    resposta = servico(criar_llm(tarefa)).enviar(CHAT_GERAL, "u1", "c1", "me lembra de comprar frutas amanhã",
+                                                 contexto=CONTEXTO)
+    assert resposta.tipo == "fora_das_areas"
+    assert resposta.texto == TEXTO_SO_ACOES and len(resposta.acoes) == 1
+    assert "acoes" in resposta.tempos
+    # Sem ação válida, a recusa de sempre.
+    servico(criar_llm([])).enviar(CHAT_GERAL, "u2", "c2", "oi")
+    vazia = servico(criar_llm([])).enviar(CHAT_GERAL, "u2", "c2", "me lembra de comprar frutas amanhã",
+                                          contexto=CONTEXTO)
+    assert vazia.texto == MENSAGEM_FORA_DAS_AREAS and vazia.acoes == []
