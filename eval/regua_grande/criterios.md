@@ -1,6 +1,6 @@
-# Régua grande: plano (issue #229)
+# Régua grande: critérios (issue #229)
 
-Plano de 10/12/2026, registrado antes de escrever qualquer caso. Vira `eval/regua_grande/criterios.md` quando a equipe aprovar as cotas, os tipos e a origem.
+Plano de 10/12/2026, registrado antes de escrever qualquer caso. **Cotas, tipos e origem aprovados pelo mantenedor em 10/12/2026.** A ordem de montagem começa pelo `dev` de Saúde Física e de Nutrição, onde já há perguntas reais. A calibração com profissionais vem depois da linha de base e não trava o resto; quem são os dois profissionais ainda não está definido.
 
 ## Por que
 
@@ -62,7 +62,7 @@ A régua atual (#118) tem 39 casos no `dev` e 30 no `test`.
 
 ## Passos
 
-1. Aprovar este plano (cotas, tipos e origem).
+1. ~~Aprovar este plano (cotas, tipos e origem).~~ Aprovado em 10/12/2026.
 2. Montar o `dev`: reaproveitar as perguntas já vistas e escrever o que falta por tipo, com a cobertura decidida às cegas.
 3. Medir a linha de base da `develop` no `dev`, com 3 execuções, e registrar a dispersão.
 4. Coletar e escrever o `test` às cegas, com o SHA-256 registrado.
