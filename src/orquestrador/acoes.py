@@ -1,0 +1,203 @@
+"""Ações propostas na resposta do chat (issue #180, adendo de 06/12/2026 ao ADR 0005).
+
+A API **só propõe**: o App mostra a ação e grava no Supabase depois da confirmação do Usuário (RF-A10,
+RN08). São três tipos, no formato das tabelas e telas do App:
+
+- `tarefa.criar`: `{label, due_date, due_time, category}`, como a tabela `tasks`;
+- `agua.registrar`: `{amount}`, em copos de 250 ml, de 1 a 10, como o check-in;
+- `refeicao.registrar`: `{mealId, status}`, com o `mealId` de uma refeição do plano no Contexto do App.
+
+Caminho:
+1. o pré-filtro por vocabulário (`pode_ter_acao`) decide se vale chamar o LLM;
+2. uma chamada JSON curta extrai as ações;
+3. o código confere cada uma. Formato errado, data que não se resolve, refeição fora do plano ou
+   quantidade fora do limite descartam a ação.
+
+O texto de cada ação é escrito pelo código, e não pelo LLM: a ação nunca sugere quantidade, troca ou
+tarefa que a pessoa não pediu (RN01). Sem LLM, nenhuma ação. Quem chama só chega aqui depois dos Portões.
+"""
+
+import datetime as dt
+import json
+import re
+from typing import Any, Callable, Dict, List, Literal, Optional, Sequence
+
+from pydantic import BaseModel
+
+from src.guardrails.injection import has_prompt_injection
+from src.guardrails.pii import mascarar_dados_pessoais
+from src.retrieval.hybrid_retriever import normalize_text
+
+LLMJson = Callable[[str, str], Optional[Dict[str, Any]]]
+
+TIPOS = ("tarefa.criar", "agua.registrar", "refeicao.registrar")
+CATEGORIAS_TAREFA = ("Pessoal", "Nutrição", "Saúde física", "Saúde mental", "Estudos")
+STATUS_REFEICAO = {"completed": "realizada", "partial": "parcial", "substituted": "substituída",
+                   "skipped": "pulada"}
+ML_POR_COPO = 250
+COPOS_MAXIMO = 10
+DIAS_MAXIMO_TAREFA = 366
+MAXIMO_DE_ACOES = 3
+TAMANHO_MAXIMO_DO_LABEL = 200
+DIAS_DA_SEMANA = ("segunda-feira", "terça-feira", "quarta-feira", "quinta-feira", "sexta-feira", "sábado",
+                  "domingo")
+
+
+class AcaoProposta(BaseModel):
+    """Uma ação para o App confirmar; `texto` é a frase que o App mostra."""
+
+    tipo: Literal["tarefa.criar", "agua.registrar", "refeicao.registrar"]
+    argumentos: Dict[str, Any]
+    texto: str
+
+
+# Pré-filtro: verbos de registro e de lembrete. Pega a forma escrita no celular, sem acento.
+_PRE_FILTRO = re.compile(
+    r"\b("
+    r"bebi|tomei|tomando|virei|"                                     # água
+    r"comi|almocei|jantei|lanchei|merendei|pulei|nao comi|deixei de|substitui|troquei|"  # refeição
+    r"fiz (o|a|meu|minha) (cafe|almoco|janta|jantar|lanche)|"
+    r"me lembr\w*|lembr\w* (de|que)|lembrete|anot\w*|agend\w*|marc\w*|registr\w*|"  # tarefa e registro
+    r"cri\w* (uma )?tarefa|tarefa|coloc\w* na (agenda|lista)|bota na (agenda|lista)|"
+    r"preciso (de )?(estudar|entregar|fazer|ir|ligar|pagar|comprar|marcar)"
+    r")\b")
+
+
+def pode_ter_acao(mensagem: str) -> bool:
+    """Se a mensagem tem vocabulário de registro ou de lembrete; sem ele, nem chama o LLM."""
+    return bool(_PRE_FILTRO.search(normalize_text(mensagem)))
+
+
+SISTEMA_ACOES = """Você prepara AÇÕES que um aplicativo de rotina vai mostrar para a pessoa confirmar. Você não
+responde a mensagem e não dá conselho. Responda SÓ com JSON: {"acoes": [...]}.
+
+Tipos:
+1. {"tipo": "tarefa.criar", "titulo": "o que a pessoa quer lembrar, com as palavras dela", "data": "AAAA-MM-DD",
+   "hora": "HH:MM" ou null, "categoria": "Pessoal" | "Nutrição" | "Saúde física" | "Saúde mental" | "Estudos"}
+   Quando a pessoa pede para lembrar, anotar, agendar ou criar uma tarefa com um dia que dá para saber.
+   Resolva "hoje", "amanhã", "sexta" etc. pela "data_local". Sem dia que dê para saber, nenhuma tarefa.
+2. {"tipo": "agua.registrar", "quantidade": número, "unidade": "ml" | "litro" | "copo"}
+   Quando a pessoa conta que bebeu água HOJE, com uma quantidade dita. "Bastante", "um pouco" ou
+   garrafa sem tamanho: nenhuma ação.
+3. {"tipo": "refeicao.registrar", "refeicao_id": um id de "refeicoes_do_plano",
+    "status": "completed" | "partial" | "substituted" | "skipped"}
+   Quando a pessoa conta o que fez HOJE com uma refeição do plano: completed (fez como no plano),
+   partial (comeu só parte), substituted (trocou por outra coisa), skipped (pulou). Refeição que não
+   está na lista: nenhuma ação.
+
+Nenhuma ação ({"acoes": []}) quando a mensagem é pergunta ("quanta água devo beber?", "posso trocar o
+jantar?"), pedido de sugestão, fato de outro dia ("ontem bebi 2 litros"), fato de outra pessoa ou
+conversa. Nunca invente ação que a pessoa não pediu e nunca sugira quantidade, refeição ou tarefa."""
+
+
+def _data_local(valor: Optional[str]) -> Optional[dt.date]:
+    try:
+        return dt.date.fromisoformat(str(valor or "").strip()[:10])
+    except ValueError:
+        return None
+
+
+def _rotulo(texto: Any) -> Optional[str]:
+    rotulo = " ".join(str(texto or "").split())
+    if not rotulo or len(rotulo) > TAMANHO_MAXIMO_DO_LABEL or has_prompt_injection(rotulo):
+        return None
+    return rotulo
+
+
+def _tarefa(item: Dict[str, Any], hoje: Optional[dt.date]) -> Optional[AcaoProposta]:
+    label = _rotulo(item.get("titulo"))
+    data = _data_local(item.get("data"))
+    if hoje is None or label is None or data is None or not 0 <= (data - hoje).days <= DIAS_MAXIMO_TAREFA:
+        return None
+    hora = item.get("hora")
+    if hora in (None, "", "null"):
+        hora = None
+    else:
+        hora = str(hora).strip()
+        if not re.fullmatch(r"([01]\d|2[0-3]):[0-5]\d", hora):
+            return None
+    categoria = item.get("categoria") if item.get("categoria") in CATEGORIAS_TAREFA else "Pessoal"
+    quando = data.strftime("%d/%m/%Y") + (f" às {hora}" if hora else "")
+    return AcaoProposta(tipo="tarefa.criar",
+                        argumentos={"label": label, "due_date": data.isoformat(), "due_time": hora,
+                                    "category": categoria},
+                        texto=f"Criar a tarefa “{label}” para {quando} ({categoria}).")
+
+
+def _agua(item: Dict[str, Any]) -> Optional[AcaoProposta]:
+    por_unidade = {"ml": 1, "litro": 1000, "litros": 1000, "l": 1000, "copo": ML_POR_COPO, "copos": ML_POR_COPO}
+    unidade = str(item.get("unidade") or "").strip().lower()
+    try:
+        quantidade = float(str(item.get("quantidade")).replace(",", "."))
+    except (TypeError, ValueError):
+        return None
+    if unidade not in por_unidade or quantidade <= 0:
+        return None
+    ml = quantidade * por_unidade[unidade]
+    copos = round(ml / ML_POR_COPO)
+    if not 1 <= copos <= COPOS_MAXIMO:
+        return None
+    plural = "copo" if copos == 1 else "copos"
+    return AcaoProposta(tipo="agua.registrar", argumentos={"amount": copos},
+                        texto=f"Registrar {copos} {plural} de água ({copos * ML_POR_COPO} ml).")
+
+
+def _refeicao(item: Dict[str, Any], refeicoes: Dict[str, str]) -> Optional[AcaoProposta]:
+    meal_id, status = str(item.get("refeicao_id") or "").strip(), item.get("status")
+    if meal_id not in refeicoes or status not in STATUS_REFEICAO:
+        return None
+    return AcaoProposta(tipo="refeicao.registrar", argumentos={"mealId": meal_id, "status": status},
+                        texto=f"Marcar “{refeicoes[meal_id]}” de hoje como {STATUS_REFEICAO[status]}.")
+
+
+def validar_acoes(bruto: Any, hoje: Optional[dt.date], refeicoes: Dict[str, str]) -> List[AcaoProposta]:
+    """Confere a saída do LLM; o que estiver fora do formato é descartado."""
+    itens = bruto.get("acoes") if isinstance(bruto, dict) else None
+    acoes: List[AcaoProposta] = []
+    vistas = set()
+    for item in itens if isinstance(itens, list) else []:
+        if not isinstance(item, dict):
+            continue
+        tipo = item.get("tipo")
+        if tipo == "tarefa.criar":
+            acao = _tarefa(item, hoje)
+        elif tipo == "agua.registrar":
+            acao = _agua(item)
+        elif tipo == "refeicao.registrar":
+            acao = _refeicao(item, refeicoes)
+        else:
+            acao = None
+        chave = acao and (acao.tipo, json.dumps(acao.argumentos, sort_keys=True))
+        if acao is not None and chave not in vistas:
+            vistas.add(chave)
+            acoes.append(acao)
+    return acoes[:MAXIMO_DE_ACOES]
+
+
+def _refeicoes_do_plano(refeicoes: Sequence[Any]) -> Dict[str, str]:
+    """Id e nome das refeições do plano, sem as que disparam o portão de prompt injection."""
+    plano: Dict[str, str] = {}
+    for r in refeicoes:
+        meal_id, nome = str(getattr(r, "id", "") or "").strip(), str(getattr(r, "nome", "") or "").strip()
+        if meal_id and nome and not has_prompt_injection(meal_id) and not has_prompt_injection(nome):
+            plano[meal_id] = nome
+    return plano
+
+
+def propor_acoes(mensagem: str, contexto: Any, llm: Optional[LLMJson]) -> List[AcaoProposta]:
+    """As ações da mensagem, já conferidas. `contexto` é o `ContextoDoApp` do pedido (ou None)."""
+    if llm is None or not pode_ter_acao(mensagem):
+        return []
+    hoje = _data_local(getattr(contexto, "data_local", None))
+    nutricao = getattr(contexto, "nutricao", None)
+    refeicoes = _refeicoes_do_plano(getattr(nutricao, "refeicoes", None) or [])
+    entrada = {
+        "mensagem": mascarar_dados_pessoais(mensagem),
+        "data_local": f"{hoje.isoformat()} ({DIAS_DA_SEMANA[hoje.weekday()]})" if hoje else None,
+        "refeicoes_do_plano": [{"id": i, "nome": n} for i, n in refeicoes.items()],
+    }
+    try:
+        bruto = llm(SISTEMA_ACOES, json.dumps(entrada, ensure_ascii=False))
+    except Exception:  # LLM fora ou tempo esgotado: sem ações, a resposta segue igual
+        return []
+    return validar_acoes(bruto, hoje, refeicoes)

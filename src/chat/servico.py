@@ -35,7 +35,7 @@ from src.chat.fatos import FatosSQLite
 from src.chat.lacunas import LacunasSQLite
 from src.agent.contexto_externo import LIMITE_EXTERNO
 from src.agent.llm_client import EXIGE_LLM, EXTERNO_PERMITIDO
-from src.config import (AGENTES_EM_PARALELO, FATOS_PRAZO_DIAS, HYDE_NA_BUSCA, HYDE_NA_BUSCA_SAUDE_FISICA,
+from src.config import (ACOES_PROPOSTAS, AGENTES_EM_PARALELO, FATOS_PRAZO_DIAS, HYDE_NA_BUSCA, HYDE_NA_BUSCA_SAUDE_FISICA,
                         INTENCAO_LLM, JANELA_HISTORICO, MEMORIA_PADRAO, ORCAMENTO_HISTORICO_TOKENS, REDACAO_LLM, REGISTRO_LACUNAS,
                         SUBPERGUNTA_NA_BUSCA_ESTUDOS, SUBPERGUNTA_NA_BUSCA_NUTRICAO,
                         SUBPERGUNTA_NA_BUSCA_SAUDE_FISICA, TOP_K_FINAL)
@@ -56,6 +56,7 @@ from src.observabilidade import (
     texto_do_chat_permitido,
     texto_permitido,
 )
+from src.orquestrador.acoes import AcaoProposta, propor_acoes
 from src.orquestrador.contexto_app import ContextoDoApp, projetar_para_area
 from src.orquestrador.conversa import resposta_social, resposta_social_valida, tipo_social
 from src.orquestrador.fatos import (CATEGORIA_CONDICAO_SAUDE, FatoDoUsuario, candidatos_em_texto, escolhidos,
@@ -160,6 +161,8 @@ class RespostaDoChat(BaseModel):
     intencao: Optional[str] = None
     # Nomes dos campos do Contexto do App entregues por área (issue #179; nunca os valores).
     contexto_campos_entregues: Dict[str, List[str]] = Field(default_factory=dict)
+    # Ações propostas (issue #180): o App mostra cada uma e só grava depois da confirmação do Usuário.
+    acoes: List[AcaoProposta] = Field(default_factory=list)
 
 
 def _chave_da_frase(frase: str) -> str:
@@ -520,6 +523,7 @@ class ServicoDeChat:
         subpergunta_na_busca: Optional[Dict[str, bool]] = None,
         intencao: bool = INTENCAO_LLM,
         exigir_llm: bool = False,
+        acoes_propostas: bool = ACOES_PROPOSTAS,
     ) -> None:
         self.agentes = dict(agentes)
         # Produto: sem LLM o chat não responde com a síntese extrativa, que quase nunca responde à pergunta
@@ -527,6 +531,8 @@ class ServicoDeChat:
         self.exigir_llm = exigir_llm
         # Intenção na reescrita (issue #129): o LLM decide a rota; as regras ficam de reserva.
         self.intencao = intencao
+        # Ações propostas (issue #180): só depois dos Portões; sem LLM, nenhuma.
+        self.acoes_propostas = acoes_propostas
         self.historico = historico
         self.llm = llm
         # A reescrita só usa o LLM se a medição permitir (CULTIVA_REESCRITA_LLM); o Sincronizador usa sempre.
@@ -713,14 +719,20 @@ class ServicoDeChat:
                 tempos: Dict[str, float] = {"portoes": portoes}
                 resposta = self._responder(chat, usuario_id, conversa_id, mensagem, top_k, tempos,
                                            contexto=contexto)
-                # Só a mensagem que passou pelos Portões pode virar Fato do Usuário.
+                # Só a mensagem que passou pelos Portões pode virar Fato do Usuário ou ação proposta.
                 self._extrair(usuario_id, conversa_id, mensagem)
+                if self.acoes_propostas:
+                    inicio_acoes = time.perf_counter()
+                    resposta.acoes = propor_acoes(mensagem, contexto, self.llm)
+                    tempos["acoes"] = time.perf_counter() - inicio_acoes
                 tempos["total"] = time.perf_counter() - inicio
                 resposta.tempos = {etapa: round(segundos, 3) for etapa, segundos in tempos.items()}
                 raiz.update(output={"tipo": resposta.tipo, "areas": resposta.areas, "texto": resposta.texto},
                             metadata={"modo_sincronizacao": resposta.modo_sincronizacao,
                                       "motivo_sincronizacao": resposta.motivo_sincronizacao,
                                       "contexto_campos_entregues": resposta.contexto_campos_entregues,
+                                      # Ações propostas: só os tipos, nunca os argumentos (#180).
+                                      "acoes": [a.tipo for a in resposta.acoes],
                                       "reescrita": resposta.reescrita, "tempos": resposta.tempos,
                                       # Fatos do Usuário: só contagem e categorias, nunca o texto (#112).
                                       "fatos_entregues": len(resposta.fatos_usados),
