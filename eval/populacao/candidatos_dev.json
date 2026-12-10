@@ -1,0 +1,1918 @@
+{
+  "split": "dev",
+  "k": 4,
+  "top_k_ampliado_diverge": 0,
+  "casos": [
+    {
+      "id": "D01",
+      "populacoes_citadas": [],
+      "nao_sei_cosseno": false,
+      "base": [
+        "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p080-01",
+        "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p079-02",
+        "sbc-sbh-sbn-diretriz-hipertensao-arterial-2025-p054-06",
+        "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p184-02"
+      ],
+      "filtro": [
+        "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p080-01",
+        "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p079-02",
+        "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p184-02",
+        "guia-alimentar-populacao-brasileira-2014-p058-01"
+      ],
+      "trechos": {
+        "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p080-01": {
+          "fonte": "Desmistificando dúvidas sobre alimentação e nutrição: material de apoio para profissionais de saúde",
+          "secao": "café (pág. 80)",
+          "texto": "ao modo de preparo da bebida. Cafés turco ou fervido possuem maiores concentrações de cafestol, substância responsável pelo aumento dos níveis séricos de LDL-c, do que os cafés filtrados ou instantâneos.\n\nApesar das evidências como fator protetor de doenças não serem conclusivas, o consumo moderado de café pode gerar benefícios ou ser inócuo à saúde, uma vez que faz parte da cultura alimentar do brasileiro. No entanto, sugere-se não adicionar açúcar ou, pelo menos, reduzir a quantidade ao mínimo, visando evitar o consumo calórico excessivo.",
+          "populacao": [
+            "geral"
+          ]
+        },
+        "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p079-02": {
+          "fonte": "Desmistificando dúvidas sobre alimentação e nutrição: material de apoio para profissionais de saúde",
+          "secao": "café (pág. 79)",
+          "texto": "O teor de cafeína do café varia conforme o tipo de grão, solo plantado, entre outros aspectos. O efeito da cafeína no organismo possibilita o uso da bebida como estimulante, mas o seu consumo excessivo pode relacionar-se à insônia, à taquicardia, à hiperatividade, entre outras consequências, as quais dependem da quantidade consumida e de características individuais do consumidor.\n\nOs antioxidantes presentes no café parecem atuar como protetores contra doenças degenerativas e cardiovasculares, porém, não se pode afirmar este efeito, uma vez que as pesquisas apresentam resultados divergentes. Os benefícios destas substâncias podem ser obtidos a partir do consumo de diferentes alimentos de origem vegetal, como as frutas e hortaliças. É válido destacar ainda que, em comparação com estes alimentos, o café apresenta níveis inferiores de vitaminas, minerais e outros nutrientes essenciais para o metabolismo, além do excesso de ingestão de cafeína comprometer a absorção de outros nutrientes.",
+          "populacao": [
+            "geral"
+          ]
+        },
+        "sbc-sbh-sbn-diretriz-hipertensao-arterial-2025-p054-06": {
+          "fonte": "Diretriz Brasileira de Hipertensão Arterial – 2025",
+          "secao": "6.3.5. Outras Intervenções na Dieta (pág. 54)",
+          "texto": "Outros componentes da alimentação também podem afetar a PA, porém as evidências atuais não são conclusivas/ robustas. Alguns desses componentes são abordados a seguir:\n\n• Café e produtos com cafeína: estudos recentes sugerem que o consumo habitual moderado de café não eleva a PA e não aumenta o risco de HA. Assim, recomenda-se que o consumo de café seja moderado, chegando até três a quatro xícaras/dia. Quantidades mais elevadas devem ser evitadas devido ao elevado teor de cafeína que é, em média, de 80 mg/200 mL de café filtrado. A cafeína promove elevação aguda da PA, em especial, nos indivíduos que não têm o hábito de ingeri-la, sendo considerada segura a ingestão de até 400 mg/dia em adultos saudáveis. Assim, o consumo de outras bebidas ricas em cafeína, como os energéticos, também deve ser controlado;\n\n- Probióticos: nos últimos anos, surgiram evidências de que a suplementação de probióticos pode produzir redução modesta da PA em pacientes com HA;",
+          "populacao": [
+            "hipertensao"
+          ]
+        },
+        "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p184-02": {
+          "fonte": "Posicionamento sobre o tratamento nutricional do sobrepeso e da obesidade",
+          "secao": "CAPÍTULO 6.2 CAFEÍNA (pág. 184)",
+          "texto": "O consumo de café ou cafeína parece não ter influência sobre a ingestão calórica e distribuição de macronutrientes . Estudo realizado em adultos saudáveis avaliou o efeito de doses crescentes de cafeína (0, 0,1 ou 3 mg/kg de peso) no consumo ad libitum do café da manhã e não observou diferença no apetite e ingestão alimentar independentemente do IMC . Resultados semelhantes foram encontrados em estudo que mostrou que a ingestão de duas doses iguais de cafeína, somando 4 mg/kg de peso ao dia em indivíduos saudáveis não influenciou a ingestão calórica, apetite, saciedade e sensação de plenitude .",
+          "populacao": [
+            "geral"
+          ]
+        },
+        "guia-alimentar-populacao-brasileira-2014-p058-01": {
+          "fonte": "Guia alimentar para a população brasileira",
+          "secao": "Café da manhã (pág. 58)",
+          "texto": "Café com leite, bolo de milho e melão\n\nLeite, cuscuz, ovo de galinha e banana\n\nCafé, pão integral com queijo e ameixa\n\nCafé com leite, tapioca e banana\n\nAqui apresentamos a composição do café da manhã de oito brasileiros selecionados entre aqueles que baseiam sua alimentação em alimentos in natura ou minimamente processados.\n\nO leitor notará que frutas e café com leite são presenças constantes na primeira refeição do dia. Em um dos exemplos, a fruta é substituída pelo suco de laranja e, em outro, o café é consumido puro.",
+          "populacao": [
+            "geral"
+          ]
+        }
+      }
+    },
+    {
+      "id": "D02",
+      "populacoes_citadas": [],
+      "nao_sei_cosseno": false,
+      "base": [
+        "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p111-02",
+        "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p135-02",
+        "protocolos-guia-alimentar-hipertensao-v3-2022-p030-03",
+        "anvisa-rotulagem-nutricional-perguntas-respostas-2024-p077-02"
+      ],
+      "filtro": [
+        "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p135-02",
+        "anvisa-rotulagem-nutricional-perguntas-respostas-2024-p077-02",
+        "souza-backes-universitarios-csc-2020-p003-03",
+        "guia-dietas-vegetarianas-svb-2012-p055-05"
+      ],
+      "trechos": {
+        "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p111-02": {
+          "fonte": "Desmistificando dúvidas sobre alimentação e nutrição: material de apoio para profissionais de saúde",
+          "secao": "ÔMega 3 na gestação (pág. 111)",
+          "texto": "O desenvolvimento do sistema nervoso, especialmente do cérebro, e o amadurecimento da retina ocorrem durante o último trimestre de gestação. Por isso, durante toda a gestação, mas, especialmente nesse período, é recomendável aumentar a oferta alimentar de ômega 3. Contudo, não há consenso de indicação de suplementação de ômega 3 para grávidas, uma vez que ele pode ser obtido pelos alimentos. A ingestão de 100 g dos peixes citados acima, três vezes por semana, parece ser suficiente para atingir as necessidades de ômega 3. Todavia, a suplementação excessiva de ômega 3 está associada a dificuldades de coagulação, aumentando o risco de hemorragias. Também é muito importante ressaltar que as gestantes devem ter cuidado com o consumo excessivo (acima da 150 g por semana) de peixes predadores como atum, cação e tubarão, que tendem a acumular mais mercúrio, e este metal tóxico pode chegar até o feto.",
+          "populacao": [
+            "gestacao_lactacao"
+          ]
+        },
+        "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p135-02": {
+          "fonte": "Posicionamento sobre o tratamento nutricional do sobrepeso e da obesidade",
+          "secao": "CAPÍTULO 5.12 DIETA BASEADA EM VEGETAIS ( PLANT-BASED DIET ) E DIETA VEGETARIANA (pág. 135)",
+          "texto": "No que diz respeito às dietas vegetarianas, são aquelas que excluem todos os tipos de carnes e produtos com carnes (carne bovina, frango, suína, carneiro, peixes, frutos do mar, entre outras e produtos como embutidos, atum em lata, etc.) e podem variar quanto à ingestão de produtos de origem animal , conforme descrito na Tabela 1.\n\nEnquanto o foco da alimentação plant-based geralmente envolve a sua relação com benefícios à saúde (embora não se limite a eles), a motivação para um indivíduo se tornar vegetariano não é necessariamente relacionada à saúde, sendo as principais motivações relacionadas por indivíduos vegetarianos em diversas investigações, inclusive em estudo conduzido no Brasil por Hargreaves et al. (2020) , a questão ética/moral e a preocupação com o impacto ambiental.\n\nDe toda forma, quando bem orientada e planejada, a alimentação vegetariana é considerada equilibrada, nutricionalmente adequada e apropriada para todas as fases da vida .",
+          "populacao": [
+            "geral"
+          ]
+        },
+        "protocolos-guia-alimentar-hipertensao-v3-2022-p030-03": {
+          "fonte": "Orientação alimentar de pessoas adultas com hipertensão arterial: protocolo de uso do Guia Alimentar para a População Brasileira, volume 3",
+          "secao": "ORIENTAÇÕES ADICIONAIS : (pág. 30)",
+          "texto": "- Explique que as carnes em geral devem ser consumidas com moderação, pois apesar de serem excelentes fontes de proteína e de muitos micronutrientes, possuem, em sua grande maioria, teor elevado de gordura saturada e colesterol. Sugira ao usuário dar preferência às carnes de aves – sem pele – e peixes e consumir em menor frequência as carnes vermelhas – boi, porco, entre outras. Além disso, recomende dar preferência a cortes de carne com menor quantidade de gordura – patinho, maminha, músculo, lagarto, coxão duro e coxão mole. As carnes em geral devem ser preferencialmente cozidas, ensopadas, assadas ou grelhadas. Sardinha e atum enlatados com óleo e sal possuem conteúdo elevado de gorduras e alta concentração de sódio e por isso, quando consumidos, as quantidades devem ser pequenas. Oriente a consulta do rótulo e incentive que o usuário, quando possível, dê preferência àqueles com menor teor de sódio e gordura ou sem adição de óleo ou sal. Reforce a importância da leitura também da lista de ingredientes para se certificar de que não se trata de um produto ultraprocessado.",
+          "populacao": [
+            "hipertensao"
+          ]
+        },
+        "anvisa-rotulagem-nutricional-perguntas-respostas-2024-p077-02": {
+          "fonte": "Perguntas e respostas: rotulagem nutricional de alimentos embalados",
+          "secao": "85. Qual a quantidade não significativa para declaração dos açúcares adicionados na tabela nutricional? (pág. 77)",
+          "texto": "Vamos considerar o caso da tabela nutricional de um atum em conserva em embalagem individual de 100 gramas. Seguindo o disposto no art. 8º, II, da RDC nº 429/2020, e no Anexo V da IN nº 75/2020, verifica-se que a porção do produto é de 60 gramas. Porém, é necessário observar que o produto é ofertado numa embalagem até duas vezes superior ao tamanho da sua porção. Dessa forma, considera-se que o produto está numa embalagem individual, conforme art. 3º, XII, da RDC nº 429/2020. Portanto, a porção a ser declarada é de 100 gramas. Nesse caso, a outra coluna com os valores nutricionais por 100 gramas não precisa ser declarada. Nesta situação, também não é necessário declarar o número de porções contidas na embalagem do produto, conforme art. 10, parágrafo único, da RDC nº 429/2020.",
+          "populacao": [
+            "geral"
+          ]
+        },
+        "souza-backes-universitarios-csc-2020-p003-03": {
+          "fonte": "Autopercepção do consumo alimentar e adesão aos Dez Passos para Alimentação Saudável entre universitários de Porto Alegre, Brasil",
+          "secao": "Métodos (pág. 3)",
+          "texto": "Todas as perguntas do questionário de comportamento alimentar ofereceram opções fechadas de resposta. Para a questão atribuída ao passo 3 por exemplo, que preconiza o consumo de alimentos processados com moderação, foram oferecidas quatro opções de resposta: nenhuma vez por semana, uma ou duas vezes por semana, três ou quatro vezes por semana ou todos os dias. Sendo assim, adotou-se como adesão, consumir cereais integrais como pães e biscoitos quatro vezes ou menos por semana.\n\nCom relação ao passo 5, contemplando o aspecto comer com regularidade, atribuiu-se à questão, realizar no mínimo 3 refeições por dia. Apesar de o Guia Alimentar não apresentar essa recomendação ele apresenta por intermédio de\n\nimagens, as 3 principais refeições do dia, café da manhã, almoço e jantar, com opções de combinações de alimentos saudáveis .",
+          "populacao": [
+            "geral"
+          ]
+        },
+        "guia-dietas-vegetarianas-svb-2012-p055-05": {
+          "fonte": "Guia alimentar de dietas vegetarianas para adultos",
+          "secao": "CARNE DE PEIXE (pág. 55)",
+          "texto": "Abadejo, filé congelado cru; atum fresco cru; cação, posta crua; camarão de água salgada cru; corimba cru; corvina de água doce crua; corvina do mar crua; lambari congelado cru; merluza, filé cru; pescada branca crua; pescada, filé cru; pescadinha crua; pintado cru; porquinho cru; sardinha inteira crua; tucunaré, filé congelado cru.",
+          "populacao": [
+            "geral"
+          ]
+        }
+      }
+    },
+    {
+      "id": "D03",
+      "populacoes_citadas": [],
+      "nao_sei_cosseno": false,
+      "base": [
+        "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p108-02",
+        "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p100-01",
+        "protocolos-guia-alimentar-hipertensao-v3-2022-p020-01",
+        "sbd-terapia-nutricional-pre-diabetes-dm2-2023-p010-01"
+      ],
+      "filtro": [
+        "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p108-02",
+        "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p100-01",
+        "guia-alimentar-populacao-brasileira-2014-p035-03",
+        "anvisa-suplementos-alimentares-perguntas-respostas-2025-p046-02"
+      ],
+      "trechos": {
+        "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p108-02": {
+          "fonte": "Desmistificando dúvidas sobre alimentação e nutrição: material de apoio para profissionais de saúde",
+          "secao": "açúcar refinaDo, cristal, DeMerara, Mascavo, De coco e light (pág. 108)",
+          "texto": "O açúcar refinado, também conhecido como açúcar branco, é o mais conhecido entre os açúcares. Durante o processo de refinamento, alguns aditivos químicos, como enxofre, são adicionados para dar a coloração branca. Nesse processo, porém, algumas vitaminas e sais minerais são perdidos.\n\nO açúcar cristal é apresentado na forma de cristais grandes e transparentes, e passa por processo de refinamento em que cerca de 90% das vitaminas e minerais são retirados.\n\nO açúcar demerara passa por um refinamento leve e não recebe aditivo químico. Por isso, seus grãos são marrom-claros, possui valor nutricional alto, parecido com o do açúcar mascavo. A melhor escolha para este tipo de açúcar é a forma orgânica, porque mantém todos os nutrientes sem a adição de defensivos agrícolas.",
+          "populacao": [
+            "geral"
+          ]
+        },
+        "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p100-01": {
+          "fonte": "Desmistificando dúvidas sobre alimentação e nutrição: material de apoio para profissionais de saúde",
+          "secao": "aDoçantes (pág. 100)",
+          "texto": "Os adoçantes são produzidos a partir de um edulcorante que confere sabor doce aos alimentos. Existem diferentes tipos de edulcorantes que, em pequenas quantidades, têm poder de adoçar maior do que o açúcar.\n\nOs adoçantes podem ser divididos em naturais e artificiais. Os naturais são derivados de açúcares, sendo os mais conhecidos o sorbitol, o manitol, o estévia e a frutose, que apresentam menor quantidade calórica em relação ao açúcar comum ou são isentos de calorias como o estévia. Os adoçantes artificiais não apresentam calorias, sendo exemplos a sacarina, o ciclamato, o aspartame, a sucralose e o acessulfame-k.",
+          "populacao": [
+            "geral"
+          ]
+        },
+        "protocolos-guia-alimentar-hipertensao-v3-2022-p020-01": {
+          "fonte": "Orientação alimentar de pessoas adultas com hipertensão arterial: protocolo de uso do Guia Alimentar para a População Brasileira, volume 3",
+          "secao": "POSSÍVEIS OBSTÁCULOS E ESTRATÉGIAS PARA SUPERÁ-LOS : (pág. 20)",
+          "texto": "Para pessoas que gostam e têm o hábito de utilizar achocolatados ou chocolate em pó, comente sobre a possibilidade de substituí-los, gradualmente, por um produto menos processado e sem adição de açúcar em sua composição: cacau em pó . Convide-as a experimentar o uso do cacau em pó em diferentes preparações culinárias que façam sentido para elas.\n\nO uso de adoçantes, naturais (o sorbitol, o manitol, e a estévia, por exemplo) ou artificiais (a sacarina, o ciclamato, o aspartame, a sucralose e o acessulfame-K, por exemplo) deve ser evitado, pois em geral se trata de produtos ultraprocessados.",
+          "populacao": [
+            "hipertensao"
+          ]
+        },
+        "sbd-terapia-nutricional-pre-diabetes-dm2-2023-p010-01": {
+          "fonte": "Terapia nutricional no pré-diabetes e no diabetes mellitus tipo 2",
+          "secao": "Sumário de evidências: (pág. 10)",
+          "texto": "evidências de muito baixa certeza. Também não houve diferença significativa no peso. A diferença média observada não foi significativa[ -0,1kg ( IC95% -2,7 a 2,6 p=0,96)]. Em 5 trials comparando ENN com placebo, não houve diferença na HbA1c nem no peso. Os autores relatam que as evidências são inconclusivas, considerando os efeitos do consumo de ENN em comparação com açúcar, placebo ou adoçantes nutritivos de baixa caloria, tanto na HbA1c como no peso.",
+          "populacao": [
+            "diabetes"
+          ]
+        },
+        "guia-alimentar-populacao-brasileira-2014-p035-03": {
+          "fonte": "Guia alimentar para a população brasileira",
+          "secao": "Óleos, gorduras, sal e açúcar (pág. 35)",
+          "texto": "Óleos, gorduras, sal e açúcar O que são? Exemplos São produtos extraídos de alimentos óleos de soja, de milho, in natura ou da natureza por processos de girassol ou de oliva, como prensagem, moagem, trituração, manteiga, banha de pulverização e refino. São usados nas porco, gordura de coco, cozinhas das casas e em refeitórios e açúcar de mesa branco, restaurantes para temperar e cozinhar demerara ou mascavo, alimentos e para criar preparações sal de cozinha refinado culinárias variadas e saborosas, ou grosso. incluindo caldos e sopas, saladas, tortas, pães, bolos, doces e conservas.",
+          "populacao": [
+            "geral"
+          ]
+        },
+        "anvisa-suplementos-alimentares-perguntas-respostas-2025-p046-02": {
+          "fonte": "Perguntas e respostas: suplementos alimentares",
+          "secao": "36.Quais os padrões de identidade e qualidade se refere o art. 6º da RDC nº 243/2018? (pág. 46)",
+          "texto": "Os padrões de identidade e qualidade mencionados no art. 6º da RDC nº 243/2018 se referem àqueles estabelecidos pela legislação brasileira, como os editados pela Anvisa e pelo Ministério da Agricultura e Pecuária (MAPA). Por exemplo, caso o fabricante deseje utilizar cacau em pó para dar sabor ao produto, esta matéria-prima deverá atender aos requisitos estabelecidos pela RDC nº 723/2022, que dispõe sobre os requisitos sanitários do açúcar, açúcar líquido invertido, açúcar de confeitaria, adoçante de mesa, bala, bombom, cacau em pó, cacau solúvel, chocolate, chocolate branco, goma de mascar, manteiga de cacau, massa de cacau, melaço, melado e rapadura.",
+          "populacao": [
+            "geral"
+          ]
+        }
+      }
+    },
+    {
+      "id": "D04",
+      "populacoes_citadas": [],
+      "nao_sei_cosseno": false,
+      "base": [
+        "guia-alimentar-populacao-brasileira-2014-p087-01",
+        "sban-agua-hidratacao-saude-2016-p012-09",
+        "sban-agua-hidratacao-saude-2016-p007-07",
+        "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p149-01"
+      ],
+      "filtro": [
+        "guia-alimentar-populacao-brasileira-2014-p087-01",
+        "sban-agua-hidratacao-saude-2016-p012-09",
+        "sban-agua-hidratacao-saude-2016-p007-07",
+        "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p149-01"
+      ],
+      "trechos": {
+        "guia-alimentar-populacao-brasileira-2014-p087-01": {
+          "fonte": "Guia alimentar para a população brasileira",
+          "secao": "Água (pág. 87)",
+          "texto": "nosso cérebro e em diferentes partes do nosso corpo. Esses sensores nos fazem sentir sede e nos impulsionam a ingerir líquidos sempre que a ingestão de água não é suficiente para repor a água que utilizamos ou eliminamos. Atentar para os primeiros sinais de sede e satisfazer de pronto a necessidade de água sinalizada por nosso organismo é muito importante.\n\nConsistente com as recomendações gerais deste guia, a água que ingerimos deve vir predominantemente do consumo de água como tal e da água contida nos alimentos e preparações culinárias. É essencial que tanto a água bebida quanto a água utilizada nas preparações culinárias sejam potáveis para o consumo humano, ou seja, estejam isentas de micro-organismos e de substâncias químicas que possam constituir potencial de perigo para a saúde humana. A água fornecida pela rede pública de abastecimento deve atender a esses critérios, mas, na dúvida, filtrá-la e fervê-la antes do consumo garante sua qualidade.",
+          "populacao": [
+            "geral"
+          ]
+        },
+        "sban-agua-hidratacao-saude-2016-p012-09": {
+          "fonte": "Água, Hidratação e Saúde",
+          "secao": "7. O EXCESSO DE ÁGUA (pág. 12)",
+          "texto": "Existe ainda uma doença psiquiátrica chamada polidipsia primária, em que o indivíduo ingere grande quantidade de água, independentemente da sede.\n\nPortanto, é necessário considerar a hidratação adequada guiada pela sensação de sede e pelas recomendações disponíveis na literatura.",
+          "populacao": [
+            "geral"
+          ]
+        },
+        "sban-agua-hidratacao-saude-2016-p007-07": {
+          "fonte": "Água, Hidratação e Saúde",
+          "secao": "Balanço hídrico (pág. 7)",
+          "texto": "Quando existe déficit de água maior que o esperado, ou seja, menor ingestão de água ou maior perda de água, ou ambos, diminui-se a quantidade de solvente. Assim, aumenta-se a concentração de solutos, aumentando a osmolaridade, que ativa mecanismos como a sede e sistemas hormonais. A sede caracteriza-se pela vontade de beber água e em geral aparece quando o déficit de água corporal atinge 1 a 3%. Dentre os sistemas hormonais destaca-se a liberação do hormônio antidiurético (ADH) que promove a retenção de água nos rins. Adicionalmente, o sistema renina-angiotensina-aldosterona (SRAA) também é ativado, promovendo a retenção de sal e água.",
+          "populacao": [
+            "geral"
+          ]
+        },
+        "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p149-01": {
+          "fonte": "Desmistificando dúvidas sobre alimentação e nutrição: material de apoio para profissionais de saúde",
+          "secao": "beber Água eM jejuM (pág. 149)",
+          "texto": "bebida quanto a água utilizada nas preparações culinárias sejam potáveis para o consumo humano, ou seja, estejam isentas de micro-organismos e de substâncias químicas que possam constituir potencial de perigo para a saúde humana. A água fornecida pela rede pública de abastecimento deve atender a esses critérios, mas, na dúvida, filtrá-la e fervê-la antes do consumo garante sua qualidade.\n\nÉ importante esclarecer que não existe comprovação científica de que a ingestão de água em jejum ajude no emagrecimento. O que auxilia na redução de peso é alimentação variada e equilibrada, associada à atividade física e a outros hábitos de vida saudáveis. Mas a ingestão de água, seja em jejum ou nos intervalos entre as refeições, é fundamental para manter a boa hidratação e a saúde do organismo.",
+          "populacao": [
+            "geral"
+          ]
+        }
+      }
+    },
+    {
+      "id": "D05",
+      "populacoes_citadas": [],
+      "nao_sei_cosseno": false,
+      "base": [
+        "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p097-02",
+        "sbd-terapia-nutricional-pre-diabetes-dm2-2023-p007-03",
+        "protocolos-guia-alimentar-hipertensao-v3-2022-p031-01",
+        "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p097-01"
+      ],
+      "filtro": [
+        "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p097-01",
+        "guia-dietas-vegetarianas-svb-2012-p042-03",
+        "guia-dietas-vegetarianas-svb-2012-p026-01",
+        "guia-alimentar-populacao-brasileira-2014-p063-01"
+      ],
+      "trechos": {
+        "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p097-02": {
+          "fonte": "Desmistificando dúvidas sobre alimentação e nutrição: material de apoio para profissionais de saúde",
+          "secao": "ovo De galinha (pág. 97)",
+          "texto": "Há alguns anos, não havia dúvida sobre a relação entre o consumo do ovo e o aumento do colesterol no sangue, prejudicando a saúde. Porém, pesquisas recentes indicam que essa relação não procede. Apesar de o ovo ser rico em colesterol, a ingestão de um ovo ao dia para a população em geral, inclusive pessoas dislipidêmicas, não aumenta os níveis séricos de colesterol e o risco cardiovascular, desde que seja consumida a forma cozida, sejam limitados outros alimentos ricos em colesterol na dieta, como carne vermelha, leite integral, embutidos e outros alimentos de origem animal, e que se mantenham hábitos de vida saudáveis.",
+          "populacao": [
+            "dislipidemia"
+          ]
+        },
+        "sbd-terapia-nutricional-pre-diabetes-dm2-2023-p007-03": {
+          "fonte": "Terapia nutricional no pré-diabetes e no diabetes mellitus tipo 2",
+          "secao": "Sumário de evidências: (pág. 7)",
+          "texto": "- A melhor evidência para se avaliar o efeito da dieta com baixo índice glicêmico a longo prazo vem do ensaio clínico randomizado de Wolever, et al. O estudo buscou comparar os efeitos de 3 dietas ao longo de 1 ano no controle glicêmico de pacientes com DM2. Foi utilizado uma dieta com alta quantidade de carboidratos com alto IG, uma dieta com alta quantidade de carboidratos e baixo IG e uma dieta com baixa quantidade de carboidratos. Ao total, 162 indivíduos foram incluídos no estudo. Após 12 meses de dieta de baixo IG, a glicose de jejum foi maior (p=0,04), mas a glicose pós prandial (2 h) foi menor (p=0,01). O peso corporal e a HbA1c não diferiram significativamente entre as dietas. Com a dieta de baixo IG, os níveis médios de triglicérides foram 12% maiores e o de colesterol HDL 4% menor do que com a dieta reduzida em carboidrato, mas a diferença na proporção de colesterol total para HDL desapareceu após 6 meses. Em pessoas com DM2, tratadas apenas com dieta, a HbA1c em longo prazo não foi afetada pela alteração do IG ou pela quantidade de carboidratos. A diferença no colesterol HDL entre as dietas desapareceu por volta de 6 meses. No entanto, por causa das reduções sustentadas na glicose pós-prandial, uma dieta com baixo IG pode ser considerada no manejo dietético do DM2.",
+          "populacao": [
+            "diabetes"
+          ]
+        },
+        "protocolos-guia-alimentar-hipertensao-v3-2022-p031-01": {
+          "fonte": "Orientação alimentar de pessoas adultas com hipertensão arterial: protocolo de uso do Guia Alimentar para a População Brasileira, volume 3",
+          "secao": "ORIENTAÇÕES ADICIONAIS : (pág. 31)",
+          "texto": "e gorduras sejam utilizados em pequena quantidade ao temperar e cozinhar alimentos e criar preparações culinárias.\n\n- Informe que os ovos de galinha são alimentos in natura , relativamente baratos e possuem alto teor nutricional . São extremamente versáteis, podendo ser consumidos cozidos, mexidos ou como omeletes e suflês e em várias outras preparações culinárias, combinando muito bem com legumes e verduras. É uma excelente opção para ser consumido no café da manhã, almoço ou jantar, sendo considerados bons substitutos para as carnes vermelhas.",
+          "populacao": [
+            "hipertensao"
+          ]
+        },
+        "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p097-01": {
+          "fonte": "Desmistificando dúvidas sobre alimentação e nutrição: material de apoio para profissionais de saúde",
+          "secao": "ovo De galinha (pág. 97)",
+          "texto": "O ovo é um alimento fonte de vários nutrientes, como vitaminas A, D, E, B2, B9, B12 e colina; minerais e proteínas de alta qualidade. A clara do ovo é rica em proteínas e a gema em lipídeos, vitaminas, minerais e compostos bioativos que melhoram os níveis de marcadores inflamatórios (substâncias relacionadas às alterações metabólicas e ao desenvolvimento de doenças crônicas, como as cardiovasculares e o câncer) e os níveis plasmáticos de HDL-c, quando inseridos em uma alimentação saudável.",
+          "populacao": [
+            "geral"
+          ]
+        },
+        "guia-dietas-vegetarianas-svb-2012-p042-03": {
+          "fonte": "Guia alimentar de dietas vegetarianas para adultos",
+          "secao": "6. RECOMENDAÇÃO DE INGESTÃO DE GRUPOS ALIMENTARES (pág. 42)",
+          "texto": "Cereais integrais | Valor médio | 150 | 4,1 | 1,1 | 31,5 | 1,1 | 10,6 | 1,6 | 0,9\n\nDesvio-padrão | 1,2 | 0,9 | 2,6 | 1,2 | 10,7 | 1,7 | 0,6\n\nDerivados dos integrais | Valor médio | 150 | 3,7 | 1,6 | 31,5 | 2,5 | 37,2 | 1,4 | 1,0\n\nDesvio-padrão | 1,6 | 1,4 | 3,9 | 1,7 | 40,5 | 0,6 | 1,1\n\nCereais refinados | Valor médio | 150 | 3,6 | 1,5 | 29,9 | 1,1 | 8,2 | 0,5 | 0,5\n\nDesvio-padrão | 0,6 | 2,0 | 4,0 | 0,4 | 7,9 | 0,3 | 0,4\n\nBatatas | Valor médio | 150 | 2,5 | 0,2 | 35,6 | 4,2 | 16,8 | 0,5 | 0,3\n\nDesvio-padrão | 1,3 | 0,1 | 0,6 | 3,6 | 8,3 | 0,2 | 0,1\n\nOvo | Valor médio | 190 | 17,3 | 11,8 | 2,1 | 0,0 | 55,8 | 2,1 | 1,5\n\nDesvio-padrão | 0,0 | 0,0 | 0,0 | 0,0 | 0,0 | 0,0 | 0,0\n\nLeite | Valor médio | 120 | 6,0 | 3,7 | 15,9 | 0,3 | 223,6 | 0,1 | 0,7\n\nDesvio-padrão | 3,2 | 2,7 | 7,3 | 0,5 | 128,8 | 0,3 | 0,4",
+          "populacao": [
+            "geral"
+          ]
+        },
+        "guia-dietas-vegetarianas-svb-2012-p026-01": {
+          "fonte": "Guia alimentar de dietas vegetarianas para adultos",
+          "secao": "pág. 26",
+          "texto": "Assim, na dieta vegetariana estrita, sugerimos a inclusão de duas porções de feijão (110 kcal), ou 4 colheres de sopa de grãos de feijão cozido, como medida de segurança para ultrapassar, com margem de segurança, a RDA de lisina.\n\nA Tabela 12 demonstra o teor médio de lisina encontrado nos grupos alimentares :\n\nTabela 12: Teor médio de lisina nos diferentes grupos alimentares\n\nGrupo Alimentar | Teor médio de lisina (mg) por 100g do grupo alimentar | Desvio-padrão | Teor médio de lisina por porção (em mg) | Calorias por porção (kcal)\n\nCereais | 452 | 221 | 189 | 150\n\nCereais | 212 | 107 | 89 | 150\n\nintegraisCereais refinados\n\nFeijões | 1552 | 182 | 249 | 55\n\nOleaginosas | 653 | 351 | 79 | 73\n\nVerduras | 121 | 58 | 68 | 15\n\nLegumes | 584 | 31 | 32 | 15\n\nAmiláceos | 563 | 11 | 70 | 150\n\nFrutas | 43 | 28 | 48 | 70\n\nQueijos | 1794 | 762 | 722 | 120\n\nLeite de vaca | 268 | 0 | 495 | 120\n\nOvo (inteiro) | 912 | 0 | 1212 | 190\n\nCarnes | 1373 | 339 | 786 | 190",
+          "populacao": [
+            "geral"
+          ]
+        },
+        "guia-alimentar-populacao-brasileira-2014-p063-01": {
+          "fonte": "Guia alimentar para a população brasileira",
+          "secao": "Jantar (pág. 63)",
+          "texto": "Arroz, feijão, fígado bovino e abobrinha refogada\n\nSopa de legumes, farinha de mandioca e açaí\n\nSalada de folhas, arroz, feijão, ovo e maçã\n\nSalada de folhas, macarrão e galeto\n\nAqui apresentamos a composição do jantar de oito brasileiros selecionados entre aqueles que baseiam sua alimentação em alimentos in natura ou minimamente processados.\n\nRepetindo a situação encontrada no almoço, a combinação de feijão com arroz é encontrada na grande maioria das refeições do jantar.\n\nEm um dos exemplos, o feijão com arroz é substituído pela farinha de mandioca com açaí e, em outro, por uma preparação de macarrão, neste caso servida com frango.\n\nLegumes e verduras aparecem em todas as refeições, por vezes crus, na forma de saladas, cozidos ou refogados acompanhando o feijão com o arroz e, ainda, utilizados no preparo de sopas.",
+          "populacao": [
+            "geral"
+          ]
+        }
+      }
+    },
+    {
+      "id": "D06",
+      "populacoes_citadas": [],
+      "nao_sei_cosseno": false,
+      "base": [
+        "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p108-02",
+        "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p108-01",
+        "guia-alimentar-populacao-brasileira-2014-p035-03",
+        "anvisa-rotulagem-nutricional-perguntas-respostas-2024-p033-02"
+      ],
+      "filtro": [
+        "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p108-02",
+        "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p108-01",
+        "guia-alimentar-populacao-brasileira-2014-p035-03",
+        "anvisa-rotulagem-nutricional-perguntas-respostas-2024-p033-02"
+      ],
+      "trechos": {
+        "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p108-02": {
+          "fonte": "Desmistificando dúvidas sobre alimentação e nutrição: material de apoio para profissionais de saúde",
+          "secao": "açúcar refinaDo, cristal, DeMerara, Mascavo, De coco e light (pág. 108)",
+          "texto": "O açúcar refinado, também conhecido como açúcar branco, é o mais conhecido entre os açúcares. Durante o processo de refinamento, alguns aditivos químicos, como enxofre, são adicionados para dar a coloração branca. Nesse processo, porém, algumas vitaminas e sais minerais são perdidos.\n\nO açúcar cristal é apresentado na forma de cristais grandes e transparentes, e passa por processo de refinamento em que cerca de 90% das vitaminas e minerais são retirados.\n\nO açúcar demerara passa por um refinamento leve e não recebe aditivo químico. Por isso, seus grãos são marrom-claros, possui valor nutricional alto, parecido com o do açúcar mascavo. A melhor escolha para este tipo de açúcar é a forma orgânica, porque mantém todos os nutrientes sem a adição de defensivos agrícolas.",
+          "populacao": [
+            "geral"
+          ]
+        },
+        "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p108-01": {
+          "fonte": "Desmistificando dúvidas sobre alimentação e nutrição: material de apoio para profissionais de saúde",
+          "secao": "açúcar refinaDo, cristal, DeMerara, Mascavo, De coco e light (pág. 108)",
+          "texto": "A Resolução da Anvisa nº 12, de 24 de julho de 1978, define açúcar como a sacarose obtida da cana ( Saccoharum officinarum) , ou da beterraba ( Beta alba L.), e, menos frequentemente, de outros vegetais, por processos industriais adequados. O açúcar pode ser classificado em refinado, cristal, demerara, mascavo, entre outros. Mais recentemente surgiram o açúcar light e o açúcar de coco. As principais diferenças dos açúcares aparecem no gosto, na cor e na composição nutricional de cada tipo. Ressalta-se que quanto mais escuro é o açúcar, mais vitaminas e sais minerais ele possui, e mais perto do estado bruto ele está. A cor branca significa que o açúcar recebeu aditivos químicos no último processo da fabricação, o refinamento.",
+          "populacao": [
+            "geral"
+          ]
+        },
+        "guia-alimentar-populacao-brasileira-2014-p035-03": {
+          "fonte": "Guia alimentar para a população brasileira",
+          "secao": "Óleos, gorduras, sal e açúcar (pág. 35)",
+          "texto": "Óleos, gorduras, sal e açúcar O que são? Exemplos São produtos extraídos de alimentos óleos de soja, de milho, in natura ou da natureza por processos de girassol ou de oliva, como prensagem, moagem, trituração, manteiga, banha de pulverização e refino. São usados nas porco, gordura de coco, cozinhas das casas e em refeitórios e açúcar de mesa branco, restaurantes para temperar e cozinhar demerara ou mascavo, alimentos e para criar preparações sal de cozinha refinado culinárias variadas e saborosas, ou grosso. incluindo caldos e sopas, saladas, tortas, pães, bolos, doces e conservas.",
+          "populacao": [
+            "geral"
+          ]
+        },
+        "anvisa-rotulagem-nutricional-perguntas-respostas-2024-p033-02": {
+          "fonte": "Perguntas e respostas: rotulagem nutricional de alimentos embalados",
+          "secao": "35. A tabela nutricional é obrigatória no açúcar embalado? (pág. 33)",
+          "texto": "Sim. O açúcar embalado (ex. sacarose obtida da cana-de-açúcar) é um alimento que não está elencado no Anexo I da IN nº 75/2020 e que, portanto, deve trazer a declaração da tabela nutricional.\n\nEsse racional se aplica a todos os açúcares embalados (monossacarídeos e dissacarídeos), independentemente do seu nível de refino, granulometria ou fonte de obtenção (ex. açúcar cristal, açúcar mascavo, açúcar de coco, açúcar de beterraba).\n\nEsses produtos somente estarão excetuados da obrigatoriedade de declaração da tabela nutricional, caso se enquadrem em outras situações elencadas no Anexo I da IN nº 75/2020, como nos casos de açúcares em embalagens com superfície visível para rotulagem menor ou igual a 100 cm (ex. sachê de açúcar).",
+          "populacao": [
+            "geral"
+          ]
+        }
+      }
+    },
+    {
+      "id": "D07",
+      "populacoes_citadas": [],
+      "nao_sei_cosseno": false,
+      "base": [
+        "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p221-02",
+        "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p108-01",
+        "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p109-03",
+        "guia-dietas-vegetarianas-svb-2012-p053-01"
+      ],
+      "filtro": [
+        "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p221-02",
+        "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p108-01",
+        "guia-dietas-vegetarianas-svb-2012-p053-01",
+        "guia-alimentar-populacao-brasileira-2014-p056-01"
+      ],
+      "trechos": {
+        "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p221-02": {
+          "fonte": "Posicionamento sobre o tratamento nutricional do sobrepeso e da obesidade",
+          "secao": "TRATAMENTO NUTRICIONAL PÓS-OPERATÓRIO (pág. 221)",
+          "texto": "• Importante prevenir desidratação • 1,5l ao dia | • Entre 60-120g/dia - mulheres – 46g ao dia - homens – 56g ao dia • 10-35% da ingestão calórica • manutenção peso – 0,8-1,2g/kg/dia • perda de peso – 1,2g/kg/dia e 1,5- 2g/kg/dia disabsortivas | • início - 50g/dia • fases posteriores – 130g/dia • açúcar simples deve ser limitado a no máximo 10% da ingestão calórica (dieta geral)\n\nGORDURA | COMPORTAMENTO | RECOMENDAÇÕES",
+          "populacao": [
+            "geral"
+          ]
+        },
+        "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p108-01": {
+          "fonte": "Posicionamento sobre o tratamento nutricional do sobrepeso e da obesidade",
+          "secao": "CAPÍTULO 5.7 BEBIDAS ADOÇADAS (pág. 108)",
+          "texto": "entre os grupos experimentais. O volume total da bebida foi de 1,5l e o consumo deveria ocorrer em quatro vezes ao longo do dia. O consumo de açúcar induziu aumento de peso, da circunferência da cintura e da concentração plasmática de triglicérides. Além disso, diminuiu a performance física e a resposta cardiovascular durante exercício .",
+          "populacao": [
+            "geral"
+          ]
+        },
+        "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p109-03": {
+          "fonte": "Desmistificando dúvidas sobre alimentação e nutrição: material de apoio para profissionais de saúde",
+          "secao": "açúcar refinaDo, cristal, DeMerara, Mascavo, De coco e light (pág. 109)",
+          "texto": "Para indivíduos diabéticos, a Sociedade Brasileira de Diabetes recomenda evitar os açúcares refinados de rápida absorção, que elevam rapidamente a glicemia. Mas ressalta que a sacarose não aumenta mais a glicemia do que outros carboidratos, quando ingerida na mesma quantidade. O seu consumo pode ser inserido em uma dieta saudável desde que não ultrapasse 10% das calorias ingeridas durante o dia, no caso de indivíduos com glicemia controlada. Reduzir o consumo de outras fontes de carboidratos na mesma proporção e associar seu consumo em uma refeição com alimentos fontes de fibras, proteínas ou gorduras de boa qualidade, contribui para diminuir a carga glicêmica.",
+          "populacao": [
+            "diabetes"
+          ]
+        },
+        "guia-dietas-vegetarianas-svb-2012-p053-01": {
+          "fonte": "Guia alimentar de dietas vegetarianas para adultos",
+          "secao": "Açúcar e Doces 1 porção = 110 kcal (pág. 53)",
+          "texto": "Alimento | Peso (g) | Medidas usuais de consumo\n\naçúcar cristal | 28,0 | 1 colher de sopa\n\naçúcar mascavo fino | 25,0 | 1 colher de sopa\n\naçúcar mascavo grosso | 27,0 | 1½ colher de sopa\n\naçúcar refinado | 28,0 | 1 colher de sopa\n\ngeleia de frutas | 34,0 | 1 colher de sopa\n\nmelado | 32,0 | 2 colheres de sopa\n\nmel | 37,5 | 2½ colheres de sopa",
+          "populacao": [
+            "geral"
+          ]
+        },
+        "guia-alimentar-populacao-brasileira-2014-p056-01": {
+          "fonte": "Guia alimentar para a população brasileira",
+          "secao": "capítulo 3. Dos ALIMENTOS à refeição (pág. 56)",
+          "texto": "é considerado insuficiente (como no caso de fibras e alguns minerais e vitaminas), ou excessivo (como no caso do açúcar ou de gorduras não saudáveis gorduras saturadas e gorduras trans).\n\nA POF 2008-2009 revela também que um quinto da população brasileira (cerca de 40 milhões de pessoas, se considerarmos todas as idades) ainda baseia sua alimentação largamente em alimentos in natura ou minimamente processados. Esses alimentos e suas preparações culinárias correspondem a 85% ou mais do total das calorias que consomem no dia. Análises da mesma pesquisa evidenciam que a alimentação desses brasileiros se aproxima das recomendações internacionais da Organização Mundial da Saúde para o consumo de proteína, de gorduras (vários tipos), de açúcar e de fibras e que o seu teor em vitaminas e minerais é, na maior parte das vezes, bastante superior ao teor médio observado no Brasil.",
+          "populacao": [
+            "geral"
+          ]
+        }
+      }
+    },
+    {
+      "id": "D08",
+      "populacoes_citadas": [],
+      "nao_sei_cosseno": false,
+      "base": [
+        "protocolos-guia-alimentar-hipertensao-v3-2022-p014-01",
+        "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p093-01",
+        "protocolos-guia-alimentar-hipertensao-v3-2022-p006-03",
+        "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p094-01"
+      ],
+      "filtro": [
+        "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p093-01",
+        "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p094-01",
+        "anvisa-rotulagem-nutricional-perguntas-respostas-2024-p083-03",
+        "anvisa-rotulagem-nutricional-perguntas-respostas-2024-p083-01"
+      ],
+      "trechos": {
+        "protocolos-guia-alimentar-hipertensao-v3-2022-p014-01": {
+          "fonte": "Orientação alimentar de pessoas adultas com hipertensão arterial: protocolo de uso do Guia Alimentar para a População Brasileira, volume 3",
+          "secao": "POSSÍVEIS OBSTÁCULOS E ESTRATÉGIAS PARA SUPERÁ-LOS: (pág. 14)",
+          "texto": "É possível que o usuário questione sobre a possibilidade de substituir o sal de cozinha tradicional pelo sal light . Caso isso aconteça, esclareça que realmente o sal light possui quantidade de sódio reduzida e apresenta potássio em sua composição, fatores que podem favorecer o manejo da pressão arterial, no entanto seu potencial de dar o sabor “salgado” à comida é menor. Nesse sentido, trocar o tipo de sal sem adaptar o paladar para quantidades menores desse tempero pode ocasionar em um uso de quantidades maiores de sal light e por consequência, pouca ou quase nenhuma redução na quantidade de sódio ingerida. Além disso, o sal light é mais caro que o sal tradicional, o que o torna um produto de difícil acesso para muitas pessoas em nosso país.",
+          "populacao": [
+            "hipertensao"
+          ]
+        },
+        "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p093-01": {
+          "fonte": "Desmistificando dúvidas sobre alimentação e nutrição: material de apoio para profissionais de saúde",
+          "secao": "sal De ervas, sal Marinho ou sal light versus sal De cozinha (pág. 93)",
+          "texto": "sal utilizada nas preparações, podendo ser utilizado em substituição ao sal de adição (na mesma quantidade) em pratos quentes e saladas.\n\nExistem ainda outros substitutos, como o sal marinho, o sal rosa do Himalaia e o sal light . O sal marinho é um produto mais puro que o sal de cozinha comum, pois não passa por processos de refinamento, fornecendo quantidade superior de minerais, mas com valores de sódio semelhantes ao sal de cozinha. O sal rosa do Himalaia também não passa pelo processo de refinamento e é rico em minerais. O sal light , por sua vez, é obtido a partir da mistura de 50% de cloreto de sódio e 50% de cloreto de potássio, o que lhe confere menor teor de sódio. Porém, indivíduos com restrição de potássio, como aqueles com doenças renais, devem ficar atentos, pois o consumo desse sal poderá aumentar a ingestão do mineral.",
+          "populacao": [
+            "geral"
+          ]
+        },
+        "protocolos-guia-alimentar-hipertensao-v3-2022-p006-03": {
+          "fonte": "Orientação alimentar de pessoas adultas com hipertensão arterial: protocolo de uso do Guia Alimentar para a População Brasileira, volume 3",
+          "secao": "PROTOCOLO DE USO DO GUIA ALIMENTAR PARA A POPULAÇÃO BRASILEIRA NA ORIENTAÇÃO ALIMENTAR DE PESSOAS ADULTAS COM HIPERTENSÃO ARTERIAL (pág. 6)",
+          "texto": "A orientação alimentar é fundamental no acompanhamento de pessoas com hipertensão arterial e pode ser realizada por todos os profissionais da APS. A pedido do Ministério da Saúde foram ouvidos, entre os meses de março e maio de 2021, no âmbito da elaboração deste protocolo, 529 profissionais não nutricionistas que atuavam no SUS em diferentes regiões do país, acompanhando pessoas adultas com obesidade, hipertensão arterial e/ou diabetes mellitus , e quase todos declararam realizar orientações sobre alimentação durante seus atendimentos (99,4%). Sobre as orientações destinadas a pessoas com hipertensão arterial, as principais foram: diminuir o sal das preparações (87,8%), diminuir o consumo de alimentos ultraprocessados (82,1%), consumir frutas, legumes e verduras (70,9%) e consumir preferencialmente alimentos preparados em casa (59,6%). Essas práticas estão de acordo com as recomendações para pessoas com hipertensão arterial e com os princípios do Guia Alimentar. Entretanto, observou-se que alguns profissionais orientavam os usuários a substituírem o sal comum pelo sal marinho ou sal rosa que possuem valores",
+          "populacao": [
+            "hipertensao"
+          ]
+        },
+        "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p094-01": {
+          "fonte": "Desmistificando dúvidas sobre alimentação e nutrição: material de apoio para profissionais de saúde",
+          "secao": "sal De ervas, sal Marinho ou sal light versus sal De cozinha (pág. 94)",
+          "texto": "Resumindo, a regra é não exagerar: seja qual for o substituto do sal escolhido, deve ser consumido em pequenas quantidades para temperar alimentos in natura e minimamente processados, lembrando que os alimentos processados e ultraprocessados devem ser evitados, pois possuem grandes quantidades de sódio.",
+          "populacao": [
+            "geral"
+          ]
+        },
+        "anvisa-rotulagem-nutricional-perguntas-respostas-2024-p083-03": {
+          "fonte": "Perguntas e respostas: rotulagem nutricional de alimentos embalados",
+          "secao": "110. Qual é a porção que deve ser utilizada para o sal iodado? (pág. 83)",
+          "texto": "Os fabricantes de achocolatados light devem assegurar que em 100 mililitros do produto pronto há uma redução de, pelo menos, 25% da quantidade de açúcares em comparação a mesma quantidade do alimento de referência pronto para o consumo (achocolatado convencional).",
+          "populacao": [
+            "geral"
+          ]
+        },
+        "anvisa-rotulagem-nutricional-perguntas-respostas-2024-p083-01": {
+          "fonte": "Perguntas e respostas: rotulagem nutricional de alimentos embalados",
+          "secao": "110. Qual é a porção que deve ser utilizada para o sal iodado? (pág. 83)",
+          "texto": "111. Qual é a porção que deve ser utilizada para o achocolatado light?\n\nComo como parte do processo de revisão dos regulamentos sobre rotulagem nutricional, a maior parte dos dispositivos da RDC nº 359/2003 que permitiam uma variabilidade no tamanho das porções declaradas foi excluída, incluindo o item 5.4, que estabelecia que a porção de alimentos empregados usualmente como ingredientes deveria corresponder à quantidade do produto usualmente utilizada nas preparações mais comuns e não poderia ultrapassar o valor energético do grupo a que pertence.\n\nEsse dispositivo era utilizado pelos fabricantes de achocolatados light para declarar uma porção para o produto menor do que aquela estabelecida na RDC nº 359/2003 para os achocolatados (20 gramas), considerando que as versões light requerem uma quantidade menor do produto para preparar a mesma quantidade em comparação ao achocolatado convencional, em função da substituição parcial dos açúcares por edulcorantes.",
+          "populacao": [
+            "geral"
+          ]
+        }
+      }
+    },
+    {
+      "id": "D09",
+      "populacoes_citadas": [],
+      "nao_sei_cosseno": false,
+      "base": [
+        "guia-alimentar-populacao-brasileira-2014-p059-01",
+        "guia-alimentar-populacao-brasileira-2014-p058-01",
+        "fraiz-kombucha-revisao-sistematica-fermentation-2025-p012-05",
+        "sbd-terapia-nutricional-pre-diabetes-dm2-2023-p003-02"
+      ],
+      "filtro": [
+        "guia-alimentar-populacao-brasileira-2014-p059-01",
+        "guia-alimentar-populacao-brasileira-2014-p058-01",
+        "fraiz-kombucha-revisao-sistematica-fermentation-2025-p012-05",
+        "anvisa-rotulagem-nutricional-perguntas-respostas-2024-p046-01"
+      ],
+      "trechos": {
+        "guia-alimentar-populacao-brasileira-2014-p059-01": {
+          "fonte": "Guia alimentar para a população brasileira",
+          "secao": "Café da manhã (pág. 59)",
+          "texto": "Café com leite, pão de queijo e mamão\n\nSuco de laranja natural, pão francês com manteiga e mamão\n\nCafé com leite, bolo de mandioca, queijo e mamão\n\nCafé com leite, cuscuz e manga\n\nCom relação aos demais alimentos do café da manhã, a variedade é grande, incluindo o consumo de preparações à base de cereais ou de tubérculos e mesmo, em um dos exemplos, o consumo de ovos. A variedade reflete preferências regionais exemplificadas com o consumo da tapioca, do cuscuz e do bolo de milho.\n\nPães e queijo fazem parte do café da manhã em alguns dos exemplos, ilustrando como alimentos processados podem ser integrados a refeições com base em alimentos in natura ou minimamente processados.",
+          "populacao": [
+            "geral"
+          ]
+        },
+        "guia-alimentar-populacao-brasileira-2014-p058-01": {
+          "fonte": "Guia alimentar para a população brasileira",
+          "secao": "Café da manhã (pág. 58)",
+          "texto": "Café com leite, bolo de milho e melão\n\nLeite, cuscuz, ovo de galinha e banana\n\nCafé, pão integral com queijo e ameixa\n\nCafé com leite, tapioca e banana\n\nAqui apresentamos a composição do café da manhã de oito brasileiros selecionados entre aqueles que baseiam sua alimentação em alimentos in natura ou minimamente processados.\n\nO leitor notará que frutas e café com leite são presenças constantes na primeira refeição do dia. Em um dos exemplos, a fruta é substituída pelo suco de laranja e, em outro, o café é consumido puro.",
+          "populacao": [
+            "geral"
+          ]
+        },
+        "fraiz-kombucha-revisao-sistematica-fermentation-2025-p012-05": {
+          "fonte": "Benefits of Kombucha Consumption: A Systematic Review of Clinical Trials Focused on Microbiota and Metabolic Health",
+          "secao": "3.6.2. Changes in Fecal and Salivary Microbiota and Metabolic Functional Pathways (pág. 12)",
+          "texto": "Five studies included in this review evaluated the effects of kombucha consumption on glucose metabolism, and the results were inconsistent [29,31,34–36]. Atkinson et al. (2023) observed a positive effect of the acute consumption of green and oolong tea kombucha (330 mL) on glycemic and insulin indices in healthy individuals, compared to the control group [34]. In an 8-week study with black tea kombucha (200 mL), insulin and HOMA-IR were reduced in individuals with obesity, compared to baseline, which was not observed in the group without obesity. Furthermore, in the same study, fasting blood glucose (FBG) and TyG index were not affected by kombucha consumption in the two groups [31]. Pilipenko et al. (2022) observed no effects on fasting blood glucose compared to baseline [29], and Ecklu-Mensah and collaborators (2024) also found no significant differences compared to the control group in insulin, fasting blood glucose, glycated hemoglobin (HbA1c), or homeostatic model assessment of insulin resistance (HOMA-IR) in healthy individuals after four weeks of consumption of a mixture of green tea and black tea kombucha [36]. However, surprisingly, fasting insulin and HOMA-IR increased within the kombucha group over time (baseline vs. final intervention) [36]. Finally, Mendelson et al. (2023), after four weeks of intervention, observed no effects of green tea kombucha (240 mL)",
+          "populacao": [
+            "geral"
+          ]
+        },
+        "sbd-terapia-nutricional-pre-diabetes-dm2-2023-p003-02": {
+          "fonte": "Terapia nutricional no pré-diabetes e no diabetes mellitus tipo 2",
+          "secao": "Recomendações (pág. 3)",
+          "texto": "- A coorte prospectiva NutriNet-Santé rastreou 107.377 pessoas adultas de língua francesa com regular acesso à internet por meio de questionários para avaliação de ingestão alimentar, incluindo fibras. Após excluir pacientes com DM1 ou DM2 conhecido, 87.295 participantes foram incluídos com objetivo de avaliar a associação entre ingestão de fibras (total, solúvel e insolúvel) de diferentes fontes (frutas, vegetais, grãos integrais, leguminosas, batatas e tubérculos) e o risco de surgir DM2. Foram excluídos os participantes com menos de 2 anos de seguimento. Os resultados mostraram que o risco de DM2 foi inversamente associado ao consumo de fibras totais [HR 0,59 (IC 95%: 0,42, 0,82), p-tendência <0,001], para fibras solúveis [HR: 0,77 (0,56, 1,08); p-tendência = 0,02] e para fibras insolúveis [HR: 0,69 (0,50, 0,96); p-tendência = 0,004].\n\nRedução de açúcar e prevenção de DM2",
+          "populacao": [
+            "diabetes"
+          ]
+        },
+        "anvisa-rotulagem-nutricional-perguntas-respostas-2024-p046-01": {
+          "fonte": "Perguntas e respostas: rotulagem nutricional de alimentos embalados",
+          "secao": "Esclarecimentos sobre açúcares adicionados (pág. 46)",
+          "texto": "a) outros monossacarídeos e dissacarídeos, como maltose, tagatose, isomaltulose;\n\nb) ingredientes que sejam açúcares de outras fontes, como açúcar de coco;\n\nc) ingredientes que sejam xaropes, como xarope de milho, de tapioca, de malte;\n\nd) ingredientes com características similares, como suco concentrado de cana;\n\ne) ingredientes cujo processo produtivo envolva a hidrólise de carboidratos, como em alguns ingredientes utilizados como fonte de fibras alimentares; e\n\nf) ingredientes compostos que tenham adição de ingredientes citados na definição ou de outros considerados similares, como aditivos formulados com lactose, misturas de vitaminas e minerais com maltodextrina.",
+          "populacao": [
+            "geral"
+          ]
+        }
+      }
+    },
+    {
+      "id": "D10",
+      "populacoes_citadas": [],
+      "nao_sei_cosseno": false,
+      "base": [
+        "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p117-02",
+        "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p117-01",
+        "guia-alimentar-populacao-brasileira-2014-p040-03",
+        "guia-dietas-vegetarianas-svb-2012-p053-05"
+      ],
+      "filtro": [
+        "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p117-01",
+        "guia-alimentar-populacao-brasileira-2014-p040-03",
+        "guia-dietas-vegetarianas-svb-2012-p053-05",
+        "guia-alimentar-populacao-brasileira-2014-p080-01"
+      ],
+      "trechos": {
+        "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p117-02": {
+          "fonte": "Desmistificando dúvidas sobre alimentação e nutrição: material de apoio para profissionais de saúde",
+          "secao": "leite De vaca versus leite De soja (pág. 117)",
+          "texto": "Para indivíduos que não podem consumir leite de vaca em função de alergia à proteína, intolerância à lactose ou nos casos de pessoas que não consomem produtos de origem animal, como os veganos, muitas vezes os produtos à base de soja são adicionados à alimentação. Porém, os benefícios desta substituição não são comprovados. A exclusão do leite de vaca da alimentação deve ser acompanhada da inclusão de outros alimentos fontes de cálcio, além de considerado os fatores que afetam a sua biodisponibilidade nas refeições. No caso das crianças com alergia ao leite de vaca esta substituição ainda é mais complexa, pois há um risco maior de alergia aos derivados da soja. A substituição do leite materno por fórmulas infantis à base de soja, também deve ser bem criteriosa, uma vez que estes produtos apresentam formulação bem diferente do leite materno e fornecerão à criança elevada quantidade de fitoesteróis, que ainda não há comprovação de seus efeitos em longo prazo.",
+          "populacao": [
+            "criancas"
+          ]
+        },
+        "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p117-01": {
+          "fonte": "Desmistificando dúvidas sobre alimentação e nutrição: material de apoio para profissionais de saúde",
+          "secao": "leite De vaca versus leite De soja (pág. 117)",
+          "texto": "poderia ser substituído por seus derivados como iogurte, queijo, coalhada, entre outros, e a soja por outras leguminosas como feijão, lentilha, grão de bico e ervilha.\n\nCabe destacar, que os leites de soja disponíveis no mercado (comercializados em embalagens longa vida ou em pó) são produtos ultraprocessados formulados a partir do extrato de soja, mas com elevada adição de açúcar ou adoçantes artificiais, conservantes, corantes e outros ingredientes e, portanto, deve ser evitado. Além disso, sabe-se que há a possibilidade da utilização de sojas geneticamente modificadas na formulação destes produtos, que ainda hoje não são comprovadamente consideradas seguras para a saúde.",
+          "populacao": [
+            "geral"
+          ]
+        },
+        "guia-alimentar-populacao-brasileira-2014-p040-03": {
+          "fonte": "Guia alimentar para a população brasileira",
+          "secao": "Evite alimentos ultraprocessados (pág. 40)",
+          "texto": "Ingredientes de uso industrial comuns nesses produtos incluem proteínas de soja e do leite, extratos de carnes, substâncias obtidas com o processamento adicional de óleos, gorduras, carboidratos e proteínas, bem",
+          "populacao": [
+            "geral"
+          ]
+        },
+        "guia-dietas-vegetarianas-svb-2012-p053-05": {
+          "fonte": "Guia alimentar de dietas vegetarianas para adultos",
+          "secao": "LEITE (pág. 53)",
+          "texto": "Iogurte natural; Iogurte natural desnatado; Iogurte sabor morango; Iogurte sabor pêssego; leite fermentado; Leite de cabra; Leite de vaca achocolatado.",
+          "populacao": [
+            "geral"
+          ]
+        },
+        "guia-alimentar-populacao-brasileira-2014-p080-01": {
+          "fonte": "Guia alimentar para a população brasileira",
+          "secao": "Grupo das castanhas e nozes (pág. 80)",
+          "texto": "Grupo do Leite e queijos\n\nIogurte natural com fruta\n\nVitamina de mamão com leite de vaca\n\nEste grupo inclui alimentos minimamente processados, como leite de vaca, coalhadas e iogurtes naturais; e alimentos processados, como queijos.\n\nNo Brasil, o leite de vaca é consumido frequentemente na primeira refeição do dia, puro, com frutas ou com café. É também usado como ingrediente de cremes, tortas e bolos e outras preparações culinárias doces ou salgadas. O consumo de iogurtes naturais, alimentos resultantes da fermentação do leite, embora ainda reduzido, é crescente no País. Queijos são consumidos, sobretudo, como parte de preparações culinárias feitas com base em alimentos minimamente processados, como na macarronada com molho de tomate ou na polenta feita com farinha de milho.\n\nLeite puro\n\nCopo de leite de vaca",
+          "populacao": [
+            "geral"
+          ]
+        }
+      }
+    },
+    {
+      "id": "D11",
+      "populacoes_citadas": [],
+      "nao_sei_cosseno": false,
+      "base": [
+        "guia-dietas-vegetarianas-svb-2012-p027-04",
+        "sbme-modificacoes-dieteticas-suplementos-rbme-2009-p003-09",
+        "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p224-01",
+        "guia-dietas-vegetarianas-svb-2012-p028-02"
+      ],
+      "filtro": [
+        "guia-dietas-vegetarianas-svb-2012-p027-04",
+        "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p224-01",
+        "guia-dietas-vegetarianas-svb-2012-p028-02",
+        "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p223-03"
+      ],
+      "trechos": {
+        "guia-dietas-vegetarianas-svb-2012-p027-04": {
+          "fonte": "Guia alimentar de dietas vegetarianas para adultos",
+          "secao": "5.2.1 Ferro (pág. 27)",
+          "texto": "A tabela abaixo mostra o teor de ferro em 100 gramas dos alimentos (quantidade máxima de ingestão diária preconizada para onívoros, segundo o Ministério da Saúde [91]), o que seria absorvido (considerando-se que a biodisponibilidade de ferro dos alimentos cárneos é de 18%) e a necessidade de absorção humana (1 a 2 mg/dia) para a manutenção do nível orgânico do mineral em situação de equilíbrio metabólico.",
+          "populacao": [
+            "geral"
+          ]
+        },
+        "sbme-modificacoes-dieteticas-suplementos-rbme-2009-p003-09": {
+          "fonte": "Modificações dietéticas, reposição hídrica, suplementos alimentares e drogas: comprovação de ação ergogênica e potenciais riscos para a saúde",
+          "secao": "f) Minerais (pág. 3)",
+          "texto": "A baixa ingestão de ferro, que ocorre em cerca de 15% da população mundial, causa fadiga e anemia, afetando o desempenho atlético e o sistema imunológico. Recomenda-se atenção especial ao consumo de alimentos com ferro de elevada biodisponibilidade, com oferta recomendada de 15mg/dia para a população feminina e 10mg/dia para a masculina. Para as gestantes, a recomendação diária (RDI) se eleva para 30mg. Tais necessidades podem ser contempladas pela manipulação dietética, não sendo necessária a suplementação.",
+          "populacao": [
+            "gestacao_lactacao"
+          ]
+        },
+        "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p224-01": {
+          "fonte": "Posicionamento sobre o tratamento nutricional do sobrepeso e da obesidade",
+          "secao": "VITAMINAS E MINERAIS (pág. 224)",
+          "texto": "Tabela 5. Recomendações de suplementação para prevenção e para os casos de deficiência pós-cirurgia bariátrica e metabólica\n\nMICRO- NUTRIENTE | EX | AMES | SUPLEMENTAÇÃO DE ROTINA | DEFICIÊNCIA | OBSERVAÇÃO\n\nEXAMES LAGB/SG | QUAL EXAME | QUANDO SOLICITAR | RESTRITIVA RYGB BPD/DS\n\nFERRO Classe de Recomendação | Ferro sérico Ferritina | -> rotina -> rotina | Homens e indivíduos sem histórico de anemia: Multivitamínico contendo 18mg de Fe/dia Mulheres que menstruam: | • Sulfato ferroso, fumarato ou gluconato, para garantir 150 | • Ingestão de suplemento de ferro junto com frutas cítricas\n\nIIa, Nível A | Hemograma | -> rotina | 45-60mg de Fe elementar | –200mg (máximo 300mg) de ferro elementar 2-3x/dia • Suplementação com vit. C pode ser adicionada. • Uso Intravenoso para casos refratários a terapia oral. | • Suplementação de ferro deve ser feita separadamente do cálcio e de alimentos ricos em fitatos e polifenóis",
+          "populacao": [
+            "geral"
+          ]
+        },
+        "guia-dietas-vegetarianas-svb-2012-p028-02": {
+          "fonte": "Guia alimentar de dietas vegetarianas para adultos",
+          "secao": "5.2.1 Ferro (pág. 28)",
+          "texto": "Costela de porco crua | 0,90 | 0,16 | 8,1 a 16,2 | 83,8 a 91,9\n\nLombo de porco cru | 0,50 | 0,09 | 4,5 a 9,0 | 91,0 a 95,5\n\nFonte: Tabela Brasileira de Composição de Alimentos – Taco 3ª edição [106]\n\nDessa forma, é importante que o nutricionista procure sempre adequar a dieta com base nos fatores que otimizam e inibem a absorção do ferro não heme, pois serão sempre fundamentais para atingir a necessidade diária na dieta saudável de quem come ou não carne.\n\nA atenção ao ferro dietético é idêntica para onívoros e vegetarianos.\n\nAs DRIs sugerem prescrição de ferro diferente para vegetarianos e não vegetarianos, com base em estudos populacionais que indicam que a biodisponibilidade média de ferro na dieta vegetariana é de 5 a 12%, contra 14 a 18% na dieta onívora [114].",
+          "populacao": [
+            "geral"
+          ]
+        },
+        "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p223-03": {
+          "fonte": "Posicionamento sobre o tratamento nutricional do sobrepeso e da obesidade",
+          "secao": "SUPLEMENTAÇÃO NO PRÉ E PÓS-OPERATÓRIO DA CIRURGIA BARIÁTRICA (pág. 223)",
+          "texto": "As principais deficiências observadas após a CBM são: tiamina (1 a 49%), vitamina B12 (<20% RYGB, 4 a 20% SG), ácido fólico (até 65%), ferro (13 a 62% BPD, 8 a 50% DS, 20 a 55% RYGB, <18% SG e 14% AGB), vitamina D (até 100%), vitamina A (até 70%), zinco (até 70% BPD/DS, até 40% RYGB, 19% SG e até 34% AGB), cobre (até 90% BPD/DS, 10 a 20% RYGB, 1 caso reportado SG) .",
+          "populacao": [
+            "geral"
+          ]
+        }
+      }
+    },
+    {
+      "id": "D12",
+      "populacoes_citadas": [],
+      "nao_sei_cosseno": false,
+      "base": [
+        "anvisa-suplementos-alimentares-perguntas-respostas-2025-p076-02",
+        "guia-dietas-vegetarianas-svb-2012-p039-05",
+        "anvisa-suplementos-alimentares-perguntas-respostas-2025-p077-01",
+        "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p223-03"
+      ],
+      "filtro": [
+        "guia-dietas-vegetarianas-svb-2012-p039-05",
+        "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p223-03",
+        "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p222-03",
+        "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p139-02"
+      ],
+      "trechos": {
+        "anvisa-suplementos-alimentares-perguntas-respostas-2025-p076-02": {
+          "fonte": "Perguntas e respostas: suplementos alimentares",
+          "secao": "62.O extrato de própolis autorizado para uso em suplementos deve ser um extrato aquoso, alcoólico, hidroalcóolico ou glicólico? (pág. 76)",
+          "texto": "A suplementação de ácido fólico em gestantes é capaz de reduzir o risco de malformações do tubo neural. Nesse caso, a quantidade mínima diária de ácido fólico recomendada é de 400 µg, o que é equivalente a 666,6 µg de DFE. Essa quantidade deve ser consumida pelo menos 30 dias antes da data em que se planeja engravidar até o final da gestação.\n\nEsse racional está alinhado às diretrizes do Programa Nacional de Suplementação do Ferro do Ministério da Saúde (2013), que estabelece que as gestantes devem ser suplementadas com ácido fólico no período preconcepção para prevenção de doenças do tubo neural e durante toda a gestação para a prevenção da anemia.\n\nNa IN nº 28/2018, o limite mínimo de ácido fólico que deveria ser fornecido para gestante na recomendação diária do produto foi definido em 600 µg",
+          "populacao": [
+            "gestacao_lactacao"
+          ]
+        },
+        "guia-dietas-vegetarianas-svb-2012-p039-05": {
+          "fonte": "Guia alimentar de dietas vegetarianas para adultos",
+          "secao": "5.2.4 Vitamina B12 (Cobalamina) (pág. 39)",
+          "texto": "Estima-se que 50 a 60% dos vegetarianos apresentam níveis séricos baixos dessa vitamina [164]. O mesmo ocorre com mais 40% da população onívora da América Latina [174]. Diversos estudos no mundo todo demonstram elevada prevalência de deficiência dessa vitamina[175]. No Brasil, sua deficiência acomete mais de 50% da população onívora. Essa diferença mínima se deve a particularidades do metabolismo da cobalamina.\n\nO diagnóstico preciso da deficiência de vitamina B12 necessita, teoricamente, além da sua dosagem, da dosagem de ácido metilmalônico, que, quando elevado, confirma a deficiência. Devido ao custo e à disponibilidade, a dosagem do ácido metilmalônico nem sempre é acessível. Na deficiência de vitamina B12, assim como de ácido fólico e piridoxina, os níveis de homocisteína se elevam.",
+          "populacao": [
+            "geral"
+          ]
+        },
+        "anvisa-suplementos-alimentares-perguntas-respostas-2025-p077-01": {
+          "fonte": "Perguntas e respostas: suplementos alimentares",
+          "secao": "62.O extrato de própolis autorizado para uso em suplementos deve ser um extrato aquoso, alcoólico, hidroalcóolico ou glicólico? (pág. 77)",
+          "texto": "de DFE, o que equivale a 360 µg de ácido fólico, considerando o fator de conversão deste nutriente definido na nota VI. Esse valor foi baseado na RDA do IOM, que foi estabelecida utilizando como parâmetro os níveis de folato eritrocitário, que refletem os estoques teciduais, e não a redução do risco de defeito do tubo neural.\n\nDessa forma, na publicação da IN nº 102/2021, o limite mínimo para ácido fólico foi revisado, de forma a garantir a recomendação mínima de 400 µg de ácido fólico por dia para suplementação de gestantes.\n\n79.Qual é a quantidade de colágeno que deve estar presente em um\n\nsuplemento alimentar de colágeno?",
+          "populacao": [
+            "gestacao_lactacao"
+          ]
+        },
+        "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p223-03": {
+          "fonte": "Posicionamento sobre o tratamento nutricional do sobrepeso e da obesidade",
+          "secao": "SUPLEMENTAÇÃO NO PRÉ E PÓS-OPERATÓRIO DA CIRURGIA BARIÁTRICA (pág. 223)",
+          "texto": "As principais deficiências observadas após a CBM são: tiamina (1 a 49%), vitamina B12 (<20% RYGB, 4 a 20% SG), ácido fólico (até 65%), ferro (13 a 62% BPD, 8 a 50% DS, 20 a 55% RYGB, <18% SG e 14% AGB), vitamina D (até 100%), vitamina A (até 70%), zinco (até 70% BPD/DS, até 40% RYGB, 19% SG e até 34% AGB), cobre (até 90% BPD/DS, 10 a 20% RYGB, 1 caso reportado SG) .",
+          "populacao": [
+            "geral"
+          ]
+        },
+        "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p222-03": {
+          "fonte": "Posicionamento sobre o tratamento nutricional do sobrepeso e da obesidade",
+          "secao": "TRATAMENTO NUTRICIONAL PÓS-OPERATÓRIO (pág. 222)",
+          "texto": "• Peso • Altura • IMC • % Redução de peso • Circunferência da cintura | • Hemograma Completo, Ferritina • Índice de saturação da Transferrina Capacidade total de ligação da transferrina • Ácido Fólico B9, Vitamina B12 • Ácido acetil malônico (AAM) • Vitamina B1, Vitamina C • Vitamina A, Vitamina D • Vitamina E, Vitamina K • Cálcio • Cobre sérico e celuroplasmina • Zinco • Proteínas totais e frações • Função hepática e renal | • Utilização de Instrumento que avalie o consumo alimentar em dias de semana e finais de semana (Registro Alimentar 3 dias, • Questionário de Frequência do Consumo Alimentar Semi Quantitativo) | • Bioimpedância Elétrica, Tetrapolar, Segmentada (aplicar fórmula de ajuste para obesidade classe III), Classe de recomendação: IIa, Nível de evidência: C • DXA (basal e após 2 anos)\n\nDXA: Dual-energy X-ray absorptiometry",
+          "populacao": [
+            "geral"
+          ]
+        },
+        "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p139-02": {
+          "fonte": "Desmistificando dúvidas sobre alimentação e nutrição: material de apoio para profissionais de saúde",
+          "secao": "glúten (pág. 139)",
+          "texto": "Até o momento, a dieta sem glúten é recomendada somente para pessoas que manifestam sensibilidade ao glúten ou a doença celíaca. A doença celíaca é uma doença autoimune desencadeada pela ingestão de alimentos que contêm glúten por indivíduos que possuem predisposição genética, gerando inflamação e danos à mucosa intestinal. Retirar o glúten da dieta é o único tratamento para os indivíduos celíacos. Assim, estes utilizam farinhas de arroz, amido de milho, farinha de inhame, farinha de araruta, fécula de batata, fécula de mandioca e fubá como substitutos da farinha de trigo.\n\nAinda não existem evidências consistentes na literatura que justifiquem a retirada do glúten da dieta para indivíduos saudáveis. Além de ser uma dieta muito restrita e monótona, pode apresentar redução na ingestão de vitaminas do complexo B, principalmente ácido fólico e minerais, como ferro, zinco,",
+          "populacao": [
+            "geral"
+          ]
+        }
+      }
+    },
+    {
+      "id": "D13",
+      "populacoes_citadas": [],
+      "nao_sei_cosseno": false,
+      "base": [
+        "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p058-01",
+        "guia-dietas-vegetarianas-svb-2012-p006-01",
+        "guia-dietas-vegetarianas-svb-2012-p021-01",
+        "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p059-03"
+      ],
+      "filtro": [
+        "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p058-01",
+        "guia-dietas-vegetarianas-svb-2012-p006-01",
+        "guia-dietas-vegetarianas-svb-2012-p021-01",
+        "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p059-03"
+      ],
+      "trechos": {
+        "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p058-01": {
+          "fonte": "Desmistificando dúvidas sobre alimentação e nutrição: material de apoio para profissionais de saúde",
+          "secao": "pescaDos e ÔMega 3 (pág. 58)",
+          "texto": "O ácido linolênico, também conhecido como ômega 3, é uma gordura poli-insaturada que não é produzida pelo organismo e, portanto, deve ser obtida a partir da alimentação. Os alimentos fontes de ômega 3 de origem animal são os peixes, como sardinha, cavala e arenque, sendo recomendado seu consumo pelo menos duas vezes por semana, cozidos, grelhados ou assados. As fontes de origem vegetal incluem nozes, castanhas, amêndoas, linhaça, girassol, soja, óleo de canola, abacate e azeite.\n\nEvidências científicas demonstram distintos efeitos positivos do ômega 3: / Efeitos anti-inflamatórios, com possíveis benefícios para condições",
+          "populacao": [
+            "geral"
+          ]
+        },
+        "guia-dietas-vegetarianas-svb-2012-p006-01": {
+          "fonte": "Guia alimentar de dietas vegetarianas para adultos",
+          "secao": "1. RESUMO (pág. 6)",
+          "texto": "1. RESUMO\n\nO consumo de ômega-3 pode ser aumentado por meio das sementes oleaginosas, como nozes e linhaça. Essa recomendação deve ser estendida para a população onívora que não consome peixe regularmente.\n\nA dieta vegetariana não provoca distúrbios alimentares como anorexia nervosa e ortorexia.\n\nA contaminação de vegetais por agrotóxicos é menor do que a de animais devido à lipossolubilidade desses xenoxióticos; eles se acumulam em maior quantidade no tecido adiposo dos animais do que nos vegetais, que apresentam menor teor lipídico.",
+          "populacao": [
+            "geral"
+          ]
+        },
+        "guia-dietas-vegetarianas-svb-2012-p021-01": {
+          "fonte": "Guia alimentar de dietas vegetarianas para adultos",
+          "secao": "5.1.3 Ômega-3 (pág. 21)",
+          "texto": "Esse estudo demonstrou que a ingestão de ômega-3 e seu nível sérico dosado não são proporcionais. Uma das hipóteses é que a conversão de ômega-3 em EPA e DHA é maior nos que não comem peixe, na tentativa de manter a homeostase corporal. A discussão desse estudo também leva em conta não apenas a proporção de três partes de Ω-6 para 1 parte de Ω-3 como forma de manter a enzima Δ-6dessaturase voltada para a conversão de Ω-3 em EPA e DHA, como também a quantidade total de Ω-6 e Ω-3 na dieta como fator relevante para a elongação da cadeia carbônica do Ω-3. O estudo ainda conclui que as fontes vegetais de ômega-3 podem ser adequadamente convertidas em EPA e DHA [104].\n\nAs fontes mais ricas de ômega-3 estão na Tabela 7:\n\nTabela 7: Teor de ômega-6 e ômega-3 em alguns alimentos\n\nAlimento (100 g) | Teor de Ω-6 (g) | Teor de Ω-3 (g) | Relação Ω-6 : Ω-3\n\nÓleo de linhaça | 12,7 | 53,3 | 1 para 4\n\nÓleo de canola | 18,8 | 6,3 | 3 para 1\n\nÓleo de oliva | 9,7 | 0,7 | 13,7 para 1",
+          "populacao": [
+            "geral"
+          ]
+        },
+        "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p059-03": {
+          "fonte": "Desmistificando dúvidas sobre alimentação e nutrição: material de apoio para profissionais de saúde",
+          "secao": "pescaDos e ÔMega 3 (pág. 59)",
+          "texto": "É importante incluir os pescados nas refeições, como alternativa para outros tipos de carnes. Os peixes, crustáceos e moluscos podem ser preparados assados, grelhados, ensopados (moqueca) ou cozidos. Podem, ainda, ser usados como ingredientes de pirão e saladas ou servir como recheio de tortas. Preparações culinárias de peixe com legumes, como pimentão, tomate e cebola ou com frutas como banana e açaí, são muito apreciadas. Deve-se preferir os pescados de sua região, apoiando o crescimento da atividade de forma sustentável e respeitando o meio ambiente.",
+          "populacao": [
+            "geral"
+          ]
+        }
+      }
+    },
+    {
+      "id": "D14",
+      "populacoes_citadas": [],
+      "nao_sei_cosseno": false,
+      "base": [
+        "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p124-02",
+        "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p124-01",
+        "guia-alimentar-populacao-brasileira-2014-p039-01",
+        "guia-dietas-vegetarianas-svb-2012-p054-06"
+      ],
+      "filtro": [
+        "guia-alimentar-populacao-brasileira-2014-p039-01",
+        "guia-dietas-vegetarianas-svb-2012-p054-06",
+        "anvisa-rotulagem-nutricional-perguntas-respostas-2024-p033-02",
+        "anvisa-rotulagem-nutricional-perguntas-respostas-2024-p043-02"
+      ],
+      "trechos": {
+        "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p124-02": {
+          "fonte": "Desmistificando dúvidas sobre alimentação e nutrição: material de apoio para profissionais de saúde",
+          "secao": "cenoura e beterraba e o consuMo eM inDivíDuos Diabéticos (pág. 124)",
+          "texto": "A beterraba e a cenoura apresentam quantidades de carboidratos semelhantes à abobrinha, alho poró, feijão, jiló, pimentão e quiabo, e menor teor em relação à batata, ao cará, à abóbora, à mandioca, ao arroz, ao pão e outros cereais. Tanto as pessoas que apresentam diabetes quanto aquelas sem a doença devem evitar excessos alimentares. A ingestão de uma porção de cenoura ou beterraba cozidas (duas colheres de sopa) ou destes legumes crus (duas e meia colheres de sopa) não é capaz de alterar a glicemia, devido seu baixo índice glicêmico, oriundo de suas consideráveis quantidades de fibras, que retardam a absorção da glicose.",
+          "populacao": [
+            "diabetes"
+          ]
+        },
+        "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p124-01": {
+          "fonte": "Desmistificando dúvidas sobre alimentação e nutrição: material de apoio para profissionais de saúde",
+          "secao": "cenoura e beterraba e o consuMo eM inDivíDuos Diabéticos (pág. 124)",
+          "texto": "A cenoura e a beterraba são hortaliças ricas em vitaminas, minerais e fibras e devem estar presentes na alimentação de indivíduos com e sem diabetes. Não há qualquer comprovação científica de que indivíduos diabéticos não podem ingerir estes alimentos ou qualquer outro tubérculo, também comumente conhecidos como “alimentos que vêm debaixo da terra”, ou frutas e hortaliças de sabor adocicado.",
+          "populacao": [
+            "diabetes"
+          ]
+        },
+        "guia-alimentar-populacao-brasileira-2014-p039-01": {
+          "fonte": "Guia alimentar para a população brasileira",
+          "secao": "Alimentos processados (pág. 39)",
+          "texto": "O que são? Exemplos Alimentos processados são fabricados Cenoura, pepino, ervilhas, pela indústria com a adição de sal ou palmito, cebola, couve-flor açúcar ou outra substância de uso preservados em salmoura ou em culinário a alimentos in natura para tornásolução de sal e vinagre; extrato los duráveis e mais agradáveis ao paladar. ou concentrados de tomate são produtos derivados diretamente (com sal e ou açúcar); frutas em de alimentos e são reconhecidos como calda e frutas cristalizadas; carne versões dos alimentos originais. são seca e toucinho; sardinha e atum usualmente consumidos como parte enlatados; queijos; e pães feitos ou acompanhamento de preparações de farinha de trigo, leveduras, culinárias feitas com base em alimentos água e sal. minimamente processados.\n\nPor que limitar O consumo de alimentos processados?",
+          "populacao": [
+            "geral"
+          ]
+        },
+        "guia-dietas-vegetarianas-svb-2012-p054-06": {
+          "fonte": "Guia alimentar de dietas vegetarianas para adultos",
+          "secao": "LEGUMES (pág. 54)",
+          "texto": "Abóbora cabotiã cozida; abóbora cabotiã crua; abóbora menina brasileira crua; abóbora moranga crua; abobrinha italiana cozida; abobrinha italiana crua; abobrinha paulista crua; abobrinha de pescoço crua; berinjela cozida; berinjela crua; beterraba cozida; beterraba crua; caruru cru; cenoura cozida; cenoura crua; chuchu cozido; chuchu cru; jiló cru; maxixe cru; nabo cru; palmito em conserva; pepino cru; pimentão amarelo cru; pimentão verde cru; pimentão vermelho cru; palmito de pupunha; rabanete cru; tomate com semente cru; purê de tomate; salada de tomate; vagem crua; ervilha em vagem; cebola crua.",
+          "populacao": [
+            "geral"
+          ]
+        },
+        "anvisa-rotulagem-nutricional-perguntas-respostas-2024-p033-02": {
+          "fonte": "Perguntas e respostas: rotulagem nutricional de alimentos embalados",
+          "secao": "35. A tabela nutricional é obrigatória no açúcar embalado? (pág. 33)",
+          "texto": "Sim. O açúcar embalado (ex. sacarose obtida da cana-de-açúcar) é um alimento que não está elencado no Anexo I da IN nº 75/2020 e que, portanto, deve trazer a declaração da tabela nutricional.\n\nEsse racional se aplica a todos os açúcares embalados (monossacarídeos e dissacarídeos), independentemente do seu nível de refino, granulometria ou fonte de obtenção (ex. açúcar cristal, açúcar mascavo, açúcar de coco, açúcar de beterraba).\n\nEsses produtos somente estarão excetuados da obrigatoriedade de declaração da tabela nutricional, caso se enquadrem em outras situações elencadas no Anexo I da IN nº 75/2020, como nos casos de açúcares em embalagens com superfície visível para rotulagem menor ou igual a 100 cm (ex. sachê de açúcar).",
+          "populacao": [
+            "geral"
+          ]
+        },
+        "anvisa-rotulagem-nutricional-perguntas-respostas-2024-p043-02": {
+          "fonte": "Perguntas e respostas: rotulagem nutricional de alimentos embalados",
+          "secao": "Esclarecimentos sobre açúcares adicionados (pág. 43)",
+          "texto": "54. Qual a diferença entre os açúcares totais e açúcares adicionados?\n\nOs açúcares totais compreendem todos os monossacarídeos e dissacarídeos presentes no alimento que são digeridos, absorvidos e metabolizados pelos humanos, com exceção dos poliois, conforme art. 3º, II, da RDC nº 429/2020.\n\nDe acordo com o art. 3º, I, da RDC nº 429/2020, os açúcares adicionados englobam todos monossacarídeos e dissacarídeos adicionados durante o processamento do alimento, incluindo as frações dessas substâncias oriundas da adição de certos ingredientes.\n\nPara proporcionar maior clareza, essa definição menciona vários tipos de ingredientes que devem ter suas frações de monossacarídeos e dissacarídeos contabilizados como açúcares adicionados:\n\na) diferentes tipos de açúcares adicionados aos alimentos, como açúcar de cana, açúcar de beterraba, açúcares de outras fontes, sacarose, glicose, frutose, lactose e dextrose;",
+          "populacao": [
+            "geral"
+          ]
+        }
+      }
+    },
+    {
+      "id": "D15",
+      "populacoes_citadas": [],
+      "nao_sei_cosseno": false,
+      "base": [
+        "anvisa-suplementos-alimentares-perguntas-respostas-2025-p033-01",
+        "anvisa-suplementos-alimentares-perguntas-respostas-2025-p078-01",
+        "cfn-codigo-etica-conduta-nutricionista-2018-p009-03",
+        "guia-alimentar-populacao-brasileira-2014-p046-03"
+      ],
+      "filtro": [
+        "anvisa-suplementos-alimentares-perguntas-respostas-2025-p033-01",
+        "cfn-codigo-etica-conduta-nutricionista-2018-p009-03",
+        "guia-alimentar-populacao-brasileira-2014-p046-03",
+        "guia-alimentar-populacao-brasileira-2014-p117-01"
+      ],
+      "trechos": {
+        "anvisa-suplementos-alimentares-perguntas-respostas-2025-p033-01": {
+          "fonte": "Perguntas e respostas: suplementos alimentares",
+          "secao": "14.Por que os probióticos receberam tratamento diferenciado? (pág. 33)",
+          "texto": "A revisão das regras para a adição de nutrientes, substâncias bioativas e enzimas em alimentos convencionais impõe a necessidade de considerar outras variáveis e dados que podem alterar as conclusões sobre segurança, limites de uso e eficácia.\n\n- 18.Os produtos que não atenderem aos requisitos de suplementos alimentares poderão ser classificados como pós para o preparado de bebidas?\n\nNão. A categoria de pós para preparo de alimentos não pode ser utilizada para regularização de produtos que tenham a finalidade de suplementar a alimentação de indivíduos saudáveis com nutrientes, substâncias bioativas, enzimas ou probióticos, isolados ou combinados.\n\nPor exemplo, um produto à base de colágeno em pó, anteriormente classificado como pó para preparo de bebidas, com a finalidade de suplementar a alimentação com colágeno, deverá ser regularizado como “Suplemento Alimentar” e atender aos requisitos exigidos na RDC nº 243/2018.",
+          "populacao": [
+            "geral"
+          ]
+        },
+        "anvisa-suplementos-alimentares-perguntas-respostas-2025-p078-01": {
+          "fonte": "Perguntas e respostas: suplementos alimentares",
+          "secao": "62.O extrato de própolis autorizado para uso em suplementos deve ser um extrato aquoso, alcoólico, hidroalcóolico ou glicólico? (pág. 78)",
+          "texto": "(limite mínimo de 2,5 g na recomendação diária do produto).\n\nPara as três substâncias bioativas autorizadas relacionadas ao colágeno não foram estabelecidos limites máximos e o uso é restrito para adultos acima de 19 anos de idade.\n\nAs seguintes alegações constam aprovadas:\n\na) “O colágeno tipo II não desnaturado auxilia na manutenção da função articular”, que é restrita aos suplementos alimentares cuja quantidade mínima de colágeno total seja de 10 mg e de colágeno tipo II não desnaturado seja de 1,2 mg;\n\nb) “Os peptídeos bioativos de colágeno hidrolisado com peso molecular médio de 2 kDa auxiliam na manutenção da saúde da pele.”, que é restrita aos suplementos alimentares cuja quantidade mínima de peptídeos bioativos de colágeno hidrolisado com peso molecular médio de 2 kDa seja de 2,5 g.\n\nNo que tange aos requisitos de rotulagem complementar, estes suplementos devem veicular a frase: “Este produto não deve ser consumido por gestantes, lactantes e crianças\".",
+          "populacao": [
+            "gestacao_lactacao",
+            "criancas"
+          ]
+        },
+        "cfn-codigo-etica-conduta-nutricionista-2018-p009-03": {
+          "fonte": "Código de Ética e de Conduta do Nutricionista (Resolução CFN nº 599/2018)",
+          "secao": "Capítulo II Relações Interpessoais (pág. 9)",
+          "texto": "As relações que ocorrem durante o exercício profissional entre nutricionistas, entre nutricionistas e outros profissionais (de saúde ou não), pacientes, clientes, usuários, estudantes, empregadores, empregados, representantes de entidades de classe e demais sujeitos obedecerão ao que segue:\n\nArt. 27 É direito do nutricionista denunciar, nas instâncias competentes, atos que caracterizem agressão,\n\nassédio, humilhação, discriminação, intimidação, perseguição ou exclusão por qualquer motivo, contra si ou qualquer pessoa.\n\nArt. 28 É dever do nutricionista fazer uso do poder ou posição hierárquica de forma justa, respeitosa, evitando atitudes opressoras e conflitos nas relações, não se fazendo valer da posição em benefício próprio ou de terceiros.\n\nArt. 29 É vedado ao nutricionista praticar atos que caracterizem agressão, assédio, humilhação, discriminação, intimidação ou perseguição por qualquer motivo contra qualquer pessoa.",
+          "populacao": [
+            "geral"
+          ]
+        },
+        "guia-alimentar-populacao-brasileira-2014-p046-03": {
+          "fonte": "Guia alimentar para a população brasileira",
+          "secao": "Alimentos ultraprocessados têm composição nutricional desbalanceada (pág. 46)",
+          "texto": "Impacto na vida social: alimentos ultraprocessados são formulados e embalados para serem consumidos sem necessidade de qualquer preparação, a qualquer hora e em qualquer lugar. O seu uso torna a preparação de alimentos, a mesa de refeições e o compartilhamento da comida totalmente desnecessários. Seu consumo ocorre com frequência sem hora fixa, muitas vezes quando a pessoa vê televisão ou trabalha no computador, quando ela caminha na rua, dirige um veículo ou fala no telefone, e em outras ocasiões de relativo",
+          "populacao": [
+            "geral"
+          ]
+        },
+        "guia-alimentar-populacao-brasileira-2014-p117-01": {
+          "fonte": "Guia alimentar para a população brasileira",
+          "secao": "O que você pode fazer (pág. 117)",
+          "texto": "refogados tomam pouco tempo e podem ser preferíveis em dias em que a disponibilidade de tempo é menor. Verduras podem ser higienizadas e secas com antecedência para uso ao longo da semana.\n\nO tempo consumido no preparo de refeições preparadas na hora e com base em alimentos in natura ou minimamente processados pode ser diminuído com o desenvolvimento de habilidades culinárias, mas não anulado. E esse tempo, consideradas todas as atividades, desde a aquisição e seleção dos alimentos até a limpeza de utensílios domésticos e da cozinha, pode ser excessivo para uma única pessoa. Assim, aplica-se aqui a recomendação feita anteriormente neste guia quanto à necessidade de se partilhar a responsabilidade por todas as atividades domésticas relacionadas à aquisição de alimentos e ao preparo e consumo de refeições.",
+          "populacao": [
+            "geral"
+          ]
+        }
+      }
+    },
+    {
+      "id": "D16",
+      "populacoes_citadas": [],
+      "nao_sei_cosseno": false,
+      "base": [
+        "sbc-diretriz-dislipidemias-aterosclerose-2025-p058-05",
+        "sbc-sbh-sbn-diretriz-hipertensao-arterial-2025-p054-05",
+        "sbc-sbh-sbn-diretriz-hipertensao-arterial-2025-p053-08",
+        "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p126-01"
+      ],
+      "filtro": [
+        "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p126-01",
+        "guia-alimentar-populacao-brasileira-2014-p044-01",
+        "guia-dietas-vegetarianas-svb-2012-p056-01",
+        "guia-alimentar-populacao-brasileira-2014-p043-02"
+      ],
+      "trechos": {
+        "sbc-diretriz-dislipidemias-aterosclerose-2025-p058-05": {
+          "fonte": "Diretriz Brasileira de Dislipidemias e Prevenção da Aterosclerose – 2025",
+          "secao": "6.6. Ingesta Alcoólica (pág. 58)",
+          "texto": "O limite superior considerado seguro para o consumo de bebidas alcoólicas é de aproximadamente 100 g de álcool por semana, tanto para homens quanto para mulheres. Estudos sobre biomarcadores mostram que o álcool moderado (principalmente com o vinho tinto) pode elevar o HDL-c e adiponectina, reduzir o fibrinogênio e melhorar marcadores de inflamação e hemostasia. Por outro lado, consumo elevado (> 30 g/dia) associa-se ao aumento de TG e CT. No metabolismo glicídico, o consumo leve de álcool está ligado a menor risco de diabetes tipo 2, com uma relação em U consistente em ambos os sexos; entretanto, essa associação é perdida com doses superiores a 50-60 g/dia e não depende do tipo de bebida.\n\nOs efeitos deletérios do consumo elevado de álcool são amplamente documentados. Assim, as recomendações devem ser cautelosas, uma vez que conclusões definitivas ainda não foram alcançadas.\n\nRecomendação | Força da recomendação | Certeza da evidência",
+          "populacao": [
+            "dislipidemia"
+          ]
+        },
+        "sbc-sbh-sbn-diretriz-hipertensao-arterial-2025-p054-05": {
+          "fonte": "Diretriz Brasileira de Hipertensão Arterial – 2025",
+          "secao": "6.3.4. Adoção de um Padrão Alimentar Saudável (pág. 54)",
+          "texto": "Outro padrão alimentar com efeito na PA é a dieta do Mediterrâneo, que é rica em frutas, hortaliças e cereais integrais, pobre em carne vermelha e que se caracteriza pelo consumo de peixe, oleaginosas e quantidades generosas de azeite de oliva e moderadas de vinho tinto. Essa dieta promove redução modesta da PAS/PAD de 1,5/0,9 mmHg. Assim, a adoção de um padrão alimentar saudável, como a dieta DASH ou Mediterrânea, é recomendada na HA. Os efeitos benéficos da dieta DASH e de outras dietas saudáveis dependem da adesão em longo prazo, o que, normalmente, é um desafio. As barreiras para essa adesão incluem a falta de motivação e o custo dos alimentos.",
+          "populacao": [
+            "hipertensao"
+          ]
+        },
+        "sbc-sbh-sbn-diretriz-hipertensao-arterial-2025-p053-08": {
+          "fonte": "Diretriz Brasileira de Hipertensão Arterial – 2025",
+          "secao": "6.3.2. Aumento no Consumo de Potássio Dietético (pág. 53)",
+          "texto": "Diminuição do consumo de álcool | Limitar a ingestão de bebida alcoólica: Homens – duas doses/dia Mulheres – uma dose/dia Deve-se evitar consumo episódico abusivo de álcool (binge drinking)\n\nAdoção de padrão alimentar saudável | Adotar, preferencialmente, a dieta DASH\n\nDASH: Dietary Approaches to Stop Hypertension. Exceto em pacientes com doença renal crônica ou com hiperpotassemia. Existem diferentes definições para a quantidade de álcool presente em uma dose , variando em média de 10 a 15 g. Recomendações recentes para a hipertensão arterial consideram que uma dose contém 10 a 12 g de álcool , correspondendo a aproximadamente 200 mL de cerveja (5% de álcool), 100 mL de vinho (12% de álcool) e 25 mL de bebida destilada, como uísque, vodca e aguardente (40% de álcool).",
+          "populacao": [
+            "hipertensao"
+          ]
+        },
+        "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p126-01": {
+          "fonte": "Desmistificando dúvidas sobre alimentação e nutrição: material de apoio para profissionais de saúde",
+          "secao": "consuMo De bebiDas alcoólicas e saúDe carDiovascular (pág. 126)",
+          "texto": "Estudos mostram que o consumo moderado de álcool se associa com a redução significativa do risco de doença arterial coronariana. Porém, seu uso não é recomendado como estratégia de prevenção, pois a ingestão frequente de etanol pode causar dependência; elevar a pressão arterial; aumentar os níveis de triglicerídeos; reduzir a absorção de micronutrientes; agravar doenças gastrointestinais, como gastrite, úlcera e refluxo gastroesofágico; aumentar o risco de alguns tipos de cânceres; provocar disfunção erétil e diminuição da libido. Estima-se que, entre os óbitos causados por álcool, mais de 50% sejam devido às DCNT, incluindo diversos tipos de cânceres e cirrose hepática.",
+          "populacao": [
+            "geral"
+          ]
+        },
+        "guia-alimentar-populacao-brasileira-2014-p044-01": {
+          "fonte": "Guia alimentar para a população brasileira",
+          "secao": "Alimentos ultraprocessados têm composição nutricional desbalanceada (pág. 44)",
+          "texto": "O problema principal com alimentos ultraprocessados reformulados é o risco de serem vistos como produtos saudáveis, cujo consumo não precisaria mais ser limitado. A publicidade desses produtos explora suas alegadas vantagens diante dos produtos regulares (“menos calorias”, “adicionado de vitaminas e minerais”), aumentando as chances de que sejam vistos como saudáveis pelas pessoas.\n\nAssim, em resumo, a composição nutricional desbalanceada inerente à natureza dos ingredientes dos alimentos ultraprocessados favorece doenças do coração, diabetes e vários tipos de câncer, além de contribuir para aumentar o risco de deficiências nutricionais. Ademais, embora cada aditivo utilizado nesses produtos tenha que passar por testes e ser aprovado por autoridades sanitárias, os efeitos de longo prazo sobre a saúde e o efeito cumulativo da exposição a vários aditivos nem sempre são bem conhecidos.\n\nAlimentos ultraprocessados favorecem o consumo excessivo de calorias",
+          "populacao": [
+            "geral"
+          ]
+        },
+        "guia-dietas-vegetarianas-svb-2012-p056-01": {
+          "fonte": "Guia alimentar de dietas vegetarianas para adultos",
+          "secao": "CARNE DE FRANGO (pág. 56)",
+          "texto": "Frango, asa com pele crua; frango, coração cru; frango, coxa com pele crua; frango, coxa sem pele crua; frango, fígado cru; frango inteiro com pele cru; frango inteiro sem pele cru; frango, peito com pele cru; frango, peito sem pele cru; frango, sobrecoxa com pele crua; frango, sobrecoxa sem pele crua; lingüiça de frango crua.",
+          "populacao": [
+            "geral"
+          ]
+        },
+        "guia-alimentar-populacao-brasileira-2014-p043-02": {
+          "fonte": "Guia alimentar para a população brasileira",
+          "secao": "Alimentos ultraprocessados têm composição nutricional desbalanceada (pág. 43)",
+          "texto": "Alimentos ultraprocessados tendem a ser muito pobres em fibras, que são essenciais para a prevenção de doenças do coração, diabetes e vários tipos de câncer. A ausência de fibras decorre da ausência ou da presença limitada de alimentos in natura ou minimamente processados nesses produtos. Essa mesma condição faz com que os alimentos ultraprocessados sejam pobres também em vitaminas, minerais e outras substâncias com atividade biológica que estão naturalmente presentes em alimentos in natura ou minimamente processados.",
+          "populacao": [
+            "geral"
+          ]
+        }
+      }
+    },
+    {
+      "id": "D17",
+      "populacoes_citadas": [
+        "gestacao_lactacao"
+      ],
+      "nao_sei_cosseno": false,
+      "base": [
+        "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p069-02",
+        "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p070-01",
+        "sban-agua-hidratacao-saude-2016-p010-01",
+        "guia-alimentar-populacao-brasileira-2014-p070-03"
+      ],
+      "filtro": [
+        "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p069-02",
+        "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p070-01",
+        "sban-agua-hidratacao-saude-2016-p010-01",
+        "guia-alimentar-populacao-brasileira-2014-p070-03"
+      ],
+      "trechos": {
+        "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p069-02": {
+          "fonte": "Desmistificando dúvidas sobre alimentação e nutrição: material de apoio para profissionais de saúde",
+          "secao": "canjica, cerveja preta, quinoa e o leite Materno (pág. 69)",
+          "texto": "Não existe comprovação científica de que a ingestão de canjica, cerveja preta, quinoa e outros alimentos aumenta efetivamente a produção de leite",
+          "populacao": [
+            "gestacao_lactacao"
+          ]
+        },
+        "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p070-01": {
+          "fonte": "Desmistificando dúvidas sobre alimentação e nutrição: material de apoio para profissionais de saúde",
+          "secao": "canjica, cerveja preta, quinoa e o leite Materno (pág. 70)",
+          "texto": "materno. É reconhecido que os fatores responsáveis pelo aumento da produção do leite materno são a sucção do bebê e a hidratação materna. As bebidas alcoólicas, inclusive a cerveja preta, devem ser evitadas por lactantes, uma vez que o etanol pode alterar a composição do leite, afetando o desenvolvimento da criança e até inibindo o reflexo de descida do leite. A quinoa pode ser consumida por lactantes, mas não contribui para a produção do leite materno, além de não fazer parte da cultura alimentar brasileira. Já a canjica faz parte de uma alimentação saudável e valoriza a cultura alimentar, sendo uma típica preparação culinária.\n\nLembre-se que, o que irá estimular cada vez mais a produção do leite materno é estimular a sucção do bebê no peito: quanto mais ele sugar, mais leite será produzido.",
+          "populacao": [
+            "gestacao_lactacao"
+          ]
+        },
+        "sban-agua-hidratacao-saude-2016-p010-01": {
+          "fonte": "Água, Hidratação e Saúde",
+          "secao": "4.1 Populações com risco para desidratação (pág. 10)",
+          "texto": "5 Á\n\nRe tro e às m é e s e A A qu da e Já co líq En nã ad do (N ob (d a IO ou\n\n6 N L\n\n6. A m ág co A qu > > po Co a só 2,\n\nmuitas vezes, não estão atentas à sensação de sede e no período escolar praticam atividades físicas que podem colaborar com as perdas.\n\nAs gestantes que apresentam náuseas e vômitos podem não conseguir ingerir as quantidades adequadas de líquidos. Já as mães que estão amamentando estão constantemente perdendo mais líquidos pelo leite materno.\n\nConsiderando as perdas de água, diarreia aguda, vômitos, sudorese excessiva em dias quentes, exercício físico intenso ou febre, hemorragia, uso de diuréticos são causas comuns. Os sintomas e sinais da desidratação vão se agravando conforme o déficit de água se intensifica.",
+          "populacao": [
+            "gestacao_lactacao",
+            "criancas"
+          ]
+        },
+        "guia-alimentar-populacao-brasileira-2014-p070-03": {
+          "fonte": "Guia alimentar para a população brasileira",
+          "secao": "Trigo (pág. 70)",
+          "texto": "O consumo de trigo no Brasil se dá principalmente por meio da farinha de trigo. Entretanto, o grão do trigo pode ser utilizado em saladas, em preparações quentes com legumes e verduras\n\nou em sopas (canjica de trigo). A salada de trigo partido, também conhecida como tabule, é comumente preparada com azeite, tomate, cebola, hortelã e salsa.\n\nA farinha de trigo tem múltiplos usos culinários. Adicionada de óleo e sal e combinada a legumes, ovos e carnes, é usada para preparar tortas salgadas. Tortas doces e bolos são preparados com farinha de trigo, óleo, açúcar, leite, ovos e frutas. Pães caseiros são feitos com farinha de trigo, água, sal e leveduras usadas para fermentar a farinha. A farinha de trigo ainda é aproveitada para empanar legumes e carnes.\n\nComo definido neste guia, o macarrão, feito de farinha de trigo e água (com ou sem a adição de ovos), é uma preparação culinária quando feito em casa e é um alimento minimamente processado quando produzido pela indústria.",
+          "populacao": [
+            "geral"
+          ]
+        }
+      }
+    },
+    {
+      "id": "D18",
+      "populacoes_citadas": [
+        "gestacao_lactacao"
+      ],
+      "nao_sei_cosseno": false,
+      "base": [
+        "sban-agua-hidratacao-saude-2016-p008-07",
+        "sban-agua-hidratacao-saude-2016-p008-04",
+        "guia-alimentar-populacao-brasileira-2014-p086-01",
+        "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p149-01"
+      ],
+      "filtro": [
+        "sban-agua-hidratacao-saude-2016-p008-07",
+        "sban-agua-hidratacao-saude-2016-p008-04",
+        "guia-alimentar-populacao-brasileira-2014-p086-01",
+        "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p149-01"
+      ],
+      "trechos": {
+        "sban-agua-hidratacao-saude-2016-p008-07": {
+          "fonte": "Água, Hidratação e Saúde",
+          "secao": "3. RECOMENDAÇÕES DIÁRIAS (pág. 8)",
+          "texto": "As mulheres necessitam de maior aporte de fluidos em situações específicas, como gestação e lactação. O IOM recomenda que haja um aumento no consumo em torno de 0,3 L por dia para gestantes e 1,1 L por dia para mulheres em amamentação, enquanto que a EFSA recomenda um aumento de 0,7 L por dia para lactantes.",
+          "populacao": [
+            "gestacao_lactacao"
+          ]
+        },
+        "sban-agua-hidratacao-saude-2016-p008-04": {
+          "fonte": "Água, Hidratação e Saúde",
+          "secao": "3. RECOMENDAÇÕES DIÁRIAS (pág. 8)",
+          "texto": "Com relação aos adultos, sabe-se que mulheres têm menor necessidade de ingestão hídrica que homens, devido a menor massa corporal e menor proporção de água corporal. Estima-se que a necessidade do total de água para homens sedentários é de aproximadamente 2,5 L por dia, podendo aumentar até 6,0 L em caso de atividades físicas ou temperaturas quentes. Apesar das poucas informações disponíveis, é provável que a necessidade para mulheres seja menor em torno de 0,5 L em relação aos homens. Devido à ausência de evidência, o Institute of Medicine (IOM) , nos EUA, não pode estabelecer seus níveis de recomendação (EAR e RDA) para a ingestão de água. Porém, foi proposto o valor da ingestão adequada (AI) para a água total, com o objetivo de prevenir os efeitos deletérios da desidratação. O valor de AI para ingestão de água total, de homens e mulheres de 19 a 30 anos, é de 3,7 L e 2,7 L, respectivamente (Tabela 3) , segundo o IOM. A European Food Safety Authorithy (EFSA) recomenda 2,5 L para homens e 2,0 L/dia para mulheres. O limite superior (UL) não foi determinado por causa da capacidade de o indivíduo sadio excretar o excesso de água e manter a homeostase interna. Entretanto, a toxicidade de água foi descrita em indivíduos que ingeriram grandes quantidades do líquido em um período muito curto de tempo, excedendo em muito a taxa máxima de excreção renal (0,7 a 1,0 L/hora).",
+          "populacao": [
+            "geral"
+          ]
+        },
+        "guia-alimentar-populacao-brasileira-2014-p086-01": {
+          "fonte": "Guia alimentar para a população brasileira",
+          "secao": "Água (pág. 86)",
+          "texto": "Água pura\n\nÁgua com limão\n\nA água é essencial para a manutenção da vida. Sem ela, não sobrevivemos mais do que poucos dias. O total de água existente no corpo dos seres humanos corresponde a 75% do peso na infância e a mais da metade na idade adulta.\n\nComo qualquer alimento, a quantidade de água que precisamos ingerir por dia é muito variável e depende de vários fatores. Entre eles estão a idade e o peso da pessoa, a atividade física que realiza e, ainda, o clima e a temperatura do ambiente onde vive. Para alguns, a ingestão de dois litros de água por dia pode ser suficiente; outros precisarão de três ou quatro litros ou mesmo mais, como no caso dos esportistas.\n\nO importante é que os seres humanos são capazes de regular de maneira eficiente o balanço diário de água, de modo que, ao longo do dia, a quantidade ingerida corresponda à água que foi utilizada ou eliminada pelo corpo.\n\nO balanço diário de água é controlado por sofisticados sensores localizados em\n\nFiltro de barro 85",
+          "populacao": [
+            "geral"
+          ]
+        },
+        "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p149-01": {
+          "fonte": "Desmistificando dúvidas sobre alimentação e nutrição: material de apoio para profissionais de saúde",
+          "secao": "beber Água eM jejuM (pág. 149)",
+          "texto": "bebida quanto a água utilizada nas preparações culinárias sejam potáveis para o consumo humano, ou seja, estejam isentas de micro-organismos e de substâncias químicas que possam constituir potencial de perigo para a saúde humana. A água fornecida pela rede pública de abastecimento deve atender a esses critérios, mas, na dúvida, filtrá-la e fervê-la antes do consumo garante sua qualidade.\n\nÉ importante esclarecer que não existe comprovação científica de que a ingestão de água em jejum ajude no emagrecimento. O que auxilia na redução de peso é alimentação variada e equilibrada, associada à atividade física e a outros hábitos de vida saudáveis. Mas a ingestão de água, seja em jejum ou nos intervalos entre as refeições, é fundamental para manter a boa hidratação e a saúde do organismo.",
+          "populacao": [
+            "geral"
+          ]
+        }
+      }
+    },
+    {
+      "id": "D19",
+      "populacoes_citadas": [
+        "criancas"
+      ],
+      "nao_sei_cosseno": false,
+      "base": [
+        "protocolos-guia-alimentar-fasciculo1-2021-p017-04",
+        "protocolos-guia-alimentar-fasciculo1-2021-p020-01",
+        "protocolos-guia-alimentar-hipertensao-v3-2022-p010-02",
+        "protocolos-guia-alimentar-hipertensao-v3-2022-p018-01"
+      ],
+      "filtro": [
+        "protocolos-guia-alimentar-fasciculo1-2021-p017-04",
+        "protocolos-guia-alimentar-fasciculo1-2021-p020-01",
+        "anvisa-suplementos-alimentares-perguntas-respostas-2025-p048-02",
+        "sban-agua-hidratacao-saude-2016-p013-03"
+      ],
+      "trechos": {
+        "protocolos-guia-alimentar-fasciculo1-2021-p017-04": {
+          "fonte": "Fascículo 1: Protocolos de uso do Guia Alimentar para a população brasileira na orientação alimentar: bases teóricas e metodológicas e protocolo para a população adulta",
+          "secao": "AVALIAÇÃO DO CONSUMO ALIMENTAR (pág. 17)",
+          "texto": "(preencha o formulário para seguir com as etapas de orientação alimentar)\n\nCRIANÇAS COM 2 ANOS OU MAIS, ADOLESCENTES, ADULTOS, GESTANTES E IDOSOS\n\nVocê tem costume de realizar refeições assistindo à TV, mexendo no computador e/ou celular? | ○ Sim · ○ Não · ○ Não sabe\n\nQuais refeições você faz ao longo do dia? | □ Café da manhã · □ Lanche da manhã · □ Almoço · □ Lanche da tarde · □ Jantar · □ Ceia\n\nOntem, você consumiu:\n\nFeijão | ○ Sim · ○ Não · ○ Não sabe\n\nFrutas frescas (não considerar suco de frutas) | ○ Sim · ○ Não · ○ Não sabe\n\nVerduras e/ou legumes (não considerar batata, mandioca, aipim, macaxeira, cará e inhame) | ○ Sim · ○ Não · ○ Não sabe\n\nHambúrguer e/ou embutidos (presunto, mortadela, salame, linguiça, salsicha) | ○ Sim · ○ Não · ○ Não sabe\n\nBebidas adoçadas (refrigerante, suco de caixinha, suco em pó, água de côco de caixinha, xaropes de guaraná/groselha, suco de fruta com adição de açúcar) | ○ Sim · ○ Não · ○ Não sabe",
+          "populacao": [
+            "gestacao_lactacao",
+            "criancas",
+            "adolescentes",
+            "idosos"
+          ]
+        },
+        "protocolos-guia-alimentar-fasciculo1-2021-p020-01": {
+          "fonte": "Fascículo 1: Protocolos de uso do Guia Alimentar para a população brasileira na orientação alimentar: bases teóricas e metodológicas e protocolo para a população adulta",
+          "secao": "RECOMENDAÇÃO 2: ORIENTE QUE SE EVITE O CONSUMO DE BEBIDAS ADOÇADAS (pág. 20)",
+          "texto": "ORIENTAÇÃO: Oriente que as pessoas evitem o consumo de bebidas adoçadas, tais como refrigerante, suco de caixinha, suco em pó e refrescos (também chamadas de bebidas ultraprocessadas).",
+          "populacao": [
+            "geral"
+          ]
+        },
+        "protocolos-guia-alimentar-hipertensao-v3-2022-p010-02": {
+          "fonte": "Orientação alimentar de pessoas adultas com hipertensão arterial: protocolo de uso do Guia Alimentar para a População Brasileira, volume 3",
+          "secao": "Figura 2 – Formulário dos Marcadores de Consumo Alimentar (pág. 10)",
+          "texto": "Você tem costume de realizar refeições assistindo à TV, mexendo no computador e/ou celular? Sim | Não Não sabe\n\nSOS | Quais refeições você faz ao longo do dia?Café da manhã Lanche da manhã Almoço Lanche d | a tarde JantarCeia\n\nIS, E IDO | Ontem, você consumiu:\n\nOU MA ANTES | Feijão Sim | Não Não sabe\n\nANOS S, GEST | Frutas frescas (não considerar suco de frutas) Sim | Não Não sabe\n\nS COM 2 ADULTO | Verduras e/ou legumes (não considerar batata, mandioca, aipim, macaxeira, cará e inhame) Sim | Não Não sabe\n\nIANÇA ENTES, | Hambúrguer e/ou embutidos (presunto, mortadela, salame, linguiça, salsicha) Sim | Não Não sabe\n\nCR DOLESC | Bebidas adoçadas (refrigerante, suco de caixinha, suco em pó, água de côco de caixinha, xaropes de guaraná/groselha, suco de fruta com adição de açúcar) Sim | Não Não sabe\n\nA | Macarrão instantâneo, salgadinhos de pacote ou biscoitos salgados Sim | Não Não sabe",
+          "populacao": [
+            "hipertensao"
+          ]
+        },
+        "protocolos-guia-alimentar-hipertensao-v3-2022-p018-01": {
+          "fonte": "Orientação alimentar de pessoas adultas com hipertensão arterial: protocolo de uso do Guia Alimentar para a População Brasileira, volume 3",
+          "secao": "RECOMENDAÇÃO: ORIENTE QUE SE EVITE O CONSUMO DE BEBIDAS ADOÇADAS (pág. 18)",
+          "texto": "ORIENTAÇÃO : Oriente que as pessoas evitem o consumo de bebidas adoçadas, tais como refrigerante, suco e água de coco de caixinha, suco em pó, refrescos, bebidas achocolatadas, chá mate industrializado e xaropes de guaraná ou groselha – também chamadas de bebidas ultraprocessadas.",
+          "populacao": [
+            "hipertensao"
+          ]
+        },
+        "anvisa-suplementos-alimentares-perguntas-respostas-2025-p048-02": {
+          "fonte": "Perguntas e respostas: suplementos alimentares",
+          "secao": "38.Os ingredientes de que trata o art. 6º da RDC nº 243/2018 também podem ser utilizados em suplementos alimentares destinados a crianças? (pág. 48)",
+          "texto": "Tais critérios, estabelecidos no art. 6º da RDC nº 243/2018, visam permitir a utilização de ingredientes seguros e de uso tradicional em alimentos para determinado grupo populacional, sem que isto represente uma brecha regulatória para utilização de substâncias não autorizadas para determinado fim, ou que não tiveram avaliação adequada, incluindo análise de toxicidade e exposição para a faixa etária específica.\n\nDito isso, a empresa deve avaliar adequadamente a finalidade do suplemento, a real necessidade do uso desses ingredientes para fornecer sabor, cor ou aroma ou para dissolver, diluir, dispersar ou alterar sua consistência ou forma e sua adequação aos critérios do art. 6º.\n\nAssim, atendendo todos esses requisitos, é possível a utilização de ingredientes de que trata o art. 6º da RDC nº 243/2018 também em",
+          "populacao": [
+            "geral"
+          ]
+        },
+        "sban-agua-hidratacao-saude-2016-p013-03": {
+          "fonte": "Água, Hidratação e Saúde",
+          "secao": "8. RESUMO DOS PONTOS MAIS IMPORTANTES (pág. 13)",
+          "texto": "- O nosso organismo possui mecanismos para combater a desidratação tais como a sede e a ativação hormonal que retém água e sal. Entretanto, idosos apresentam desregulação desses mecanismos.\n\n- As desidratações agudas são mais sintomáticas, podendo levar a quadros graves. Faz-se necessário considerar também as alterações de sódio e da osmolaridade.\n\n- Crianças e adolescentes podem não ter a atenção devida na hidratação durante a escola, período em que fazem também atividades físicas. Portanto é importante orientações e campanhas favoráveis a promoção de ingestão de água.\n\n- As águas brasileiras não são consideradas ricas em sais. Mas quando se consome água ou outras bebidas é importante avaliar a porcentagem de minerais que está sendo ingerida em relação à ingestão diária recomendada (DRI).\n\n- O pH da água não influencia no pH do estômago ou do sangue. Ainda não há evidências suficientes para alegação do uso de águas alcalinas para qualquer tipo de doença.",
+          "populacao": [
+            "idosos",
+            "criancas",
+            "adolescentes"
+          ]
+        }
+      }
+    },
+    {
+      "id": "D20",
+      "populacoes_citadas": [
+        "adolescentes"
+      ],
+      "nao_sei_cosseno": false,
+      "base": [
+        "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p184-04",
+        "protocolos-guia-alimentar-fasciculo1-2021-p017-04",
+        "santos-barreiras-frutas-verduras-csc-2019-p002-06",
+        "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p088-02"
+      ],
+      "filtro": [
+        "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p184-04",
+        "protocolos-guia-alimentar-fasciculo1-2021-p017-04",
+        "santos-barreiras-frutas-verduras-csc-2019-p002-06",
+        "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p088-02"
+      ],
+      "trechos": {
+        "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p184-04": {
+          "fonte": "Posicionamento sobre o tratamento nutricional do sobrepeso e da obesidade",
+          "secao": "CAPÍTULO 6.2 CAFEÍNA (pág. 184)",
+          "texto": "Vários trabalhos reportam efeitos adversos da ingestão excessiva de cafeína, especialmente por meio do consumo de bebidas energéticas, suplementos ou fármacos contendo cafeína em sua formulação. Nos Estados Unidos, entre os anos de 2008 e 2015, foram relatados mais de 13.000 casos de efeitos adversos decorrentes do consumo de bebidas energéticas cafeinadas . Os sintomas mais frequentes foram taquicardia, irritabilidade, náusea, vômito, alterações psiquiátricas e do sistema nervoso, além de desfechos adversos graves . Dentre os produtos contendo cafeína, os destinados à perda de peso e aqueles comercializados como “energéticos” foram associados a maior risco de efeitos adversos severos .",
+          "populacao": [
+            "geral"
+          ]
+        },
+        "protocolos-guia-alimentar-fasciculo1-2021-p017-04": {
+          "fonte": "Fascículo 1: Protocolos de uso do Guia Alimentar para a população brasileira na orientação alimentar: bases teóricas e metodológicas e protocolo para a população adulta",
+          "secao": "AVALIAÇÃO DO CONSUMO ALIMENTAR (pág. 17)",
+          "texto": "(preencha o formulário para seguir com as etapas de orientação alimentar)\n\nCRIANÇAS COM 2 ANOS OU MAIS, ADOLESCENTES, ADULTOS, GESTANTES E IDOSOS\n\nVocê tem costume de realizar refeições assistindo à TV, mexendo no computador e/ou celular? | ○ Sim · ○ Não · ○ Não sabe\n\nQuais refeições você faz ao longo do dia? | □ Café da manhã · □ Lanche da manhã · □ Almoço · □ Lanche da tarde · □ Jantar · □ Ceia\n\nOntem, você consumiu:\n\nFeijão | ○ Sim · ○ Não · ○ Não sabe\n\nFrutas frescas (não considerar suco de frutas) | ○ Sim · ○ Não · ○ Não sabe\n\nVerduras e/ou legumes (não considerar batata, mandioca, aipim, macaxeira, cará e inhame) | ○ Sim · ○ Não · ○ Não sabe\n\nHambúrguer e/ou embutidos (presunto, mortadela, salame, linguiça, salsicha) | ○ Sim · ○ Não · ○ Não sabe\n\nBebidas adoçadas (refrigerante, suco de caixinha, suco em pó, água de côco de caixinha, xaropes de guaraná/groselha, suco de fruta com adição de açúcar) | ○ Sim · ○ Não · ○ Não sabe",
+          "populacao": [
+            "gestacao_lactacao",
+            "criancas",
+            "adolescentes",
+            "idosos"
+          ]
+        },
+        "santos-barreiras-frutas-verduras-csc-2019-p002-06": {
+          "fonte": "Barreiras percebidas para o consumo de frutas e de verduras ou legumes em adultos brasileiros",
+          "secao": "Métodos (pág. 2)",
+          "texto": "Trata-se de estudo transversal com indivíduos de 44 anos ou mais de idade residentes na área urbana do município de Cambé-PR, região metropolitana de Londrina. A pesquisa é integrante do projeto VIGICARDIO: “Doenças Cardiovasculares no Estado do Paraná: mortalidade, perfil de risco, terapia medicamentosa e complicações”, aprovado pelo Comitê de Ética em Pesquisa envolvendo Seres Humanos da Universidade Estadual de Londrina, Londrina-PR.\n\nO projeto teve início em 2011, com amostragem de base populacional em que foram entrevistados 1180 sujeitos de 40 anos ou mais de idade. Na ocasião, a população de estudo foi constituída por todos os residentes na área urbana do município, com idade igual ou superior a 40 anos. Optou-se pela escolha por esta faixa etária de maneira proposital, considerando a maior ocorrência de complicações cardiovasculares em indivíduos com 40 anos ou mais, que era o foco central do projeto maior. O município localiza-se na região Norte do Paraná, na região metropo-",
+          "populacao": [
+            "geral"
+          ]
+        },
+        "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p088-02": {
+          "fonte": "Posicionamento sobre o tratamento nutricional do sobrepeso e da obesidade",
+          "secao": "CAPÍTULO 5.4 CAFÉ DA MANHÃ (DESJEJUM) (pág. 88)",
+          "texto": "Em intervenção de 12 semanas, mulheres com excesso de peso e síndrome metabólica perderam mais peso quando a maior parte do consumo energético foi realizada no início do dia (8,7 ± 1,4kg), em comparação a mulheres que consumiram a maior parte no final do dia (3,6 ± 1,5kg) . Assim, o café da manhã com alto teor calórico e ingestão reduzida de calorias no jantar apresenta benéficios e pode ser uma alternativa útil para o controle da obesidade e da síndrome metabólica .",
+          "populacao": [
+            "geral"
+          ]
+        }
+      }
+    },
+    {
+      "id": "D21",
+      "populacoes_citadas": [
+        "adolescentes"
+      ],
+      "nao_sei_cosseno": false,
+      "base": [
+        "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p087-02",
+        "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p087-03",
+        "gabe-jaime-conhecimento-alimentar-guia-rsp-2026-p003-03",
+        "guia-alimentar-populacao-brasileira-2014-p059-01"
+      ],
+      "filtro": [
+        "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p087-02",
+        "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p087-03",
+        "gabe-jaime-conhecimento-alimentar-guia-rsp-2026-p003-03",
+        "guia-alimentar-populacao-brasileira-2014-p059-01"
+      ],
+      "trechos": {
+        "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p087-02": {
+          "fonte": "Posicionamento sobre o tratamento nutricional do sobrepeso e da obesidade",
+          "secao": "CAPÍTULO 5.4 CAFÉ DA MANHÃ (DESJEJUM) (pág. 87)",
+          "texto": "Padrões inadequados de alimentação na infância e na adolescência são um dos principais fatores de risco para o aparecimento precoce da obesidade e de outras doenças crônicas . Estudo transversal foi realizado com dados da Pesquisa Nacional de Saúde do Escolar de 2015 (n = 10.926 adolescentes), PeNSE, com objetivo de identificar e analisar os padrões alimentares entre os adolescentes brasileiros. Dois padrões foram identificados: o primeiro, caracterizado por marcadores de uma alimentação não saudável (consumo de guloseimas, salgados fritos, refrigerantes e alimentos salgados processados/ultraprocessados como hambúrguer, embutidos, macarrão instantâneo, pacote de batatas fritas ou biscoitos salgados); e o segundo, por marcadores de uma alimentação saudável (consumo de feijão, vegetais, frutas frescas ou salada de fruta). A adesão ao padrão não saudável esteve positivamente associada aos adolescentes do sexo feminino, bem como entre aqueles que possuem o hábito de não tomar café da manhã, não realizar as refeições com os pais e/ou responsáveis, se alimentar enquanto estuda ou assiste TV e frequentar restaurantes fast-food .",
+          "populacao": [
+            "adolescentes"
+          ]
+        },
+        "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p087-03": {
+          "fonte": "Posicionamento sobre o tratamento nutricional do sobrepeso e da obesidade",
+          "secao": "CAPÍTULO 5.4 CAFÉ DA MANHÃ (DESJEJUM) (pág. 87)",
+          "texto": "Investigação com objetivo de avaliar a associação entre a frequência do café da manhã com fatores de risco de DCV, foi conduzido em adolescentes (n = 795), usando dados do estudo Malaysian Health and Adolescent Longitudinal Research (MyHeARTs), o qual incluiu histórico alimentar de 7 dias, com o ajuste para possíveis fatores de confusão, incluindo a qualidade da dieta . Considerou-se café da manhã, o consumo de qualquer alimento ou bebida relatado como desjejum, e como fatores de risco de DCV, o índice de massar corporal (IMC), a circunferência da cintura, a glicemia de jejum, triglicérides, colesterol total, HDL-col e LDL-col. Doze por cento dos adolescentes nunca tomavam café da manhã e 50% tomavam diariamente, contendo em média 400kcal. Alimentos comumente consumidos no café da manhã eram pratos à base de cereais, confeitaria (principalmente açúcar), bebidas quentes/em pó e leite integral. Realizar café da manhã diário com estas características se associou a IMC e concentrações de colesterol total e LDL-col ligeiramente mais baixas entre os adolescentes. É importante considerar que, apesar de consumirem açúcar e leite integral no desjejum, a população estudada segue dieta isocalórica sem ultrapassar a recomendação destes nutrientes .",
+          "populacao": [
+            "adolescentes"
+          ]
+        },
+        "gabe-jaime-conhecimento-alimentar-guia-rsp-2026-p003-03": {
+          "fonte": "Associação entre conhecimento em alimentação e a adesão ao Guia Alimentar brasileiro",
+          "secao": "MÉTODOS (pág. 3)",
+          "texto": "A adesão ao Guia foi aferida por meio de uma escala que avalia a adesão às práticas alimentares recomendadas no documento . Trata-se de um instrumento com 24 itens do tipo Likert de quatro pontos (“nunca”, “raramente”, “muitas vezes”, “sempre”). Quatro dimensões do Guia são compreendidas na escala: 1) realização de planejamento da alimentação, dando preferência a alimentos saudáveis e a práticas sustentáveis; 2) organização doméstica para realização de atividades que envolvem o preparo e o consumo de alimentos, incluindo o compartilhamento de tarefas; 3) a adoção de modos de comer adequados, em termos de ambiente e regularidade em que as refeições são realizadas; e 4) a adesão a práticas marcadoras do consumo de alimentos ultraprocessados, como substituir a comida do almoço ou jantar por lanches e consumo de snacks entre refeições, dimensão chamada de escolha dos alimentos. O escore na escala foi calculado pela soma simples das respostas fornecidas a cada item, sendo “nunca” = 0, “raramente” = 1, “muitas vezes” = 2 e “sempre” = 3 para os itens diretos (dimensões planejamento e organização doméstica), ou o oposto para itens invertidos, em que a resposta “nunca” representa a prática mais adequada e, portanto, recebe a pontuação 3 (dimensões modos de comer e escolha dos alimentos). Dessa forma, o escore pode variar de 0 a 72 .",
+          "populacao": [
+            "geral"
+          ]
+        },
+        "guia-alimentar-populacao-brasileira-2014-p059-01": {
+          "fonte": "Guia alimentar para a população brasileira",
+          "secao": "Café da manhã (pág. 59)",
+          "texto": "Café com leite, pão de queijo e mamão\n\nSuco de laranja natural, pão francês com manteiga e mamão\n\nCafé com leite, bolo de mandioca, queijo e mamão\n\nCafé com leite, cuscuz e manga\n\nCom relação aos demais alimentos do café da manhã, a variedade é grande, incluindo o consumo de preparações à base de cereais ou de tubérculos e mesmo, em um dos exemplos, o consumo de ovos. A variedade reflete preferências regionais exemplificadas com o consumo da tapioca, do cuscuz e do bolo de milho.\n\nPães e queijo fazem parte do café da manhã em alguns dos exemplos, ilustrando como alimentos processados podem ser integrados a refeições com base em alimentos in natura ou minimamente processados.",
+          "populacao": [
+            "geral"
+          ]
+        }
+      }
+    },
+    {
+      "id": "D22",
+      "populacoes_citadas": [
+        "idosos"
+      ],
+      "nao_sei_cosseno": false,
+      "base": [
+        "sbme-modificacoes-dieteticas-suplementos-rbme-2009-p006-09",
+        "sbme-modificacoes-dieteticas-suplementos-rbme-2009-p009-13",
+        "moreira-rodrigues-conhecimento-nutricional-suplementacao-2014-p003-09",
+        "moreira-rodrigues-conhecimento-nutricional-suplementacao-2014-p004-01"
+      ],
+      "filtro": [
+        "sbme-modificacoes-dieteticas-suplementos-rbme-2009-p006-09",
+        "sbme-modificacoes-dieteticas-suplementos-rbme-2009-p009-13",
+        "moreira-rodrigues-conhecimento-nutricional-suplementacao-2014-p003-09",
+        "moreira-rodrigues-conhecimento-nutricional-suplementacao-2014-p004-01"
+      ],
+      "trechos": {
+        "sbme-modificacoes-dieteticas-suplementos-rbme-2009-p006-09": {
+          "fonte": "Modificações dietéticas, reposição hídrica, suplementos alimentares e drogas: comprovação de ação ergogênica e potenciais riscos para a saúde",
+          "secao": "Creatina (pág. 6)",
+          "texto": "A creatina tem sido apontada como o suplemento nutricional de maior eficiência na melhora do desempenho em exercícios de alta intensidade e no aumento de massa muscular. Já seu uso como recurso ergogênico em atividades físicas prolongadas não encontra nenhum suporte na literatura científica. A melhora, ou não, do desempenho em exercícios com predominância aeróbia é pouco documentada.\n\nEmbora com resultados ainda controversos, muitos estudos têm sugerido que a creatina teria efeito ergogênico em indivíduos nos quais se constata diminuição de aporte da creatina exógena alimentar, como os vegetarianos e os indivíduos idosos, sendo somente para estes casos específicos, após boa análise do profissional especializado, médico e/ou nutricionista, justificável seu uso, embora, ainda, com fraco grau de recomendação.",
+          "populacao": [
+            "idosos"
+          ]
+        },
+        "sbme-modificacoes-dieteticas-suplementos-rbme-2009-p009-13": {
+          "fonte": "Modificações dietéticas, reposição hídrica, suplementos alimentares e drogas: comprovação de ação ergogênica e potenciais riscos para a saúde",
+          "secao": "LEITURA RECOMENDADA Primeira Publicação (pág. 9)",
+          "texto": "- 30. Stannard SR, Constantini NW, Miller JC. The effect of glycemic index on plasma glucose and lactate levels during incremental exercise. Int J Sport Nutr Exerc Metab 2000;10:51-61. 2. Cooper Publishing, 2001.Casey A, Greenhaff PL. Does dietary creatine supplementation play a role in skeletal muscle metabolism 31. Tauler P, Aguilo A, Fuentespina E, Tur JA, Pons A. Diet supplementation with vitamin E, vitamin C and beta-carotene cocktail enhances basal neutrophil antioxidant enzymes in athletes. Eur J Physiol 2002;443: 3. and performance? Am J Clin Nutr 2000;72:S607-17.Chrusch MJ, Chilibeck PD, Chad KE, Davison KS, Burke DG. Creatine supplementation combined with 791-7. resistance training in older men. Med Sci Sports Exerc 2001;33:2111-17.",
+          "populacao": [
+            "geral"
+          ]
+        },
+        "moreira-rodrigues-conhecimento-nutricional-suplementacao-2014-p003-09": {
+          "fonte": "Conhecimento nutricional e suplementação alimentar por praticantes de exercícios físicos",
+          "secao": "DISCUSSÃO (pág. 3)",
+          "texto": "Em relação aos produtos mais utilizados, de acordo com a formulação, destacou-se o consumo de aminoácidos ou concentrados protéicos, coerente com o fato de 17 entrevistados praticarem exercício físico com o objetivo de aumentar massa muscular (tabela 3). Em estudo feito por Granjeiro et al . com 64 frequentadores de academias, entre os suplementos mais utilizados estão os aminoácidos de cadeia ramificada (AACR), creatina, seguido de L-carnitina e albumina. No estudo realizado\n\nRev Bras Med Esporte – Vol. 20, N 5 – Set/Out, 2014",
+          "populacao": [
+            "geral"
+          ]
+        },
+        "moreira-rodrigues-conhecimento-nutricional-suplementacao-2014-p004-01": {
+          "fonte": "Conhecimento nutricional e suplementação alimentar por praticantes de exercícios físicos",
+          "secao": "DISCUSSÃO (pág. 4)",
+          "texto": "por Reis et al. nas academias de ginástica de Curitiba, destacou-se o consumo de produtos protéicos (22,33%), seguido de creatina (16,67%). Nas academias de São Paulo o grupo de suplementos mais citados (38,9%) foi o de aminoácidos ou concentrados proteicos .",
+          "populacao": [
+            "geral"
+          ]
+        }
+      }
+    },
+    {
+      "id": "D23",
+      "populacoes_citadas": [
+        "idosos"
+      ],
+      "nao_sei_cosseno": false,
+      "base": [
+        "anvisa-suplementos-alimentares-perguntas-respostas-2025-p094-01",
+        "anvisa-suplementos-alimentares-perguntas-respostas-2025-p094-02",
+        "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p024-01",
+        "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p024-02"
+      ],
+      "filtro": [
+        "anvisa-suplementos-alimentares-perguntas-respostas-2025-p094-01",
+        "anvisa-suplementos-alimentares-perguntas-respostas-2025-p094-02",
+        "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p024-01",
+        "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p024-02"
+      ],
+      "trechos": {
+        "anvisa-suplementos-alimentares-perguntas-respostas-2025-p094-01": {
+          "fonte": "Perguntas e respostas: suplementos alimentares",
+          "secao": "ESCLARECIMENTOS SOBRE REGRAS DE ROTULAGEM (pág. 94)",
+          "texto": "103. Os suplementos alimentares podem ser indicados para homens ou mulheres?\n\nOs suplementos alimentares podem ser indicados para subgrupos específicos, como “homens”, “mulheres”, “idosos” e “atletas”, conforme § 1º do art. 14 da RDC nº 243/2018. Essas indicações são complementares à declaração do grupo populacional dos Anexos III e IV para o qual o produto é indicado, conforme alínea a do inciso I do art. 14 da RDC nº 243/2018.\n\nVale salientar que tanto as indicações para “homens” quanto “mulheres” deverão atender aos limites estabelecidos para o grupo populacional de adultos (≥19 anos), constantes dos Anexos III e IV da IN nº 28/2018.\n\n104. No caso de suplementos destinados a idosos, qual grupo populacional deve ser indicado na rotulagem?\n\nA alínea a do inciso I do art. 14 da RDC nº 243/2018 determina que os grupos populacionais dos Anexos III e IV da IN nº 28/2018, para o qual o produto é indicado é informação obrigatória de rotulagem.",
+          "populacao": [
+            "geral"
+          ]
+        },
+        "anvisa-suplementos-alimentares-perguntas-respostas-2025-p094-02": {
+          "fonte": "Perguntas e respostas: suplementos alimentares",
+          "secao": "ESCLARECIMENTOS SOBRE REGRAS DE ROTULAGEM (pág. 94)",
+          "texto": "Essas informações podem ser complementadas por indicações para gêneros e faixas etárias específicas e para praticantes de atividade física e atletas dentro de cada grupo populacional indicado no rótulo.\n\nNo caso de suplementos destinados a idosos, o grupo populacional a ser considerado é adulto (≥19 anos), sendo permitida, de forma complementar, a indicação para idosos.\n\n105. O uso de alegações na rotulagem de suplementos alimentares é opcional?\n\nConforme o § 2º do art. 16 da RDC nº 243/2018, a utilização de alegações é obrigatória somente para os suplementos alimentares com probióticos ou enzimas. Para os demais suplementos, o uso de alegações é opcional.",
+          "populacao": [
+            "idosos"
+          ]
+        },
+        "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p024-01": {
+          "fonte": "Desmistificando dúvidas sobre alimentação e nutrição: material de apoio para profissionais de saúde",
+          "secao": "supleMentação vitaMínica (pág. 24)",
+          "texto": "Multivitamínicos são os suplementos dietéticos mais comuns, são recomendados para prevenir ou tratar as deficiências nutricionais e em casos de necessidades nutricionais específicas. A combinação de vitaminas e minerais essenciais contidos nesses suplementos busca se aproximar de padrões alimentares saudáveis. Contudo, os estudos que objetivaram comprovar os benefícios dos multivitamínicos apresentam resultados conflitantes.\n\nO uso de suplementos vitamínicos tem sido cada vez mais difundido pelo marketing das indústrias, enfatizando os benefícios que eles podem oferecer e a praticidade de seu consumo. Entretanto, à luz da ciência, pouco se sabe sobre os reais efeitos que eles podem causar no organismo.",
+          "populacao": [
+            "geral"
+          ]
+        },
+        "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p024-02": {
+          "fonte": "Desmistificando dúvidas sobre alimentação e nutrição: material de apoio para profissionais de saúde",
+          "secao": "supleMentação vitaMínica (pág. 24)",
+          "texto": "Os resultados da suplementação vitamínica e seus efeitos sobre as doenças, em especial o câncer, ainda são conflitantes, sendo necessárias mais investigações. Ensaio clínico com seguimento médio de oito anos que investigou o uso de multivitaminas e o risco de câncer, doenças cardiovasculares e mortalidade em mulheres na pós-menopausa concluiu que o uso de multivitaminas tem pouca ou nenhuma influência sobre o risco de câncer ou doença cardiovascular.\n\nEstudo randomizado, duplo-cego, controlado por placebo, realizado com homens com idade acima de 50 anos, avaliou o uso de multivitamínico diário",
+          "populacao": [
+            "geral"
+          ]
+        }
+      }
+    },
+    {
+      "id": "D24",
+      "populacoes_citadas": [
+        "diabetes"
+      ],
+      "nao_sei_cosseno": false,
+      "base": [
+        "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p108-02",
+        "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p109-03",
+        "anvisa-rotulagem-nutricional-perguntas-respostas-2024-p033-02",
+        "guia-alimentar-populacao-brasileira-2014-p035-03"
+      ],
+      "filtro": [
+        "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p108-02",
+        "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p109-03",
+        "anvisa-rotulagem-nutricional-perguntas-respostas-2024-p033-02",
+        "guia-alimentar-populacao-brasileira-2014-p035-03"
+      ],
+      "trechos": {
+        "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p108-02": {
+          "fonte": "Desmistificando dúvidas sobre alimentação e nutrição: material de apoio para profissionais de saúde",
+          "secao": "açúcar refinaDo, cristal, DeMerara, Mascavo, De coco e light (pág. 108)",
+          "texto": "O açúcar refinado, também conhecido como açúcar branco, é o mais conhecido entre os açúcares. Durante o processo de refinamento, alguns aditivos químicos, como enxofre, são adicionados para dar a coloração branca. Nesse processo, porém, algumas vitaminas e sais minerais são perdidos.\n\nO açúcar cristal é apresentado na forma de cristais grandes e transparentes, e passa por processo de refinamento em que cerca de 90% das vitaminas e minerais são retirados.\n\nO açúcar demerara passa por um refinamento leve e não recebe aditivo químico. Por isso, seus grãos são marrom-claros, possui valor nutricional alto, parecido com o do açúcar mascavo. A melhor escolha para este tipo de açúcar é a forma orgânica, porque mantém todos os nutrientes sem a adição de defensivos agrícolas.",
+          "populacao": [
+            "geral"
+          ]
+        },
+        "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p109-03": {
+          "fonte": "Desmistificando dúvidas sobre alimentação e nutrição: material de apoio para profissionais de saúde",
+          "secao": "açúcar refinaDo, cristal, DeMerara, Mascavo, De coco e light (pág. 109)",
+          "texto": "Para indivíduos diabéticos, a Sociedade Brasileira de Diabetes recomenda evitar os açúcares refinados de rápida absorção, que elevam rapidamente a glicemia. Mas ressalta que a sacarose não aumenta mais a glicemia do que outros carboidratos, quando ingerida na mesma quantidade. O seu consumo pode ser inserido em uma dieta saudável desde que não ultrapasse 10% das calorias ingeridas durante o dia, no caso de indivíduos com glicemia controlada. Reduzir o consumo de outras fontes de carboidratos na mesma proporção e associar seu consumo em uma refeição com alimentos fontes de fibras, proteínas ou gorduras de boa qualidade, contribui para diminuir a carga glicêmica.",
+          "populacao": [
+            "diabetes"
+          ]
+        },
+        "anvisa-rotulagem-nutricional-perguntas-respostas-2024-p033-02": {
+          "fonte": "Perguntas e respostas: rotulagem nutricional de alimentos embalados",
+          "secao": "35. A tabela nutricional é obrigatória no açúcar embalado? (pág. 33)",
+          "texto": "Sim. O açúcar embalado (ex. sacarose obtida da cana-de-açúcar) é um alimento que não está elencado no Anexo I da IN nº 75/2020 e que, portanto, deve trazer a declaração da tabela nutricional.\n\nEsse racional se aplica a todos os açúcares embalados (monossacarídeos e dissacarídeos), independentemente do seu nível de refino, granulometria ou fonte de obtenção (ex. açúcar cristal, açúcar mascavo, açúcar de coco, açúcar de beterraba).\n\nEsses produtos somente estarão excetuados da obrigatoriedade de declaração da tabela nutricional, caso se enquadrem em outras situações elencadas no Anexo I da IN nº 75/2020, como nos casos de açúcares em embalagens com superfície visível para rotulagem menor ou igual a 100 cm (ex. sachê de açúcar).",
+          "populacao": [
+            "geral"
+          ]
+        },
+        "guia-alimentar-populacao-brasileira-2014-p035-03": {
+          "fonte": "Guia alimentar para a população brasileira",
+          "secao": "Óleos, gorduras, sal e açúcar (pág. 35)",
+          "texto": "Óleos, gorduras, sal e açúcar O que são? Exemplos São produtos extraídos de alimentos óleos de soja, de milho, in natura ou da natureza por processos de girassol ou de oliva, como prensagem, moagem, trituração, manteiga, banha de pulverização e refino. São usados nas porco, gordura de coco, cozinhas das casas e em refeitórios e açúcar de mesa branco, restaurantes para temperar e cozinhar demerara ou mascavo, alimentos e para criar preparações sal de cozinha refinado culinárias variadas e saborosas, ou grosso. incluindo caldos e sopas, saladas, tortas, pães, bolos, doces e conservas.",
+          "populacao": [
+            "geral"
+          ]
+        }
+      }
+    },
+    {
+      "id": "D25",
+      "populacoes_citadas": [
+        "criancas"
+      ],
+      "nao_sei_cosseno": false,
+      "base": [
+        "sbme-modificacoes-dieteticas-suplementos-rbme-2009-p004-08",
+        "sban-agua-hidratacao-saude-2016-p012-08",
+        "sbme-modificacoes-dieteticas-suplementos-rbme-2009-p010-09",
+        "sban-agua-hidratacao-saude-2016-p013-03"
+      ],
+      "filtro": [
+        "sbme-modificacoes-dieteticas-suplementos-rbme-2009-p004-08",
+        "sban-agua-hidratacao-saude-2016-p012-08",
+        "sbme-modificacoes-dieteticas-suplementos-rbme-2009-p010-09",
+        "sban-agua-hidratacao-saude-2016-p013-03"
+      ],
+      "trechos": {
+        "sbme-modificacoes-dieteticas-suplementos-rbme-2009-p004-08": {
+          "fonte": "Modificações dietéticas, reposição hídrica, suplementos alimentares e drogas: comprovação de ação ergogênica e potenciais riscos para a saúde",
+          "secao": "Água (pág. 4)",
+          "texto": "A água é uma boa opção de reidratação para o exercício por ser facilmente disponível, barata e ocasionar esvaziamento gástrico relativamente rápido. Entretanto, para as intermitentes, de mais de uma hora de duração, ou para as atividades de menor duração e de elevada intensidade como o futebol, basquetebol, tênis e handebol, poderá apresentar as desvantagens de não conter sódio e carboidratos e de ser insípida, favorecendo a desidratação voluntária e dificultando o processo de equilíbrio hidroeletrolítico. A desidratação voluntária é verificada quando se compara a hidratação com água com a hidratação com bebidas contendo sabor.",
+          "populacao": [
+            "geral"
+          ]
+        },
+        "sban-agua-hidratacao-saude-2016-p012-08": {
+          "fonte": "Água, Hidratação e Saúde",
+          "secao": "7. O EXCESSO DE ÁGUA (pág. 12)",
+          "texto": "A ingestão excessiva de água, em um primeiro momento, inibirá a secreção do ADH, favorecendo a diurese e com isso mantendo o equilíbrio hídrico. Intoxicações por água são raras e acontecem quando há ingestão rápida de grande quantidade de água, acima da capacidade renal de eliminação desse excesso que é de 0,7 a 1 L/hora.\n\nEntretanto, algumas situações devem ser consideradas. A droga ilícita ecstasy tem ação direta sobre o centro da sede, independentemente do estado de hidratação, promovendo intensa vontade de beber água. Além disso, a droga inibe o ADH. Então acontece situação de aumento da ingestão de água e aumento da reabsorção de água, podendo levar a quadros graves de hiponatremia e hipo-osmolaridade.\n\nO atleta de resistência também pode apresentar risco para intoxicação por água e hiponatremia, se ingerir muita água durante as atividades físicas.",
+          "populacao": [
+            "geral"
+          ]
+        },
+        "sbme-modificacoes-dieteticas-suplementos-rbme-2009-p010-09": {
+          "fonte": "Modificações dietéticas, reposição hídrica, suplementos alimentares e drogas: comprovação de ação ergogênica e potenciais riscos para a saúde",
+          "secao": "II. Reposição hídrica (pág. 10)",
+          "texto": "Rivera-Brown AM, Ramírez-Marrero FA, Wilk B, Bar-Or O. Voluntary drinking and hydration in trained, heat-acclimatized girls exercising in a hot and humid climate. Eur J Appl Physiol. 2008; 103(1):109-16.\n\nDufour A., Candas V. Ageing and thermal responses during passive heat exposure: sweating and sensory aspects. Eur J Appl Physiol. 2007; 100:19-26.\n\nKenney WL, Chiu P. Influence of age on thirst and fluid intake. Med Sci Sports Exerc. 2001; 33 (9):1524-1532. Shirreffs SM, Armstrong LE, Cheuvront SN. Fluid and electrolyte needs for preparation and recovery from training and competition. J Sports Sci. 2004; 22:57-63.\n\n- Coyle EF. Fluid and fuel intake during exercise. J Sports Sci. 2004; 22(1): 39-55.",
+          "populacao": [
+            "geral"
+          ]
+        },
+        "sban-agua-hidratacao-saude-2016-p013-03": {
+          "fonte": "Água, Hidratação e Saúde",
+          "secao": "8. RESUMO DOS PONTOS MAIS IMPORTANTES (pág. 13)",
+          "texto": "- O nosso organismo possui mecanismos para combater a desidratação tais como a sede e a ativação hormonal que retém água e sal. Entretanto, idosos apresentam desregulação desses mecanismos.\n\n- As desidratações agudas são mais sintomáticas, podendo levar a quadros graves. Faz-se necessário considerar também as alterações de sódio e da osmolaridade.\n\n- Crianças e adolescentes podem não ter a atenção devida na hidratação durante a escola, período em que fazem também atividades físicas. Portanto é importante orientações e campanhas favoráveis a promoção de ingestão de água.\n\n- As águas brasileiras não são consideradas ricas em sais. Mas quando se consome água ou outras bebidas é importante avaliar a porcentagem de minerais que está sendo ingerida em relação à ingestão diária recomendada (DRI).\n\n- O pH da água não influencia no pH do estômago ou do sangue. Ainda não há evidências suficientes para alegação do uso de águas alcalinas para qualquer tipo de doença.",
+          "populacao": [
+            "idosos",
+            "criancas",
+            "adolescentes"
+          ]
+        }
+      }
+    },
+    {
+      "id": "D26",
+      "populacoes_citadas": [
+        "adolescentes"
+      ],
+      "nao_sei_cosseno": false,
+      "base": [
+        "sban-agua-hidratacao-saude-2016-p008-04",
+        "guia-alimentar-populacao-brasileira-2014-p086-01",
+        "sban-agua-hidratacao-saude-2016-p008-07",
+        "sbme-modificacoes-dieteticas-suplementos-rbme-2009-p005-01"
+      ],
+      "filtro": [
+        "sban-agua-hidratacao-saude-2016-p008-04",
+        "guia-alimentar-populacao-brasileira-2014-p086-01",
+        "sbme-modificacoes-dieteticas-suplementos-rbme-2009-p005-01",
+        "protocolos-guia-alimentar-fasciculo1-2021-p020-04"
+      ],
+      "trechos": {
+        "sban-agua-hidratacao-saude-2016-p008-04": {
+          "fonte": "Água, Hidratação e Saúde",
+          "secao": "3. RECOMENDAÇÕES DIÁRIAS (pág. 8)",
+          "texto": "Com relação aos adultos, sabe-se que mulheres têm menor necessidade de ingestão hídrica que homens, devido a menor massa corporal e menor proporção de água corporal. Estima-se que a necessidade do total de água para homens sedentários é de aproximadamente 2,5 L por dia, podendo aumentar até 6,0 L em caso de atividades físicas ou temperaturas quentes. Apesar das poucas informações disponíveis, é provável que a necessidade para mulheres seja menor em torno de 0,5 L em relação aos homens. Devido à ausência de evidência, o Institute of Medicine (IOM) , nos EUA, não pode estabelecer seus níveis de recomendação (EAR e RDA) para a ingestão de água. Porém, foi proposto o valor da ingestão adequada (AI) para a água total, com o objetivo de prevenir os efeitos deletérios da desidratação. O valor de AI para ingestão de água total, de homens e mulheres de 19 a 30 anos, é de 3,7 L e 2,7 L, respectivamente (Tabela 3) , segundo o IOM. A European Food Safety Authorithy (EFSA) recomenda 2,5 L para homens e 2,0 L/dia para mulheres. O limite superior (UL) não foi determinado por causa da capacidade de o indivíduo sadio excretar o excesso de água e manter a homeostase interna. Entretanto, a toxicidade de água foi descrita em indivíduos que ingeriram grandes quantidades do líquido em um período muito curto de tempo, excedendo em muito a taxa máxima de excreção renal (0,7 a 1,0 L/hora).",
+          "populacao": [
+            "geral"
+          ]
+        },
+        "guia-alimentar-populacao-brasileira-2014-p086-01": {
+          "fonte": "Guia alimentar para a população brasileira",
+          "secao": "Água (pág. 86)",
+          "texto": "Água pura\n\nÁgua com limão\n\nA água é essencial para a manutenção da vida. Sem ela, não sobrevivemos mais do que poucos dias. O total de água existente no corpo dos seres humanos corresponde a 75% do peso na infância e a mais da metade na idade adulta.\n\nComo qualquer alimento, a quantidade de água que precisamos ingerir por dia é muito variável e depende de vários fatores. Entre eles estão a idade e o peso da pessoa, a atividade física que realiza e, ainda, o clima e a temperatura do ambiente onde vive. Para alguns, a ingestão de dois litros de água por dia pode ser suficiente; outros precisarão de três ou quatro litros ou mesmo mais, como no caso dos esportistas.\n\nO importante é que os seres humanos são capazes de regular de maneira eficiente o balanço diário de água, de modo que, ao longo do dia, a quantidade ingerida corresponda à água que foi utilizada ou eliminada pelo corpo.\n\nO balanço diário de água é controlado por sofisticados sensores localizados em\n\nFiltro de barro 85",
+          "populacao": [
+            "geral"
+          ]
+        },
+        "sban-agua-hidratacao-saude-2016-p008-07": {
+          "fonte": "Água, Hidratação e Saúde",
+          "secao": "3. RECOMENDAÇÕES DIÁRIAS (pág. 8)",
+          "texto": "As mulheres necessitam de maior aporte de fluidos em situações específicas, como gestação e lactação. O IOM recomenda que haja um aumento no consumo em torno de 0,3 L por dia para gestantes e 1,1 L por dia para mulheres em amamentação, enquanto que a EFSA recomenda um aumento de 0,7 L por dia para lactantes.",
+          "populacao": [
+            "gestacao_lactacao"
+          ]
+        },
+        "sbme-modificacoes-dieteticas-suplementos-rbme-2009-p005-01": {
+          "fonte": "Modificações dietéticas, reposição hídrica, suplementos alimentares e drogas: comprovação de ação ergogênica e potenciais riscos para a saúde",
+          "secao": "Sódio (pág. 5)",
+          "texto": "A inclusão de sódio nas bebidas reidratantes promove maior absorção de água e carboidratos pelo intestino durante e após o exercício. Isso se dá porque o transporte de glicose na mucosa do enterócito é acoplado com o transporte de sódio, resultando em maior absorção de água.\n\nEm exercícios prolongados, que ultrapassam uma hora de duração, recomenda-se beber líquidos contendo de 0,5 a 0,7g.l (20 a 30mEq·l ) de sódio, que corresponde a concentração similar ou mesmo inferior àquela do suor de um indivíduo adulto, recomendação a ser estudada caso a caso quando o exercício for de alta intensidade e para algumas modalidades, mesmo que em menor duração.\n\nas acompanham. Alguns afirmam que ao chegar ao estômago, a temperatura do líquido ingerido já será próxima da temperatura corporal.",
+          "populacao": [
+            "geral"
+          ]
+        },
+        "protocolos-guia-alimentar-fasciculo1-2021-p020-04": {
+          "fonte": "Fascículo 1: Protocolos de uso do Guia Alimentar para a população brasileira na orientação alimentar: bases teóricas e metodológicas e protocolo para a população adulta",
+          "secao": "POSSÍVEIS OBSTÁCULOS E ESTRATÉGIAS PARA SUPERÁ-LOS: (pág. 20)",
+          "texto": "Para usuários que não têm o hábito de consumir água , existem algumas maneiras de estimular o consumo ao longo do dia:\n\n- Oriente que o usuário leve garrafas de água na bolsa quando sair de casa, garantindo acesso à água potável durante o dia, além de economizar.\n\n- Em casa ou no trabalho, manter sempre visível uma garrafa de água.\n\nPara aqueles que possuem um consumo muito alto de bebidas adoçadas , uma redução gradual é provavelmente mais factível e efetiva do que a interrupção abrupta. Proponha a substituição por água ou água “temperada”.",
+          "populacao": [
+            "geral"
+          ]
+        }
+      }
+    },
+    {
+      "id": "D27",
+      "populacoes_citadas": [
+        "adolescentes"
+      ],
+      "nao_sei_cosseno": false,
+      "base": [
+        "protocolos-guia-alimentar-hipertensao-v3-2022-p029-02",
+        "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p072-01",
+        "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p133-01",
+        "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p235-01"
+      ],
+      "filtro": [
+        "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p072-01",
+        "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p133-01",
+        "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p235-01",
+        "crispim-sono-obesidade-abem-2007-p006-05"
+      ],
+      "trechos": {
+        "protocolos-guia-alimentar-hipertensao-v3-2022-p029-02": {
+          "fonte": "Orientação alimentar de pessoas adultas com hipertensão arterial: protocolo de uso do Guia Alimentar para a População Brasileira, volume 3",
+          "secao": "SUGESTÕES PARA MUDANÇA DE COMPORTAMENTO : (pág. 29)",
+          "texto": "- Valorize as três principais refeições do dia – café da manhã, almoço e jantar. Caso o usuário sinta fome entre as principais refeições, sugira que realize pequenas refeições – lanches intermediários.\n\n- Se o usuário tiver o hábito de ter o saleiro na mesa e adicionar sal à comida, converse sobre a importância de mudar esse hábito. Experimentar a comida antes de adicionar mais sal e diminuir, gradativamente, a quantidade habitualmente utilizada podem contribuir para a redução dessa prática de forma sustentável.",
+          "populacao": [
+            "hipertensao"
+          ]
+        },
+        "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p072-01": {
+          "fonte": "Posicionamento sobre o tratamento nutricional do sobrepeso e da obesidade",
+          "secao": "CAPÍTULO 5.2 DENSIDADE ENERGÉTICA DA DIETA (pág. 72)",
+          "texto": "aumento das frutas e vegetais (acrescentados em pequenos pedaços ou em purê para minimizar a influência na palatabilidade das receitas) ou com adição de água . No estudo, os participantes consumiram ad libitum e em laboratório, semanalmente, as refeições principais de café-da-manhã, almoço e jantar, além de lanche da noite. Juntamente às refeições principais, foram servidas entradas, classificadas como padrão em densidade energética (1,8 kcal/g) ou reduzidas em 20% na densidade energética (1,4 kcal/g). Ao final do estudo, as avaliações de fome e saciedade dos participantes não diferiram entre os três métodos, porém a redução da densidade energética das entradas diminuiu a ingestão calórica diária em comparação com a entrada padrão. A diminuição do consumo energético foi mais expressiva quando a gordura foi reduzida (-396 kcal/dia) nas entradas, em comparação às frutas e vegetais (-308 kcal/dia) ou água adicionada (-230 kcal/dia) e correspondiam à redução, respectivamente, de 15, 11 e 9% da ingestão energética diária .",
+          "populacao": [
+            "geral"
+          ]
+        },
+        "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p133-01": {
+          "fonte": "Desmistificando dúvidas sobre alimentação e nutrição: material de apoio para profissionais de saúde",
+          "secao": "consuMo De aliMentos e sacieDaDe (pág. 133)",
+          "texto": "Apesar de rotineiro na vida do ser humano, o ato de se alimentar é extremamente complexo. Diferentes fatores interferem na escolha de onde, como e o que comer, como a disponibilidade de alimentos, horário do dia, ambiente onde a refeição será realizada, a sensação de fome, entre outros. Esta última, a sensação de fome, é definida como sensação consciente, que reflete no impulso mental de comer.\n\nDiversos mecanismos estão interligados na sensação de fome, incluindo a restrição da capacidade gástrica e os sinalizadores biológicos, que determinam a necessidade de terminar uma refeição. Quando o bolo alimentar entra no intestino delgado, hormônios enviam mensagens para o sistema nervoso central informando que o indivíduo já pode parar de comer. Este momento inicial de sensação de plenitude, que leva à interrupção da refeição, é chamado de saciação. Já a sensação de diminuição da fome e plenitude posterior até a realização da próxima refeição é chamada de saciedade.",
+          "populacao": [
+            "geral"
+          ]
+        },
+        "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p235-01": {
+          "fonte": "Posicionamento sobre o tratamento nutricional do sobrepeso e da obesidade",
+          "secao": "CAPÍTULO 9 REGANHO DE PESO (pág. 235)",
+          "texto": "Indivíduos com obesidade, submetidos à restrição calórica para perda de peso, apresentaram aumento da fome e da secreção de grelina . Por outro lado, houve diminuição das concentrações de CCK , GLP1, GIP e PYY, mesmo após 1 ano do início do tratamento .\n\nEstas adaptações decorrentes da perda de peso favorecem o reganho de peso. Já se demonstrou que o aumento do apetite leva ao aumento no consumo calórico de cerca de 100 kcal/dia por kg de peso perdido .\n\nEstudos de ressonância magnética funcional em indivíduos com obesidade submetidos à perda de peso mostraram que aqueles que, no início do tratamento, apresentavam maior ativação de regiões centrais ligadas ao sistema de ganho e recompensa, perderam menos peso. De forma similar, aqueles com maior ativação foram menos aptos a manter o peso após 9 meses .",
+          "populacao": [
+            "geral"
+          ]
+        },
+        "crispim-sono-obesidade-abem-2007-p006-05": {
+          "fonte": "Relação entre sono e obesidade: uma revisão da literatura",
+          "secao": "Grelina (pág. 6)",
+          "texto": "seus níveis aumentados durante o estado de privação de sono. Alguns trabalhos sugerem que os níveis elevados da grelina em resposta à restrição de sono podem ser uma adaptação normal do corpo para uma maior necessidade na ingestão calórica, em função do maior tempo que o indivíduo permanece no estado de vigília, porém essa hipótese deve ser melhor investigada (5). Com base nesses dados, observa-se claramente que um aumento na relação grelina/leptina é considerado pela literatura atual o principal fator que pode desencadear um aumento da fome na alteração do padrão habitual de sono (5).",
+          "populacao": [
+            "geral"
+          ]
+        }
+      }
+    },
+    {
+      "id": "D28",
+      "populacoes_citadas": [
+        "idosos"
+      ],
+      "nao_sei_cosseno": false,
+      "base": [
+        "protocolos-guia-alimentar-hipertensao-v3-2022-p029-02",
+        "protocolos-guia-alimentar-hipertensao-v3-2022-p013-01",
+        "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p094-01",
+        "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p093-03"
+      ],
+      "filtro": [
+        "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p094-01",
+        "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p093-03",
+        "guia-alimentar-populacao-brasileira-2014-p029-01",
+        "franca-psicologia-nutricao-comportamento-alimentar-epsic-2012-p006-01"
+      ],
+      "trechos": {
+        "protocolos-guia-alimentar-hipertensao-v3-2022-p029-02": {
+          "fonte": "Orientação alimentar de pessoas adultas com hipertensão arterial: protocolo de uso do Guia Alimentar para a População Brasileira, volume 3",
+          "secao": "SUGESTÕES PARA MUDANÇA DE COMPORTAMENTO : (pág. 29)",
+          "texto": "- Valorize as três principais refeições do dia – café da manhã, almoço e jantar. Caso o usuário sinta fome entre as principais refeições, sugira que realize pequenas refeições – lanches intermediários.\n\n- Se o usuário tiver o hábito de ter o saleiro na mesa e adicionar sal à comida, converse sobre a importância de mudar esse hábito. Experimentar a comida antes de adicionar mais sal e diminuir, gradativamente, a quantidade habitualmente utilizada podem contribuir para a redução dessa prática de forma sustentável.",
+          "populacao": [
+            "hipertensao"
+          ]
+        },
+        "protocolos-guia-alimentar-hipertensao-v3-2022-p013-01": {
+          "fonte": "Orientação alimentar de pessoas adultas com hipertensão arterial: protocolo de uso do Guia Alimentar para a População Brasileira, volume 3",
+          "secao": "POSSÍVEIS OBSTÁCULOS E ESTRATÉGIAS PARA SUPERÁ-LOS: (pág. 13)",
+          "texto": "Se o usuário tiver o hábito de ter o saleiro na mesa e adicionar sal à comida, converse sobre a importância de mudar esse hábito. Experimentar a comida antes de adicionar mais sal e diminuir a quantidade habitual utilizada contribuem para a redução gradual dessa prática.\n\nAo temperar saladas, o uso de limão ou vinagre ajuda a reduzir a necessidade de adição de sal. Para quem aprecia o gosto doce com a comida, a inclusão de frutas na salada, tais como manga, abacaxi, morango, entre outras, também pode ser uma boa estratégia para reduzir o uso do sal, desfrutando de outros sabores na refeição.",
+          "populacao": [
+            "hipertensao"
+          ]
+        },
+        "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p094-01": {
+          "fonte": "Desmistificando dúvidas sobre alimentação e nutrição: material de apoio para profissionais de saúde",
+          "secao": "sal De ervas, sal Marinho ou sal light versus sal De cozinha (pág. 94)",
+          "texto": "Resumindo, a regra é não exagerar: seja qual for o substituto do sal escolhido, deve ser consumido em pequenas quantidades para temperar alimentos in natura e minimamente processados, lembrando que os alimentos processados e ultraprocessados devem ser evitados, pois possuem grandes quantidades de sódio.",
+          "populacao": [
+            "geral"
+          ]
+        },
+        "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p093-03": {
+          "fonte": "Desmistificando dúvidas sobre alimentação e nutrição: material de apoio para profissionais de saúde",
+          "secao": "sal De ervas, sal Marinho ou sal light versus sal De cozinha (pág. 93)",
+          "texto": "Estudos mostram que, mesmo uma modesta diminuição no consumo de sódio, pode proporcionar benefícios para a saúde. Mas, reduzir o consumo de sódio da alimentação não é simples. O mineral não está presente apenas no sal que adicionamos no preparo dos alimentos, ele também é utilizado em conservas, salmouras e está presente em grande quantidade dos alimentos industrializados prontos para consumo, inclusive em alimentos doces, como biscoitos recheados e refrigerantes. Outro fator agravante é a dificuldade em aderir a uma dieta com baixos teores de sódio, que pode ser menos palatável e apresentar alimentos com menor tempo de validade. Neste sentido, algumas estratégias podem ser adotadas, como por exemplo, a utilização de substitutos do sal.",
+          "populacao": [
+            "geral"
+          ]
+        },
+        "guia-alimentar-populacao-brasileira-2014-p029-01": {
+          "fonte": "Guia alimentar para a população brasileira",
+          "secao": "Alimentos in natura ou minimamente processados (pág. 29)",
+          "texto": "secagem, embalagem, pasteurização, resfriamento ou congelamento. Outros grãos como os de milho e trigo e raízes como a mandioca costumam ainda ser moídos e consumidos na forma de farinhas ou de massas feitas de farinhas e água, como o macarrão. O leite pode ser fermentado e consumido na forma de iogurtes e coalhadas.\n\nLimpeza, remoção de partes não comestíveis, secagem, embalagem, pasteurização, resfriamento, congelamento, moagem e fermentação são exemplos de processos mínimos que transformam alimentos in natura em minimamente processados. Note-se que, como em todo processamento mínimo, não há agregação de sal, açúcar, óleos, gorduras ou outras substâncias ao alimento.",
+          "populacao": [
+            "geral"
+          ]
+        },
+        "franca-psicologia-nutricao-comportamento-alimentar-epsic-2012-p006-01": {
+          "fonte": "Contribuições da psicologia e da nutrição para a mudança do comportamento alimentar",
+          "secao": "Resultados (pág. 6)",
+          "texto": "342 C.L.França, M.B.D.Barbosa, A.P.L.Mudesto & E.D.Alves\n\ncomputador me ajuda a tirar o foco da comida e manter minha dieta”. “... Faço crochê, procuro trabalhar nos concursos, vou para igreja. Assim me distraio e evito pensamentos ruins”. “... Eu gosto de passear no shopping e gosto de caminhar. Isso preenche minha cabeça”.",
+          "populacao": [
+            "geral"
+          ]
+        }
+      }
+    },
+    {
+      "id": "D29",
+      "populacoes_citadas": [
+        "idosos"
+      ],
+      "nao_sei_cosseno": false,
+      "base": [
+        "sbme-modificacoes-dieteticas-suplementos-rbme-2009-p007-02",
+        "moreira-rodrigues-conhecimento-nutricional-suplementacao-2014-p004-03",
+        "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p136-03",
+        "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p136-01"
+      ],
+      "filtro": [
+        "sbme-modificacoes-dieteticas-suplementos-rbme-2009-p007-02",
+        "moreira-rodrigues-conhecimento-nutricional-suplementacao-2014-p004-03",
+        "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p136-03",
+        "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p136-01"
+      ],
+      "trechos": {
+        "sbme-modificacoes-dieteticas-suplementos-rbme-2009-p007-02": {
+          "fonte": "Modificações dietéticas, reposição hídrica, suplementos alimentares e drogas: comprovação de ação ergogênica e potenciais riscos para a saúde",
+          "secao": "b -hidroxi- b -metilbutirato (pág. 7)",
+          "texto": "O uso de b-hidroxi-b-metilbutirato (HMB) tem sido cogitado como um potencial agente para o aumento da força e massa magra corporal, por promover ação anticatabólica. Porém, ainda faltam estudos científicos que comprovem de maneira inequívoca a eficácia do suplemento nessa ação ergogênica, a não ser em algumas situações específicas, como é o caso de populações de idosos que participam de programas de exercícios físicos visando o ganho de força muscular.\n\nPara a população em geral, mesmo quando se trata de atletas de competição, não existe recomendação para seu uso, devendo prevalecer a orientação de que não se deve usar.",
+          "populacao": [
+            "idosos"
+          ]
+        },
+        "moreira-rodrigues-conhecimento-nutricional-suplementacao-2014-p004-03": {
+          "fonte": "Conhecimento nutricional e suplementação alimentar por praticantes de exercícios físicos",
+          "secao": "DISCUSSÃO (pág. 4)",
+          "texto": "Praticantes de musculação costumam ter alimentação rica em proteína, muitas vezes, acima das recomendações, devido a modismos, falta de informação e/ou orientação adequada. Para Philips não há evidência alguma sugerindo que suplementos protéicos são necessários para a otimização do crescimento muscular ou ganho de força, pois as quantidades recomendadas para os praticantes de exercícios físicos podem ser facilmente obtidas a partir de uma dieta equilibrada.",
+          "populacao": [
+            "geral"
+          ]
+        },
+        "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p136-03": {
+          "fonte": "Desmistificando dúvidas sobre alimentação e nutrição: material de apoio para profissionais de saúde",
+          "secao": "consuMo De proteína e auMento De Massa Magra (pág. 136)",
+          "texto": "Existe uma crença popular antiga entre os atletas de que elevada ingestão de proteínas aumenta a força e melhora o desempenho físico, mas pesquisas não apoiam esta hipótese. O consumo de proteínas dentro das faixas de recomendação normais para indivíduos saudáveis é efetivo para o desenvolvimento muscular em praticantes de exercício físico e é facilmente atingido por alimentação adequada e saudável, que inclua alimentos in natura e minimamente processados.",
+          "populacao": [
+            "geral"
+          ]
+        },
+        "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p136-01": {
+          "fonte": "Desmistificando dúvidas sobre alimentação e nutrição: material de apoio para profissionais de saúde",
+          "secao": "consuMo De proteína e auMento De Massa Magra (pág. 136)",
+          "texto": "Para obter sucesso com um treinamento físico é necessário fornecer quantidades adequadas de calorias para equilibrar o gasto energético e manter a força, a resistência, a massa muscular e a saúde em geral. As necessidades de energia e nutrientes para praticantes de exercícios físicos variam de acordo com o peso, altura, idade, sexo e tipo, frequência, duração e intensidade do exercício. A alimentação destes indivíduos, assim como dos demais, deve ser adequada e saudável, atendendo às necessidades nutricionais, e caso seja objetivo do indivíduo, também auxiliar no ganho de massa muscular.",
+          "populacao": [
+            "geral"
+          ]
+        }
+      }
+    },
+    {
+      "id": "D30",
+      "populacoes_citadas": [
+        "diabetes"
+      ],
+      "nao_sei_cosseno": false,
+      "base": [
+        "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p121-01",
+        "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p121-02",
+        "guia-alimentar-populacao-brasileira-2014-p057-02",
+        "guia-alimentar-populacao-brasileira-2014-p062-01"
+      ],
+      "filtro": [
+        "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p121-01",
+        "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p121-02",
+        "guia-alimentar-populacao-brasileira-2014-p057-02",
+        "guia-alimentar-populacao-brasileira-2014-p062-01"
+      ],
+      "trechos": {
+        "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p121-01": {
+          "fonte": "Desmistificando dúvidas sobre alimentação e nutrição: material de apoio para profissionais de saúde",
+          "secao": "Água De quiabo (pág. 121)",
+          "texto": "Um estudo brasileiro que testou a utilização do quiabo ( Abelmoschus esculentus L) ou frações deste vegetal solubilizadas em água, comumente conhecida como “água de quiabo”, na redução da glicemia foi divulgado pela mídia, causando grande expectativa por parte da população. Até o presente momento, não existem resultados que comprovem este efeito hipoglicemiante. Estudos preliminares sugerem que a capacidade do quiabo em reduzir os níveis glicêmicos esteja relacionada ao seu elevado teor de fibras solúveis, que possuem comprovado efeito hipoglicemiante (redução de glicemia) e hipolipemiante (redução dos teores de gordura no sangue, como colesterol). As fibras, presentes não apenas no quiabo, mas também em frutas, verduras e outros legumes, cereais integrais e feijões, promovem maior saciedade e podem atuar no controle e/ou na redução de peso, sendo benéficas para indivíduos diabéticos e/ou com excesso de peso.",
+          "populacao": [
+            "diabetes"
+          ]
+        },
+        "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p121-02": {
+          "fonte": "Desmistificando dúvidas sobre alimentação e nutrição: material de apoio para profissionais de saúde",
+          "secao": "Água De quiabo (pág. 121)",
+          "texto": "Estudos experimentais, com animais, encontraram interação entre as fibras solúveis presentes no quiabo e o hipoglicemiante oral, metformina, muito utilizado no tratamento de pacientes com diabetes mellitus tipo II, o que pode prejudicar sua ação. Esta relação ainda não é conclusiva e somente pesquisada em animais, suscitando a necessidade de mais estudos para que se estabeleça se é adequado o consumo da “água de quiabo” para potencializar a ação hipoglicemiante, sem prejuízo do efeito medicamentoso.\n\nDestaca-se que não devem ser adotadas formas “alternativas” de tratamento para o diabetes, como o uso da “água de quiabo”, sem a orientação profis-",
+          "populacao": [
+            "diabetes"
+          ]
+        },
+        "guia-alimentar-populacao-brasileira-2014-p057-02": {
+          "fonte": "Guia alimentar para a população brasileira",
+          "secao": "Opções de refeições saudáveis (pág. 57)",
+          "texto": "Variações em torno das combinações mostradas são essenciais. Essas alterações, feitas com substituições entre tipos de alimentos com composição nutricional e uso culinário semelhantes (por exemplo, feijões substituídos por lentilhas ou grãode-bico; batata por mandioca ou cará; quiabo por jiló ou abóbora), tornam a alimentação ainda mais\n\nsaudável, pois as variedades dentro de um mesmo grupo de alimentos implicam maior diversidade no aporte de nutrientes.\n\nAs variações em torno dos alimentos de um mesmo grupo agradam também aos sentidos na medida em que permitem diversificar sabores, aromas, cores e texturas da alimentação. São também indispensáveis para acomodar preferências regionais e pessoais.",
+          "populacao": [
+            "geral"
+          ]
+        },
+        "guia-alimentar-populacao-brasileira-2014-p062-01": {
+          "fonte": "Guia alimentar para a população brasileira",
+          "secao": "Almoço (pág. 62)",
+          "texto": "Carnes vermelhas (de gado ou de porco) estão restritas a um terço das refeições apresentadas, priorizando-se cortes magros e preparações grelhadas ou assadas. Visando ilustrar opções de alimentos para substituir carnes vermelhas, selecionamos refeições onde havia a presença de preparações grelhadas, assadas ou ensopadas de frango ou peixe, ovos (omelete) ou legumes (abóbora com quiabo).\n\nPor fim, destacamos a presença alternada de frutas e doces caseiros nos exemplos de sobremesas e o uso de alimentos processados como ingredientes, e não substitutos de preparações culinárias, ilustrado pela presença de queijo na preparação de uma polenta de milho.",
+          "populacao": [
+            "geral"
+          ]
+        }
+      }
+    },
+    {
+      "id": "D31",
+      "populacoes_citadas": [
+        "diabetes"
+      ],
+      "nao_sei_cosseno": false,
+      "base": [
+        "protocolos-guia-alimentar-fasciculo1-2021-p020-02",
+        "protocolos-guia-alimentar-fasciculo1-2021-p017-04",
+        "guia-alimentar-populacao-brasileira-2014-p059-01",
+        "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p044-02"
+      ],
+      "filtro": [
+        "protocolos-guia-alimentar-fasciculo1-2021-p020-02",
+        "guia-alimentar-populacao-brasileira-2014-p059-01",
+        "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p044-02",
+        "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p045-03"
+      ],
+      "trechos": {
+        "protocolos-guia-alimentar-fasciculo1-2021-p020-02": {
+          "fonte": "Fascículo 1: Protocolos de uso do Guia Alimentar para a população brasileira na orientação alimentar: bases teóricas e metodológicas e protocolo para a população adulta",
+          "secao": "SUGESTÕES DE ALTERNATIVAS SAUDÁVEIS: (pág. 20)",
+          "texto": "- Incentive o consumo de água própria para o consumo humano ou, como preferido por algumas pessoas, “temperada” com rodelas de limão, folhas de hortelã, casca de abacaxi ao longo do dia.\n\n- Água de coco natural, café e chá podem ser consumidas, desde que com moderação e preferencialmente sem a adição de açúcar ou com o mínimo possível.\n\n- Explique que os sucos naturais feitos a partir da fruta podem ser consumidos, mas não devem ser prioridade, pois não fornecem os mesmos benefícios e nutrientes que o consumo da água ou da fruta inteira. Dê preferência às frutas, mas, se a opção do usuário for pelo suco, oriente que seja sem açúcar ou com o mínimo possível.",
+          "populacao": [
+            "geral"
+          ]
+        },
+        "protocolos-guia-alimentar-fasciculo1-2021-p017-04": {
+          "fonte": "Fascículo 1: Protocolos de uso do Guia Alimentar para a população brasileira na orientação alimentar: bases teóricas e metodológicas e protocolo para a população adulta",
+          "secao": "AVALIAÇÃO DO CONSUMO ALIMENTAR (pág. 17)",
+          "texto": "(preencha o formulário para seguir com as etapas de orientação alimentar)\n\nCRIANÇAS COM 2 ANOS OU MAIS, ADOLESCENTES, ADULTOS, GESTANTES E IDOSOS\n\nVocê tem costume de realizar refeições assistindo à TV, mexendo no computador e/ou celular? | ○ Sim · ○ Não · ○ Não sabe\n\nQuais refeições você faz ao longo do dia? | □ Café da manhã · □ Lanche da manhã · □ Almoço · □ Lanche da tarde · □ Jantar · □ Ceia\n\nOntem, você consumiu:\n\nFeijão | ○ Sim · ○ Não · ○ Não sabe\n\nFrutas frescas (não considerar suco de frutas) | ○ Sim · ○ Não · ○ Não sabe\n\nVerduras e/ou legumes (não considerar batata, mandioca, aipim, macaxeira, cará e inhame) | ○ Sim · ○ Não · ○ Não sabe\n\nHambúrguer e/ou embutidos (presunto, mortadela, salame, linguiça, salsicha) | ○ Sim · ○ Não · ○ Não sabe\n\nBebidas adoçadas (refrigerante, suco de caixinha, suco em pó, água de côco de caixinha, xaropes de guaraná/groselha, suco de fruta com adição de açúcar) | ○ Sim · ○ Não · ○ Não sabe",
+          "populacao": [
+            "gestacao_lactacao",
+            "criancas",
+            "adolescentes",
+            "idosos"
+          ]
+        },
+        "guia-alimentar-populacao-brasileira-2014-p059-01": {
+          "fonte": "Guia alimentar para a população brasileira",
+          "secao": "Café da manhã (pág. 59)",
+          "texto": "Café com leite, pão de queijo e mamão\n\nSuco de laranja natural, pão francês com manteiga e mamão\n\nCafé com leite, bolo de mandioca, queijo e mamão\n\nCafé com leite, cuscuz e manga\n\nCom relação aos demais alimentos do café da manhã, a variedade é grande, incluindo o consumo de preparações à base de cereais ou de tubérculos e mesmo, em um dos exemplos, o consumo de ovos. A variedade reflete preferências regionais exemplificadas com o consumo da tapioca, do cuscuz e do bolo de milho.\n\nPães e queijo fazem parte do café da manhã em alguns dos exemplos, ilustrando como alimentos processados podem ser integrados a refeições com base em alimentos in natura ou minimamente processados.",
+          "populacao": [
+            "geral"
+          ]
+        },
+        "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p044-02": {
+          "fonte": "Desmistificando dúvidas sobre alimentação e nutrição: material de apoio para profissionais de saúde",
+          "secao": "suco De fruta natural (pág. 44)",
+          "texto": "O consumo de sucos tem aumentado no Brasil, tanto os sucos obtidos a partir das frutas e hortaliças in natura quanto os industrializados. No entanto, em geral, os sucos industrializados ou bebidas à base de frutas, como os néctares, são adicionados de açúcares ou adoçantes artificiais, conservantes, corantes, aromatizantes e outros aditivos, devendo, por isso, serem evitados.\n\nA crescente ingestão de sucos naturais, por sua vez, vai além da necessidade de saciar a sede, agrega valor nutricional à alimentação, com o aumento do consumo de vitaminas e minerais.\n\nApesar da utilização do suco natural ser uma interessante estratégia para facilitar a ingestão adequada de frutas, este possui menor teor de fibras do que as frutas, o que favorece o aumento do índice glicêmico (IG). As fibras presentes nos alimentos lentificam o esvaziamento gástrico e favorecem a formação do bolo alimentar, fatores que proporcionam menor absorção de glicose. Com a",
+          "populacao": [
+            "geral"
+          ]
+        },
+        "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p045-03": {
+          "fonte": "Desmistificando dúvidas sobre alimentação e nutrição: material de apoio para profissionais de saúde",
+          "secao": "suco De fruta natural (pág. 45)",
+          "texto": "Os sucos naturais, obtidos a partir de frutas e hortaliças in natura, podem ser consumidos como parte de uma alimentação adequada e saudável. Todavia, ainda que os sucos forneçam grande parte dos nutrientes da fruta inteira, nem sempre apresentam os mesmos benefícios e, por isso, é preferível consumi-las inteiras, nas principais refeições ou nos lanches.",
+          "populacao": [
+            "geral"
+          ]
+        }
+      }
+    },
+    {
+      "id": "D32",
+      "populacoes_citadas": [
+        "dislipidemia"
+      ],
+      "nao_sei_cosseno": false,
+      "base": [
+        "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p067-01",
+        "sbc-diretriz-dislipidemias-aterosclerose-2025-p058-08",
+        "guia-alimentar-populacao-brasileira-2014-p127-02",
+        "moreira-rodrigues-conhecimento-nutricional-suplementacao-2014-p002-11"
+      ],
+      "filtro": [
+        "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p067-01",
+        "sbc-diretriz-dislipidemias-aterosclerose-2025-p058-08",
+        "guia-alimentar-populacao-brasileira-2014-p127-02",
+        "moreira-rodrigues-conhecimento-nutricional-suplementacao-2014-p002-11"
+      ],
+      "trechos": {
+        "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p067-01": {
+          "fonte": "Desmistificando dúvidas sobre alimentação e nutrição: material de apoio para profissionais de saúde",
+          "secao": "abacate (pág. 67)",
+          "texto": "O abacate é uma fruta rica em gorduras monoinsaturadas, benéficas ao organismo por contribuir para a redução dos níveis de triglicérides e colesterol, elevando o HDL e diminuindo o LDL. Além disso, o abacate possui altos níveis de antioxidantes, como o fitoesterol.\n\nO fitoesterol é um antioxidante de origem vegetal cuja estrutura é similar a do colesterol. Os fitoesteróis competem com o colesterol, inibindo sua absorção intestinal e diminuindo sua síntese hepática, o que lhe confere efeito hipocolesterolêmico. O abacate apresenta ainda outros nutrientes que podem ser benéficos à saúde, como potássio e luteína, que podem ajudar a manter níveis adequados da pressão arterial e a controlar o estresse oxidativo.",
+          "populacao": [
+            "geral"
+          ]
+        },
+        "sbc-diretriz-dislipidemias-aterosclerose-2025-p058-08": {
+          "fonte": "Diretriz Brasileira de Dislipidemias e Prevenção da Aterosclerose – 2025",
+          "secao": "6.7. Suplementos Dietéticos e Alimentos Funcionais em Dislipidemias (pág. 58)",
+          "texto": "- Fitosteróis: os fitosteróis competem com o colesterol na absorção intestinal. Sua eficácia depende da dose, do nível basal de LDL-c e do veículo alimentar utilizado. As diretrizes revisadas da European Society of Cardiology e da European Atherosclerosis Society sobre dislipidemias passaram a recomendar o uso de esteróis vegetais como parte das mudanças no estilo de vida para redução do colesterol. No entanto, evidências genéticas recentes indicam um potencial efeito aterogênico desses compostos, reforçando a necessidade de ensaios clínicos randomizados com desfechos cardiovasculares robustos antes de uma recomendação ampla, conforme destacado pela Deutsche Gesellschaft für Kardiologie.\n\n- Chá verde: o consumo de chá verde teria efeitos protetores na saúde vascular, melhorando a",
+          "populacao": [
+            "dislipidemia"
+          ]
+        },
+        "guia-alimentar-populacao-brasileira-2014-p127-02": {
+          "fonte": "Guia alimentar para a população brasileira",
+          "secao": "Limitar o ConsUmo (pág. 127)",
+          "texto": "Comer Com reGULaridade e atenção, em ambientes apropriados e, sempre que 5 possível, Com companhia\n\nProcure fazer suas refeições em horários semelhantes todos os dias e evite “beliscar” nos intervalos entre as refeições. Coma sempre devagar e desfrute o que está comendo, sem se envolver em outra atividade. Procure comer em locais limpos, confortáveis e tranquilos e onde não haja estímulos para o consumo de quantidades ilimitadas de alimento. Sempre que possível, coma em companhia, com familiares, amigos ou colegas de trabalho ou escola. A companhia nas refeições favorece o",
+          "populacao": [
+            "geral"
+          ]
+        },
+        "moreira-rodrigues-conhecimento-nutricional-suplementacao-2014-p002-11": {
+          "fonte": "Conhecimento nutricional e suplementação alimentar por praticantes de exercícios físicos",
+          "secao": "RESULTADOS (pág. 2)",
+          "texto": "A tabela 3 apresenta a caracterização por uso e orientação de uso de suplementos (n=19), onde 89,95% (n=17) utilizavam algum suplemento com o objetivo de aumento da massa muscular. Dos entrevistados (n=19) que relataram o uso de suplementos alimentares, 42,2% relataram que\n\nRev Bras Med Esporte – Vol. 20, N 5 – Set/Out, 2014",
+          "populacao": [
+            "geral"
+          ]
+        }
+      }
+    }
+  ]
+}

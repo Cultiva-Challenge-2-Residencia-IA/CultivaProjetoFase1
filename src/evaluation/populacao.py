@@ -169,7 +169,7 @@ def gerar_candidatos(split: str) -> None:
     """Os Trechos que chegam à síntese em cada configuração: hoje (top-4) e com o filtro (3 × top-4, filtra, corta)."""
     from src.agent.consultant_baseline import NutritionConsultantBaseline
     from src.config import ABSTENCAO_LIMIAR_COSSENO
-    from src.rag.abstencao import fora_do_dominio
+    from src.rag.abstencao import TERMOS_NUTRICAO, fora_do_dominio
     from src.rag.populacao import filtrar_por_populacao, populacoes_citadas
 
     consultor = NutritionConsultantBaseline(enable_ollama=False, enable_taco_tool=False, com_portao_de_risco=False)
@@ -185,7 +185,8 @@ def gerar_candidatos(split: str) -> None:
         trechos = {r.chunk.chunk_id: r.chunk for r in base + filtrados}
         linhas.append({
             "id": caso["id"], "populacoes_citadas": sorted(citadas),
-            "nao_sei_cosseno": fora_do_dominio(pergunta, similaridade, ABSTENCAO_LIMIAR_COSSENO, consultor.termos_dominio),
+            "nao_sei_cosseno": fora_do_dominio(pergunta, similaridade, ABSTENCAO_LIMIAR_COSSENO,
+                                               getattr(consultor, "termos_dominio", TERMOS_NUTRICAO)),
             "base": [r.chunk.chunk_id for r in base], "filtro": [r.chunk.chunk_id for r in filtrados],
             "trechos": {i: {"fonte": c.title, "secao": c.section_path, "texto": c.raw_text, "populacao": c.populacao}
                         for i, c in trechos.items()},
