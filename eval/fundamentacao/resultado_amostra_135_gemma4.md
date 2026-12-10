@@ -10,11 +10,13 @@ adendo de 08/12), commitados antes de gerar as respostas. Julgamentos em
 **Sim: 8 das 60 frases são parciais (13,3%, IC de 95% de 6,9% a 24,2%), acima do limite de 10%
 registrado.** Nenhuma frase é não sustentada. Como o verificador por regras não passou na triagem
 ([`resultado_entailment.md`](resultado_entailment.md)), a regra 4 dos critérios se aplica: o que resta
-é um verificador maior. As opções são um modelo local maior num hardware que o comporte, ou o Groq,
-se um adendo ao ADR 0003 permitir mandar as frases para ele.
+é um verificador maior. Os dois testados depois (o Groq, só com dados sintéticos, e o `gemma4:e4b`
+local com outro prompt) também foram reprovados no `dev`, e por isso esta amostra não chegou a ser
+usada como conjunto de decisão (seção "Verificadores com LLM" de `resultado_entailment.md`).
 
 **Ressalva de gatilho:** a amostra foi gerada com a `develop` atual, sem o prompt v6 (#134). A troca de
-gatilho foi proposta ao mantenedor na issue e ainda não foi aprovada.
+gatilho foi aprovada pelo mantenedor na issue: a #135 é decidida por esta amostra, e uma amostra nova
+com o mesmo protocolo confere a decisão se o v6 entrar depois e mudar a síntese.
 
 ## Como foi medido
 

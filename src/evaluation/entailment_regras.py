@@ -1,13 +1,15 @@
 """Checagem por regras de que a frase decorre da citação (issue #135): avaliação offline, fora do produto.
 
 Terceiro verificador sobre as 120 frases julgadas da #86, depois do `gemma4:e4b` e do NLI, que não
-separaram as parciais. Aqui não há modelo: quatro regras determinísticas olham a diferença pequena
-entre a frase e o Trecho (força, atribuição, ressalva perdida, número acrescentado). Critérios
+separaram as parciais. Aqui não há modelo: regras determinísticas olham a diferença pequena entre a
+frase e o Trecho. A v1 tem quatro (força, atribuição, ressalva perdida, número acrescentado), e a v2
+acrescenta a quinta, dose perdida. Critérios
 registrados antes de medir em `eval/fundamentacao/entailment_criterios.md`; o `test` está contaminado
 e só fica como indicação.
 
 Resultado (`eval/fundamentacao/resultado_entailment.md`): a v2 achou 5 de 14 parciais no `dev` (36%),
-abaixo da triagem de 50%; **não está ligada no produto**. A decisão da #135 espera a #134 (prompt v6).
+abaixo da triagem de 50%; **não está ligada no produto**. Os verificadores com LLM da mesma issue
+(Groq e `gemma4:e4b` com outro prompt) estão em `exagero.py` e também foram reprovados no `dev`.
 
     uv run python -m src.evaluation.entailment_regras --split dev [--versao regras-v1|regras-v2]
     uv run python -m src.evaluation.entailment_regras --split test

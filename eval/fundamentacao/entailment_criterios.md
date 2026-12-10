@@ -170,3 +170,10 @@ preparada e **não** foi chamada; ela não conta como medida.
   parciais **e** ≤ 5 de 52 sustentadas removidas.
 - **Tempo:** registrado por frase. Ligado no produto, somaria o tempo de uma chamada por frase da
   resposta; isso entra na conclusão, não na regra.
+
+## Registro (10/12/2026): troca de gatilho aprovada
+
+O mantenedor aprovou na issue a troca de gatilho do adendo de 08/12: a #135 é decidida pela amostra
+`amostra_135_gemma4`, gerada com a `develop` atual, sem esperar o prompt v6 (#134). Se o v6 entrar
+depois e mudar a síntese, uma amostra nova com o mesmo protocolo confere se a decisão se mantém. Nada
+acima foi alterado.

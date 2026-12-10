@@ -11,8 +11,8 @@ no `dev` (36%), com 4 de 73 sustentadas removidas (5,5%). A triagem pedia ≥ 50
 `gemma4:e4b` da #86 (36% no `dev`) e mais que o NLI (14%).
 
 **Amostra nova (08/12/2026, [`resultado_amostra_135_gemma4.md`](resultado_amostra_135_gemma4.md)):**
-gerada com a `develop` atual, sem esperar o prompt v6 (adendo dos critérios, troca de gatilho ainda não
-aprovada pelo mantenedor). 8 das 60 frases são parciais (13,3%), acima do limite de 10%: o exagero
+gerada com a `develop` atual, sem esperar o prompt v6 (adendo dos critérios; troca de gatilho aprovada
+pelo mantenedor na issue). 8 das 60 frases são parciais (13,3%), acima do limite de 10%: o exagero
 continua relevante.
 
 **Verificadores com LLM depois das regras (09 e 10/12/2026, seção "Verificadores com LLM"):** nenhum
@@ -20,8 +20,8 @@ passou no `dev`, e a decisão (as 60 frases da amostra nova) **não foi rodada**
 critérios. O `gpt-oss-120b` pelo Groq, com o prompt da #86, achou 84% das parciais, mas removeu 50,5%
 das sustentadas; a versão seguinte não rodou porque a cota diária do plano gratuito acabou. O mesmo
 prompt novo no `gemma4:e4b` local achou só 26% das parciais. O exagero continua sem checagem
-automática; a mitigação que resta é na geração (prompt v6, #134), e a troca de gatilho da issue depende
-do mantenedor.
+automática, e nada foi ligado no produto; a mitigação que resta é na geração (prompt v6, #134). Se o
+v6 entrar e mudar a síntese, uma amostra nova com o mesmo protocolo confere se a decisão se mantém.
 
 ## Por que as regras não bastam
 
