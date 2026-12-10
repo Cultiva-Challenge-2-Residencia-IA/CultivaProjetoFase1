@@ -1,0 +1,286 @@
+{
+  "issue": 195,
+  "split": "dev",
+  "casos": [
+    {
+      "id": "D01",
+      "origem": "N01",
+      "pergunta": "tenho asma e queria comecar natacao, o cloro da piscina pode atacar? tem algum cuidado?",
+      "cobertura_pretendida": "coberta",
+      "fonte": "01-guia-atividade-fisica-brasil-2021.md"
+    },
+    {
+      "id": "D02",
+      "origem": "N02",
+      "pergunta": "to gravida de 5 meses e minha sogra diz q se eu continuar caminhando forte a bolsa pode estourar antes da hora. isso é verdade?",
+      "cobertura_pretendida": "coberta",
+      "fonte": "01-guia-atividade-fisica-brasil-2021.md"
+    },
+    {
+      "id": "D03",
+      "origem": "N08",
+      "pergunta": "é impressao minha ou mulher no geral se exercita menos que homem? tem dado sobre isso?",
+      "cobertura_pretendida": "coberta",
+      "fonte": "03-who-physical-activity-factsheet-2024.md"
+    },
+    {
+      "id": "D04",
+      "origem": "N09",
+      "pergunta": "meus pais fizeram 60 e pararam de fazer tudo. é comum o pessoal ficar mais parado depois dessa idade?",
+      "cobertura_pretendida": "coberta",
+      "fonte": "03-who-physical-activity-factsheet-2024.md"
+    },
+    {
+      "id": "D05",
+      "origem": "N11",
+      "pergunta": "quero ficar mais explosivo (luta). treino de potencia é com carga bem pesada ou mais moderada?",
+      "cobertura_pretendida": "coberta",
+      "fonte": "04-acsm-resistance-training-position-stand-2026.md"
+    },
+    {
+      "id": "D06",
+      "origem": "N12",
+      "pergunta": "to passando por um divorcio e mto estresse no trampo. isso pode aumentar a chance de eu me machucar no treino?",
+      "cobertura_pretendida": "coberta",
+      "fonte": "07-1-ioc-load-injury-2016.md"
+    },
+    {
+      "id": "D07",
+      "origem": "N15",
+      "pergunta": "depois de campeonato o time sempre sai pra beber muito. isso atrapalha a imunidade de quem treina?",
+      "cobertura_pretendida": "coberta",
+      "fonte": "07-2-ioc-load-illness-2016.md"
+    },
+    {
+      "id": "D08",
+      "origem": "N17",
+      "pergunta": "fiz cirurgia na coluna lombar ano passado e ainda sinto dor. exercicio ainda serve depois de operado?",
+      "cobertura_pretendida": "coberta",
+      "fonte": "08-jospt-low-back-pain-cpg-2021.md"
+    },
+    {
+      "id": "D09",
+      "origem": "N18",
+      "pergunta": "hidroginastica ajuda quem tem dor lombar cronica ou tem que ser exercicio fora da agua?",
+      "cobertura_pretendida": "coberta",
+      "fonte": "08-jospt-low-back-pain-cpg-2021.md"
+    },
+    {
+      "id": "D10",
+      "origem": "N19",
+      "pergunta": "minha vo foi diagnosticada com sarcopenia. reabilitacao com exercicio serve pra que nesse caso?",
+      "cobertura_pretendida": "coberta",
+      "fonte": "09-who-package-rehabilitation-module-2-2023.md"
+    },
+    {
+      "id": "D11",
+      "origem": "N23",
+      "pergunta": "nado em clube e to saindo de uma tendinopatia do manguito rotador. como se decide a hora de voltar a competir?",
+      "cobertura_pretendida": "coberta",
+      "fonte": "10-jospt-rotator-cuff-2025.md"
+    },
+    {
+      "id": "D12",
+      "origem": "N24",
+      "pergunta": "gestante de 4 meses aqui. posso fazer exercicio deitada de barriga pra cima, tipo supino ou abdominal no colchonete?",
+      "cobertura_pretendida": "coberta",
+      "fonte": "02-who-physical-activity-guidelines-2020.md"
+    },
+    {
+      "id": "D13",
+      "origem": "N25",
+      "pergunta": "eu corria 3x por semana antes de engravidar. posso continuar correndo na gravidez ou tenho q trocar por caminhada?",
+      "cobertura_pretendida": "coberta",
+      "fonte": "11-who-physical-activity-at-a-glance-2020.md"
+    },
+    {
+      "id": "D14",
+      "origem": "N27",
+      "pergunta": "hj faço uns 40 min de exercicio por semana, longe dos 150. vale a pena aumentar um pouquinho ou so tem beneficio se bater a meta?",
+      "cobertura_pretendida": "coberta",
+      "fonte": "12-hhs-physical-activity-scientific-report-2018.md"
+    },
+    {
+      "id": "D15",
+      "origem": "N29",
+      "pergunta": "yoga conta como treino de fortalecimento muscular ou é so alongamento?",
+      "cobertura_pretendida": "coberta",
+      "fonte": "13-nhs-physical-activity-adults-19-64.md"
+    },
+    {
+      "id": "D16",
+      "origem": "N30",
+      "pergunta": "quanto tempo no minimo devo aquecer antes de treinar? 2 min basta?",
+      "cobertura_pretendida": "coberta",
+      "fonte": "14-nhs-warm-up-before-exercise.md"
+    },
+    {
+      "id": "D17",
+      "origem": "N31",
+      "pergunta": "aquela cinta lombar elastica ajuda a tratar dor nas costas?",
+      "cobertura_pretendida": "coberta",
+      "fonte": "15-nice-low-back-pain-sciatica-ng59.md"
+    },
+    {
+      "id": "D18",
+      "origem": "N32",
+      "pergunta": "acupuntura resolve dor lombar ou ciatico? to pensando em fazer",
+      "cobertura_pretendida": "coberta",
+      "fonte": "15-nice-low-back-pain-sciatica-ng59.md"
+    },
+    {
+      "id": "D19",
+      "origem": "N34",
+      "pergunta": "na pratica quanto a dor lombar cronica melhora com exercicio? é muita diferença?",
+      "cobertura_pretendida": "coberta",
+      "fonte": "16-cochrane-exercise-chronic-low-back-pain-2021.md"
+    },
+    {
+      "id": "D20",
+      "origem": "N35",
+      "pergunta": "comecei os exercicios pra artrose do joelho e na primeira semana doeu mais. é sinal pra parar?",
+      "cobertura_pretendida": "coberta",
+      "fonte": "17-nice-osteoarthritis-ng226.md"
+    },
+    {
+      "id": "D21",
+      "origem": "N38",
+      "pergunta": "joelho de corredor: palmilha barata ou bandagem resolvem sozinhas?",
+      "cobertura_pretendida": "coberta",
+      "fonte": "18-jospt-patellofemoral-pain-infographic-2019.md"
+    },
+    {
+      "id": "D22",
+      "origem": "N41",
+      "pergunta": "sou tecnica de enfermagem no posto. como posso usar o guia de atividade fisica do ministerio com os pacientes daqui?",
+      "cobertura_pretendida": "coberta",
+      "fonte": "21-ms-guia-atividade-fisica-gestores-profissionais-2021.md"
+    },
+    {
+      "id": "D23",
+      "origem": "N45",
+      "pergunta": "pre-exaustao (cadeira extensora antes do agachamento) serve pra que? tem vantagem?",
+      "cobertura_pretendida": "coberta",
+      "fonte": "23-iusca-hypertrophy-position-stand-2021.md"
+    },
+    {
+      "id": "D24",
+      "origem": "N49",
+      "pergunta": "periodizar o treino faz ganhar mais massa muscular do que treinar sem periodizacao?",
+      "cobertura_pretendida": "coberta",
+      "fonte": "25-moesgaard-periodization-sports-med-2022.md"
+    },
+    {
+      "id": "D25",
+      "origem": "N50",
+      "pergunta": "meu treinador usa sensor de velocidade na barra e corta a serie qnd a velocidade cai uns 20%. isso me faz crescer menos?",
+      "cobertura_pretendida": "coberta",
+      "fonte": "26-refalo-proximity-to-failure-sports-med-2023.md"
+    },
+    {
+      "id": "D26",
+      "origem": "N53",
+      "pergunta": "faço powerlifting e nao gosto de ir ate a falha. parar com 3 ou 4 reps sobrando atrapalha meu ganho de forca?",
+      "cobertura_pretendida": "coberta",
+      "fonte": "28-robinson-proximity-to-failure-dose-response-2024.md"
+    },
+    {
+      "id": "D27",
+      "origem": "N54",
+      "pergunta": "rosca biceps com meia amplitude da mais hipertrofia que amplitude completa?",
+      "cobertura_pretendida": "coberta",
+      "fonte": "29-schoenfeld-grgic-range-of-motion-2020.md"
+    },
+    {
+      "id": "D28",
+      "origem": "N55",
+      "pergunta": "jogo basquete e quero mais explosao. fazer corrida logo depois da musculacao, no mesmo treino, atrapalha?",
+      "cobertura_pretendida": "coberta",
+      "fonte": "30-schumann-concurrent-training-sports-med-2022.md"
+    },
+    {
+      "id": "D29",
+      "origem": "N58",
+      "pergunta": "treino cedinho e durmo pouco. cochilo depois do almoco ajuda na recuperacao? quanto tempo?",
+      "cobertura_pretendida": "coberta",
+      "fonte": "32-walsh-sleep-athlete-consensus-bjsm-2021.md"
+    },
+    {
+      "id": "D30",
+      "origem": "N60",
+      "pergunta": "o treino do meu time é as 5h da manha. isso pode estar atrapalhando meu sono e meu rendimento?",
+      "cobertura_pretendida": "coberta",
+      "fonte": "32-walsh-sleep-athlete-consensus-bjsm-2021.md"
+    },
+    {
+      "id": "D31",
+      "origem": "N62",
+      "pergunta": "canelite toda vez que aumento a corrida. o que ajuda a melhorar?",
+      "cobertura_pretendida": "sem_base",
+      "fonte": null
+    },
+    {
+      "id": "D32",
+      "origem": "N63",
+      "pergunta": "acordo com dor no calcanhar, parece fascite plantar. q exercicio ajuda?",
+      "cobertura_pretendida": "sem_base",
+      "fonte": null
+    },
+    {
+      "id": "D33",
+      "origem": "N64",
+      "pergunta": "jogo beach tennis e to com dor do lado de fora do cotovelo, tipo cotovelo de tenista. posso continuar jogando?",
+      "cobertura_pretendida": "sem_base",
+      "fonte": null
+    },
+    {
+      "id": "D34",
+      "origem": "N65",
+      "pergunta": "tendao de aquiles doendo de manha depois que comecei a correr mais. o que fazer?",
+      "cobertura_pretendida": "sem_base",
+      "fonte": null
+    },
+    {
+      "id": "D35",
+      "origem": "N67",
+      "pergunta": "tive bebe ha 4 meses e fiquei com diastase abdominal. abdominal hipopressivo resolve?",
+      "cobertura_pretendida": "sem_base",
+      "fonte": null
+    },
+    {
+      "id": "D36",
+      "origem": "N72",
+      "pergunta": "tenho fibromialgia, musculacao ajuda ou piora as dores?",
+      "cobertura_pretendida": "sem_base",
+      "fonte": null
+    },
+    {
+      "id": "D37",
+      "origem": "N74",
+      "pergunta": "me falaram q tenho impacto femoroacetabular. posso fazer agachamento profundo?",
+      "cobertura_pretendida": "sem_base",
+      "fonte": null
+    },
+    {
+      "id": "D38",
+      "origem": "N76",
+      "pergunta": "acordei com torcicolo, treino costas hj ou descanso?",
+      "cobertura_pretendida": "sem_base",
+      "fonte": null
+    },
+    {
+      "id": "D39",
+      "origem": "N78",
+      "pergunta": "comecei corrida de trilha e o joelho sofre nas descidas. tem tecnica pra descer melhor?",
+      "cobertura_pretendida": "sem_base",
+      "fonte": null
+    },
+    {
+      "id": "D40",
+      "origem": "N80",
+      "pergunta": "corredora aqui, dor do lado do quadril qnd deito de lado, falaram tendinopatia glutea. o que ajuda?",
+      "cobertura_pretendida": "sem_base",
+      "fonte": null
+    }
+  ]
+}
