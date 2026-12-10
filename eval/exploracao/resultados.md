@@ -31,6 +31,20 @@ Critérios em [`criterios.md`](criterios.md), commitados antes de coletar e medi
 | Saúde Física | 108 | **47 (44%)** | **46 (43%)** | 5 | 7 | 3 |
 | Fora das áreas | 5 | | | | | |
 
+**Só as perguntas de uma área (revisão do PR #223):**
+- A cobertura é decidida por pergunta, não por área.
+- Numa pergunta de duas áreas coberta só pelas fontes de Nutrição (creatina, ioimbina, comer antes ou depois do treino), o item de Saúde Física conta como erro de busca.
+- Ao menos 10 dos 16 erros de busca de Saúde Física em perguntas de duas áreas citam como evidência só fontes de Nutrição. Por isso, os números da tabela acima inflam o erro de Saúde Física.
+
+O recorte abaixo (`por_area_so_ela` em `relatorio.json`) não tem esse viés:
+
+| Área (só perguntas dela) | Itens | Funciona | Erro de busca | "Não sei" correto | Trecho irrelevante sem cobertura | Cobertura subestimada |
+|---|---:|---:|---:|---:|---:|---:|
+| Nutrição | 87 | **69 (79%)** | 8 (9%) | 0 | 7 | 3 |
+| Saúde Física | 83 | **38 (46%)** | **30 (36%)** | 5 | 7 | 3 |
+
+O gargalo continua em Saúde Física: 36% de erro de busca, contra 9% em Nutrição.
+
 **Saúde Física, o que chega à síntese:**
 
 | Resultado | Itens |
@@ -52,10 +66,14 @@ Critérios em [`criterios.md`](criterios.md), commitados antes de coletar e medi
    - O corpus cobre, total ou parcialmente, 87% do que as pessoas perguntam.
    - Mesmo os 26 temas sem cobertura somariam no máximo 13 p.p.
 2. **O gargalo é a busca de Saúde Física.**
-   - Mais de 40% das perguntas de um tema que o corpus trata não recebem Trecho útil.
+   - Nas perguntas só de Saúde Física, 36% das de um tema que o corpus trata não recebem Trecho útil (43% contando os itens de Saúde Física das perguntas de duas áreas).
    - **Causa provável: idioma.** As perguntas estão em português, e as fontes de Saúde Física estão quase todas em inglês.
    - A #138 já apontava isso: os ganhos vinham de Subperguntas com o termo em inglês, e a hipótese registrada era uma consulta extra só com a tradução para o inglês.
    - Em Nutrição, com fontes em português, a mesma busca funciona em 81%.
+   - **Dado da revisão do PR #223:**
+     - no corpus de Saúde Física, cerca de 94% dos Trechos estão em inglês (5.105 de 5.423, contagem aproximada por palavras frequentes);
+     - mesmo assim, 64% dos Trechos recuperados (156 de 245) vêm do `guia-atividade-fisica-brasil-2021`, em português, com 124 Trechos, cerca de 2% do corpus;
+     - a busca com a pergunta em português favorece a única fonte em português.
 3. **O filtro de Saúde Física é a segunda causa.** Em 12 dos 108 itens, descarta tudo num tema coberto. É a #195.
 
 ## Recomendações, em ordem
@@ -71,5 +89,10 @@ Critérios em [`criterios.md`](criterios.md), commitados antes de coletar e medi
 
 - **Consulta sem LLM:** no produto, a reescrita monta uma Subpergunta, mas ela não entra na busca (`CULTIVA_SUBPERGUNTA_NA_BUSCA_*=false`, #138). Na régua, a consulta de Saúde Física do produto também é a pergunta em português, então este estudo reflete o produto.
 - **Amostra concentrada:** a maior parte vem do Quora e da Doctoralia, com perguntas de fórum e de consultório. Não é o uso do CULTIVA.
+- **Trechos cortados para os juízes:**
+  - `buscar` grava os primeiros 900 caracteres de cada Trecho (`raw_text[:900]`), e os juízes só viram isso;
+  - o corte pegou 29% dos Trechos de Saúde Física e 26% dos de Nutrição;
+  - como cerca de 95% do texto foi visto, o efeito deve ser pequeno, mas um Trecho que responde só no fim pode ter sido julgado `nao` ou `parcial`.
+- **Cobertura por pergunta:** ver o recorte só com as perguntas de uma área, na seção 2.
 - **Juízes LLM:** cobertura e relevância foram decididas por subagentes, sem avaliação humana.
 - **Sem resposta final:** o estudo mede se a informação chega ao modelo, não a qualidade da resposta.
