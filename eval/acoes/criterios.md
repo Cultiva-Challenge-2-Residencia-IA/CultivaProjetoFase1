@@ -106,3 +106,22 @@ As rodadas `e2` e `e3` cumpriram as quatro regras no `dev`:
 - mediana: 2,6 s.
 
 Dois dos três erros de argumento sobraram por causa do calendário de 14 dias: com dois sábados e duas quartas, o LLM escolheu a segunda ocorrência. O calendário passa a ter 7 dias, de modo que cada dia da semana aparece uma vez e o LLM pega a próxima ocorrência. Rodadas `e4` e `e5`, e depois o `test`, uma vez.
+
+## Segundo ciclo (10/12/2026, decisão do mantenedor depois do `test`): a reescrita marca o pedido de registro
+
+**Por que:** no `test`, os 3 erros de tipo foram do pré-filtro por palavras (`resultados.md`). Quando foi chamado, o LLM acertou todos os tipos e não propôs nenhuma ação indevida.
+
+**Mudança:**
+- **Novo campo na reescrita:** com `CULTIVA_ACOES_PROPOSTAS` ligada, a reescrita, que já roda em toda mensagem, ganha o campo `registro` (`true` ou `false`): a pessoa conta algo que fez hoje com água ou refeição, ou pede para lembrar, anotar ou agendar.
+- **Quando chamar o LLM das ações:** se `registro` for verdadeiro **ou** o pré-filtro disparar. Isso cobre as mensagens que não passam pela reescrita, como a primeira da Conversa respondida pelas regras sociais.
+- **Chave desligada:** o prompt da reescrita fica idêntico ao de hoje.
+
+**Conjuntos:**
+- **`dev`:** `casos_dev.json` mais `casos_test.json`, 80 casos. O `test` do primeiro ciclo já foi visto e vira `dev`.
+- **`test` novo:** `casos_test2.json`, 40 casos, escritos às cegas pela mesma especificação, por outro subagente, e registrados no `holdouts` antes de medir.
+
+**Regras no `test2`:** as mesmas 4 regras do primeiro ciclo, mais uma.
+
+5. **A intenção da reescrita não piora:** no `dev` de `eval/intencao/`, com a chave ligada, o acerto da intenção pode cair no máximo 1 caso. É uma mudança no prompt da reescrita, mas o campo novo é aditivo e a chave pode desligá-lo, por isso vale a não inferioridade.
+
+**Latência:** o campo novo acrescenta poucos tokens à reescrita. A mediana da reescrita é medida antes e depois.
