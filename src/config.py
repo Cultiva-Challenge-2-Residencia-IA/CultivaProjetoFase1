@@ -320,10 +320,10 @@ SUBPERGUNTA_NA_BUSCA_NUTRICAO = _ligado("CULTIVA_SUBPERGUNTA_NA_BUSCA_NUTRICAO",
 SUBPERGUNTA_NA_BUSCA_SAUDE_FISICA = _ligado("CULTIVA_SUBPERGUNTA_NA_BUSCA_SAUDE_FISICA", "false")
 SUBPERGUNTA_NA_BUSCA_ESTUDOS = _ligado("CULTIVA_SUBPERGUNTA_NA_BUSCA_ESTUDOS", "false")
 # Glossário de academia na consulta do Agente de Saúde Física (issue #138, camada 1;
-# src/retrieval/glossario_academia.py): acrescenta os termos das fontes em inglês à pergunta. Desligado
-# pela regra (eval/relevancia/resultados.md, seção 8): na gíria, acerto@4 +0,12 e MRR +0,093, mas o MRR
-# dos controles do dev caiu de 0,662 para 0,645 (um caso) e a rota só com regras ficou em 0,875.
-GLOSSARIO_ACADEMIA = _ligado("CULTIVA_GLOSSARIO_ACADEMIA", "false")
+# src/retrieval/glossario_academia.py): acrescenta os termos das fontes em inglês à pergunta. Ligado por
+# decisão do mantenedor em 10/12/2026 (eval/relevancia/resultados.md, seção 10): sem LLM, cerca de 0,1 ms,
+# controles idênticos com o gabarito revisado, 1 piora na gíria nova e +0,12 de acerto na gíria antiga.
+GLOSSARIO_ACADEMIA = _ligado("CULTIVA_GLOSSARIO_ACADEMIA", "true")
 # Com o glossário ligado, o filtro de relevância de Saúde Física também julga a consulta expandida
 # (eval/relevancia/criterios.md, seção 8). Desligado até a medição do novo ciclo.
 GLOSSARIO_NO_FILTRO = _ligado("CULTIVA_GLOSSARIO_NO_FILTRO", "false")
