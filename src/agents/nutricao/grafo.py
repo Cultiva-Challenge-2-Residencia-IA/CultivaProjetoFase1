@@ -59,6 +59,7 @@ class EstadoNutricao(TypedDict, total=False):
     fatos: str  # Fatos do Usuário entregues pelo Projetor de contexto (issue #112)
     contexto_app: str  # Contexto efêmero do App projetado para a área (issue #179)
     condicao_de_saude: bool  # um dos fatos entregues é condição de saúde (guardrail de prescrição, #39)
+    consulta_taco: Any  # ConsultaTaco da reescrita (issue #204); None sem ela
     # Internos do agente.
     avaliacao: GuardrailAssessment
     pergunta_efetiva: str
@@ -66,6 +67,8 @@ class EstadoNutricao(TypedDict, total=False):
     recuperados: List[RetrievedChunk]
     registros_taco: List[TacoFoodNutrientRecord]
     contexto_taco: str
+    taco_quantidade_g: Optional[float]
+    taco_origem: Optional[str]
     caminhos_grafo: List[CausalGraphPath]
     contexto_grafo: str
     similaridade: Optional[float]
@@ -154,11 +157,20 @@ def construir_subgrafo(consultor: Any) -> CompiledStateGraph:
 
     def tabela_taco(estado: EstadoNutricao) -> dict:
         if consultor.taco_tool is None:
-            return {"registros_taco": [], "contexto_taco": ""}
-        with observacao("taco", tipo="tool", input={"query": estado["consulta_busca"]}) as obs:
-            registros, contexto = consultor.taco_tool.auto_query_from_question(estado["consulta_busca"])
-            obs.update(output=[rec.description for rec in registros])
-        return {"registros_taco": registros, "contexto_taco": contexto}
+            return {"registros_taco": [], "contexto_taco": "", "taco_quantidade_g": None, "taco_origem": None}
+        consulta = estado.get("consulta_taco")
+        entrada: Dict[str, Any] = {"query": estado["consulta_busca"]}
+        if consulta is not None:
+            entrada["estruturada"] = {"tipo": consulta.tipo, "alimentos": consulta.alimentos,
+                                      "quantidade_g": consulta.quantidade_g}
+        with observacao("taco", tipo="tool", input=entrada) as obs:
+            # Issue #204: com o tipo e os alimentos da reescrita, a consulta usa esses argumentos; sem
+            # eles, ou sem nenhum alimento achado na TACO, valem as regras de sempre.
+            registros, contexto, origem, quantidade = consultor.taco_tool.consultar(consulta, estado["consulta_busca"])
+            obs.update(output={"registros": [rec.description for rec in registros], "origem": origem,
+                               "quantidade_g": quantidade})
+        return {"registros_taco": registros, "contexto_taco": contexto, "taco_quantidade_g": quantidade,
+                "taco_origem": origem}
 
     def grafo_causal(estado: EstadoNutricao) -> dict:
         if consultor.graph_engine is None:
@@ -459,6 +471,8 @@ def _montar_resposta(consultor: Any, estado: EstadoNutricao) -> ConsultantRespon
         protocol_findings=protocol_findings,
         food_sources_or_compounds=food_list,
         taco_records=registros_taco,
+        taco_quantidade_g=estado.get("taco_quantidade_g"),
+        taco_origem=estado.get("taco_origem"),
         graph_paths=caminhos_grafo,
         evidence_grade=str(sintese.get("evidence_grade", "N/A")),
         citations=citations,

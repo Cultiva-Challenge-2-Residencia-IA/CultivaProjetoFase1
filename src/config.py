@@ -110,6 +110,10 @@ REESCRITA_LLM = os.getenv("CULTIVA_REESCRITA_LLM", "true").strip().lower() in {"
 # regras ficam de reserva (sem LLM ou saída inválida) e de salvaguarda (termo das duas áreas aciona as
 # duas). Critérios em eval/intencao/criterios.md.
 INTENCAO_LLM = os.getenv("CULTIVA_INTENCAO", "true").strip().lower() in {"1", "true", "sim", "yes"}
+# Consulta estruturada da TACO na mesma chamada da reescrita (issue #204): tipo de pergunta, alimentos e
+# quantidade em gramas; as regras de sempre ficam de reserva. Desligada até a medição de
+# eval/taco/criterios.md.
+TACO_ESTRUTURADA = os.getenv("CULTIVA_TACO_ESTRUTURADA", "false").strip().lower() in {"1", "true", "sim", "yes"}
 # Trecho hipotético (HyDE) e pergunta completa como consultas extras na busca. Desligado por padrão
 # pela regra registrada antes da medição: no dev, melhorou o MRR de Saúde Física (+0,161) e piorou o
 # de Nutrição (-0,069) (eval/multiagentes/resultados.md).

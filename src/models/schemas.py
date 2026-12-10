@@ -140,6 +140,11 @@ class ConsultantResponse(BaseModel):
     protocol_findings: str
     food_sources_or_compounds: List[str] = Field(default_factory=list)
     taco_records: List[TacoFoodNutrientRecord] = Field(default_factory=list)
+    # Quantidade em gramas que a pessoa citou (issue #204): o chat mostra os valores da TACO também
+    # nessa quantidade, calculados por código. None sem quantidade.
+    taco_quantidade_g: Optional[float] = None
+    # Como a TACO foi consultada: "estruturada" (pela reescrita, issue #204), "regras" ou None (sem TACO).
+    taco_origem: Optional[str] = None
     graph_paths: List[CausalGraphPath] = Field(default_factory=list)
     evidence_grade: str
     citations: List[str] = Field(default_factory=list)

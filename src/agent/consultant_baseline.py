@@ -216,9 +216,11 @@ class NutritionConsultantBaseline:
 
     def responder(self, pergunta: str, top_k: int, consultas_extras: List[str],
                   historico: List["Mensagem"], fatos: Sequence = (),
-                  contexto_app: Optional[Mapping[str, Any]] = None) -> ConsultantResponse:
+                  contexto_app: Optional[Mapping[str, Any]] = None,
+                  consulta_taco: Optional[Any] = None) -> ConsultantResponse:
         """Responde como Agente de área do Chat (issue #99): só o subgrafo, sem os portões, que o
-        Chat já aplicou. `historico` é o da área deste agente (RF-IA09)."""
+        Chat já aplicou. `historico` é o da área deste agente (RF-IA09). `consulta_taco` é a consulta
+        estruturada da reescrita (issue #204)."""
         subgrafo = getattr(self, "_subgrafo_compilado", None)
         if subgrafo is None:
             from src.agents.nutricao.grafo import construir_subgrafo
@@ -232,7 +234,8 @@ class NutritionConsultantBaseline:
                                   "consultas_extras": list(consultas_extras), "historico": texto,
                                   "fatos": linhas_fatos,
                                   "contexto_app": texto_contexto,
-                                  "condicao_de_saude": any(getattr(f, "condicao_de_saude", False) for f in fatos)})
+                                  "condicao_de_saude": any(getattr(f, "condicao_de_saude", False) for f in fatos),
+                                  "consulta_taco": consulta_taco})
         return estado["resposta"]
 
     def consult(self, user_query: str, top_k: int = TOP_K_FINAL) -> ConsultantResponse:

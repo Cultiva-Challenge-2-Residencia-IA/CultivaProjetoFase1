@@ -36,7 +36,7 @@ from src.chat.lacunas import LacunasSQLite
 from src.agent.contexto_externo import LIMITE_EXTERNO
 from src.agent.llm_client import EXIGE_LLM, EXTERNO_PERMITIDO
 from src.config import (AGENTES_EM_PARALELO, FATOS_PRAZO_DIAS, HYDE_NA_BUSCA, HYDE_NA_BUSCA_SAUDE_FISICA,
-                        INTENCAO_LLM, JANELA_HISTORICO, MEMORIA_PADRAO, ORCAMENTO_HISTORICO_TOKENS, REDACAO_LLM, REGISTRO_LACUNAS,
+                        INTENCAO_LLM, JANELA_HISTORICO, TACO_ESTRUTURADA, MEMORIA_PADRAO, ORCAMENTO_HISTORICO_TOKENS, REDACAO_LLM, REGISTRO_LACUNAS,
                         SUBPERGUNTA_NA_BUSCA_ESTUDOS, SUBPERGUNTA_NA_BUSCA_NUTRICAO,
                         SUBPERGUNTA_NA_BUSCA_SAUDE_FISICA, TOP_K_FINAL)
 from src.agent.estado_ollama import estado_por_mensagem
@@ -45,7 +45,7 @@ from src.agents.fisica.guardrail import AVISO_LEI_9696
 from src.guardrails.injection import MENSAGEM_INJECAO, has_prompt_injection
 from src.guardrails.pii import mascarar_dados_pessoais
 from src.guardrails.portoes import avaliar_portoes_de_saude
-from src.models.schemas import ConsultantResponse
+from src.models.schemas import ConsultantResponse, TacoFoodNutrientRecord
 from src.observabilidade import (
     atributos_do_trace,
     definir_texto_permitido,
@@ -128,7 +128,8 @@ def mensagem_outra_area(area: str, *extras: str) -> str:
 class AgenteDeArea(Protocol):
     def responder(self, pergunta: str, top_k: int, consultas_extras: List[str],
                   historico: List[Mensagem], fatos: Sequence[FatoDoUsuario] = (),
-                  contexto_app: Optional[Mapping[str, Any]] = None) -> ConsultantResponse: ...
+                  contexto_app: Optional[Mapping[str, Any]] = None,
+                  consulta_taco: Optional[Any] = None) -> ConsultantResponse: ...
 
 
 class RespostaDoChat(BaseModel):
@@ -302,7 +303,63 @@ def dados_da_taco_legiveis(campo: str) -> str:
     return f"{TITULO_DADOS_TACO}:\n" + "\n".join(linhas) if linhas else ""
 
 
+def _numero_na_quantidade(numero: float) -> str:
+    """Valor da conta para a quantidade citada: 11450.0 -> "11.450"; 52.6 -> "52,6"; 0.374 -> "0,37"."""
+    if abs(numero) >= 1000:
+        return f"{numero:,.0f}".replace(",", ".")
+    return _numero_br(str(numero)) or "0"
+
+
+def _gramas_em_texto(gramas: float) -> str:
+    """5000.0 -> "5 kg (5.000 g)"; 200.0 -> "200 g"; 1500.0 -> "1,5 kg (1.500 g)"."""
+    em_gramas = f"{_numero_na_quantidade(gramas)} g"
+    if gramas < 1000:
+        return em_gramas
+    quilos = f"{gramas / 1000:.3f}".rstrip("0").rstrip(".").replace(".", ",")
+    return f"{quilos} kg ({em_gramas})"
+
+
+def _valores_do_registro(registro: TacoFoodNutrientRecord, fator: float = 1.0) -> List[str]:
+    """Os valores de um registro, na ordem do bloco da síntese: energia, proteína, fibra e os nutrientes."""
+    formatar = _numero_na_quantidade if fator != 1.0 else (lambda n: _numero_br(str(n)))
+    valores = []
+    for nome, numero, unidade in (("Energia", registro.energy_kcal, "kcal"), ("Proteína", registro.protein_g, "g"),
+                                  ("Fibra", registro.fiber_g, "g")):
+        if numero is not None:
+            texto = formatar(numero * fator)
+            valores.append(f"{texto} {unidade}" if nome == "Energia" else f"{nome.lower()} {texto} {unidade}")
+    for rotulo, numero in registro.nutrients_per_100g.items():
+        partes = _VALOR_TACO.match(f"{rotulo}: {numero}")
+        nome, unidade = (partes.group("nome").strip(), partes.group("unidade") or "") if partes else (rotulo, "")
+        valores.append(f"{nome[:1].lower()}{nome[1:]} {formatar(numero * fator)} {unidade}".strip())
+    return valores
+
+
+def dados_da_taco_dos_registros(registros: Sequence[TacoFoodNutrientRecord],
+                                quantidade_g: Optional[float] = None) -> str:
+    """Parágrafo legível montado por código a partir dos registros da TACO (issue #204).
+
+    Por 100 g, como o bloco da síntese (issue #199), e, quando a pessoa citou uma quantidade, também
+    nessa quantidade, com a conta feita aqui e não pelo LLM. Não diz se a pessoa pode comer aquilo: é a
+    composição do alimento; a nota legal do pedido individual continua no fim.
+    """
+    linhas = [f"- {r.description}: {'; '.join(v)}" for r in registros if (v := _valores_do_registro(r))]
+    if not linhas:
+        return ""
+    texto = f"{TITULO_DADOS_TACO}:\n" + "\n".join(linhas)
+    if quantidade_g and quantidade_g != 100.0:
+        fator = quantidade_g / 100.0
+        na_quantidade = [f"- {r.description}: {'; '.join(v)}" for r in registros
+                         if (v := _valores_do_registro(r, fator))]
+        texto += f"\n\nEm {_gramas_em_texto(quantidade_g)}, pela mesma tabela:\n" + "\n".join(na_quantidade)
+    return texto
+
+
 def dados_da_taco_da_resposta(resposta: ConsultantResponse) -> str:
+    # Desde a #204, o parágrafo sai dos registros, e não do texto da síntese: no pedido individual, o
+    # `sem_quantidades` do guardrail apagava o bloco junto com as outras frases com número.
+    if resposta.taco_records:
+        return dados_da_taco_dos_registros(resposta.taco_records, resposta.taco_quantidade_g)
     for campo in (resposta.evidence_summary, resposta.physiological_mechanism, resposta.protocol_findings):
         legivel = dados_da_taco_legiveis(campo or "")
         if legivel:
@@ -520,6 +577,7 @@ class ServicoDeChat:
         subpergunta_na_busca: Optional[Dict[str, bool]] = None,
         intencao: bool = INTENCAO_LLM,
         exigir_llm: bool = False,
+        taco_estruturada: bool = TACO_ESTRUTURADA,
     ) -> None:
         self.agentes = dict(agentes)
         # Produto: sem LLM o chat não responde com a síntese extrativa, que quase nunca responde à pergunta
@@ -527,6 +585,8 @@ class ServicoDeChat:
         self.exigir_llm = exigir_llm
         # Intenção na reescrita (issue #129): o LLM decide a rota; as regras ficam de reserva.
         self.intencao = intencao
+        # Consulta estruturada da TACO na reescrita (issue #204); as regras ficam de reserva.
+        self.taco_estruturada = taco_estruturada
         self.historico = historico
         self.llm = llm
         # A reescrita só usa o LLM se a medição permitir (CULTIVA_REESCRITA_LLM); o Sincronizador usa sempre.
@@ -771,7 +831,8 @@ class ServicoDeChat:
             mascarado = [Mensagem(m.papel, mascarar_dados_pessoais(m.texto), m.area, list(m.areas))
                          for m in historico]
             reescrita = reescrever(mascarar_dados_pessoais(mensagem), mascarado, self.llm,
-                                   fatos_candidatos=candidatos_em_texto(candidatos), com_intencao=self.intencao)
+                                   fatos_candidatos=candidatos_em_texto(candidatos), com_intencao=self.intencao,
+                                   com_taco=self.taco_estruturada)
         else:
             reescrita = reescrever(mensagem, historico, None)
         # As regras olham a mensagem e a pergunta completa: a reescrita resolve a continuação, mas às
@@ -943,14 +1004,17 @@ class ServicoDeChat:
             historico_da_area = [m for m in historico if m.e_da_area(sub.area)]
             contexto_area, campos_entregues = projetar_para_area(contexto, sub.area)
             agente = self.agentes[sub.area]
-            aceita_contexto = "contexto_app" in inspect.signature(agente.responder).parameters
+            parametros = inspect.signature(agente.responder).parameters
+            aceita_contexto = "contexto_app" in parametros
+            opcionais: Dict[str, Any] = {}
+            if contexto_area and aceita_contexto:
+                opcionais["contexto_app"] = contexto_area
+            # Consulta estruturada da TACO (issue #204): só ao agente que a recebe.
+            if sub.taco is not None and "consulta_taco" in parametros:
+                opcionais["consulta_taco"] = sub.taco
             inicio_area = time.perf_counter()
             with ocultar_contexto_app(contexto_area if aceita_contexto else {}):
-                if contexto_area and aceita_contexto:
-                    resposta = agente.responder(pergunta, top_k, extras, historico_da_area, fatos=fatos,
-                                                contexto_app=contexto_area)
-                else:
-                    resposta = agente.responder(pergunta, top_k, extras, historico_da_area, fatos=fatos)
+                resposta = agente.responder(pergunta, top_k, extras, historico_da_area, fatos=fatos, **opcionais)
             if not (contexto_area and aceita_contexto) or getattr(resposta, "abstencao", False) or getattr(
                 resposta, "guardrail_triggered", False
             ):

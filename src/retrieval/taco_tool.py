@@ -1,10 +1,12 @@
 import json
 from pathlib import Path
+import re
 from typing import Any, Dict, List, Optional, Tuple
 
 from src.config import TACO_RAW_PATH
 from src.models.schemas import TacoFoodNutrientRecord
 from src.retrieval.hybrid_retriever import normalize_text
+from src.retrieval.taco_consulta import ConsultaTaco, quantidade_pelas_regras
 
 # Mapeamento de termos em português para os campos exatos da Tabela TACO (por 100g de parte comestível)
 NUTRIENT_ALIASES: Dict[str, Tuple[str, str]] = {
@@ -110,6 +112,33 @@ SUPPLEMENTARY_TBCA_FOODS: List[Dict[str, Any]] = [
 # Início do bloco com os dados da TACO entregue à síntese; o chat o usa para citar a fonte (issue #133).
 CABECALHO_DADOS_TACO = "DADOS DETERMINÍSTICOS DA TABELA TACO"
 
+# Busca aproximada pelo nome do alimento (issue #204): palavras que não identificam o alimento.
+_PALAVRAS_VAZIAS = {"de", "da", "do", "das", "dos", "e", "a", "o", "as", "os", "um", "uma", "com", "em", "no", "na"}
+# Formas de preparo preferidas quando a pessoa não diz qual: a comida como se come.
+_PREPAROS_PRONTOS = ("cozid", "grelhad", "assad")
+REGISTROS_POR_ALIMENTO = 3
+MAX_REGISTROS = 6
+
+
+def _singular(palavra: str) -> str:
+    """Plural simples do português: "batatas" -> "batata", "feijoes" -> "feijao", "paes" -> "pao"."""
+    if len(palavra) <= 3:
+        return palavra
+    for fim, troca in (("oes", "ao"), ("aes", "ao"), ("ns", "m"), ("is", "l")):
+        if palavra.endswith(fim):
+            return palavra[: -len(fim)] + troca
+    return palavra[:-1] if palavra.endswith("s") else palavra
+
+
+def _radical(palavra: str) -> str:
+    """Singular e sem a vogal do gênero: "moída" e "moído" -> "moid", "batatas" -> "batat"."""
+    palavra = _singular(palavra)
+    return palavra[:-1] if len(palavra) > 3 and palavra[-1] in "aoe" else palavra
+
+
+def _palavras(texto: str) -> List[str]:
+    return [_radical(p) for p in re.findall(r"[a-z0-9]+(?:-[a-z0-9]+)*", normalize_text(texto))]
+
 
 def _parse_float(val: Any) -> Optional[float]:
     if val is None:
@@ -145,6 +174,11 @@ class TacoDeterministicTool:
             enriched["_desc_norm"] = desc_norm
             if "selenium_mcg" not in enriched and desc_norm in TBCA_SELENIUM_REFERENCE_MCG:
                 enriched["selenium_mcg"] = TBCA_SELENIUM_REFERENCE_MCG[desc_norm]
+            segmentos = [seg.strip() for seg in desc_norm.split(",")]
+            primeiro = _palavras(segmentos[0]) if segmentos else []
+            enriched["_primeiro"] = set(primeiro)
+            enriched["_cabeca"] = primeiro[0] if primeiro else ""
+            enriched["_palavras"] = set(_palavras(desc_norm))
             self.foods.append(enriched)
 
     def _to_record(
@@ -240,6 +274,93 @@ class TacoDeterministicTool:
             for _, f in candidates[:limit]
         ]
 
+    def buscar_alimento(self, nome: str, limite: int = REGISTROS_POR_ALIMENTO) -> List[Dict[str, Any]]:
+        """Registros da TACO para o nome de um alimento, como a pessoa o disse (issue #204).
+
+        Primeiro os apelidos (`FOOD_NAME_ALIASES`); depois a busca aproximada na descrição: uma palavra
+        do nome precisa estar no primeiro segmento da descrição ("Batata, inglesa, cozida", "Frango,
+        peito, ..."), o que deixa de fora os pratos que só citam o alimento ("Nhoque, batata"), e a
+        primeira palavra da descrição vale mais ("Leite, de vaca" antes de "Creme de leite"). As
+        outras palavras do nome ("inglesa", "peito", "grelhado") desempatam, e depois o preparo pronto
+        para comer e a descrição mais curta. Nome sem nenhuma descrição assim não existe na TACO: lista
+        vazia.
+        """
+        norm = normalize_text(nome).strip()
+        if not norm:
+            return []
+        for alias, alvos in sorted(FOOD_NAME_ALIASES.items(), key=lambda x: len(x[0]), reverse=True):
+            if norm == alias or norm.startswith(alias + " "):
+                achados = [f for alvo in alvos for f in self.foods if alvo in f["_desc_norm"]]
+                if achados:
+                    return list({f["id"]: f for f in achados}.values())[:limite]
+        palavras = [p for p in _palavras(norm) if p not in _PALAVRAS_VAZIAS]
+        if not palavras:
+            return []
+        pontuados: List[Tuple[float, int, int, Dict[str, Any]]] = []
+        for f in self.foods:
+            nucleo = [p for p in palavras if p in f["_primeiro"]]
+            if not nucleo:
+                continue
+            pontos = 3.0 * len(nucleo) + sum(1.0 for p in palavras if p not in nucleo and p in f["_palavras"])
+            if f["_cabeca"] in nucleo:  # "Leite, de vaca" antes de "Creme de leite"
+                pontos += 1.0
+            if any(prep in f["_desc_norm"] for prep in _PREPAROS_PRONTOS):
+                pontos += 0.5
+            pontuados.append((-pontos, len(f["_desc_norm"]), int(f.get("id", 0)), f))
+        pontuados.sort(key=lambda item: item[:3])
+        return [f for *_, f in pontuados[:limite]]
+
+    def consultar_estruturada(
+        self, consulta: ConsultaTaco, pergunta: str = ""
+    ) -> Tuple[List[TacoFoodNutrientRecord], str]:
+        """Consulta pela Subpergunta da reescrita (issue #204): os alimentos que ela citou, com os
+        nutrientes que a pergunta nomeia. Alimento que não existe na TACO é ignorado; sem nenhum, volta
+        vazio e o agente usa as regras (`auto_query_from_question`)."""
+        if not consulta.consulta:
+            return [], ""
+        nutrientes = self._nutrientes_da_pergunta(pergunta)
+        por_alimento = [self.buscar_alimento(nome) for nome in consulta.alimentos]
+        vistos, escolhidos = set(), []
+        # Um de cada alimento primeiro, para a substituição trazer os dois lados mesmo com o limite.
+        for rodada in range(REGISTROS_POR_ALIMENTO):
+            for achados in por_alimento:
+                if rodada < len(achados) and achados[rodada]["id"] not in vistos:
+                    vistos.add(achados[rodada]["id"])
+                    escolhidos.append(achados[rodada])
+        registros = [self._to_record(f, nutrientes) for f in escolhidos[:MAX_REGISTROS]]
+        return registros, bloco_dos_registros(registros)
+
+    def consultar(
+        self, consulta: Optional[ConsultaTaco], pergunta: str
+    ) -> Tuple[List[TacoFoodNutrientRecord], str, Optional[str], Optional[float]]:
+        """Consulta do Agente de Nutrição (issue #204): registros, bloco da síntese, origem e quantidade.
+
+        Com tipo e alimentos da reescrita, usa esses argumentos (origem "estruturada"); sem eles, ou sem
+        nenhum alimento achado, as regras de sempre (origem "regras"). A quantidade da reescrita já foi
+        conferida contra o que a pessoa escreveu; sem ela, vale a da própria pergunta, quando há uma só.
+        """
+        registros: List[TacoFoodNutrientRecord] = []
+        contexto, origem = "", None
+        if consulta is not None and consulta.consulta:
+            registros, contexto = self.consultar_estruturada(consulta, pergunta)
+            origem = "estruturada" if registros else None
+        if not registros:
+            registros, contexto = self.auto_query_from_question(pergunta)
+            origem = "regras" if registros else None
+        quantidade = None
+        if registros:
+            quantidade = getattr(consulta, "quantidade_g", None) or quantidade_pelas_regras(pergunta)
+        return registros, contexto, origem, quantidade
+
+    @staticmethod
+    def _nutrientes_da_pergunta(pergunta: str) -> List[Tuple[str, str]]:
+        norm_q = normalize_text(pergunta or "")
+        detectados: List[Tuple[str, str]] = []
+        for alias, (field_key, label) in NUTRIENT_ALIASES.items():
+            if alias in norm_q and (field_key, label) not in detectados:
+                detectados.append((field_key, label))
+        return detectados
+
     def auto_query_from_question(
         self, user_query: str
     ) -> Tuple[List[TacoFoodNutrientRecord], str]:
@@ -290,17 +411,23 @@ class TacoDeterministicTool:
             return [], ""
 
         matched_records = matched_records[:6]
-        lines = [
-            f"{CABECALHO_DADOS_TACO} (4ª Ed. Unicamp / TBCA-USP — Valores exatos por 100g de alimento):"
-        ]
-        for rec in matched_records:
-            nutr_parts = [f"{k}: {v}" for k, v in rec.nutrients_per_100g.items()]
-            macros = (
-                f"Energia: {rec.energy_kcal} kcal | Proteína: {rec.protein_g} g | Fibra: {rec.fiber_g} g"
-            )
-            nutr_str = " | ".join(nutr_parts) if nutr_parts else "Composição geral disponível"
-            lines.append(
-                f"- {rec.description} [{rec.category}]: {macros} | {nutr_str}"
-            )
+        return matched_records, bloco_dos_registros(matched_records)
 
-        return matched_records, "\n".join(lines)
+
+def bloco_dos_registros(registros: List[TacoFoodNutrientRecord]) -> str:
+    """Bloco com os valores por 100 g entregue à síntese; o chat o lê para a fonte (issue #133)."""
+    if not registros:
+        return ""
+    lines = [
+        f"{CABECALHO_DADOS_TACO} (4ª Ed. Unicamp / TBCA-USP — Valores exatos por 100g de alimento):"
+    ]
+    for rec in registros:
+        nutr_parts = [f"{k}: {v}" for k, v in rec.nutrients_per_100g.items()]
+        macros = (
+            f"Energia: {rec.energy_kcal} kcal | Proteína: {rec.protein_g} g | Fibra: {rec.fiber_g} g"
+        )
+        nutr_str = " | ".join(nutr_parts) if nutr_parts else "Composição geral disponível"
+        lines.append(
+            f"- {rec.description} [{rec.category}]: {macros} | {nutr_str}"
+        )
+    return "\n".join(lines)

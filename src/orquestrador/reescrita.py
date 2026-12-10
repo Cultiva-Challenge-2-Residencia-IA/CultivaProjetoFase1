@@ -17,6 +17,10 @@ devolve `conversa_social` com o tipo e uma resposta curta; o serviço a confere 
 Projetor de contexto (issue #112): quando há Fatos do Usuário candidatos, a mesma chamada escolhe,
 por Subpergunta, os ids dos fatos relacionados (`fatos`). Sem LLM, nenhum fato é escolhido (falha
 fechada), e id que não está entre os candidatos é ignorado.
+
+Consulta estruturada da TACO (issue #204): com `com_taco`, a Subpergunta de Nutrição traz também o
+tipo de pergunta, os alimentos citados e a quantidade em gramas (`taco`), validados por código em
+`src/retrieval/taco_consulta.py`. Sem o campo, o agente usa as regras de sempre.
 """
 
 from dataclasses import dataclass, field
@@ -25,6 +29,7 @@ from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple
 
 from src.orquestrador.conversa import TIPOS_SOCIAIS
 from src.orquestrador.roteamento import AREAS, rotear_por_regras
+from src.retrieval.taco_consulta import ConsultaTaco, validar_consulta_taco
 
 LLMJson = Callable[[str, str], Optional[Dict[str, Any]]]
 
@@ -100,6 +105,22 @@ ajudariam a relacionar a resposta à situação da pessoa (ex.: os treinos dela 
 Escolha só o necessário; fato sem relação com a subpergunta fica de fora. Sem fato relacionado, "fatos": []."""
 
 
+INSTRUCAO_TACO = """
+
+Na subpergunta de "nutricao", acrescente "taco", o que consultar na tabela de composição de alimentos:
+{"tipo": "quantidade" | "substituicao" | "composicao" | "outro",
+ "alimentos": ["cada alimento que a pessoa citou, como ela disse, no singular"],
+ "quantidade_g": a quantidade que a pessoa escreveu, convertida para gramas (5 kg = 5000), ou null}
+- "quantidade": pergunta sobre uma quantidade de alimento: se pode comer tanto, qual o limite, quanto há
+  de algo numa quantidade ("posso comer 5 kg de salmão?", "quantas calorias tem 200 g de frango?").
+- "substituicao": trocar um alimento por outro ("dá pra trocar arroz por batata?").
+- "composicao": o que um alimento tem (calorias, proteína, vitaminas, minerais) ou quais alimentos têm
+  um nutriente.
+- "outro": qualquer outra pergunta.
+"alimentos" só traz alimentos que a pessoa citou na mensagem nova ou na pergunta anterior; não invente e
+não troque por outro; [] quando não houver. "quantidade_g" é null quando ela não escreveu um peso."""
+
+
 # Nas áreas da mensagem do assistente, no Histórico: resposta fixa (risco, alerta, "não sei", lacuna,
 # fora das áreas, conversa social). Ela não vai à reescrita: a continuação depois de um "não sei" se
 # resolve pelas perguntas da pessoa, e não pelo texto fixo (issue #128).
@@ -131,6 +152,8 @@ class Subpergunta:
     trecho_hipotetico: Optional[str] = None
     # Ids dos Fatos do Usuário que o LLM escolheu para esta Subpergunta (Projetor de contexto).
     fatos_ids: List[int] = field(default_factory=list)
+    # Consulta estruturada da TACO (issue #204), só na Subpergunta de Nutrição; None sem o campo.
+    taco: Optional[ConsultaTaco] = None
 
 
 @dataclass
@@ -180,7 +203,8 @@ def _pelas_regras(mensagem: str, areas_permitidas: Sequence[str]) -> Reescrita:
     )
 
 
-def _validar(bruto: Any, mensagem: str, areas_permitidas: Sequence[str]) -> Optional[Reescrita]:
+def _validar(bruto: Any, mensagem: str, areas_permitidas: Sequence[str],
+             textos_da_pessoa: Sequence[str] = ()) -> Optional[Reescrita]:
     if isinstance(bruto, dict) and bruto.get("tipo") in TIPOS_SOCIAIS and "subperguntas" not in bruto:
         # O modelo às vezes devolve só o objeto da conversa social, sem o resto do JSON.
         bruto = {"pergunta_completa": mensagem, "subperguntas": [], "conversa_social": bruto}
@@ -201,7 +225,11 @@ def _validar(bruto: Any, mensagem: str, areas_permitidas: Sequence[str]) -> Opti
                 ids.append(int(valor))
             except (TypeError, ValueError):
                 continue
-        subperguntas.append(Subpergunta(area, texto, hipotetico, ids))
+        taco = None
+        if area == "nutricao":
+            # O modelo às vezes põe o campo fora da Subpergunta; vale o mesmo, só para Nutrição.
+            taco = validar_consulta_taco(item.get("taco", bruto.get("taco")), [mensagem, *textos_da_pessoa])
+        subperguntas.append(Subpergunta(area, texto, hipotetico, ids, taco))
     esclarecimento = bruto.get("esclarecimento")
     social = None
     item = bruto.get("conversa_social")
@@ -221,24 +249,32 @@ def reescrever(
     areas_permitidas: Sequence[str] = AREAS,
     fatos_candidatos: Sequence[Dict[str, Any]] = (),
     com_intencao: bool = False,
+    com_taco: bool = False,
 ) -> Reescrita:
     """Reescreve a mensagem; sem LLM ou com saída inválida, usa as regras (sem fatos escolhidos).
-    Com `com_intencao`, a mesma chamada também devolve a intenção (issue #129)."""
+    Com `com_intencao`, a mesma chamada também devolve a intenção (issue #129); com `com_taco`, a
+    consulta estruturada da TACO na Subpergunta de Nutrição (issue #204)."""
     if llm is not None:
         entrada: Dict[str, Any] = {"historico": _historico_em_texto(historico),
                                    "pergunta_anterior_da_pessoa": pergunta_anterior_da_pessoa(historico),
                                    "mensagem_nova": mensagem}
         sistema = SISTEMA_REESCRITA + (INSTRUCAO_INTENCAO if com_intencao else "")
+        if com_taco and "nutricao" in areas_permitidas:
+            sistema += INSTRUCAO_TACO
         if fatos_candidatos:
             entrada["fatos_candidatos"] = list(fatos_candidatos)
             sistema += INSTRUCAO_FATOS
         usuario = json.dumps(entrada, ensure_ascii=False)
         try:
-            reescrita = _validar(llm(sistema, usuario), mensagem, areas_permitidas)
+            anterior = entrada["pergunta_anterior_da_pessoa"]
+            reescrita = _validar(llm(sistema, usuario), mensagem, areas_permitidas, [anterior] if anterior else [])
         except Exception:  # LLM fora, tempo esgotado: vale o caminho determinístico
             reescrita = None
         if reescrita is not None:
             if not com_intencao:
                 reescrita.intencao = None  # sem o pedido, a intenção não decide nada
+            if not com_taco:
+                for sub in reescrita.subperguntas:
+                    sub.taco = None  # sem o pedido, o campo não decide nada
             return reescrita
     return _pelas_regras(mensagem, areas_permitidas)
