@@ -324,6 +324,9 @@ SUBPERGUNTA_NA_BUSCA_ESTUDOS = _ligado("CULTIVA_SUBPERGUNTA_NA_BUSCA_ESTUDOS", "
 # pela regra (eval/relevancia/resultados.md, seção 8): na gíria, acerto@4 +0,12 e MRR +0,093, mas o MRR
 # dos controles do dev caiu de 0,662 para 0,645 (um caso) e a rota só com regras ficou em 0,875.
 GLOSSARIO_ACADEMIA = _ligado("CULTIVA_GLOSSARIO_ACADEMIA", "false")
+# Com o glossário ligado, o filtro de relevância de Saúde Física também julga a consulta expandida
+# (eval/relevancia/criterios.md, seção 8). Desligado até a medição do novo ciclo.
+GLOSSARIO_NO_FILTRO = _ligado("CULTIVA_GLOSSARIO_NO_FILTRO", "false")
 
 # Observabilidade (proposta técnica, ainda não documentada na Documentacao-Cultiva; ADR 0003).
 # Desligada por padrão: só envia traces ao Langfuse com CULTIVA_LANGFUSE=true e as chaves

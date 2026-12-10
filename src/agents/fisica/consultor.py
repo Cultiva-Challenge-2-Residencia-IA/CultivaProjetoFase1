@@ -19,7 +19,8 @@ from src.agent.consultant_baseline import NutritionConsultantBaseline
 from src.agent.llm_client import LocalLLMClient
 from src.agents.fisica.guardrail import GuardrailSaudeFisica
 from src.agents.fisica.prompt import ROTULO_PERGUNTA_SAUDE_FISICA, SYSTEM_PROMPT_SAUDE_FISICA
-from src.config import CORPUS_RAG_DIR_SAUDE_FISICA, GLOSSARIO_ACADEMIA, INCLUDE_PENDING_SOURCES
+from src.config import (CORPUS_RAG_DIR_SAUDE_FISICA, GLOSSARIO_ACADEMIA, GLOSSARIO_NO_FILTRO,
+                        INCLUDE_PENDING_SOURCES)
 from src.models.schemas import DocumentChunk
 from src.orquestrador.roteamento import TERMOS_DE_ROTA_SAUDE_FISICA
 from src.rag.corpus_loader import carregar_chunks_do_corpus
@@ -53,6 +54,7 @@ class ConsultorSaudeFisica(NutritionConsultantBaseline):
         filtro_relevancia: Optional[bool] = None,
         avaliador_evidencia: Optional[bool] = None,
         glossario_academia: Optional[bool] = None,
+        glossario_no_filtro: Optional[bool] = None,
     ) -> None:
         if chunks is None:
             chunks = carregar_chunks_do_corpus(incluir_pendentes=incluir_pendentes,
@@ -72,6 +74,8 @@ class ConsultorSaudeFisica(NutritionConsultantBaseline):
         # consulta da busca (CULTIVA_GLOSSARIO_ACADEMIA).
         if GLOSSARIO_ACADEMIA if glossario_academia is None else glossario_academia:
             self.retriever.expansao_consulta = expandir_consulta_academia
+            # O filtro julga a consulta expandida só com CULTIVA_GLOSSARIO_NO_FILTRO (seção 8 dos critérios).
+            self.filtro_consulta_expandida = GLOSSARIO_NO_FILTRO if glossario_no_filtro is None else glossario_no_filtro
         self.guardrail = GuardrailSaudeFisica()
         self.llm_client = LocalLLMClient(
             enable_ollama=enable_ollama,
