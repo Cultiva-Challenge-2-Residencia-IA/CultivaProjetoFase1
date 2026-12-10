@@ -80,3 +80,10 @@ def test_na_reescrita_v2_a_reescrita_leva_o_criterio_novo_e_nao_ha_chamada(tmp_p
     assert any(s.endswith(INSTRUCAO_FATOS_V2) for s, _ in llm.pedidos)
     assert not any(s == SISTEMA_ESCOLHA_FATOS for s, _ in llm.pedidos)
     assert entregues == ["quer emagrecer"]
+
+
+def test_id_como_objeto_tambem_vale():
+    """Issue #225: o modelo às vezes devolve {"id": 4} em vez de 4."""
+    def llm(sistema, usuario):
+        return {"fatos": [{"id": 4}, {"categoria": "x"}]}
+    assert escolher_fatos("Granola é um bom lanche?", AREA_NUTRICAO, CANDIDATOS, llm) == [4]

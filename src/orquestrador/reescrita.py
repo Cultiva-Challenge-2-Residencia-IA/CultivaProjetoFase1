@@ -142,6 +142,8 @@ def escolher_fatos(pergunta: str, area: str, fatos_candidatos: Sequence[Dict[str
     validos = {c.get("id") for c in fatos_candidatos}
     ids: List[int] = []
     for valor in bruto.get("fatos") if isinstance(bruto, dict) and isinstance(bruto.get("fatos"), list) else []:
+        if isinstance(valor, dict):  # o modelo às vezes devolve {"id": 1} em vez de 1
+            valor = valor.get("id")
         try:
             numero = int(valor)
         except (TypeError, ValueError):
@@ -248,6 +250,8 @@ def _validar(bruto: Any, mensagem: str, areas_permitidas: Sequence[str]) -> Opti
         hipotetico = str(item.get("trecho_hipotetico") or "").strip() or None
         ids = []
         for valor in item.get("fatos") if isinstance(item.get("fatos"), list) else []:
+            if isinstance(valor, dict):  # o modelo às vezes devolve {"id": 1} em vez de 1 (issue #225)
+                valor = valor.get("id")
             try:
                 ids.append(int(valor))
             except (TypeError, ValueError):

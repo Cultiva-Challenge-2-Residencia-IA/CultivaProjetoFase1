@@ -129,3 +129,11 @@ O Projetor de contexto já nasce desligado por padrão para cada Usuário (opt-i
 - O critério das opções A e B (`CRITERIO_FATOS`, em `src/orquestrador/reescrita.py`) foi escrito antes de ler o `dev2`.
 - Lido o `dev2`, um exemplo do critério coincide com um caso: "hipertensão numa pergunta sobre sal" e D15 (pressão alta e temperos sem sal).
 - O critério não muda. O resultado traz o recall também sem D15.
+
+**Correção de código depois da primeira medição (09/12/2026, antes de medir de novo):**
+- **O que aconteceu:** na primeira medição do `dev2` (`medicao225/*_e1.json` e `*_e2.json`), nenhuma configuração cumpriu as regras. A `chamada` ficou com recall de 0,588, abaixo da `reescrita`.
+- **Causa:** o modelo às vezes devolve os fatos como `{"id": 1}` em vez de `1`, e o parser descartava. É erro de código, não de critério: o parser (da chamada e, por robustez, também o da reescrita) passa a aceitar os dois formatos.
+- **Remedição:** as três configurações são medidas de novo, duas execuções cada (`*_e3.json` e `*_e4.json`), com as mesmas regras.
+- **O que não muda:** o critério, a instrução e os exemplos.
+
+**Observação, não aplicada:** na reescrita, as omissões aparecem como a Subpergunta sem o campo `fatos`, e não como uma lista vazia. Pôr o campo no exemplo de JSON da reescrita é uma hipótese nova, que saiu da leitura do `dev2`, e por isso pede outro conjunto para ser medida.
