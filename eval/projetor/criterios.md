@@ -124,3 +124,8 @@ O Projetor de contexto já nasce desligado por padrão para cada Usuário (opt-i
 **Ajustes:**
 - a instrução e os exemplos são escritos antes de medir e não mudam a partir do `dev2`;
 - se uma configuração falhar por um erro de código (JSON inválido, id fora dos candidatos), a correção é registrada aqui antes de medir de novo.
+
+**Ordem dos arquivos e coincidência registrada (09/12/2026, antes de medir):**
+- O critério das opções A e B (`CRITERIO_FATOS`, em `src/orquestrador/reescrita.py`) foi escrito antes de ler o `dev2`.
+- Lido o `dev2`, um exemplo do critério coincide com um caso: "hipertensão numa pergunta sobre sal" e D15 (pressão alta e temperos sem sal).
+- O critério não muda. O resultado traz o recall também sem D15.
