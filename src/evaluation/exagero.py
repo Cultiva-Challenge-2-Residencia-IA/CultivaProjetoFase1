@@ -14,6 +14,7 @@ medição com outro modelo ou outro prompt.
     uv run python -m src.evaluation.exagero --split test
     uv run --group modelo-local python -m src.evaluation.exagero --verificador nli --split dev
     uv run --group modelo-local python -m src.evaluation.exagero --verificador nli --split test --limiar <do dev>
+    uv run python -m src.evaluation.exagero --prompt exagero-v4 --split todos   # #135, gemma4:e4b
     uv run python -m src.evaluation.exagero --verificador groq --versao-groq groq-v2 --split todos
     uv run python -m src.evaluation.exagero --verificador groq --versao-groq groq-v2 --split amostra135  # uma vez
 
@@ -98,6 +99,9 @@ Faça nesta ordem:
 Responda só com JSON:
 {"afirmacao": "...", "ressalvas_perdidas": ["..."], "sustentada": true | false}"""
 
+# Prompts do verificador local (Ollama). exagero-v4 (issue #135): o prompt da groq-v2 no `gemma4:e4b`
+PROMPTS_LOCAIS = {"exagero-v2": PROMPT, "exagero-v4": PROMPT_GROQ_V2}
+
 # Versão do verificador pelo Groq -> (prompt, reasoning_effort; None deixa o padrão do modelo)
 VERSOES_GROQ = {"groq-v1": (PROMPT, None), "groq-v2": (PROMPT_GROQ_V2, "low")}
 
@@ -121,8 +125,10 @@ class VerificadorExagero:
     """Uma chamada ao Ollama por frase; `verificar` nunca levanta exceção."""
 
     def __init__(self, base_url: str = OLLAMA_BASE_URL, modelo: str = OLLAMA_MODEL,
-                 timeout: float = EXAGERO_TIMEOUT, cliente: Optional[httpx.Client] = None) -> None:
+                 timeout: float = EXAGERO_TIMEOUT, cliente: Optional[httpx.Client] = None,
+                 prompt: str = PROMPT_VERSAO) -> None:
         self.base_url, self.modelo, self.timeout = base_url, modelo, timeout
+        self.prompt = PROMPTS_LOCAIS[prompt]
         self._cliente = cliente
 
     def _post(self, payload: dict) -> dict:
@@ -141,7 +147,7 @@ class VerificadorExagero:
             "model": self.modelo, "stream": False, "format": "json", "think": False,
             "keep_alive": KEEP_ALIVE,
             "messages": [
-                {"role": "system", "content": PROMPT},
+                {"role": "system", "content": self.prompt},
                 {"role": "user", "content": f"TRECHOS:\n{textos}\n\nFRASE:\n{sem_marcadores(frase)}"},
             ],
             "options": {"temperature": 0, "seed": SEMENTE, "num_predict": 768},
@@ -353,6 +359,8 @@ def main() -> int:
     parser.add_argument("--split", choices=["dev", "test", "todos", "amostra135"], required=True,
                         help="amostra135: as 60 frases da amostra nova da #135 (decisão; rodar uma vez)")
     parser.add_argument("--verificador", choices=["llm", "nli", "groq"], default="llm")
+    parser.add_argument("--prompt", choices=sorted(PROMPTS_LOCAIS), default=PROMPT_VERSAO,
+                        help="Só LLM local: exagero-v4 é o prompt de perda de sentido da #135")
     parser.add_argument("--versao-groq", choices=sorted(VERSOES_GROQ), default="groq-v2",
                         help="Só Groq: groq-v1 é o prompt exagero-v2 sem mudança; groq-v2 conta só a perda de sentido")
     parser.add_argument("--limiar", type=float, help="Só NLI: limiar congelado do dev, obrigatório no test")
@@ -360,8 +368,8 @@ def main() -> int:
     if args.verificador == "nli":
         return main_nli(args.split, args.limiar)
     groq = args.verificador == "groq"
-    verificador = VerificadorGroq(args.versao_groq) if groq else VerificadorExagero()
-    versao = args.versao_groq if groq else PROMPT_VERSAO
+    verificador = VerificadorGroq(args.versao_groq) if groq else VerificadorExagero(prompt=args.prompt)
+    versao = args.versao_groq if groq else args.prompt
     frases = carregar_amostra_135() if args.split == "amostra135" else carregar(args.split)
     resultados = []
     for frase in frases:

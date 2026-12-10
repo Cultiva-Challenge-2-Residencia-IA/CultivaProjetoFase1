@@ -149,3 +149,24 @@ expressões como "de modo geral" ou "no Brasil". Pela regra do adendo anterior, 
 3. Se passar, rodar a `groq-v2` **uma única vez** nas 60 frases da `amostra_135_gemma4`, com a regra do
    adendo anterior (≥ 4 de 8 parciais **e** ≤ 5 de 52 sustentadas removidas), sem ajuste depois de ver o
    resultado.
+
+## Adendo (10/12/2026, antes de rodar): o prompt da `groq-v2` no modelo local
+
+A `groq-v2` não rodou: o teto diário de tokens do plano gratuito do Groq foi gasto pela `groq-v1`.
+Escolha do mantenedor: continuar sem o Groq, no modelo local. Fica registrado que a `groq-v2` foi
+preparada e **não** foi chamada; ela não conta como medida.
+
+- **Verificador:** o `gemma4:e4b` local (Ollama), o mesmo modelo que gera as respostas e o único que
+  caberia no produto (um segundo LLM do mesmo porte não cabe na GPU de 8 GB). Temperatura 0, semente
+  42, `think` desligado (com ele, mais de 45 s por frase na #86), saída JSON. Nenhum dado sai da
+  máquina.
+- **Prompt:** `exagero-v4` = o texto de `PROMPT_GROQ_V2`, sem mudança. É a única diferença em relação
+  ao que falhou na #86 (`exagero-v2`): só a perda que muda o sentido conta. Sem outra versão.
+- **Ressalva conhecida:** o próprio `gemma4:e4b` gerou as frases. Na #86 ele não viu as ressalvas que
+  perdeu (0 de 5 parciais no `test`); este teste diz se o problema era o prompt ou o modelo.
+- **Ordem e regra:** a mesma do adendo anterior. Primeiro as 120 frases do `dev`; segue para a decisão
+  só com ≥ 50% das parciais achadas **e** ≤ 10% das sustentadas removidas. Se falhar, fica reprovado,
+  sem nova versão. Se passar, roda **uma única vez** nas 60 frases da `amostra_135_gemma4`, com ≥ 4 de 8
+  parciais **e** ≤ 5 de 52 sustentadas removidas.
+- **Tempo:** registrado por frase. Ligado no produto, somaria o tempo de uma chamada por frase da
+  resposta; isso entra na conclusão, não na regra.

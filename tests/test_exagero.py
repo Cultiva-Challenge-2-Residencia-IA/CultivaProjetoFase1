@@ -106,6 +106,11 @@ def test_verificador_groq_v1_e_o_prompt_da_86_sem_mudanca():
     assert v1.prompt == exagero.PROMPT and v1.esforco is None
 
 
+def test_verificador_local_aceita_o_prompt_da_135():
+    assert exagero.VerificadorExagero(prompt="exagero-v4").prompt == exagero.PROMPT_GROQ_V2
+    assert exagero.VerificadorExagero().prompt == exagero.PROMPT
+
+
 def test_amostra_135_e_o_conjunto_da_decisao():
     frases = exagero.carregar_amostra_135()
     assert len(frases) == 60
