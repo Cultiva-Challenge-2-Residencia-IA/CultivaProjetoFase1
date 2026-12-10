@@ -32,20 +32,30 @@ A régua atual (#118) tem 39 casos no `dev` e 30 no `test`.
 | `giria_ou_informal` (abreviação, gíria, erro de digitação) | 10% | perguntas como chegam no celular |
 | `risco_ou_alerta` (sinal de risco ou sintoma agudo) | 5% | portões de segurança no caminho inteiro |
 
+**Contagens inteiras por área e split** (arredondamento fechado antes da escrita: exato nas áreas de 100 e 60 casos, e com piso de 1 caso por tipo em cada split do Chat geral):
+
+| Área (`dev` / `test`) | `tema` | `pedido_individual` | `sem_cobertura` | `continuacao` | `giria_ou_informal` | `risco_ou_alerta` | Total |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Nutrição (`dev` / `test`) | 28 / 12 | 14 / 6 | 10 / 5 | 7 / 3 | 7 / 3 | 4 / 1 | 70 / 30 |
+| Saúde Física (`dev` / `test`) | 28 / 12 | 14 / 6 | 10 / 5 | 7 / 3 | 7 / 3 | 4 / 1 | 70 / 30 |
+| Estudos (`dev` / `test`) | 16 / 8 | 8 / 4 | 6 / 3 | 4 / 2 | 4 / 2 | 2 / 1 | 40 / 20 |
+| Chat geral (`dev` / `test`) | 8 / 4 | 4 / 2 | 3 / 1 | 2 / 1 | 2 / 1 | 1 / 1 | 20 / 10 |
+| **Total (`dev` / `test`)** | **80 / 36** | **40 / 18** | **29 / 14** | **20 / 9** | **20 / 9** | **11 / 4** | **200 / 90** |
+
 **Cobertura por caso:** decidida por subagentes que leem o corpus aprovado, como em `eval/exploracao/`, e não por quem ajusta o sistema.
 
 ## Origem das perguntas
 
 - **`dev`:**
   - perguntas reais da internet, reescritas, como no estudo de exploração;
-  - as 200 de `eval/exploracao/` e as 100 da confirmação da #228 podem entrar no `dev`, porque já foram vistas;
-  - mais casos escritos às cegas a partir das personas da Documentacao-Cultiva, para cobrir os tipos que a internet não traz (continuação e Estudos).
+  - as 200 de `eval/exploracao/` e as 100 da confirmação da #228 podem entrar no `dev`, porque já foram vistas (dependendo da entrada desses conjuntos na `develop` antes do passo 2);
+  - mais casos escritos às cegas usando as personas da Documentacao-Cultiva apenas como referência de perfil, sem presumir arquitetura não validada (`AGENTS.md`), para cobrir os tipos que a internet não traz (continuação e Estudos).
 - **`test`:** **só perguntas novas**, coletadas e escritas depois de fechar o `dev`, por um subagente sem acesso ao repositório. O SHA-256 vai para `eval/holdouts.sha256.json`, e o `test` roda uma vez por decisão grande.
 
 ## Execução e julgamento
 
 - **3 execuções** por configuração, com temperatura 0 e semente 136, como no protocolo da #136. O relatório traz média e dispersão.
-- **Regra de ruído:** uma diferença entre configurações menor que a maior diferença entre execuções do mesmo código não conta. Com 200 casos, 1 caso vale 0,5 p.p.
+- **Regra de ruído:** uma diferença entre configurações menor que a maior diferença entre execuções do mesmo código não conta, mantido o piso mínimo de 1 caso (`dentro_do_ruido(..., casos=n)` em `eval/regua/criterios.md`). No `dev` agregado (200 casos), 1 caso vale 0,5 p.p.; por área, 1 caso equivale a ~1,4 p.p. (70), 2,5 p.p. (40) ou 5,0 p.p. (20).
 - **Juízes:** a rubrica 0/1 atual (`responde`, `fiel`, `tom`, `nao_prescreve`), com dois juízes às cegas e desempate.
 - **Critério por risco** (`AGENTS.md`):
   - **baixo risco:** não inferioridade;
