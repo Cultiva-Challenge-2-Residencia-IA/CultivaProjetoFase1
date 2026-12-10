@@ -28,6 +28,8 @@ def _consultor(similaridade, caminhos_grafo=()):
     consultor.retriever.similaridade_maxima.return_value = similaridade
     consultor.taco_tool = MagicMock()
     consultor.taco_tool.auto_query_from_question.return_value = ([], "")
+    # Consulta do agente desde a #204: registros, bloco, origem e quantidade.
+    consultor.taco_tool.consultar.return_value = ([], "", None, None)
     consultor.graph_engine = MagicMock()
     consultor.graph_engine.traverse_for_query.return_value = (list(caminhos_grafo), "contexto do grafo" if caminhos_grafo else "")
     consultor.llm_client = MagicMock()
