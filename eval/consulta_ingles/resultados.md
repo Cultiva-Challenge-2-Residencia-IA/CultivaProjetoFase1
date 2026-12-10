@@ -87,6 +87,16 @@ Em relação à `base`, 11 itens passam a funcionar e 2 deixam de funcionar.
 ## Limitações
 
 - **Cobertura por pergunta:** no `dev`, uma pergunta de duas áreas coberta só pelas fontes de Nutrição conta como erro de busca em Saúde Física (revisão do PR #223). O viés é o mesmo nas quatro condições, então a comparação entre elas vale, mas os números absolutos de erro de busca ficam inflados.
+  - **Recorte só com as 83 perguntas exclusivas de Saúde Física (informativo, depois da decisão):**
+
+    | Condição | `funciona` | Erro de busca | "Não sei" correto |
+    |---|---:|---:|---:|
+    | `base` | 38 | 30 | 5 |
+    | `hyde` | 46 (+8) | 22 | 5 |
+    | `ingles1` | 47 (+9) | 21 | 5 |
+    | `ingles3` | 44 (+6) | 24 | 5 |
+
+    Neste recorte, o `hyde`, que não custa chamada nova ao LLM, fica a 1 item da `ingles1`. A regra foi aplicada aos 108 itens, como registrado; numa próxima rodada (com o filtro recalibrado), vale medir o `hyde` de novo.
 - **Trechos cortados para os juízes:** os juízes viram os primeiros 900 caracteres de cada Trecho, como no estudo.
 - **Juízes:** LLM, sem avaliação humana.
 - **Sem resposta final:** mede se a informação chega à síntese, não a qualidade da resposta.
