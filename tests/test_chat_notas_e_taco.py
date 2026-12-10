@@ -92,7 +92,7 @@ def test_a_redacao_final_nao_recebe_o_bloco_da_taco(tmp_path, monkeypatch):
     import src.chat.servico as servico_mod
     recebido = []
 
-    def redigir(pergunta, texto, llm, fatos=()):
+    def redigir(pergunta, texto, llm, fatos=(), tom=None):
         recebido.append(texto)
         return "O salmão é fonte de ômega-3 [T1]."
 

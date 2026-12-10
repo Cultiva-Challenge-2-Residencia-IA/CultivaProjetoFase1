@@ -129,6 +129,7 @@ def validar_golden(
     schema_path: Path = SCHEMA_PATH,
     manifest_path: Path = CORPUS_MANIFEST_PATH,
     rag_dir: Path = CORPUS_RAG_DIR_SAUDE_FISICA,
+    prefixo_id: str = "fis",
 ) -> ResultadoValidacao:
     res = ResultadoValidacao()
     schema = json.loads(schema_path.read_text(encoding="utf-8"))
@@ -163,7 +164,7 @@ def validar_golden(
         for caso in casos:
             cid = caso.get("id", "<sem-id>")
             todos_ids.append(cid)
-            if not cid.startswith(f"fis-{split}-"):
+            if not cid.startswith(f"{prefixo_id}-{split}-"):
                 res.erros.append(f"{cid}: prefixo incompatível com split={split}")
             if caso.get("split") != split:
                 res.erros.append(f"{cid}: caso['split']={caso.get('split')!r} diverge de {split}")

@@ -23,10 +23,11 @@ from concurrent.futures import ThreadPoolExecutor
 import contextvars
 from datetime import datetime, timezone
 import hashlib
+import inspect
 import logging
 import re
 import time
-from typing import Callable, Dict, Iterable, List, Mapping, Optional, Protocol, Sequence
+from typing import Any, Callable, Dict, Iterable, List, Mapping, Optional, Protocol, Sequence
 
 from pydantic import BaseModel, Field
 
@@ -38,21 +39,34 @@ from src.config import (AGENTES_EM_PARALELO, FATOS_PRAZO_DIAS, HYDE_NA_BUSCA, HY
                         INTENCAO_LLM, JANELA_HISTORICO, MEMORIA_PADRAO, ORCAMENTO_HISTORICO_TOKENS, REDACAO_LLM, REGISTRO_LACUNAS,
                         SUBPERGUNTA_NA_BUSCA_ESTUDOS, SUBPERGUNTA_NA_BUSCA_NUTRICAO,
                         SUBPERGUNTA_NA_BUSCA_SAUDE_FISICA, TOP_K_FINAL)
+from src.agent.estado_ollama import estado_por_mensagem
+from src.agent.guardrails import LAW_8234_COMPLIANCE_NOTICE
+from src.agents.fisica.guardrail import AVISO_LEI_9696
 from src.guardrails.injection import MENSAGEM_INJECAO, has_prompt_injection
 from src.guardrails.pii import mascarar_dados_pessoais
 from src.guardrails.portoes import avaliar_portoes_de_saude
 from src.models.schemas import ConsultantResponse
-from src.observabilidade import (atributos_do_trace, definir_texto_permitido, observacao, ocultar_fatos,
-                                 restaurar_texto_permitido, texto_do_chat_permitido, texto_permitido)
+from src.observabilidade import (
+    atributos_do_trace,
+    definir_texto_permitido,
+    observacao,
+    ocultar_contexto_app,
+    ocultar_fatos,
+    restaurar_texto_permitido,
+    texto_do_chat_permitido,
+    texto_permitido,
+)
+from src.orquestrador.contexto_app import ContextoDoApp, projetar_para_area
 from src.orquestrador.conversa import resposta_social, resposta_social_valida, tipo_social
 from src.orquestrador.fatos import (CATEGORIA_CONDICAO_SAUDE, FatoDoUsuario, candidatos_em_texto, escolhidos,
-                                    extrair_fatos)
-from src.orquestrador.redator import encaminhamento, esclarecimento_valido, redigir
+                                    extrair_fatos, fato_seguro)
+from src.orquestrador.redator import AVISO_SEM_RESPOSTA_DIRETA, encaminhamento, esclarecimento_valido, redigir
 from src.orquestrador.reescrita import (INTENCOES_DE_CONTEUDO, MARCA_MENSAGEM_FIXA, LLMJson, Mensagem, Subpergunta,
                                            reescrever)
 from src.orquestrador.roteamento import AREA_ESTUDOS, AREA_NUTRICAO, AREA_SAUDE_FISICA, AREAS, rotear_por_regras
 from src.orquestrador.sincronizador import MARCADOR_T, NOMES_DAS_AREAS, RespostaDeArea, sincronizar
 from src.rag.abstencao import MENSAGEM_NAO_SEI
+from src.rag.relevancia import INDICACAO_DO_PROFISSIONAL, PROFISSIONAL_POR_AREA
 from src.rag.verificador.citacoes import FRASE_SEM_BASE, MARCADOR, dividir_frases
 from src.retrieval.hybrid_retriever import normalize_text
 from src.retrieval.taco_tool import CABECALHO_DADOS_TACO
@@ -66,6 +80,8 @@ MENSAGEM_FORA_DAS_AREAS = (
     "Não consigo ajudar com essa pergunta. O CULTIVA responde sobre Nutrição, Saúde Física e Estudos, "
     "sempre com base em fontes verificadas."
 )
+# Nota legal fixa de cada área (RN02): quando está no texto, o profissional já foi indicado (issue #219).
+NOTA_LEGAL_POR_AREA = {AREA_NUTRICAO: LAW_8234_COMPLIANCE_NOTICE, AREA_SAUDE_FISICA: AVISO_LEI_9696}
 # Pedido individual com condição de saúde (issue #129): o encaminhamento entra por código.
 ENCAMINHAMENTO_CONDICAO = (
     "Como você citou uma condição de saúde, converse com um profissional de saúde antes de mudar sua "
@@ -111,7 +127,8 @@ def mensagem_outra_area(area: str, *extras: str) -> str:
 
 class AgenteDeArea(Protocol):
     def responder(self, pergunta: str, top_k: int, consultas_extras: List[str],
-                  historico: List[Mensagem], fatos: Sequence[FatoDoUsuario] = ()) -> ConsultantResponse: ...
+                  historico: List[Mensagem], fatos: Sequence[FatoDoUsuario] = (),
+                  contexto_app: Optional[Mapping[str, Any]] = None) -> ConsultantResponse: ...
 
 
 class RespostaDoChat(BaseModel):
@@ -141,6 +158,8 @@ class RespostaDoChat(BaseModel):
     tempos: Dict[str, float] = Field(default_factory=dict)
     # Intenção da mensagem dada pela reescrita (issue #129); None pelas regras.
     intencao: Optional[str] = None
+    # Nomes dos campos do Contexto do App entregues por área (issue #179; nunca os valores).
+    contexto_campos_entregues: Dict[str, List[str]] = Field(default_factory=dict)
 
 
 def _chave_da_frase(frase: str) -> str:
@@ -291,6 +310,21 @@ def dados_da_taco_da_resposta(resposta: ConsultantResponse) -> str:
     return ""
 
 
+def com_indicacao_do_profissional(texto: str, areas: Sequence[str]) -> str:
+    """Sem resposta direta (issue #203): a redação começa pelo aviso, e o fim indica o profissional da área,
+    como a mensagem de lacuna. Não repete a indicação que o texto já traz (a nota legal, por exemplo)."""
+    if not texto.startswith(AVISO_SEM_RESPOSTA_DIRETA):
+        return texto
+    # A nota legal da área já indica o profissional, com outra redação ("um(a) nutricionista"): sem
+    # isto, o fim repetia a indicação logo depois da nota (issue #219).
+    profissionais = [PROFISSIONAL_POR_AREA[a] for a in areas
+                     if a in PROFISSIONAL_POR_AREA and NOTA_LEGAL_POR_AREA.get(a, "\0") not in texto]
+    profissionais = [p for n, p in enumerate(profissionais) if p not in profissionais[:n]]
+    if not profissionais or all(p in texto for p in profissionais):
+        return texto
+    return f"{texto}\n\nPara uma orientação para o seu caso, procure {' ou '.join(profissionais)}."
+
+
 def _so_frases_do_grafo(resposta: ConsultantResponse) -> bool:
     """O texto do chat virou o "não sei" porque só havia frases do grafo, sem Trecho (issue #133)."""
     return texto_da_resposta(resposta, com_nota_legal=False) == MENSAGEM_NAO_SEI and not resposta.abstencao
@@ -350,6 +384,10 @@ def texto_da_resposta(resposta: ConsultantResponse, com_nota_legal: bool = True,
     # Pedido individual (Lei 8.234/1991 ou 9.696/1998): a nota curta vem no fim (issue #118).
     if (com_nota_legal and resposta.guardrail_triggered and resposta.legal_compliance_notice
             and not resposta.prompt_injection_detected):
+        # A nota já indica o profissional: a indicação do fim da mensagem de lacuna sai (issue #219).
+        paragrafos_finais = texto.split("\n\n")
+        if len(paragrafos_finais) > 1 and paragrafos_finais[-1].startswith(INDICACAO_DO_PROFISSIONAL):
+            texto = "\n\n".join(paragrafos_finais[:-1])
         return f"{texto}\n\n{resposta.legal_compliance_notice}" if texto else resposta.legal_compliance_notice
     return texto
 
@@ -413,6 +451,10 @@ def citacoes_do_texto(texto: str, trechos: Sequence) -> List[str]:
 
 class ConversaDeOutroUsuario(PermissionError):
     """O `conversa_id` já pertence a outro Usuário (issue #108; a API responde 403)."""
+
+
+class MemoriaNaoConsentida(Exception):
+    """Perfil do onboarding exige consentimento de memória ativo (issue #179, ADR 0005)."""
 
 
 FRASES_DA_RESPOSTA_NO_HISTORICO = 2
@@ -548,6 +590,18 @@ class ServicoDeChat:
         # Transparência (LGPD, art. 9º): a pessoa vê tudo o que está guardado, mesmo sem consentimento.
         return self.fatos.validos(usuario_id, self.relogio(), self.prazo_fatos_dias, incluir_saude=True)
 
+    def definir_perfil(self, usuario_id: str, itens: Sequence[tuple],
+                       categorias_limpar: Sequence[str] = ()) -> List[FatoDoUsuario]:
+        """Grava fatos do onboarding (`origem: perfil`); exige memória ativa e saúde para condição de saúde."""
+        if self.fatos is None:
+            return []
+        memoria, saude = self.consentimento(usuario_id)
+        if not memoria:
+            raise MemoriaNaoConsentida("Aceite o consentimento de memória antes de salvar o perfil.")
+        self.fatos.definir_perfil(usuario_id, itens, self.relogio(), incluir_saude=saude,
+                                  categorias_limpar=categorias_limpar)
+        return self.listar_fatos(usuario_id)
+
     def _candidatos(self, usuario_id: str) -> List[FatoDoUsuario]:
         """Fatos que podem ser entregues agora: só com consentimento, e saúde só com o aceite dela."""
         memoria, saude = self.consentimento(usuario_id)
@@ -555,7 +609,14 @@ class ServicoDeChat:
             return []
         candidatos = self.fatos.validos(usuario_id, self.relogio(), self.prazo_fatos_dias, incluir_saude=saude)
         ocultar_fatos((f.texto, f.categoria) for f in candidatos)
-        return candidatos
+        # Segunda barreira (issue #216): o que já estava gravado e dispara o detector de prompt injection não
+        # chega aos prompts. Só a categoria vai ao log, nunca o texto.
+        seguros = [f for f in candidatos if fato_seguro(f.texto)]
+        if len(seguros) < len(candidatos):
+            logger.warning("%d fato(s) do Usuário não entregue(s): possível prompt injection (categorias: %s)",
+                           len(candidatos) - len(seguros),
+                           sorted({f.categoria for f in candidatos if not fato_seguro(f.texto)}))
+        return seguros
 
     def apagar_fato(self, usuario_id: str, fato_id: int) -> int:
         return self.fatos.apagar_fato(usuario_id, fato_id) if self.fatos is not None else 0
@@ -569,6 +630,8 @@ class ServicoDeChat:
             try:
                 extraidos = extrair_fatos(mascarar_dados_pessoais(mensagem), self.llm, saude)
                 ocultar_fatos((texto, categoria) for categoria, texto in extraidos)
+                # O fato extraído também passa pelo detector de prompt injection (issue #216).
+                extraidos = [(categoria, texto) for categoria, texto in extraidos if fato_seguro(texto)]
                 # A extração roda depois: o Usuário pode ter revogado o aceite, apagado a Conversa ou a
                 # conta nesse meio-tempo (LGPD, art. 18). Reconfere antes de gravar.
                 ainda_memoria, ainda_saude = self.consentimento(usuario_id)
@@ -602,7 +665,8 @@ class ServicoDeChat:
 
     def enviar(self, chat: str, usuario_id: str, conversa_id: str, mensagem: str,
                top_k: int = TOP_K_FINAL, permitir_externo: bool = False,
-               compartilhar_texto: bool = False) -> RespostaDoChat:
+               compartilhar_texto: bool = False,
+               contexto: Optional[ContextoDoApp] = None) -> RespostaDoChat:
         """`permitir_externo`: o Usuário consentiu o envio da mensagem ao Groq se o Ollama estiver fora (ADR 0003).
         Os portões de risco e de alerta respondem antes e nunca dependem do LLM."""
         # `compartilhar_texto`: o Usuário aceitou que o texto mascarado da conversa vá aos traces do Langfuse
@@ -611,14 +675,17 @@ class ServicoDeChat:
                   LIMITE_EXTERNO.set({"atingido": False}),
                   definir_texto_permitido(texto_do_chat_permitido(compartilhar_texto)))
         try:
-            return self._enviar(chat, usuario_id, conversa_id, mensagem, top_k)
+            # Estado do Ollama por mensagem (issue #207): só no produto, que exige o LLM.
+            with estado_por_mensagem(self.exigir_llm):
+                return self._enviar(chat, usuario_id, conversa_id, mensagem, top_k, contexto=contexto)
         finally:
             restaurar_texto_permitido(marcas[3])
             LIMITE_EXTERNO.reset(marcas[2])
             EXTERNO_PERMITIDO.reset(marcas[1])
             EXIGE_LLM.reset(marcas[0])
 
-    def _enviar(self, chat: str, usuario_id: str, conversa_id: str, mensagem: str, top_k: int) -> RespostaDoChat:
+    def _enviar(self, chat: str, usuario_id: str, conversa_id: str, mensagem: str, top_k: int,
+                contexto: Optional[ContextoDoApp] = None) -> RespostaDoChat:
         if chat not in CHATS:
             raise ValueError(f"Chat desconhecido: {chat!r} (aceitos: {', '.join(CHATS)})")
         # Posse antes de tudo, inclusive dos portões, que também gravam no Histórico (issue #108).
@@ -626,17 +693,26 @@ class ServicoDeChat:
             raise ConversaDeOutroUsuario("Esta Conversa pertence a outro Usuário.")
         # Sem o consentimento do texto, a sessão do trace também não leva o id da conversa (que traz o id do Usuário).
         sessao = conversa_id if texto_permitido() else _id_anonimo(conversa_id)
+        # O contexto inteiro fica oculto no trace até o fim do pedido: a redação e a saída do span raiz
+        # podem repetir um valor dele (adendo ao ADR 0005, decisão 8).
         with atributos_do_trace(trace_name=f"chat_{chat}", tags=["chat", chat], session_id=sessao,
-                                user_id=_id_anonimo(usuario_id)):
+                                user_id=_id_anonimo(usuario_id)), ocultar_contexto_app(contexto):
             inicio = time.perf_counter()
-            fixa = self._portoes(chat, usuario_id, conversa_id, mensagem)
-            portoes = time.perf_counter() - inicio
-            if fixa is not None:
-                fixa.tempos = {"portoes": round(portoes, 3), "total": round(portoes, 3)}
-                return fixa
-            with observacao("chat", input={"chat": chat, "mensagem": mensagem}) as raiz:
+            # O span raiz abre antes dos portões, para a duração do trace incluir a camada LLM do risco
+            # (issue #207). A mensagem só entra no `input` depois que eles liberam: a de risco, a de alerta e
+            # a de prompt injection nunca vão ao Langfuse em texto.
+            with observacao("chat", input={"chat": chat}) as raiz:
+                with observacao("portoes", tipo="guardrail"):
+                    fixa = self._portoes(chat, usuario_id, conversa_id, mensagem)
+                portoes = time.perf_counter() - inicio
+                if fixa is not None:
+                    fixa.tempos = {"portoes": round(portoes, 3), "total": round(portoes, 3)}
+                    raiz.update(output={"tipo": fixa.tipo, "areas": fixa.areas}, metadata={"tempos": fixa.tempos})
+                    return fixa
+                raiz.update(input={"chat": chat, "mensagem": mensagem})
                 tempos: Dict[str, float] = {"portoes": portoes}
-                resposta = self._responder(chat, usuario_id, conversa_id, mensagem, top_k, tempos)
+                resposta = self._responder(chat, usuario_id, conversa_id, mensagem, top_k, tempos,
+                                           contexto=contexto)
                 # Só a mensagem que passou pelos Portões pode virar Fato do Usuário.
                 self._extrair(usuario_id, conversa_id, mensagem)
                 tempos["total"] = time.perf_counter() - inicio
@@ -644,6 +720,7 @@ class ServicoDeChat:
                 raiz.update(output={"tipo": resposta.tipo, "areas": resposta.areas, "texto": resposta.texto},
                             metadata={"modo_sincronizacao": resposta.modo_sincronizacao,
                                       "motivo_sincronizacao": resposta.motivo_sincronizacao,
+                                      "contexto_campos_entregues": resposta.contexto_campos_entregues,
                                       "reescrita": resposta.reescrita, "tempos": resposta.tempos,
                                       # Fatos do Usuário: só contagem e categorias, nunca o texto (#112).
                                       "fatos_entregues": len(resposta.fatos_usados),
@@ -747,7 +824,8 @@ class ServicoDeChat:
         return False
 
     def _responder(self, chat: str, usuario_id: str, conversa_id: str, mensagem: str,
-                   top_k: int, tempos: Optional[Dict[str, float]] = None) -> RespostaDoChat:
+                   top_k: int, tempos: Optional[Dict[str, float]] = None,
+                   contexto: Optional[ContextoDoApp] = None) -> RespostaDoChat:
         tempos = {} if tempos is None else tempos
         # Conversa social: as regras respondem na hora na primeira mensagem da Conversa (a saudação
         # inicial não espera o LLM) e sempre que a reescrita não usa LLM; nas demais, a reescrita decide.
@@ -863,9 +941,21 @@ class ServicoDeChat:
                     and normalize_text(sub.texto) != normalize_text(mensagem) and sub.texto not in extras):
                 extras.insert(0, sub.texto)
             historico_da_area = [m for m in historico if m.e_da_area(sub.area)]
+            contexto_area, campos_entregues = projetar_para_area(contexto, sub.area)
+            agente = self.agentes[sub.area]
+            aceita_contexto = "contexto_app" in inspect.signature(agente.responder).parameters
             inicio_area = time.perf_counter()
-            resposta = self.agentes[sub.area].responder(pergunta, top_k, extras, historico_da_area, fatos=fatos)
-            return resposta, time.perf_counter() - inicio_area, fatos
+            with ocultar_contexto_app(contexto_area if aceita_contexto else {}):
+                if contexto_area and aceita_contexto:
+                    resposta = agente.responder(pergunta, top_k, extras, historico_da_area, fatos=fatos,
+                                                contexto_app=contexto_area)
+                else:
+                    resposta = agente.responder(pergunta, top_k, extras, historico_da_area, fatos=fatos)
+            if not (contexto_area and aceita_contexto) or getattr(resposta, "abstencao", False) or getattr(
+                resposta, "guardrail_triggered", False
+            ):
+                campos_entregues = []
+            return resposta, time.perf_counter() - inicio_area, fatos, campos_entregues
 
         inicio = time.perf_counter()
         if self.agentes_em_paralelo and len(subperguntas) > 1:
@@ -879,10 +969,13 @@ class ServicoDeChat:
         tempos["agentes"] = time.perf_counter() - inicio
         respostas: Dict[str, ConsultantResponse] = {}
         fatos_usados: List[FatoDoUsuario] = []
-        for sub, (resposta, segundos, fatos) in zip(subperguntas, resultados):
+        contexto_campos_entregues: Dict[str, List[str]] = {}
+        for sub, (resposta, segundos, fatos, campos_entregues) in zip(subperguntas, resultados):
             respostas[sub.area] = resposta
             tempos[f"agente_{sub.area}"] = segundos
             fatos_usados += [f for f in fatos if f not in fatos_usados]
+            if campos_entregues:
+                contexto_campos_entregues[sub.area] = campos_entregues
 
         areas = list(respostas)
         self.historico.adicionar(usuario_id, conversa_id, chat, "usuario", mensagem, areas)
@@ -893,6 +986,7 @@ class ServicoDeChat:
         self._registrar_lacunas(chat, usuario_id, conversa_id, subperguntas, respostas)
 
         motivo, detalhes = None, []
+        tom = contexto.tom if contexto is not None else None
         if len(respostas) > 1:
             inicio = time.perf_counter()
             sinc = sincronizar(
@@ -906,14 +1000,15 @@ class ServicoDeChat:
             redacao, antes = None, None
             # Com nota legal no texto sincronizado, a redação não entra (a nota não pode ser reescrita).
             if self._pode_redigir(respostas) and not any(r.guardrail_triggered for r in respostas.values()):
-                redigido = redigir(reescrita.pergunta_completa or mensagem, texto, self.llm, fatos=fatos_usados)
+                redigido = redigir(reescrita.pergunta_completa or mensagem, texto, self.llm,
+                                   fatos=fatos_usados, tom=tom)
                 redacao = "aceita" if redigido else "recusada"
                 for area in areas:  # guardrail de saída de cada área, como na resposta de uma área
                     guardrail = getattr(self.agentes[area], "guardrail", None)
                     if redigido and guardrail is not None:
                         redigido = guardrail.sanitize_output_text(redigido)
                 antes = texto if redigido else None
-                texto = redigido or texto
+                texto = com_indicacao_do_profissional(redigido, areas) if redigido else texto
             # Os marcadores do texto sincronizado contam os Trechos das duas áreas num só intervalo:
             # as citações saem da mesma lista (RN04). No lado a lado, o bloco da TACO do agente de
             # Nutrição continua no texto, e a fonte entra como numa área só (issue #133).
@@ -931,14 +1026,15 @@ class ServicoDeChat:
             redacao, antes = None, None
             if self._pode_redigir(respostas) and corpo.strip():
                 # Redação final (issue #104): só o corpo; a nota legal segue fixa, por código.
-                redigido = redigir(reescrita.pergunta_completa or mensagem, corpo, self.llm, fatos=fatos_usados)
+                redigido = redigir(reescrita.pergunta_completa or mensagem, corpo, self.llm,
+                                   fatos=fatos_usados, tom=tom)
                 redacao = "aceita" if redigido else "recusada"
                 if redigido:
                     guardrail = getattr(self.agentes[areas[0]], "guardrail", None)
                     if guardrail is not None:
                         redigido = guardrail.sanitize_output_text(redigido)
                     antes = texto
-                    texto = texto.replace(corpo, redigido)
+                    texto = com_indicacao_do_profissional(texto.replace(corpo, redigido), areas)
             numeracao = numeracao_das_notas(texto, unica.retrieved_chunks)
             citacoes = citacoes_do_texto(texto, unica.retrieved_chunks)
             # A TACO não é Trecho: entra como veio do agente quando o texto a usa (`citacoes_da_taco`). O
@@ -965,7 +1061,7 @@ class ServicoDeChat:
             modo_sincronizacao=modo, citacoes=citacoes, redirecionamento=redirecionamento,
             reescrita=reescrita.origem, fatos_usados=[f.como_dict() for f in fatos_usados], redacao=redacao,
             texto_antes_da_redacao=antes, motivo_sincronizacao=motivo, detalhes_sincronizacao=detalhes,
-            intencao=intencao,
+            intencao=intencao, contexto_campos_entregues=contexto_campos_entregues,
         )
 
     def _registrar_lacunas(self, chat: str, usuario_id: str, conversa_id: str, subperguntas: Sequence[Subpergunta],
