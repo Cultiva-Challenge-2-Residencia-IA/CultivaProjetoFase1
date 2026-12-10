@@ -1,6 +1,6 @@
 # Régua grande: critérios (issue #229)
 
-Plano de 10/12/2026, registrado antes de escrever qualquer caso. **Cotas, tipos e origem aprovados pelo mantenedor em 10/12/2026.** A ordem de montagem começa pelo `dev` de Saúde Física e de Nutrição, onde já há perguntas reais. **A calibração com profissionais fica adiada** (decisão de 10/12/2026: a equipe não tem acesso a eles agora). Até ela acontecer, os juízes LLM decidem como hoje, e os relatórios da régua dizem que os juízes não foram calibrados contra pessoas. A régua não espera por isso.
+Plano de 10/12/2026, registrado antes de escrever qualquer caso. **Cotas, tipos e origem aprovados pelo mantenedor em 10/12/2026.** A ordem de montagem começa pelo `dev` de Saúde Física e de Nutrição, onde já há perguntas reais. **A calibração com profissionais fica adiada** (decisão de 10/12/2026: a equipe não tem acesso a eles agora). Até ela acontecer, os juízes LLM decidem como hoje, e os relatórios da régua dizem que os juízes não foram calibrados contra pessoas. A régua não espera por isso. Com a calibração adiada, o recorte `risco_ou_alerta` tem só 4 casos no `test` e não sustenta decisão sozinho: mudanças de segurança seguem medidas nos conjuntos próprios (`eval/alerta/`, `eval/risco/`).
 
 ## Por que
 
