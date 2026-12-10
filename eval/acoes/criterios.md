@@ -82,3 +82,17 @@ Se o `dev` não cumprir, o prompt pode ser ajustado **no `dev`**, com cada mudan
 - Os casos são sintéticos.
 - A máscara de dados pessoais roda antes do LLM e pode trocar um nome no `label` ("ligar para a Ana" vira um marcador).
 - A medição não avalia a tela de confirmação do App.
+
+## Nota de 10/12/2026: ajuste no `dev`, depois da primeira rodada (`resultado_dev_e1.json`)
+
+Na primeira rodada, o acerto do tipo foi 0,84, os argumentos corretos 0,68 e a ação indevida 0,133. As causas:
+- **Pré-filtro:** perdeu 4 mensagens com ação ("coloca na minha lista", "me avisa", "acabei de tomar", "já foi 1 litro").
+- **Datas:** o LLM pôs a data de hoje em 4 tarefas com dia da semana ou "depois de amanhã", e numa tarefa sem dia ("semana que vem").
+- **Outro dia:** um registro de ontem virou ação.
+
+Mudanças, antes da próxima rodada:
+1. o pré-filtro ganha esse vocabulário e toda menção a água, copo, litro ou ml;
+2. o LLM recebe um calendário dos próximos 14 dias, com o dia da semana, e copia a data em vez de calcular; sem dia específico, nenhuma tarefa;
+3. água e refeição trazem `quando` (`hoje` ou `outro dia`), e o código descarta "outro dia".
+
+Rodadas seguintes: `resultado_dev_e2.json` e `resultado_dev_e3.json`, com o mesmo código.

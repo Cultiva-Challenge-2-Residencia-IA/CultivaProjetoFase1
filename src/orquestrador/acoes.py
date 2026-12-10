@@ -54,11 +54,11 @@ class AcaoProposta(BaseModel):
 # Pré-filtro: verbos de registro e de lembrete. Pega a forma escrita no celular, sem acento.
 _PRE_FILTRO = re.compile(
     r"\b("
-    r"bebi|tomei|tomando|virei|"                                     # água
+    r"bebi|tomei|tomando|tomar|virei|acabei de|ja foi|agua|copos?|litros?|\d+ ?ml|"  # água
     r"comi|almocei|jantei|lanchei|merendei|pulei|nao comi|deixei de|substitui|troquei|"  # refeição
     r"fiz (o|a|meu|minha) (cafe|almoco|janta|jantar|lanche)|"
-    r"me lembr\w*|lembr\w* (de|que)|lembrete|anot\w*|agend\w*|marc\w*|registr\w*|"  # tarefa e registro
-    r"cri\w* (uma )?tarefa|tarefa|coloc\w* na (agenda|lista)|bota na (agenda|lista)|"
+    r"me lembr\w*|lembr\w* (de|que)|lembrete|anot\w*|agend\w*|marc\w*|registr\w*|me avis\w*|avisa|"  # tarefa
+    r"cri\w* (uma )?tarefa|tarefa|lista|agenda|"
     r"preciso (de )?(estudar|entregar|fazer|ir|ligar|pagar|comprar|marcar)"
     r")\b")
 
@@ -74,13 +74,16 @@ responde a mensagem e não dá conselho. Responda SÓ com JSON: {"acoes": [...]}
 Tipos:
 1. {"tipo": "tarefa.criar", "titulo": "o que a pessoa quer lembrar, com as palavras dela", "data": "AAAA-MM-DD",
    "hora": "HH:MM" ou null, "categoria": "Pessoal" | "Nutrição" | "Saúde física" | "Saúde mental" | "Estudos"}
-   Quando a pessoa pede para lembrar, anotar, agendar ou criar uma tarefa com um dia que dá para saber.
-   Resolva "hoje", "amanhã", "sexta" etc. pela "data_local". Sem dia que dê para saber, nenhuma tarefa.
-2. {"tipo": "agua.registrar", "quantidade": número, "unidade": "ml" | "litro" | "copo"}
+   Quando a pessoa pede para lembrar, avisar, anotar, agendar ou criar uma tarefa com um dia que dá para
+   saber. Copie a data do "calendario" (ex.: "segunda" é a data marcada como segunda-feira; "amanhã" e
+   "depois de amanhã" estão marcados); "dia 15" é o dia 15 do mês de "hoje" ou, se já passou, do mês
+   seguinte. Sem dia específico ("semana que vem", "um dia desses"), nenhuma tarefa: não use "hoje" no
+   lugar de um dia que a pessoa não disse.
+2. {"tipo": "agua.registrar", "quantidade": número, "unidade": "ml" | "litro" | "copo", "quando": "hoje" | "outro dia"}
    Quando a pessoa conta que bebeu água HOJE, com uma quantidade dita. "Bastante", "um pouco" ou
    garrafa sem tamanho: nenhuma ação.
 3. {"tipo": "refeicao.registrar", "refeicao_id": um id de "refeicoes_do_plano",
-    "status": "completed" | "partial" | "substituted" | "skipped"}
+    "status": "completed" | "partial" | "substituted" | "skipped", "quando": "hoje" | "outro dia"}
    Quando a pessoa conta o que fez HOJE com uma refeição do plano: completed (fez como no plano),
    partial (comeu só parte), substituted (trocou por outra coisa), skipped (pulou). Refeição que não
    está na lista: nenhuma ação.
@@ -95,6 +98,19 @@ def _data_local(valor: Optional[str]) -> Optional[dt.date]:
         return dt.date.fromisoformat(str(valor or "").strip()[:10])
     except ValueError:
         return None
+
+
+def calendario(hoje: Optional[dt.date], dias: int = 14) -> List[str]:
+    """Os próximos dias com o dia da semana, para o LLM copiar a data em vez de calcular (dev da #180)."""
+    if hoje is None:
+        return []
+    nomes = {0: "hoje", 1: "amanhã", 2: "depois de amanhã"}
+    linhas = []
+    for n in range(dias):
+        dia = hoje + dt.timedelta(days=n)
+        extra = f", {nomes[n]}" if n in nomes else ""
+        linhas.append(f"{dia.isoformat()} ({DIAS_DA_SEMANA[dia.weekday()]}{extra})")
+    return linhas
 
 
 def _rotulo(texto: Any) -> Optional[str]:
@@ -124,7 +140,14 @@ def _tarefa(item: Dict[str, Any], hoje: Optional[dt.date]) -> Optional[AcaoPropo
                         texto=f"Criar a tarefa “{label}” para {quando} ({categoria}).")
 
 
+def _de_hoje(item: Dict[str, Any]) -> bool:
+    """Água e refeição só valem para hoje; "ontem" ou outro dia descartam a ação."""
+    return str(item.get("quando") or "hoje").strip().lower() == "hoje"
+
+
 def _agua(item: Dict[str, Any]) -> Optional[AcaoProposta]:
+    if not _de_hoje(item):
+        return None
     por_unidade = {"ml": 1, "litro": 1000, "litros": 1000, "l": 1000, "copo": ML_POR_COPO, "copos": ML_POR_COPO}
     unidade = str(item.get("unidade") or "").strip().lower()
     try:
@@ -144,7 +167,7 @@ def _agua(item: Dict[str, Any]) -> Optional[AcaoProposta]:
 
 def _refeicao(item: Dict[str, Any], refeicoes: Dict[str, str]) -> Optional[AcaoProposta]:
     meal_id, status = str(item.get("refeicao_id") or "").strip(), item.get("status")
-    if meal_id not in refeicoes or status not in STATUS_REFEICAO:
+    if not _de_hoje(item) or meal_id not in refeicoes or status not in STATUS_REFEICAO:
         return None
     return AcaoProposta(tipo="refeicao.registrar", argumentos={"mealId": meal_id, "status": status},
                         texto=f"Marcar “{refeicoes[meal_id]}” de hoje como {STATUS_REFEICAO[status]}.")
@@ -193,7 +216,7 @@ def propor_acoes(mensagem: str, contexto: Any, llm: Optional[LLMJson]) -> List[A
     refeicoes = _refeicoes_do_plano(getattr(nutricao, "refeicoes", None) or [])
     entrada = {
         "mensagem": mascarar_dados_pessoais(mensagem),
-        "data_local": f"{hoje.isoformat()} ({DIAS_DA_SEMANA[hoje.weekday()]})" if hoje else None,
+        "calendario": calendario(hoje),
         "refeicoes_do_plano": [{"id": i, "nome": n} for i, n in refeicoes.items()],
     }
     try:

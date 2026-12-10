@@ -91,7 +91,7 @@ def test_propor_sem_llm_sem_vocabulario_ou_com_erro_nao_propoe():
         raise TimeoutError
     assert propor_acoes("bebi 2 copos de agua", CONTEXTO, quebra) == []
     assert propor_acoes("bebi 2 copos de agua", CONTEXTO, llm)[0].argumentos == {"amount": 2}
-    assert '"data_local": "2026-12-10 (quinta-feira)"' in llm.chamadas[0][1]
+    assert "2026-12-10 (quinta-feira, hoje)" in llm.chamadas[0][1]
     assert '"m-almoco"' in llm.chamadas[0][1]
 
 
