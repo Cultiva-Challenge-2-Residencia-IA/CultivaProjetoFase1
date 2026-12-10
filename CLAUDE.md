@@ -88,6 +88,9 @@ uv run python -m src.chat.autenticacao emitir --usuario usuario-teste
 # Intenção da mensagem (issue #129; eval/intencao/criterios.md; exige o Ollama; CULTIVA_INTENCAO=false mede o antes)
 uv run python -m src.evaluation.intencao medir|resumir --split dev --rotulo <nome>   # resumir: conteúdo desviado, sem o Ollama
 
+# Ações propostas (issue #180; eval/acoes/criterios.md; exige o Ollama; --com-reescrita: a reescrita marca o registro)
+uv run python -m src.evaluation.acoes medir --split dev2 --execucao <n> --com-reescrita
+
 # Régua de perguntas reais (issue #118; eval/regua/criterios.md; responder exige o Ollama e grava a cada resposta)
 uv run python -m src.evaluation.regua responder|exportar|importar|resultado|calibrar --split dev --rotulo <nome>  # juízes: eval/regua/prompt_juiz.md
 # Protocolo da #136: duas execuções, temperatura 0 e semente fixa; depois, média e diferença
