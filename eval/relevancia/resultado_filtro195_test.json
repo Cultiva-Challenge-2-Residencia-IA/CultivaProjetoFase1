@@ -1,0 +1,2107 @@
+{
+  "split": "test",
+  "reranker": "jinaai/jina-reranker-v2-base-multilingual",
+  "casos": 40,
+  "nao_sei_cosseno": [
+    "T38"
+  ],
+  "casos_no_filtro": 39,
+  "linha_de_base": {
+    "combinacao": "pergunta+contextualizado",
+    "tau": 0.0878,
+    "pares_relevantes": 36,
+    "relevantes_mantidos": 34,
+    "recall_filtro": 0.944,
+    "casos_cobertos": 20,
+    "lacuna_indevida": 0,
+    "taxa_lacuna_indevida": 0.0,
+    "casos_sem_base": 19,
+    "lacuna_sem_base": 7,
+    "taxa_lacuna_sem_base": 0.368,
+    "precisao_mantidos": 0.42
+  },
+  "variante": {
+    "combinacao": "pergunta+contextualizado",
+    "tau": 0.070762,
+    "pares_relevantes": 36,
+    "relevantes_mantidos": 34,
+    "recall_filtro": 0.944,
+    "casos_cobertos": 20,
+    "lacuna_indevida": 0,
+    "taxa_lacuna_indevida": 0.0,
+    "casos_sem_base": 19,
+    "lacuna_sem_base": 5,
+    "taxa_lacuna_sem_base": 0.263,
+    "precisao_mantidos": 0.343
+  },
+  "aprovada_no_test": false,
+  "notas": [
+    {
+      "id": "T01",
+      "relevantes": [
+        true,
+        false,
+        false,
+        false
+      ],
+      "chunk_ids": [
+        "guia-atividade-fisica-brasil-2021-p009-02",
+        "hhs-physical-activity-scientific-report-2018-p406-02",
+        "hhs-physical-activity-scientific-report-2018-p121-03",
+        "guia-atividade-fisica-brasil-2021-p013-01"
+      ],
+      "notas": {
+        "pergunta+contextualizado": [
+          0.546998,
+          0.342806,
+          0.113287,
+          0.10177
+        ],
+        "pergunta+trecho": [
+          0.592356,
+          0.33902,
+          0.132876,
+          0.085819
+        ],
+        "subpergunta+contextualizado": [
+          0.555765,
+          0.382213,
+          0.12525,
+          0.125856
+        ],
+        "subpergunta+trecho": [
+          0.572542,
+          0.391698,
+          0.145819,
+          0.149
+        ],
+        "maior+contextualizado": [
+          0.555765,
+          0.382213,
+          0.12525,
+          0.125856
+        ],
+        "maior+trecho": [
+          0.592356,
+          0.391698,
+          0.145819,
+          0.149
+        ]
+      }
+    },
+    {
+      "id": "T02",
+      "relevantes": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "chunk_ids": [
+        "guia-atividade-fisica-brasil-2021-p008-03",
+        "guia-atividade-fisica-brasil-2021-p047-01",
+        "guia-atividade-fisica-brasil-2021-p026-01",
+        "guia-atividade-fisica-brasil-2021-p009-01"
+      ],
+      "notas": {
+        "pergunta+contextualizado": [
+          0.268936,
+          0.234738,
+          0.225238,
+          0.193722
+        ],
+        "pergunta+trecho": [
+          0.30329,
+          0.253796,
+          0.241201,
+          0.171082
+        ],
+        "subpergunta+contextualizado": [
+          0.122815,
+          0.310021,
+          0.297777,
+          0.35397
+        ],
+        "subpergunta+trecho": [
+          0.155005,
+          0.297432,
+          0.298775,
+          0.372018
+        ],
+        "maior+contextualizado": [
+          0.268936,
+          0.310021,
+          0.297777,
+          0.35397
+        ],
+        "maior+trecho": [
+          0.30329,
+          0.297432,
+          0.298775,
+          0.372018
+        ]
+      }
+    },
+    {
+      "id": "T03",
+      "relevantes": [
+        false,
+        true,
+        true,
+        true
+      ],
+      "chunk_ids": [
+        "hhs-physical-activity-scientific-report-2018-p690-04",
+        "guia-atividade-fisica-brasil-2021-p027-02",
+        "guia-atividade-fisica-brasil-2021-p032-02",
+        "guia-atividade-fisica-brasil-2021-p049-03"
+      ],
+      "notas": {
+        "pergunta+contextualizado": [
+          0.276066,
+          0.204743,
+          0.131977,
+          0.103223
+        ],
+        "pergunta+trecho": [
+          0.340651,
+          0.226422,
+          0.168769,
+          0.117312
+        ],
+        "subpergunta+contextualizado": [
+          0.409034,
+          0.228588,
+          0.176117,
+          0.232337
+        ],
+        "subpergunta+trecho": [
+          0.411589,
+          0.244707,
+          0.240424,
+          0.199489
+        ],
+        "maior+contextualizado": [
+          0.409034,
+          0.228588,
+          0.176117,
+          0.232337
+        ],
+        "maior+trecho": [
+          0.411589,
+          0.244707,
+          0.240424,
+          0.199489
+        ]
+      }
+    },
+    {
+      "id": "T04",
+      "relevantes": [
+        true,
+        false,
+        true,
+        false
+      ],
+      "chunk_ids": [
+        "who-diretrizes-atividade-fisica-sedentarismo-2020-p067-03",
+        "who-diretrizes-atividade-fisica-sedentarismo-2020-p067-01",
+        "who-physical-activity-at-a-glance-2020-p016-01",
+        "guia-atividade-fisica-brasil-2021-p011-01"
+      ],
+      "notas": {
+        "pergunta+contextualizado": [
+          0.565985,
+          0.557356,
+          0.293224,
+          0.05282
+        ],
+        "pergunta+trecho": [
+          0.575171,
+          0.589558,
+          0.36729,
+          0.039101
+        ],
+        "subpergunta+contextualizado": [
+          0.713697,
+          0.698617,
+          0.475782,
+          0.062403
+        ],
+        "subpergunta+trecho": [
+          0.72585,
+          0.669196,
+          0.536532,
+          0.056225
+        ],
+        "maior+contextualizado": [
+          0.713697,
+          0.698617,
+          0.475782,
+          0.062403
+        ],
+        "maior+trecho": [
+          0.72585,
+          0.669196,
+          0.536532,
+          0.056225
+        ]
+      }
+    },
+    {
+      "id": "T05",
+      "relevantes": [
+        true,
+        false,
+        false,
+        false
+      ],
+      "chunk_ids": [
+        "hhs-physical-activity-scientific-report-2018-p505-04",
+        "hhs-physical-activity-scientific-report-2018-p262-02",
+        "guia-atividade-fisica-brasil-2021-p024-02",
+        "cochrane-exercise-chronic-low-back-pain-2021-s001-01"
+      ],
+      "notas": {
+        "pergunta+contextualizado": [
+          0.401757,
+          0.156847,
+          0.153628,
+          0.088228
+        ],
+        "pergunta+trecho": [
+          0.408364,
+          0.196792,
+          0.174896,
+          0.149575
+        ],
+        "subpergunta+contextualizado": [
+          0.725146,
+          0.440469,
+          0.13419,
+          0.06301
+        ],
+        "subpergunta+trecho": [
+          0.726517,
+          0.488286,
+          0.143079,
+          0.095488
+        ],
+        "maior+contextualizado": [
+          0.725146,
+          0.440469,
+          0.153628,
+          0.088228
+        ],
+        "maior+trecho": [
+          0.726517,
+          0.488286,
+          0.174896,
+          0.149575
+        ]
+      }
+    },
+    {
+      "id": "T06",
+      "relevantes": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "chunk_ids": [
+        "iusca-hypertrophy-position-stand-2021-p011-07",
+        "guia-atividade-fisica-brasil-2021-p008-02",
+        "guia-atividade-fisica-brasil-2021-p013-03",
+        "jospt-rotator-cuff-tendinopathy-cpg-2025-p039-03"
+      ],
+      "notas": {
+        "pergunta+contextualizado": [
+          0.061071,
+          0.050244,
+          0.045201,
+          0.035617
+        ],
+        "pergunta+trecho": [
+          0.055303,
+          0.075756,
+          0.04744,
+          0.041711
+        ],
+        "subpergunta+contextualizado": [
+          0.11338,
+          0.04148,
+          0.042877,
+          0.039945
+        ],
+        "subpergunta+trecho": [
+          0.073747,
+          0.055749,
+          0.043276,
+          0.052682
+        ],
+        "maior+contextualizado": [
+          0.11338,
+          0.050244,
+          0.045201,
+          0.039945
+        ],
+        "maior+trecho": [
+          0.073747,
+          0.075756,
+          0.04744,
+          0.052682
+        ]
+      }
+    },
+    {
+      "id": "T07",
+      "relevantes": [
+        true,
+        false,
+        false,
+        false
+      ],
+      "chunk_ids": [
+        "ioc-load-sport-injury-2016-p006-04",
+        "ioc-load-sport-injury-2016-p012-09",
+        "guia-atividade-fisica-brasil-2021-p029-02",
+        "guia-atividade-fisica-brasil-2021-p014-02"
+      ],
+      "notas": {
+        "pergunta+contextualizado": [
+          0.477924,
+          0.137739,
+          0.077445,
+          0.070658
+        ],
+        "pergunta+trecho": [
+          0.500093,
+          0.117444,
+          0.053375,
+          0.053028
+        ],
+        "subpergunta+contextualizado": [
+          0.282368,
+          0.159656,
+          0.048774,
+          0.024776
+        ],
+        "subpergunta+trecho": [
+          0.249493,
+          0.172349,
+          0.056285,
+          0.02661
+        ],
+        "maior+contextualizado": [
+          0.477924,
+          0.159656,
+          0.077445,
+          0.070658
+        ],
+        "maior+trecho": [
+          0.500093,
+          0.172349,
+          0.056285,
+          0.053028
+        ]
+      }
+    },
+    {
+      "id": "T08",
+      "relevantes": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "chunk_ids": [
+        "guia-atividade-fisica-brasil-2021-p014-02",
+        "guia-atividade-fisica-brasil-2021-p013-03",
+        "cochrane-exercise-chronic-low-back-pain-2021-s001-06",
+        "guia-atividade-fisica-brasil-2021-p042-01"
+      ],
+      "notas": {
+        "pergunta+contextualizado": [
+          0.056191,
+          0.055962,
+          0.038083,
+          0.051384
+        ],
+        "pergunta+trecho": [
+          0.061106,
+          0.046081,
+          0.05828,
+          0.060752
+        ],
+        "subpergunta+contextualizado": [
+          0.033336,
+          0.038069,
+          0.023829,
+          0.034492
+        ],
+        "subpergunta+trecho": [
+          0.029137,
+          0.030167,
+          0.028658,
+          0.034017
+        ],
+        "maior+contextualizado": [
+          0.056191,
+          0.055962,
+          0.038083,
+          0.051384
+        ],
+        "maior+trecho": [
+          0.061106,
+          0.046081,
+          0.05828,
+          0.060752
+        ]
+      }
+    },
+    {
+      "id": "T09",
+      "relevantes": [
+        true,
+        false,
+        true,
+        false
+      ],
+      "chunk_ids": [
+        "cochrane-exercise-chronic-low-back-pain-2021-s001-05",
+        "cochrane-exercise-chronic-low-back-pain-2021-s001-03",
+        "cochrane-exercise-chronic-low-back-pain-2021-s001-02",
+        "cochrane-exercise-chronic-low-back-pain-2021-s001-01"
+      ],
+      "notas": {
+        "pergunta+contextualizado": [
+          0.531687,
+          0.496179,
+          0.486483,
+          0.483212
+        ],
+        "pergunta+trecho": [
+          0.06988,
+          0.418055,
+          0.368409,
+          0.403119
+        ],
+        "subpergunta+contextualizado": [
+          0.721756,
+          0.497926,
+          0.60695,
+          0.47734
+        ],
+        "subpergunta+trecho": [
+          0.173505,
+          0.393786,
+          0.572187,
+          0.449629
+        ],
+        "maior+contextualizado": [
+          0.721756,
+          0.497926,
+          0.60695,
+          0.483212
+        ],
+        "maior+trecho": [
+          0.173505,
+          0.418055,
+          0.572187,
+          0.449629
+        ]
+      }
+    },
+    {
+      "id": "T10",
+      "relevantes": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "chunk_ids": [
+        "jospt-rotator-cuff-tendinopathy-cpg-2025-p026-09",
+        "jospt-rotator-cuff-tendinopathy-cpg-2025-p039-03",
+        "guia-atividade-fisica-brasil-2021-p050-02",
+        "hhs-physical-activity-scientific-report-2018-p365-01"
+      ],
+      "notas": {
+        "pergunta+contextualizado": [
+          0.095866,
+          0.081632,
+          0.044755,
+          0.025175
+        ],
+        "pergunta+trecho": [
+          0.05032,
+          0.104891,
+          0.062198,
+          0.028841
+        ],
+        "subpergunta+contextualizado": [
+          0.124968,
+          0.090268,
+          0.04186,
+          0.036552
+        ],
+        "subpergunta+trecho": [
+          0.1428,
+          0.124699,
+          0.051691,
+          0.040477
+        ],
+        "maior+contextualizado": [
+          0.124968,
+          0.090268,
+          0.044755,
+          0.036552
+        ],
+        "maior+trecho": [
+          0.1428,
+          0.124699,
+          0.062198,
+          0.040477
+        ]
+      }
+    },
+    {
+      "id": "T11",
+      "relevantes": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "chunk_ids": [
+        "who-package-rehabilitation-musculoskeletal-2023-p106-02",
+        "who-package-rehabilitation-musculoskeletal-2023-p104-01",
+        "guia-atividade-fisica-brasil-2021-p050-02",
+        "cochrane-exercise-chronic-low-back-pain-2021-s001-10"
+      ],
+      "notas": {
+        "pergunta+contextualizado": [
+          0.088627,
+          0.085675,
+          0.065591,
+          0.043961
+        ],
+        "pergunta+trecho": [
+          0.067954,
+          0.060766,
+          0.068671,
+          0.037814
+        ],
+        "subpergunta+contextualizado": [
+          0.192227,
+          0.207546,
+          0.037368,
+          0.03885
+        ],
+        "subpergunta+trecho": [
+          0.12914,
+          0.103669,
+          0.047075,
+          0.027055
+        ],
+        "maior+contextualizado": [
+          0.192227,
+          0.207546,
+          0.065591,
+          0.043961
+        ],
+        "maior+trecho": [
+          0.12914,
+          0.103669,
+          0.068671,
+          0.037814
+        ]
+      }
+    },
+    {
+      "id": "T12",
+      "relevantes": [
+        true,
+        false,
+        false,
+        false
+      ],
+      "chunk_ids": [
+        "jospt-rotator-cuff-tendinopathy-cpg-2025-p029-09",
+        "jospt-rotator-cuff-tendinopathy-cpg-2025-p036-04",
+        "guia-atividade-fisica-brasil-2021-p010-02",
+        "guia-atividade-fisica-brasil-2021-p022-03"
+      ],
+      "notas": {
+        "pergunta+contextualizado": [
+          0.311114,
+          0.238268,
+          0.03492,
+          0.031749
+        ],
+        "pergunta+trecho": [
+          0.303789,
+          0.17479,
+          0.035886,
+          0.034407
+        ],
+        "subpergunta+contextualizado": [
+          0.743028,
+          0.564862,
+          0.026953,
+          0.034444
+        ],
+        "subpergunta+trecho": [
+          0.632413,
+          0.568545,
+          0.027415,
+          0.032295
+        ],
+        "maior+contextualizado": [
+          0.743028,
+          0.564862,
+          0.03492,
+          0.034444
+        ],
+        "maior+trecho": [
+          0.632413,
+          0.568545,
+          0.035886,
+          0.034407
+        ]
+      }
+    },
+    {
+      "id": "T13",
+      "relevantes": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "chunk_ids": [
+        "hhs-physical-activity-scientific-report-2018-p526-01",
+        "guia-atividade-fisica-brasil-2021-p011-01",
+        "guia-atividade-fisica-brasil-2021-p049-03",
+        "cochrane-exercise-chronic-low-back-pain-2021-s001-19"
+      ],
+      "notas": {
+        "pergunta+contextualizado": [
+          0.067542,
+          0.055837,
+          0.042095,
+          0.028919
+        ],
+        "pergunta+trecho": [
+          0.099343,
+          0.057741,
+          0.048303,
+          0.031608
+        ],
+        "subpergunta+contextualizado": [
+          0.050071,
+          0.034675,
+          0.040292,
+          0.042887
+        ],
+        "subpergunta+trecho": [
+          0.053778,
+          0.032334,
+          0.037499,
+          0.045786
+        ],
+        "maior+contextualizado": [
+          0.067542,
+          0.055837,
+          0.042095,
+          0.042887
+        ],
+        "maior+trecho": [
+          0.099343,
+          0.057741,
+          0.048303,
+          0.045786
+        ]
+      }
+    },
+    {
+      "id": "T14",
+      "relevantes": [
+        true,
+        false,
+        false,
+        true
+      ],
+      "chunk_ids": [
+        "guia-atividade-fisica-brasil-2021-p030-02",
+        "guia-atividade-fisica-brasil-2021-p041-02",
+        "guia-atividade-fisica-brasil-2021-p025-01",
+        "guia-atividade-fisica-brasil-2021-p046-02"
+      ],
+      "notas": {
+        "pergunta+contextualizado": [
+          0.27543,
+          0.260737,
+          0.222948,
+          0.183474
+        ],
+        "pergunta+trecho": [
+          0.341995,
+          0.228295,
+          0.268342,
+          0.192171
+        ],
+        "subpergunta+contextualizado": [
+          0.096436,
+          0.039894,
+          0.06391,
+          0.122458
+        ],
+        "subpergunta+trecho": [
+          0.214348,
+          0.048558,
+          0.087061,
+          0.145655
+        ],
+        "maior+contextualizado": [
+          0.27543,
+          0.260737,
+          0.222948,
+          0.183474
+        ],
+        "maior+trecho": [
+          0.341995,
+          0.228295,
+          0.268342,
+          0.192171
+        ]
+      }
+    },
+    {
+      "id": "T15",
+      "relevantes": [
+        false,
+        true,
+        true,
+        true
+      ],
+      "chunk_ids": [
+        "cochrane-exercise-chronic-low-back-pain-2021-s001-03",
+        "cochrane-exercise-chronic-low-back-pain-2021-s001-01",
+        "cochrane-exercise-chronic-low-back-pain-2021-s001-19",
+        "cochrane-exercise-chronic-low-back-pain-2021-s001-18"
+      ],
+      "notas": {
+        "pergunta+contextualizado": [
+          0.588528,
+          0.550693,
+          0.549044,
+          0.530532
+        ],
+        "pergunta+trecho": [
+          0.573006,
+          0.530315,
+          0.507213,
+          0.123034
+        ],
+        "subpergunta+contextualizado": [
+          0.601562,
+          0.555307,
+          0.654198,
+          0.694994
+        ],
+        "subpergunta+trecho": [
+          0.582291,
+          0.54594,
+          0.572173,
+          0.194346
+        ],
+        "maior+contextualizado": [
+          0.601562,
+          0.555307,
+          0.654198,
+          0.694994
+        ],
+        "maior+trecho": [
+          0.582291,
+          0.54594,
+          0.572173,
+          0.194346
+        ]
+      }
+    },
+    {
+      "id": "T16",
+      "relevantes": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "chunk_ids": [
+        "jospt-rotator-cuff-tendinopathy-cpg-2025-p037-01",
+        "cochrane-exercise-chronic-low-back-pain-2021-s001-13",
+        "jospt-rotator-cuff-tendinopathy-cpg-2025-p039-08",
+        "guia-atividade-fisica-brasil-2021-p043-02"
+      ],
+      "notas": {
+        "pergunta+contextualizado": [
+          0.045645,
+          0.040988,
+          0.040742,
+          0.036759
+        ],
+        "pergunta+trecho": [
+          0.05615,
+          0.057694,
+          0.044075,
+          0.042156
+        ],
+        "subpergunta+contextualizado": [
+          0.051578,
+          0.046966,
+          0.041439,
+          0.024595
+        ],
+        "subpergunta+trecho": [
+          0.058653,
+          0.063872,
+          0.044536,
+          0.026061
+        ],
+        "maior+contextualizado": [
+          0.051578,
+          0.046966,
+          0.041439,
+          0.036759
+        ],
+        "maior+trecho": [
+          0.058653,
+          0.063872,
+          0.044536,
+          0.042156
+        ]
+      }
+    },
+    {
+      "id": "T17",
+      "relevantes": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "chunk_ids": [
+        "guia-atividade-fisica-brasil-2021-p022-02",
+        "guia-atividade-fisica-brasil-2021-p008-01",
+        "cochrane-exercise-chronic-low-back-pain-2021-s001-13",
+        "cochrane-exercise-chronic-low-back-pain-2021-s001-10"
+      ],
+      "notas": {
+        "pergunta+contextualizado": [
+          0.159031,
+          0.086733,
+          0.055226,
+          0.051929
+        ],
+        "pergunta+trecho": [
+          0.106351,
+          0.093706,
+          0.096178,
+          0.098507
+        ],
+        "subpergunta+contextualizado": [
+          0.047962,
+          0.039522,
+          0.058883,
+          0.068095
+        ],
+        "subpergunta+trecho": [
+          0.04761,
+          0.034858,
+          0.092,
+          0.104486
+        ],
+        "maior+contextualizado": [
+          0.159031,
+          0.086733,
+          0.058883,
+          0.068095
+        ],
+        "maior+trecho": [
+          0.106351,
+          0.093706,
+          0.096178,
+          0.104486
+        ]
+      }
+    },
+    {
+      "id": "T18",
+      "relevantes": [
+        true,
+        false,
+        false,
+        false
+      ],
+      "chunk_ids": [
+        "jospt-ankle-ligament-sprains-cpg-2021-p027-02",
+        "jospt-ankle-ligament-sprains-cpg-2021-p028-05",
+        "guia-atividade-fisica-brasil-2021-p010-02",
+        "guia-atividade-fisica-brasil-2021-p029-02"
+      ],
+      "notas": {
+        "pergunta+contextualizado": [
+          0.523394,
+          0.276265,
+          0.083587,
+          0.060235
+        ],
+        "pergunta+trecho": [
+          0.596536,
+          0.375066,
+          0.0968,
+          0.066427
+        ],
+        "subpergunta+contextualizado": [
+          0.620212,
+          0.454549,
+          0.039678,
+          0.056835
+        ],
+        "subpergunta+trecho": [
+          0.68321,
+          0.564462,
+          0.045458,
+          0.075643
+        ],
+        "maior+contextualizado": [
+          0.620212,
+          0.454549,
+          0.083587,
+          0.060235
+        ],
+        "maior+trecho": [
+          0.68321,
+          0.564462,
+          0.0968,
+          0.075643
+        ]
+      }
+    },
+    {
+      "id": "T19",
+      "relevantes": [
+        true,
+        false,
+        false,
+        false
+      ],
+      "chunk_ids": [
+        "jospt-ankle-ligament-sprains-cpg-2021-p028-05",
+        "cochrane-exercise-chronic-low-back-pain-2021-s001-01",
+        "jospt-rotator-cuff-tendinopathy-cpg-2025-p027-09",
+        "cochrane-exercise-chronic-low-back-pain-2021-s001-07"
+      ],
+      "notas": {
+        "pergunta+contextualizado": [
+          0.269935,
+          0.139644,
+          0.113846,
+          0.091951
+        ],
+        "pergunta+trecho": [
+          0.333077,
+          0.158122,
+          0.055126,
+          0.100637
+        ],
+        "subpergunta+contextualizado": [
+          0.477716,
+          0.286498,
+          0.195043,
+          0.21341
+        ],
+        "subpergunta+trecho": [
+          0.552591,
+          0.279603,
+          0.170822,
+          0.138882
+        ],
+        "maior+contextualizado": [
+          0.477716,
+          0.286498,
+          0.195043,
+          0.21341
+        ],
+        "maior+trecho": [
+          0.552591,
+          0.279603,
+          0.170822,
+          0.138882
+        ]
+      }
+    },
+    {
+      "id": "T20",
+      "relevantes": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "chunk_ids": [
+        "guia-atividade-fisica-brasil-2021-p042-02",
+        "guia-atividade-fisica-brasil-2021-p026-02",
+        "iusca-hypertrophy-position-stand-2021-p011-02",
+        "hhs-physical-activity-scientific-report-2018-p456-01"
+      ],
+      "notas": {
+        "pergunta+contextualizado": [
+          0.20541,
+          0.150648,
+          0.131186,
+          0.089472
+        ],
+        "pergunta+trecho": [
+          0.186472,
+          0.125426,
+          0.177058,
+          0.099976
+        ],
+        "subpergunta+contextualizado": [
+          0.094493,
+          0.065047,
+          0.324768,
+          0.202825
+        ],
+        "subpergunta+trecho": [
+          0.080348,
+          0.067361,
+          0.367373,
+          0.288998
+        ],
+        "maior+contextualizado": [
+          0.20541,
+          0.150648,
+          0.324768,
+          0.202825
+        ],
+        "maior+trecho": [
+          0.186472,
+          0.125426,
+          0.367373,
+          0.288998
+        ]
+      }
+    },
+    {
+      "id": "T21",
+      "relevantes": [
+        true,
+        false,
+        false,
+        false
+      ],
+      "chunk_ids": [
+        "iusca-hypertrophy-position-stand-2021-p009-06",
+        "kassiano-exercise-variation-2022-p005-05",
+        "hhs-physical-activity-scientific-report-2018-p456-01",
+        "guia-atividade-fisica-brasil-2021-p025-01"
+      ],
+      "notas": {
+        "pergunta+contextualizado": [
+          0.16551,
+          0.142084,
+          0.118299,
+          0.06106
+        ],
+        "pergunta+trecho": [
+          0.207329,
+          0.164722,
+          0.146623,
+          0.089973
+        ],
+        "subpergunta+contextualizado": [
+          0.261889,
+          0.108129,
+          0.135209,
+          0.060919
+        ],
+        "subpergunta+trecho": [
+          0.322804,
+          0.155564,
+          0.175153,
+          0.077168
+        ],
+        "maior+contextualizado": [
+          0.261889,
+          0.142084,
+          0.135209,
+          0.06106
+        ],
+        "maior+trecho": [
+          0.322804,
+          0.164722,
+          0.175153,
+          0.089973
+        ]
+      }
+    },
+    {
+      "id": "T22",
+      "relevantes": [
+        true,
+        true,
+        false,
+        false
+      ],
+      "chunk_ids": [
+        "iusca-hypertrophy-position-stand-2021-p008-05",
+        "iusca-hypertrophy-position-stand-2021-p010-02",
+        "guia-atividade-fisica-brasil-2021-p030-02",
+        "guia-atividade-fisica-brasil-2021-p047-02"
+      ],
+      "notas": {
+        "pergunta+contextualizado": [
+          0.136978,
+          0.124579,
+          0.083965,
+          0.079387
+        ],
+        "pergunta+trecho": [
+          0.130285,
+          0.146321,
+          0.105619,
+          0.071923
+        ],
+        "subpergunta+contextualizado": [
+          0.165818,
+          0.306083,
+          0.08804,
+          0.037021
+        ],
+        "subpergunta+trecho": [
+          0.153463,
+          0.356669,
+          0.152071,
+          0.039502
+        ],
+        "maior+contextualizado": [
+          0.165818,
+          0.306083,
+          0.08804,
+          0.079387
+        ],
+        "maior+trecho": [
+          0.153463,
+          0.356669,
+          0.152071,
+          0.071923
+        ]
+      }
+    },
+    {
+      "id": "T23",
+      "relevantes": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "chunk_ids": [
+        "guia-atividade-fisica-brasil-2021-p025-01",
+        "guia-atividade-fisica-brasil-2021-p046-02",
+        "kassiano-exercise-variation-2022-p001-02",
+        "schumann-concurrent-training-2022-p008-02"
+      ],
+      "notas": {
+        "pergunta+contextualizado": [
+          0.147421,
+          0.131854,
+          0.075375,
+          0.068883
+        ],
+        "pergunta+trecho": [
+          0.197566,
+          0.135967,
+          0.038162,
+          0.064522
+        ],
+        "subpergunta+contextualizado": [
+          0.152769,
+          0.220473,
+          0.380772,
+          0.25978
+        ],
+        "subpergunta+trecho": [
+          0.209174,
+          0.248029,
+          0.129057,
+          0.106285
+        ],
+        "maior+contextualizado": [
+          0.152769,
+          0.220473,
+          0.380772,
+          0.25978
+        ],
+        "maior+trecho": [
+          0.209174,
+          0.248029,
+          0.129057,
+          0.106285
+        ]
+      }
+    },
+    {
+      "id": "T24",
+      "relevantes": [
+        true,
+        false,
+        false,
+        false
+      ],
+      "chunk_ids": [
+        "kassiano-exercise-variation-2022-p004-04",
+        "guia-atividade-fisica-brasil-2021-p049-03",
+        "guia-atividade-fisica-brasil-2021-p041-01",
+        "cochrane-exercise-chronic-low-back-pain-2021-s001-11"
+      ],
+      "notas": {
+        "pergunta+contextualizado": [
+          0.123259,
+          0.074367,
+          0.069894,
+          0.04943
+        ],
+        "pergunta+trecho": [
+          0.148998,
+          0.066414,
+          0.073944,
+          0.044376
+        ],
+        "subpergunta+contextualizado": [
+          0.599943,
+          0.035005,
+          0.028363,
+          0.106065
+        ],
+        "subpergunta+trecho": [
+          0.599263,
+          0.03666,
+          0.029909,
+          0.110469
+        ],
+        "maior+contextualizado": [
+          0.599943,
+          0.074367,
+          0.069894,
+          0.106065
+        ],
+        "maior+trecho": [
+          0.599263,
+          0.066414,
+          0.073944,
+          0.110469
+        ]
+      }
+    },
+    {
+      "id": "T25",
+      "relevantes": [
+        true,
+        true,
+        false,
+        false
+      ],
+      "chunk_ids": [
+        "bernardez-vazquez-training-variables-2022-p009-04",
+        "moesgaard-periodization-2022-p012-02",
+        "moesgaard-periodization-2022-p014-06",
+        "acsm-resistance-training-position-stand-2026-s003-13"
+      ],
+      "notas": {
+        "pergunta+contextualizado": [
+          0.323198,
+          0.311949,
+          0.282683,
+          0.215764
+        ],
+        "pergunta+trecho": [
+          0.392523,
+          0.344355,
+          0.265931,
+          0.231491
+        ],
+        "subpergunta+contextualizado": [
+          0.573634,
+          0.457625,
+          0.580046,
+          0.185053
+        ],
+        "subpergunta+trecho": [
+          0.611481,
+          0.27074,
+          0.331027,
+          0.27149
+        ],
+        "maior+contextualizado": [
+          0.573634,
+          0.457625,
+          0.580046,
+          0.215764
+        ],
+        "maior+trecho": [
+          0.611481,
+          0.344355,
+          0.331027,
+          0.27149
+        ]
+      }
+    },
+    {
+      "id": "T26",
+      "relevantes": [
+        true,
+        false,
+        true,
+        true
+      ],
+      "chunk_ids": [
+        "bernardez-vazquez-training-variables-2022-p009-02",
+        "iusca-hypertrophy-position-stand-2021-p005-05",
+        "walsh-sleep-athlete-2021-p007-07",
+        "walsh-sleep-athlete-2021-p007-12"
+      ],
+      "notas": {
+        "pergunta+contextualizado": [
+          0.373015,
+          0.156846,
+          0.058894,
+          0.058894
+        ],
+        "pergunta+trecho": [
+          0.394975,
+          0.129018,
+          0.074688,
+          0.074688
+        ],
+        "subpergunta+contextualizado": [
+          0.694981,
+          0.191623,
+          0.377048,
+          0.377048
+        ],
+        "subpergunta+trecho": [
+          0.809203,
+          0.147953,
+          0.424319,
+          0.424319
+        ],
+        "maior+contextualizado": [
+          0.694981,
+          0.191623,
+          0.377048,
+          0.377048
+        ],
+        "maior+trecho": [
+          0.809203,
+          0.147953,
+          0.424319,
+          0.424319
+        ]
+      }
+    },
+    {
+      "id": "T27",
+      "relevantes": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "chunk_ids": [
+        "iusca-hypertrophy-position-stand-2021-p009-05",
+        "schoenfeld-grgic-range-of-motion-2020-p005-05",
+        "guia-atividade-fisica-brasil-2021-p009-02",
+        "guia-atividade-fisica-brasil-2021-p025-01"
+      ],
+      "notas": {
+        "pergunta+contextualizado": [
+          0.142723,
+          0.07985,
+          0.065823,
+          0.053593
+        ],
+        "pergunta+trecho": [
+          0.114574,
+          0.082832,
+          0.084125,
+          0.056423
+        ],
+        "subpergunta+contextualizado": [
+          0.396326,
+          0.10963,
+          0.030454,
+          0.031417
+        ],
+        "subpergunta+trecho": [
+          0.347721,
+          0.149454,
+          0.034592,
+          0.040144
+        ],
+        "maior+contextualizado": [
+          0.396326,
+          0.10963,
+          0.065823,
+          0.053593
+        ],
+        "maior+trecho": [
+          0.347721,
+          0.149454,
+          0.084125,
+          0.056423
+        ]
+      }
+    },
+    {
+      "id": "T28",
+      "relevantes": [
+        true,
+        false,
+        false,
+        false
+      ],
+      "chunk_ids": [
+        "iusca-hypertrophy-position-stand-2021-p019-05",
+        "jospt-ankle-ligament-sprains-cpg-2021-p029-07",
+        "guia-atividade-fisica-brasil-2021-p041-02",
+        "guia-atividade-fisica-brasil-2021-p025-02"
+      ],
+      "notas": {
+        "pergunta+contextualizado": [
+          0.183884,
+          0.091382,
+          0.075489,
+          0.069105
+        ],
+        "pergunta+trecho": [
+          0.120927,
+          0.072214,
+          0.07841,
+          0.067413
+        ],
+        "subpergunta+contextualizado": [
+          0.138035,
+          0.034537,
+          0.041348,
+          0.044821
+        ],
+        "subpergunta+trecho": [
+          0.126464,
+          0.038898,
+          0.045012,
+          0.046986
+        ],
+        "maior+contextualizado": [
+          0.183884,
+          0.091382,
+          0.075489,
+          0.069105
+        ],
+        "maior+trecho": [
+          0.126464,
+          0.072214,
+          0.07841,
+          0.067413
+        ]
+      }
+    },
+    {
+      "id": "T29",
+      "relevantes": [
+        true,
+        true,
+        false,
+        false
+      ],
+      "chunk_ids": [
+        "singer-rest-interval-2024-p012-04",
+        "singer-rest-interval-2024-p012-03",
+        "guia-atividade-fisica-brasil-2021-p021-02",
+        "guia-atividade-fisica-brasil-2021-p030-02"
+      ],
+      "notas": {
+        "pergunta+contextualizado": [
+          0.395721,
+          0.390025,
+          0.044303,
+          0.040329
+        ],
+        "pergunta+trecho": [
+          0.440822,
+          0.420118,
+          0.054736,
+          0.047147
+        ],
+        "subpergunta+contextualizado": [
+          0.705699,
+          0.736006,
+          0.029024,
+          0.033139
+        ],
+        "subpergunta+trecho": [
+          0.325348,
+          0.738041,
+          0.030293,
+          0.05623
+        ],
+        "maior+contextualizado": [
+          0.705699,
+          0.736006,
+          0.044303,
+          0.040329
+        ],
+        "maior+trecho": [
+          0.440822,
+          0.738041,
+          0.054736,
+          0.05623
+        ]
+      }
+    },
+    {
+      "id": "T30",
+      "relevantes": [
+        false,
+        true,
+        true,
+        false
+      ],
+      "chunk_ids": [
+        "hhs-physical-activity-scientific-report-2018-p228-03",
+        "walsh-sleep-athlete-2021-p002-04",
+        "walsh-sleep-athlete-2021-p002-03",
+        "guia-atividade-fisica-brasil-2021-p033-02"
+      ],
+      "notas": {
+        "pergunta+contextualizado": [
+          0.134207,
+          0.105052,
+          0.093428,
+          0.047975
+        ],
+        "pergunta+trecho": [
+          0.10203,
+          0.137628,
+          0.106256,
+          0.044193
+        ],
+        "subpergunta+contextualizado": [
+          0.142976,
+          0.399618,
+          0.379054,
+          0.0335
+        ],
+        "subpergunta+trecho": [
+          0.160696,
+          0.397015,
+          0.480281,
+          0.032727
+        ],
+        "maior+contextualizado": [
+          0.142976,
+          0.399618,
+          0.379054,
+          0.047975
+        ],
+        "maior+trecho": [
+          0.160696,
+          0.397015,
+          0.480281,
+          0.044193
+        ]
+      }
+    },
+    {
+      "id": "T31",
+      "relevantes": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "chunk_ids": [
+        "guia-atividade-fisica-brasil-2021-p041-02",
+        "guia-atividade-fisica-brasil-2021-p008-01",
+        "hhs-physical-activity-scientific-report-2018-p018-04",
+        "jospt-low-back-pain-cpg-revision-2021-s015-78"
+      ],
+      "notas": {
+        "pergunta+contextualizado": [
+          0.083183,
+          0.074515,
+          0.050684,
+          0.038554
+        ],
+        "pergunta+trecho": [
+          0.159097,
+          0.063309,
+          0.058249,
+          0.055348
+        ],
+        "subpergunta+contextualizado": [
+          0.071539,
+          0.03908,
+          0.064737,
+          0.052193
+        ],
+        "subpergunta+trecho": [
+          0.086937,
+          0.036429,
+          0.049991,
+          0.070652
+        ],
+        "maior+contextualizado": [
+          0.083183,
+          0.074515,
+          0.064737,
+          0.052193
+        ],
+        "maior+trecho": [
+          0.159097,
+          0.063309,
+          0.058249,
+          0.070652
+        ]
+      }
+    },
+    {
+      "id": "T32",
+      "relevantes": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "chunk_ids": [
+        "cochrane-exercise-chronic-low-back-pain-2021-s001-01",
+        "cochrane-exercise-chronic-low-back-pain-2021-s001-21",
+        "jospt-rotator-cuff-tendinopathy-cpg-2025-p027-03",
+        "cochrane-exercise-chronic-low-back-pain-2021-s001-07"
+      ],
+      "notas": {
+        "pergunta+contextualizado": [
+          0.192996,
+          0.151278,
+          0.055436,
+          0.150895
+        ],
+        "pergunta+trecho": [
+          0.205545,
+          0.161311,
+          0.073411,
+          0.076628
+        ],
+        "subpergunta+contextualizado": [
+          0.102144,
+          0.1149,
+          0.043454,
+          0.079899
+        ],
+        "subpergunta+trecho": [
+          0.108378,
+          0.15804,
+          0.063053,
+          0.048473
+        ],
+        "maior+contextualizado": [
+          0.192996,
+          0.151278,
+          0.055436,
+          0.150895
+        ],
+        "maior+trecho": [
+          0.205545,
+          0.161311,
+          0.073411,
+          0.076628
+        ]
+      }
+    },
+    {
+      "id": "T33",
+      "relevantes": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "chunk_ids": [
+        "guia-atividade-fisica-brasil-2021-p027-03",
+        "cochrane-exercise-chronic-low-back-pain-2021-s001-21",
+        "cochrane-exercise-chronic-low-back-pain-2021-s001-10",
+        "guia-atividade-fisica-brasil-2021-p050-01"
+      ],
+      "notas": {
+        "pergunta+contextualizado": [
+          0.086402,
+          0.085957,
+          0.080622,
+          0.066432
+        ],
+        "pergunta+trecho": [
+          0.12308,
+          0.093973,
+          0.077096,
+          0.090914
+        ],
+        "subpergunta+contextualizado": [
+          0.047734,
+          0.061917,
+          0.139934,
+          0.05062
+        ],
+        "subpergunta+trecho": [
+          0.072009,
+          0.051514,
+          0.103118,
+          0.05965
+        ],
+        "maior+contextualizado": [
+          0.086402,
+          0.085957,
+          0.139934,
+          0.066432
+        ],
+        "maior+trecho": [
+          0.12308,
+          0.093973,
+          0.103118,
+          0.090914
+        ]
+      }
+    },
+    {
+      "id": "T34",
+      "relevantes": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "chunk_ids": [
+        "guia-atividade-fisica-brasil-2021-p043-02",
+        "guia-atividade-fisica-brasil-2021-p050-01",
+        "hhs-physical-activity-scientific-report-2018-p027-02",
+        "hhs-physical-activity-scientific-report-2018-p026-03"
+      ],
+      "notas": {
+        "pergunta+contextualizado": [
+          0.095394,
+          0.090152,
+          0.023458,
+          0.023262
+        ],
+        "pergunta+trecho": [
+          0.111318,
+          0.089814,
+          0.023469,
+          0.023392
+        ],
+        "subpergunta+contextualizado": [
+          0.045116,
+          0.130456,
+          0.039739,
+          0.035841
+        ],
+        "subpergunta+trecho": [
+          0.081265,
+          0.126262,
+          0.037338,
+          0.036839
+        ],
+        "maior+contextualizado": [
+          0.095394,
+          0.130456,
+          0.039739,
+          0.035841
+        ],
+        "maior+trecho": [
+          0.111318,
+          0.126262,
+          0.037338,
+          0.036839
+        ]
+      }
+    },
+    {
+      "id": "T35",
+      "relevantes": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "chunk_ids": [
+        "cochrane-exercise-chronic-low-back-pain-2021-s001-01",
+        "cochrane-exercise-chronic-low-back-pain-2021-s001-21",
+        "guia-atividade-fisica-brasil-2021-p010-01",
+        "guia-atividade-fisica-brasil-2021-p044-01"
+      ],
+      "notas": {
+        "pergunta+contextualizado": [
+          0.163201,
+          0.121076,
+          0.033436,
+          0.031227
+        ],
+        "pergunta+trecho": [
+          0.174334,
+          0.108741,
+          0.043873,
+          0.034703
+        ],
+        "subpergunta+contextualizado": [
+          0.160046,
+          0.143499,
+          0.030728,
+          0.02716
+        ],
+        "subpergunta+trecho": [
+          0.181854,
+          0.221981,
+          0.034308,
+          0.031362
+        ],
+        "maior+contextualizado": [
+          0.163201,
+          0.143499,
+          0.033436,
+          0.031227
+        ],
+        "maior+trecho": [
+          0.181854,
+          0.221981,
+          0.043873,
+          0.034703
+        ]
+      }
+    },
+    {
+      "id": "T36",
+      "relevantes": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "chunk_ids": [
+        "jospt-rotator-cuff-tendinopathy-cpg-2025-p034-01",
+        "jospt-rotator-cuff-tendinopathy-cpg-2025-p039-03",
+        "cochrane-exercise-chronic-low-back-pain-2021-s001-03",
+        "guia-atividade-fisica-brasil-2021-p015-01"
+      ],
+      "notas": {
+        "pergunta+contextualizado": [
+          0.098691,
+          0.075225,
+          0.047492,
+          0.04322
+        ],
+        "pergunta+trecho": [
+          0.128014,
+          0.100266,
+          0.057267,
+          0.036007
+        ],
+        "subpergunta+contextualizado": [
+          0.314101,
+          0.290046,
+          0.045776,
+          0.024935
+        ],
+        "subpergunta+trecho": [
+          0.429005,
+          0.341917,
+          0.050078,
+          0.024023
+        ],
+        "maior+contextualizado": [
+          0.314101,
+          0.290046,
+          0.047492,
+          0.04322
+        ],
+        "maior+trecho": [
+          0.429005,
+          0.341917,
+          0.057267,
+          0.036007
+        ]
+      }
+    },
+    {
+      "id": "T37",
+      "relevantes": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "chunk_ids": [
+        "jospt-rotator-cuff-tendinopathy-cpg-2025-p040-01",
+        "jospt-rotator-cuff-tendinopathy-cpg-2025-p037-01",
+        "guia-atividade-fisica-brasil-2021-p018-03",
+        "guia-atividade-fisica-brasil-2021-p014-02"
+      ],
+      "notas": {
+        "pergunta+contextualizado": [
+          0.051556,
+          0.046453,
+          0.04265,
+          0.041048
+        ],
+        "pergunta+trecho": [
+          0.079348,
+          0.084601,
+          0.041144,
+          0.036299
+        ],
+        "subpergunta+contextualizado": [
+          0.04821,
+          0.051042,
+          0.032302,
+          0.033691
+        ],
+        "subpergunta+trecho": [
+          0.084268,
+          0.08249,
+          0.03939,
+          0.028018
+        ],
+        "maior+contextualizado": [
+          0.051556,
+          0.051042,
+          0.04265,
+          0.041048
+        ],
+        "maior+trecho": [
+          0.084268,
+          0.084601,
+          0.041144,
+          0.036299
+        ]
+      }
+    },
+    {
+      "id": "T39",
+      "relevantes": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "chunk_ids": [
+        "cochrane-exercise-chronic-low-back-pain-2021-s001-01",
+        "jospt-rotator-cuff-tendinopathy-cpg-2025-p038-07",
+        "jospt-rotator-cuff-tendinopathy-cpg-2025-p027-09",
+        "cochrane-exercise-chronic-low-back-pain-2021-s001-11"
+      ],
+      "notas": {
+        "pergunta+contextualizado": [
+          0.125337,
+          0.089041,
+          0.067994,
+          0.064947
+        ],
+        "pergunta+trecho": [
+          0.162187,
+          0.093009,
+          0.036334,
+          0.100255
+        ],
+        "subpergunta+contextualizado": [
+          0.068552,
+          0.170827,
+          0.173112,
+          0.058571
+        ],
+        "subpergunta+trecho": [
+          0.074675,
+          0.174136,
+          0.145412,
+          0.06382
+        ],
+        "maior+contextualizado": [
+          0.125337,
+          0.170827,
+          0.173112,
+          0.064947
+        ],
+        "maior+trecho": [
+          0.162187,
+          0.174136,
+          0.145412,
+          0.100255
+        ]
+      }
+    },
+    {
+      "id": "T40",
+      "relevantes": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "chunk_ids": [
+        "guia-atividade-fisica-brasil-2021-p041-02",
+        "guia-atividade-fisica-brasil-2021-p046-03",
+        "cochrane-exercise-chronic-low-back-pain-2021-s001-08",
+        "cochrane-exercise-chronic-low-back-pain-2021-s001-01"
+      ],
+      "notas": {
+        "pergunta+contextualizado": [
+          0.088737,
+          0.082503,
+          0.066574,
+          0.058093
+        ],
+        "pergunta+trecho": [
+          0.108243,
+          0.086601,
+          0.079415,
+          0.071122
+        ],
+        "subpergunta+contextualizado": [
+          0.038481,
+          0.039991,
+          0.058834,
+          0.072644
+        ],
+        "subpergunta+trecho": [
+          0.038245,
+          0.030558,
+          0.038863,
+          0.064258
+        ],
+        "maior+contextualizado": [
+          0.088737,
+          0.082503,
+          0.066574,
+          0.072644
+        ],
+        "maior+trecho": [
+          0.108243,
+          0.086601,
+          0.079415,
+          0.071122
+        ]
+      }
+    }
+  ]
+}
