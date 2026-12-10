@@ -154,3 +154,38 @@ def test_sem_llm_nenhuma_acao_e_a_resposta_nao_muda(servico):
     desligado = servico(None, ligado=False).enviar(AREA_NUTRICAO, "u2", "c2", "bebi 500 ml de água",
                                                    contexto=CONTEXTO)
     assert ligado.acoes == [] and ligado.texto == desligado.texto
+
+
+def test_reescrita_marca_o_registro_so_com_a_chave_e_isso_chama_as_acoes(servico):
+    from src.orquestrador.reescrita import INSTRUCAO_REGISTRO
+
+    chamadas = []
+
+    def llm(sistema, usuario):
+        chamadas.append(sistema)
+        if sistema == SISTEMA_ACOES:
+            return {"acoes": [{"tipo": "refeicao.registrar", "refeicao_id": "m-almoco", "status": "completed",
+                               "quando": "hoje"}]}
+        return {"pergunta_completa": "almoço do plano ok", "subperguntas": [], "intencao": "social",
+                "conversa_social": {"tipo": "outro", "resposta": "Boa!"}, "registro": True}
+    # Mensagem sem o vocabulário do pré-filtro: só o campo da reescrita chama as ações.
+    servico(llm).enviar(AREA_NUTRICAO, "u1", "c0", "oi")  # a primeira mensagem é respondida pelas regras
+    resposta = servico(llm).enviar(AREA_NUTRICAO, "u1", "c0", "o do meio-dia foi certinho ✅", contexto=CONTEXTO)
+    assert [a.argumentos for a in resposta.acoes] == [{"mealId": "m-almoco", "status": "completed"}]
+    assert any(INSTRUCAO_REGISTRO in s for s in chamadas)
+    chamadas.clear()
+    servico(llm, ligado=False).enviar(AREA_NUTRICAO, "u2", "c2", "oi")
+    servico(llm, ligado=False).enviar(AREA_NUTRICAO, "u2", "c2", "o do meio-dia foi certinho ✅", contexto=CONTEXTO)
+    assert not any(INSTRUCAO_REGISTRO in s for s in chamadas)
+
+
+def test_validar_le_o_registro_so_quando_e_booleano():
+    from src.orquestrador.reescrita import reescrever
+
+    def llm(sistema, usuario):
+        return {"pergunta_completa": "x", "subperguntas": [], "registro": "sim"}
+    assert reescrever("x", [], llm, com_registro=True).registro is None
+    assert reescrever("x", [], lambda s, u: {"pergunta_completa": "x", "subperguntas": [], "registro": True},
+                      com_registro=True).registro is True
+    assert reescrever("x", [], lambda s, u: {"pergunta_completa": "x", "subperguntas": [], "registro": True}
+                      ).registro is None

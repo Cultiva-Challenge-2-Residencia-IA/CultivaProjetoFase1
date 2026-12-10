@@ -207,9 +207,13 @@ def _refeicoes_do_plano(refeicoes: Sequence[Any]) -> Dict[str, str]:
     return plano
 
 
-def propor_acoes(mensagem: str, contexto: Any, llm: Optional[LLMJson]) -> List[AcaoProposta]:
-    """As ações da mensagem, já conferidas. `contexto` é o `ContextoDoApp` do pedido (ou None)."""
-    if llm is None or not pode_ter_acao(mensagem):
+def propor_acoes(mensagem: str, contexto: Any, llm: Optional[LLMJson],
+                 registro: Optional[bool] = None) -> List[AcaoProposta]:
+    """As ações da mensagem, já conferidas. `contexto` é o `ContextoDoApp` do pedido (ou None).
+
+    O LLM das ações só é chamado se a reescrita marcou o pedido de registro (`registro`) ou se o
+    pré-filtro por vocabulário disparou (segundo ciclo da #180)."""
+    if llm is None or not (registro or pode_ter_acao(mensagem)):
         return []
     hoje = _data_local(getattr(contexto, "data_local", None))
     nutricao = getattr(contexto, "nutricao", None)

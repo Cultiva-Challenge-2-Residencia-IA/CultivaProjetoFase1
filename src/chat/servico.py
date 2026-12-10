@@ -717,13 +717,14 @@ class ServicoDeChat:
                     return fixa
                 raiz.update(input={"chat": chat, "mensagem": mensagem})
                 tempos: Dict[str, float] = {"portoes": portoes}
+                sinais: Dict[str, Any] = {}
                 resposta = self._responder(chat, usuario_id, conversa_id, mensagem, top_k, tempos,
-                                           contexto=contexto)
+                                           contexto=contexto, sinais=sinais)
                 # Só a mensagem que passou pelos Portões pode virar Fato do Usuário ou ação proposta.
                 self._extrair(usuario_id, conversa_id, mensagem)
                 if self.acoes_propostas:
                     inicio_acoes = time.perf_counter()
-                    resposta.acoes = propor_acoes(mensagem, contexto, self.llm)
+                    resposta.acoes = propor_acoes(mensagem, contexto, self.llm, sinais.get("registro"))
                     tempos["acoes"] = time.perf_counter() - inicio_acoes
                 tempos["total"] = time.perf_counter() - inicio
                 resposta.tempos = {etapa: round(segundos, 3) for etapa, segundos in tempos.items()}
@@ -783,7 +784,8 @@ class ServicoDeChat:
             mascarado = [Mensagem(m.papel, mascarar_dados_pessoais(m.texto), m.area, list(m.areas))
                          for m in historico]
             reescrita = reescrever(mascarar_dados_pessoais(mensagem), mascarado, self.llm,
-                                   fatos_candidatos=candidatos_em_texto(candidatos), com_intencao=self.intencao)
+                                   fatos_candidatos=candidatos_em_texto(candidatos), com_intencao=self.intencao,
+                                   com_registro=self.acoes_propostas)
         else:
             reescrita = reescrever(mensagem, historico, None)
         # As regras olham a mensagem e a pergunta completa: a reescrita resolve a continuação, mas às
@@ -837,8 +839,11 @@ class ServicoDeChat:
 
     def _responder(self, chat: str, usuario_id: str, conversa_id: str, mensagem: str,
                    top_k: int, tempos: Optional[Dict[str, float]] = None,
-                   contexto: Optional[ContextoDoApp] = None) -> RespostaDoChat:
+                   contexto: Optional[ContextoDoApp] = None,
+                   sinais: Optional[Dict[str, Any]] = None) -> RespostaDoChat:
+        """`sinais` recebe o que a reescrita marcou para depois da resposta, como o pedido de registro (#180)."""
         tempos = {} if tempos is None else tempos
+        sinais = {} if sinais is None else sinais
         # Conversa social: as regras respondem na hora na primeira mensagem da Conversa (a saudação
         # inicial não espera o LLM) e sempre que a reescrita não usa LLM; nas demais, a reescrita decide.
         social_pelas_regras = tipo_social(mensagem)
@@ -858,6 +863,7 @@ class ServicoDeChat:
         candidatos = self._candidatos(usuario_id) if (self.llm is not None and self.reescrita_com_llm) else []
         inicio = time.perf_counter()
         reescrita, regras, subperguntas = self._rotear(chat, mensagem, historico, candidatos)
+        sinais["registro"] = reescrita.registro
         tempos["roteamento"] = time.perf_counter() - inicio
         redirecionamento = None
 
