@@ -176,6 +176,8 @@ class TacoDeterministicTool:
                 enriched["selenium_mcg"] = TBCA_SELENIUM_REFERENCE_MCG[desc_norm]
             segmentos = [seg.strip() for seg in desc_norm.split(",")]
             primeiro = _palavras(segmentos[0]) if segmentos else []
+            # Segmentos de uma palavra só, depois do primeiro ("carioca" em "Feijão, carioca, cozido").
+            enriched["_segmentos"] = {" ".join(_palavras(seg)) for seg in segmentos[1:] if len(_palavras(seg)) == 1}
             enriched["_primeiro"] = set(primeiro)
             enriched["_cabeca"] = primeiro[0] if primeiro else ""
             enriched["_palavras"] = set(_palavras(desc_norm))
@@ -296,19 +298,33 @@ class TacoDeterministicTool:
         palavras = [p for p in _palavras(norm) if p not in _PALAVRAS_VAZIAS]
         if not palavras:
             return []
-        pontuados: List[Tuple[float, int, int, Dict[str, Any]]] = []
+        pontuados = self._pontuar(palavras, lambda f: [p for p in palavras if p in f["_primeiro"]])
+        if not pontuados:
+            # Nome abreviado ("carioca", depois de "feijão preto"): a palavra é um segmento inteiro da
+            # descrição. Só sem nenhum casamento no primeiro segmento, para "batata" não trazer "Nhoque, batata".
+            pontuados = self._pontuar(palavras, lambda f: [p for p in palavras if p in f["_segmentos"]])
+        if not pontuados:
+            return []
+        # Só os que casam tantas palavras do nome quanto o melhor: "pão francês" não traz "Pão, de queijo".
+        melhor = max(casadas for casadas, *_ in pontuados)
+        pontuados = sorted((item for item in pontuados if item[0] == melhor), key=lambda item: item[1:4])
+        return [item[4] for item in pontuados[:limite]]
+
+    def _pontuar(self, palavras: List[str], nucleo_de) -> List[Tuple[int, float, int, int, Dict[str, Any]]]:
+        """(palavras casadas, -pontos, tamanho, id, registro) dos registros com algum núcleo."""
+        pontuados = []
         for f in self.foods:
-            nucleo = [p for p in palavras if p in f["_primeiro"]]
+            nucleo = nucleo_de(f)
             if not nucleo:
                 continue
-            pontos = 3.0 * len(nucleo) + sum(1.0 for p in palavras if p not in nucleo and p in f["_palavras"])
+            extras = [p for p in palavras if p not in nucleo and p in f["_palavras"]]
+            pontos = 3.0 * len(nucleo) + len(extras)
             if f["_cabeca"] in nucleo:  # "Leite, de vaca" antes de "Creme de leite"
                 pontos += 1.0
             if any(prep in f["_desc_norm"] for prep in _PREPAROS_PRONTOS):
                 pontos += 0.5
-            pontuados.append((-pontos, len(f["_desc_norm"]), int(f.get("id", 0)), f))
-        pontuados.sort(key=lambda item: item[:3])
-        return [f for *_, f in pontuados[:limite]]
+            pontuados.append((len(nucleo) + len(extras), -pontos, len(f["_desc_norm"]), int(f.get("id", 0)), f))
+        return pontuados
 
     def consultar_estruturada(
         self, consulta: ConsultaTaco, pergunta: str = ""

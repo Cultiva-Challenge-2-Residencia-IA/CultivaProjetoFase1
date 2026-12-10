@@ -114,11 +114,15 @@ Na subpergunta de "nutricao", acrescente "taco", o que consultar na tabela de co
 - "quantidade": pergunta sobre uma quantidade de alimento: se pode comer tanto, qual o limite, quanto há
   de algo numa quantidade ("posso comer 5 kg de salmão?", "quantas calorias tem 200 g de frango?").
 - "substituicao": trocar um alimento por outro ("dá pra trocar arroz por batata?").
-- "composicao": o que um alimento tem (calorias, proteína, vitaminas, minerais) ou quais alimentos têm
-  um nutriente.
+- "composicao": o que um alimento tem (calorias, proteína, vitaminas, minerais), se tem muito ou pouco
+  de um nutriente, ou quais alimentos têm um nutriente.
 - "outro": qualquer outra pergunta.
-"alimentos" só traz alimentos que a pessoa citou na mensagem nova ou na pergunta anterior; não invente e
-não troque por outro; [] quando não houver. "quantidade_g" é null quando ela não escreveu um peso."""
+"taco" nunca é null na subpergunta de "nutricao": sem nada a consultar, use {"tipo": "outro", "alimentos": [],
+"quantidade_g": null}.
+"alimentos" traz os alimentos da pergunta completa, com o nome inteiro ("feijão carioca", e não só "carioca");
+na continuação ("e a de caju?"), são os da mensagem nova, e os da pergunta anterior só quando a mensagem nova
+fala deles. Não invente e não troque por outro; [] quando não houver. "quantidade_g" é null quando a pessoa
+não escreveu um peso de alimento (o peso do corpo dela não conta)."""
 
 
 # Com a consulta da TACO, o campo entra no próprio modelo de JSON: só na instrução do fim, o gemma4:e4b
