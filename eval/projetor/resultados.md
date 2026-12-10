@@ -64,3 +64,21 @@ Regras na nota de 09/12 de [`criterios.md`](criterios.md), commitadas antes de m
 - **Proposta ao mantenedor:** a instrução entra, por ser melhor que o antes em todas as medidas, e a queda do recall de seleção desde a #112 vira issue à parte.
 - **A salvaguarda continua desligada.**
 - O `test` roda uma vez para registro se a instrução entrar.
+
+### `test` (S11 a S16, rodado uma vez para registro, 09/12/2026)
+
+Mesmo ambiente do `dev`: temperatura 0 e semente 136. O antes é a instrução de `53f8a77`. Arquivos em `medicao214/selecao_test_*.json`.
+
+| Medida | Antes | Depois |
+|---|---:|---:|
+| Recall de seleção | 0,800 (4 de 5) | 0,800 (4 de 5) |
+| Vazamento | 0,000 | 0,000 |
+| Fatos entregues | 4 | 5 |
+
+- **Antes:** falta o jejum em S16 (jantar tarde).
+- **Depois:**
+  - entrega o jejum em S16;
+  - em S11 (energia antes da corrida), entrega um fato aceito no lugar do relacionado.
+- O `test` não tem caso de restrição alimentar, então não mede o problema da issue. Ele confirma só que a instrução não piora a seleção fora do `dev`.
+
+**Decisão do mantenedor (09/12/2026):** a instrução entra, a salvaguarda continua desligada, e a queda do recall de seleção segue na #225.
