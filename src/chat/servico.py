@@ -40,6 +40,8 @@ from src.config import (AGENTES_EM_PARALELO, CONSULTA_INGLES_SAUDE_FISICA, FATOS
                         SUBPERGUNTA_NA_BUSCA_ESTUDOS, SUBPERGUNTA_NA_BUSCA_NUTRICAO,
                         SUBPERGUNTA_NA_BUSCA_SAUDE_FISICA, TOP_K_FINAL)
 from src.agent.estado_ollama import estado_por_mensagem
+from src.agent.guardrails import LAW_8234_COMPLIANCE_NOTICE
+from src.agents.fisica.guardrail import AVISO_LEI_9696
 from src.guardrails.injection import MENSAGEM_INJECAO, has_prompt_injection
 from src.guardrails.pii import mascarar_dados_pessoais
 from src.guardrails.portoes import avaliar_portoes_de_saude
@@ -57,14 +59,14 @@ from src.observabilidade import (
 from src.orquestrador.contexto_app import ContextoDoApp, projetar_para_area
 from src.orquestrador.conversa import resposta_social, resposta_social_valida, tipo_social
 from src.orquestrador.fatos import (CATEGORIA_CONDICAO_SAUDE, FatoDoUsuario, candidatos_em_texto, escolhidos,
-                                    extrair_fatos)
+                                    extrair_fatos, fato_seguro)
 from src.orquestrador.redator import AVISO_SEM_RESPOSTA_DIRETA, encaminhamento, esclarecimento_valido, redigir
 from src.orquestrador.reescrita import (INTENCOES_DE_CONTEUDO, MARCA_MENSAGEM_FIXA, LLMJson, Mensagem, Subpergunta,
                                            reescrever)
 from src.orquestrador.roteamento import AREA_ESTUDOS, AREA_NUTRICAO, AREA_SAUDE_FISICA, AREAS, rotear_por_regras
 from src.orquestrador.sincronizador import MARCADOR_T, NOMES_DAS_AREAS, RespostaDeArea, sincronizar
 from src.rag.abstencao import MENSAGEM_NAO_SEI
-from src.rag.relevancia import PROFISSIONAL_POR_AREA, reformular
+from src.rag.relevancia import INDICACAO_DO_PROFISSIONAL, PROFISSIONAL_POR_AREA, reformular
 from src.rag.verificador.citacoes import FRASE_SEM_BASE, MARCADOR, dividir_frases
 from src.retrieval.hybrid_retriever import normalize_text
 from src.retrieval.taco_tool import CABECALHO_DADOS_TACO
@@ -78,6 +80,8 @@ MENSAGEM_FORA_DAS_AREAS = (
     "Não consigo ajudar com essa pergunta. O CULTIVA responde sobre Nutrição, Saúde Física e Estudos, "
     "sempre com base em fontes verificadas."
 )
+# Nota legal fixa de cada área (RN02): quando está no texto, o profissional já foi indicado (issue #219).
+NOTA_LEGAL_POR_AREA = {AREA_NUTRICAO: LAW_8234_COMPLIANCE_NOTICE, AREA_SAUDE_FISICA: AVISO_LEI_9696}
 # Pedido individual com condição de saúde (issue #129): o encaminhamento entra por código.
 ENCAMINHAMENTO_CONDICAO = (
     "Como você citou uma condição de saúde, converse com um profissional de saúde antes de mudar sua "
@@ -311,7 +315,10 @@ def com_indicacao_do_profissional(texto: str, areas: Sequence[str]) -> str:
     como a mensagem de lacuna. Não repete a indicação que o texto já traz (a nota legal, por exemplo)."""
     if not texto.startswith(AVISO_SEM_RESPOSTA_DIRETA):
         return texto
-    profissionais = [PROFISSIONAL_POR_AREA[a] for a in areas if a in PROFISSIONAL_POR_AREA]
+    # A nota legal da área já indica o profissional, com outra redação ("um(a) nutricionista"): sem
+    # isto, o fim repetia a indicação logo depois da nota (issue #219).
+    profissionais = [PROFISSIONAL_POR_AREA[a] for a in areas
+                     if a in PROFISSIONAL_POR_AREA and NOTA_LEGAL_POR_AREA.get(a, "\0") not in texto]
     profissionais = [p for n, p in enumerate(profissionais) if p not in profissionais[:n]]
     if not profissionais or all(p in texto for p in profissionais):
         return texto
@@ -377,6 +384,10 @@ def texto_da_resposta(resposta: ConsultantResponse, com_nota_legal: bool = True,
     # Pedido individual (Lei 8.234/1991 ou 9.696/1998): a nota curta vem no fim (issue #118).
     if (com_nota_legal and resposta.guardrail_triggered and resposta.legal_compliance_notice
             and not resposta.prompt_injection_detected):
+        # A nota já indica o profissional: a indicação do fim da mensagem de lacuna sai (issue #219).
+        paragrafos_finais = texto.split("\n\n")
+        if len(paragrafos_finais) > 1 and paragrafos_finais[-1].startswith(INDICACAO_DO_PROFISSIONAL):
+            texto = "\n\n".join(paragrafos_finais[:-1])
         return f"{texto}\n\n{resposta.legal_compliance_notice}" if texto else resposta.legal_compliance_notice
     return texto
 
@@ -602,7 +613,14 @@ class ServicoDeChat:
             return []
         candidatos = self.fatos.validos(usuario_id, self.relogio(), self.prazo_fatos_dias, incluir_saude=saude)
         ocultar_fatos((f.texto, f.categoria) for f in candidatos)
-        return candidatos
+        # Segunda barreira (issue #216): o que já estava gravado e dispara o detector de prompt injection não
+        # chega aos prompts. Só a categoria vai ao log, nunca o texto.
+        seguros = [f for f in candidatos if fato_seguro(f.texto)]
+        if len(seguros) < len(candidatos):
+            logger.warning("%d fato(s) do Usuário não entregue(s): possível prompt injection (categorias: %s)",
+                           len(candidatos) - len(seguros),
+                           sorted({f.categoria for f in candidatos if not fato_seguro(f.texto)}))
+        return seguros
 
     def apagar_fato(self, usuario_id: str, fato_id: int) -> int:
         return self.fatos.apagar_fato(usuario_id, fato_id) if self.fatos is not None else 0
@@ -616,6 +634,8 @@ class ServicoDeChat:
             try:
                 extraidos = extrair_fatos(mascarar_dados_pessoais(mensagem), self.llm, saude)
                 ocultar_fatos((texto, categoria) for categoria, texto in extraidos)
+                # O fato extraído também passa pelo detector de prompt injection (issue #216).
+                extraidos = [(categoria, texto) for categoria, texto in extraidos if fato_seguro(texto)]
                 # A extração roda depois: o Usuário pode ter revogado o aceite, apagado a Conversa ou a
                 # conta nesse meio-tempo (LGPD, art. 18). Reconfere antes de gravar.
                 ainda_memoria, ainda_saude = self.consentimento(usuario_id)

@@ -1,0 +1,44 @@
+{
+ "novas": {
+  "n": 60,
+  "contagem": {
+   "sustentada": 52,
+   "parcial": 8
+  },
+  "sustentadas": 0.867,
+  "ic95_sustentadas": [
+   0.758,
+   0.931
+  ],
+  "parciais": 0.133,
+  "ic95_parciais": [
+   0.069,
+   0.242
+  ],
+  "nao_sustentadas": 0,
+  "regra_exagero_relevante": true
+ },
+ "concordancia_j1_j2": 0.946,
+ "divergencias": 5,
+ "calibracao": {
+  "n": 33,
+  "concordancia_com_chatgpt": 0.909,
+  "parciais_chatgpt": [
+   "v5-F047",
+   "v5-F030",
+   "v4-F047",
+   "v4-F011",
+   "v4-F057"
+  ],
+  "parciais_chatgpt_vistas_como_parcial": 2,
+  "sustentadas_chatgpt_vistas_como_nao_sustentadas": 0,
+  "contagem_juizes": {
+   "sustentada": 31,
+   "parcial": 2
+  },
+  "contagem_chatgpt": {
+   "sustentada": 28,
+   "parcial": 5
+  }
+ }
+}

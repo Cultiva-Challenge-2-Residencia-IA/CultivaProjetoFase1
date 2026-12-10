@@ -132,6 +132,11 @@ uv run python -m src.evaluation.langfuse_experimento --config completo --split d
 # Automático a cada push na main, que só recebe PR com o CI verde (issue #163, .github/workflows/deploy.yml); à mão:
 docker compose -f infra/docker-compose.yml up -d --build
 
+# Checagem por regras de que a frase decorre da citação (issue #135; fora do produto, sem LLM; eval/fundamentacao/entailment_criterios.md)
+uv run python -m src.evaluation.entailment_regras --split dev [--versao regras-v1|regras-v2]
+# Verificadores com LLM da mesma issue (fora do produto; reprovados no dev). O Groq só com dados sintéticos (ADR 0003)
+uv run python -m src.evaluation.exagero --split todos [--prompt exagero-v4 | --verificador groq --versao-groq groq-v1|groq-v2]
+
 # Lacunas do corpus registradas pelos chats (issue #106; material interno, não cole em issues)
 uv run python -m src.chat.lacunas exportar [--area saude_fisica] [--desde 2026-12-01] [--saida <arquivo>]
 ```
