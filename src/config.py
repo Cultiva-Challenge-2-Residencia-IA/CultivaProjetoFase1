@@ -111,8 +111,10 @@ REESCRITA_LLM = os.getenv("CULTIVA_REESCRITA_LLM", "true").strip().lower() in {"
 # duas). Critérios em eval/intencao/criterios.md.
 INTENCAO_LLM = os.getenv("CULTIVA_INTENCAO", "true").strip().lower() in {"1", "true", "sim", "yes"}
 # Ações propostas na resposta do chat (issue #180; src/orquestrador/acoes.py): tarefa, água e refeição,
-# que o App grava só depois da confirmação. Desligadas até a medição (eval/acoes/criterios.md).
-ACOES_PROPOSTAS = os.getenv("CULTIVA_ACOES_PROPOSTAS", "false").strip().lower() in {"1", "true", "sim", "yes"}
+# que o App grava só depois da confirmação. Ligadas desde 10/12/2026 pela regra do segundo ciclo: no test2,
+# tipo 1,00, argumentos 0,92 e nenhuma ação indevida (eval/acoes/resultados.md). Com a chave, a reescrita
+# também marca o pedido de registro.
+ACOES_PROPOSTAS = os.getenv("CULTIVA_ACOES_PROPOSTAS", "true").strip().lower() in {"1", "true", "sim", "yes"}
 # Trecho hipotético (HyDE) e pergunta completa como consultas extras na busca. Desligado por padrão
 # pela regra registrada antes da medição: no dev, melhorou o MRR de Saúde Física (+0,161) e piorou o
 # de Nutrição (-0,069) (eval/multiagentes/resultados.md).
