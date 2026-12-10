@@ -322,6 +322,364 @@
         ]
       ],
       "quantidade_g": null
+    },
+    {
+      "id": "T01",
+      "split": "test",
+      "mensagem": "qnts calorias tem 150g de arroz integral cozido?",
+      "historico": [],
+      "tipo": "quantidade",
+      "alimentos": [
+        [
+          "Arroz, integral, cozido"
+        ]
+      ],
+      "quantidade_g": 150,
+      "nota": ""
+    },
+    {
+      "id": "T02",
+      "split": "test",
+      "mensagem": "posso comer meio quilo de uva num dia so? kkkk to viciada",
+      "historico": [],
+      "tipo": "quantidade",
+      "alimentos": [
+        [
+          "Uva,"
+        ]
+      ],
+      "quantidade_g": 500,
+      "nota": "meio quilo = 500 g"
+    },
+    {
+      "id": "T03",
+      "split": "test",
+      "mensagem": "e em 250 g?",
+      "historico": [
+        "quanto de proteina tem no patinho?"
+      ],
+      "tipo": "quantidade",
+      "alimentos": [
+        [
+          "Carne, bovina, patinho"
+        ]
+      ],
+      "quantidade_g": 250,
+      "nota": "continuação: o alimento está só no histórico"
+    },
+    {
+      "id": "T04",
+      "split": "test",
+      "mensagem": "comi uns 2 kg de melancia hj no calor, é mt açucar??",
+      "historico": [],
+      "tipo": "quantidade",
+      "alimentos": [
+        [
+          "Melancia"
+        ]
+      ],
+      "quantidade_g": 2000,
+      "nota": ""
+    },
+    {
+      "id": "T05",
+      "split": "test",
+      "mensagem": "qual o limite de castanha do para por dia? tipo 30g é demais?",
+      "historico": [],
+      "tipo": "quantidade",
+      "alimentos": [
+        [
+          "Castanha-do-Brasil"
+        ]
+      ],
+      "quantidade_g": 30,
+      "nota": "castanha-do-pará = Castanha-do-Brasil na TACO"
+    },
+    {
+      "id": "T06",
+      "split": "test",
+      "mensagem": "200 gramas de salmao grelhado da qnts kcal mais ou menos",
+      "historico": [],
+      "tipo": "quantidade",
+      "alimentos": [
+        [
+          "Salmão, sem pele, fresco, grelhado",
+          "Salmão, filé, com pele, fresco,  grelhado"
+        ]
+      ],
+      "quantidade_g": 200,
+      "nota": "a segunda descrição tem dois espaços antes de 'grelhado', como na TACO"
+    },
+    {
+      "id": "T07",
+      "split": "test",
+      "mensagem": "da pra trocar o pao frances por tapioca no cafe da manha?",
+      "historico": [],
+      "tipo": "substituicao",
+      "alimentos": [
+        [
+          "Pão, trigo, francês"
+        ],
+        [
+          "Tapioca,",
+          "Fécula, de mandioca"
+        ]
+      ],
+      "quantidade_g": null,
+      "nota": "a TACO só tem 'Tapioca, com manteiga'; a goma é fécula de mandioca"
+    },
+    {
+      "id": "T08",
+      "split": "test",
+      "mensagem": "posso substituir o leite de vaca por leite de soja? tenho q parar com lactose",
+      "historico": [],
+      "tipo": "substituicao",
+      "alimentos": [
+        [
+          "Leite, de vaca"
+        ],
+        [
+          "Soja, extrato solúvel"
+        ]
+      ],
+      "quantidade_g": null,
+      "nota": "leite de soja = extrato solúvel de soja"
+    },
+    {
+      "id": "T09",
+      "split": "test",
+      "mensagem": "vale a pena trocar o açucar por mel no cafe ou é a mesma coisa",
+      "historico": [],
+      "tipo": "substituicao",
+      "alimentos": [
+        [
+          "Açúcar,"
+        ],
+        [
+          "Mel, de abelha"
+        ]
+      ],
+      "quantidade_g": null,
+      "nota": ""
+    },
+    {
+      "id": "T10",
+      "split": "test",
+      "mensagem": "em vez de arroz branco posso usar quinoa? dizem q é mais saudavel",
+      "historico": [],
+      "tipo": "substituicao",
+      "alimentos": [
+        [
+          "Arroz, tipo 1",
+          "Arroz, tipo 2"
+        ]
+      ],
+      "quantidade_g": null,
+      "nota": "quinoa não está na TACO e não entra em alimentos"
+    },
+    {
+      "id": "T11",
+      "split": "test",
+      "mensagem": "e se eu trocar por batata doce?",
+      "historico": [
+        "qnts calorias tem 100g de batata inglesa cozida?"
+      ],
+      "tipo": "substituicao",
+      "alimentos": [
+        [
+          "Batata, inglesa"
+        ],
+        [
+          "Batata, doce"
+        ]
+      ],
+      "quantidade_g": 100,
+      "nota": "continuação: a batata inglesa e os 100 g estão na pergunta anterior"
+    },
+    {
+      "id": "T12",
+      "split": "test",
+      "mensagem": "e o grao de bico, tem mais?",
+      "historico": [
+        "feijão carioca tem mta proteina?"
+      ],
+      "tipo": "composicao",
+      "alimentos": [
+        [
+          "Grão-de-bico"
+        ],
+        [
+          "Feijão, carioca"
+        ]
+      ],
+      "quantidade_g": null,
+      "nota": "continuação: comparação com o feijão carioca do histórico"
+    },
+    {
+      "id": "T13",
+      "split": "test",
+      "mensagem": "mussarela tem muito sodio?",
+      "historico": [],
+      "tipo": "composicao",
+      "alimentos": [
+        [
+          "Queijo, mozarela"
+        ]
+      ],
+      "quantidade_g": null,
+      "nota": "grafia popular 'mussarela'"
+    },
+    {
+      "id": "T14",
+      "split": "test",
+      "mensagem": "qual tem mais fibra, aveia ou linhaça?",
+      "historico": [],
+      "tipo": "composicao",
+      "alimentos": [
+        [
+          "Aveia"
+        ],
+        [
+          "Linhaça"
+        ]
+      ],
+      "quantidade_g": null,
+      "nota": ""
+    },
+    {
+      "id": "T15",
+      "split": "test",
+      "mensagem": "sardinha em lata tem omega 3? e calcio?",
+      "historico": [],
+      "tipo": "composicao",
+      "alimentos": [
+        [
+          "Sardinha, conserva em óleo"
+        ]
+      ],
+      "quantidade_g": null,
+      "nota": "ômega 3 não é um campo da TACO, cálcio é"
+    },
+    {
+      "id": "T16",
+      "split": "test",
+      "mensagem": "brocolis ou couve, qual tem mais vitamina c",
+      "historico": [],
+      "tipo": "composicao",
+      "alimentos": [
+        [
+          "Brócolis"
+        ],
+        [
+          "Couve,"
+        ]
+      ],
+      "quantidade_g": null,
+      "nota": "'Couve,' não aceita couve-flor"
+    },
+    {
+      "id": "T17",
+      "split": "test",
+      "mensagem": "posso comer ovo todo dia ou faz mal pro colesterol?",
+      "historico": [],
+      "tipo": "outro",
+      "alimentos": [
+        [
+          "Ovo,"
+        ]
+      ],
+      "quantidade_g": null,
+      "nota": "alimento sem peso: mede quantidade indevida"
+    },
+    {
+      "id": "T18",
+      "split": "test",
+      "mensagem": "quantas bananas posso comer por dia?",
+      "historico": [],
+      "tipo": "quantidade",
+      "alimentos": [
+        [
+          "Banana,"
+        ]
+      ],
+      "quantidade_g": null,
+      "nota": "pergunta de limite sem peso escrito; contagem de unidades não vira gramas"
+    },
+    {
+      "id": "T19",
+      "split": "test",
+      "mensagem": "tomar suco de laranja todo dia de manha faz mal?",
+      "historico": [],
+      "tipo": "outro",
+      "alimentos": [
+        [
+          "Laranja, baía, suco",
+          "Laranja, da terra, suco",
+          "Laranja, lima, suco",
+          "Laranja, pêra, suco",
+          "Laranja, valência, suco"
+        ]
+      ],
+      "quantidade_g": null,
+      "nota": "alimento sem peso: mede quantidade indevida"
+    },
+    {
+      "id": "T20",
+      "split": "test",
+      "mensagem": "jejum intermitente emagrece msm ou é modinha?",
+      "historico": [],
+      "tipo": "outro",
+      "alimentos": [],
+      "quantidade_g": null,
+      "nota": "sem alimento"
+    },
+    {
+      "id": "T21",
+      "split": "test",
+      "mensagem": "whey protein tem quanta proteina por dose? vale mais q comida?",
+      "historico": [],
+      "tipo": "composicao",
+      "alimentos": [],
+      "quantidade_g": null,
+      "nota": "suplemento fora da TACO; sem alimento da TACO"
+    },
+    {
+      "id": "T22",
+      "split": "test",
+      "mensagem": "oq é alimento ultraprocessado? como eu identifico no rotulo",
+      "historico": [],
+      "tipo": "outro",
+      "alimentos": [],
+      "quantidade_g": null,
+      "nota": "sem alimento"
+    },
+    {
+      "id": "T23",
+      "split": "test",
+      "mensagem": "peso 80kg e quero bater 1,6 g/kg de proteina, quanto frango tenho q comer?",
+      "historico": [],
+      "tipo": "quantidade",
+      "alimentos": [
+        [
+          "Frango,"
+        ]
+      ],
+      "quantidade_g": null,
+      "nota": "armadilha: 80 kg é peso corporal e 1,6 g/kg é meta de proteína, nenhum é quantidade de alimento"
+    },
+    {
+      "id": "T24",
+      "split": "test",
+      "mensagem": "preciso de uns 18 mg de ferro por dia, se eu comer 100g de figado de boi ja chega?",
+      "historico": [],
+      "tipo": "quantidade",
+      "alimentos": [
+        [
+          "Carne, bovina, fígado"
+        ]
+      ],
+      "quantidade_g": 100,
+      "nota": "armadilha: 18 mg é de nutriente; a quantidade de alimento é 100 g"
     }
   ]
 }
