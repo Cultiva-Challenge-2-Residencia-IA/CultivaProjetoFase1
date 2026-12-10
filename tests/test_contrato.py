@@ -97,6 +97,7 @@ def test_resumo_sem_pagina_vira_chunk():
         "licenca": "pendente",
         "approval_status": "pendente",
         "area": "saude_fisica",
+        "populacao": ["geral"],
     }
     Draft202012Validator(SCHEMA).validate(trecho)
     chunk = trecho_para_chunk(trecho)

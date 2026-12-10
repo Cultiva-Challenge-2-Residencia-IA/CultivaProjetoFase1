@@ -30,6 +30,7 @@ RAG_DIRS = (OUTPUT_DIR, ROOT / "corpus/saudefisica/rag", ROOT / "corpus/estudos/
 GENERATION_PATH = OUTPUT_DIR / "geracao.json"
 SCRIPT_PATH = Path(__file__).resolve()
 CONFIG_PATH = ROOT / "corpus/scripts/config/rag.yaml"
+POPULACAO_PATH = ROOT / "corpus/scripts/config/populacao.yaml"
 SCHEMA_PATH = ROOT / "corpus/schemas/trecho.schema.json"
 TARGET_CHARS = 1000
 MAX_CHARS = 1400
@@ -73,7 +74,35 @@ def sha256_file(path: Path) -> str:
 
 
 def load_rag_config() -> dict:
-    return yaml.safe_load(CONFIG_PATH.read_text(encoding="utf-8")) or {}
+    """O rag.yaml com a população de cada fonte (populacao.yaml, issue #202) na chave "populacao"."""
+    config = yaml.safe_load(CONFIG_PATH.read_text(encoding="utf-8")) or {}
+    populacao = yaml.safe_load(POPULACAO_PATH.read_text(encoding="utf-8")) or {} if POPULACAO_PATH.exists() else {}
+    for source_id, regras in populacao.items():
+        config.setdefault(source_id, {})["populacao"] = regras
+    return config
+
+
+def categorias_de_populacao() -> list[str]:
+    schema = json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))
+    return schema["properties"]["populacao"]["items"]["enum"]
+
+
+def populacao_do_trecho(regras: dict, trecho_id: str, secao: str) -> list[str]:
+    """População do Trecho pela ordem do populacao.yaml: id, seção, fonte; sem nada, ["geral"]."""
+    if trecho_id in (regras.get("trechos") or {}):
+        escolhida = list(regras["trechos"][trecho_id])
+    else:
+        escolhida = []
+        for regra in regras.get("secoes") or []:
+            if re.search(regra["padrao"], secao or "", re.IGNORECASE):
+                escolhida += [c for c in regra["populacao"] if c not in escolhida]
+        escolhida = escolhida or list(regras.get("fonte") or ["geral"])
+    invalidas = sorted(set(escolhida) - set(categorias_de_populacao()))
+    if invalidas:
+        raise ValueError(f"População inválida em {trecho_id}: {invalidas}")
+    if "geral" in escolhida and len(escolhida) > 1:
+        raise ValueError(f"\"geral\" não se combina com outra população em {trecho_id}")
+    return escolhida
 
 
 def source_config_sha256(config: dict, source_id: str) -> str:
@@ -359,6 +388,7 @@ def prepare(source: dict) -> tuple[dict, dict]:
     keep = frozenset(s.lower() for s in source_config.get("keep_sections", []))
     resume = tuple(re.compile(p) for p in source_config.get("resume_after_skip", []))
     skip_pages = frozenset(source_config.get("skip_pages", []))
+    regras_populacao = source_config.get("populacao") or {}
     records: list[dict] = []
     skipping, section = False, ""
     discarded_short = 0
@@ -384,8 +414,9 @@ def prepare(source: dict) -> tuple[dict, dict]:
             if len(text) < MIN_CHARS:
                 discarded_short += 1
                 continue
+            trecho_id = f"{source['id']}-{'s' if html else 'p'}{page:03d}-{number:02d}"
             records.append({
-                "id": f"{source['id']}-{'s' if html else 'p'}{page:03d}-{number:02d}",
+                "id": trecho_id,
                 "fonte_id": source["id"],
                 "titulo_fonte": source["title"],
                 "instituicoes": list(source["institutions"]),
@@ -399,7 +430,12 @@ def prepare(source: dict) -> tuple[dict, dict]:
                 "licenca": source["license"],
                 "approval_status": source["approval_status"],
                 "area": area_da_fonte(source),
+                "populacao": populacao_do_trecho(regras_populacao, trecho_id, chunk_section),
             })
+    desconhecidos = set((regras_populacao.get("trechos") or {})) - {r["id"] for r in records}
+    if desconhecidos:
+        raise ValueError(
+            f"populacao.yaml cita Trechos que não existem em {source['id']}: {sorted(desconhecidos)[:5]}")
 
     output = rag_dir(source) / f"{markdown_path.stem}.jsonl"
     output.parent.mkdir(parents=True, exist_ok=True)
@@ -443,6 +479,7 @@ def prepare_resumos(sources: list[dict]) -> tuple[dict[str, dict], dict]:
     if faltando:
         raise ValueError(f"Resumos não encontrados no JSON de origem: PMID {', '.join(faltando)}")
 
+    config = load_rag_config()
     records: list[dict] = []
     for pmid, source in por_pmid.items():
         if source.get("source_type") not in tipos_de_fonte():
@@ -464,11 +501,13 @@ def prepare_resumos(sources: list[dict]) -> tuple[dict[str, dict], dict]:
                 "licenca": source["license"],
                 "approval_status": source["approval_status"],
                 "area": area_da_fonte(source),
+                "populacao": populacao_do_trecho(
+                    (config.get(source["id"]) or {}).get("populacao") or {}, f"{source['id']}-resumo-{number:02d}",
+                    "Resumo"),
             })
     output = repo_path(destinos.pop())
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in records), encoding="utf-8")
-    config = load_rag_config()
     entries = {
         s["id"]: generation_entry(output, {"raw_sha256": s["raw_sha256"]}, config, s["id"],
                                   sum(r["fonte_id"] == s["id"] for r in records))

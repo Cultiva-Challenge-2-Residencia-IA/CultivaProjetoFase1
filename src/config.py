@@ -288,6 +288,9 @@ FILTRO_RELEVANCIA_NUTRICAO = _ligado("CULTIVA_FILTRO_RELEVANCIA_NUTRICAO", "fals
 # Em Nutrição, o cross-encoder não separou cobertos de sem cobertura (1 de 6) e o filtro segue desligado.
 FILTRO_RELEVANCIA_SAUDE_FISICA = _ligado("CULTIVA_FILTRO_RELEVANCIA_SAUDE_FISICA", "true")
 FILTRO_RELEVANCIA_ESTUDOS = _ligado("CULTIVA_FILTRO_RELEVANCIA_ESTUDOS", "false")
+# Filtro de população do Trecho em Nutrição (issue #202): Trecho de gestação, diabetes etc. só vai à síntese
+# quando a pergunta ou os Fatos do Usuário citam essa população. Critérios em eval/populacao/criterios.md.
+FILTRO_POPULACAO_NUTRICAO = _ligado("CULTIVA_FILTRO_POPULACAO_NUTRICAO", "false")
 FILTRO_RELEVANCIA_LIMIAR = float(os.getenv("FILTRO_RELEVANCIA_LIMIAR", "0.146"))
 # Limiar por área (issue #118): a escala do cross-encoder muda com o idioma das fontes (português em
 # Nutrição, inglês em Saúde Física). Sem o valor da área, vale o FILTRO_RELEVANCIA_LIMIAR.

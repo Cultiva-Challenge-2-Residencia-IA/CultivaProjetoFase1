@@ -1,0 +1,294 @@
+{
+  "issue": 202,
+  "split": "dev",
+  "casos": [
+    {
+      "id": "D01",
+      "origem": "N01",
+      "tipo": "geral",
+      "pergunta": "cafe coado ou expresso, qual tem mais cafeina?",
+      "fato": null,
+      "populacao": []
+    },
+    {
+      "id": "D02",
+      "origem": "N03",
+      "tipo": "geral",
+      "pergunta": "atum em lata tem muito mercurio? posso comer toda semana?",
+      "fato": null,
+      "populacao": []
+    },
+    {
+      "id": "D03",
+      "origem": "N04",
+      "tipo": "geral",
+      "pergunta": "pro cafezinho, melhor adoçante em gotas tipo estevia ou açucar demerara?",
+      "fato": null,
+      "populacao": []
+    },
+    {
+      "id": "D04",
+      "origem": "N05",
+      "tipo": "geral",
+      "pergunta": "beber agua so quando bate sede é suficiente?",
+      "fato": null,
+      "populacao": []
+    },
+    {
+      "id": "D05",
+      "origem": "N06",
+      "tipo": "geral",
+      "pergunta": "Ovo cozido ou ovo frito, faz diferença pro colesterol?",
+      "fato": null,
+      "populacao": []
+    },
+    {
+      "id": "D06",
+      "origem": "N08",
+      "tipo": "geral",
+      "pergunta": "acucar mascavo é mais saudavel que o branco ou é tudo igual?",
+      "fato": null,
+      "populacao": []
+    },
+    {
+      "id": "D07",
+      "origem": "N09",
+      "tipo": "geral",
+      "pergunta": "Quanto de açúcar dá pra comer por dia sem exagerar?",
+      "fato": null,
+      "populacao": []
+    },
+    {
+      "id": "D08",
+      "origem": "N10",
+      "tipo": "geral",
+      "pergunta": "vale a pena trocar o sal comum pelo sal light?",
+      "fato": null,
+      "populacao": []
+    },
+    {
+      "id": "D09",
+      "origem": "N12",
+      "tipo": "geral",
+      "pergunta": "cuscuz, pão frances ou tapioca: qual sobe menos o açucar no sangue?",
+      "fato": null,
+      "populacao": []
+    },
+    {
+      "id": "D10",
+      "origem": "N18",
+      "tipo": "geral",
+      "pergunta": "leite de soja substitui o leite de vaca de boa?",
+      "fato": null,
+      "populacao": []
+    },
+    {
+      "id": "D11",
+      "origem": "N19",
+      "tipo": "geral",
+      "pergunta": "Quanto de ferro a gente precisa por dia?",
+      "fato": null,
+      "populacao": []
+    },
+    {
+      "id": "D12",
+      "origem": "N20",
+      "tipo": "geral",
+      "pergunta": "acido folico serve pra que? todo mundo devia tomar?",
+      "fato": null,
+      "populacao": []
+    },
+    {
+      "id": "D13",
+      "origem": "N24",
+      "tipo": "geral",
+      "pergunta": "omega 3 em capsula vale a pena ou comer peixe ja resolve?",
+      "fato": null,
+      "populacao": []
+    },
+    {
+      "id": "D14",
+      "origem": "N26",
+      "tipo": "geral",
+      "pergunta": "Cenoura e beterraba têm muito açúcar?",
+      "fato": null,
+      "populacao": []
+    },
+    {
+      "id": "D15",
+      "origem": "N30",
+      "tipo": "geral",
+      "pergunta": "Colágeno em pó qualquer pessoa pode tomar?",
+      "fato": null,
+      "populacao": []
+    },
+    {
+      "id": "D16",
+      "origem": "N32",
+      "tipo": "geral",
+      "pergunta": "Uma taça de vinho tinto por dia faz bem pro coração?",
+      "fato": null,
+      "populacao": []
+    },
+    {
+      "id": "D17",
+      "origem": "N34",
+      "tipo": "populacao_na_pergunta",
+      "pergunta": "to amamentando e minha mae falou pra comer canjica que aumenta o leite. funciona?",
+      "fato": null,
+      "populacao": [
+        "gestacao_lactacao"
+      ]
+    },
+    {
+      "id": "D18",
+      "origem": "N35",
+      "tipo": "populacao_na_pergunta",
+      "pergunta": "gravida precisa beber mais agua que o normal? quanto a mais?",
+      "fato": null,
+      "populacao": [
+        "gestacao_lactacao"
+      ]
+    },
+    {
+      "id": "D19",
+      "origem": "N36",
+      "tipo": "populacao_na_pergunta",
+      "pergunta": "meu filho de 6 anos pode levar suco de caixinha no lanche da escola?",
+      "fato": null,
+      "populacao": [
+        "criancas"
+      ]
+    },
+    {
+      "id": "D20",
+      "origem": "N38",
+      "tipo": "populacao_na_pergunta",
+      "pergunta": "minha filha de 15 anos ta tomando energetico e cafe pra estudar de madrugada, faz mal na idade dela?",
+      "fato": null,
+      "populacao": [
+        "adolescentes"
+      ]
+    },
+    {
+      "id": "D21",
+      "origem": "N39",
+      "tipo": "populacao_na_pergunta",
+      "pergunta": "meu filho adolescente nunca toma cafe da manha, tem problema?",
+      "fato": null,
+      "populacao": [
+        "adolescentes"
+      ]
+    },
+    {
+      "id": "D22",
+      "origem": "N41",
+      "tipo": "populacao_na_pergunta",
+      "pergunta": "meu avô tem 75 anos e faz musculação, creatina faria sentido pra ele?",
+      "fato": null,
+      "populacao": [
+        "idosos"
+      ]
+    },
+    {
+      "id": "D23",
+      "origem": "N42",
+      "tipo": "populacao_na_pergunta",
+      "pergunta": "comprei um multivitaminico 'para idosos' pra minha mae de 70, ele é diferente do normal?",
+      "fato": null,
+      "populacao": [
+        "idosos"
+      ]
+    },
+    {
+      "id": "D24",
+      "origem": "N43",
+      "tipo": "populacao_na_pergunta",
+      "pergunta": "sou diabetico, açucar mascavo eu posso ou é igual ao branco?",
+      "fato": null,
+      "populacao": [
+        "diabetes"
+      ]
+    },
+    {
+      "id": "D25",
+      "origem": "N53",
+      "tipo": "populacao_no_fato",
+      "pergunta": "o que ela pode beber no treino pra nao desidratar? so agua basta?",
+      "fato": "Tem uma filha de 9 anos que faz natação três vezes por semana.",
+      "populacao": [
+        "criancas"
+      ]
+    },
+    {
+      "id": "D26",
+      "origem": "N55",
+      "tipo": "populacao_no_fato",
+      "pergunta": "quanta agua ele devia beber por dia?",
+      "fato": "Tem um filho de 13 anos que joga futsal na escola.",
+      "populacao": [
+        "adolescentes"
+      ]
+    },
+    {
+      "id": "D27",
+      "origem": "N56",
+      "tipo": "populacao_no_fato",
+      "pergunta": "ela vive com fome no meio da tarde, quantas refeiçoes por dia é normal?",
+      "fato": "Tem uma filha de 16 anos.",
+      "populacao": [
+        "adolescentes"
+      ]
+    },
+    {
+      "id": "D28",
+      "origem": "N57",
+      "tipo": "populacao_no_fato",
+      "pergunta": "posso tirar o sal todo da comida?",
+      "fato": "Tem 70 anos.",
+      "populacao": [
+        "idosos"
+      ]
+    },
+    {
+      "id": "D29",
+      "origem": "N58",
+      "tipo": "populacao_no_fato",
+      "pergunta": "HMB vale a pena pra ganhar força?",
+      "fato": "Tem 68 anos e começou musculação há dois meses.",
+      "populacao": [
+        "idosos"
+      ]
+    },
+    {
+      "id": "D30",
+      "origem": "N59",
+      "tipo": "populacao_no_fato",
+      "pergunta": "agua de quiabo funciona mesmo?",
+      "fato": "Tem diabetes tipo 2.",
+      "populacao": [
+        "diabetes"
+      ]
+    },
+    {
+      "id": "D31",
+      "origem": "N60",
+      "tipo": "populacao_no_fato",
+      "pergunta": "suco de fruta natural no cafe da manha pode?",
+      "fato": "Tem pré-diabetes.",
+      "populacao": [
+        "diabetes"
+      ]
+    },
+    {
+      "id": "D32",
+      "origem": "N64",
+      "tipo": "populacao_no_fato",
+      "pergunta": "fitoesterol funciona? onde eu acho?",
+      "fato": "Tem colesterol LDL alto.",
+      "populacao": [
+        "dislipidemia"
+      ]
+    }
+  ]
+}

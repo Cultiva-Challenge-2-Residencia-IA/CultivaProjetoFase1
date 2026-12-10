@@ -1,0 +1,294 @@
+{
+  "issue": 202,
+  "split": "test",
+  "casos": [
+    {
+      "id": "T01",
+      "origem": "N02",
+      "tipo": "geral",
+      "pergunta": "Comer peixe quantas vezes por semana é o ideal?",
+      "fato": null,
+      "populacao": []
+    },
+    {
+      "id": "T02",
+      "origem": "N07",
+      "tipo": "geral",
+      "pergunta": "3 ovos no cafe da manha todo dia é exagero?",
+      "fato": null,
+      "populacao": []
+    },
+    {
+      "id": "T03",
+      "origem": "N11",
+      "tipo": "geral",
+      "pergunta": "como diminuir o sal da comida sem ficar tudo sem gosto?",
+      "fato": null,
+      "populacao": []
+    },
+    {
+      "id": "T04",
+      "origem": "N13",
+      "tipo": "geral",
+      "pergunta": "Arroz integral é melhor que o branco mesmo?",
+      "fato": null,
+      "populacao": []
+    },
+    {
+      "id": "T05",
+      "origem": "N14",
+      "tipo": "geral",
+      "pergunta": "posso comer 2 bananas por dia ou é demais?",
+      "fato": null,
+      "populacao": []
+    },
+    {
+      "id": "T06",
+      "origem": "N15",
+      "tipo": "geral",
+      "pergunta": "manga tem mt açucar? comer uma inteira de uma vez tem problema?",
+      "fato": null,
+      "populacao": []
+    },
+    {
+      "id": "T07",
+      "origem": "N16",
+      "tipo": "geral",
+      "pergunta": "Suco de laranja natural todo dia de manhã faz bem?",
+      "fato": null,
+      "populacao": []
+    },
+    {
+      "id": "T08",
+      "origem": "N17",
+      "tipo": "geral",
+      "pergunta": "Quantos copos de leite por dia é bom tomar?",
+      "fato": null,
+      "populacao": []
+    },
+    {
+      "id": "T09",
+      "origem": "N21",
+      "tipo": "geral",
+      "pergunta": "melatonina de farmacia é segura pra tomar pra dormir?",
+      "fato": null,
+      "populacao": []
+    },
+    {
+      "id": "T10",
+      "origem": "N22",
+      "tipo": "geral",
+      "pergunta": "cerveja preta tem algum beneficio pra saude?",
+      "fato": null,
+      "populacao": []
+    },
+    {
+      "id": "T11",
+      "origem": "N23",
+      "tipo": "geral",
+      "pergunta": "cha mate gelado de garrafinha é uma opção saudavel?",
+      "fato": null,
+      "populacao": []
+    },
+    {
+      "id": "T12",
+      "origem": "N25",
+      "tipo": "geral",
+      "pergunta": "chocolate 70% é mais saudavel que o ao leite?",
+      "fato": null,
+      "populacao": []
+    },
+    {
+      "id": "T13",
+      "origem": "N27",
+      "tipo": "geral",
+      "pergunta": "aveia todo dia faz bem? quantas colheres posso comer?",
+      "fato": null,
+      "populacao": []
+    },
+    {
+      "id": "T14",
+      "origem": "N28",
+      "tipo": "geral",
+      "pergunta": "Comer proteína demais faz mal pros rins?",
+      "fato": null,
+      "populacao": []
+    },
+    {
+      "id": "T15",
+      "origem": "N29",
+      "tipo": "geral",
+      "pergunta": "creatina serve pra quem nem treina?",
+      "fato": null,
+      "populacao": []
+    },
+    {
+      "id": "T16",
+      "origem": "N31",
+      "tipo": "geral",
+      "pergunta": "refrigerante zero tem muito sodio?",
+      "fato": null,
+      "populacao": []
+    },
+    {
+      "id": "T17",
+      "origem": "N33",
+      "tipo": "populacao_na_pergunta",
+      "pergunta": "to gravida de 6 meses, quanto de sardinha ou salmao posso comer por semana?",
+      "fato": null,
+      "populacao": [
+        "gestacao_lactacao"
+      ]
+    },
+    {
+      "id": "T18",
+      "origem": "N37",
+      "tipo": "populacao_na_pergunta",
+      "pergunta": "posso dar leite de vaca pro meu bebe de 5 meses no lugar do peito?",
+      "fato": null,
+      "populacao": [
+        "criancas"
+      ]
+    },
+    {
+      "id": "T19",
+      "origem": "N40",
+      "tipo": "populacao_na_pergunta",
+      "pergunta": "minha avó de 80 anos quase nao bebe agua, diz que nao sente sede. o que fazer?",
+      "fato": null,
+      "populacao": [
+        "idosos"
+      ]
+    },
+    {
+      "id": "T20",
+      "origem": "N44",
+      "tipo": "populacao_na_pergunta",
+      "pergunta": "tenho diabetes tipo 2, adoçante eu posso usar a vontade?",
+      "fato": null,
+      "populacao": [
+        "diabetes"
+      ]
+    },
+    {
+      "id": "T21",
+      "origem": "N45",
+      "tipo": "populacao_na_pergunta",
+      "pergunta": "tenho pressao alta, cafe ainda posso tomar? quantas xicaras?",
+      "fato": null,
+      "populacao": [
+        "hipertensao"
+      ]
+    },
+    {
+      "id": "T22",
+      "origem": "N46",
+      "tipo": "populacao_na_pergunta",
+      "pergunta": "tenho hipertensao, refrigerante zero ta liberado ja que nao tem açucar?",
+      "fato": null,
+      "populacao": [
+        "hipertensao"
+      ]
+    },
+    {
+      "id": "T23",
+      "origem": "N47",
+      "tipo": "populacao_na_pergunta",
+      "pergunta": "meus triglicerideos tao altos, preciso cortar pao e doce?",
+      "fato": null,
+      "populacao": [
+        "dislipidemia"
+      ]
+    },
+    {
+      "id": "T24",
+      "origem": "N48",
+      "tipo": "populacao_na_pergunta",
+      "pergunta": "tenho colesterol alto, trocar a manteiga pelo azeite ajuda?",
+      "fato": null,
+      "populacao": [
+        "dislipidemia"
+      ]
+    },
+    {
+      "id": "T25",
+      "origem": "N49",
+      "tipo": "populacao_no_fato",
+      "pergunta": "estevia pode usar ou é melhor evitar adoçante?",
+      "fato": "Está grávida de 20 semanas.",
+      "populacao": [
+        "gestacao_lactacao"
+      ]
+    },
+    {
+      "id": "T26",
+      "origem": "N50",
+      "tipo": "populacao_no_fato",
+      "pergunta": "bebo pouca agua pq tudo me da enjoo, tem jeito de me hidratar melhor?",
+      "fato": "Está grávida de 10 semanas e com muito enjoo.",
+      "populacao": [
+        "gestacao_lactacao"
+      ]
+    },
+    {
+      "id": "T27",
+      "origem": "N51",
+      "tipo": "populacao_no_fato",
+      "pergunta": "posso tomar uma taça de vinho no sabado?",
+      "fato": "Está amamentando um bebê de 2 meses.",
+      "populacao": [
+        "gestacao_lactacao"
+      ]
+    },
+    {
+      "id": "T28",
+      "origem": "N52",
+      "tipo": "populacao_no_fato",
+      "pergunta": "achocolatado de caixinha pode entrar no lanche?",
+      "fato": "Tem um filho de 4 anos.",
+      "populacao": [
+        "criancas"
+      ]
+    },
+    {
+      "id": "T29",
+      "origem": "N54",
+      "tipo": "populacao_no_fato",
+      "pergunta": "posso dar vitamina C em gotinha pra imunidade?",
+      "fato": "Cuida do neto de 10 meses.",
+      "populacao": [
+        "criancas"
+      ]
+    },
+    {
+      "id": "T30",
+      "origem": "N61",
+      "tipo": "populacao_no_fato",
+      "pergunta": "agua de coco de caixinha é uma boa opção?",
+      "fato": "Tem hipertensão.",
+      "populacao": [
+        "hipertensao"
+      ]
+    },
+    {
+      "id": "T31",
+      "origem": "N62",
+      "tipo": "populacao_no_fato",
+      "pergunta": "presunto e peito de peru no cafe da manha, tudo bem?",
+      "fato": "Tem pressão alta há cinco anos.",
+      "populacao": [
+        "hipertensao"
+      ]
+    },
+    {
+      "id": "T32",
+      "origem": "N63",
+      "tipo": "populacao_no_fato",
+      "pergunta": "posso tomar umas cervejas no fim de semana?",
+      "fato": "Está com triglicerídeos altos.",
+      "populacao": [
+        "dislipidemia"
+      ]
+    }
+  ]
+}
