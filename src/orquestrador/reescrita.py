@@ -97,7 +97,10 @@ INSTRUCAO_FATOS = """
 Você também recebe "fatos_candidatos": fatos que a própria pessoa contou sobre a vida dela, cada um com "id".
 Em cada subpergunta, acrescente "fatos": a lista dos ids que se relacionam com aquela subpergunta e
 ajudariam a relacionar a resposta à situação da pessoa (ex.: os treinos dela numa pergunta sobre proteína).
-Escolha só o necessário; fato sem relação com a subpergunta fica de fora. Sem fato relacionado, "fatos": []."""
+Escolha só o necessário; fato sem relação com a subpergunta fica de fora. Sem fato relacionado, "fatos": [].
+Um fato "restricao_alergia" (restrição, intolerância ou alergia alimentar) se relaciona com toda subpergunta
+que cita ou pede um alimento, bebida, preparação, lanche, refeição ou suplemento (ex.: intolerância à lactose
+numa pergunta sobre um laticínio): é um dado de segurança alimentar e não pode ficar de fora."""
 
 
 # Nas áreas da mensagem do assistente, no Histórico: resposta fixa (risco, alerta, "não sei", lacuna,
