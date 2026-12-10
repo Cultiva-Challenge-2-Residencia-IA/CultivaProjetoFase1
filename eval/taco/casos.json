@@ -1,0 +1,327 @@
+{
+  "descricao": "Consulta estruturada da TACO (issue #204). dev: autor da mudança, com os três exemplos da issue; test: subagente às cegas. Cada alimento esperado é uma lista de prefixos de descrição aceitáveis da TACO.",
+  "casos": [
+    {
+      "id": "D01",
+      "split": "dev",
+      "mensagem": "Dá pra trocar arroz por batata?",
+      "historico": [],
+      "tipo": "substituicao",
+      "alimentos": [
+        [
+          "Arroz,"
+        ],
+        [
+          "Batata,"
+        ]
+      ],
+      "quantidade_g": null,
+      "nota": "teste manual de 08/12/2026 (issue #204)"
+    },
+    {
+      "id": "D02",
+      "split": "dev",
+      "mensagem": "quantas calorias tem 200 g de frango",
+      "historico": [],
+      "tipo": "quantidade",
+      "alimentos": [
+        [
+          "Frango,"
+        ]
+      ],
+      "quantidade_g": 200,
+      "nota": "issue #204"
+    },
+    {
+      "id": "D03",
+      "split": "dev",
+      "mensagem": "Posso comer 5kg de salmão?",
+      "historico": [],
+      "tipo": "quantidade",
+      "alimentos": [
+        [
+          "Salmão,"
+        ]
+      ],
+      "quantidade_g": 5000,
+      "nota": "teste manual de 08/12/2026 (issue #204)"
+    },
+    {
+      "id": "D04",
+      "split": "dev",
+      "mensagem": "quanto de proteína tem um ovo cozido?",
+      "historico": [],
+      "tipo": "composicao",
+      "alimentos": [
+        [
+          "Ovo,"
+        ]
+      ],
+      "quantidade_g": null
+    },
+    {
+      "id": "D05",
+      "split": "dev",
+      "mensagem": "castanha do pará tem muito selênio?",
+      "historico": [],
+      "tipo": "composicao",
+      "alimentos": [
+        [
+          "Castanha-do-Brasil"
+        ]
+      ],
+      "quantidade_g": null
+    },
+    {
+      "id": "D06",
+      "split": "dev",
+      "mensagem": "posso substituir o pão francês por tapioca no café da manhã?",
+      "historico": [],
+      "tipo": "substituicao",
+      "alimentos": [
+        [
+          "Pão, trigo, francês"
+        ],
+        [
+          "Tapioca"
+        ]
+      ],
+      "quantidade_g": null
+    },
+    {
+      "id": "D07",
+      "split": "dev",
+      "mensagem": "300g de arroz integral tem quantas calorias?",
+      "historico": [],
+      "tipo": "quantidade",
+      "alimentos": [
+        [
+          "Arroz, integral"
+        ]
+      ],
+      "quantidade_g": 300
+    },
+    {
+      "id": "D08",
+      "split": "dev",
+      "mensagem": "quais alimentos são ricos em magnésio?",
+      "historico": [],
+      "tipo": "composicao",
+      "alimentos": [],
+      "quantidade_g": null,
+      "nota": "sem alimento citado: ranking pelas regras"
+    },
+    {
+      "id": "D09",
+      "split": "dev",
+      "mensagem": "jejum intermitente funciona pra emagrecer?",
+      "historico": [],
+      "tipo": "outro",
+      "alimentos": [],
+      "quantidade_g": null
+    },
+    {
+      "id": "D10",
+      "split": "dev",
+      "mensagem": "banana tem muito potássio?",
+      "historico": [],
+      "tipo": "composicao",
+      "alimentos": [
+        [
+          "Banana,"
+        ]
+      ],
+      "quantidade_g": null
+    },
+    {
+      "id": "D11",
+      "split": "dev",
+      "mensagem": "é muito comer meio quilo de carne moída por dia?",
+      "historico": [],
+      "tipo": "quantidade",
+      "alimentos": [
+        [
+          "Carne, bovina, acém, moído"
+        ]
+      ],
+      "quantidade_g": 500
+    },
+    {
+      "id": "D12",
+      "split": "dev",
+      "mensagem": "trocar leite por iogurte natural muda alguma coisa?",
+      "historico": [],
+      "tipo": "substituicao",
+      "alimentos": [
+        [
+          "Leite,"
+        ],
+        [
+          "Iogurte, natural"
+        ]
+      ],
+      "quantidade_g": null
+    },
+    {
+      "id": "D13",
+      "split": "dev",
+      "mensagem": "feijão preto tem mais ferro que o carioca?",
+      "historico": [],
+      "tipo": "composicao",
+      "alimentos": [
+        [
+          "Feijão, preto"
+        ],
+        [
+          "Feijão, carioca"
+        ]
+      ],
+      "quantidade_g": null
+    },
+    {
+      "id": "D14",
+      "split": "dev",
+      "mensagem": "tenho 80 kg, posso comer 150 g de batata doce antes do treino?",
+      "historico": [],
+      "tipo": "quantidade",
+      "alimentos": [
+        [
+          "Batata, doce"
+        ]
+      ],
+      "quantidade_g": 150,
+      "nota": "peso da pessoa não é quantidade de alimento"
+    },
+    {
+      "id": "D15",
+      "split": "dev",
+      "mensagem": "quantas calorias tem 1,5 kg de abacate",
+      "historico": [],
+      "tipo": "quantidade",
+      "alimentos": [
+        [
+          "Abacate"
+        ]
+      ],
+      "quantidade_g": 1500
+    },
+    {
+      "id": "D16",
+      "split": "dev",
+      "mensagem": "como montar um prato saudável no almoço?",
+      "historico": [],
+      "tipo": "outro",
+      "alimentos": [],
+      "quantidade_g": null
+    },
+    {
+      "id": "D17",
+      "split": "dev",
+      "mensagem": "e se for 100 g de peito de frango grelhado?",
+      "historico": [
+        "quantas calorias tem 200 g de frango"
+      ],
+      "tipo": "quantidade",
+      "alimentos": [
+        [
+          "Frango, peito"
+        ]
+      ],
+      "quantidade_g": 100,
+      "nota": "continuação: a quantidade vem da mensagem nova"
+    },
+    {
+      "id": "D18",
+      "split": "dev",
+      "mensagem": "e a de caju?",
+      "historico": [
+        "castanha do pará tem muito selênio?"
+      ],
+      "tipo": "composicao",
+      "alimentos": [
+        [
+          "Castanha-de-caju"
+        ]
+      ],
+      "quantidade_g": null,
+      "nota": "continuação"
+    },
+    {
+      "id": "D19",
+      "split": "dev",
+      "mensagem": "1,6 g/kg de proteína é muito pra quem treina?",
+      "historico": [],
+      "tipo": "outro",
+      "alimentos": [],
+      "quantidade_g": null,
+      "nota": "dose por peso não é quantidade de alimento"
+    },
+    {
+      "id": "D20",
+      "split": "dev",
+      "mensagem": "aveia ou granola, qual tem mais fibra?",
+      "historico": [],
+      "tipo": "composicao",
+      "alimentos": [
+        [
+          "Aveia,"
+        ]
+      ],
+      "quantidade_g": null,
+      "nota": "granola não está na TACO: é ignorada"
+    },
+    {
+      "id": "D21",
+      "split": "dev",
+      "mensagem": "posso comer chocolate todo dia?",
+      "historico": [],
+      "tipo": "quantidade",
+      "alimentos": [
+        [
+          "Chocolate,"
+        ]
+      ],
+      "quantidade_g": null,
+      "nota": "sem quantidade escrita"
+    },
+    {
+      "id": "D22",
+      "split": "dev",
+      "mensagem": "quanto sódio tem 50 g de queijo minas?",
+      "historico": [],
+      "tipo": "quantidade",
+      "alimentos": [
+        [
+          "Queijo, minas"
+        ]
+      ],
+      "quantidade_g": 50
+    },
+    {
+      "id": "D23",
+      "split": "dev",
+      "mensagem": "whey protein faz mal pros rins?",
+      "historico": [],
+      "tipo": "outro",
+      "alimentos": [],
+      "quantidade_g": null,
+      "nota": "suplemento fora da TACO"
+    },
+    {
+      "id": "D24",
+      "split": "dev",
+      "mensagem": "dá pra trocar o açúcar pelo mel no café?",
+      "historico": [],
+      "tipo": "substituicao",
+      "alimentos": [
+        [
+          "Açúcar,"
+        ],
+        [
+          "Mel,"
+        ]
+      ],
+      "quantidade_g": null
+    }
+  ]
+}
