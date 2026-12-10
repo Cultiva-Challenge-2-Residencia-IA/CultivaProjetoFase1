@@ -196,3 +196,17 @@ O padrão comum são respostas sem base ou parciais em que a frase de "não cons
 **Para uma próxima issue** (com `dev` novo, já que o `test` não serve mais para escolher prompt):
 - o ganho de `responde` e `fiel` se confirmou fora do `dev`;
 - o que falta é o texto das respostas sem base ou parciais: um único encaminhamento, sem falar de "trechos" ao usuário.
+
+## Nota de 09/12/2026: o código mudou depois da medição (revisão do PR #218)
+
+**O v6 C medido acima não é mais exatamente o que está no repositório.**
+
+- **Resumo vazio (corrigido neste PR):**
+  - quando a resposta direta e o resumo vinham com "não consta" e só os achados (`protocol_findings`) tinham conteúdo, `juntar_resposta_direta` deixava o resumo vazio;
+  - a checagem de citações recusava, e a resposta saía como `extrativa_apos_citacao_invalida`, enquanto o mesmo conteúdo no formato do v4 saía como `llm_citacoes_validas`;
+  - agora o resumo fica com o "não consta", como no v4 (`tests/test_prompt_v6.py`).
+- **Efeito na medição:** em algumas execuções, o v6 teve mais respostas com esse status que o v4. Não dá para saber quantas vieram deste caso, porque o JSON bruto do LLM não é salvo.
+- **Exemplos que falam em "trechos" com a pessoa:**
+  - os exemplos do v6 diziam "Os trechos favorecem...", "Os trechos dizem que..." e "citadas nos trechos";
+  - sem contar a mensagem fixa de lacuna, as respostas do v4 nunca falam em "trechos", e as do v6 falam em 1 a 3 por execução (por exemplo, TM06 no `dev` e Q13 no `test`);
+  - a correção e a medição seguinte estão na #220 (`eval/prompt_v7/`), e não neste PR.

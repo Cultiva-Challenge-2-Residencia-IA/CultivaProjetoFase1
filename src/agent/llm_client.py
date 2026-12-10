@@ -167,7 +167,8 @@ def juntar_resposta_direta(resposta: Dict[str, Any]) -> Dict[str, Any]:
     e o resto do caminho seguem com os campos de sempre. Sem a chave (prompt v4), nada muda.
 
     A frase de "não consta" da resposta direta só fica quando nenhum campo traz outra frase (o LLM disse
-    que os Trechos não respondem, e a síntese vira "não sei"); com conteúdo em algum campo, ela sai."""
+    que os Trechos não respondem, e a síntese vira "não sei"); com conteúdo em algum campo, ela sai do
+    começo do resumo, e o resumo só fica com o "não consta" se nem a resposta direta nem ele tiverem outra frase."""
     if "resposta_direta" not in resposta:
         return resposta
 
@@ -192,7 +193,9 @@ def juntar_resposta_direta(resposta: Dict[str, Any]) -> Dict[str, Any]:
     direta = [item for item in direta if frase(item) not in ("", FRASE_SEM_BASE)]
     ja_ditas = {frase(item) for item in direta}
     resumo = [item for item in resumo if frase(item) not in ("", FRASE_SEM_BASE) and frase(item) not in ja_ditas]
-    saida["evidence_summary"] = direta + resumo
+    # Conteúdo só em outro campo (por exemplo, em "protocol_findings"): o resumo fica com o "não consta",
+    # como no v4, em vez de vazio, que a checagem de citações recusaria (revisão do PR #218).
+    saida["evidence_summary"] = direta + resumo or [{"frase": FRASE_SEM_BASE, "trechos": []}]
     return saida
 
 

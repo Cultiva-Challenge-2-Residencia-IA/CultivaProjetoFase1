@@ -123,3 +123,24 @@ def test_sintese_v6_sem_base_em_todos_os_campos_vira_nao_sei():
     sintese, modelo = _cliente(resposta).generate_structured_synthesis("sushi na gestação?", _trechos())
     assert modelo == "mensagem_fixa"
     assert sintese["_fundamentacao"]["status"] == "llm_sem_base"
+
+
+def test_conteudo_so_nos_achados_mantem_o_nao_consta_no_resumo():
+    """Revisão do PR #218: com "não consta" na resposta direta e no resumo, o resumo não fica vazio."""
+    achado = {"frase": "A fibra solúvel aumenta a saciedade.", "trechos": [2], "citacao": "aumenta a saciedade"}
+    r = juntar_resposta_direta({"resposta_direta": [SEM_BASE], "evidence_summary": [SEM_BASE],
+                                "physiological_mechanism": [SEM_BASE], "protocol_findings": [achado]})
+    assert r["evidence_summary"] == [SEM_BASE]
+    assert r["protocol_findings"] == [achado]
+
+
+def test_sintese_v6_com_conteudo_so_nos_achados_aceita_como_o_v4():
+    """Revisão do PR #218: o mesmo conteúdo, nos formatos do v6 e do v4, tem o mesmo status."""
+    achado = [{"frase": "A fibra solúvel aumenta a saciedade.", "trechos": [2],
+               "citacao": "forma gel no intestino e aumenta a saciedade"}]
+    v4 = {"evidence_summary": [SEM_BASE], "physiological_mechanism": [SEM_BASE], "protocol_findings": achado,
+          "food_sources_or_compounds": [], "evidence_grade": "GUIDELINE_CONSENSUS"}
+    v6 = {"resposta_direta": [SEM_BASE], **v4}
+    status = [_cliente(r).generate_structured_synthesis("fibra dá saciedade?", _trechos())[0]["_fundamentacao"]["status"]
+              for r in (v4, v6)]
+    assert status[0] == status[1] == "llm_citacoes_validas"
