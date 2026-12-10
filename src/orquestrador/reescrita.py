@@ -121,6 +121,15 @@ Na subpergunta de "nutricao", acrescente "taco", o que consultar na tabela de co
 não troque por outro; [] quando não houver. "quantidade_g" é null quando ela não escreveu um peso."""
 
 
+# Com a consulta da TACO, o campo entra no próprio modelo de JSON: só na instrução do fim, o gemma4:e4b
+# o ignorava em todas as mensagens do dev (eval/taco/resultados.md).
+_FIM_DO_MODELO_DA_SUBPERGUNTA = 'e em português para nutricao"}'
+SISTEMA_REESCRITA_COM_TACO = SISTEMA_REESCRITA.replace(
+    _FIM_DO_MODELO_DA_SUBPERGUNTA,
+    'e em português para nutricao",\n     "taco": {"tipo": "quantidade", "substituicao", "composicao" ou "outro", '
+    '"alimentos": ["..."], "quantidade_g": null} (só na subpergunta de "nutricao")}', 1)
+
+
 # Nas áreas da mensagem do assistente, no Histórico: resposta fixa (risco, alerta, "não sei", lacuna,
 # fora das áreas, conversa social). Ela não vai à reescrita: a continuação depois de um "não sei" se
 # resolve pelas perguntas da pessoa, e não pelo texto fixo (issue #128).
@@ -258,8 +267,10 @@ def reescrever(
         entrada: Dict[str, Any] = {"historico": _historico_em_texto(historico),
                                    "pergunta_anterior_da_pessoa": pergunta_anterior_da_pessoa(historico),
                                    "mensagem_nova": mensagem}
-        sistema = SISTEMA_REESCRITA + (INSTRUCAO_INTENCAO if com_intencao else "")
-        if com_taco and "nutricao" in areas_permitidas:
+        com_taco = com_taco and "nutricao" in areas_permitidas
+        sistema = (SISTEMA_REESCRITA_COM_TACO if com_taco else SISTEMA_REESCRITA) + (
+            INSTRUCAO_INTENCAO if com_intencao else "")
+        if com_taco:
             sistema += INSTRUCAO_TACO
         if fatos_candidatos:
             entrada["fatos_candidatos"] = list(fatos_candidatos)
