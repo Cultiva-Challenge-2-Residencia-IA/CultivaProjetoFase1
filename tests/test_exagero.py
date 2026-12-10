@@ -61,3 +61,52 @@ def test_limiar_do_nli_e_o_maior_com_remocao_indevida_ate_10_por_cento():
                  + [{"julgamento": "parcial", "pontuacao": p} for p in (0.05, 0.55)])
     limiar = exagero.escolher_limiar(pontuadas)
     assert limiar == 0.5  # remove só a sustentada de 0,1 (10%); 0,55 já removeria duas
+
+
+def _cliente_groq(respostas):
+    fila = list(respostas)
+
+    def responder(request):
+        status, conteudo = fila.pop(0)
+        if conteudo is None:
+            return httpx.Response(status, headers={"retry-after": "0"})
+        return httpx.Response(status, json={"choices": [{"finish_reason": "stop",
+                                                         "message": {"content": json.dumps(conteudo)}}]})
+    return httpx.Client(transport=httpx.MockTransport(responder))
+
+
+def test_verificador_groq_le_o_veredito_e_tenta_de_novo_no_limite():
+    cliente = _cliente_groq([(429, None), (200, {"sustentada": False, "ressalvas_perdidas": ["sob prescrição"]})])
+    v = exagero.VerificadorGroq(api_key="x", cliente=cliente).verificar("A B12 injetável trata [T1].", ["..."])
+    assert v.sustentada is False and v.problema == "sob prescrição" and v.erro is None
+
+
+def test_verificador_groq_com_falhas_mantem_a_frase():
+    cliente = _cliente_groq([(429, None)] * 2)
+    v = exagero.VerificadorGroq(api_key="x", cliente=cliente, tentativas=2).verificar("Frase [T1].", ["..."])
+    assert v.sustentada is None and v.erro == "429"
+
+
+def test_verificador_groq_v2_usa_o_prompt_de_sentido_e_registra_tokens():
+    pedidos = []
+
+    def responder(request):
+        pedidos.append(json.loads(request.content))
+        return httpx.Response(200, json={"usage": {"total_tokens": 1234}, "choices": [{
+            "finish_reason": "stop", "message": {"content": json.dumps({"sustentada": True, "ressalvas_perdidas": []})}}]})
+    cliente = httpx.Client(transport=httpx.MockTransport(responder))
+    v = exagero.VerificadorGroq("groq-v2", api_key="x", cliente=cliente).verificar("Frase [T1].", ["..."])
+    assert v.sustentada is True and v.tokens == 1234
+    assert pedidos[0]["messages"][0]["content"] == exagero.PROMPT_GROQ_V2
+    assert pedidos[0]["reasoning_effort"] == "low"
+
+
+def test_verificador_groq_v1_e_o_prompt_da_86_sem_mudanca():
+    v1 = exagero.VerificadorGroq("groq-v1", api_key="x")
+    assert v1.prompt == exagero.PROMPT and v1.esforco is None
+
+
+def test_amostra_135_e_o_conjunto_da_decisao():
+    frases = exagero.carregar_amostra_135()
+    assert len(frases) == 60
+    assert sum(f["julgamento"] == "parcial" for f in frases) == 8

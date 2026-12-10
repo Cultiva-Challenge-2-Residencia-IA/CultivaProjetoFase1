@@ -119,3 +119,33 @@ ao Groq. Escolha do mantenedor: testar o Groq como verificador maior.
 - **Ressalva:** o julgamento de referência da amostra nova é dos juízes do Claude, mais brandos que o
   ChatGPT na calibração. Uma frase que o verificador marca e os juízes julgaram sustentada conta como
   remoção indevida, mesmo que o ChatGPT talvez a julgasse parcial.
+
+## Adendo (10/12/2026, antes de chamar a v2): `groq-v1` falhou no `dev`; regras da `groq-v2`
+
+**Resultado da `groq-v1` no `dev`** (120 frases da #86, `exagero_groq-v1_todos.json`): achou 16 de 19
+parciais (84%), mas removeu 51 de 101 sustentadas (50,5%, acima do teto de 10%); 8 falhas, todas por
+limite diário de tokens do Groq (mantêm a frase). Os motivos mostram rigor excessivo: marca como perdida
+qualquer ressalva omitida, inclusive p-valor, tamanho da amostra, exemplos, nomes de capítulo e
+expressões como "de modo geral" ou "no Brasil". Pela regra do adendo anterior, cabe uma única `groq-v2`.
+
+**`groq-v2`, fixada agora** (`PROMPT_GROQ_V2` em `src/evaluation/exagero.py`):
+
+- Prompt genérico de materialidade: só conta como problema a perda que muda o que o leitor entende
+  (público ou situação mais ampla, condição, dose ou exceção de que o efeito depende, certeza ou força
+  maior, atribuição trocada, contradição ou acréscimo). Omitir dados do estudo, exemplos, itens de lista
+  e expressões que não deixam a frase mais forte continua sustentado. O prompt não cita nenhuma frase
+  do `dev` nem da amostra nova.
+- Mesmo modelo (`openai/gpt-oss-120b`), temperatura 0 e saída JSON; `reasoning_effort: "low"`, para
+  caber no teto diário de 200 mil tokens do plano gratuito (a v1 gastou o teto em uma rodada).
+- No limite do Groq (429), o verificador espera o `retry-after` (até 15 min por vez, até 40 tentativas)
+  em vez de desistir em 60 s. Os tokens de cada chamada ficam no resultado.
+
+**Ordem e regra:**
+
+1. Rodar a `groq-v2` uma vez no `dev` (as 120 frases). Ela segue para a decisão se achar ≥ 50% das
+   parciais **e** remover ≤ 10% das sustentadas, com as mesmas contas de antes.
+2. Se a `groq-v2` falhar no `dev`, o verificador pelo Groq fica **reprovado**, sem rodar a decisão e sem
+   terceira versão.
+3. Se passar, rodar a `groq-v2` **uma única vez** nas 60 frases da `amostra_135_gemma4`, com a regra do
+   adendo anterior (≥ 4 de 8 parciais **e** ≤ 5 de 52 sustentadas removidas), sem ajuste depois de ver o
+   resultado.
