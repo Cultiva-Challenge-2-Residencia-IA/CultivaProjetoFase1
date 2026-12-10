@@ -78,6 +78,44 @@ Escrito em 03/12/2026, antes de escrever o glossário e o conjunto de perguntas,
 - **Régua (`dev`):** só roda se o glossário mudar a consulta de alguma pergunta de Saúde Física do `dev` da régua. Senão, as respostas são idênticas por construção, e isso é registrado.
 - **Latência:** mediana e p95 da busca, sem e com o glossário, relatadas sem decidir.
 
+## 8. Glossário de academia: novo ciclo para ligar (09/12/2026)
+
+Escrito antes de escrever o conjunto novo e antes de qualquer medição. Na seção 8 de `resultados.md`, o glossário cumpriu a regra na gíria e ficou desligado por dois motivos.
+- **Controles:** o MRR caiu em um caso (fis-dev-0007, volume de treino). A fonte que subiu (Bernardez-Vázquez 2022, variáveis de treino) trata de volume e não estava no gabarito.
+- **Roteamento só com regras:** ficou em 0,875 na gíria, por termos que faltam no vocabulário de rota, e não pelo glossário.
+
+**O que muda neste ciclo:**
+- **Gíria nova (`giria_academia2.json`):**
+  - cerca de 30 perguntas, escritas por um subagente sem acesso ao glossário, ao código, às issues e aos outros conjuntos, do mesmo jeito que o `giria_academia.json`;
+  - as fontes esperadas são marcadas lendo os Trechos aprovados;
+  - casos sem cobertura levam `fontes_esperadas` vazio;
+  - o conjunto antigo já foi medido e fica só como informativo.
+- **Revisão do gabarito dos controles, às cegas e simétrica:**
+  - todo Trecho do top-4 dos controles (#105 e #98, `dev`) cuja fonte não está nas esperadas, **com ou sem o glossário**, vai a um juiz;
+  - o juiz não sabe de qual configuração o Trecho veio;
+  - ele decide se o Trecho trata do que a pergunta pede (`sim` ou `nao`);
+  - fonte com algum Trecho `sim` passa a contar como esperada naquele caso, nas duas configurações;
+  - a revisão fica em arquivo próprio (`revisao_gabarito_glossario.json`), sem editar os goldens, e o relatório traz os dois gabaritos.
+- **Filtro com a consulta expandida (variante `glossario_filtro`):**
+  - com o glossário ligado, o filtro de relevância de Saúde Física também julga a consulta expandida;
+  - o "não sei" pelo cosseno não muda, porque os termos de academia já estão no vocabulário do agente e ele só vale sem termo de domínio.
+
+**Regras (para ligar `CULTIVA_GLOSSARIO_ACADEMIA` por padrão):**
+1. **Gíria nova:** acerto@4 da fonte sobe ao menos 0,10, e o MRR da fonte sobe ao menos 0,05.
+2. **Controles com o gabarito revisado:** o acerto@4 e o MRR não caem. A queda com o gabarito original fica registrada.
+3. **Roteamento:** a chave não muda a rota, por construção. Isso é conferido nas perguntas de `eval/`.
+4. **Nutrição:** os relatórios do benchmark v1 e do v2 ficam idênticos.
+
+**Variante `glossario_filtro` (decide se o filtro usa a consulta expandida):** entra se, além de 1 a 4:
+- na gíria nova com cobertura, a fração de casos com Trecho da fonte esperada passando no filtro não for menor que com o filtro na pergunta original;
+- nos casos sem cobertura (gíria nova e controles), a lacuna do filtro não cair em mais de 1 caso.
+
+**Medição:**
+- sem LLM e determinística, rodada duas vezes para conferir que é idêntica;
+- latência relatada, sem decidir.
+
+**Não ajustar:** nenhum termo entra no glossário nem no vocabulário de rota a partir da gíria nova ou da antiga.
+
 ## Configuração medida
 
 As medidas sem LLM (1, 2 e 5) são determinísticas. As medidas com LLM (3 e 4) usam o `OLLAMA_MODEL` configurado. O modelo efetivamente usado fica registrado no resultado: o padrão do ADR 0004 é o `gemma4:e4b`, e a reserva é o `qwen2.5:7b`.
