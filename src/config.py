@@ -57,8 +57,10 @@ RISCO_LLM_MODELO = os.getenv("RISCO_LLM_MODELO", os.getenv("OLLAMA_MODEL", "gemm
 # margem: há positivos com nível exatamente 3 (eval/risco/llm_resultados.md).
 RISCO_LLM_LIMIAR = int(os.getenv("RISCO_LLM_LIMIAR", "3"))
 # Sinal de alerta na camada LLM do risco (issue #143): a mesma chamada reconhece também o sintoma
-# físico agudo, e o léxico de alerta passa a valer antes dela. Critérios em eval/alerta/criterios.md.
-ALERTA_LLM = os.getenv("CULTIVA_ALERTA_LLM", "false").strip().lower() in {"1", "true", "yes", "sim"}
+# físico agudo; a ordem é léxico de risco, camada LLM e léxico de alerta. Critérios em eval/alerta/criterios.md.
+# Ligada desde 10/12/2026 por decisão do mantenedor (eval/alerta/resultados.md, quarta rodada): alerta
+# de 3/18 para 17/18, todo alerta com a linha do CVV, e p95 de 2,3 s na máquina de referência.
+ALERTA_LLM = os.getenv("CULTIVA_ALERTA_LLM", "true").strip().lower() in {"1", "true", "yes", "sim"}
 # Nível mínimo (0 a 10) para a categoria `sinal_de_alerta` acionar. No dev de eval/alerta/, os alertas
 # vieram de 5 a 9 e os alarmes falsos com 3 (eval/alerta/resultados.md).
 ALERTA_LLM_LIMIAR = int(os.getenv("CULTIVA_ALERTA_LLM_LIMIAR", "4"))
