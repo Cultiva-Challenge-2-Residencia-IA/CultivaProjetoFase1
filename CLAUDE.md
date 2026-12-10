@@ -101,6 +101,10 @@ uv run python -m src.evaluation.oraculo lotes|importar|decompor
 # Relevância da busca (issue #105; eval/relevancia/; reformulacao e hyde exigem o Ollama)
 uv run python -m src.evaluation.relevancia busca|filtro|reformulacao|hyde|roteamento|latencia --split dev
 
+# Exploração com 200 perguntas da internet (eval/exploracao/criterios.md; sem LLM; juízes de relevância às cegas
+# por eval/exploracao/prompt_juiz.md): onde faltam fontes e onde a busca erra
+uv run python -m src.evaluation.exploracao juntar|buscar|lotes|importar|relatorio
+
 # Golden set de Saúde Física (issue #98; informativo; --incluir-test para ler o holdout)
 uv run python -m src.evaluation.golden_saude_fisica validar [--incluir-test]
 uv run python -m src.evaluation.golden_saude_fisica estatisticas [--incluir-test]
@@ -123,6 +127,11 @@ uv run python -m src.evaluation.langfuse_experimento --config completo --split d
 # Deploy na VPS (issue #160; passo a passo, índice vetorial calculado fora da VPS e Funnel em infra/README.md).
 # Automático a cada push na main, que só recebe PR com o CI verde (issue #163, .github/workflows/deploy.yml); à mão:
 docker compose -f infra/docker-compose.yml up -d --build
+
+# Checagem por regras de que a frase decorre da citação (issue #135; fora do produto, sem LLM; eval/fundamentacao/entailment_criterios.md)
+uv run python -m src.evaluation.entailment_regras --split dev [--versao regras-v1|regras-v2]
+# Verificadores com LLM da mesma issue (fora do produto; reprovados no dev). O Groq só com dados sintéticos (ADR 0003)
+uv run python -m src.evaluation.exagero --split todos [--prompt exagero-v4 | --verificador groq --versao-groq groq-v1|groq-v2]
 
 # Lacunas do corpus registradas pelos chats (issue #106; material interno, não cole em issues)
 uv run python -m src.chat.lacunas exportar [--area saude_fisica] [--desde 2026-12-01] [--saida <arquivo>]
