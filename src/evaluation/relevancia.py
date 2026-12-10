@@ -572,7 +572,8 @@ def medir_glossario2() -> None:
                               "lacuna_filtro_expandida": julgar(expandida, itens, reranker, limiar).lacuna,
                               "fonte_passa_pergunta": bool(esperadas) and fonte_passa(pergunta, itens, esperadas),
                               "fonte_passa_expandida": bool(esperadas) and fonte_passa(expandida, itens, esperadas)}
-                if nome.startswith("controle_"):
+                # Revisão do gabarito: controles e gíria nova (nota de 10/12 dos critérios, seção 8).
+                if nome.startswith("controle_") or nome == "giria2":
                     for r in itens:
                         if fonte_do_trecho(r.chunk.chunk_id) not in esperadas:
                             a_julgar.setdefault((caso["id"], r.chunk.chunk_id), {

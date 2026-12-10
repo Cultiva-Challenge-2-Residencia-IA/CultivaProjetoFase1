@@ -114,6 +114,16 @@ Escrito antes de escrever o conjunto novo e antes de qualquer medição. Na seç
 - sem LLM e determinística, rodada duas vezes para conferir que é idêntica;
 - latência relatada, sem decidir.
 
+**Nota de 10/12/2026, depois da primeira rodada (`glossario2/rodada1_gabarito_original.json`):**
+- **Regra 1 com o gabarito original:** falha. Na gíria nova, o acerto@4 ficou em 0,458 → 0,458 e o MRR em 0,417 → 0,389.
+- **Problema observado no gabarito da gíria nova:** ele marca só as diretrizes gerais (ACSM, IUSCA) e deixa de fora estudos específicos do corpus.
+  - GB11 ("treinar até a falha"): com o glossário vêm Robinson 2024 e Refalo 2023, meta-análises sobre proximidade da falha, que contam como erro.
+  - GB02 ("descanso entre as séries"): já na base vem Singer 2024, sobre intervalo de descanso, também contado como erro.
+- **Mudança:** a mesma revisão cega e simétrica dos controles passa a valer também para a gíria nova, nas duas configurações.
+- **Esta mudança foi feita depois de ver o resultado.** Por isso:
+  - a decisão pela regra registrada continua sendo **não cumpre**;
+  - o resultado com o gabarito revisado é informativo e vai ao mantenedor para decidir, como na #118.
+
 **Não ajustar:** nenhum termo entra no glossário nem no vocabulário de rota a partir da gíria nova ou da antiga.
 
 ## Configuração medida
