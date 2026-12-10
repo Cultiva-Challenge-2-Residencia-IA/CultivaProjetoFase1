@@ -1,0 +1,134 @@
+{
+  "resumo": {
+    "base": {
+      "grupos": {
+        "erro_de_busca": 46,
+        "funciona": 47,
+        "nao_sei_correto": 5,
+        "trecho_irrelevante": 7,
+        "cobertura_subestimada": 3
+      },
+      "chegou": {
+        "lacuna": 17,
+        "nao": 41,
+        "parcial": 42,
+        "sim": 8
+      },
+      "sem_julgamento": 0,
+      "mediana_busca_s": 3.752
+    },
+    "hyde": {
+      "grupos": {
+        "erro_de_busca": 37,
+        "funciona": 56,
+        "nao_sei_correto": 5,
+        "trecho_irrelevante": 7,
+        "cobertura_subestimada": 3
+      },
+      "chegou": {
+        "lacuna": 13,
+        "nao": 36,
+        "parcial": 40,
+        "sim": 19
+      },
+      "sem_julgamento": 0,
+      "mediana_busca_s": 4.463
+    },
+    "ingles1": {
+      "grupos": {
+        "erro_de_busca": 34,
+        "funciona": 59,
+        "nao_sei_correto": 5,
+        "trecho_irrelevante": 8,
+        "cobertura_subestimada": 2
+      },
+      "chegou": {
+        "lacuna": 11,
+        "nao": 36,
+        "parcial": 39,
+        "sim": 22
+      },
+      "sem_julgamento": 0,
+      "mediana_busca_s": 7.21
+    },
+    "ingles3": {
+      "grupos": {
+        "erro_de_busca": 36,
+        "funciona": 57,
+        "nao_sei_correto": 5,
+        "trecho_irrelevante": 8,
+        "cobertura_subestimada": 2
+      },
+      "chegou": {
+        "lacuna": 12,
+        "nao": 37,
+        "parcial": 36,
+        "sim": 23
+      },
+      "sem_julgamento": 0,
+      "mediana_busca_s": 11.595
+    },
+    "mediana_reformulacao_s": 2.55
+  },
+  "mudancas": {
+    "hyde": {
+      "ganhou": [
+        "E111",
+        "E117",
+        "E119",
+        "E123",
+        "E127",
+        "E150",
+        "E162",
+        "E173",
+        "E180",
+        "E182",
+        "E198"
+      ],
+      "perdeu": [
+        "E137",
+        "E169"
+      ]
+    },
+    "ingles1": {
+      "ganhou": [
+        "E111",
+        "E115",
+        "E123",
+        "E141",
+        "E149",
+        "E173",
+        "E180",
+        "E182",
+        "E186",
+        "E192",
+        "E197",
+        "E198",
+        "E199"
+      ],
+      "perdeu": [
+        "E094"
+      ]
+    },
+    "ingles3": {
+      "ganhou": [
+        "E111",
+        "E115",
+        "E123",
+        "E141",
+        "E149",
+        "E173",
+        "E180",
+        "E186",
+        "E192",
+        "E197",
+        "E198",
+        "E199"
+      ],
+      "perdeu": [
+        "E145",
+        "E195"
+      ]
+    }
+  }
+}

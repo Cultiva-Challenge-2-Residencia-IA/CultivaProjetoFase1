@@ -1,0 +1,841 @@
+{
+  "modelo": "gemma4:e4b",
+  "amostragem": {
+    "temperature": 0.0,
+    "seed": 136
+  },
+  "itens": {
+    "C001": {
+      "trecho_hipotetico": "Recovery from ankle sprains can vary significantly. While initial pain subsides, residual instability or reduced range of motion can persist for weeks or months, depending on the severity of the ligament damage. Physical therapy often focuses on restoring proprioception and strength to address these lingering difficulties.",
+      "reformulacoes": [
+        "ankle sprain rehabilitation timeline",
+        "rehabilitation after ankle sprain 50 days"
+      ],
+      "segundos_reformulacao": 2.66
+    },
+    "C002": {
+      "trecho_hipotetico": "Recovery time for bimalleolar ankle fractures varies significantly based on the severity of the fracture, the treatment method (conservative vs. surgical), and the individual's healing rate. Generally, initial non-weight-bearing phases last several weeks, followed by a gradual progression through rehabilitation, which can take several months before full return to high-impact activities.",
+      "reformulacoes": [
+        "time to return to sport after bilateral ankle fracture",
+        "reabilitação de fratura bimaleolar de tornozelo"
+      ],
+      "segundos_reformulacao": 2.77
+    },
+    "C003": {
+      "trecho_hipotetico": "When dealing with plantar fasciitis, low-impact exercises are often recommended to avoid aggravating the inflammation. Activities like swimming, cycling, and specific stretching routines can help maintain fitness while allowing the foot to heal.",
+      "reformulacoes": [
+        "plantar fasciitis rehabilitation exercises",
+        "exercícios para fascite plantar"
+      ],
+      "segundos_reformulacao": 2.56
+    },
+    "C004": {
+      "trecho_hipotetico": "Walking can be beneficial for plantar fasciitis management, but the intensity and duration must be carefully controlled. Low-impact activities are often recommended initially to avoid aggravating the inflammation.",
+      "reformulacoes": [
+        "plantar fasciitis walking impact",
+        "fascite plantar caminhada"
+      ],
+      "segundos_reformulacao": 2.59
+    },
+    "C005": {
+      "trecho_hipotetico": "Stretching the calf muscles and plantar fascia is crucial for managing plantar fasciitis. Gentle, sustained stretches targeting the Achilles tendon and arch can help reduce inflammation and pain.",
+      "reformulacoes": [
+        "plantar fasciitis stretching protocol",
+        "alongamento fascite plantar"
+      ],
+      "segundos_reformulacao": 2.54
+    },
+    "C006": {
+      "trecho_hipotetico": "Swelling in the feet after fascite exercises can be related to inflammation, fluid retention, or overuse. Proper recovery protocols are crucial to manage this.",
+      "reformulacoes": [
+        "foot edema after plantar fasciitis exercise",
+        "edema em pés após exercícios de fascite plantar"
+      ],
+      "segundos_reformulacao": 2.68
+    },
+    "C007": {
+      "trecho_hipotetico": "For individuals com plantar fasciitis, post-exercise pain can indicate overtraining or insufficient recovery. Strategies often include modifying the intensity or duration of the Pilates session, ensuring proper warm-up and cool-down, and incorporating specific stretching routines targeting the plantar fascia.",
+      "reformulacoes": [
+        "plantar fasciitis post-exercise pain management",
+        "dor no pé após pilates",
+        "fascite plantar e exercício"
+      ],
+      "segundos_reformulacao": 2.73
+    },
+    "C008": {
+      "trecho_hipotetico": "For individuals with chondromalacia, the type and depth of squatting must be carefully managed. Low-impact variations or partial range of motion exercises are often recommended to minimize stress on the knee joint while still engaging the necessary muscles.",
+      "reformulacoes": [
+        "chondromalacia patellae exercise guidelines",
+        "diretrizes para exercícios em condromalácia"
+      ],
+      "segundos_reformulacao": 2.75
+    },
+    "C009": {
+      "trecho_hipotetico": "Cryotherapy is often recommended for managing inflammation associated with patellofemoral pain syndrome. Strengthening the vastus medialis obliquus (VMO) is a common rehabilitation strategy to improve patellar tracking.",
+      "reformulacoes": [
+        "condromalácia patelar tratamento"
+      ],
+      "segundos_reformulacao": 2.8
+    },
+    "C010": {
+      "trecho_hipotetico": "For individuals with patellar chondromalacia, low-impact aerobic activities such as swimming, cycling, or elliptical training are often recommended to minimize stress on the knee joint while maintaining cardiovascular fitness.",
+      "reformulacoes": [
+        "patellofemoral chondromalacia grade 2 running",
+        "exercícios aeróbicos de baixo impacto para condropatia patelar"
+      ],
+      "segundos_reformulacao": 2.83
+    },
+    "C011": {
+      "trecho_hipotetico": "Chondromalacia patellae is a condition involving the softening and breakdown of the cartilage on the underside of the kneecap. While there is no definitive 'cure,' management focuses on reducing pain and preventing further damage through physical therapy, strengthening exercises, and activity modification. Returning to high-impact activities like running or sports requires careful progression and often medical clearance.",
+      "reformulacoes": [
+        "chondromalacia patellae treatment",
+        "rehabilitation after patellofemoral pain syndrome",
+        "condromalácia patelar retorno ao esporte"
+      ],
+      "segundos_reformulacao": 2.94
+    },
+    "C012": {
+      "trecho_hipotetico": "For individuals com scoliosis, strength training can be beneficial, but exercises must be carefully selected and modified to avoid exacerbating spinal curvature. Core stability and postural exercises are often emphasized.",
+      "reformulacoes": [
+        "scoliosis strength training guidelines",
+        "scoliosis lower body resistance training restrictions"
+      ],
+      "segundos_reformulacao": 2.61
+    },
+    "C013": {
+      "trecho_hipotetico": "For scoliosis, the goal of exercise is often to improve posture, core strength, and flexibility, rather than just focusing on one specific activity. While swimming can be beneficial due to its low-impact nature, the best exercise depends on the severity and type of curve, and physical therapy guidance is crucial.",
+      "reformulacoes": [
+        "scoliosis exercise guidelines",
+        "exercícios para escoliose"
+      ],
+      "segundos_reformulacao": 2.61
+    },
+    "C014": {
+      "trecho_hipotetico": "Scoliosis can alter spinal mechanics, making certain core exercises potentially stressful or contraindicated. The risk depends heavily on the curve's severity and location, requiring professional assessment to ensure exercises are safe and supportive rather than aggravating the condition.",
+      "reformulacoes": [
+        "scoliosis core stability exercises",
+        "scoliosis abdominal training risks"
+      ],
+      "segundos_reformulacao": 2.66
+    },
+    "C015": {
+      "trecho_hipotetico": "When dealing with scoliosis pain, the focus should be on core strengthening and gentle mobility exercises that do not exacerbate spinal curvature. Pilates and specific stretching routines are often recommended by physical therapists.",
+      "reformulacoes": [
+        "scoliosis pain management exercises",
+        "exercícios para dor escoliose"
+      ],
+      "segundos_reformulacao": 2.7
+    },
+    "C016": {
+      "trecho_hipotetico": "When managing cardiac arrhythmias, the type and intensity of exercise must be carefully considered. It is crucial to consult with a cardiologist before starting any resistance training to ensure the activity level is safe for your specific condition and medication regimen.",
+      "reformulacoes": [
+        "cardiac arrhythmia exercise guidelines",
+        "exercício com arritmia medicada"
+      ],
+      "segundos_reformulacao": 2.78
+    },
+    "C017": {
+      "trecho_hipotetico": "The safety of exercise for individuals with extrasystole depends heavily on the underlying cause and the severity of the arrhythmia. Generally, low-intensity aerobic exercise is often tolerated, but high-intensity training requires careful medical clearance.",
+      "reformulacoes": [
+        "premature ventricular contraction exercise guidelines",
+        "extrassístole treinamento físico"
+      ],
+      "segundos_reformulacao": 2.72
+    },
+    "C018": {
+      "trecho_hipotetico": "Sinus arrhythmia is a common variation in heart rate where the heart rate increases during inhalation and decreases during exhalation. For individuals with this condition, the decision to engage in high-intensity sports like soccer requires medical clearance to ensure the activity level does not exacerbate any underlying cardiac issues.",
+      "reformulacoes": [
+        "sinus arrhythmia exercise guidelines",
+        "arritmia sinusal atividade física"
+      ],
+      "segundos_reformulacao": 2.67
+    },
+    "C019": {
+      "trecho_hipotetico": "Aerobic exercise, such as moderate-intensity continuous training (MICT), has been shown to improve cardiac autonomic function and may help manage certain types of arrhythmias. The specific type and intensity should be tailored to the individual's condition.",
+      "reformulacoes": [
+        "cardiac arrhythmia exercise intervention",
+        "exercício para arritmia cardíaca"
+      ],
+      "segundos_reformulacao": 2.65
+    },
+    "C020": {
+      "trecho_hipotetico": "For individuals com rheumatoid arthritis, low-impact exercises such as swimming, cycling, and gentle stretching are often recommended to maintain mobility and reduce joint stress. Physical therapy can also play a crucial role in managing symptoms.",
+      "reformulacoes": [
+        "rheumatoid arthritis exercise guidelines",
+        "exercício para artrite reumatoide",
+        "low impact exercise rheumatoid arthritis"
+      ],
+      "segundos_reformulacao": 2.79
+    },
+    "C021": {
+      "trecho_hipotetico": "Stent displacement or migration is a rare but serious complication, often related to underlying vascular issues or procedural factors, not typically caused by routine physical exertion.",
+      "reformulacoes": [
+        "stent thrombosis risk physical exertion",
+        "risco de trombose de stent esforço físico"
+      ],
+      "segundos_reformulacao": 2.69
+    },
+    "C022": {
+      "trecho_hipotetico": "The timeline for resuming physical activity after coronary interventions like angioplasty and stent placement is highly individualized and depends on the patient's overall health, the extent of the procedure, and the specific recommendations of their cardiologist. Generally, initial activity is very limited, progressing gradually under medical supervision.",
+      "reformulacoes": [
+        "post-angioplasty physical activity guidelines",
+        "reabilitação cardiovascular após stent",
+        "retorno ao exercício após intervenção coronariana"
+      ],
+      "segundos_reformulacao": 2.89
+    },
+    "C023": {
+      "trecho_hipotetico": "The resumption of physical activity after stent placement must be cleared by a cardiologist. Generally, light activities like walking can be introduced gradually, but strenuous exercise should be avoided until the physician confirms stability.",
+      "reformulacoes": [
+        "post-stent walking guidelines",
+        "rehabilitation after coronary stent placement",
+        "reabilitação cardiovascular pós-stent"
+      ],
+      "segundos_reformulacao": 2.93
+    },
+    "C024": {
+      "trecho_hipotetico": "For individuals com stents, the intensity and weight lifted during resistance training must be carefully managed. Generally, starting with very light weights and focusing on proper form is crucial. Medical clearance is paramount before initiating any strength training program.",
+      "reformulacoes": [
+        "cardiac stent weight lifting guidelines",
+        "limites de levantamento de peso pós-stent"
+      ],
+      "segundos_reformulacao": 2.76
+    },
+    "C025": {
+      "trecho_hipotetico": "For individuals com osteoporosis, high-impact activities and exercises involving excessive spinal flexion or twisting should be avoided to minimize fracture risk.",
+      "reformulacoes": [
+        "osteoporosis exercise recommendations",
+        "exercícios de alto impacto em osteoporose"
+      ],
+      "segundos_reformulacao": 2.66
+    },
+    "C026": {
+      "trecho_hipotetico": "Weight-bearing exercises are crucial for improving bone mineral density in osteopenia. While calcium intake is necessary, resistance and impact training stimulate osteoblasts, promoting bone strength beyond what diet alone can achieve.",
+      "reformulacoes": [
+        "osteopenia femoral intervention",
+        "exercício para osteopenia",
+        "bone mineral density exercise"
+      ],
+      "segundos_reformulacao": 2.79
+    },
+    "C027": {
+      "trecho_hipotetico": "For individuals com high fracture risk identified by bone density scans, the focus should shift towards low-impact, weight-bearing exercises that promote bone health without excessive strain. Activities like walking, tai chi, and resistance training with light weights are often recommended, provided they are cleared by a physician.",
+      "reformulacoes": [
+        "osteoporosis fracture risk elderly exercise",
+        "exercício em idosos com osteoporose",
+        "bone density low risk physical activity"
+      ],
+      "segundos_reformulacao": 2.84
+    },
+    "C028": {
+      "trecho_hipotetico": "Exercise and physical activity are crucial components of patellar tendinopathy management. While rest is sometimes necessary, progressive loading exercises are often recommended to strengthen the tendon and improve pain tolerance.",
+      "reformulacoes": [
+        "patellar tendinopathy exercise therapy",
+        "exercício para tendinopatia patelar"
+      ],
+      "segundos_reformulacao": 2.65
+    },
+    "C029": {
+      "trecho_hipotetico": "For patellar tendinopathy, the initial management often involves load management and specific strengthening exercises targeting the quadriceps and patellar tendon. It is crucial to avoid activities that cause sharp pain during the tendinopathy phase.",
+      "reformulacoes": [
+        "patellar tendinopathy exercise guidelines",
+        "tendinopatia patelar treino academia"
+      ],
+      "segundos_reformulacao": 2.67
+    },
+    "C030": {
+      "trecho_hipotetico": "When dealing with hip tendinitis, the intensity and type of aerobic exercise need careful modification. Low-impact activities are often recommended to avoid aggravating the inflamed tendons, while high-impact movements should generally be avoided until symptoms subside.",
+      "reformulacoes": [
+        "hip tendinopathy aerobic exercise",
+        "tendinopatia do quadril e exercícios aeróbicos"
+      ],
+      "segundos_reformulacao": 2.71
+    },
+    "C031": {
+      "trecho_hipotetico": "Knee braces can provide compression and support, which may help manage pain and inflammation associated with patellar tendinitis. However, their effectiveness varies, and they should be used as part of a comprehensive rehabilitation plan.",
+      "reformulacoes": [
+        "patellar tendinopathy knee brace efficacy",
+        "uso de joelheira em tendinopatia patelar"
+      ],
+      "segundos_reformulacao": 2.76
+    },
+    "C032": {
+      "trecho_hipotetico": "For individuals com fibromyalgia, exercise prescription must be highly individualized, focusing on low-impact, consistent activity. It is crucial to start slowly, monitor for flare-ups, and prioritize gentle strengthening exercises over high-intensity training to manage pain and improve function.",
+      "reformulacoes": [
+        "fibromyalgia exercise guidelines",
+        "musculação fibromialgia diretrizes"
+      ],
+      "segundos_reformulacao": 2.66
+    },
+    "C033": {
+      "trecho_hipotetico": "Low-impact exercises like aquatic therapy or Pilates are often recommended for individuals with fibromyalgia to improve mobility and reduce pain without excessive strain.",
+      "reformulacoes": [
+        "fibromyalgia exercise recommendations",
+        "pilates vs aquatic exercise for fibromyalgia",
+        "low impact exercise fibromyalgia"
+      ],
+      "segundos_reformulacao": 2.8
+    },
+    "C034": {
+      "trecho_hipotetico": "Muscle cramps and spasms post-exercise can be related to dehydration, electrolyte imbalance, or overexertion. While mild spasms can sometimes be normal, persistent or severe ones warrant attention to recovery protocols and hydration.",
+      "reformulacoes": [
+        "muscle cramps post-exercise",
+        "fadiga muscular após treino",
+        "soreness after workout"
+      ],
+      "segundos_reformulacao": 2.71
+    },
+    "C035": {
+      "trecho_hipotetico": "Itching during exercise can be related to friction, environmental factors, or dermatological conditions. Common causes include chafing, insect bites, or allergic reactions to sweat or clothing materials.",
+      "reformulacoes": [
+        "pruritus during running",
+        "dermatitis from exercise",
+        "coceira coxas caminhada"
+      ],
+      "segundos_reformulacao": 2.83
+    },
+    "C036": {
+      "trecho_hipotetico": "For diastasis recti, exercises must focus on deep core stabilization rather than traditional crunches. Transversus abdominis activation and pelvic floor exercises are key components of safe rehabilitation.",
+      "reformulacoes": [
+        "diastasis recti rehabilitation after pregnancy",
+        "reabilitação de diástase abdominal pós-parto"
+      ],
+      "segundos_reformulacao": 2.89
+    },
+    "C037": {
+      "trecho_hipotetico": "The return to exercise after cesarean section should be gradual and guided by medical advice. Initial focus is on core activation and light walking, progressing slowly as healing allows.",
+      "reformulacoes": [
+        "postpartum return to exercise guidelines",
+        "retorno ao exercício após cesárea"
+      ],
+      "segundos_reformulacao": 2.65
+    },
+    "C038": {
+      "trecho_hipotetico": "Intense physical activity during the day can elevate core body temperature and stimulate the central nervous system, which may delay the onset of sleep or reduce sleep quality in some individuals.",
+      "reformulacoes": [
+        "exercise timing sleep quality",
+        "impact of intense daytime exercise on sleep",
+        "cronobiologia do exercício e sono"
+      ],
+      "segundos_reformulacao": 2.77
+    },
+    "C039": {
+      "trecho_hipotetico": "Benzodiazepines, such as clonazepam, can potentially affect motor coordination, reaction time, and overall physical performance, which might impact strength training outcomes. It is crucial to discuss medication interactions with a healthcare professional.",
+      "reformulacoes": [
+        "clonazepam exercise performance",
+        "efeitos de benzodiazepínicos no treinamento de força",
+        "interação clonazepam e exercício"
+      ],
+      "segundos_reformulacao": 2.86
+    },
+    "C040": {
+      "trecho_hipotetico": "Shoulder clicking and anterior pain during arm rotation can be indicative of various issues, such as impingement syndrome, rotator cuff tendinopathy, or labral tears. A thorough physical examination is necessary for an accurate diagnosis.",
+      "reformulacoes": [
+        "anterior shoulder pain clicking",
+        "síndrome do impacto do ombro"
+      ],
+      "segundos_reformulacao": 2.63
+    },
+    "C041": {
+      "trecho_hipotetico": "For tendinopathy of the supraspinatus, the initial phase often focuses on pain management and gentle mobility exercises. As the condition progresses, progressive resistance training, such as rotator cuff strengthening exercises, is introduced, but this must be carefully managed to avoid exacerbating the pain.",
+      "reformulacoes": [
+        "supraspinatus tendinopathy rehabilitation exercises",
+        "reabilitação tendinopatia supraespinhal",
+        "rotator cuff tendinopathy management"
+      ],
+      "segundos_reformulacao": 2.92
+    },
+    "C042": {
+      "trecho_hipotetico": "Shoulder dislocations during exercise can be serious. It is crucial to stop the activity immediately and seek professional medical evaluation to assess the extent of the injury and prevent further damage.",
+      "reformulacoes": [
+        "shoulder dislocation during pec deck exercise",
+        "instability shoulder rotator cuff injury"
+      ],
+      "segundos_reformulacao": 2.7
+    },
+    "C043": {
+      "trecho_hipotetico": "When dealing with shoulder tendinitis that causes pain during overhead movements, it is crucial to modify exercises to avoid aggravating the inflamed tendons. Focus on movements that keep the arm below the painful range, such as scapular retraction exercises and light resistance work for the rotator cuff, while temporarily avoiding overhead pressing or deep overhead stretching.",
+      "reformulacoes": [
+        "shoulder impingement exercise modification",
+        "tendinopatia do ombro treino musculação"
+      ],
+      "segundos_reformulacao": 2.78
+    },
+    "C044": {
+      "trecho_hipotetico": "Chest pain during weightlifting can stem from various sources, including muscle strain, tendonitis, or impingement. Proper warm-up and progressive overload are key to preventing these issues.",
+      "reformulacoes": [
+        "pectoral muscle strain symptoms",
+        "dor no peitoral após supino",
+        "chest pain after bench press"
+      ],
+      "segundos_reformulacao": 2.8
+    },
+    "C045": {
+      "trecho_hipotetico": "When dealing with hip bursitis, low-impact activities like walking on a treadmill can often be tolerated, but it is crucial to monitor for pain. Start with short durations and gradually increase intensity, always prioritizing pain-free movement.",
+      "reformulacoes": [
+        "hip bursitis treadmill walking",
+        "bursite do quadril exercício"
+      ],
+      "segundos_reformulacao": 2.71
+    },
+    "C046": {
+      "trecho_hipotetico": "Low-impact activities are often recommended for individuals with hip impingement to minimize joint stress. However, the specific impact of slow running depends on the severity and type of impingement, requiring professional orthopedic evaluation.",
+      "reformulacoes": [
+        "low impact exercise hip impingement",
+        "exercício de baixo impacto impacto femoroacetabular",
+        "hip impingement running"
+      ],
+      "segundos_reformulacao": 2.87
+    },
+    "C047": {
+      "trecho_hipotetico": "The return to strength training after bursitis requires a gradual progression, focusing on low-impact exercises initially. A thorough assessment by a physical therapist is crucial to ensure the inflammation has fully subsided and the joint stability is restored before increasing load.",
+      "reformulacoes": [
+        "bursitis return to resistance training",
+        "reabilitação bursite musculação"
+      ],
+      "segundos_reformulacao": 2.67
+    },
+    "C048": {
+      "trecho_hipotetico": "When dealing with bursitis, high-impact or repetitive movements, such as those found in pull-ups, can potentially aggravate the inflammation and pain in the affected joint. It is crucial to modify exercises to ensure they do not place undue stress on the inflamed area.",
+      "reformulacoes": [
+        "bursitis upper body resistance training",
+        "bursite e exercícios de força"
+      ],
+      "segundos_reformulacao": 2.66
+    },
+    "C049": {
+      "trecho_hipotetico": "Proper squat form is crucial to prevent lower back pain. Focus on maintaining a neutral spine, engaging the core, and ensuring proper hip and ankle mobility. If pain persists, consider reducing load or seeking professional physical therapy guidance.",
+      "reformulacoes": [
+        "low back pain squatting crossfit",
+        "dor lombar agachamento",
+        "core stability for squatting"
+      ],
+      "segundos_reformulacao": 2.74
+    },
+    "C050": {
+      "trecho_hipotetico": "For individuals com spondylolisthesis, exercises that place excessive shear force or deep flexion on the lumbar spine should be approached with caution. Low-impact alternatives focusing on core stability and gluteal activation, such as bridges or clamshells, are often recommended over deep squats or lunges until a physical therapist clears the movement pattern.",
+      "reformulacoes": [
+        "L5-S1 spondylolisthesis gluteal pain squatting",
+        "dor glúteo afundo espondilolistese"
+      ],
+      "segundos_reformulacao": 2.83
+    },
+    "C051": {
+      "trecho_hipotetico": "A sudden 'pop' or snap during a squat, followed by pain specifically during hamstring exercises, could indicate various soft tissue injuries, such as a muscle strain, tendonitis, or even a minor ligament sprain in the posterior chain. Immediate rest and monitoring are key.",
+      "reformulacoes": [
+        "hamstring strain during squat",
+        "posterior chain pain after joint popping",
+        "dor posterior de coxa agachamento"
+      ],
+      "segundos_reformulacao": 2.87
+    },
+    "C052": {
+      "trecho_hipotetico": "Prolonged static postures, such as standing or sitting for extended periods, can lead to musculoskeletal strain in the lumbar region. This often involves issues with core muscle fatigue or poor spinal alignment.",
+      "reformulacoes": [
+        "low back pain prolonged static posture",
+        "dor lombar ficar muito tempo em pé",
+        "low back pain sedentary lifestyle"
+      ],
+      "segundos_reformulacao": 2.74
+    },
+    "C053": {
+      "trecho_hipotetico": "Neck pain during weightlifting, such as squats, can stem from poor posture, excessive neck strain, or underlying musculoskeletal issues. It is crucial to assess the nature of the pain—whether it is sharp, dull, or related to specific movements—to determine if immediate cessation of the exercise is necessary.",
+      "reformulacoes": [
+        "cervicalgia durante exercícios",
+        "dor de nuca ao agachar",
+        "cervical spine loading during squatting"
+      ],
+      "segundos_reformulacao": 2.78
+    },
+    "C054": {
+      "trecho_hipotetico": "When recovering from hip injuries, the focus should be on low-impact exercises that promote mobility without aggravating the injury. Strengthening the surrounding muscles, such as the glutes and hip flexors, is crucial for long-term stability and pain reduction.",
+      "reformulacoes": [
+        "hip injury rehabilitation exercises",
+        "exercícios para lesão de quadril",
+        "hip impingement exercises"
+      ],
+      "segundos_reformulacao": 2.77
+    },
+    "C055": {
+      "trecho_hipotetico": "The optimal training frequency and duration depend on the specific fitness goal, such as hypertrophy, endurance, or strength. Some studies suggest that splitting workouts can improve total weekly volume without excessive fatigue, while continuous sessions might be better for maintaining intensity.",
+      "reformulacoes": [
+        "exercise timing benefits",
+        "split training vs single session resistance training",
+        "dosing exercise frequency"
+      ],
+      "segundos_reformulacao": 2.82
+    },
+    "C056": {
+      "trecho_hipotetico": "The concept of a specific heart rate zone for optimal fat burning is often discussed in exercise physiology. Generally, training in the lower to moderate intensity zones, which correspond to a certain percentage of maximum heart rate, is associated with a higher reliance on fat as a fuel source.",
+      "reformulacoes": [
+        "fat loss heart rate zone",
+        "zona de frequência cardíaca para queima de gordura"
+      ],
+      "segundos_reformulacao": 2.73
+    },
+    "C057": {
+      "trecho_hipotetico": "Aerobic exercise is effective for burning calories and improving cardiovascular health, contributing to weight management when combined with proper nutrition.",
+      "reformulacoes": [
+        "aerobic exercise weight loss",
+        "exercício aeróbico perda de peso"
+      ],
+      "segundos_reformulacao": 2.57
+    },
+    "C058": {
+      "trecho_hipotetico": "Consistent, moderate-intensity bodyweight exercises like push-ups can contribute to improved upper body strength, muscular endurance, and overall functional fitness over time.",
+      "reformulacoes": [
+        "push-up frequency benefits",
+        "exercício de resistência corporal",
+        "bodyweight strength training benefits"
+      ],
+      "segundos_reformulacao": 2.71
+    },
+    "C059": {
+      "trecho_hipotetico": "For muscle hypertrophy, the total volume of training stimulus is a key factor. While high frequency can be beneficial for consistency, the intensity and progressive overload are what primarily drive muscle growth, regardless of whether the volume is done in one session or spread out.",
+      "reformulacoes": [
+        "progressive overload resistance training",
+        "hiit vs steady state training"
+      ],
+      "segundos_reformulacao": 2.65
+    },
+    "C060": {
+      "trecho_hipotetico": null,
+      "reformulacoes": [
+        "sauna weight loss mechanism",
+        "termogenia sauna",
+        "efeito da sauna na perda de peso"
+      ],
+      "segundos_reformulacao": 2.77
+    },
+    "C061": {
+      "trecho_hipotetico": "Sometimes, the intensity or volume of exercise might not be sufficient to create the necessary energy deficit, or the body might be adapting to the training stimulus, requiring progressive overload.",
+      "reformulacoes": [
+        "weight gain despite diet and exercise",
+        "recomposition body weight",
+        "metabolic adaptation to exercise"
+      ],
+      "segundos_reformulacao": 2.81
+    },
+    "C062": {
+      "trecho_hipotetico": "For older adults, consistent low-impact aerobic exercise like walking is beneficial for cardiovascular health and mobility. However, incorporating strength training and balance exercises is often recommended to prevent falls and maintain muscle mass.",
+      "reformulacoes": [
+        "older adults exercise guidelines walking only",
+        "exercício físico idosos caminhada suficiência"
+      ],
+      "segundos_reformulacao": 2.83
+    },
+    "C063": {
+      "trecho_hipotetico": "Regular physical activity can positively influence mood and reduce symptoms of anxiety by releasing endorphins and regulating neurotransmitters. The timeline for noticeable benefits varies greatly among individuals, but consistent practice is key.",
+      "reformulacoes": [
+        "exercise intervention anxiety onset",
+        "exercício para ansiedade tempo de resposta",
+        "physical activity mental health benefits timeline"
+      ],
+      "segundos_reformulacao": 2.75
+    },
+    "C064": {
+      "trecho_hipotetico": "For individuals com a history of thrombosis, the type of exercise must be carefully managed and approved by a physician. Low-impact activities, such as swimming or walking, are often recommended initially, focusing on gradual progression and avoiding high-intensity movements that could increase blood clot risk.",
+      "reformulacoes": [
+        "post-thrombotic syndrome exercise guidelines",
+        "exercício após trombose venosa profunda"
+      ],
+      "segundos_reformulacao": 2.74
+    },
+    "C065": {
+      "trecho_hipotetico": null,
+      "reformulacoes": [
+        "weight loss strategies for sedentary individuals",
+        "exercício para emagrecimento sem academia"
+      ],
+      "segundos_reformulacao": 2.69
+    },
+    "C066": {
+      "trecho_hipotetico": "Sedentary behavior, such as prolonged sitting, is associated with various health risks. Incorporating regular physical activity, like a daily walk, can help mitigate some of these risks by improving cardiovascular health and increasing daily energy expenditure.",
+      "reformulacoes": [
+        "sedentary behavior compensation walking",
+        "impact of daily walking on sedentary lifestyle"
+      ],
+      "segundos_reformulacao": 2.76
+    },
+    "C067": {
+      "trecho_hipotetico": "Post-exercise symptoms like shortness of breath and chest discomfort can sometimes indicate overexertion or underlying issues. It is important to monitor these symptoms, as they might relate to muscle fatigue, cardiovascular strain, or respiratory stress.",
+      "reformulacoes": [
+        "post-exercise dyspnea chest discomfort",
+        "fadiga muscular pós-exercício",
+        "cardiopulmonary symptoms after intense training"
+      ],
+      "segundos_reformulacao": 2.86
+    },
+    "C068": {
+      "trecho_hipotetico": "Hypotension during exercise, often termed 'exercise-induced hypotension,' can be caused by various factors, including dehydration, overheating, or sudden changes in activity level. Symptoms like dizziness, body aches, and headaches are common indicators that the body is under significant stress.",
+      "reformulacoes": [
+        "orthostatic hypotension symptoms",
+        "post-exercise malaise",
+        "hipotensão pós-exercício"
+      ],
+      "segundos_reformulacao": 2.71
+    },
+    "C069": {
+      "trecho_hipotetico": "Some exercise-induced headaches (EIH) podem be triggered by changes in physical activity, hydration status, or muscle tension. It is important to monitor symptoms and consult a healthcare professional if the pain is severe or persistent.",
+      "reformulacoes": [
+        "headache exercise new",
+        "eye pain physical activity",
+        "dor de cabeça exercício início"
+      ],
+      "segundos_reformulacao": 2.74
+    },
+    "C070": {
+      "trecho_hipotetico": "Exertional headaches, also known as primary headache associated with physical exertion, can be triggered by intense physical activity. Management often involves identifying triggers and implementing appropriate lifestyle modifications or medical interventions.",
+      "reformulacoes": [
+        "exertional headache pathophysiology",
+        "cefaleia de esforço tratamento"
+      ],
+      "segundos_reformulacao": 2.6
+    },
+    "C071": {
+      "trecho_hipotetico": "Headaches during exercise can stem from various sources, including dehydration, changes in blood pressure, or tension. It is crucial to monitor the symptoms and consult a healthcare professional if the headaches are severe, persistent, or accompanied by other concerning signs.",
+      "reformulacoes": [
+        "headache during resistance training",
+        "cefaleia durante exercícios de força"
+      ],
+      "segundos_reformulacao": 2.63
+    },
+    "C072": {
+      "trecho_hipotetico": "Post-bariatric surgery, the progression of core exercises, such as vacuum training, must be carefully managed. Initial phases often focus on gentle activation before progressing to more intense movements, depending on the individual's recovery status and surgeon's clearance.",
+      "reformulacoes": [
+        "post-bariatric surgery core exercises",
+        "exercício vacuum pós bariátrica"
+      ],
+      "segundos_reformulacao": 2.75
+    },
+    "C073": {
+      "trecho_hipotetico": "The resumption of physical activity post-surgery must be carefully managed. Low-impact exercises, such as walking on a treadmill, are often introduced gradually, while resistance training should start with very light weights, depending on the specific surgical procedure and recovery phase.",
+      "reformulacoes": [
+        "postoperative rehabilitation walking treadmill",
+        "low intensity resistance training after surgery",
+        "reabilitação pós-cirúrgica caminhada esteira"
+      ],
+      "segundos_reformulacao": 2.9
+    },
+    "C074": {
+      "trecho_hipotetico": "The return to exercise after appendectomy depends on the type of surgery and individual recovery. Generally, light activity can resume sooner, but high-intensity training requires clearance from a healthcare professional to ensure proper healing and prevent complications.",
+      "reformulacoes": [
+        "post-appendectomy return to exercise guidelines",
+        "retorno ao exercício após apendicectomia"
+      ],
+      "segundos_reformulacao": 2.79
+    },
+    "C075": {
+      "trecho_hipotetico": "Post-operative recovery after major abdominal and breast surgery requires a gradual return to physical activity. Low-impact exercises like water aerobics are often introduced early, while high-intensity training like crossfit requires a longer period of healing to ensure proper tissue integrity and prevent complications.",
+      "reformulacoes": [
+        "post-mastectomy physical activity guidelines",
+        "rehabilitation timeline after abdominoplasty and mastopexy",
+        "retorno à atividade física após cirurgia plástica"
+      ],
+      "segundos_reformulacao": 3.02
+    },
+    "C076": {
+      "trecho_hipotetico": "The correlation between intense physical exertion and menstrual cramping while using a copper IUD needs further investigation, but some individuals report increased sensitivity during high-intensity workouts.",
+      "reformulacoes": [
+        "menstrual cramps copper IUD intense exercise",
+        "dor pélvica DIU cobre treino intenso"
+      ],
+      "segundos_reformulacao": 2.72
+    },
+    "C077": {
+      "trecho_hipotetico": null,
+      "reformulacoes": [
+        "menstrual cycle disruption resistance training",
+        "alterações menstruais treinamento de força"
+      ],
+      "segundos_reformulacao": 2.69
+    },
+    "C078": {
+      "trecho_hipotetico": "When dealing with pelvic varices, the type and intensity of strength training must be carefully managed. Generally, exercises that significantly increase intra-abdominal pressure should be approached with caution or modified. Low-impact, controlled resistance training is often recommended, focusing on core stability without excessive straining.",
+      "reformulacoes": [
+        "pelvic varicosities strength training",
+        "varizes pélvicas exercício físico"
+      ],
+      "segundos_reformulacao": 2.73
+    },
+    "C079": {
+      "trecho_hipotetico": "The impact of physical activity on uterine fibroids (leiomyomas) is a complex topic. Generally, moderate exercise is encouraged for overall health, but high-intensity training might require medical consultation depending on the size and symptoms of the fibroids.",
+      "reformulacoes": [
+        "uterine fibroids exercise safety",
+        "mioma e treinamento de resistência"
+      ],
+      "segundos_reformulacao": 2.7
+    },
+    "C080": {
+      "trecho_hipotetico": "When dealing with inguinal hernia pain, it is crucial to avoid high-intensity, heavy lifting exercises that increase intra-abdominal pressure. Low-impact activities like swimming or walking are often recommended initially.",
+      "reformulacoes": [
+        "inguinal hernia exercise restrictions",
+        "dor inguinal atividade física"
+      ],
+      "segundos_reformulacao": 2.66
+    },
+    "C081": {
+      "trecho_hipotetico": "Individuals with hernias should consult a physician before starting any strenuous exercise. High-intensity lifting can increase intra-abdominal pressure, potentially exacerbating the condition. Modifications to exercises, such as avoiding heavy axial loading, are often recommended.",
+      "reformulacoes": [
+        "inguinal and umbilical hernia resistance training",
+        "exercício com hérnia inguinal e umbilical"
+      ],
+      "segundos_reformulacao": 2.67
+    },
+    "C082": {
+      "trecho_hipotetico": "When dealing with inguinal hernias, core stability exercises like Pilates must be approached with extreme caution. Certain movements that increase intra-abdominal pressure can exacerbate the condition, requiring modification or avoidance of specific planks and intense abdominal contractions.",
+      "reformulacoes": [
+        "pelvic floor rehabilitation inguinal hernia",
+        "exercícios seguros hérnia inguinal"
+      ],
+      "segundos_reformulacao": 2.65
+    },
+    "C083": {
+      "trecho_hipotetico": "The return to high-intensity exercises like squats after varicose vein surgery depends heavily on the specific surgical procedure, the individual's recovery progress, and the surgeon's clearance. Generally, a gradual progression is recommended, starting with low-impact activities before reintroducing heavy loading.",
+      "reformulacoes": [
+        "post-thrombectomy return to squatting",
+        "reabilitação pós-cirurgia de varizes exercícios de força"
+      ],
+      "segundos_reformulacao": 2.76
+    },
+    "C084": {
+      "trecho_hipotetico": "Regular lower body exercises, such as squats, can contribute to improved venous return and overall circulation in the legs. However, they are not a standalone cure for varicose veins, and medical consultation is necessary for diagnosis and treatment.",
+      "reformulacoes": [
+        "lower body resistance training venous insufficiency",
+        "agachamento para circulação das pernas"
+      ],
+      "segundos_reformulacao": 2.67
+    },
+    "C085": {
+      "trecho_hipotetico": "Heavy resistance training, especially involving lower body muscles, can increase intra-abdominal and venous pressure. This increased pressure may exacerbate existing venous insufficiency, potentially leading to the progression of spider veins (telangiectasias) into more symptomatic varicose veins.",
+      "reformulacoes": [
+        "lower body resistance training varicose veins",
+        "exercício de perna e varizes"
+      ],
+      "segundos_reformulacao": 2.66
+    },
+    "C086": {
+      "trecho_hipotetico": "Generally, it is recommended to wait a few days after vaccination before resuming strenuous physical activity. However, this can vary based on individual reaction and the specific vaccine administered. Always consult a healthcare professional for personalized advice.",
+      "reformulacoes": [
+        "post-vaccination exercise guidelines",
+        "recomendações de atividade física após vacina COVID-19"
+      ],
+      "segundos_reformulacao": 2.68
+    },
+    "C087": {
+      "trecho_hipotetico": "Post-viral fatigue after COVID-19 can significantly impact exercise tolerance. It is crucial to start with low-intensity, consistent activity and gradually increase volume and intensity to avoid overtraining and further exacerbating symptoms.",
+      "reformulacoes": [
+        "post-COVID exercise prescription",
+        "rehabilitation after COVID-19 physical deconditioning",
+        "adaptação de treino após doença viral"
+      ],
+      "segundos_reformulacao": 2.9
+    },
+    "C088": {
+      "trecho_hipotetico": "When recovering from pneumonia, the return to strenuous physical activity, such as intense training or competitive sports, must be gradual and guided by a healthcare professional. Initial activity should focus on light aerobic exercise to monitor for any signs of respiratory distress.",
+      "reformulacoes": [
+        "post-pneumonia exercise guidelines",
+        "rehabilitation after pneumonia physical activity"
+      ],
+      "segundos_reformulacao": 2.74
+    },
+    "C089": {
+      "trecho_hipotetico": "The timeline para resuming strenuous physical activity after wisdom tooth extraction varies, but general guidelines suggest avoiding high-intensity exercise for a period to prevent excessive bleeding or strain on the surgical site.",
+      "reformulacoes": [
+        "post-wisdom tooth extraction return to exercise guidelines",
+        "recomendações de retorno ao exercício após cirurgia dentária"
+      ],
+      "segundos_reformulacao": 2.84
+    },
+    "C090": {
+      "trecho_hipotetico": "Recovery from viral infections like dengue often exige a gradual reintrodução de exercícios. Initial focus should be on low-intensity aerobic activity, monitoring for any signs of fatigue or systemic inflammation before progressing to high-impact sports like soccer.",
+      "reformulacoes": [
+        "post-dengue physical activity guidelines",
+        "reabilitação após dengue exercício físico"
+      ],
+      "segundos_reformulacao": 2.68
+    },
+    "C091": {
+      "trecho_hipotetico": "Calisthenics, when programmed with sufficient volume and progressive overload, can effectively stimulate muscle hypertrophy. The required training duration varies based on the individual's training experience and the intensity of the session, but consistency is key.",
+      "reformulacoes": [
+        "calisthenics hypertrophy stimulus",
+        "volume training frequency hypertrophy"
+      ],
+      "segundos_reformulacao": 2.7
+    },
+    "C092": {
+      "trecho_hipotetico": "Training frequency and volume are key factors in hypertrophy. While high frequency can be beneficial, training the same muscle group twice in a short period without adequate recovery can increase the risk of overtraining and potentially lead to muscle breakdown (catabolism) if recovery is insufficient.",
+      "reformulacoes": [
+        "double session training frequency",
+        "muscle protein synthesis frequency",
+        "treino de força frequência semanal"
+      ],
+      "segundos_reformulacao": 2.81
+    },
+    "C093": {
+      "trecho_hipotetico": "The sensation of muscle burn, often associated with metabolic stress, is a common byproduct of high-intensity training. While it indicates muscle fatigue, whether it is the primary driver for hypertrophy depends on the specific training stimulus, volume, and intensity employed.",
+      "reformulacoes": [
+        "muscle fatigue hypertrophy training",
+        "acsm resistance training intensity"
+      ],
+      "segundos_reformulacao": 2.63
+    },
+    "C094": {
+      "trecho_hipotetico": "Cycling is generally low-impact, making it a good option for many individuals with knee issues, provided the resistance and seat height are properly adjusted to avoid undue stress on the joint.",
+      "reformulacoes": [
+        "knee injury cycling exercise",
+        "exercício de bicicleta para dor no joelho"
+      ],
+      "segundos_reformulacao": 2.7
+    },
+    "C095": {
+      "trecho_hipotetico": "Jumping rope is an excellent cardiovascular exercise that burns a significant number of calories, making it highly effective for weight loss when incorporated into a consistent fitness routine.",
+      "reformulacoes": [
+        "jump rope calorie burn",
+        "corda pular perda de peso"
+      ],
+      "segundos_reformulacao": 2.61
+    },
+    "C096": {
+      "trecho_hipotetico": "Anaerobic exercise, como high-intensity interval training (HIIT) and heavy weightlifting, can significantly boost metabolism and increase energy expenditure, which is key for weight loss. This effect is partly due to the 'afterburn' effect (EPOC).",
+      "reformulacoes": [
+        "anaerobic exercise weight loss mechanism",
+        "exercício anaeróbico emagrecimento"
+      ],
+      "segundos_reformulacao": 2.65
+    },
+    "C097": {
+      "trecho_hipotetico": "Head trauma in striking arts is a known risk, necessitating proper protective gear and technique. Alternatives might include grappling arts or sports with less direct head impact.",
+      "reformulacoes": [
+        "Muay Thai head impact risk assessment",
+        "alternatives to Muay Thai for head safety"
+      ],
+      "segundos_reformulacao": 2.65
+    },
+    "C098": {
+      "trecho_hipotetico": "High-risk exercises in the gym often involve heavy loads combined with poor form, such as deep squats with excessive weight or overhead pressing without proper shoulder mobility. These movements can strain joints and connective tissues if not executed correctly.",
+      "reformulacoes": [
+        "risks of heavy resistance training",
+        "exercícios de alto risco para saúde",
+        "injury prevention in weightlifting"
+      ],
+      "segundos_reformulacao": 2.79
+    },
+    "C099": {
+      "trecho_hipotetico": "Static stretching before exercise can potentially decrease power output and performance. Dynamic stretching, however, is often recommended as a warm-up to prepare muscles for activity.",
+      "reformulacoes": [
+        "warm-up vs cool-down stretching timing",
+        "alongamento antes ou depois do exercício"
+      ],
+      "segundos_reformulacao": 2.74
+    },
+    "C100": {
+      "trecho_hipotetico": "During menstruation, some individuals experience changes in energy levels and comfort. It is generally safe to exercise, but the type and intensity of activity might need adjustment based on how one feels.",
+      "reformulacoes": [
+        "menstrual cycle exercise guidelines",
+        "exercício durante menstruação diretrizes"
+      ],
+      "segundos_reformulacao": 2.69
+    }
+  }
+}
