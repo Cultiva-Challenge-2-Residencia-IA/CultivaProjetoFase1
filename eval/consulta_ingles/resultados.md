@@ -45,3 +45,48 @@ A reformulação (`reformular`) leva mediana de 2,55 s por pergunta. A latência
 - **Trechos que respondem por inteiro (`sim`):** quase triplicam, de 8 para 22.
 - **Lacunas do filtro (#195):** caem de 17 para 11.
 - **Latência:** a `ingles1` soma cerca de 6 s à busca de Saúde Física, uma chamada curta ao LLM e uma busca a mais com reranqueamento. As regras não tratam de latência, e esse custo fica para a decisão de ligar por padrão.
+
+## Confirmação (100 perguntas novas, rodada uma vez)
+
+**Como foi medido:**
+- mesmas consultas, busca e filtro do `dev`, só com a `base` e a `ingles1`;
+- 124 itens julgados às cegas por dois juízes, com 90% de concordância e 13 desempates.
+
+A cobertura do conjunto pesa para temas que o corpus não trata: 16 cobertas, 29 parciais e 55 sem cobertura (ver a nota em `criterios.md`).
+
+| Condição | `funciona` | Erro de busca | "Não sei" correto | Trecho irrelevante | Chega `sim` | Lacuna do filtro | Mediana da busca |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| `base` | 20 | 25 | **25** | 28 | 3 | 32 | 4,0 s |
+| `ingles1` | 29 (+9 p.p.) | 16 | **18 (−7)** | 34 | 6 | 21 | 4,3 s |
+
+Em relação à `base`, 11 itens passam a funcionar e 2 deixam de funcionar.
+
+### Regra da confirmação
+
+| Regra | Resultado |
+|---|---|
+| `funciona` sobe pelo menos 8 p.p. | **cumpre:** +9 p.p. |
+| "Não sei" correto não cai mais que 1 item | **não cumpre:** cai 7, de 25 para 18 |
+
+**Decisão: a `ingles1` não entra ligada por padrão.** O código vai para o produto atrás da chave, desligado, como os critérios registram.
+
+## Leitura
+
+1. **A consulta em inglês melhora a busca onde o corpus tem a resposta.**
+   - No `dev`: +12 itens.
+   - Na confirmação: +9 p.p., com o dobro de Trechos que respondem por inteiro.
+2. **Ela também tira o "não sei" de onde ele estava certo.**
+   - A consulta extra traz Trechos em inglês com nota alta o bastante para passar pelo filtro em temas que o corpus não trata.
+   - Na confirmação, com 55% de perguntas sem cobertura, 7 "não sei" corretos viram Trecho irrelevante.
+   - No `dev`, com 13% sem cobertura, isso não apareceu.
+3. **O limiar do filtro foi calibrado sem a consulta extra.** A recomendação do estudo de exploração já era recalibrar o filtro de Saúde Física (#195) depois da consulta em inglês, porque as notas do cross-encoder mudam com ela. Esse é o próximo passo: com um conjunto próprio e critérios registrados antes, sem usar esta confirmação para ajustar.
+4. **Latência:**
+   - a mediana da busca da `ingles1` foi 7,2 s no `dev` e 4,3 s na confirmação, nesta máquina e com carga diferente;
+   - a reformulação soma cerca de 2,6 s.
+
+## Limitações
+
+- **Cobertura por pergunta:** no `dev`, uma pergunta de duas áreas coberta só pelas fontes de Nutrição conta como erro de busca em Saúde Física (revisão do PR #223). O viés é o mesmo nas quatro condições, então a comparação entre elas vale, mas os números absolutos de erro de busca ficam inflados.
+- **Trechos cortados para os juízes:** os juízes viram os primeiros 900 caracteres de cada Trecho, como no estudo.
+- **Juízes:** LLM, sem avaliação humana.
+- **Sem resposta final:** mede se a informação chega à síntese, não a qualidade da resposta.
