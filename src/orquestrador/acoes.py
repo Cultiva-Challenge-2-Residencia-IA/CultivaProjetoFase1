@@ -76,7 +76,7 @@ Tipos:
    "hora": "HH:MM" ou null, "categoria": "Pessoal" | "Nutrição" | "Saúde física" | "Saúde mental" | "Estudos"}
    Quando a pessoa pede para lembrar, avisar, anotar, agendar ou criar uma tarefa com um dia que dá para
    saber. Copie a data do "calendario" (ex.: "segunda" é a data marcada como segunda-feira; "amanhã" e
-   "depois de amanhã" estão marcados); "dia 15" é o dia 15 do mês de "hoje" ou, se já passou, do mês
+   "depois de amanhã" estão marcados; cada dia da semana aparece uma vez, a próxima); "dia 15" é o dia 15 do mês de "hoje" ou, se já passou, do mês
    seguinte. Sem dia específico ("semana que vem", "um dia desses"), nenhuma tarefa: não use "hoje" no
    lugar de um dia que a pessoa não disse.
 2. {"tipo": "agua.registrar", "quantidade": número, "unidade": "ml" | "litro" | "copo", "quando": "hoje" | "outro dia"}
@@ -100,7 +100,7 @@ def _data_local(valor: Optional[str]) -> Optional[dt.date]:
         return None
 
 
-def calendario(hoje: Optional[dt.date], dias: int = 14) -> List[str]:
+def calendario(hoje: Optional[dt.date], dias: int = 7) -> List[str]:
     """Os próximos dias com o dia da semana, para o LLM copiar a data em vez de calcular (dev da #180)."""
     if hoje is None:
         return []

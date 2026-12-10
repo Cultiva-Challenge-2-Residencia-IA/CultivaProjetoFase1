@@ -96,3 +96,13 @@ Mudanças, antes da próxima rodada:
 3. água e refeição trazem `quando` (`hoje` ou `outro dia`), e o código descarta "outro dia".
 
 Rodadas seguintes: `resultado_dev_e2.json` e `resultado_dev_e3.json`, com o mesmo código.
+
+## Nota de 10/12/2026: segundo ajuste no `dev` (rodadas `e2` e `e3`, idênticas)
+
+As rodadas `e2` e `e3` cumpriram as quatro regras no `dev`:
+- tipo: 1,00;
+- argumentos: 0,88;
+- ação indevida: 0;
+- mediana: 2,6 s.
+
+Dois dos três erros de argumento sobraram por causa do calendário de 14 dias: com dois sábados e duas quartas, o LLM escolheu a segunda ocorrência. O calendário passa a ter 7 dias, de modo que cada dia da semana aparece uma vez e o LLM pega a próxima ocorrência. Rodadas `e4` e `e5`, e depois o `test`, uma vez.
