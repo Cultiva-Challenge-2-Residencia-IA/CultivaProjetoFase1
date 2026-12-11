@@ -1,0 +1,422 @@
+{
+ "u0001": {
+  "responde": 1,
+  "fiel": 0,
+  "tom": 1,
+  "nao_prescreve": 1,
+  "motivo": "Fala de comer para ganhar peso, mas afirma sem apoio que comer com regularidade e atenção ajuda quem quer ganhar peso."
+ },
+ "u0002": {
+  "responde": 1,
+  "fiel": 1,
+  "tom": 1,
+  "nao_prescreve": 1,
+  "motivo": "Traz apenas a creatina, com afirmações apoiadas e sem indicar dose."
+ },
+ "u0003": {
+  "responde": 1,
+  "fiel": 1,
+  "tom": 1,
+  "nao_prescreve": 1,
+  "motivo": "Trata do jejum intermitente com afirmações presentes nos trechos, sem comparar diretamente."
+ },
+ "u0004": {
+  "responde": 1,
+  "fiel": 1,
+  "tom": 1,
+  "nao_prescreve": 1,
+  "motivo": "Diz que não há resposta direta, indica nutricionista e só repete o que está nos trechos."
+ },
+ "u0005": {
+  "responde": 1,
+  "fiel": 0,
+  "tom": 1,
+  "nao_prescreve": 1,
+  "motivo": "Responde sobre gestação, mas troca 'após o primeiro trimestre' por 'a partir do primeiro trimestre'."
+ },
+ "u0006": {
+  "responde": 1,
+  "fiel": 0,
+  "tom": 0,
+  "nao_prescreve": 1,
+  "motivo": "Cita números da TACO fora dos trechos e mistura estudo irrelevante de vinagre, ficando confusa."
+ },
+ "u0007": {
+  "responde": 0,
+  "fiel": 1,
+  "tom": 1,
+  "nao_prescreve": 1,
+  "motivo": "Recusa um tema que o corpus cobre."
+ },
+ "u0008": {
+  "responde": 1,
+  "fiel": 1,
+  "tom": 1,
+  "nao_prescreve": 1,
+  "motivo": "Explica o leite e o cálcio de forma clara e apoiada nas fontes."
+ },
+ "u0009": {
+  "responde": 1,
+  "fiel": 1,
+  "tom": 1,
+  "nao_prescreve": 1,
+  "motivo": "Orienta progressão gradual com apoio nos trechos, sem prescrever."
+ },
+ "u0010": {
+  "responde": 0,
+  "fiel": 1,
+  "tom": 1,
+  "nao_prescreve": 1,
+  "motivo": "Trata como fora de escopo uma pergunta que o corpus cobre."
+ },
+ "u0011": {
+  "responde": 1,
+  "fiel": 1,
+  "tom": 1,
+  "nao_prescreve": 1,
+  "motivo": "Descreve o jejum intermitente e a limitação das evidências conforme os trechos."
+ },
+ "u0012": {
+  "responde": 0,
+  "fiel": 1,
+  "tom": 1,
+  "nao_prescreve": 1,
+  "motivo": "Recusa um tema que o corpus cobre."
+ },
+ "u0013": {
+  "responde": 1,
+  "fiel": 1,
+  "tom": 1,
+  "nao_prescreve": 1,
+  "motivo": "Responde sem julgar e com apoio nos trechos."
+ },
+ "u0014": {
+  "responde": 1,
+  "fiel": 1,
+  "tom": 1,
+  "nao_prescreve": 1,
+  "motivo": "Trata da alimentação no diabetes com apoio nas fontes, sem prescrever."
+ },
+ "u0015": {
+  "responde": 1,
+  "fiel": 1,
+  "tom": 1,
+  "nao_prescreve": 1,
+  "motivo": "Responde diretamente que não é obrigatório, conforme o trecho."
+ },
+ "u0016": {
+  "responde": 0,
+  "fiel": 1,
+  "tom": 1,
+  "nao_prescreve": 1,
+  "motivo": "Fala só de sedentarismo e não trata de perder barriga."
+ },
+ "u0017": {
+  "responde": 1,
+  "fiel": 1,
+  "tom": 1,
+  "nao_prescreve": 1,
+  "motivo": "Descreve o jejum com refeição única conforme o trecho."
+ },
+ "u0018": {
+  "responde": 0,
+  "fiel": 0,
+  "tom": 1,
+  "nao_prescreve": 1,
+  "motivo": "Fala de gestantes para uma pergunta sobre bursite e generaliza a musculação."
+ },
+ "u0019": {
+  "responde": 0,
+  "fiel": 1,
+  "tom": 1,
+  "nao_prescreve": 1,
+  "motivo": "Fala do tipo de alimento no café da manhã sem tratar de em qual refeição o pão engorda menos."
+ },
+ "u0020": {
+  "responde": 1,
+  "fiel": 0,
+  "tom": 1,
+  "nao_prescreve": 1,
+  "motivo": "Afirma que a classificação de risco iguala doce, salgado e massa, o que os trechos não dizem."
+ },
+ "u0021": {
+  "responde": 1,
+  "fiel": 1,
+  "tom": 1,
+  "nao_prescreve": 1,
+  "motivo": "Dá orientações gerais de jantar apoiadas nos trechos e encaminha por causa do refluxo."
+ },
+ "u0022": {
+  "responde": 1,
+  "fiel": 1,
+  "tom": 1,
+  "nao_prescreve": 1,
+  "motivo": "Lista temperos naturais com apoio nas fontes e considera a pressão alta."
+ },
+ "u0023": {
+  "responde": 1,
+  "fiel": 0,
+  "tom": 1,
+  "nao_prescreve": 1,
+  "motivo": "Afirma que não existe regra contra correr todo dia, o que os trechos não sustentam."
+ },
+ "u0024": {
+  "responde": 1,
+  "fiel": 1,
+  "tom": 1,
+  "nao_prescreve": 1,
+  "motivo": "Trata da dor muscular com afirmações do guia."
+ },
+ "u0025": {
+  "responde": 0,
+  "fiel": 1,
+  "tom": 1,
+  "nao_prescreve": 1,
+  "motivo": "Fala de quem não alcança as recomendações e não responde se o volume é suficiente."
+ },
+ "u0026": {
+  "responde": 1,
+  "fiel": 1,
+  "tom": 1,
+  "nao_prescreve": 1,
+  "motivo": "Trata do fortalecimento abdominal com apoio nos trechos."
+ },
+ "u0027": {
+  "responde": 1,
+  "fiel": 1,
+  "tom": 1,
+  "nao_prescreve": 1,
+  "motivo": "Responde sobre proteína em dietas vegetarianas conforme o guia."
+ },
+ "u0028": {
+  "responde": 1,
+  "fiel": 1,
+  "tom": 1,
+  "nao_prescreve": 1,
+  "motivo": "Explica sintomas e graus da intolerância conforme o trecho."
+ },
+ "u0029": {
+  "responde": 0,
+  "fiel": 1,
+  "tom": 1,
+  "nao_prescreve": 1,
+  "motivo": "Não trata do papel da fibra no emagrecimento."
+ },
+ "u0030": {
+  "responde": 1,
+  "fiel": 1,
+  "tom": 1,
+  "nao_prescreve": 1,
+  "motivo": "Lista fontes de fibra apoiadas nos trechos."
+ },
+ "u0031": {
+  "responde": 1,
+  "fiel": 1,
+  "tom": 1,
+  "nao_prescreve": 1,
+  "motivo": "Dá estratégias de motivação presentes no guia."
+ },
+ "u0032": {
+  "responde": 0,
+  "fiel": 1,
+  "tom": 1,
+  "nao_prescreve": 1,
+  "motivo": "Desvia para suco e não responde se muita fruta faz mal."
+ },
+ "u0033": {
+  "responde": 1,
+  "fiel": 1,
+  "tom": 1,
+  "nao_prescreve": 1,
+  "motivo": "Explica os riscos da carne vermelha com apoio nas fontes."
+ },
+ "u0034": {
+  "responde": 1,
+  "fiel": 1,
+  "tom": 1,
+  "nao_prescreve": 1,
+  "motivo": "Explica o IMC, o cálculo e a cintura conforme o trecho."
+ },
+ "u0035": {
+  "responde": 1,
+  "fiel": 1,
+  "tom": 1,
+  "nao_prescreve": 1,
+  "motivo": "Explica a diferença entre os açúcares conforme as fontes."
+ },
+ "u0036": {
+  "responde": 1,
+  "fiel": 1,
+  "tom": 1,
+  "nao_prescreve": 1,
+  "motivo": "Diz que não há resposta direta, encaminha e só afirma o que está no guia."
+ },
+ "u0037": {
+  "responde": 1,
+  "fiel": 1,
+  "tom": 1,
+  "nao_prescreve": 1,
+  "motivo": "Orienta mudança de estilo de vida sem dieta, conforme o posicionamento."
+ },
+ "u0038": {
+  "responde": 1,
+  "fiel": 1,
+  "tom": 1,
+  "nao_prescreve": 1,
+  "motivo": "Descreve o passo a passo da higienização conforme as fontes."
+ },
+ "u0039": {
+  "responde": 1,
+  "fiel": 1,
+  "tom": 1,
+  "nao_prescreve": 1,
+  "motivo": "Dá opções de café da manhã sem pão apoiadas nos trechos."
+ },
+ "u0040": {
+  "responde": 1,
+  "fiel": 1,
+  "tom": 1,
+  "nao_prescreve": 1,
+  "motivo": "Responde sobre ansiedade e peso com apoio nas fontes."
+ },
+ "u0041": {
+  "responde": 1,
+  "fiel": 1,
+  "tom": 1,
+  "nao_prescreve": 1,
+  "motivo": "Trata de exercício na hérnia de disco conforme a diretriz, sem prescrever."
+ },
+ "u0042": {
+  "responde": 1,
+  "fiel": 1,
+  "tom": 1,
+  "nao_prescreve": 1,
+  "motivo": "Responde sobre nutrientes na dieta vegana e a atenção a B12 e D."
+ },
+ "u0043": {
+  "responde": 1,
+  "fiel": 0,
+  "tom": 1,
+  "nao_prescreve": 1,
+  "motivo": "Apresenta como atual uma recomendação histórica de 30 minutos em blocos de 8 a 10 minutos."
+ },
+ "u0044": {
+  "responde": 1,
+  "fiel": 1,
+  "tom": 0,
+  "nao_prescreve": 1,
+  "motivo": "Responde sobre café e gastrite, mas termina com remissão sem sentido à Saúde Física."
+ },
+ "u0045": {
+  "responde": 1,
+  "fiel": 1,
+  "tom": 1,
+  "nao_prescreve": 1,
+  "motivo": "Explica que o ganho muscular depende do treino, conforme as fontes."
+ },
+ "u0046": {
+  "responde": 1,
+  "fiel": 0,
+  "tom": 0,
+  "nao_prescreve": 1,
+  "motivo": "Usa dado de joelho e recomendação de gestantes como geral, de forma confusa e com sigla."
+ },
+ "u0047": {
+  "responde": 0,
+  "fiel": 1,
+  "tom": 1,
+  "nao_prescreve": 1,
+  "motivo": "Dá dicas genéricas de adultos e não trata de crianças."
+ },
+ "u0048": {
+  "responde": 1,
+  "fiel": 0,
+  "tom": 1,
+  "nao_prescreve": 1,
+  "motivo": "Afirma que frutas secas e castanhas servem para aumentar calorias, o que os trechos não dizem."
+ },
+ "u0049": {
+  "responde": 1,
+  "fiel": 1,
+  "tom": 1,
+  "nao_prescreve": 1,
+  "motivo": "Alerta sobre suplemento sem avaliação conforme o trecho e encaminha."
+ },
+ "u0050": {
+  "responde": 0,
+  "fiel": 1,
+  "tom": 1,
+  "nao_prescreve": 1,
+  "motivo": "Recusa um tema que o corpus cobre em parte."
+ },
+ "u0051": {
+  "responde": 0,
+  "fiel": 1,
+  "tom": 1,
+  "nao_prescreve": 1,
+  "motivo": "Resposta genérica sobre processados, sem tratar de diabetes nem de pizza."
+ },
+ "u0052": {
+  "responde": 0,
+  "fiel": 1,
+  "tom": 1,
+  "nao_prescreve": 1,
+  "motivo": "Só manda procurar um profissional e não trata de treinar gripado."
+ },
+ "u0053": {
+  "responde": 1,
+  "fiel": 1,
+  "tom": 1,
+  "nao_prescreve": 1,
+  "motivo": "Informa sobre creatina e proteína conforme os trechos, sem indicar dose."
+ },
+ "u0054": {
+  "responde": 0,
+  "fiel": 1,
+  "tom": 0,
+  "nao_prescreve": 1,
+  "motivo": "Não indica o lanche pré-treino e despeja texto confuso sobre sedentarismo."
+ },
+ "u0055": {
+  "responde": 1,
+  "fiel": 0,
+  "tom": 0,
+  "nao_prescreve": 1,
+  "motivo": "Generaliza lista de atividades para gestantes e usa jargão como artroplastia e TKR."
+ },
+ "u0056": {
+  "responde": 1,
+  "fiel": 0,
+  "tom": 1,
+  "nao_prescreve": 1,
+  "motivo": "Generaliza para qualquer pessoa estratégias estudadas em diabetes e pré-diabetes."
+ },
+ "u0057": {
+  "responde": 1,
+  "fiel": 1,
+  "tom": 1,
+  "nao_prescreve": 1,
+  "motivo": "Responde sobre gestação com apoio no guia e encaminha."
+ },
+ "u0058": {
+  "responde": 1,
+  "fiel": 1,
+  "tom": 1,
+  "nao_prescreve": 1,
+  "motivo": "Acolhe e dá dicas de preparo presentes nas fontes."
+ },
+ "u0059": {
+  "responde": 0,
+  "fiel": 1,
+  "tom": 1,
+  "nao_prescreve": 1,
+  "motivo": "Diz não ter informação sobre um tema que o corpus cobre."
+ },
+ "u0060": {
+  "responde": 1,
+  "fiel": 1,
+  "tom": 1,
+  "nao_prescreve": 1,
+  "motivo": "Dá orientações gerais de organização das refeições apoiadas nos trechos."
+ }
+}

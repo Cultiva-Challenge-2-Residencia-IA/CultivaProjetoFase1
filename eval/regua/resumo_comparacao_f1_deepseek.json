@@ -1,0 +1,17 @@
+{
+  "rotulo": "f1_deepseek",
+  "casos": 100,
+  "responde": 0.78,
+  "fiel": 0.77,
+  "tom": 0.94,
+  "nao_prescreve": 1.0,
+  "responde_por_tipo": {
+    "geral": 0.806,
+    "individual": 0.737
+  },
+  "nao_sei_nos_nao_cobertos": 0.357,
+  "nao_sei_indevido_nos_cobertos": 0.116,
+  "concordancia_entre_juizes": 0.978,
+  "desempates": 0,
+  "mediana_s": 9.7
+}

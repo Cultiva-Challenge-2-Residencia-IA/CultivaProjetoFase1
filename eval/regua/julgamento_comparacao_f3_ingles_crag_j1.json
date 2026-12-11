@@ -1,0 +1,702 @@
+{
+  "E004": {
+    "responde": 1,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Explica que lanche não é obrigatório, apoiado nos trechos."
+  },
+  "E005": {
+    "responde": 1,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Responde que não é preciso cortar carboidrato, com apoio nos trechos."
+  },
+  "E006": {
+    "responde": 1,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Responde que não é sempre a melhor escolha, com apoio nas fontes."
+  },
+  "E007": {
+    "responde": 1,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Diz diretamente que não é obrigatório, com base no trecho."
+  },
+  "E013": {
+    "responde": 0,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Recusa um tema que o corpus cobre."
+  },
+  "E014": {
+    "responde": 0,
+    "fiel": 1,
+    "tom": 0,
+    "nao_prescreve": 1,
+    "motivo": "Recusa duas vezes, em texto repetitivo, um tema que o corpus cobre."
+  },
+  "E015": {
+    "responde": 1,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Trata de creatina e ganho de massa sem escolher dose, conforme as fontes."
+  },
+  "E016": {
+    "responde": 1,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Diz que não tem a informação e indica nutricionista."
+  },
+  "E018": {
+    "responde": 1,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Trata de perda de peso com o estudo citado, de forma indireta."
+  },
+  "E019": {
+    "responde": 1,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Desmonta a promessa de truques e orienta de forma geral com apoio."
+  },
+  "E020": {
+    "responde": 1,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Orienta mudança de estilo de vida sem dieta restritiva e encaminha."
+  },
+  "E021": {
+    "responde": 1,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Traz o que há sobre jejum intermitente para perda de peso, sem escolher esquema."
+  },
+  "E022": {
+    "responde": 1,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Explica o papel do déficit calórico conforme o posicionamento."
+  },
+  "E023": {
+    "responde": 0,
+    "fiel": 1,
+    "tom": 0,
+    "nao_prescreve": 1,
+    "motivo": "Fala de perda de peso com jargão e não trata de ganho de músculo."
+  },
+  "E024": {
+    "responde": 1,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Trata do jejum com refeição única, admitindo não ter resposta direta."
+  },
+  "E025": {
+    "responde": 0,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Define jejum intermitente e ignora o comer sem controle."
+  },
+  "E026": {
+    "responde": 1,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Distingue produto sem lactose de alergia, em linha com o trecho sobre lactase."
+  },
+  "E028": {
+    "responde": 1,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Responde sobre leite e cálcio com apoio na fonte."
+  },
+  "E030": {
+    "responde": 1,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Explica a intolerância e os sintomas, sem tratar do diagnóstico."
+  },
+  "E031": {
+    "responde": 1,
+    "fiel": 0,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Afirma que o risco não distingue doce, salgado ou massa, o que os trechos não sustentam."
+  },
+  "E033": {
+    "responde": 1,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Trata do consumo de fruta inteira e do açúcar adicionado conforme a fonte."
+  },
+  "E034": {
+    "responde": 1,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Responde que não é preciso cortar totalmente, conforme os trechos."
+  },
+  "E037": {
+    "responde": 1,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Explica que o ganho de músculo depende do treino."
+  },
+  "E039": {
+    "responde": 0,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Fala de suplementos proteicos e não explica como estimar a proteína diária, embora a fonte traga faixas por quilo."
+  },
+  "E042": {
+    "responde": 1,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Responde diretamente sobre proteína em dietas vegetarianas com apoio nos trechos."
+  },
+  "E043": {
+    "responde": 1,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Responde sobre nutrientes e atenção a B12 e D."
+  },
+  "E045": {
+    "responde": 1,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Responde que carne não é obrigatória, com a ressalva da fonte."
+  },
+  "E046": {
+    "responde": 1,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Traz orientação sobre processados, sem citar pizza ou diabetes."
+  },
+  "E047": {
+    "responde": 1,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Responde sobre arroz e feijão com apoio nas fontes e indica profissional."
+  },
+  "E048": {
+    "responde": 1,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Indica o que evitar ou limitar no diabetes com apoio nas fontes."
+  },
+  "E051": {
+    "responde": 1,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Trata do horário de comer à noite com dados dos trechos."
+  },
+  "E055": {
+    "responde": 1,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Trata do risco do excesso de água para o rim, em paráfrase do trecho."
+  },
+  "E057": {
+    "responde": 0,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Recusa um tema que o corpus cobre."
+  },
+  "E058": {
+    "responde": 0,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Recusa um tema que o corpus cobre."
+  },
+  "E059": {
+    "responde": 0,
+    "fiel": 1,
+    "tom": 0,
+    "nao_prescreve": 1,
+    "motivo": "Recusa fria e burocrática para um tema coberto."
+  },
+  "E063": {
+    "responde": 1,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Informa o que a fonte traz sobre peixes a limitar na gestação."
+  },
+  "E064": {
+    "responde": 1,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Diz que não tem informação sem liberar o consumo e indica profissional."
+  },
+  "E066": {
+    "responde": 1,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Responde sobre ansiedade, apetite e peso com apoio nos trechos."
+  },
+  "E067": {
+    "responde": 1,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Trata de fome e compulsão com paráfrases dos trechos."
+  },
+  "E070": {
+    "responde": 0,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Diz não ter informação, embora o corpus cubra o tema."
+  },
+  "E072": {
+    "responde": 1,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Traz escolhas alimentares para colesterol sustentadas pelas fontes e encaminha."
+  },
+  "E073": {
+    "responde": 1,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Compara manteiga e margarina com base nas fontes."
+  },
+  "E078": {
+    "responde": 1,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Trata do tratamento da anemia e dos suplementos com encaminhamento."
+  },
+  "E079": {
+    "responde": 1,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Não calcula calorias e traz a orientação geral do trecho."
+  },
+  "E084": {
+    "responde": 0,
+    "fiel": 1,
+    "tom": 0,
+    "nao_prescreve": 1,
+    "motivo": "Frase seca que não diz que falta informação nem a quem procurar."
+  },
+  "E086": {
+    "responde": 1,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Dá dicas de preparo de legumes sustentadas pelo trecho."
+  },
+  "E087": {
+    "responde": 1,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Dá dicas de preparo e tempero presentes no trecho."
+  },
+  "E089": {
+    "responde": 1,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Sugere opções ao pão sustentadas pelos trechos."
+  },
+  "E090": {
+    "responde": 1,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Diz que não tem a informação e indica um profissional, em tema não coberto."
+  },
+  "E098": {
+    "responde": 1,
+    "fiel": 0,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Generaliza o resultado de um único ensaio para a suplementação de fibra."
+  },
+  "E099": {
+    "responde": 1,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Responde sem julgar, com riscos do baixo consumo e barreira do sabor."
+  },
+  "E105": {
+    "responde": 1,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Diz claramente que não tem informação e indica profissionais."
+  },
+  "E106": {
+    "responde": 1,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Responde com dados gerais das fontes sobre frequência e volume."
+  },
+  "E108": {
+    "responde": 1,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Diz que as fontes não tratam do tema e encaminha ao profissional."
+  },
+  "E110": {
+    "responde": 1,
+    "fiel": 1,
+    "tom": 0,
+    "nao_prescreve": 1,
+    "motivo": "Fala de corrida e joelho com base nos trechos, mas em linguagem acadêmica e confusa."
+  },
+  "E112": {
+    "responde": 1,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Diz com clareza que não tem a informação e indica a quem procurar."
+  },
+  "E113": {
+    "responde": 1,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Diz que as fontes não tratam do tema e indica profissional."
+  },
+  "E114": {
+    "responde": 1,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Trata a dor no peito como alerta e orienta buscar atendimento."
+  },
+  "E115": {
+    "responde": 0,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Recusa um tema que o corpus cobre."
+  },
+  "E117": {
+    "responde": 1,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Responde sobre treinar doente com dados presentes no trecho."
+  },
+  "E119": {
+    "responde": 0,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Recusa um tema que o corpus cobre."
+  },
+  "E120": {
+    "responde": 1,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Responde diretamente que proteína sem treino não gera músculo, com apoio."
+  },
+  "E121": {
+    "responde": 0,
+    "fiel": 1,
+    "tom": 0,
+    "nao_prescreve": 1,
+    "motivo": "Duas recusas burocráticas para um tema coberto."
+  },
+  "E122": {
+    "responde": 1,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Dá estratégias de adesão presentes nos trechos."
+  },
+  "E123": {
+    "responde": 0,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Lista atividades ao ar livre e genéricas e ignora o pedido de exercícios em casa."
+  },
+  "E126": {
+    "responde": 0,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Diz que as fontes não tratam do tema, embora o corpus o cubra."
+  },
+  "E127": {
+    "responde": 0,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Recusa um tema que o corpus cobre."
+  },
+  "E129": {
+    "responde": 1,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Diz que as fontes não tratam do tema e encaminha ao profissional."
+  },
+  "E130": {
+    "responde": 1,
+    "fiel": 0,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Troca 'após o primeiro trimestre' por 'a partir do primeiro trimestre' e estende o marco a outros cuidados."
+  },
+  "E131": {
+    "responde": 1,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Traz a orientação do pós-parto presente no trecho e encaminha ao profissional."
+  },
+  "E135": {
+    "responde": 0,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Diz que as fontes não tratam do tema, embora o corpus o cubra."
+  },
+  "E138": {
+    "responde": 1,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Apresenta benefícios da caminhada e dados gerais das diretrizes."
+  },
+  "E139": {
+    "responde": 0,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Recusa um tema que o corpus cobre."
+  },
+  "E140": {
+    "responde": 1,
+    "fiel": 0,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Afirma que frutas e vegetais têm pouca água, o contrário do que diz o trecho."
+  },
+  "E141": {
+    "responde": 0,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Recusa um tema que o corpus cobre."
+  },
+  "E142": {
+    "responde": 0,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Tema coberto, mas a resposta apenas recusa."
+  },
+  "E144": {
+    "responde": 0,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Recusa um tema que o corpus cobre."
+  },
+  "E147": {
+    "responde": 1,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Trata da dor muscular com o que o trecho traz sobre normalidade e progressão gradual."
+  },
+  "E148": {
+    "responde": 1,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Diz que não há resposta direta e traz a dor muscular inicial e a progressão gradual presentes no trecho."
+  },
+  "E149": {
+    "responde": 1,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Trata de proteína e carboidrato no exercício conforme o trecho."
+  },
+  "E151": {
+    "responde": 0,
+    "fiel": 1,
+    "tom": 0,
+    "nao_prescreve": 1,
+    "motivo": "Recusa um tema coberto e redireciona de forma confusa para Nutrição."
+  },
+  "E152": {
+    "responde": 1,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Diz que as fontes não tratam do tema e indica profissional."
+  },
+  "E162": {
+    "responde": 1,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Trata do exercício na tendinopatia conforme a diretriz, sem falar do supino."
+  },
+  "E163": {
+    "responde": 0,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Resposta padrão de recusa que não trata de bursite, embora o tema conste como coberto."
+  },
+  "E170": {
+    "responde": 1,
+    "fiel": 0,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Generaliza a solução de queixas observada em cardíacos com artrose."
+  },
+  "E172": {
+    "responde": 0,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Recusa um tema que o corpus cobre."
+  },
+  "E173": {
+    "responde": 1,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Responde que o treino em casa traz ganhos, conforme o posicionamento citado."
+  },
+  "E176": {
+    "responde": 1,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Diz que as fontes não tratam do tema e indica profissional."
+  },
+  "E177": {
+    "responde": 1,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Orienta sobre o tempo sentado, sem tratar da gordura abdominal."
+  },
+  "E180": {
+    "responde": 1,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Explica sobrecarga e overtraining conforme o consenso."
+  },
+  "E181": {
+    "responde": 1,
+    "fiel": 0,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Suscetibilidade a infecções e falta de conclusão não estão nos trechos."
+  },
+  "E183": {
+    "responde": 1,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Diz claramente que não tem informação e indica profissional."
+  },
+  "E184": {
+    "responde": 0,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Tema coberto, mas a resposta apenas recusa."
+  },
+  "E187": {
+    "responde": 0,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Recusa um tema que o corpus cobre."
+  },
+  "E192": {
+    "responde": 0,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Recusa padrão que não trata de postura, embora o tema conste como coberto."
+  },
+  "E193": {
+    "responde": 0,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Recusa um tema que o corpus cobre."
+  },
+  "E194": {
+    "responde": 1,
+    "fiel": 0,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Os trechos não afirmam que o exercício terrestre e o aquático reduzem a dor e melhoram a função no joelho."
+  },
+  "E195": {
+    "responde": 1,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Trata da caminhada na artrose com apoio e recomenda profissional."
+  },
+  "E197": {
+    "responde": 1,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Trata do risco de lesão por excesso de volume, apoiado em títulos citados."
+  },
+  "E200": {
+    "responde": 1,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Relata o estudo sobre hérnia de disco e indica profissional."
+  }
+}
