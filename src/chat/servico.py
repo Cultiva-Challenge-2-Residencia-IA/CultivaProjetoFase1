@@ -64,6 +64,7 @@ from src.orquestrador.fatos import (CATEGORIA_CONDICAO_SAUDE, FatoDoUsuario, can
 from src.orquestrador.redator import AVISO_SEM_RESPOSTA_DIRETA, encaminhamento, esclarecimento_valido, redigir
 from src.orquestrador.reescrita import (INTENCOES_DE_CONTEUDO, MARCA_MENSAGEM_FIXA, LLMJson, Mensagem, Subpergunta,
                                            reescrever)
+from src.orquestrador.restricao import CATEGORIA_RESTRICAO, mensagem_fixa, revisar_restricao
 from src.orquestrador.roteamento import AREA_ESTUDOS, AREA_NUTRICAO, AREA_SAUDE_FISICA, AREAS, rotear_por_regras
 from src.orquestrador.sincronizador import MARCADOR_T, NOMES_DAS_AREAS, RespostaDeArea, sincronizar
 from src.rag.abstencao import MENSAGEM_NAO_SEI
@@ -1008,7 +1009,20 @@ class ServicoDeChat:
 
         areas = list(respostas)
         self.historico.adicionar(usuario_id, conversa_id, chat, "usuario", mensagem, areas)
-        for area, resposta in respostas.items():
+        # A revisão da restrição roda antes do Histórico, para ele guardar o que foi exibido (#214).
+        # Verificação de segurança, fora do Projetor de contexto: os agentes seguem recebendo só os fatos
+        # escolhidos (RF-IA09); as restrições consentidas só vão à verificação, em pergunta de Nutrição.
+        declaradas = ([f for f in candidatos if f.categoria == CATEGORIA_RESTRICAO]
+                      if AREA_NUTRICAO in respostas else [])
+        restricoes = list(dict.fromkeys(f.texto for f in declaradas))
+        bloqueio = revisar_restricao(reescrita.pergunta_completa or mensagem, restricoes, self.llm)
+        if bloqueio:
+            self.historico.adicionar(usuario_id, conversa_id, chat, "assistente", bloqueio, list(areas))
+            # A entrega fica registrada quando o LLM decidiu o bloqueio com a restrição.
+            novas = [f for f in declaradas if f not in fatos_usados]
+            if novas and bloqueio != mensagem_fixa(restricoes):
+                self.fatos.registrar_entregas(usuario_id, conversa_id, AREA_NUTRICAO, novas, self.relogio())
+        for area, resposta in ({} if bloqueio else respostas).items():
             # O "não sei" e a lacuna são mensagens fixas: não servem de contexto à reescrita (#128).
             marcas = [area, MARCA_MENSAGEM_FIXA] if e_nao_sei(resposta) else [area]
             self.historico.adicionar(usuario_id, conversa_id, chat, "assistente", texto_da_resposta(resposta), marcas)
@@ -1079,6 +1093,8 @@ class ServicoDeChat:
         elif not final_fixo and (intencao == "pedido_individual_com_condicao" or (
                 intencao is not None and condicao_em_primeira_pessoa(mensagem))):
             texto = f"{texto}\n\n{ENCAMINHAMENTO_CONDICAO}"  # condição citada na mensagem (issue #129)
+        if bloqueio:
+            texto, citacoes, numeracao = bloqueio, [], {}  # a resposta dos agentes não é exibida
         com_marcadores = texto
         texto = em_notas(texto, numeracao)
         if redirecionamento:
