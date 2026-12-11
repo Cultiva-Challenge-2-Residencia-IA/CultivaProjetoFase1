@@ -1,0 +1,20 @@
+{
+  "descricao": "Frases de registro para a medição informativa de termos do domínio no áudio (issue #155, seção 2 de criterios_audio.md). Escritas em 11/12/2026, antes de medir. Lidas por voz sintética local. 'esperado' lista o que precisa aparecer na Transcrição normalizada (minúsculas, sem acento); números valem em dígitos ou por extenso.",
+  "casos": [
+    {"id": "T01", "texto": "Bebi 200 ml de água depois do almoço.", "esperado": [["200", "duzentos"], ["ml", "mililitros"], ["agua"]]},
+    {"id": "T02", "texto": "Comi 2 ovos e 1 banana no café da manhã.", "esperado": [["2", "dois"], ["ovos"], ["1", "uma"], ["banana"]]},
+    {"id": "T03", "texto": "Fiz 3 séries de 12 repetições de agachamento.", "esperado": [["3", "tres"], ["series"], ["12", "doze"], ["agachamento"]]},
+    {"id": "T04", "texto": "Tomei whey com leite depois do treino.", "esperado": [["whey"], ["leite"], ["treino"]]},
+    {"id": "T05", "texto": "Estudei 40 minutos de cálculo hoje à tarde.", "esperado": [["40", "quarenta"], ["minutos"], ["calculo"]]},
+    {"id": "T06", "texto": "Almocei arroz integral, feijão e 150 gramas de frango.", "esperado": [["arroz"], ["integral"], ["feijao"], ["150", "cento e cinquenta"], ["gramas", "g"], ["frango"]]},
+    {"id": "T07", "texto": "Corri 5 quilômetros em 30 minutos.", "esperado": [["5", "cinco"], ["quilometros", "km"], ["30", "trinta"], ["minutos"]]},
+    {"id": "T08", "texto": "Fiz supino, leg press e remada curvada.", "esperado": [["supino"], ["leg press", "legpress"], ["remada"]]},
+    {"id": "T09", "texto": "Bebi meio litro de suco de laranja sem açúcar.", "esperado": [["meio litro"], ["suco"], ["laranja"], ["acucar"]]},
+    {"id": "T10", "texto": "Comi uma tapioca com queijo coalho às 16h.", "esperado": [["tapioca"], ["queijo"], ["coalho"], ["16", "dezesseis"]]},
+    {"id": "T11", "texto": "Revisei com flashcards por 25 minutos e fiz 10 questões.", "esperado": [["flashcards", "flash cards"], ["25", "vinte e cinco"], ["10", "dez"], ["questoes"]]},
+    {"id": "T12", "texto": "Tomei 2 copos de água e um cafezinho.", "esperado": [["2", "dois"], ["copos"], ["agua"], ["cafezinho"]]},
+    {"id": "T13", "texto": "Fiz 20 minutos de alongamento e prancha de 1 minuto.", "esperado": [["20", "vinte"], ["alongamento"], ["prancha"], ["1", "um"]]},
+    {"id": "T14", "texto": "Jantei salada de alface, tomate e atum.", "esperado": [["salada"], ["alface"], ["tomate"], ["atum"]]},
+    {"id": "T15", "texto": "Dormi 7 horas e acordei com energia 4 de 5.", "esperado": [["7", "sete"], ["horas"], ["energia"], ["4", "quatro"], ["5", "cinco"]]}
+  ]
+}
