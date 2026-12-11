@@ -16,12 +16,12 @@ def _llm(consultas):
     return llm
 
 
-def test_padrao_liga_so_o_glossario():
+def test_padrao_liga_glossario_tambem_no_filtro_e_consulta_em_ingles():
     busca = BuscaSaudeFisica()
-    assert (busca.hyde, busca.ingles, busca.glossario, busca.glossario_no_filtro) == (False, False, True, False)
+    assert (busca.hyde, busca.ingles, busca.glossario, busca.glossario_no_filtro) == (False, True, True, True)
     assert busca.expansao() is expandir_consulta_academia
-    assert busca.consulta_do_filtro("stiff") == "stiff"
-    assert busca.consultas_extras("p", "p", "p", "hyde", _llm(["x"])) == []
+    assert busca.consulta_do_filtro("stiff") == expandir_consulta_academia("stiff")
+    assert busca.consultas_extras("p", "p", "p", "hyde", _llm(["x"])) == ["x"]
 
 
 def test_hyde_leva_o_trecho_e_a_pergunta_completa_so_quando_ela_difere():
@@ -89,7 +89,7 @@ def test_glossario_com_ingles_expande_tambem_a_consulta_extra():
 
 def test_chaves_antigas_do_servico_continuam_valendo(tmp_path):
     servico = ServicoDeChat(agentes={}, historico=HistoricoSQLite(tmp_path / "c.sqlite3"),
-                            hyde_na_busca_saude_fisica=True)
+                            hyde_na_busca_saude_fisica=True, consulta_ingles_saude_fisica=False)
     assert servico.busca_saude_fisica.hyde and not servico.busca_saude_fisica.ingles
     servico.consulta_ingles_saude_fisica = True
     assert servico.busca_saude_fisica.ingles and servico.hyde_na_busca_saude_fisica

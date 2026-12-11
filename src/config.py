@@ -333,21 +333,23 @@ FILTRO_RELEVANCIA_LIMIAR_NUTRICAO = float(os.getenv("FILTRO_RELEVANCIA_LIMIAR_NU
 FILTRO_RELEVANCIA_LIMIAR_SAUDE_FISICA = float(
     os.getenv("FILTRO_RELEVANCIA_LIMIAR_SAUDE_FISICA", "0.0878"))
 FILTRO_RELEVANCIA_LIMIAR_ESTUDOS = float(os.getenv("FILTRO_RELEVANCIA_LIMIAR_ESTUDOS", str(FILTRO_RELEVANCIA_LIMIAR)))
-# Reformulação pelo LLM quando nenhum Trecho passa: desligada, porque no dev tirou da lacuna também
-# casos sem base (lacuna de 0,714 para 0,643).
-REFORMULACAO_LLM = _ligado("CULTIVA_REFORMULACAO_LLM", "false")
+# Reformulação pelo LLM quando nenhum Trecho passa (só age com o filtro de relevância da área ligado). No dev
+# da #105 tirou da lacuna também casos sem base (0,714 para 0,643). Ligada desde 11/12/2026 por decisão do
+# mantenedor (eval/comparacao_modelos/).
+REFORMULACAO_LLM = _ligado("CULTIVA_REFORMULACAO_LLM", "true")
 # Avaliador de evidência antes da síntese (issue #130, src/rag/avaliador_evidencia.py): o LLM local diz
-# quais Trechos respondem à pergunta; sem nenhum, a resposta é a lacuna explícita. Desligado nas duas
-# áreas até a medição da régua (eval/avaliador/criterios.md).
-AVALIADOR_EVIDENCIA_NUTRICAO = _ligado("CULTIVA_AVALIADOR_EVIDENCIA_NUTRICAO", "false")
-AVALIADOR_EVIDENCIA_SAUDE_FISICA = _ligado("CULTIVA_AVALIADOR_EVIDENCIA_SAUDE_FISICA", "false")
+# quais Trechos respondem à pergunta; sem nenhum, a resposta é a lacuna explícita. Ligado nas duas áreas
+# desde 11/12/2026 por decisão do mantenedor (eval/comparacao_modelos/).
+AVALIADOR_EVIDENCIA_NUTRICAO = _ligado("CULTIVA_AVALIADOR_EVIDENCIA_NUTRICAO", "true")
+AVALIADOR_EVIDENCIA_SAUDE_FISICA = _ligado("CULTIVA_AVALIADOR_EVIDENCIA_SAUDE_FISICA", "true")
 # Versão do prompt do avaliador (v1, v2 ou v3; ver src/rag/avaliador_evidencia.py).
 AVALIADOR_EVIDENCIA_VERSAO = os.getenv("CULTIVA_AVALIADOR_EVIDENCIA_VERSAO", "v1").strip().lower()
 if AVALIADOR_EVIDENCIA_VERSAO not in ("v1", "v2", "v3"):
     raise ValueError(f"CULTIVA_AVALIADOR_EVIDENCIA_VERSAO deve ser v1, v2 ou v3, e veio {AVALIADOR_EVIDENCIA_VERSAO!r}")
 # Versão do prompt da síntese de Nutrição e de Saúde Física (issue #134, eval/prompt_v6/criterios.md):
-# v4 (#67) ou v6 (resposta direta à pergunta primeiro, com exemplos). O v4 fica até a decisão da régua.
-PROMPT_SINTESE = os.getenv("CULTIVA_PROMPT_SINTESE", "v4").strip().lower()
+# v4 (#67) ou v6 (resposta direta à pergunta primeiro, com exemplos). v6 desde 11/12/2026 por decisão do
+# mantenedor (eval/comparacao_modelos/); os exemplos dele ainda falam em "os trechos" (#220).
+PROMPT_SINTESE = os.getenv("CULTIVA_PROMPT_SINTESE", "v6").strip().lower()
 if PROMPT_SINTESE not in ("v4", "v6"):
     raise ValueError(f"CULTIVA_PROMPT_SINTESE deve ser v4 ou v6, e veio {PROMPT_SINTESE!r}")
 # Trecho hipotético (HyDE) na busca só do Agente de Saúde Física (CULTIVA_HYDE_NA_BUSCA vale para as
@@ -363,18 +365,18 @@ SUBPERGUNTA_NA_BUSCA_NUTRICAO = _ligado("CULTIVA_SUBPERGUNTA_NA_BUSCA_NUTRICAO",
 SUBPERGUNTA_NA_BUSCA_SAUDE_FISICA = _ligado("CULTIVA_SUBPERGUNTA_NA_BUSCA_SAUDE_FISICA", "false")
 SUBPERGUNTA_NA_BUSCA_ESTUDOS = _ligado("CULTIVA_SUBPERGUNTA_NA_BUSCA_ESTUDOS", "false")
 # Consulta em inglês na busca de Saúde Física (issue #222): a 1ª consulta de `reformular`, com os termos
-# técnicos em inglês, entra como consulta extra (RRF) em toda pergunta de Saúde Física. Desligada pela
-# regra da confirmação (eval/consulta_ingles/resultados.md): `funciona` +9 p.p., mas o "não sei" correto
+# técnicos em inglês, entra como consulta extra (RRF) em toda pergunta de Saúde Física. Ligada desde
+# 11/12/2026 por decisão do mantenedor, apesar da regra da confirmação (eval/consulta_ingles/resultados.md): `funciona` +9 p.p., mas o "não sei" correto
 # caiu de 25 para 18, porque o filtro, calibrado sem ela, deixa passar Trechos em temas sem cobertura.
-CONSULTA_INGLES_SAUDE_FISICA = _ligado("CULTIVA_CONSULTA_INGLES_SAUDE_FISICA", "false")
+CONSULTA_INGLES_SAUDE_FISICA = _ligado("CULTIVA_CONSULTA_INGLES_SAUDE_FISICA", "true")
 # Glossário de academia na consulta do Agente de Saúde Física (issue #138, camada 1;
 # src/retrieval/glossario_academia.py): acrescenta os termos das fontes em inglês à pergunta. Ligado por
 # decisão do mantenedor em 10/12/2026 (eval/relevancia/resultados.md, seção 10): sem LLM, cerca de 0,1 ms,
 # controles idênticos com o gabarito revisado, 1 piora na gíria nova e +0,12 de acerto na gíria antiga.
 GLOSSARIO_ACADEMIA = _ligado("CULTIVA_GLOSSARIO_ACADEMIA", "true")
 # Com o glossário ligado, o filtro de relevância de Saúde Física também julga a consulta expandida
-# (eval/relevancia/criterios.md, seção 8). Desligado até a medição do novo ciclo.
-GLOSSARIO_NO_FILTRO = _ligado("CULTIVA_GLOSSARIO_NO_FILTRO", "false")
+# (eval/relevancia/criterios.md, seção 8). Ligado desde 11/12/2026 por decisão do mantenedor.
+GLOSSARIO_NO_FILTRO = _ligado("CULTIVA_GLOSSARIO_NO_FILTRO", "true")
 
 # Observabilidade (proposta técnica, ainda não documentada na Documentacao-Cultiva; ADR 0003).
 # Desligada por padrão: só envia traces ao Langfuse com CULTIVA_LANGFUSE=true e as chaves

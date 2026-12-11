@@ -38,10 +38,10 @@ def _cliente(resposta):
     return cliente
 
 
-def test_v4_e_o_padrao_e_fica_igual():
-    assert llm_client.PROMPT_SINTESE == "v4"
-    assert llm_client.SYSTEM_PROMPT_CONSULTANT is SYSTEM_PROMPT_CONSULTANT_V4
-    assert prompt_fisica.SYSTEM_PROMPT_SAUDE_FISICA is prompt_fisica.SYSTEM_PROMPT_SAUDE_FISICA_V4
+def test_v6_e_o_padrao_e_o_v4_fica_igual():
+    assert llm_client.PROMPT_SINTESE == "v6"
+    assert llm_client.SYSTEM_PROMPT_CONSULTANT is SYSTEM_PROMPT_CONSULTANT_V6
+    assert prompt_fisica.SYSTEM_PROMPT_SAUDE_FISICA is prompt_fisica.SYSTEM_PROMPT_SAUDE_FISICA_V6
     assert "resposta_direta" not in SYSTEM_PROMPT_CONSULTANT_V4
     assert "resposta_direta" not in prompt_fisica.SYSTEM_PROMPT_SAUDE_FISICA_V4
 
