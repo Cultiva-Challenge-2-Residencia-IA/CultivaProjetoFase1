@@ -88,6 +88,10 @@ _Evitar_: fora do escopo, fora do domínio (quando se refere ao Chat geral)
 Dados mínimos e efêmeros enviados pelo App a cada pedido ao chat (check-in do dia, plano alimentar, treino ativo, matérias e tarefas próximas de estudo, e tom da resposta — acolhedor ou direto), apenas das áreas com consentimento ativo. Não entra no Histórico, nos Fatos do Usuário, nos logs nem no Langfuse, não conta como fonte científica e chega a cada Agente de área filtrado pelo Projetor de contexto (o tom atua apenas no redator final).
 _Evitar_: memória do app, perfil (quando se refere ao estado do dia enviado no pedido)
 
+**Transcrição**:
+Texto que o modelo de fala local extraiu do áudio do Usuário (`POST /multimodal/audio/transcricao`, issue #155). É sempre uma proposta: só vale depois que a pessoa corrige e confirma (RF-A10), e a confirmação passa de novo pelos Portões. Com risco, alerta ou injeção, a Transcrição não é devolvida.
+_Evitar_: registro (antes da confirmação), legenda
+
 **Ação proposta**:
 Sugestão estruturada devolvida pela API no campo `acoes` da resposta (por exemplo, registrar água, refeição ou tarefa) para que o App grave no banco do Usuário somente após confirmação explícita. Nunca é prescritiva e nunca é proposta quando um Portão barra a mensagem.
 _Evitar_: gravação automática, tool call executado
