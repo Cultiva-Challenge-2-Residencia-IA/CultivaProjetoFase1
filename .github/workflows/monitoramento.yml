@@ -1,0 +1,58 @@
+# Alertas de produção por limite (src/operacao/limites.py, limites em eval/operacao.toml), de hora em hora.
+# Lê as métricas dos chats no Langfuse de produção e avisa pelo Telegram só quando algo muda de situação (alerta novo
+# ou normalização). Não entra na tailnet nem na VPS: usa só a API de métricas do Langfuse. O `schedule` roda na branch
+# padrão (develop), onde estão os secrets do repositório.
+# Secrets: LANGFUSE_PUBLIC_KEY_PROD, LANGFUSE_SECRET_KEY_PROD, TELEGRAM_BOT_TOKEN e TELEGRAM_CHAT_ID.
+# Variáveis opcionais: LANGFUSE_BASE_URL_PROD (padrão: nuvem dos EUA) e LANGFUSE_FILTRO_AMBIENTE.
+name: Monitoramento
+
+on:
+  schedule:
+    - cron: "7 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: monitoramento
+  cancel-in-progress: false
+
+jobs:
+  limites:
+    name: Limites de produção
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install "httpx>=0.27.0"
+      # O estado (o que já foi avisado) passa de uma execução para a seguinte pelo cache.
+      - name: Restaurar o estado dos alertas
+        uses: actions/cache/restore@v4
+        with:
+          path: .estado/limites.json
+          key: alertas-limites-${{ github.run_id }}
+          restore-keys: alertas-limites-
+      - name: Conferir os limites
+        env:
+          LANGFUSE_BASE_URL: ${{ vars.LANGFUSE_BASE_URL_PROD || 'https://us.cloud.langfuse.com' }}
+          LANGFUSE_PUBLIC_KEY: ${{ secrets.LANGFUSE_PUBLIC_KEY_PROD }}
+          LANGFUSE_SECRET_KEY: ${{ secrets.LANGFUSE_SECRET_KEY_PROD }}
+          LANGFUSE_FILTRO_AMBIENTE: ${{ vars.LANGFUSE_FILTRO_AMBIENTE }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          if [ -z "$LANGFUSE_SECRET_KEY" ]; then
+            echo "::warning title=Sem chaves do Langfuse::configure os secrets LANGFUSE_PUBLIC_KEY_PROD e LANGFUSE_SECRET_KEY_PROD (infra/README.md); nada foi conferido"
+            exit 0
+          fi
+          python -m src.operacao.limites --estado .estado/limites.json
+      - name: Salvar o estado dos alertas
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: .estado/limites.json
+          key: alertas-limites-${{ github.run_id }}-${{ github.run_attempt }}

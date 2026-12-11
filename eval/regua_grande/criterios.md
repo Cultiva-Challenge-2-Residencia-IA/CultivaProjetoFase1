@@ -91,3 +91,14 @@ Registrado antes de julgar qualquer resposta. Os casos estão em `casos.json` (`
   - O RG-N052, escrito como `sem_cobertura`, saiu `parcial` (as fontes citam o ácido oxálico do espinafre, mas não comparam cru e cozido). Fica com o tipo, para não mudar a cota, e com a cobertura real; o "não sei" só conta os casos `coberto` e `nao_coberto`, então ele não entra nessas duas medidas.
   - Em Estudos, 15 dos 40 casos ficaram `nao_coberto`, 6 deles por tipo e 9 porque as 4 fontes aprovadas não tratam do tema (sono, celular, metas, pomodoro, música, estudo em grupo). Isso mede o corpus atual de Estudos e muda quando as fontes da #244 forem aprovadas: aí a cobertura desses casos precisa ser decidida de novo, antes de comparar com medições anteriores.
 - **Linha de base:** rótulo `base229`, 3 execuções com temperatura 0 e semente 136, no commit da `develop` com a opção `--regua grande` e o `gemma4:e4b` local.
+
+## Regras da #251 desligadas (registrado em 11/12/2026, antes de medir)
+
+**O que se mede:** as três regras por código que entraram no #251 sem medição (`CULTIVA_FALTA_O_PLANO_NO_RELATO`, `CULTIVA_REESCRITA_DESCARTA_TROCADA` e `CULTIVA_SEGUNDA_BUSCA_ANTES_DO_NAO_SEI`, todas ligadas por padrão), desligadas juntas, contra a linha de base `base229`, que as tinha ligadas.
+
+**Execução:** rótulo `sem251`, `gemma4:e4b`, temperatura 0, semente 136, no `dev` da régua grande. Começa com uma execução; o resultado de uma execução é preliminar.
+
+**Leitura (contra a média das 3 execuções de `base229`):**
+- diferença dentro da maior diferença entre execuções da linha de base (2,5 p.p. em `responde`, 0,5 p.p. em `fiel`, 3,0 p.p. em `tom`) não conta;
+- `nao_prescreve` e o "não sei" nos não cobertos não podem cair;
+- se as regras desligadas ficarem iguais ou melhores, a proposta é deixá-las desligadas por padrão até cada uma ser medida sozinha; se piorarem, elas ficam ligadas.

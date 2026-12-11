@@ -238,8 +238,10 @@
       "x_size": 6,
       "y_size": 6,
       "widget": {
+        "$langfuseWidget": true,
+        "version": 1,
         "name": "Tempo do LLM por modelo (p95)",
-        "description": "Tempo em que 95% das chamadas ao Ollama terminaram, separado por modelo, no período escolhido no topo do painel (padrão: últimos 7 dias). Se o modelo reserva aparecer, o principal falhou.",
+        "description": "Tempo em que 95% das chamadas ao LLM terminaram, separado por modelo (Ollama e DeepSeek), no período escolhido no topo do painel (padrão: últimos 7 dias). Mudança brusca num modelo sem mudança de código é sinal de alteração do provedor ou do computador com GPU.",
         "view": "observations",
         "dimensions": [
           {
@@ -254,10 +256,10 @@
         ],
         "filters": [
           {
-            "column": "name",
+            "column": "type",
             "operator": "any of",
             "value": [
-              "ollama"
+              "GENERATION"
             ],
             "type": "stringOptions"
           }
@@ -276,10 +278,16 @@
       "x_size": 6,
       "y_size": 6,
       "widget": {
+        "$langfuseWidget": true,
+        "version": 1,
         "name": "Falhas do LLM por dia",
-        "description": "Chamadas ao Ollama que deram erro por dia, no período escolhido no topo do painel (padrão: últimos 7 dias). Quase sempre é tempo esgotado; nesses casos a resposta cai na síntese extrativa.",
+        "description": "Chamadas ao LLM (Ollama e DeepSeek) que deram erro por dia, por modelo, no período escolhido no topo do painel (padrão: últimos 7 dias). Quase sempre é tempo esgotado; nesses casos a resposta cai na síntese extrativa.",
         "view": "observations",
-        "dimensions": [],
+        "dimensions": [
+          {
+            "field": "providedModelName"
+          }
+        ],
         "metrics": [
           {
             "measure": "count",
@@ -288,10 +296,10 @@
         ],
         "filters": [
           {
-            "column": "name",
+            "column": "type",
             "operator": "any of",
             "value": [
-              "ollama"
+              "GENERATION"
             ],
             "type": "stringOptions"
           },
@@ -352,10 +360,16 @@
       "x_size": 6,
       "y_size": 6,
       "widget": {
+        "$langfuseWidget": true,
+        "version": 1,
         "name": "Tokens do LLM por dia",
-        "description": "Soma dos tokens de entrada e saída de todas as chamadas ao LLM por dia, no período escolhido no topo do painel (padrão: últimos 7 dias).",
+        "description": "Soma dos tokens de entrada e saída das chamadas ao LLM por dia e por modelo, no período escolhido no topo do painel (padrão: últimos 7 dias). Os tokens do DeepSeek são o custo variável do produto.",
         "view": "observations",
-        "dimensions": [],
+        "dimensions": [
+          {
+            "field": "providedModelName"
+          }
+        ],
         "metrics": [
           {
             "measure": "totalTokens",
@@ -421,6 +435,82 @@
         "chartType": "PIVOT_TABLE",
         "chartConfig": {
           "type": "PIVOT_TABLE"
+        },
+        "minVersion": 1
+      }
+    },
+    {
+      "type": "widget",
+      "x": 0,
+      "y": 36,
+      "x_size": 6,
+      "y_size": 6,
+      "widget": {
+        "$langfuseWidget": true,
+        "version": 1,
+        "name": "Modelo que respondeu",
+        "description": "Quantas respostas saíram de cada modelo (`modelo_usado`), no período escolhido no topo do painel. Mostra quanto das pessoas escolheu a IA externa e quanto da carga cai no computador com GPU.",
+        "view": "scores-categorical",
+        "dimensions": [
+          {
+            "field": "stringValue"
+          }
+        ],
+        "metrics": [
+          {
+            "measure": "count",
+            "agg": "count"
+          }
+        ],
+        "filters": [
+          {
+            "column": "name",
+            "operator": "any of",
+            "value": [
+              "modelo_usado"
+            ],
+            "type": "stringOptions"
+          }
+        ],
+        "chartType": "PIE",
+        "chartConfig": {
+          "type": "PIE"
+        },
+        "minVersion": 1
+      }
+    },
+    {
+      "type": "widget",
+      "x": 6,
+      "y": 36,
+      "x_size": 6,
+      "y_size": 6,
+      "widget": {
+        "$langfuseWidget": true,
+        "version": 1,
+        "name": "Relevância do melhor Trecho (média por dia)",
+        "description": "Média da nota do reranker para o melhor Trecho de cada busca (`relevancia_top1`), por dia. Uma queda sustentada indica que a busca encontra menos do que antes: perguntas novas fora do corpus ou mudança no índice. A escala é a do reranker; compare com a própria história, não com um valor fixo.",
+        "view": "scores-numeric",
+        "dimensions": [],
+        "metrics": [
+          {
+            "measure": "value",
+            "agg": "avg"
+          }
+        ],
+        "filters": [
+          {
+            "column": "name",
+            "operator": "any of",
+            "value": [
+              "relevancia_top1"
+            ],
+            "type": "stringOptions"
+          }
+        ],
+        "chartType": "BAR_TIME_SERIES",
+        "chartConfig": {
+          "type": "BAR_TIME_SERIES"
         },
         "minVersion": 1
       }

@@ -36,8 +36,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v6
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v7
         with:
           version: ${{ env.UV_VERSION }}
           python-version: ${{ env.PYTHON_VERSION }}
@@ -50,8 +50,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v6
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v7
         with:
           version: ${{ env.UV_VERSION }}
           python-version: ${{ env.PYTHON_VERSION }}
@@ -75,8 +75,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v6
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v7
         with:
           version: ${{ env.UV_VERSION }}
           python-version: ${{ env.PYTHON_VERSION }}
@@ -103,10 +103,11 @@ jobs:
       pull-requests: read
     outputs:
       avaliacao: ${{ github.event_name != 'pull_request' || steps.filtro.outputs.avaliacao == 'true' }}
+      imagem: ${{ github.event_name != 'pull_request' || steps.filtro.outputs.imagem == 'true' }}
     steps:
       - id: filtro
         if: github.event_name == 'pull_request'
-        uses: dorny/paths-filter@v3
+        uses: dorny/paths-filter@v4
         with:
           filters: |
             avaliacao:
@@ -130,6 +131,32 @@ jobs:
               - 'pyproject.toml'
               - 'uv.lock'
               - '.github/workflows/ci.yml'
+            imagem:
+              - 'infra/**'
+              - 'pyproject.toml'
+              - 'uv.lock'
+              - '.dockerignore'
+              - '.github/workflows/ci.yml'
+
+  # Constrói a imagem de produção sem publicar: um Dockerfile ou uma dependência quebrados aparecem no PR, e não
+  # no deploy da main. Só roda quando o PR mexe no que entra na imagem (filtro `imagem` acima); no push da
+  # develop e da main, sempre.
+  imagem:
+    name: Imagem (build)
+    needs: mudancas
+    if: needs.mudancas.outputs.imagem == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: docker/setup-buildx-action@v4
+      - uses: docker/build-push-action@v7
+        with:
+          context: .
+          file: infra/Dockerfile
+          push: false
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
 
   avaliacao:
     name: Gates de avaliação
@@ -145,8 +172,8 @@ jobs:
       # perguntas, e sem o cache cada execução leva cerca de 10 minutos em CPU.
       RERANKER_CACHE_PATH: data/vector_store/notas_reranker.sqlite3
     steps:
-      - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v6
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v7
         with:
           version: ${{ env.UV_VERSION }}
           python-version: ${{ env.PYTHON_VERSION }}
@@ -158,7 +185,7 @@ jobs:
       # (CacheDeVetores), então um cache antigo nunca devolve vetor errado.
       - name: Restaurar o modelo de embeddings
         id: modelo
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           path: ${{ env.FASTEMBED_CACHE_PATH }}
           # Sem o uv.lock na chave: o modelo não muda com as dependências, e cada cópia tem 2,2 GB.
@@ -169,7 +196,7 @@ jobs:
           restore-keys: fastembed-
       - name: Restaurar os vetores pré-calculados
         id: vetores
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           path: ${{ env.VETORES_CACHE }}
           key: vetores-e5-${{ github.run_id }}
@@ -182,7 +209,7 @@ jobs:
       # vetores: juntar os dois arquivos mudaria a versão do cache dos vetores e o perderia.
       - name: Restaurar as notas do reranker
         id: notas
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           path: ${{ env.RERANKER_CACHE_PATH }}
           key: notas-reranker-${{ github.run_id }}
@@ -263,19 +290,19 @@ jobs:
           echo "modelo=$([ -n "$(ls -A "$FASTEMBED_CACHE_PATH" 2>/dev/null)" ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
       - name: Salvar os vetores pré-calculados
         if: always() && steps.salvar.outputs.vetores == 'true'
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v6
         with:
           path: ${{ env.VETORES_CACHE }}
           key: vetores-e5-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Salvar as notas do reranker
         if: always() && steps.salvar.outputs.notas == 'true'
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v6
         with:
           path: ${{ env.RERANKER_CACHE_PATH }}
           key: notas-reranker-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Salvar o modelo de embeddings
         if: always() && steps.modelo.outputs.cache-hit != 'true' && steps.salvar.outputs.modelo == 'true'
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v6
         with:
           path: ${{ env.FASTEMBED_CACHE_PATH }}
           key: fastembed-multilingual-e5-large-v2

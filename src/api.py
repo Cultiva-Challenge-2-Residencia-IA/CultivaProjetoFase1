@@ -40,6 +40,7 @@ from src.multimodal.imagem import (MAX_BYTES_IMAGEM, MAX_FOTOS, ImagemInvalida, 
                                    resumir_fotos)
 from src.multimodal import audio as _audio
 from src.multimodal.pdf import MAX_BYTES, PDFInvalido, perguntar_pdf, resumir_pdf
+from src.operacao.acesso import RegistroDeAcesso
 
 app = FastAPI(
     title="Consultor Científico de Nutrição Baseado em Evidências (Fase 1 - Baseline RAG Híbrido)",
@@ -53,6 +54,8 @@ app = FastAPI(
 if CORS_ORIGENS:  # versão web do app (issue #167); lista vazia por padrão
     app.add_middleware(CORSMiddleware, allow_origins=CORS_ORIGENS, allow_methods=["GET", "POST", "PUT", "DELETE"],
                        allow_headers=["Authorization", "Content-Type"])
+# O último middleware adicionado é o mais externo: registra também a resposta do CORS.
+app.add_middleware(RegistroDeAcesso)
 
 _consultant_instance: Optional[NutritionConsultantBaseline] = None
 

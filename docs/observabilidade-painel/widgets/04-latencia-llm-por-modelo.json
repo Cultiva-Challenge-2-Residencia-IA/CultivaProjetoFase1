@@ -2,7 +2,7 @@
   "$langfuseWidget": true,
   "version": 1,
   "name": "Tempo do LLM por modelo (p95)",
-  "description": "Tempo em que 95% das chamadas ao Ollama terminaram, separado por modelo, no período escolhido no topo do painel (padrão: últimos 7 dias). Se o modelo reserva aparecer, o principal falhou.",
+  "description": "Tempo em que 95% das chamadas ao LLM terminaram, separado por modelo (Ollama e DeepSeek), no período escolhido no topo do painel (padrão: últimos 7 dias). Mudança brusca num modelo sem mudança de código é sinal de alteração do provedor ou do computador com GPU.",
   "view": "observations",
   "dimensions": [
     {
@@ -17,10 +17,10 @@
   ],
   "filters": [
     {
-      "column": "name",
+      "column": "type",
       "operator": "any of",
       "value": [
-        "ollama"
+        "GENERATION"
       ],
       "type": "stringOptions"
     }

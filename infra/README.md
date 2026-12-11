@@ -95,10 +95,15 @@ curl -s -o /dev/null -w '%{http_code}\n' -X POST https://<nome-da-vps>.<tailnet>
 
 O workflow `.github/workflows/deploy.yml` roda a cada push na `main` (e manualmente, em Actions > Deploy > Run workflow). A `main` só recebe merge de PR com os checks obrigatórios verdes; o trabalho do dia a dia entra na `develop`, que não tem deploy. O gatilho é `push`, e não `workflow_run` do CI, porque o `workflow_run` roda com a ref da branch padrão (`develop`) e o ambiente `producao` só aceita a `main`.
 
-1. calcula no runner só os vetores dos Trechos novos ou alterados (`precalcular_vetores --todas`, com o cache salvo entre execuções; a primeira execução, sem cache das duas áreas, calcula o corpus inteiro em CPU e pode levar horas);
-2. entra na tailnet com um nó efêmero (`tag:ci`);
-3. envia o código (sem `.git`, `.venv` e o índice) para `~/cultiva` e o cache de vetores para `/srv/cultiva/vector_store`, sem tocar no `.env`;
-4. roda `docker compose up -d --build` e falha se a API não ficar `healthy` em 15 min.
+1. constrói a imagem uma vez no runner e a publica no GHCR (`ghcr.io/<organização>/cultiva-api`) com as tags `<commit de 12 caracteres>` e `main`; a imagem leva o arquivo `RELEASE` com o commit, que a API registra como a versão dos traces. Em paralelo, o Trivy lista as vulnerabilidades críticas e altas com correção, só como informação (não barra o deploy);
+2. calcula no runner só os vetores dos Trechos novos ou alterados (`precalcular_vetores --todas`, com o cache salvo entre execuções; a primeira execução, sem cache das duas áreas, calcula o corpus inteiro em CPU e pode levar horas);
+3. entra na tailnet com um nó efêmero (`tag:ci`);
+4. envia só `infra/` para `~/cultiva/infra` e o cache de vetores para `/srv/cultiva/vector_store`, sem tocar no `.env`. O código vem na imagem, e nada é construído na VPS;
+5. entra no GHCR na VPS com o token do job (que expira junto com ele) e roda `infra/atualizar.sh <tag>`: baixa a imagem, sobe a tag e espera o `healthcheck` por até 15 min. **Se a tag nova não ficar saudável, o script volta sozinho para a anterior** e o job falha. A tag em uso fica em `~/cultiva/TAG_ATUAL`, e a anterior em `~/cultiva/TAG_ANTERIOR`.
+
+Na primeira vez com o GHCR, a imagem construída antes na VPS (`cultiva-api:local`) é guardada como a tag `pre-ghcr` e serve de destino do rollback.
+
+**Rollback à mão:** em Actions > Deploy > Run workflow, informe a tag anterior (o `TAG_ANTERIOR` da VPS, ou a lista de pacotes do repositório). Nesse modo a imagem não é construída e os vetores não são recalculados; o cache de vetores só cresce, então uma versão antiga do código o aproveita. Direto na VPS: `bash ~/cultiva/infra/atualizar.sh <tag>`.
 
 Configuração, uma vez só:
 
@@ -108,10 +113,43 @@ Configuração, uma vez só:
   - secrets `TS_OAUTH_CLIENT_ID`, `TS_OAUTH_SECRET`, `DEPLOY_SSH_KEY` (a parte privada) e `DEPLOY_KNOWN_HOSTS` (a saída de `ssh-keyscan -t ed25519 <nome-da-vps>` feita de dentro da tailnet);
   - variáveis `DEPLOY_HOST` (o nome da VPS na tailnet) e `DEPLOY_USER`.
 
+## Monitoramento e alertas
+
+Três camadas, todas avisando pelo Telegram só na mudança de situação (alerta novo e normalização, sem repetir):
+
+| Camada | Onde roda | O que confere | Código |
+|---|---|---|---|
+| Vigia | Container `vigia` na VPS, a cada 5 min | API (`/health`), Ollama fora do ar, saldo do DeepSeek, disco acima de 85%, pouca memória | `src/operacao/vigia.py` |
+| Dead man's switch | Healthchecks.io | O vigia o avisa a cada ciclo; se a VPS inteira cair, a ausência do sinal dispara o aviso | `HEALTHCHECKS_URL` |
+| Limites e drift | GitHub Actions, de hora em hora e toda segunda-feira | p95 do chat, síntese extrativa, erros do LLM, tokens do DeepSeek, respostas incorretas; drift das perguntas, da busca, das respostas e do provedor | `src/operacao/limites.py`, `src/operacao/drift.py`, `eval/operacao.toml` |
+
+O vigia só alerta depois de 2 verificações seguidas com problema (`VIGIA_FALHAS`), para que a subida de um deploy não gere aviso. Os limites estão em `eval/operacao.toml`, como proposta; com menos de 20 chats na janela, as taxas e o p95 não são julgados (o relatório diz "amostra insuficiente"). Os logs da API saem em JSON, uma linha por pedido, com o id (`X-Request-ID`), a rota, o status e a duração, sem texto de conversa.
+
+Configuração, uma vez só:
+
+1. **Telegram:** crie um bot com o @BotFather (guarde o token), mande uma mensagem para ele e leia o `chat_id` em `https://api.telegram.org/bot<token>/getUpdates`. Num grupo, adicione o bot ao grupo.
+2. **Healthchecks.io:** crie um check com período de 5 min e tolerância de 10 min, ligue a integração com o Telegram e copie a URL de ping.
+3. **`.env` da VPS:** `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`, `HEALTHCHECKS_URL` e, se quiser mudar o padrão, `DEEPSEEK_SALDO_MINIMO`. Depois do próximo deploy, confira com `docker compose -f infra/docker-compose.yml exec vigia python -m src.operacao.vigia --teste`: a mensagem de teste tem de chegar.
+4. **GitHub (Settings > Secrets and variables > Actions):** secrets `LANGFUSE_PUBLIC_KEY_PROD` e `LANGFUSE_SECRET_KEY_PROD` (as chaves do projeto de **produção** do Langfuse), `TELEGRAM_BOT_TOKEN` e `TELEGRAM_CHAT_ID`. Variáveis opcionais: `LANGFUSE_BASE_URL_PROD` (padrão: nuvem dos EUA) e `LANGFUSE_FILTRO_AMBIENTE` (para olhar só um `environment`). Sem as chaves, os workflows avisam e saem sem erro. Os dois rodam na `develop` (a branch padrão, onde o `schedule` vale); teste em Actions > Monitoramento (ou Drift) > Run workflow, e o resumo do job mostra os números lidos.
+5. **Langfuse de produção:** em Settings > Models, confirme que o `deepseek-flash` tem preço (regex `deepseek.*`, valores da página oficial do DeepSeek), para o Langfuse calcular o custo de cada chamada.
+
+### O que fazer em cada alerta
+
+| Alerta | Causa provável | O que fazer |
+|---|---|---|
+| A API não respondeu em /health | Container caiu ou a VPS está sem memória | `docker compose -f infra/docker-compose.yml ps` e `logs --tail 100 api`; se o último deploy é o culpa, rollback (seção "Deploy automático") |
+| O Ollama está fora do ar | Computador com GPU desligado, placa ausente ou tailnet fora | Quem escolheu a IA do Cultiva recebe 503. Ligue o computador e rode `cultiva-gpu-ollama --status`; enquanto isso, quem escolheu a IA externa continua atendido |
+| Saldo baixo ou esgotado no DeepSeek | Consumo acima do previsto ou conta sem recarga | Recarregue em platform.deepseek.com; se o consumo está alto, veja o card "Tokens do LLM por dia" e a RN13 |
+| Disco ou memória da VPS | Coleções antigas do ChromaDB, logs, imagens antigas | `docker system df`; apague `chroma_db` antigo e recopie o índice (seção "Operação"); confirme a rotação dos logs |
+| p95 do chat, síntese extrativa ou erros do LLM acima do limite | Ollama lento ou sem GPU, DeepSeek instável | Veja os cards "Tempo do LLM por modelo" e "Falhas do LLM"; `curl localhost:11434/api/ps` no computador com GPU mostra quanto do modelo está na GPU |
+| Resposta marcada como incorreta | Feedback da pessoa (RF-IA15) | Abra o trace pelo `response_id`, reproduza com o golden set e, se for erro do corpus, registre a lacuna |
+| Drift (relatório de segunda-feira) | Perguntas novas, busca encontrando menos ou provedor mudou | Veja `docs/agentes/estado-do-codigo.md` e a política de atualização no site (Operação); mudança de provedor: rode a régua contra ele antes de qualquer outra medida |
+
 ## Operação
 
-- **Atualizar:** automático pelo workflow acima. À mão: traga o código novo para `~/cultiva` e rode `docker compose -f infra/docker-compose.yml up -d --build`; se os Trechos mudaram, refaça o passo 2 antes.
-- **Logs:** `docker compose -f infra/docker-compose.yml logs -f api`.
+- **Atualizar:** automático pelo workflow acima. À mão, com a imagem já publicada: `bash ~/cultiva/infra/atualizar.sh <tag>`; se os Trechos mudaram, refaça o passo 2 antes. Para construir a imagem na própria máquina (desenvolvimento): `docker compose -f infra/docker-compose.yml up -d --build`.
+- **Logs:** `docker compose -f infra/docker-compose.yml logs -f api`. O `json-file` gira com 5 arquivos de 20 MB, então o disco não enche com os logs.
+- **Memória:** o container tem teto de 6 GB (`mem_limit`), contra 3,8 GB medidos depois do primeiro chat; se o kernel o encerrar por falta de memória, o `restart: unless-stopped` o sobe de novo.
 - **Computador com GPU desligado:** a API continua respondendo, com a síntese extrativa e citando as fontes; o `/health` mostra `ollama_available: false`.
 - **Backup do Histórico:** cópia periódica do volume `estado` (`sqlite3 ... ".backup ..."`) para uma máquina da equipe. São dados pessoais: não vão para o Git nem para armazenamento externo.
 - **Coleções antigas:** cada mudança nos Trechos cria uma coleção nova no ChromaDB e as antigas continuam no disco. Apague a pasta `chroma_db` e recopie o índice quando o disco pesar.

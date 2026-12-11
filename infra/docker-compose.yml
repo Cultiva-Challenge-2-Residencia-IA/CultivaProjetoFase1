@@ -1,4 +1,6 @@
-# API na VPS. Uso, a partir da raiz do repositório:
+# API na VPS. Em produção a imagem vem do GHCR, publicada pelo workflow de deploy com a tag do commit
+# (CULTIVA_TAG); o deploy faz `pull` e `up -d`, sem construir nada na VPS. Uso local, a partir da raiz do
+# repositório, construindo a imagem:
 #   docker compose -f infra/docker-compose.yml up -d --build
 # Rede do host: o container usa o DNS do host, que resolve os nomes da tailnet (MagicDNS) do OLLAMA_BASE_URL.
 # A API escuta só no loopback; a exposição pública é feita pelo Tailscale Funnel (443 -> 127.0.0.1:8000).
@@ -9,8 +11,16 @@ services:
     build:
       context: ..
       dockerfile: infra/Dockerfile
-    image: cultiva-api:local
+    image: ${CULTIVA_IMAGEM:-ghcr.io/cultiva-challenge-2-residencia-ia/cultiva-api}:${CULTIVA_TAG:-main}
     restart: unless-stopped
+    # Teto abaixo dos 8 GB da VPS: medido em 3,8 GB depois do primeiro chat, e o resto fica para o sistema e o Tailscale.
+    mem_limit: 6g
+    # Rotação dos logs: sem limite, o json-file cresce até encher o disco.
+    logging:
+      driver: json-file
+      options:
+        max-size: "20m"
+        max-file: "5"
     env_file: ../.env
     network_mode: host
     command: ["uvicorn", "src.api:app", "--host", "127.0.0.1", "--port", "8000", "--workers", "1"]
@@ -25,6 +35,24 @@ services:
       timeout: 120s
       start_period: 600s
       retries: 3
+
+  # Vigia (src/operacao/vigia.py): confere a API, o Ollama, o saldo do DeepSeek, o disco e a memória a cada 5 minutos e
+  # avisa pelo Telegram só na mudança de situação. Mesma imagem da API; não carrega os modelos.
+  vigia:
+    image: ${CULTIVA_IMAGEM:-ghcr.io/cultiva-challenge-2-residencia-ia/cultiva-api}:${CULTIVA_TAG:-main}
+    restart: unless-stopped
+    env_file: ../.env
+    network_mode: host
+    mem_limit: 256m
+    command: ["python", "-m", "src.operacao.vigia", "--loop", "300"]
+    volumes:
+      - ${CULTIVA_VETORES_DIR:-/srv/cultiva/vector_store}:/app/data/vector_store:ro
+      - estado:/app/estado
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "3"
 
 volumes:
   estado:

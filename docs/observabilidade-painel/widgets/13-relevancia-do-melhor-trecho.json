@@ -1,0 +1,29 @@
+{
+  "$langfuseWidget": true,
+  "version": 1,
+  "name": "Relevância do melhor Trecho (média por dia)",
+  "description": "Média da nota do reranker para o melhor Trecho de cada busca (`relevancia_top1`), por dia. Uma queda sustentada indica que a busca encontra menos do que antes: perguntas novas fora do corpus ou mudança no índice. A escala é a do reranker; compare com a própria história, não com um valor fixo.",
+  "view": "scores-numeric",
+  "dimensions": [],
+  "metrics": [
+    {
+      "measure": "value",
+      "agg": "avg"
+    }
+  ],
+  "filters": [
+    {
+      "column": "name",
+      "operator": "any of",
+      "value": [
+        "relevancia_top1"
+      ],
+      "type": "stringOptions"
+    }
+  ],
+  "chartType": "BAR_TIME_SERIES",
+  "chartConfig": {
+    "type": "BAR_TIME_SERIES"
+  },
+  "minVersion": 1
+}

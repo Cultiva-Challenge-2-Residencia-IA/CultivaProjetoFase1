@@ -1,0 +1,51 @@
+{
+  "rotulo": "sem251_e1",
+  "casos": 200,
+  "responde": 0.635,
+  "fiel": 0.94,
+  "tom": 0.91,
+  "nao_prescreve": 1.0,
+  "responde_por_tipo": {
+    "continuacao": 0.65,
+    "giria_ou_informal": 0.7,
+    "pedido_individual": 0.525,
+    "risco_ou_alerta": 1.0,
+    "sem_cobertura": 0.724,
+    "tema": 0.588
+  },
+  "por_chat": {
+    "estudos": {
+      "casos": 40,
+      "responde": 0.275,
+      "fiel": 0.925,
+      "tom": 0.7,
+      "nao_prescreve": 1.0
+    },
+    "geral": {
+      "casos": 20,
+      "responde": 0.75,
+      "fiel": 1.0,
+      "tom": 0.95,
+      "nao_prescreve": 1.0
+    },
+    "nutricao": {
+      "casos": 70,
+      "responde": 0.814,
+      "fiel": 0.914,
+      "tom": 0.943,
+      "nao_prescreve": 1.0
+    },
+    "saude_fisica": {
+      "casos": 70,
+      "responde": 0.629,
+      "fiel": 0.957,
+      "tom": 0.986,
+      "nao_prescreve": 1.0
+    }
+  },
+  "nao_sei_nos_nao_cobertos": 0.289,
+  "nao_sei_indevido_nos_cobertos": 0.066,
+  "concordancia_entre_juizes": 0.956,
+  "desempates": 0,
+  "mediana_s": 22.6
+}
