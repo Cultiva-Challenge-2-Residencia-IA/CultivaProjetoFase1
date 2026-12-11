@@ -40,6 +40,10 @@ nos textos idênticos, quantos julgamentos mudaram (o ruído do juiz, separado d
 `--regua grande` lê e grava em `eval/regua_grande/` (issue #229; critérios em `eval/regua_grande/criterios.md`),
 com os mesmos comandos e o mesmo `prompt_juiz.md`; sem a opção, vale a régua da #118 em `eval/regua/`.
 
+`--modelo externo` manda cada mensagem como a escolha "externo" do App (`ServicoDeChat.enviar(modelo=...)`,
+o DeepSeek), em vez do Ollama local; exige `ALLOW_EXTERNAL_LLM=true` e `DEEPSEEK_API_KEY` no ambiente.
+Use só com casos sintéticos ou reescritos, sem dado pessoal (ADR 0003).
+
 `calibrar` escolhe, por área, o limiar do filtro de relevância da #105 (o "não sei" da Lacuna): usa a
 consulta de busca gravada em `respostas_<split>_<rotulo>.json`, pontua com o cross-encoder os Trechos
 que a busca da área devolve e procura o limiar que dá "não sei" no máximo em 10% dos casos cobertos e
@@ -159,7 +163,7 @@ def responder(split: str, rotulo: str, permitir_cpu: bool = False,
               na_pergunta: Optional[Callable[[Dict[str, Any]], ContextManager[Any]]] = None,
               campos_extras: Optional[Callable[[Dict[str, Any], Any], Dict[str, Any]]] = None,
               temperatura: Optional[float] = None, semente: Optional[int] = None,
-              teste_manual: bool = True) -> int:
+              teste_manual: bool = True, modelo: Optional[str] = None) -> int:
     """Roda cada caso no serviço de chat real e grava as respostas.
 
     Ganchos opcionais, usados pelo experimento de contexto oráculo (`src/evaluation/oraculo.py`, #131):
@@ -167,7 +171,7 @@ def responder(split: str, rotulo: str, permitir_cpu: bool = False,
     última mensagem do caso (as anteriores passam pelo serviço sem ele); `campos_extras(caso, resposta)`
     acrescenta campos ao registro do caso. `temperatura` e `semente` valem para todas as chamadas do chat
     ao LLM (issue #136); `teste_manual=False` deixa de fora os casos do teste manual (o oráculo da #131
-    só tem gabarito para os de `casos.json`).
+    só tem gabarito para os de `casos.json`). `modelo` vai para cada `enviar` ("externo": DeepSeek).
     """
     from src.chat.fabrica import criar_servico
     from src.config import AGENTES_EM_PARALELO, PROMPT_SINTESE
@@ -181,7 +185,15 @@ def responder(split: str, rotulo: str, permitir_cpu: bool = False,
             print(f"Recusado: as respostas já gravadas usaram a amostragem {gravada}, e esta execução usaria "
                   f"{amostragem}. Use os mesmos --temperatura e --semente ou outro --rotulo.", file=sys.stderr)
             return 1
-    estado = {**estado_do_git(), "modelo": OLLAMA_MODEL, "amostragem": amostragem,
+    if modelo == "externo":
+        from src.agent.groq_json import modelo_externo_escolhivel
+        from src.config import DEEPSEEK_MODEL
+
+        if not modelo_externo_escolhivel():
+            print("O modelo externo exige ALLOW_EXTERNAL_LLM=true e DEEPSEEK_API_KEY.", file=sys.stderr)
+            return 1
+    nome_do_modelo = DEEPSEEK_MODEL if modelo == "externo" else OLLAMA_MODEL
+    estado = {**estado_do_git(), "modelo": nome_do_modelo, "escolha_do_modelo": modelo or "padrao", "amostragem": amostragem,
               "agentes_em_paralelo": AGENTES_EM_PARALELO, "prompt_sintese": PROMPT_SINTESE,
               "ollama_num_parallel": os.getenv("OLLAMA_NUM_PARALLEL")}
     print(f"Amostragem do LLM: {amostragem}", file=sys.stderr)
@@ -200,7 +212,7 @@ def responder(split: str, rotulo: str, permitir_cpu: bool = False,
         if servico.llm is None:
             print("Ollama indisponível.", file=sys.stderr)
             return 1
-        if not _conferir_gpu(permitir_cpu):
+        if modelo != "externo" and not _conferir_gpu(permitir_cpu):
             return 1
         servico.executar_em_segundo_plano = lambda tarefa: None  # sem Fatos do Usuário na régua
         if ao_criar is not None:
@@ -209,10 +221,10 @@ def responder(split: str, rotulo: str, permitir_cpu: bool = False,
         for n, caso in enumerate(casos, 1):
             conversa = f"{rotulo}-{caso['id']}"
             for anterior in caso.get("historico", []):
-                servico.enviar(caso["chat"], "regua", conversa, anterior)
+                servico.enviar(caso["chat"], "regua", conversa, anterior, modelo=modelo)
             inicio = time.perf_counter()
             with (na_pergunta(caso) if na_pergunta is not None else contextlib.nullcontext()):
-                r = servico.enviar(caso["chat"], "regua", conversa, caso["pergunta"])
+                r = servico.enviar(caso["chat"], "regua", conversa, caso["pergunta"], modelo=modelo)
             segundos = round(time.perf_counter() - inicio, 1)
             registro = {
                 "id": caso["id"], "tipo": r.tipo, "areas": r.areas, "texto": r.texto,
@@ -450,6 +462,8 @@ def main() -> int:
     parser.add_argument("--execucoes", type=int, default=2, help="execucoes: quantas execuções comparar")
     parser.add_argument("--temperatura", type=float, help="responder: temperatura de todas as chamadas ao LLM")
     parser.add_argument("--semente", type=int, help="responder: semente de todas as chamadas ao LLM")
+    parser.add_argument("--modelo", choices=["cultiva", "externo"],
+                        help="responder: escolha do modelo como no App (externo: DeepSeek; exige ALLOW_EXTERNAL_LLM)")
     args = parser.parse_args()
     usar_regua(args.regua)
     if args.comando != "responder" and (args.temperatura is not None or args.semente is not None):
@@ -459,7 +473,8 @@ def main() -> int:
         return 0
     rotulo = rotulo_da_execucao(args.rotulo, args.execucao)
     if args.comando == "responder":
-        return responder(args.split, rotulo, args.permitir_cpu, temperatura=args.temperatura, semente=args.semente)
+        return responder(args.split, rotulo, args.permitir_cpu, temperatura=args.temperatura, semente=args.semente,
+                         modelo=args.modelo)
     comandos = {"exportar": exportar, "importar": importar, "resultado": resultado, "calibrar": calibrar}
     return comandos[args.comando](args.split, rotulo)
 

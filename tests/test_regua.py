@@ -206,3 +206,41 @@ def test_resultado_separa_as_medidas_por_chat(pasta):
     resumo = json.loads((pasta / "resumo_dev_base_e1.json").read_text(encoding="utf-8"))
     assert resumo["por_chat"]["nutricao"] == {"casos": 1, **um}
     assert resumo["por_chat"]["estudos"]["responde"] == 0
+
+
+def test_modelo_externo_sem_liberacao_e_recusado_sem_gravar(monkeypatch, tmp_path):
+    from src.agent import groq_json
+
+    monkeypatch.setattr(regua, "PASTA", tmp_path)
+    monkeypatch.setattr(groq_json, "ALLOW_EXTERNAL_LLM", False)
+    assert regua.responder("dev", "externo_e1", modelo="externo") == 1
+    assert not list(tmp_path.iterdir())
+
+
+def test_modelo_escolhido_vai_em_cada_mensagem_do_caso(monkeypatch, tmp_path):
+    import src.chat.fabrica as fabrica
+    from src.agent import groq_json
+
+    monkeypatch.setattr(regua, "PASTA", tmp_path)
+    monkeypatch.setattr(groq_json, "ALLOW_EXTERNAL_LLM", True)
+    monkeypatch.setattr(groq_json, "DEEPSEEK_API_KEY", "chave-de-teste")
+    monkeypatch.setattr(regua, "estado_do_git", lambda: {"commit": "x", "alterado": False})
+    casos = {"dev": [{"id": "Q1", "chat": "nutricao", "pergunta": "e de noite?", "historico": ["ovo faz mal?"]}]}
+    (tmp_path / "casos.json").write_text(json.dumps(casos), encoding="utf-8")
+    vistos = []
+
+    class _Resposta:
+        tipo, areas, texto, texto_com_marcadores, redacao, respostas = "agente", [], "t", "t", None, {}
+
+    class _Servico:
+        llm = object()
+
+        def enviar(self, chat, usuario, conversa, mensagem, modelo=None):
+            vistos.append((mensagem, modelo))
+            return _Resposta()
+
+    monkeypatch.setattr(fabrica, "criar_servico", lambda **kwargs: _Servico())
+    assert regua.responder("dev", "externo_e1", modelo="externo") == 0
+    assert vistos == [("ovo faz mal?", "externo"), ("e de noite?", "externo")]
+    estado = json.loads((tmp_path / "estado_dev_externo_e1.json").read_text(encoding="utf-8"))
+    assert estado["escolha_do_modelo"] == "externo"
