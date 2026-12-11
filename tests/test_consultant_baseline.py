@@ -48,6 +48,7 @@ def test_groq_api_client_synthesis(monkeypatch) -> None:
     consultant.llm_client.groq_api_key = "gsk_test_fake_key"
     consultant.llm_client.enable_groq = True
     consultant.llm_client.allow_external_llm = True
+    consultant.avaliador_llm = None  # ligado por padrão; chamaria o Ollama da máquina
 
     def citacao(user_prompt: str, n: int) -> str:
         """As 6 primeiras palavras do Trecho [Tn] do prompt: a citação literal de um modelo obediente (#67)."""
