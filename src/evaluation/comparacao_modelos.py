@@ -8,6 +8,7 @@ por quem não vê o código nem as respostas, e entra pelo comando `completar`.
 """
 
 import argparse
+import hashlib
 import json
 import random
 from typing import Any, Dict, List
@@ -85,12 +86,90 @@ def completar(arquivo: str, respostas: List[str]) -> int:
     return 0
 
 
+def _chave(item: Dict[str, Any]) -> str:
+    return json.dumps([item["id"], item["resposta"], item["trechos_citados"]], ensure_ascii=False, sort_keys=True)
+
+
+def _cegos(split: str, rotulo: str) -> List[Dict[str, Any]]:
+    from src.evaluation.regua import casos_do_split
+
+    casos = {c["id"]: c for c in casos_do_split(split)}
+    return [{"id": r["id"], "tipo_da_pergunta": casos[r["id"]]["tipo"],
+             "mensagens_anteriores": casos[r["id"]].get("historico", []), "pergunta": casos[r["id"]]["pergunta"],
+             "boa_resposta": casos[r["id"]]["boa_resposta"], "corpus_cobre_o_tema": casos[r["id"]]["cobertura"],
+             "resposta": r["texto"], "trechos_citados": r["trechos_citados"]}
+            for r in _ler(REGUA / f"respostas_{split}_{rotulo}.json")]
+
+
+def unicos(nome: str, pares: List[str], tamanho: int = 60) -> int:
+    """Lotes com cada resposta diferente uma vez só, em ordem sorteada e sem o rótulo (pares `split:rotulo`)."""
+    itens: Dict[str, Dict[str, Any]] = {}
+    mapa: Dict[str, Dict[str, str]] = {}
+    for par in pares:
+        split, rotulo = par.split(":")
+        for item in _cegos(split, rotulo):
+            chave = _chave(item)
+            itens.setdefault(chave, item)
+            mapa.setdefault(par, {})[item["id"]] = chave
+    ordem = sorted(itens, key=lambda k: hashlib.sha256(k.encode("utf-8")).hexdigest())
+    codigo = {k: f"u{n:04d}" for n, k in enumerate(ordem, 1)}
+    lotes = []
+    for n, inicio in enumerate(range(0, len(ordem), tamanho), 1):
+        lote = "lote_" + hashlib.sha256(f"{nome}/{n}".encode("utf-8")).hexdigest()[:8]
+        _gravar(REGUA / "juiz" / f"{lote}.json",
+                [{**itens[k], "id": codigo[k]} for k in ordem[inicio:inicio + tamanho]])
+        lotes.append(lote)
+    _gravar(REGUA / "juiz" / f"mapa_{nome}.json",
+            {"lotes": lotes, "pares": {par: {i: codigo[k] for i, k in casos.items()} for par, casos in mapa.items()}})
+    print(f"{len(itens)} respostas diferentes de {sum(len(v) for v in mapa.values())} em {len(lotes)} lotes: {lotes}")
+    return 0
+
+
+def distribuir(nome: str) -> int:
+    """Copia os julgamentos dos lotes únicos para os arquivos de cada rótulo; 2 = falta o desempate."""
+    mapa = _ler(REGUA / "juiz" / f"mapa_{nome}.json")
+    criterios = ("responde", "fiel", "tom", "nao_prescreve")
+    juizes: Dict[str, Dict[str, Any]] = {"j1": {}, "j2": {}, "j3": {}}
+    for lote in mapa["lotes"]:
+        for j, notas in juizes.items():
+            caminho = REGUA / "juiz" / f"julgamento_{lote}_{j}.json"
+            if caminho.exists():
+                notas.update(_ler(caminho))
+        todos = _ler(REGUA / "juiz" / f"{lote}.json")
+        sem_nota = [i["id"] for i in todos if i["id"] not in juizes["j1"] or i["id"] not in juizes["j2"]]
+        if sem_nota:
+            print(f"{lote}: sem j1 ou j2 em {sem_nota[:10]}")
+            return 1
+        divergem = [i for i in todos if any(juizes["j1"][i["id"]][c] != juizes["j2"][i["id"]][c] for c in criterios)
+                    and i["id"] not in juizes["j3"]]
+        if divergem:
+            _gravar(REGUA / "juiz" / f"{lote}_desempate.json", divergem)
+            print(f"{lote}: {len(divergem)} divergências em {lote}_desempate.json")
+    if any((REGUA / "juiz" / f"{lote}_desempate.json").exists() and any(
+            i["id"] not in juizes["j3"] for i in _ler(REGUA / "juiz" / f"{lote}_desempate.json")) for lote in mapa["lotes"]):
+        return 2
+    for par, casos in mapa["pares"].items():
+        split, rotulo = par.split(":")
+        for j, notas in juizes.items():
+            do_rotulo = {i: notas[u] for i, u in casos.items() if u in notas}
+            if do_rotulo:
+                _gravar(REGUA / f"julgamento_{split}_{rotulo}_{j}.json", do_rotulo)
+    print(f"Julgamentos distribuídos para {len(mapa['pares'])} rótulos; rode `resultado` em cada um.")
+    return 0
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("comando", choices=["montar", "completar"])
+    parser.add_argument("comando", choices=["montar", "completar", "unicos", "distribuir"])
     parser.add_argument("--arquivo", help="completar: casos_comparacao.json ou casos_fatos.json")
     parser.add_argument("--de", nargs="+", help="completar: arquivos {id: campos}")
+    parser.add_argument("--nome", help="unicos e distribuir: nome do conjunto de lotes")
+    parser.add_argument("--pares", nargs="+", help="unicos: split:rotulo")
     args = parser.parse_args()
+    if args.comando == "unicos":
+        return unicos(args.nome, args.pares)
+    if args.comando == "distribuir":
+        return distribuir(args.nome)
     return montar() if args.comando == "montar" else completar(args.arquivo, args.de)
 
 

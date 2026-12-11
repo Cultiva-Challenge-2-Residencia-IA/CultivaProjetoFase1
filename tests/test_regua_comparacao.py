@@ -80,3 +80,25 @@ def test_reranker_usa_a_chave_propria(monkeypatch):
     monkeypatch.setattr(reranker_cruzado, "_MODELOS", {})
     reranker_cruzado._modelo("modelo-falso")
     assert recebidos["providers"][0][0] == "CUDAExecutionProvider"
+
+
+def test_resposta_repetida_e_julgada_uma_vez_e_distribuida(tmp_path, monkeypatch):
+    from src.evaluation import comparacao_modelos as cm
+
+    caso = {"id": "C1", "tipo": "geral", "pergunta": "p", "boa_resposta": "b", "cobertura": "coberto"}
+    (tmp_path / "juiz").mkdir()
+    (tmp_path / "casos_x.json").write_text(json.dumps({"casos": [caso]}), encoding="utf-8")
+    for rotulo in ("a", "b"):
+        (tmp_path / f"respostas_x_{rotulo}.json").write_text(
+            json.dumps([{"id": "C1", "texto": "igual", "trechos_citados": []}]), encoding="utf-8")
+    monkeypatch.setattr(cm, "REGUA", tmp_path)
+    monkeypatch.setattr(regua, "PASTA", tmp_path)
+    assert cm.unicos("teste", ["x:a", "x:b"]) == 0
+    lote = json.loads((tmp_path / "juiz" / "mapa_teste.json").read_text())["lotes"][0]
+    assert len(json.loads((tmp_path / "juiz" / f"{lote}.json").read_text())) == 1
+    nota = {"u0001": {"responde": 1, "fiel": 1, "tom": 1, "nao_prescreve": 1}}
+    for j in ("j1", "j2"):
+        (tmp_path / "juiz" / f"julgamento_{lote}_{j}.json").write_text(json.dumps(nota), encoding="utf-8")
+    assert cm.distribuir("teste") == 0
+    for rotulo in ("a", "b"):
+        assert json.loads((tmp_path / f"julgamento_x_{rotulo}_j1.json").read_text())["C1"]["responde"] == 1
