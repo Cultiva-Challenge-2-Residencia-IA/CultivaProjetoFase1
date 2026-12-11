@@ -24,7 +24,7 @@ fica desligado por padrão; os scores `nao_sei` e `lacuna_relevancia` dele dão 
 
 Exportação para a curadoria:
 
-    uv run python -m src.chat.lacunas exportar [--area saude_fisica] [--desde 2026-12-01] [--saida arq.md]
+    uv run python -m src.chat.lacunas exportar [--area nutricao|saude_fisica|estudos] [--desde 2026-12-01] [--saida arq.md]
 """
 
 from __future__ import annotations
@@ -164,12 +164,13 @@ def exportar_markdown(lacunas: Sequence[Dict[str, object]], agora: Optional[date
 
 def main(argv: Optional[Sequence[str]] = None) -> int:
     from src.config import HISTORICO_DB_PATH
+    from src.orquestrador.roteamento import AREAS
 
     parser = argparse.ArgumentParser(description="Exporta o registro de lacunas do corpus (issue #106).")
     sub = parser.add_subparsers(dest="comando", required=True)
     exportar = sub.add_parser("exportar", help="Lacunas em Markdown, por área")
     exportar.add_argument("--banco", type=Path, default=HISTORICO_DB_PATH, help="SQLite do Histórico")
-    exportar.add_argument("--area", choices=("nutricao", "saude_fisica"))
+    exportar.add_argument("--area", choices=AREAS)
     exportar.add_argument("--desde", help="Data inicial (AAAA-MM-DD)")
     exportar.add_argument("--saida", type=Path, help="Arquivo de saída (padrão: tela)")
     args = parser.parse_args(argv)

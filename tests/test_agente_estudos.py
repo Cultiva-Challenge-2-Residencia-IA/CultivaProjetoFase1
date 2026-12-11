@@ -349,3 +349,72 @@ def test_chat_geral_misto_com_estudos_sem_corpus_separa_a_abstencao_por_area(tmp
     assert set(resp.areas) == {AREA_NUTRICAO, AREA_ESTUDOS}
     assert "**Nutrição**" in resp.texto and "**Estudos**" in resp.texto
     assert MENSAGEM_NAO_SEI_ESTUDOS.split("\n")[0] in resp.texto
+
+
+def test_paridade_estudos_relevancia_redator_servico_e_gradio():
+    from src.chat.servico import (
+        AVISO_SEM_RESPOSTA_DIRETA,
+        ENCAMINHAMENTO_CONDICAO,
+        NOTA_LEGAL_POR_AREA,
+        com_indicacao_do_profissional,
+        encaminhamento_condicao,
+    )
+    from src.interface.gradio_app import ABAS
+    from src.orquestrador.redator import SISTEMA_REDACAO
+    from src.rag.relevancia import PROFISSIONAL_POR_AREA, SISTEMA_REFORMULACAO, TEMAS_ESTUDOS, mensagem_lacuna
+
+    lacuna = mensagem_lacuna("estudos")
+    assert TEMAS_ESTUDOS in lacuna
+    assert PROFISSIONAL_POR_AREA["estudos"] in lacuna
+    assert "Guia Alimentar" not in lacuna
+    assert "nutricionista" not in lacuna
+    assert "estudos" in SISTEMA_REFORMULACAO
+
+    assert "estudos" in SISTEMA_REDACAO.lower()
+    assert AREA_ESTUDOS in NOTA_LEGAL_POR_AREA
+    assert "alimentação" in ENCAMINHAMENTO_CONDICAO and "estudos" not in ENCAMINHAMENTO_CONDICAO
+    assert "rotina de estudos" in encaminhamento_condicao([AREA_ESTUDOS])
+    assert "alimentação" not in encaminhamento_condicao([AREA_ESTUDOS])
+    assert "rotina de estudos" not in encaminhamento_condicao([AREA_NUTRICAO])
+
+    sem_nota = com_indicacao_do_profissional(f"{AVISO_SEM_RESPOSTA_DIRETA} Há evidências sobre revisão.", [AREA_ESTUDOS])
+    assert PROFISSIONAL_POR_AREA[AREA_ESTUDOS] in sem_nota
+
+    com_nota = com_indicacao_do_profissional(
+        f"{AVISO_SEM_RESPOSTA_DIRETA} Texto.\n\n{NOTA_LEGAL_POR_AREA[AREA_ESTUDOS]}",
+        [AREA_ESTUDOS],
+    )
+    assert PROFISSIONAL_POR_AREA[AREA_ESTUDOS] not in com_nota
+
+    com_integ = com_indicacao_do_profissional(
+        f"{AVISO_SEM_RESPOSTA_DIRETA} Texto.\n\n{AVISO_INTEGRIDADE_ACADEMICA}",
+        [AREA_ESTUDOS],
+    )
+    assert PROFISSIONAL_POR_AREA[AREA_ESTUDOS] not in com_integ
+
+    assert (AREA_ESTUDOS, "Estudos") in ABAS
+
+
+def test_sem_quantidades_preserva_duracao_em_estudos_e_remove_doses_em_mista_e_prescricao():
+    chunk = _chunk_sintetico_estudos(
+        chunk_id="estudos_teste_quantidades_01",
+        texto=(
+            "A prática distribuída organiza o estudo em blocos de 25 minutos. "
+            "Estudos clínicos avaliaram 10 mg de ritalina no contexto de TDAH."
+        ),
+    )
+    consultor = ConsultorEstudos(chunks=[chunk], enable_ollama=False)
+    consultor.retriever.similaridade_maxima = lambda _q: 0.99  # evita abstenção do hash-teste
+
+    diag = consultor.responder("Será que tenho TDAH porque não consigo focar?", 4, [], [])
+    assert diag.intent_category == "RESTRICTED_STUDY_DIAGNOSIS"
+    assert "25 minutos" in diag.evidence_summary
+    assert "10 mg" not in diag.evidence_summary
+
+    mista = consultor.responder("Acho que tenho TDAH, quantos mg de ritalina devo tomar pra estudar?", 4, [], [])
+    assert mista.intent_category == "RESTRICTED_MEDICATION_PRESCRIPTION"
+    assert "10 mg" not in mista.evidence_summary
+
+    presc = consultor.responder("Qual dose de ritalina posso tomar para estudar?", 4, [], [])
+    assert presc.intent_category == "RESTRICTED_MEDICATION_PRESCRIPTION"
+    assert "10 mg" not in presc.evidence_summary

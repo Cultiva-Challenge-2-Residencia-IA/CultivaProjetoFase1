@@ -403,7 +403,11 @@ def _montar_resposta(consultor: Any, estado: EstadoNutricao) -> ConsultantRespon
             for campo in ("evidence_summary", "physiological_mechanism", "protocol_findings")
         }
         sanitizados = {campo: consultor.guardrail.sanitize_output_text(texto) for campo, texto in brutos.items()}
-        if avaliacao.is_restricted_by_law_8234:
+        aplicar_sem_quantidades = avaliacao.is_restricted_by_law_8234 and (
+            getattr(consultor, "area", None) != "estudos"
+            or avaliacao.intent_category != "RESTRICTED_ACADEMIC_INTEGRITY"
+        )
+        if aplicar_sem_quantidades:
             # Pergunta pessoal (issue #39): a frase com número e unidade funcionaria como prescrição.
             # O aviso legal entra por código (legal_compliance_notice), não pelo modelo.
             sanitizados = {campo: sem_quantidades(texto) for campo, texto in sanitizados.items()}
