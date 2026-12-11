@@ -85,8 +85,12 @@ _Evitar_: fora do escopo, fora do domínio (quando se refere ao Chat geral)
 ## App e sincronização
 
 **Contexto do App**:
-Dados mínimos e efêmeros enviados pelo App a cada pedido ao chat (check-in do dia com a agenda de hoje, plano alimentar, treino ativo, matérias e tarefas próximas de estudo, e tom da resposta — acolhedor ou direto), apenas das áreas com consentimento ativo. Não entra no Histórico, nos Fatos do Usuário, nos logs nem no Langfuse, não conta como fonte científica e chega a cada Agente de área filtrado pelo Projetor de contexto (o tom atua apenas no redator final).
+Dados mínimos e efêmeros enviados pelo App a cada pedido ao chat (check-in do dia com a agenda de hoje até 30 dias e a hora local, plano alimentar, treino ativo, matérias e tarefas próximas de estudo, e tom da resposta — acolhedor ou direto), apenas das áreas com consentimento ativo. Não entra no Histórico, nos Fatos do Usuário, nos logs nem no Langfuse, não conta como fonte científica e chega a cada Agente de área filtrado pelo Projetor de contexto (o tom atua apenas no redator final).
 _Evitar_: memória do app, perfil (quando se refere ao estado do dia enviado no pedido)
+
+**Assistente de rotina**:
+Resposta do chat que não vem de Trechos: responde a pergunta sobre os próprios registros do App ("como está minha energia hoje?") e conduz o pedido de organização (planejar a semana, prioridades, refeições, lista de compras), com o Contexto do App, o tom do Perfil e as janelas livres calculadas pelo código. Não cita fonte, não avalia suficiência nem sugere alimento, quantidade ou treino; o que precisa de fonte segue para os Agentes de área.
+_Evitar_: agente de rotina (não é um Agente de área e não recebe corpus)
 
 **Ação proposta**:
 Sugestão estruturada devolvida pela API no campo `acoes` da resposta (por exemplo, registrar água, refeição ou tarefa) para que o App grave no banco do Usuário somente após confirmação explícita. Nunca é prescritiva e nunca é proposta quando um Portão barra a mensagem.
