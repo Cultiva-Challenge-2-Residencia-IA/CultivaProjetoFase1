@@ -114,3 +114,24 @@ def test_segunda_busca_so_com_a_chave(tmp_path, monkeypatch, ligada, buscas):
 
     monkeypatch.setattr(servico_mod, "SEGUNDA_BUSCA_ANTES_DO_NAO_SEI", ligada)
     test_sem_base_na_pergunta_reescrita_tenta_com_a_frase_da_pessoa(tmp_path, True, buscas)
+
+
+@pytest.mark.parametrize("ligada, pergunta_esperada", [
+    (True, "Posso comer banana?"),
+    (False, "Como posso ter uma boa dieta sem lactose?"),
+])
+def test_reescrita_descarta_trocada_so_com_a_chave(tmp_path, monkeypatch, ligada, pergunta_esperada):
+    import src.chat.servico as servico_mod
+
+    monkeypatch.setattr(servico_mod, "REESCRITA_DESCARTA_TROCADA", ligada)
+    agente = AgenteFalso(AREA_NUTRICAO)
+    selecao = _selecao(AREA_NUTRICAO, "Como posso ter uma boa dieta sem lactose?", [])
+    servico = _servico(
+        tmp_path,
+        {AREA_NUTRICAO: agente},
+        llm=lambda sistema, usuario: selecao if "mensagem_nova" in usuario else None,
+        executar_em_segundo_plano=_sincrono,
+    )
+    servico.enviar(AREA_NUTRICAO, "u1", "c1", "Posso comer arroz?")
+    servico.enviar(AREA_NUTRICAO, "u1", "c1", "Posso comer banana?")
+    assert agente.chamadas[-1]["pergunta"] == pergunta_esperada
