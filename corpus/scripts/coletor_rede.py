@@ -239,7 +239,7 @@ def detectar_formato(corpo: bytes) -> str:
     inicio = corpo.removeprefix(BOM).lstrip()[:2048].lower()
     if inicio.startswith(b"<!doctype html") or inicio.startswith(b"<html"):
         return "html"
-    if (inicio.startswith(b"<?xml") or inicio.startswith(b"<article")) and b"<article" in inicio:
+    if (inicio.startswith(b"<?xml") or inicio.startswith(b"<!doctype article") or inicio.startswith(b"<article")) and b"<article" in inicio:
         return "jats"
     raise ColetaFalhou("Formato não reconhecido: o servidor não entregou PDF, HTML nem JATS XML.")
 

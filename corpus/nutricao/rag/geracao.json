@@ -265,6 +265,14 @@
       "rag_config_sha256": "15602dbce5423b49b17fdee55f9e82c1f3e891120da4747905bce9c942e81cbe",
       "trechos": 60
     },
+    "leppink-cognitive-load-theory-2015": {
+      "jsonl_path": "corpus/estudos/rag/leppink-cognitive-load-theory-2015.jsonl",
+      "jsonl_sha256": "f0d5934374b5cfb7dca94e69231bd64ae3c9c28225a9a47ae16a387522935296",
+      "markdown_sha256": "7dbb89138f2864ccbd96476c18d22e8bee431754ea7ea670f5c47b40beff173f",
+      "prepare_rag_sha256": "6462544acb6e326dd4cbab2f7572c7c1f9bbbc25612fda8c2f54187320737e0f",
+      "rag_config_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "trechos": 41
+    },
     "louzada-ultraprocessados-micronutrientes-rsp-2015": {
       "jsonl_path": "corpus/nutricao/rag/louzada_et_al_ultraprocessados_micronutrientes_rsp_2015.jsonl",
       "jsonl_sha256": "d8a1b9e72dad5dceace498c621a391b4f096c47ac5727c42158e38863f0c89a4",
@@ -552,6 +560,22 @@
       "prepare_rag_sha256": "6462544acb6e326dd4cbab2f7572c7c1f9bbbc25612fda8c2f54187320737e0f",
       "rag_config_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
       "trechos": 15
+    },
+    "wiechmann-note-taking-comprehension-2022": {
+      "jsonl_path": "corpus/estudos/rag/wiechmann-note-taking-comprehension-2022.jsonl",
+      "jsonl_sha256": "ccd8631c0e4d913dc2f5cd1893da87f8aa9e383eb0a33670313d83c634a16ebf",
+      "markdown_sha256": "c4e5f22c3ee6d488ef6c4c4d1515a93af8ac911faca3e2d13153daf814acc374",
+      "prepare_rag_sha256": "6462544acb6e326dd4cbab2f7572c7c1f9bbbc25612fda8c2f54187320737e0f",
+      "rag_config_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "trechos": 33
+    },
+    "xie-short-video-academic-procrastination-2023": {
+      "jsonl_path": "corpus/estudos/rag/xie-short-video-academic-procrastination-2023.jsonl",
+      "jsonl_sha256": "216a29f32c8f150b1b765b6f5d5fe6a7f4ae9fd420c9f0fde3ab18b91b78a6a2",
+      "markdown_sha256": "cc687139195aa050ab0be8ca5e75e02abf19ff7117efc5be5b91095778e9b921",
+      "prepare_rag_sha256": "6462544acb6e326dd4cbab2f7572c7c1f9bbbc25612fda8c2f54187320737e0f",
+      "rag_config_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "trechos": 50
     }
   }
 }

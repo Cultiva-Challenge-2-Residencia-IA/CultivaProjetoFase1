@@ -2191,6 +2191,105 @@ sources:
     retrieved_on: "2026-12-10"
     approval_status: aprovado
     intended_use_license_review: pendente
+  - id: leppink-cognitive-load-theory-2015
+    area: estudos
+    kind: jats
+    title: The evolution of cognitive load theory and its application to medical education
+    authors:
+    - Leppink J
+    - van den Heuvel A
+    institutions:
+    - Maastricht University
+    journal: Perspectives on medical education
+    year: 2015
+    version: 2015-artigo-en
+    source_type: revisao
+    source: https://europepmc.org/article/PMC/PMC4456454
+    download_url: https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4456454/fullTextXML
+    doi: 10.1007/s40037-015-0192-x
+    pmcid: PMC4456454
+    license: CC-BY
+    license_evidence:
+      description: Registro do Europe PMC (API REST, resultType=core) informa a licença 'cc by' para PMC4456454.
+    original_path: corpus/estudos/originais/leppink_cognitive_load_theory_2015.xml
+    markdown_path: corpus/estudos/markdown/leppink-cognitive-load-theory-2015.md
+    report_path: corpus/estudos/relatorios/leppink-cognitive-load-theory-2015.json
+    sha256: 7f71b3b025e768c0dcd86099b2d1daf36b144efed9707b1f1601631ceb2244ff
+    retrieved_on: '2026-12-11'
+    acquisition_status: original_obtido
+    acquisition_note: 'Coletado por corpus/scripts/coletar_fonte.py (coletar) de https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4456454/fullTextXML; domínio permitido: www.ebi.ac.uk — Europe PMC (API REST). Motivo: Substitui educapes-metodos-tecnicas-estudo (HTTP 200 0 bytes); cobre carga cognitiva e organização de sessões de estudo (issue #244).'
+    acquisition_log: corpus/estudos/relatorios/coletas/leppink-cognitive-load-theory-2015.json
+    approval_status: aprovado
+    intended_use_license_review: compativel_cc_by
+  - id: wiechmann-note-taking-comprehension-2022
+    area: estudos
+    kind: jats
+    title: 'No difference in factual or conceptual recall comprehension for tablet, laptop, and handwritten note-taking by medical students in the United States: a survey-based observational study'
+    authors:
+    - Wiechmann W
+    - Edwards R
+    - Low C
+    - Wray A
+    - Boysen-Osborn M
+    - Toohey S
+    institutions:
+    - University of California, Irvine
+    journal: Journal of educational evaluation for health professions
+    year: 2022
+    version: 2022-artigo-en
+    source_type: estudo
+    source: https://europepmc.org/article/PMC/PMC9247713
+    download_url: https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9247713/fullTextXML
+    doi: 10.3352/jeehp.2022.19.8
+    pmcid: PMC9247713
+    license: CC-BY
+    license_evidence:
+      description: Registro do Europe PMC (API REST, resultType=core) informa a licença 'cc by' para PMC9247713.
+    original_path: corpus/estudos/originais/wiechmann_note_taking_comprehension_2022.xml
+    markdown_path: corpus/estudos/markdown/wiechmann-note-taking-comprehension-2022.md
+    report_path: corpus/estudos/relatorios/wiechmann-note-taking-comprehension-2022.json
+    sha256: d1391399de0c572e52313800f2d4d6cb32d010f1d305bb65c18e13a0dace5ab5
+    retrieved_on: '2026-12-11'
+    acquisition_status: original_obtido
+    acquisition_note: 'Coletado por corpus/scripts/coletar_fonte.py (coletar) de https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9247713/fullTextXML; domínio permitido: www.ebi.ac.uk — Europe PMC (API REST). Motivo: Substitui educapes-oficina-estudando-textos-academicos (HTTP 200 0 bytes); cobre tomada de notas e compreensão conceitual em universitários (issue #244).'
+    acquisition_log: corpus/estudos/relatorios/coletas/wiechmann-note-taking-comprehension-2022.json
+    approval_status: aprovado
+    intended_use_license_review: compativel_cc_by
+  - id: xie-short-video-academic-procrastination-2023
+    area: estudos
+    kind: jats
+    title: 'The effect of short-form video addiction on undergraduates'' academic procrastination: a moderated mediation model'
+    authors:
+    - Xie J
+    - Xu X
+    - Zhang Y
+    - Tan Y
+    - Wu D
+    - Shi M
+    - Huang H
+    institutions:
+    - Frontiers in Psychology
+    journal: Frontiers in psychology
+    year: 2023
+    version: 2023-artigo-en
+    source_type: estudo
+    source: https://europepmc.org/article/PMC/PMC10756502
+    download_url: https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10756502/fullTextXML
+    doi: 10.3389/fpsyg.2023.1298361
+    pmcid: PMC10756502
+    license: CC-BY
+    license_evidence:
+      description: Registro do Europe PMC (API REST, resultType=core) informa a licença 'cc by' para PMC10756502.
+    original_path: corpus/estudos/originais/xie_short_video_academic_procrastination_2023.xml
+    markdown_path: corpus/estudos/markdown/xie-short-video-academic-procrastination-2023.md
+    report_path: corpus/estudos/relatorios/xie-short-video-academic-procrastination-2023.json
+    sha256: 58ca03dea26e41b812cb1823a709d557e4a0a35294d75680b6162110f83f362e
+    retrieved_on: '2026-12-11'
+    acquisition_status: original_obtido
+    acquisition_note: 'Coletado por corpus/scripts/coletar_fonte.py (coletar) de https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10756502/fullTextXML; domínio permitido: www.ebi.ac.uk — Europe PMC (API REST). Motivo: Substitui lima-silva-procrastinacao-ansiedade-2021 (PePSIC HTTP 403); cobre procrastinação acadêmica e distrações digitais em universitários (issue #244).'
+    acquisition_log: corpus/estudos/relatorios/coletas/xie-short-video-academic-procrastination-2023.json
+    approval_status: aprovado
+    intended_use_license_review: compativel_cc_by
 
 # intended_use_license_review (decisão de 06/11/2026, ver corpus/README.md, seção "Decisão sobre licenças e uso das fontes"):
 #   compativel_cc_by: licença CC BY, que permite o uso com atribuição.
