@@ -278,3 +278,8 @@ guia-tecnicas-gestao-tempo-estudos:
   drop_paragraphs:
     - '^Como citar:'
     - '^Psicologia: Ciência e Profissão'
+rapaport-como-estudar-guia-breve-pt:
+  skip_pages: [1]
+  drop_paragraphs:
+    - '^(-\s*)?6\.\s+Bauerlein'
+    - '^(-\s*)?Zacks, Jeffrey M\.'

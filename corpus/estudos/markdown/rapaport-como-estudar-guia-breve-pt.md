@@ -24,6 +24,8 @@ Marcadores usam a posição física no PDF, começando em 1; a numeração impre
 
 > **Nota de conversão — página 1:** OCR automático: conferir integralmente; pode haver fotografia ou página sem texto.
 
+> **Nota de conversão — página 1:** Conferida contra o PDF original (11/12/2026): capa/folha de rosto ("Como estudar: Um guia breve", William J. Rapaport, tradução Daniel Ribeiro Rodrigues); conteúdo íntegro.
+
 > **Nota de conversão — página 1:** Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa.
 
 Como estudar: Um guia breve
@@ -43,6 +45,8 @@ Daniel Ribeiro Rodrigues
 [Conferir no original](../originais/rapaport-como-estudar-guia-breve-pt.pdf#page=2)
 
 > **Nota de conversão — página 2:** OCR automático: conferir integralmente; pode haver fotografia ou página sem texto.
+
+> **Nota de conversão — página 2:** Conferida contra o PDF original (11/12/2026): página em branco separadora de capítulo (0 caracteres nativos, 0 imagens).
 
 <!-- Página sem texto extraível; consultar PDF original. -->
 
@@ -449,6 +453,8 @@ Willingham, Daniel T. (2010), “Have Technology and Multitasking Rewired How St
 
 > **Nota de conversão — página 16:** OCR automático: conferir integralmente; pode haver fotografia ou página sem texto.
 
+> **Nota de conversão — página 16:** Conferida contra o PDF original (11/12/2026): página em branco separadora de capítulo (0 caracteres nativos, 0 imagens).
+
 <!-- Página sem texto extraível; consultar PDF original. -->
 
 ---
@@ -458,6 +464,8 @@ Willingham, Daniel T. (2010), “Have Technology and Multitasking Rewired How St
 ## Página PDF 17
 
 [Conferir no original](../originais/rapaport-como-estudar-guia-breve-pt.pdf#page=17)
+
+> **Nota de conversão — página 17:** Conferida contra o PDF original (11/12/2026): texto nativo sem imagens; aviso de cobertura lexical decorre de ligaduras/diacríticos combinantes LaTeX (ex.: Qando, n˜ao).
 
 > **Nota de conversão — página 17:** Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa.
 
@@ -674,6 +682,8 @@ Idealmente, vocˆe deve ler um texto pelo menos duas vezes. Leia-o (talvez rapid
 
 > **Nota de conversão — página 22:** OCR automático: conferir integralmente; pode haver fotografia ou página sem texto.
 
+> **Nota de conversão — página 22:** Conferida contra o PDF original (11/12/2026): página em branco separadora de capítulo (0 caracteres nativos, 0 imagens).
+
 <!-- Página sem texto extraível; consultar PDF original. -->
 
 ---
@@ -703,6 +713,8 @@ E n˜ao escreva somente _as respostas_ . Escreva a pergunta _e_ a soluc¸˜ao co
 [Conferir no original](../originais/rapaport-como-estudar-guia-breve-pt.pdf#page=24)
 
 > **Nota de conversão — página 24:** OCR automático: conferir integralmente; pode haver fotografia ou página sem texto.
+
+> **Nota de conversão — página 24:** Conferida contra o PDF original (11/12/2026): página em branco separadora de capítulo (0 caracteres nativos, 0 imagens).
 
 <!-- Página sem texto extraível; consultar PDF original. -->
 
@@ -751,6 +763,8 @@ Se vocˆe tem alguns dias livres, ent˜ao algumas provas, ent˜ao mais alguns di
 ## Página PDF 26
 
 [Conferir no original](../originais/rapaport-como-estudar-guia-breve-pt.pdf#page=26)
+
+> **Nota de conversão — página 26:** Conferida contra o PDF original (11/12/2026): tabela/texto nativo sem imagens; aviso de cobertura lexical decorre de marcações ordinais LaTeX (1ª, 2ª, 3ª).
 
 > **Nota de conversão — página 26:** Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa.
 
@@ -868,6 +882,8 @@ E, quando todas as suas provas acabarem, fique atento :-)
 [Conferir no original](../originais/rapaport-como-estudar-guia-breve-pt.pdf#page=30)
 
 > **Nota de conversão — página 30:** OCR automático: conferir integralmente; pode haver fotografia ou página sem texto.
+
+> **Nota de conversão — página 30:** Conferida contra o PDF original (11/12/2026): página em branco separadora de capítulo (0 caracteres nativos, 0 imagens).
 
 <!-- Página sem texto extraível; consultar PDF original. -->
 
@@ -989,6 +1005,8 @@ Resumo:
 
 > **Nota de conversão — página 34:** OCR automático: conferir integralmente; pode haver fotografia ou página sem texto.
 
+> **Nota de conversão — página 34:** Conferida contra o PDF original (11/12/2026): página em branco separadora de capítulo (0 caracteres nativos, 0 imagens).
+
 <!-- Página sem texto extraível; consultar PDF original. -->
 
 ---
@@ -1086,6 +1104,8 @@ Sim, aqui est˜ao alguns que pareceram bons para mim, muitos deles tˆem outros 
 [Conferir no original](../originais/rapaport-como-estudar-guia-breve-pt.pdf#page=38)
 
 > **Nota de conversão — página 38:** OCR automático: conferir integralmente; pode haver fotografia ou página sem texto.
+
+> **Nota de conversão — página 38:** Conferida contra o PDF original (11/12/2026): página em branco separadora de capítulo (0 caracteres nativos, 0 imagens).
 
 <!-- Página sem texto extraível; consultar PDF original. -->
 

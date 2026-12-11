@@ -4,14 +4,14 @@
   "pdf_pages": 39,
   "conversion_status": "concluida_com_ressalvas",
   "script_sha256": "24bf426a3bd7927fc21ad34252418d0d1b024ec5bc46da082ab4a3960caca55c",
-  "config_sha256": null,
+  "config_sha256": "93f73f4d8d35d22a9ddcbafb5b68ba379faeadddac9c459d754405d9a1135833",
   "versions": {
     "PyMuPDF": "2.1",
     "pymupdf4llm": "2.1",
     "PyYAML": "6.0.3",
     "Pillow": "13.0.0",
     "onnxruntime": "1.31.1",
-    "numpy": "2.4.6"
+    "numpy": "2.5.4"
   },
   "method": "PyMuPDF Layout local; texto nativo, OCR pontual e ajustes explícitos; imagens consultadas no PDF",
   "sparse_threshold_characters": 150,
@@ -34,6 +34,7 @@
       "tables_detected": 0,
       "warnings": [
         "OCR automático: conferir integralmente; pode haver fotografia ou página sem texto.",
+        "Conferida contra o PDF original (11/12/2026): capa/folha de rosto (\"Como estudar: Um guia breve\", William J. Rapaport, tradução Daniel Ribeiro Rodrigues); conteúdo íntegro.",
         "Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa."
       ],
       "adjustments": [],
@@ -57,7 +58,8 @@
       "method": "ocr_full_page",
       "tables_detected": 0,
       "warnings": [
-        "OCR automático: conferir integralmente; pode haver fotografia ou página sem texto."
+        "OCR automático: conferir integralmente; pode haver fotografia ou página sem texto.",
+        "Conferida contra o PDF original (11/12/2026): página em branco separadora de capítulo (0 caracteres nativos, 0 imagens)."
       ],
       "adjustments": [],
       "ocr": [
@@ -240,7 +242,8 @@
       "method": "ocr_full_page",
       "tables_detected": 0,
       "warnings": [
-        "OCR automático: conferir integralmente; pode haver fotografia ou página sem texto."
+        "OCR automático: conferir integralmente; pode haver fotografia ou página sem texto.",
+        "Conferida contra o PDF original (11/12/2026): página em branco separadora de capítulo (0 caracteres nativos, 0 imagens)."
       ],
       "adjustments": [],
       "ocr": [
@@ -260,6 +263,7 @@
       "method": "native",
       "tables_detected": 0,
       "warnings": [
+        "Conferida contra o PDF original (11/12/2026): texto nativo sem imagens; aviso de cobertura lexical decorre de ligaduras/diacríticos combinantes LaTeX (ex.: Qando, n˜ao).",
         "Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa."
       ],
       "adjustments": [],
@@ -357,7 +361,8 @@
       "method": "ocr_full_page",
       "tables_detected": 0,
       "warnings": [
-        "OCR automático: conferir integralmente; pode haver fotografia ou página sem texto."
+        "OCR automático: conferir integralmente; pode haver fotografia ou página sem texto.",
+        "Conferida contra o PDF original (11/12/2026): página em branco separadora de capítulo (0 caracteres nativos, 0 imagens)."
       ],
       "adjustments": [],
       "ocr": [
@@ -389,7 +394,8 @@
       "method": "ocr_full_page",
       "tables_detected": 0,
       "warnings": [
-        "OCR automático: conferir integralmente; pode haver fotografia ou página sem texto."
+        "OCR automático: conferir integralmente; pode haver fotografia ou página sem texto.",
+        "Conferida contra o PDF original (11/12/2026): página em branco separadora de capítulo (0 caracteres nativos, 0 imagens)."
       ],
       "adjustments": [],
       "ocr": [
@@ -421,6 +427,7 @@
       "method": "native",
       "tables_detected": 1,
       "warnings": [
+        "Conferida contra o PDF original (11/12/2026): tabela/texto nativo sem imagens; aviso de cobertura lexical decorre de marcações ordinais LaTeX (1ª, 2ª, 3ª).",
         "Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa."
       ],
       "adjustments": [],
@@ -483,7 +490,8 @@
       "method": "ocr_full_page",
       "tables_detected": 0,
       "warnings": [
-        "OCR automático: conferir integralmente; pode haver fotografia ou página sem texto."
+        "OCR automático: conferir integralmente; pode haver fotografia ou página sem texto.",
+        "Conferida contra o PDF original (11/12/2026): página em branco separadora de capítulo (0 caracteres nativos, 0 imagens)."
       ],
       "adjustments": [],
       "ocr": [
@@ -544,7 +552,8 @@
       "method": "ocr_full_page",
       "tables_detected": 0,
       "warnings": [
-        "OCR automático: conferir integralmente; pode haver fotografia ou página sem texto."
+        "OCR automático: conferir integralmente; pode haver fotografia ou página sem texto.",
+        "Conferida contra o PDF original (11/12/2026): página em branco separadora de capítulo (0 caracteres nativos, 0 imagens)."
       ],
       "adjustments": [],
       "ocr": [
@@ -600,7 +609,8 @@
       "method": "ocr_full_page",
       "tables_detected": 0,
       "warnings": [
-        "OCR automático: conferir integralmente; pode haver fotografia ou página sem texto."
+        "OCR automático: conferir integralmente; pode haver fotografia ou página sem texto.",
+        "Conferida contra o PDF original (11/12/2026): página em branco separadora de capítulo (0 caracteres nativos, 0 imagens)."
       ],
       "adjustments": [],
       "ocr": [
@@ -627,7 +637,7 @@
       "markdown_characters": 2305
     }
   ],
-  "markdown_sha256": "9a81bedb265cde2ea99c8608b9c7a5d027551378f066a7a6bdc8f58ba4f9a16e",
+  "markdown_sha256": "f749ae3b1deb0ee38731416bb90f788af61593e7aef30b7409b3a6df224dc496",
   "summary": {
     "pages_converted": 39,
     "sparse_pages": [
