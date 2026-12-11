@@ -38,6 +38,7 @@ from src.orquestrador.fatos import fato_seguro
 from src.orquestrador.resumo_semanal import PedidoResumoSemanal, RespostaResumoSemanal, gerar_resumo_semanal
 from src.multimodal.imagem import (MAX_BYTES_IMAGEM, MAX_FOTOS, ImagemInvalida, ler_rotulo, perguntar_fotos,
                                    resumir_fotos)
+from src.multimodal import audio as _audio
 from src.multimodal.pdf import MAX_BYTES, PDFInvalido, perguntar_pdf, resumir_pdf
 
 app = FastAPI(
@@ -574,6 +575,65 @@ async def plano_alimentar(texto: Optional[str] = Form(None), arquivo: Optional[U
         return JSONResponse(status_code=503, content={
             "detail": str(erro), "codigo": "ia_local_indisponivel", "externo_disponivel": False,
             "deepseek_disponivel": erro.externo_disponivel})
+
+
+_transcritor_de_audio: Optional[_audio.Transcritor] = None
+
+
+def get_transcritor_de_audio():
+    """O transcritor local, criado na primeira chamada; os testes trocam por um falso."""
+    global _transcritor_de_audio
+    if _transcritor_de_audio is None:
+        _transcritor_de_audio = _audio.transcritor_whisper()
+    return _transcritor_de_audio
+
+
+def _risco_llm():
+    return get_consultant().risco_llm
+
+
+async def _ler_audio(arquivo: UploadFile) -> bytes:
+    """Lê o áudio só em memória (RNF26)."""
+    tipo = (arquivo.content_type or "").split(";")[0].strip().lower()
+    extensao = (arquivo.filename or "").rsplit(".", 1)[-1].lower() if "." in (arquivo.filename or "") else ""
+    if tipo not in ("",) + _audio.TIPOS_ACEITOS and extensao not in _audio.FORMATOS:
+        raise HTTPException(status_code=415, detail="Envie o áudio em webm, ogg, m4a, mp3 ou wav.")
+    dados = await arquivo.read(_audio.MAX_BYTES + 1)
+    if len(dados) > _audio.MAX_BYTES:
+        raise HTTPException(status_code=413, detail="Áudio grande demais.")
+    return dados
+
+
+@app.post("/multimodal/audio/transcricao", dependencies=[Depends(limite_por_usuario)])
+async def transcricao_de_audio(arquivo: UploadFile = File(...)) -> dict:
+    """Transcrição local do áudio (até 2 minutos), com os portões dos chats (issue #155, RF-IA13, RF-IA04).
+    Com risco, alerta ou injeção, volta só a mensagem fixa. Sem portão, a Transcrição vai para a pessoa
+    corrigir e confirmar (RF-A10). O áudio não é gravado (RNF26) nem sai do servidor (ADR 0003)."""
+    dados = await _ler_audio(arquivo)
+    try:
+        # Decodificação e transcrição são bloqueantes: no threadpool, para não parar a API.
+        resultado = await run_in_threadpool(_audio.transcrever_audio, dados, get_transcritor_de_audio(), _risco_llm())
+    except _audio.AudioInvalido as erro:
+        raise HTTPException(status_code=422, detail=str(erro)) from erro
+    except _audio.TranscricaoIndisponivel as erro:
+        return JSONResponse(status_code=503, content={"detail": str(erro), "codigo": "transcricao_indisponivel"})
+    finally:
+        del dados
+    return resultado.como_dict()
+
+
+class ConfirmacaoDeAudio(BaseModel):
+    texto: str = Field(..., max_length=_audio.MAX_CARACTERES)
+
+
+@app.post("/multimodal/audio/confirmacao", dependencies=[Depends(limite_por_usuario)])
+async def confirmacao_de_audio(pedido: ConfirmacaoDeAudio) -> dict:
+    """Portões de novo sobre o texto que a pessoa editou: a edição pode trazer o que o áudio não tinha.
+    Nada é salvo aqui; com `confirmado`, o App grava o registro."""
+    try:
+        return await run_in_threadpool(_audio.confirmar_texto, pedido.texto, _risco_llm())
+    except _audio.AudioInvalido as erro:
+        raise HTTPException(status_code=422, detail=str(erro)) from erro
 
 
 def cli_main() -> None:

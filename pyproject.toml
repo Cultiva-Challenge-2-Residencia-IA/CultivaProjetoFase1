@@ -53,6 +53,10 @@ guardrails-frameworks = [
     "guardrails-ai-provenance-llm>=0.0.2",
     "torch>=2.4",
 ]
+# Áudio transcrito localmente (issue #155, faster-whisper na CPU). Fora do CI: uv sync --group audio
+audio = [
+    "faster-whisper>=1.1",
+]
 
 [tool.pytest.ini_options]
 pythonpath = ["."]

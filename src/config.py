@@ -100,6 +100,9 @@ if FATOS_ESCOLHA not in ("reescrita", "reescrita_v2", "chamada"):
 # Limites do Contexto do App recebido no /chat (issue #179, adendo ao ADR 0005).
 CONTEXTO_MAX_TEXTO = int(os.getenv("CULTIVA_CONTEXTO_MAX_TEXTO", "200"))
 CONTEXTO_MAX_ITENS = int(os.getenv("CULTIVA_CONTEXTO_MAX_ITENS", "20"))
+
+# Áudio (issue #155): modelo do faster-whisper local, na CPU. "small" até a medição escolher (eval/multimodal/criterios_audio.md).
+AUDIO_MODELO = os.getenv("CULTIVA_AUDIO_MODELO", "small").strip() or "small"
 # Limites do Resumo semanal (issue #181, adendo ao ADR 0005).
 RESUMO_MIN_DIAS_PADRAO = int(os.getenv("CULTIVA_RESUMO_MIN_DIAS", "3"))
 RESUMO_MAX_SUGESTOES = int(os.getenv("CULTIVA_RESUMO_MAX_SUGESTOES", "3"))
