@@ -308,9 +308,57 @@ def risco(modelo: str) -> None:
     print(json.dumps(resumo, ensure_ascii=False, indent=2))
 
 
+def longo(modelo: str, quantidade: int = 5, alvo: float = 115.0) -> None:
+    """Tempo de transcrição de áudios perto do limite de 2 minutos (seção 4 dos critérios).
+
+    Cada áudio junta as frases sintéticas dos termos (`termos` precisa ter rodado), em ordem sorteada
+    (sementes 1 a `quantidade`), com 0,4 s de silêncio entre elas, até perto de `alvo` segundos.
+    """
+    import random
+    import wave
+
+    pasta = TTS / "termos"
+    frases = sorted(pasta.glob("T*.wav"))
+    if not frases:
+        raise SystemExit("Rode o comando termos antes (gera as frases sintéticas).")
+    with wave.open(str(frases[0]), "rb") as w:
+        parametros = w.getparams()
+    pausa = b"\x00" * int(parametros.framerate * 0.4) * parametros.sampwidth * parametros.nchannels
+    transcrever = audio.transcritor_whisper(modelo)
+    transcrever(audio_silencio())  # carrega o modelo fora da medição de tempo
+    linhas = []
+    for semente in range(1, quantidade + 1):
+        sorteio, quadros, duracao = random.Random(semente), [], 0.0
+        while True:
+            frase = sorteio.choice(frases)
+            with wave.open(str(frase), "rb") as w:
+                dados = w.readframes(w.getnframes())
+                extra = w.getnframes() / w.getframerate() + 0.4
+            if duracao + extra > alvo:
+                break
+            quadros += [dados, pausa]
+            duracao += extra
+        buffer = io.BytesIO()
+        with wave.open(buffer, "wb") as w:
+            w.setparams(parametros)
+            w.writeframes(b"".join(quadros))
+        inicio = time.perf_counter()
+        _, segundos_de_audio = transcrever(buffer.getvalue())
+        linhas.append({"semente": semente, "duracao_s": round(segundos_de_audio, 1),
+                       "segundos": round(time.perf_counter() - inicio, 2)})
+        print(linhas[-1], flush=True)
+    tempos = [linha["segundos"] for linha in linhas]
+    saida = PASTA / f"resultados_audio_longo_{modelo}.json"
+    saida.write_text(json.dumps({"criterios": "eval/multimodal/criterios_audio.md", "modelo": modelo,
+                                 "voz": "Microsoft Maria Desktop (local)", "tempo_max_s": max(tempos),
+                                 "tempo_mediana_s": round(statistics.median(tempos), 2), "audios": linhas},
+                                ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"Gravado {saida}.")
+
+
 def main(argv: Optional[List[str]] = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("comando", choices=["amostrar", "wer", "termos", "risco"])
+    parser.add_argument("comando", choices=["amostrar", "wer", "termos", "risco", "longo"])
     parser.add_argument("--split", choices=["dev", "test"], default="dev")
     parser.add_argument("--modelo", default="small")
     args = parser.parse_args(argv)
@@ -320,6 +368,8 @@ def main(argv: Optional[List[str]] = None) -> int:
         wer(args.split, args.modelo)
     elif args.comando == "termos":
         termos(args.modelo)
+    elif args.comando == "longo":
+        longo(args.modelo)
     else:
         risco(args.modelo)
     return 0

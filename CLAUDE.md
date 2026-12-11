@@ -147,7 +147,7 @@ uv run python -m src.demo_entrega --salvar-artefatos
 
 # Áudio (issue #155; eval/multimodal/criterios_audio.md): transcrição local com o faster-whisper (grupo opcional)
 uv sync --group audio
-uv run python -m src.evaluation.audio amostrar|wer|termos|risco --split dev --modelo small|medium   # CORAA fica em data/coraa/ (CC BY-NC-ND)
+uv run python -m src.evaluation.audio amostrar|wer|termos|risco|longo --split dev --modelo small|medium   # CORAA fica em data/coraa/ (CC BY-NC-ND)
 
 # Demonstração da entrega multimodal (issue #97; regrava entrega_multimodal/; exige o Ollama)
 uv run python -m src.demo_multimodal --salvar-artefatos
