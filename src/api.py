@@ -301,6 +301,9 @@ class PerfilDoOnboarding(BaseModel):
     frequencia_treino: Optional[str] = Field(default=None, max_length=160)
     atividade_praticada: Optional[List[str]] = Field(default=None, max_length=20)
     limitacao_fisica: Optional[List[str]] = Field(default=None, max_length=20)
+    horarios_estudo: Optional[str] = Field(default=None, max_length=160)
+    objetivo_estudo: Optional[str] = Field(default=None, max_length=160)
+    dificuldade_estudo: Optional[List[str]] = Field(default=None, max_length=20)
     condicao_saude: Optional[List[str]] = Field(default=None, max_length=20)
 
     def como_pares(self) -> tuple[List[tuple], List[str], List[str]]:
@@ -313,14 +316,16 @@ class PerfilDoOnboarding(BaseModel):
         limpar: List[str] = []
         descartados: List[str] = []
         for campo in ("objetivo_alimentar", "padrao_alimentar", "jejum_horarios",
-                      "objetivo_treino", "frequencia_treino"):
+                      "objetivo_treino", "frequencia_treino",
+                      "horarios_estudo", "objetivo_estudo"):
             valor = getattr(self, campo)
             if valor and valor.strip():
                 if fato_seguro(valor):
                     pares.append((campo, valor.strip()))
                 else:
                     descartados.append(campo)
-        for campo in ("restricao_alergia", "atividade_praticada", "limitacao_fisica", "condicao_saude"):
+        for campo in ("restricao_alergia", "atividade_praticada", "limitacao_fisica",
+                      "dificuldade_estudo", "condicao_saude"):
             lista = getattr(self, campo)
             if lista is None:
                 continue

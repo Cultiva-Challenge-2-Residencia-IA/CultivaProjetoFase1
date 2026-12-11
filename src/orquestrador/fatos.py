@@ -14,7 +14,7 @@ import json
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 from src.guardrails.injection import has_prompt_injection, instrucao_ao_assistente
-from src.orquestrador.roteamento import AREA_NUTRICAO, AREA_SAUDE_FISICA
+from src.orquestrador.roteamento import AREA_ESTUDOS, AREA_NUTRICAO, AREA_SAUDE_FISICA
 
 AREA_TRANSVERSAL = "transversal"
 CATEGORIA_CONDICAO_SAUDE = "condicao_saude"
@@ -32,6 +32,9 @@ CATEGORIAS: Dict[str, Tuple[str, str]] = {
     "jejum_horarios": (AREA_NUTRICAO, "jejum ou horários das refeições"),
     "restricao_alergia": (AREA_NUTRICAO, "restrição, intolerância ou alergia alimentar declarada"),
     "objetivo_alimentar": (AREA_NUTRICAO, "objetivo declarado com a alimentação"),
+    "horarios_estudo": (AREA_ESTUDOS, "horários ou blocos disponíveis para estudar"),
+    "objetivo_estudo": (AREA_ESTUDOS, "objetivo declarado com os estudos"),
+    "dificuldade_estudo": (AREA_ESTUDOS, "dificuldade ou desafio declarado nos estudos"),
     CATEGORIA_CONDICAO_SAUDE: (AREA_TRANSVERSAL, "condição de saúde que a própria pessoa declarou (ex.: diabetes)"),
 }
 
@@ -49,7 +52,7 @@ def fato_seguro(texto: str) -> bool:
 # Categorias em que a pessoa pode ter vários fatos ao mesmo tempo (duas alergias, dois esportes): um
 # fato novo não encerra os outros, só o igual. Nas demais, o fato novo substitui o anterior.
 CATEGORIAS_COM_VARIOS_VALORES = {"atividade_praticada", "limitacao_fisica", "restricao_alergia",
-                                 CATEGORIA_CONDICAO_SAUDE}
+                                 "dificuldade_estudo", CATEGORIA_CONDICAO_SAUDE}
 
 
 @dataclass(frozen=True)
@@ -72,8 +75,8 @@ class FatoDoUsuario:
 
 
 SISTEMA_EXTRACAO = "\n".join([
-    "Você extrai Fatos do Usuário de uma mensagem que ele escreveu num aplicativo educativo de nutrição e",
-    "atividade física. Um fato é uma afirmação curta sobre a vida da própria pessoa, dita por ela.",
+    "Você extrai Fatos do Usuário de uma mensagem que ele escreveu num aplicativo educativo de nutrição,",
+    "atividade física e estudos. Um fato é uma afirmação curta sobre a vida da própria pessoa, dita por ela.",
     "",
     "Categorias permitidas (use só estas):",
     *[f'- "{nome}": {descricao}' for nome, (_, descricao) in CATEGORIAS.items()],
