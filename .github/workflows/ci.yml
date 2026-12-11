@@ -103,6 +103,7 @@ jobs:
       pull-requests: read
     outputs:
       avaliacao: ${{ github.event_name != 'pull_request' || steps.filtro.outputs.avaliacao == 'true' }}
+      imagem: ${{ github.event_name != 'pull_request' || steps.filtro.outputs.imagem == 'true' }}
     steps:
       - id: filtro
         if: github.event_name == 'pull_request'
@@ -130,6 +131,32 @@ jobs:
               - 'pyproject.toml'
               - 'uv.lock'
               - '.github/workflows/ci.yml'
+            imagem:
+              - 'infra/**'
+              - 'pyproject.toml'
+              - 'uv.lock'
+              - '.dockerignore'
+              - '.github/workflows/ci.yml'
+
+  # Constrói a imagem de produção sem publicar: um Dockerfile ou uma dependência quebrados aparecem no PR, e não
+  # no deploy da main. Só roda quando o PR mexe no que entra na imagem (filtro `imagem` acima); no push da
+  # develop e da main, sempre.
+  imagem:
+    name: Imagem (build)
+    needs: mudancas
+    if: needs.mudancas.outputs.imagem == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v4
+      - uses: docker/build-push-action@v7
+        with:
+          context: .
+          file: infra/Dockerfile
+          push: false
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
 
   avaliacao:
     name: Gates de avaliação
