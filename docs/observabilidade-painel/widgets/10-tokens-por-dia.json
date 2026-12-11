@@ -2,9 +2,13 @@
   "$langfuseWidget": true,
   "version": 1,
   "name": "Tokens do LLM por dia",
-  "description": "Soma dos tokens de entrada e saída de todas as chamadas ao LLM por dia, no período escolhido no topo do painel (padrão: últimos 7 dias).",
+  "description": "Soma dos tokens de entrada e saída das chamadas ao LLM por dia e por modelo, no período escolhido no topo do painel (padrão: últimos 7 dias). Os tokens do DeepSeek são o custo variável do produto.",
   "view": "observations",
-  "dimensions": [],
+  "dimensions": [
+    {
+      "field": "providedModelName"
+    }
+  ],
   "metrics": [
     {
       "measure": "totalTokens",
