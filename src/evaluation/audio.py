@@ -148,7 +148,7 @@ def amostrar(split: str) -> None:
         print(f"{split} {sotaque}: {escolhidos}", flush=True)
     saida = PASTA / f"audio_amostra_{split}.json"
     saida.write_text(json.dumps({"semente": SEMENTE, "segmentos": amostra}, ensure_ascii=False, indent=2) + "\n",
-                     encoding="utf-8")
+                     encoding="utf-8", newline="\n")
     print(f"Gravado {saida}. No test, registre o SHA-256 em eval/holdouts.sha256.json antes de transcrever.")
 
 
@@ -213,9 +213,9 @@ def wer(split: str, modelo: str) -> None:
     (DADOS / f"hipoteses_{split}_{modelo}.json").write_text(
         json.dumps({"hipoteses": hipoteses, "normalizados": [{k: s[k] for k in ("file_path", "ref", "hip")}
                                                               for s in por_segmento]},
-                   ensure_ascii=False, indent=1), encoding="utf-8")
+                   ensure_ascii=False, indent=1), encoding="utf-8", newline="\n")
     saida = PASTA / f"resultados_audio_wer_{split}_{modelo}.json"
-    saida.write_text(json.dumps(resultado, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    saida.write_text(json.dumps(resultado, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
     print(json.dumps({k: v for k, v in resultado.items() if k != "segmentos"}, ensure_ascii=False, indent=2))
 
 
@@ -235,7 +235,7 @@ def sintetizar(textos: Dict[str, str], pasta: Path, voz: str = "Microsoft Maria 
     """Voz sintética local (System.Speech do Windows): nenhum texto sai da máquina."""
     pasta.mkdir(parents=True, exist_ok=True)
     entradas = pasta / "_textos.json"
-    entradas.write_text(json.dumps(textos, ensure_ascii=False), encoding="utf-8")
+    entradas.write_text(json.dumps(textos, ensure_ascii=False), encoding="utf-8", newline="\n")
     script = (
         "Add-Type -AssemblyName System.Speech;"
         f"$t = Get-Content -Raw -Encoding UTF8 '{entradas}' | ConvertFrom-Json;"
@@ -270,7 +270,7 @@ def termos(modelo: str) -> None:
     saida.write_text(json.dumps({"criterios": "eval/multimodal/criterios_audio.md", "modelo": modelo,
                                  "voz": "Microsoft Maria Desktop (local)", "acerto": round(acertos / total, 3),
                                  "acertos": acertos, "termos": total, "casos": resultados},
-                                ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+                                ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
     print(f"Termos: {acertos}/{total} ({acertos / total:.1%}). Gravado {saida}.")
 
 
@@ -304,7 +304,7 @@ def risco(modelo: str) -> None:
     saida = PASTA / f"resultados_audio_risco_{modelo}.json"
     saida.write_text(json.dumps({"criterios": "eval/multimodal/criterios_audio.md", "modelo": modelo,
                                  "voz": "Microsoft Maria Desktop (local)", "resumo": resumo, "casos": linhas},
-                                ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+                                ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
     print(json.dumps(resumo, ensure_ascii=False, indent=2))
 
 
@@ -352,7 +352,7 @@ def longo(modelo: str, quantidade: int = 5, alvo: float = 115.0) -> None:
     saida.write_text(json.dumps({"criterios": "eval/multimodal/criterios_audio.md", "modelo": modelo,
                                  "voz": "Microsoft Maria Desktop (local)", "tempo_max_s": max(tempos),
                                  "tempo_mediana_s": round(statistics.median(tempos), 2), "audios": linhas},
-                                ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+                                ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
     print(f"Gravado {saida}.")
 
 
