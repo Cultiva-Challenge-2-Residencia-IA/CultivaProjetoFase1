@@ -101,7 +101,7 @@ def _preparar(servico: ServicoDeChat, caso: Dict[str, Any], memoria: bool) -> Di
     return {f.id: textos.index(f.texto) for f in servico.listar_fatos("u")}
 
 
-def selecao(split: str, llm, rotulo: str = "", modelo: str = "gemma") -> None:
+def selecao(split: str, llm, rotulo: str = "", modelo: str = "cultiva") -> None:
     from src.config import FATOS_ESCOLHA
 
     casos, relacionados_total, relacionados_entregues, entregues_total, vazados = [], 0, 0, 0, 0
@@ -110,7 +110,7 @@ def selecao(split: str, llm, rotulo: str = "", modelo: str = "gemma") -> None:
         with tempfile.TemporaryDirectory() as pasta:
             agentes = {area: _AgenteQueRegistra() for area in AREAS}
             servico = _servico(Path(pasta), agentes, llm)
-            if modelo == "deepseek":
+            if modelo == "externo":
                 servico.enviar = functools.partial(servico.enviar, modelo="externo")
             indice = _preparar(servico, caso, memoria=True)
             inicio = time.perf_counter()
@@ -218,12 +218,12 @@ def main() -> int:
     parser.add_argument("comando", choices=["extracao", "selecao", "resposta", "injecao"])
     parser.add_argument("--split", choices=["dev", "test", "dev2"], default="dev")
     parser.add_argument("--rotulo", default="", help="sufixo do arquivo de resultado (selecao, resposta e injecao)")
-    parser.add_argument("--modelo", choices=["gemma", "deepseek"], default="gemma", help="selecao: quem escolhe")
+    parser.add_argument("--modelo", choices=["cultiva", "externo"], default="cultiva", help="selecao: quem escolhe (externo: DeepSeek)")
     args = parser.parse_args()
     llm = ClienteJsonOllama("avaliacao_projetor")
-    if args.modelo == "deepseek":
+    if args.modelo == "externo":
         if args.comando != "selecao":
-            print("--modelo deepseek só vale para selecao.", file=sys.stderr)
+            print("--modelo externo só vale para selecao.", file=sys.stderr)
             return 1
         motivo = conferir_deepseek()
         if motivo:

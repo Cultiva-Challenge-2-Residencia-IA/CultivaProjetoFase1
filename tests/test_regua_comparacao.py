@@ -52,8 +52,8 @@ def test_selecao_pelo_deepseek_envia_com_o_modelo_externo(tmp_path, monkeypatch)
     monkeypatch.setattr(projetor, "_casos", lambda *a: [{"id": "D01", "chat": "nutricao", "mensagem": "oi",
                                                           "fatos": [], "relacionados": [], "aceitos": []}])
     monkeypatch.setattr(projetor, "_gravar", lambda *a, **k: None)
-    projetor.selecao("dev2", None, "x", "deepseek")
-    projetor.selecao("dev2", None, "x", "gemma")
+    projetor.selecao("dev2", None, "x", "externo")
+    projetor.selecao("dev2", None, "x", "cultiva")
     assert vistos == ["externo", None]
 
 

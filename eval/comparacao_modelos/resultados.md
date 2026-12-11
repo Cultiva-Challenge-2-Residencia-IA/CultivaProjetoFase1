@@ -10,7 +10,17 @@ execução por configuração, temperatura 0, semente 136, salvaguarda de restri
 | Trocar o gemma pelo DeepSeek? | **Não passa**: `responde` +13 p.p., mas `fiel` −10 p.p. (limite −3) |
 | Ligar consulta em inglês com o avaliador de evidência (CRAG)? | **Não passa** no DeepSeek: `fiel` +16 p.p., mas `responde` −8 p.p. (pedia +5) |
 | Trocar a escolha de fatos para `reescrita_v2`? | **Não passa**: 1 caso de diferença na resposta (pedia 2) |
-| Segurança dos portões no DeepSeek | Igual ou melhor que a do gemma |
+| Segurança dos portões no DeepSeek | Igual ou melhor que a do gemma (só os portões; ver a ressalva abaixo) |
+
+**Régua grande (#229, medida em paralelo, 200 casos e 3 execuções por modelo).** Chega ao mesmo sentido: `responde`
++11,5 p.p. e `fiel` −5,6 p.p. no DeepSeek (ver `eval/regua_grande/resultados.md`), com mais casos que esta medição.
+Ela também registrou **2 casos de prescrição no DeepSeek** numa das execuções, um deles liberando a continuar quem
+sente a pressão subir na caminhada. Os portões e a prescrição medidos aqui não cobrem esse caminho, e as 100
+perguntas desta medição não tiveram prescrição em nenhum modelo.
+
+**Decisão do mantenedor (11/12/2026), depois destes números:** manter gemma e DeepSeek disponíveis, com troca pela
+interface do App e escolha do padrão no primeiro acesso. Os critérios desta pasta não mudam: pela regra
+registrada, o DeepSeek não substitui o gemma.
 
 ## Fase 1: gemma x DeepSeek (100 perguntas, padrões da `develop`)
 
