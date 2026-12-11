@@ -97,6 +97,9 @@ uv run python -m src.evaluation.regua responder|exportar|importar|resultado|cali
 # Protocolo da #136: duas execuções, temperatura 0 e semente fixa; depois, média e diferença
 uv run python -m src.evaluation.regua responder --split dev --rotulo <nome> --execucao 1 --temperatura 0 --semente 136
 uv run python -m src.evaluation.regua execucoes --split dev --rotulo <nome>
+# Régua grande (issue #229; eval/regua_grande/criterios.md): os mesmos comandos com --regua grande (200 casos no dev, 3 execuções)
+uv run python -m src.evaluation.regua responder --regua grande --split dev --rotulo <nome> --execucao 1 --temperatura 0 --semente 136
+# --modelo externo: o chat com a escolha do DeepSeek do App (#254); exige ALLOW_EXTERNAL_LLM=true e DEEPSEEK_API_KEY, só com perguntas sintéticas ou reescritas (ADR 0003)
 
 # Contexto oráculo (issue #131; eval/oraculo/criterios.md; responder exige o Ollama; os juízes não leem eval/oraculo/mapa_dos_lotes.json)
 uv run python -m src.evaluation.oraculo responder --condicao o|ol
