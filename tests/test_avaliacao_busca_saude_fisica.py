@@ -1,6 +1,9 @@
 """Avaliação das combinações da busca de Saúde Física (issue #228): limiar aplicado depois e calibração."""
 
-from src.evaluation.busca_saude_fisica import CONDICOES, CUSTO, calibrar, resultado_com_limiar
+import pytest
+
+from src.evaluation.busca_saude_fisica import CONDICOES, CUSTO, calibrar, entradas_da_busca, resultado_com_limiar
+from src.retrieval.busca_saude_fisica import BuscaSaudeFisica, pergunta_da_busca
 
 COBERTURA = {"A": {"cobertura": "coberto"}, "B": {"cobertura": "nao_coberto"}}
 REGISTROS = [
@@ -33,3 +36,26 @@ def test_calibracao_respeita_o_piso_do_nao_sei_e_prefere_o_limiar_mais_alto():
 def test_condicoes_e_custo_cobrem_as_mesmas_seis():
     assert sorted(CONDICOES) == sorted(CUSTO) and len(CONDICOES) == 6
     assert not any(vars(CONDICOES["base"]).values())
+
+
+CONSULTA = {"subpergunta": "Como ganhar massa sem treinar?", "pergunta_completa": "proteína sem treinar dá músculo?",
+            "trecho_hipotetico": None, "ingles": ["muscle gain diet only"]}
+
+
+def test_avaliacao_usa_a_subpergunta_quando_a_pergunta_e_de_mais_de_uma_area():
+    busca = BuscaSaudeFisica(ingles=True, glossario=False)
+    principal, extras, filtro = entradas_da_busca("proteína sem treinar dá músculo?",
+                                                  {**CONSULTA, "varias_areas": True}, busca)
+    assert principal == filtro == "Como ganhar massa sem treinar?"
+    assert extras == ["muscle gain diet only"]
+
+
+def test_consulta_gravada_sem_varias_areas_continua_com_a_frase_da_pessoa():
+    principal, _, filtro = entradas_da_busca("dói o joelho", CONSULTA, BuscaSaudeFisica(glossario=False))
+    assert principal == filtro == "dói o joelho"
+
+
+@pytest.mark.parametrize("varias_areas,tem_historico,esperada", [
+    (False, False, "frase"), (True, False, "sub"), (False, True, "sub")])
+def test_consulta_principal_do_chat_e_da_avaliacao(varias_areas, tem_historico, esperada):
+    assert pergunta_da_busca("frase", "sub", varias_areas, tem_historico) == esperada

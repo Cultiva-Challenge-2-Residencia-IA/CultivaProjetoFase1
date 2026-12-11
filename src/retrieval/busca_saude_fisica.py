@@ -82,6 +82,12 @@ def consulta_em_ingles(pergunta: str, llm: Optional[LLMJson]) -> List[str]:
     return reformular(mascarar_dados_pessoais(pergunta), AREA, llm, maximo=1)
 
 
+def pergunta_da_busca(mensagem: str, subpergunta: str, varias_areas: bool, tem_historico: bool) -> str:
+    """A consulta principal, a que o filtro julga e da qual sai a consulta em inglês. De uma área só e sem
+    Histórico, é a frase da pessoa; com continuação ou mais de uma área, a Subpergunta da área."""
+    return subpergunta if varias_areas or tem_historico else mensagem
+
+
 @dataclass(frozen=True)
 class BuscaSaudeFisica:
     """Quais peças mexem na busca de Saúde Física; o padrão vem de `src/config.py`."""
