@@ -49,7 +49,7 @@ jobs:
       tag: ${{ steps.nome.outputs.tag }}
       imagem: ${{ steps.nome.outputs.imagem }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       # O GHCR só aceita nome em minúsculas, e o dono da organização tem maiúsculas.
       - id: nome
         run: |
@@ -120,7 +120,7 @@ jobs:
     # Sem cache de vetores das duas áreas, a primeira execução calcula o corpus inteiro em CPU.
     timeout-minutes: 240
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: astral-sh/setup-uv@v6
         if: ${{ inputs.tag == '' }}
         with:
