@@ -90,6 +90,8 @@ class ContextoDoApp(BaseModel):
     treino: Optional[ContextoTreino] = None
     estudos: Optional[ContextoEstudos] = None
     data_local: Optional[str] = Field(default=None, max_length=CONTEXTO_MAX_TEXTO)
+    # Hora local do aparelho (HH:MM) no momento do pedido; serve para não propor horário que já passou.
+    hora_local: Optional[str] = Field(default=None, max_length=CONTEXTO_MAX_TEXTO)
     tom: Optional[Literal["acolhedor", "direto"]] = None
 
 
@@ -149,6 +151,12 @@ def projetar_para_area(contexto: Optional[ContextoDoApp], area: str) -> Tuple[Di
         if data_limpa is not None:
             projetado["data_local"] = data_limpa
             campos_entregues.append("data_local")
+
+    if contexto.hora_local is not None:
+        hora_limpa = _limpar_valor(contexto.hora_local)
+        if hora_limpa is not None:
+            projetado["hora_local"] = hora_limpa
+            campos_entregues.append("hora_local")
 
     if contexto.checkin is not None:
         checkin_area: Dict[str, Any] = {}

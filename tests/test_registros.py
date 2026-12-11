@@ -39,6 +39,8 @@ CONTEXTO = ContextoDoApp(
     "O que tenho na agenda hoje?",
     "Considerando meu check-in, quando posso encaixar um exercício físico hoje?",
     "Como foi meu humor hoje?",
+    "Bebi água o suficiente hoje?",
+    "Quanto eu bebi hoje?",
 ])
 def test_pergunta_sobre_registros_reconhece_a_pergunta_sobre_o_proprio_registro(mensagem):
     assert pergunta_sobre_registros(mensagem)
@@ -61,14 +63,16 @@ def test_pergunta_sobre_registros_deixa_o_resto_para_os_agentes(mensagem):
     "Quero organizar minha rotina de movimento nesta semana.",  # sugestão de Saúde Física
     "Me ajude a planejar minha semana de estudos.",  # sugestão de Estudos
     "Quero organizar minha rotina de alimentação e atividade física.",
+    "Me ajude a montar uma lista de compras.",  # o assistente conduz, sem sugerir alimento
+    "Pode me ajudar a planejar refeições para a semana?",
+    "Como posso lembrar de registrar minha água ao longo do dia?",
 ])
 def test_pedido_de_organizacao_reconhece_as_sugestoes_de_rotina(mensagem):
     assert pedido_de_organizacao(mensagem)
 
 
 @pytest.mark.parametrize("mensagem", [
-    "Me ajude a montar uma lista de compras.",  # precisa de alimentos: segue para os agentes
-    "Pode me ajudar a planejar refeições para a semana?",  # cardápio (RN01)
+    "Me passe uma receita de bolo.",
     "Quero registrar uma atividade que fiz hoje.",  # ação proposta
     "Como o jejum intermitente afeta o metabolismo?",
 ])
@@ -89,6 +93,10 @@ def test_janelas_livres_calculadas_pelo_codigo():
         "06:00 às 14:00", "15:00 às 18:30", "19:30 às 21:00"]
     assert janelas_livres([]) == ["06:00 às 21:00"]
     assert janelas_livres(["09:00 sem janela depois", "Comprar pão"]) == ["06:00 às 09:00", "10:00 às 21:00"]
+    # Com a hora local, o que já passou sai e o começo vai para o próximo quarto de hora.
+    assert janelas_livres(["16:00 Terminar o relatório"], "17:12") == ["17:15 às 21:00"]
+    assert janelas_livres(["16:00 Terminar o relatório"], "10:05") == ["10:15 às 16:00", "17:00 às 21:00"]
+    assert janelas_livres([], "20:30") == []
 
 
 def _base():
@@ -144,6 +152,19 @@ def test_responder_registros_usa_o_llm_com_contexto_projetado_tom_e_janelas():
     assert entrada["tom"] == "acolhedor"
     assert entrada["janelas_livres"] == ["06:00 às 14:00", "15:00 às 18:30", "19:30 às 21:00"]
     assert entrada["conversa_recente"] == ["oi"]  # a própria mensagem não se repete
+    assert entrada["etapa"] == "primeira" and entrada["agora"] is None
+
+
+def test_responder_registros_usa_a_hora_local_e_so_janelas_que_ainda_nao_passaram():
+    llm = _llm({"resposta": "Ainda dá tempo entre 15:00 e 18:30."})
+    contexto = CONTEXTO.model_copy(update={"hora_local": "15:12"})
+    resposta = responder_registros("quando posso encaixar um exercício hoje?", contexto, (AREA_SAUDE_FISICA,), llm,
+                                   seguimento=True)
+    assert resposta is not None
+    entrada = llm.chamadas[0]
+    assert entrada["agora"] == "15:12" and entrada["etapa"] == "continuacao"
+    assert entrada["janelas_livres"] == ["15:15 às 18:30", "19:30 às 21:00"]
+    assert not any("hora_local" in linha for linha in entrada["registros"])
 
 
 def test_responder_registros_aceita_janela_livre_e_propoe_tarefa_conferida():
@@ -223,13 +244,15 @@ def test_chat_responde_registros_sem_agente_e_sem_gravar_o_valor_no_historico(tm
 
 def test_chat_organizacao_devolve_tarefas_como_acoes_sem_trocar_o_texto(tmp_path):
     llm = _llm({"resposta": "Que tal separar o intervalo das 15:00 às 18:30 para o que é prioridade?",
-                "tarefas": [{"titulo": "Entregar o relatório", "data": "2026-12-11", "hora": "15:00"}]})
+                "tarefas": [{"titulo": "Entregar o relatório", "data": "2026-12-11", "hora": "15:00"},  # já é a prioridade
+                            {"titulo": "Reunião do projeto", "data": "2026-12-11", "hora": "14:00"},  # já na agenda
+                            {"titulo": "Revisar a semana", "data": "2026-12-12", "hora": "10:00"}]})
     _, servico = _servico(tmp_path, llm)
     resposta = servico.enviar("saude_fisica", "u1", "c1", "Me ajude a organizar prioridades para esta semana.",
                               contexto=CONTEXTO)
     assert resposta.tipo == "organizacao"
     assert resposta.texto.startswith("Que tal separar")
-    assert [a.tipo for a in resposta.acoes] == ["tarefa.criar"]
+    assert [a.argumentos["label"] for a in resposta.acoes] == ["Revisar a semana"]
 
 
 def test_chat_continua_o_assunto_depois_da_resposta_de_registros(tmp_path):
