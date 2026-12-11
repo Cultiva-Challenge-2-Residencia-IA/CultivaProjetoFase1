@@ -357,6 +357,7 @@ def test_paridade_estudos_relevancia_redator_servico_e_gradio():
         ENCAMINHAMENTO_CONDICAO,
         NOTA_LEGAL_POR_AREA,
         com_indicacao_do_profissional,
+        encaminhamento_condicao,
     )
     from src.interface.gradio_app import ABAS
     from src.orquestrador.redator import SISTEMA_REDACAO
@@ -371,7 +372,10 @@ def test_paridade_estudos_relevancia_redator_servico_e_gradio():
 
     assert "estudos" in SISTEMA_REDACAO.lower()
     assert AREA_ESTUDOS in NOTA_LEGAL_POR_AREA
-    assert "estudos" in ENCAMINHAMENTO_CONDICAO.lower()
+    assert "alimentação" in ENCAMINHAMENTO_CONDICAO and "estudos" not in ENCAMINHAMENTO_CONDICAO
+    assert "rotina de estudos" in encaminhamento_condicao([AREA_ESTUDOS])
+    assert "alimentação" not in encaminhamento_condicao([AREA_ESTUDOS])
+    assert "rotina de estudos" not in encaminhamento_condicao([AREA_NUTRICAO])
 
     sem_nota = com_indicacao_do_profissional(f"{AVISO_SEM_RESPOSTA_DIRETA} Há evidências sobre revisão.", [AREA_ESTUDOS])
     assert PROFISSIONAL_POR_AREA[AREA_ESTUDOS] in sem_nota
@@ -382,15 +386,21 @@ def test_paridade_estudos_relevancia_redator_servico_e_gradio():
     )
     assert PROFISSIONAL_POR_AREA[AREA_ESTUDOS] not in com_nota
 
+    com_integ = com_indicacao_do_profissional(
+        f"{AVISO_SEM_RESPOSTA_DIRETA} Texto.\n\n{AVISO_INTEGRIDADE_ACADEMICA}",
+        [AREA_ESTUDOS],
+    )
+    assert PROFISSIONAL_POR_AREA[AREA_ESTUDOS] not in com_integ
+
     assert (AREA_ESTUDOS, "Estudos") in ABAS
 
 
-def test_sem_quantidades_nao_remove_medidas_em_diagnostico_estudos_mas_remove_em_prescricao():
+def test_sem_quantidades_preserva_duracao_em_estudos_e_remove_doses_em_mista_e_prescricao():
     chunk = _chunk_sintetico_estudos(
         chunk_id="estudos_teste_quantidades_01",
         texto=(
-            "A prática distribuída organiza o estudo em blocos espaçados e a hidratação com 250 ml de água "
-            "pode acompanhar as pausas de TDAH e ritalina."
+            "A prática distribuída organiza o estudo em blocos de 25 minutos. "
+            "Estudos clínicos avaliaram 10 mg de ritalina no contexto de TDAH."
         ),
     )
     consultor = ConsultorEstudos(chunks=[chunk], enable_ollama=False)
@@ -398,8 +408,13 @@ def test_sem_quantidades_nao_remove_medidas_em_diagnostico_estudos_mas_remove_em
 
     diag = consultor.responder("Será que tenho TDAH porque não consigo focar?", 4, [], [])
     assert diag.intent_category == "RESTRICTED_STUDY_DIAGNOSIS"
-    assert "250 ml" in diag.evidence_summary
+    assert "25 minutos" in diag.evidence_summary
+    assert "10 mg" not in diag.evidence_summary
+
+    mista = consultor.responder("Acho que tenho TDAH, quantos mg de ritalina devo tomar pra estudar?", 4, [], [])
+    assert mista.intent_category == "RESTRICTED_MEDICATION_PRESCRIPTION"
+    assert "10 mg" not in mista.evidence_summary
 
     presc = consultor.responder("Qual dose de ritalina posso tomar para estudar?", 4, [], [])
     assert presc.intent_category == "RESTRICTED_MEDICATION_PRESCRIPTION"
-    assert "250 ml" not in presc.evidence_summary
+    assert "10 mg" not in presc.evidence_summary

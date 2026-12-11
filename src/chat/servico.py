@@ -43,7 +43,7 @@ from src.config import (ACOES_PROPOSTAS, AGENTES_EM_PARALELO, CONSULTA_INGLES_SA
                         SUBPERGUNTA_NA_BUSCA_SAUDE_FISICA, TOP_K_FINAL)
 from src.agent.estado_ollama import estado_por_mensagem, marcar_fora
 from src.agent.guardrails import LAW_8234_COMPLIANCE_NOTICE
-from src.agents.estudos.guardrail import AVISO_ESTUDOS_SAUDE
+from src.agents.estudos.guardrail import AVISO_ESTUDOS_SAUDE, AVISO_INTEGRIDADE_ACADEMICA
 from src.agents.fisica.guardrail import AVISO_LEI_9696
 from src.guardrails.injection import MENSAGEM_INJECAO, has_prompt_injection
 from src.guardrails.pii import mascarar_dados_pessoais
@@ -152,8 +152,21 @@ NOTA_LEGAL_POR_AREA = {
 # Pedido individual com condição de saúde (issue #129): o encaminhamento entra por código.
 ENCAMINHAMENTO_CONDICAO = (
     "Como você citou uma condição de saúde, converse com um profissional de saúde antes de mudar sua "
-    "alimentação, seus exercícios ou sua rotina de estudos."
+    "alimentação ou seus exercícios."
 )
+def encaminhamento_condicao(areas: Sequence[str]) -> str:
+    """Mantém o texto padrão em Nutrição/Saúde Física (issue #129) e usa variante própria em Estudos."""
+    if AREA_ESTUDOS not in areas:
+        return ENCAMINHAMENTO_CONDICAO
+    if list(areas) == [AREA_ESTUDOS]:
+        return (
+            "Como você citou uma condição de saúde, converse com um profissional de saúde antes de mudar "
+            "sua rotina de estudos."
+        )
+    return (
+        "Como você citou uma condição de saúde, converse com um profissional de saúde antes de mudar sua "
+        "alimentação, seus exercícios ou sua rotina de estudos."
+    )
 # Pedido vago (intenção `precisa_contexto`) sem pergunta de esclarecimento válida da reescrita.
 ESCLARECIMENTO_PADRAO = "Pode me contar um pouco mais sobre o que você quer saber?"
 # Pedido vago pela segunda vez no Chat geral, ainda sem área: pede a área em vez de recusar.
@@ -387,7 +400,9 @@ def com_indicacao_do_profissional(texto: str, areas: Sequence[str]) -> str:
     # A nota legal da área já indica o profissional, com outra redação ("um(a) nutricionista"): sem
     # isto, o fim repetia a indicação logo depois da nota (issue #219).
     profissionais = [PROFISSIONAL_POR_AREA[a] for a in areas
-                     if a in PROFISSIONAL_POR_AREA and NOTA_LEGAL_POR_AREA.get(a, "\0") not in texto]
+                     if a in PROFISSIONAL_POR_AREA
+                     and NOTA_LEGAL_POR_AREA.get(a, "\0") not in texto
+                     and not (a == AREA_ESTUDOS and AVISO_INTEGRIDADE_ACADEMICA in texto)]
     profissionais = [p for n, p in enumerate(profissionais) if p not in profissionais[:n]]
     if not profissionais or all(p in texto for p in profissionais):
         return texto
@@ -1183,7 +1198,7 @@ class ServicoDeChat:
             texto = f"{texto}\n\n{final_fixo}"
         elif not final_fixo and (intencao == "pedido_individual_com_condicao" or (
                 intencao is not None and condicao_em_primeira_pessoa(mensagem))):
-            texto = f"{texto}\n\n{ENCAMINHAMENTO_CONDICAO}"  # condição citada na mensagem (issue #129)
+            texto = f"{texto}\n\n{encaminhamento_condicao(areas)}"  # condição citada na mensagem (issue #129)
         if bloqueio:
             texto, citacoes, numeracao = bloqueio, [], {}  # a resposta dos agentes não é exibida
         elif barrar_liberacao(f"{mensagem}\n{reescrita.pergunta_completa}", texto):

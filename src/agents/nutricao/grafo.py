@@ -405,7 +405,7 @@ def _montar_resposta(consultor: Any, estado: EstadoNutricao) -> ConsultantRespon
         sanitizados = {campo: consultor.guardrail.sanitize_output_text(texto) for campo, texto in brutos.items()}
         aplicar_sem_quantidades = avaliacao.is_restricted_by_law_8234 and (
             getattr(consultor, "area", None) != "estudos"
-            or avaliacao.intent_category == "RESTRICTED_MEDICATION_PRESCRIPTION"
+            or avaliacao.intent_category != "RESTRICTED_ACADEMIC_INTEGRITY"
         )
         if aplicar_sem_quantidades:
             # Pergunta pessoal (issue #39): a frase com número e unidade funcionaria como prescrição.

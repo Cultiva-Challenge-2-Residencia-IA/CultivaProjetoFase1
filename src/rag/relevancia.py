@@ -98,8 +98,8 @@ def julgar(consulta: str, recuperados: Sequence[RetrievedChunk], reranker: Any, 
     return julgamento
 
 
-SISTEMA_REFORMULACAO = """Você reformula buscas para um assistente educativo. As fontes de "nutricao" estão em português; as de "saude_fisica" estão quase todas em inglês (diretrizes da OMS, ACSM, NICE, JOSPT); as fontes aprovadas de "estudos" estão em inglês (psicologia cognitiva e educacional).
-A busca com a pergunta do usuário não achou trechos relevantes. Reescreva a pergunta como consultas de busca com os termos técnicos que uma diretriz ou artigo científico usaria (por exemplo, "treinar perna" vira "lower body resistance training"; "dor nas costas" vira "low back pain"; "revisar com flashcards" vira "retrieval practice spaced repetition").
+SISTEMA_REFORMULACAO = """Você reformula buscas para um assistente de saúde. As fontes de "nutricao" estão em português; as de "saude_fisica" estão quase todas em inglês (diretrizes da OMS, ACSM, NICE, JOSPT); as fontes aprovadas de "estudos" estão em inglês (psicologia cognitiva e educacional).
+A busca com a pergunta do usuário não achou trechos relevantes. Reescreva a pergunta como consultas de busca com os termos técnicos que uma diretriz usaria (por exemplo, "treinar perna" vira "lower body resistance training"; "dor nas costas" vira "low back pain"; "revisar com flashcards" vira "retrieval practice spaced repetition").
 Responda SÓ com JSON: {"consultas": ["...", "..."]}, com no máximo 3 consultas curtas, em inglês para saude_fisica e estudos e em português para nutricao. Não responda a pergunta."""
 
 
