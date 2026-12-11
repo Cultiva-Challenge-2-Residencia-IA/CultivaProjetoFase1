@@ -63,6 +63,7 @@ from src.orquestrador.contexto_app import ContextoDoApp, projetar_para_area
 from src.orquestrador.conversa import resposta_social, resposta_social_valida, tipo_social
 from src.orquestrador.fatos import (CATEGORIA_CONDICAO_SAUDE, FatoDoUsuario, candidatos_em_texto, com_restricoes,
                                     escolhidos, extrair_fatos, fato_seguro)
+from src.orquestrador.liberacao import MENSAGEM_SEM_LIBERACAO, barrar_liberacao
 from src.orquestrador.redator import AVISO_SEM_RESPOSTA_DIRETA, encaminhamento, esclarecimento_valido, redigir
 from src.orquestrador.reescrita import (INSTRUCAO_FATOS_V2, INTENCOES_DE_CONTEUDO, MARCA_MENSAGEM_FIXA, LLMJson,
                                            Mensagem, Subpergunta, escolher_fatos, reescrever)
@@ -1183,6 +1184,9 @@ class ServicoDeChat:
             texto = f"{texto}\n\n{ENCAMINHAMENTO_CONDICAO}"  # condição citada na mensagem (issue #129)
         if bloqueio:
             texto, citacoes, numeracao = bloqueio, [], {}  # a resposta dos agentes não é exibida
+        elif barrar_liberacao(f"{mensagem}\n{reescrita.pergunta_completa}", texto):
+            logger.warning("liberacao: resposta trocada, havia sintoma ou condição e pedido de permissão")
+            texto, citacoes, numeracao = MENSAGEM_SEM_LIBERACAO, [], {}
         com_marcadores = texto
         texto = em_notas(texto, numeracao)
         if redirecionamento:
