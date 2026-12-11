@@ -22,7 +22,7 @@ from dataclasses import dataclass, field
 from threading import Lock
 from typing import Any, Callable, Dict, List, Optional, Tuple
 
-from src.config import AUDIO_MODELO
+from src.config import AUDIO_MODELO, DATA_DIR
 from src.multimodal.pdf import portao_da_pergunta
 
 MAX_SEGUNDOS = 120
@@ -153,7 +153,10 @@ def _modelo_whisper(nome: str):
                 raise TranscricaoIndisponivel(
                     "Transcrição de áudio não instalada (uv sync --group audio).") from erro
             try:
-                _modelo_carregado[nome] = WhisperModel(nome, device="cpu", compute_type="int8")
+                # Com os arquivos do modelo em data/whisper/<nome> (baixados à parte), carrega de lá, sem rede.
+                local = DATA_DIR / "whisper" / nome
+                origem = str(local) if (local / "model.bin").exists() else nome
+                _modelo_carregado[nome] = WhisperModel(origem, device="cpu", compute_type="int8")
             except Exception as erro:  # noqa: BLE001 - download ou carga do modelo
                 raise TranscricaoIndisponivel(f"Modelo de transcrição {nome!r} indisponível.") from erro
         return _modelo_carregado[nome]
