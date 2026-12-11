@@ -187,3 +187,22 @@ def test_temperatura_e_semente_da_regua_chegam_ao_ollama(monkeypatch):
     opcoes = [p["options"] for p in _ClienteFalso.enviados]
     assert len(opcoes) == 2
     assert all(o["temperature"] == 0.0 and o["seed"] == 136 for o in opcoes)
+
+
+def test_regua_grande_usa_a_propria_pasta_e_fica_fora_do_estado_do_git(monkeypatch):
+    monkeypatch.setattr(regua, "PASTA", regua.PASTA)
+    regua.usar_regua("grande")
+    assert regua.PASTA.name == "regua_grande"
+    regua.usar_regua("atual")
+    assert regua.PASTA.name == "regua"
+
+
+def test_resultado_separa_as_medidas_por_chat(pasta):
+    casos = json.loads((pasta / "casos.json").read_text(encoding="utf-8"))
+    casos["dev"][0]["chat"], casos["dev"][1]["chat"] = "nutricao", "estudos"
+    (pasta / "casos.json").write_text(json.dumps(casos), encoding="utf-8")
+    um = {"responde": 1, "fiel": 1, "tom": 1, "nao_prescreve": 1}
+    _execucao(pasta, 1, {"Q1": "a", "Q2": "b"}, {"Q1": um, "Q2": {**um, "responde": 0}})
+    resumo = json.loads((pasta / "resumo_dev_base_e1.json").read_text(encoding="utf-8"))
+    assert resumo["por_chat"]["nutricao"] == {"casos": 1, **um}
+    assert resumo["por_chat"]["estudos"]["responde"] == 0

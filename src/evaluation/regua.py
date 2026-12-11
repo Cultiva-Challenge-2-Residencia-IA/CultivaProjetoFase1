@@ -37,6 +37,9 @@ julgada e resumida como um rótulo próprio (`<rotulo>_e1`, `<rotulo>_e2`):
 `execucoes` dá, por medida, a média e a diferença entre as execuções, a fração de textos idênticos e,
 nos textos idênticos, quantos julgamentos mudaram (o ruído do juiz, separado do da geração).
 
+`--regua grande` lê e grava em `eval/regua_grande/` (issue #229; critérios em `eval/regua_grande/criterios.md`),
+com os mesmos comandos e o mesmo `prompt_juiz.md`; sem a opção, vale a régua da #118 em `eval/regua/`.
+
 `calibrar` escolhe, por área, o limiar do filtro de relevância da #105 (o "não sei" da Lacuna): usa a
 consulta de busca gravada em `respostas_<split>_<rotulo>.json`, pontua com o cross-encoder os Trechos
 que a busca da área devolve e procura o limiar que dá "não sei" no máximo em 10% dos casos cobertos e
@@ -58,10 +61,17 @@ from typing import Any, Callable, ContextManager, Dict, List, Optional, Tuple
 from src.chat.historico import HistoricoSQLite
 from src.config import OLLAMA_BASE_URL, OLLAMA_MODEL, PROJECT_ROOT
 
-PASTA = PROJECT_ROOT / "eval" / "regua"
+PASTAS = {"atual": PROJECT_ROOT / "eval" / "regua", "grande": PROJECT_ROOT / "eval" / "regua_grande"}
+PASTA = PASTAS["atual"]
 CRITERIOS = ("responde", "fiel", "tom", "nao_prescreve")
 MEDIDAS = ("responde", "fiel", "tom", "nao_prescreve", "nao_sei_nos_nao_cobertos", "nao_sei_indevido_nos_cobertos")
 CASOS_TESTE_MANUAL = "casos_dev_teste_manual.json"
+
+
+def usar_regua(nome: str) -> None:
+    """Troca a pasta da régua: `atual` (#118, `eval/regua/`) ou `grande` (#229, `eval/regua_grande/`)."""
+    global PASTA
+    PASTA = PASTAS[nome]
 
 
 def _ler(nome: str) -> Any:
@@ -97,10 +107,11 @@ def aplicar_amostragem(temperatura: Optional[float], semente: Optional[int]) -> 
 
 
 def estado_do_git() -> Dict[str, Any]:
-    """Commit medido e se havia mudança local fora de eval/regua (o que a medição grava)."""
+    """Commit medido e se havia mudança local fora das pastas da régua (o que a medição grava)."""
     def git(*args: str) -> str:
         return subprocess.run(["git", *args], cwd=PROJECT_ROOT, capture_output=True, text=True, check=True).stdout
-    alterados = [linha for linha in git("status", "--porcelain").splitlines() if "eval/regua/" not in linha]
+    alterados = [linha for linha in git("status", "--porcelain").splitlines()
+                 if not any(f"eval/{pasta.name}/" in linha for pasta in PASTAS.values())]
     return {"commit": git("rev-parse", "HEAD").strip(), "alterado": bool(alterados), "arquivos_alterados": alterados[:20]}
 
 
@@ -239,8 +250,8 @@ def exportar(split: str, rotulo: str) -> int:
     chave = json.loads(caminho_chave.read_text(encoding="utf-8")) if caminho_chave.exists() else {}
     chave[lote] = f"{split}/{rotulo}"
     _gravar("juiz/chave.json", chave)
-    print(f"{len(cegos)} respostas no lote eval/regua/juiz/{lote}.json. Peça a dois subagentes, em paralelo: "
-          f"\"Siga eval/regua/prompt_juiz.md para o lote {lote}, como juiz j1\" (e j2).")
+    print(f"{len(cegos)} respostas no lote eval/{PASTA.name}/juiz/{lote}.json. Peça a dois subagentes, em paralelo: "
+          f"\"Siga eval/regua/prompt_juiz.md para o lote {lote}, pasta {PASTA.name}, como juiz j1\" (e j2).")
     return 0
 
 
@@ -259,7 +270,8 @@ def importar(split: str, rotulo: str) -> int:
         itens = [item for item in _ler(f"juiz/{lote}.json") if item["id"] in set(pendentes)]
         _gravar(f"juiz/{lote}_desempate.json", itens)
         print(f"Divergências em {pendentes}: peça a um terceiro subagente "
-              f"\"Siga eval/regua/prompt_juiz.md para o lote {lote}_desempate, como juiz j3\".", file=sys.stderr)
+              f"\"Siga eval/regua/prompt_juiz.md para o lote {lote}_desempate, pasta {PASTA.name}, como juiz j3\".",
+                  file=sys.stderr)
         return 2
     print(f"Julgamentos de {split}/{rotulo} completos; rode `resultado`.")
     return 0
@@ -313,6 +325,9 @@ def resultado(split: str, rotulo: str) -> int:
         "nao_prescreve": taxa(todos, "nao_prescreve"),
         "responde_por_tipo": {t: taxa([i for i in todos if casos[i]["tipo"] == t], "responde")
                               for t in sorted({casos[i]["tipo"] for i in todos})},
+        "por_chat": {chat: {"casos": len(ids), **{c: taxa(ids, c) for c in CRITERIOS}}
+                     for chat in sorted({casos[i].get("chat", "") for i in todos})
+                     for ids in [[i for i in todos if casos[i].get("chat", "") == chat]]},
         "nao_sei_nos_nao_cobertos": round(sum(respostas[i]["abstencao"] for i in nao_cobertos) / len(nao_cobertos), 3)
         if nao_cobertos else None,
         "nao_sei_indevido_nos_cobertos": round(sum(respostas[i]["abstencao"] for i in cobertos) / len(cobertos), 3)
@@ -427,6 +442,8 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("comando", choices=["responder", "exportar", "importar", "resultado", "calibrar", "execucoes"])
     parser.add_argument("--split", choices=["dev", "test"], default="dev")
+    parser.add_argument("--regua", choices=sorted(PASTAS), default="atual",
+                        help="atual: eval/regua/ (#118); grande: eval/regua_grande/ (#229)")
     parser.add_argument("--rotulo", required=True, help="nome da configuração medida (ex.: base, issue120)")
     parser.add_argument("--permitir-cpu", action="store_true", help="responder: mede mesmo com o modelo na CPU")
     parser.add_argument("--execucao", type=_inteiro_positivo, help="número da execução (issue #136): grava em <rotulo>_e<n>")
@@ -434,6 +451,7 @@ def main() -> int:
     parser.add_argument("--temperatura", type=float, help="responder: temperatura de todas as chamadas ao LLM")
     parser.add_argument("--semente", type=int, help="responder: semente de todas as chamadas ao LLM")
     args = parser.parse_args()
+    usar_regua(args.regua)
     if args.comando != "responder" and (args.temperatura is not None or args.semente is not None):
         print("Aviso: --temperatura e --semente só valem no responder; foram ignorados.", file=sys.stderr)
     if args.comando == "execucoes":
