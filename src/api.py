@@ -1,7 +1,7 @@
 import sys
 import threading
 import time
-from typing import Optional
+from typing import Literal, Optional
 from typing import List
 
 from fastapi.middleware.cors import CORSMiddleware
@@ -15,7 +15,7 @@ from src.rag.corpus_loader import inventario_de_fontes
 from fastapi.responses import JSONResponse
 from src.agent.estado_ollama import ollama_no_ar_em_cache
 from src.agent.llm_client import IaIndisponivel
-from src.agent.groq_json import ClienteJsonGroq, externo_liberado
+from src.agent.groq_json import ClienteJsonGroq, externo_liberado, modelo_externo_escolhivel
 from src.agent.llm_json import ClienteJsonOllama
 from src.multimodal.pdf import extrair_paginas
 from src.multimodal.plano_alimentar import IaLocalIndisponivel, PlanoInvalido, estruturar as estruturar_plano
@@ -158,6 +158,9 @@ class MensagemDoChat(BaseModel):
     top_k: int = Field(default=TOP_K_FINAL, ge=1, le=10)
     # O Usuário consentiu o envio ao Groq se o Ollama estiver fora (ADR 0003, adendo de 2026-12-06).
     permitir_externo: bool = False
+    # Modelo escolhido no App: "cultiva" (só o Ollama, nada sai) ou "externo" (vai direto ao provedor externo,
+    # e a escolha vale como consentimento). Sem o campo, vale `permitir_externo`.
+    modelo: Optional[Literal["cultiva", "externo"]] = None
     # O Usuário aceitou compartilhar o texto mascarado da conversa com a equipe, para melhorar o serviço
     # (traces do Langfuse, ADR 0003, decisão 8). Sem o aceite, os traces levam só metadados.
     compartilhar_texto: bool = False
@@ -228,7 +231,11 @@ def status_do_chat(_autenticado: Optional[str] = Depends(usuario_autenticado)) -
     """O Ollama está no ar? O App consulta de tempos em tempos para avisar a pessoa quando ele volta, depois de
     um período em que as respostas vieram do Groq (issue #207). Sem o limite por minuto do chat: o resultado
     fica em cache por alguns segundos."""
-    return {"ia_local": ollama_no_ar_em_cache(OLLAMA_BASE_URL)}
+    status = {"ia_local": ollama_no_ar_em_cache(OLLAMA_BASE_URL)}
+    if modelo_externo_escolhivel():
+        # O App só oferece a escolha do modelo quando o servidor diz qual provedor externo atende.
+        status["ia_externa"] = "deepseek"
+    return status
 
 
 @app.post("/chat/{chat}", response_model=RespostaDoChat)
@@ -242,6 +249,8 @@ def chat_endpoint(chat: str, pedido: MensagemDoChat,
         raise HTTPException(status_code=404, detail=f"Chat desconhecido. Use: {', '.join(CHATS)}.")
     try:
         extras = {"contexto": pedido.contexto} if pedido.contexto is not None else {}
+        if pedido.modelo is not None:
+            extras["modelo"] = pedido.modelo
         resposta = get_servico_de_chat().enviar(chat, usuario_id, pedido.conversa_id, pedido.mensagem,
                                                 top_k=pedido.top_k, permitir_externo=pedido.permitir_externo,
                                                 compartilhar_texto=pedido.compartilhar_texto, **extras)

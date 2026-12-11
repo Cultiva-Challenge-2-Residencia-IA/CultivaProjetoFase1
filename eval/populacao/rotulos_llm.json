@@ -1,0 +1,1653 @@
+{
+  "prompt": "populacao-v1",
+  "modelo": "gemma4:e4b",
+  "temperatura": 0.0,
+  "semente": 136,
+  "rotulos": {
+    "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p010-01": {
+      "fonte_id": "abeso-posicionamento-tratamento-nutricional-obesidade-2022",
+      "populacao": [
+        "geral"
+      ]
+    },
+    "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p011-02": {
+      "fonte_id": "abeso-posicionamento-tratamento-nutricional-obesidade-2022",
+      "populacao": [
+        "geral"
+      ]
+    },
+    "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p023-03": {
+      "fonte_id": "abeso-posicionamento-tratamento-nutricional-obesidade-2022",
+      "populacao": [
+        "geral"
+      ]
+    },
+    "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p023-04": {
+      "fonte_id": "abeso-posicionamento-tratamento-nutricional-obesidade-2022",
+      "populacao": [
+        "geral"
+      ]
+    },
+    "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p034-04": {
+      "fonte_id": "abeso-posicionamento-tratamento-nutricional-obesidade-2022",
+      "populacao": [
+        "criancas"
+      ]
+    },
+    "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p035-01": {
+      "fonte_id": "abeso-posicionamento-tratamento-nutricional-obesidade-2022",
+      "populacao": [
+        "geral"
+      ]
+    },
+    "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p036-02": {
+      "fonte_id": "abeso-posicionamento-tratamento-nutricional-obesidade-2022",
+      "populacao": [
+        "geral"
+      ]
+    },
+    "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p036-03": {
+      "fonte_id": "abeso-posicionamento-tratamento-nutricional-obesidade-2022",
+      "populacao": [
+        "gestacao_lactacao",
+        "criancas"
+      ]
+    },
+    "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p037-01": {
+      "fonte_id": "abeso-posicionamento-tratamento-nutricional-obesidade-2022",
+      "populacao": [
+        "gestacao_lactacao",
+        "adolescentes"
+      ]
+    },
+    "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p045-03": {
+      "fonte_id": "abeso-posicionamento-tratamento-nutricional-obesidade-2022",
+      "populacao": [
+        "diabetes"
+      ]
+    },
+    "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p069-03": {
+      "fonte_id": "abeso-posicionamento-tratamento-nutricional-obesidade-2022",
+      "populacao": [
+        "geral"
+      ]
+    },
+    "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p074-02": {
+      "fonte_id": "abeso-posicionamento-tratamento-nutricional-obesidade-2022",
+      "populacao": [
+        "idosos"
+      ]
+    },
+    "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p074-03": {
+      "fonte_id": "abeso-posicionamento-tratamento-nutricional-obesidade-2022",
+      "populacao": [
+        "geral"
+      ]
+    },
+    "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p080-03": {
+      "fonte_id": "abeso-posicionamento-tratamento-nutricional-obesidade-2022",
+      "populacao": [
+        "geral"
+      ]
+    },
+    "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p081-01": {
+      "fonte_id": "abeso-posicionamento-tratamento-nutricional-obesidade-2022",
+      "populacao": [
+        "geral"
+      ]
+    },
+    "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p082-02": {
+      "fonte_id": "abeso-posicionamento-tratamento-nutricional-obesidade-2022",
+      "populacao": [
+        "criancas"
+      ]
+    },
+    "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p086-02": {
+      "fonte_id": "abeso-posicionamento-tratamento-nutricional-obesidade-2022",
+      "populacao": [
+        "adolescentes"
+      ]
+    },
+    "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p087-02": {
+      "fonte_id": "abeso-posicionamento-tratamento-nutricional-obesidade-2022",
+      "populacao": [
+        "adolescentes"
+      ]
+    },
+    "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p087-03": {
+      "fonte_id": "abeso-posicionamento-tratamento-nutricional-obesidade-2022",
+      "populacao": [
+        "adolescentes"
+      ]
+    },
+    "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p087-04": {
+      "fonte_id": "abeso-posicionamento-tratamento-nutricional-obesidade-2022",
+      "populacao": [
+        "criancas"
+      ]
+    },
+    "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p088-03": {
+      "fonte_id": "abeso-posicionamento-tratamento-nutricional-obesidade-2022",
+      "populacao": [
+        "criancas",
+        "adolescentes"
+      ]
+    },
+    "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p101-03": {
+      "fonte_id": "abeso-posicionamento-tratamento-nutricional-obesidade-2022",
+      "populacao": [
+        "criancas",
+        "adolescentes"
+      ]
+    },
+    "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p101-04": {
+      "fonte_id": "abeso-posicionamento-tratamento-nutricional-obesidade-2022",
+      "populacao": [
+        "criancas",
+        "adolescentes"
+      ]
+    },
+    "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p102-02": {
+      "fonte_id": "abeso-posicionamento-tratamento-nutricional-obesidade-2022",
+      "populacao": [
+        "criancas",
+        "adolescentes"
+      ]
+    },
+    "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p107-01": {
+      "fonte_id": "abeso-posicionamento-tratamento-nutricional-obesidade-2022",
+      "populacao": [
+        "diabetes",
+        "dislipidemia"
+      ]
+    },
+    "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p108-04": {
+      "fonte_id": "abeso-posicionamento-tratamento-nutricional-obesidade-2022",
+      "populacao": [
+        "geral"
+      ]
+    },
+    "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p108-06": {
+      "fonte_id": "abeso-posicionamento-tratamento-nutricional-obesidade-2022",
+      "populacao": [
+        "geral"
+      ]
+    },
+    "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p113-02": {
+      "fonte_id": "abeso-posicionamento-tratamento-nutricional-obesidade-2022",
+      "populacao": [
+        "criancas"
+      ]
+    },
+    "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p114-02": {
+      "fonte_id": "abeso-posicionamento-tratamento-nutricional-obesidade-2022",
+      "populacao": [
+        "geral"
+      ]
+    },
+    "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p115-01": {
+      "fonte_id": "abeso-posicionamento-tratamento-nutricional-obesidade-2022",
+      "populacao": [
+        "geral"
+      ]
+    },
+    "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p115-04": {
+      "fonte_id": "abeso-posicionamento-tratamento-nutricional-obesidade-2022",
+      "populacao": [
+        "geral"
+      ]
+    },
+    "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p120-03": {
+      "fonte_id": "abeso-posicionamento-tratamento-nutricional-obesidade-2022",
+      "populacao": [
+        "geral"
+      ]
+    },
+    "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p120-04": {
+      "fonte_id": "abeso-posicionamento-tratamento-nutricional-obesidade-2022",
+      "populacao": [
+        "diabetes"
+      ]
+    },
+    "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p121-01": {
+      "fonte_id": "abeso-posicionamento-tratamento-nutricional-obesidade-2022",
+      "populacao": [
+        "diabetes"
+      ]
+    },
+    "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p128-01": {
+      "fonte_id": "abeso-posicionamento-tratamento-nutricional-obesidade-2022",
+      "populacao": [
+        "geral"
+      ]
+    },
+    "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p129-02": {
+      "fonte_id": "abeso-posicionamento-tratamento-nutricional-obesidade-2022",
+      "populacao": [
+        "hipertensao"
+      ]
+    },
+    "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p129-04": {
+      "fonte_id": "abeso-posicionamento-tratamento-nutricional-obesidade-2022",
+      "populacao": [
+        "adolescentes"
+      ]
+    },
+    "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p129-05": {
+      "fonte_id": "abeso-posicionamento-tratamento-nutricional-obesidade-2022",
+      "populacao": [
+        "adolescentes",
+        "criancas"
+      ]
+    },
+    "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p130-01": {
+      "fonte_id": "abeso-posicionamento-tratamento-nutricional-obesidade-2022",
+      "populacao": [
+        "idosos"
+      ]
+    },
+    "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p130-02": {
+      "fonte_id": "abeso-posicionamento-tratamento-nutricional-obesidade-2022",
+      "populacao": [
+        "diabetes"
+      ]
+    },
+    "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p136-03": {
+      "fonte_id": "abeso-posicionamento-tratamento-nutricional-obesidade-2022",
+      "populacao": [
+        "geral"
+      ]
+    },
+    "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p138-01": {
+      "fonte_id": "abeso-posicionamento-tratamento-nutricional-obesidade-2022",
+      "populacao": [
+        "idosos",
+        "diabetes",
+        "hipertensao",
+        "dislipidemia"
+      ]
+    },
+    "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p138-03": {
+      "fonte_id": "abeso-posicionamento-tratamento-nutricional-obesidade-2022",
+      "populacao": [
+        "gestacao_lactacao",
+        "criancas"
+      ]
+    },
+    "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p148-04": {
+      "fonte_id": "abeso-posicionamento-tratamento-nutricional-obesidade-2022",
+      "populacao": [
+        "geral"
+      ]
+    },
+    "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p151-01": {
+      "fonte_id": "abeso-posicionamento-tratamento-nutricional-obesidade-2022",
+      "populacao": [
+        "diabetes"
+      ]
+    },
+    "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p154-01": {
+      "fonte_id": "abeso-posicionamento-tratamento-nutricional-obesidade-2022",
+      "populacao": [
+        "diabetes",
+        "hipertensao"
+      ]
+    },
+    "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p160-01": {
+      "fonte_id": "abeso-posicionamento-tratamento-nutricional-obesidade-2022",
+      "populacao": [
+        "geral"
+      ]
+    },
+    "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p160-02": {
+      "fonte_id": "abeso-posicionamento-tratamento-nutricional-obesidade-2022",
+      "populacao": [
+        "diabetes"
+      ]
+    },
+    "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p160-03": {
+      "fonte_id": "abeso-posicionamento-tratamento-nutricional-obesidade-2022",
+      "populacao": [
+        "geral"
+      ]
+    },
+    "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p161-04": {
+      "fonte_id": "abeso-posicionamento-tratamento-nutricional-obesidade-2022",
+      "populacao": [
+        "criancas",
+        "adolescentes"
+      ]
+    },
+    "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p166-02": {
+      "fonte_id": "abeso-posicionamento-tratamento-nutricional-obesidade-2022",
+      "populacao": [
+        "diabetes"
+      ]
+    },
+    "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p166-04": {
+      "fonte_id": "abeso-posicionamento-tratamento-nutricional-obesidade-2022",
+      "populacao": [
+        "diabetes",
+        "dislipidemia"
+      ]
+    },
+    "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p183-01": {
+      "fonte_id": "abeso-posicionamento-tratamento-nutricional-obesidade-2022",
+      "populacao": [
+        "gestacao_lactacao",
+        "criancas",
+        "adolescentes"
+      ]
+    },
+    "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p191-02": {
+      "fonte_id": "abeso-posicionamento-tratamento-nutricional-obesidade-2022",
+      "populacao": [
+        "geral"
+      ]
+    },
+    "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p195-02": {
+      "fonte_id": "abeso-posicionamento-tratamento-nutricional-obesidade-2022",
+      "populacao": [
+        "geral"
+      ]
+    },
+    "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p196-03": {
+      "fonte_id": "abeso-posicionamento-tratamento-nutricional-obesidade-2022",
+      "populacao": [
+        "geral"
+      ]
+    },
+    "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p206-05": {
+      "fonte_id": "abeso-posicionamento-tratamento-nutricional-obesidade-2022",
+      "populacao": [
+        "adolescentes"
+      ]
+    },
+    "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p207-01": {
+      "fonte_id": "abeso-posicionamento-tratamento-nutricional-obesidade-2022",
+      "populacao": [
+        "adolescentes"
+      ]
+    },
+    "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p212-04": {
+      "fonte_id": "abeso-posicionamento-tratamento-nutricional-obesidade-2022",
+      "populacao": [
+        "diabetes"
+      ]
+    },
+    "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p222-01": {
+      "fonte_id": "abeso-posicionamento-tratamento-nutricional-obesidade-2022",
+      "populacao": [
+        "gestacao_lactacao"
+      ]
+    },
+    "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p240-01": {
+      "fonte_id": "abeso-posicionamento-tratamento-nutricional-obesidade-2022",
+      "populacao": [
+        "criancas",
+        "adolescentes"
+      ]
+    },
+    "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p240-03": {
+      "fonte_id": "abeso-posicionamento-tratamento-nutricional-obesidade-2022",
+      "populacao": [
+        "gestacao_lactacao",
+        "criancas"
+      ]
+    },
+    "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p241-01": {
+      "fonte_id": "abeso-posicionamento-tratamento-nutricional-obesidade-2022",
+      "populacao": [
+        "criancas"
+      ]
+    },
+    "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p241-02": {
+      "fonte_id": "abeso-posicionamento-tratamento-nutricional-obesidade-2022",
+      "populacao": [
+        "criancas"
+      ]
+    },
+    "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p241-04": {
+      "fonte_id": "abeso-posicionamento-tratamento-nutricional-obesidade-2022",
+      "populacao": [
+        "criancas",
+        "adolescentes"
+      ]
+    },
+    "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p241-05": {
+      "fonte_id": "abeso-posicionamento-tratamento-nutricional-obesidade-2022",
+      "populacao": [
+        "criancas",
+        "adolescentes"
+      ]
+    },
+    "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p242-01": {
+      "fonte_id": "abeso-posicionamento-tratamento-nutricional-obesidade-2022",
+      "populacao": [
+        "geral"
+      ]
+    },
+    "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p242-03": {
+      "fonte_id": "abeso-posicionamento-tratamento-nutricional-obesidade-2022",
+      "populacao": [
+        "criancas",
+        "adolescentes"
+      ]
+    },
+    "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p242-04": {
+      "fonte_id": "abeso-posicionamento-tratamento-nutricional-obesidade-2022",
+      "populacao": [
+        "geral"
+      ]
+    },
+    "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p243-01": {
+      "fonte_id": "abeso-posicionamento-tratamento-nutricional-obesidade-2022",
+      "populacao": [
+        "criancas",
+        "adolescentes"
+      ]
+    },
+    "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p243-03": {
+      "fonte_id": "abeso-posicionamento-tratamento-nutricional-obesidade-2022",
+      "populacao": [
+        "criancas"
+      ]
+    },
+    "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p243-04": {
+      "fonte_id": "abeso-posicionamento-tratamento-nutricional-obesidade-2022",
+      "populacao": [
+        "criancas",
+        "adolescentes"
+      ]
+    },
+    "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p244-01": {
+      "fonte_id": "abeso-posicionamento-tratamento-nutricional-obesidade-2022",
+      "populacao": [
+        "criancas",
+        "adolescentes"
+      ]
+    },
+    "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p244-02": {
+      "fonte_id": "abeso-posicionamento-tratamento-nutricional-obesidade-2022",
+      "populacao": [
+        "criancas",
+        "adolescentes"
+      ]
+    },
+    "anvisa-rotulagem-nutricional-perguntas-respostas-2024-p031-02": {
+      "fonte_id": "anvisa-rotulagem-nutricional-perguntas-respostas-2024",
+      "populacao": [
+        "geral"
+      ]
+    },
+    "anvisa-rotulagem-nutricional-perguntas-respostas-2024-p038-02": {
+      "fonte_id": "anvisa-rotulagem-nutricional-perguntas-respostas-2024",
+      "populacao": [
+        "diabetes"
+      ]
+    },
+    "anvisa-rotulagem-nutricional-perguntas-respostas-2024-p039-01": {
+      "fonte_id": "anvisa-rotulagem-nutricional-perguntas-respostas-2024",
+      "populacao": [
+        "diabetes"
+      ]
+    },
+    "anvisa-suplementos-alimentares-perguntas-respostas-2025-p021-01": {
+      "fonte_id": "anvisa-suplementos-alimentares-perguntas-respostas-2025",
+      "populacao": [
+        "geral"
+      ]
+    },
+    "anvisa-suplementos-alimentares-perguntas-respostas-2025-p023-01": {
+      "fonte_id": "anvisa-suplementos-alimentares-perguntas-respostas-2025",
+      "populacao": [
+        "geral"
+      ]
+    },
+    "anvisa-suplementos-alimentares-perguntas-respostas-2025-p023-02": {
+      "fonte_id": "anvisa-suplementos-alimentares-perguntas-respostas-2025",
+      "populacao": [
+        "gestacao_lactacao"
+      ]
+    },
+    "anvisa-suplementos-alimentares-perguntas-respostas-2025-p028-01": {
+      "fonte_id": "anvisa-suplementos-alimentares-perguntas-respostas-2025",
+      "populacao": [
+        "geral"
+      ]
+    },
+    "anvisa-suplementos-alimentares-perguntas-respostas-2025-p030-01": {
+      "fonte_id": "anvisa-suplementos-alimentares-perguntas-respostas-2025",
+      "populacao": [
+        "geral"
+      ]
+    },
+    "anvisa-suplementos-alimentares-perguntas-respostas-2025-p038-02": {
+      "fonte_id": "anvisa-suplementos-alimentares-perguntas-respostas-2025",
+      "populacao": [
+        "geral"
+      ]
+    },
+    "anvisa-suplementos-alimentares-perguntas-respostas-2025-p042-01": {
+      "fonte_id": "anvisa-suplementos-alimentares-perguntas-respostas-2025",
+      "populacao": [
+        "criancas"
+      ]
+    },
+    "anvisa-suplementos-alimentares-perguntas-respostas-2025-p049-01": {
+      "fonte_id": "anvisa-suplementos-alimentares-perguntas-respostas-2025",
+      "populacao": [
+        "criancas"
+      ]
+    },
+    "anvisa-suplementos-alimentares-perguntas-respostas-2025-p054-02": {
+      "fonte_id": "anvisa-suplementos-alimentares-perguntas-respostas-2025",
+      "populacao": [
+        "criancas"
+      ]
+    },
+    "anvisa-suplementos-alimentares-perguntas-respostas-2025-p062-02": {
+      "fonte_id": "anvisa-suplementos-alimentares-perguntas-respostas-2025",
+      "populacao": [
+        "gestacao_lactacao",
+        "criancas"
+      ]
+    },
+    "anvisa-suplementos-alimentares-perguntas-respostas-2025-p063-01": {
+      "fonte_id": "anvisa-suplementos-alimentares-perguntas-respostas-2025",
+      "populacao": [
+        "gestacao_lactacao",
+        "criancas"
+      ]
+    },
+    "anvisa-suplementos-alimentares-perguntas-respostas-2025-p072-01": {
+      "fonte_id": "anvisa-suplementos-alimentares-perguntas-respostas-2025",
+      "populacao": [
+        "criancas"
+      ]
+    },
+    "anvisa-suplementos-alimentares-perguntas-respostas-2025-p076-01": {
+      "fonte_id": "anvisa-suplementos-alimentares-perguntas-respostas-2025",
+      "populacao": [
+        "gestacao_lactacao"
+      ]
+    },
+    "anvisa-suplementos-alimentares-perguntas-respostas-2025-p076-02": {
+      "fonte_id": "anvisa-suplementos-alimentares-perguntas-respostas-2025",
+      "populacao": [
+        "gestacao_lactacao"
+      ]
+    },
+    "anvisa-suplementos-alimentares-perguntas-respostas-2025-p077-01": {
+      "fonte_id": "anvisa-suplementos-alimentares-perguntas-respostas-2025",
+      "populacao": [
+        "gestacao_lactacao"
+      ]
+    },
+    "anvisa-suplementos-alimentares-perguntas-respostas-2025-p078-01": {
+      "fonte_id": "anvisa-suplementos-alimentares-perguntas-respostas-2025",
+      "populacao": [
+        "gestacao_lactacao",
+        "criancas"
+      ]
+    },
+    "anvisa-suplementos-alimentares-perguntas-respostas-2025-p085-01": {
+      "fonte_id": "anvisa-suplementos-alimentares-perguntas-respostas-2025",
+      "populacao": [
+        "geral"
+      ]
+    },
+    "anvisa-suplementos-alimentares-perguntas-respostas-2025-p094-01": {
+      "fonte_id": "anvisa-suplementos-alimentares-perguntas-respostas-2025",
+      "populacao": [
+        "geral"
+      ]
+    },
+    "anvisa-suplementos-alimentares-perguntas-respostas-2025-p094-02": {
+      "fonte_id": "anvisa-suplementos-alimentares-perguntas-respostas-2025",
+      "populacao": [
+        "idosos"
+      ]
+    },
+    "anvisa-suplementos-alimentares-perguntas-respostas-2025-p100-02": {
+      "fonte_id": "anvisa-suplementos-alimentares-perguntas-respostas-2025",
+      "populacao": [
+        "gestacao_lactacao",
+        "criancas"
+      ]
+    },
+    "anvisa-suplementos-alimentares-perguntas-respostas-2025-p101-01": {
+      "fonte_id": "anvisa-suplementos-alimentares-perguntas-respostas-2025",
+      "populacao": [
+        "gestacao_lactacao",
+        "criancas"
+      ]
+    },
+    "anvisa-suplementos-alimentares-perguntas-respostas-2025-p108-02": {
+      "fonte_id": "anvisa-suplementos-alimentares-perguntas-respostas-2025",
+      "populacao": [
+        "criancas"
+      ]
+    },
+    "anvisa-suplementos-alimentares-perguntas-respostas-2025-p109-01": {
+      "fonte_id": "anvisa-suplementos-alimentares-perguntas-respostas-2025",
+      "populacao": [
+        "geral"
+      ]
+    },
+    "anvisa-suplementos-alimentares-perguntas-respostas-2025-p115-02": {
+      "fonte_id": "anvisa-suplementos-alimentares-perguntas-respostas-2025",
+      "populacao": [
+        "geral"
+      ]
+    },
+    "azevedo-jejum-intermitente-ramb-2013-p001-01": {
+      "fonte_id": "azevedo-jejum-intermitente-ramb-2013",
+      "populacao": [
+        "diabetes",
+        "dislipidemia"
+      ]
+    },
+    "azevedo-jejum-intermitente-ramb-2013-p001-03": {
+      "fonte_id": "azevedo-jejum-intermitente-ramb-2013",
+      "populacao": [
+        "dislipidemia",
+        "diabetes"
+      ]
+    },
+    "azevedo-jejum-intermitente-ramb-2013-p002-02": {
+      "fonte_id": "azevedo-jejum-intermitente-ramb-2013",
+      "populacao": [
+        "geral"
+      ]
+    },
+    "azevedo-jejum-intermitente-ramb-2013-p003-09": {
+      "fonte_id": "azevedo-jejum-intermitente-ramb-2013",
+      "populacao": [
+        "diabetes"
+      ]
+    },
+    "cfn-codigo-etica-conduta-nutricionista-2018-p008-04": {
+      "fonte_id": "cfn-codigo-etica-conduta-nutricionista-2018",
+      "populacao": [
+        "criancas",
+        "adolescentes"
+      ]
+    },
+    "cfn-codigo-etica-conduta-nutricionista-2018-p016-01": {
+      "fonte_id": "cfn-codigo-etica-conduta-nutricionista-2018",
+      "populacao": [
+        "geral"
+      ]
+    },
+    "crispim-sono-obesidade-abem-2007-p002-06": {
+      "fonte_id": "crispim-sono-obesidade-abem-2007",
+      "populacao": [
+        "adolescentes",
+        "criancas"
+      ]
+    },
+    "crispim-sono-obesidade-abem-2007-p002-07": {
+      "fonte_id": "crispim-sono-obesidade-abem-2007",
+      "populacao": [
+        "criancas"
+      ]
+    },
+    "crispim-sono-obesidade-abem-2007-p003-03": {
+      "fonte_id": "crispim-sono-obesidade-abem-2007",
+      "populacao": [
+        "adolescentes",
+        "criancas"
+      ]
+    },
+    "crispim-sono-obesidade-abem-2007-p006-07": {
+      "fonte_id": "crispim-sono-obesidade-abem-2007",
+      "populacao": [
+        "adolescentes"
+      ]
+    },
+    "fraiz-kombucha-revisao-sistematica-fermentation-2025-p002-02": {
+      "fonte_id": "fraiz-kombucha-revisao-sistematica-fermentation-2025",
+      "populacao": [
+        "diabetes",
+        "dislipidemia"
+      ]
+    },
+    "fraiz-kombucha-revisao-sistematica-fermentation-2025-p003-03": {
+      "fonte_id": "fraiz-kombucha-revisao-sistematica-fermentation-2025",
+      "populacao": [
+        "geral"
+      ]
+    },
+    "fraiz-kombucha-revisao-sistematica-fermentation-2025-p004-04": {
+      "fonte_id": "fraiz-kombucha-revisao-sistematica-fermentation-2025",
+      "populacao": [
+        "diabetes",
+        "dislipidemia",
+        "hipertensao"
+      ]
+    },
+    "fraiz-kombucha-revisao-sistematica-fermentation-2025-p006-02": {
+      "fonte_id": "fraiz-kombucha-revisao-sistematica-fermentation-2025",
+      "populacao": [
+        "diabetes"
+      ]
+    },
+    "fraiz-kombucha-revisao-sistematica-fermentation-2025-p013-01": {
+      "fonte_id": "fraiz-kombucha-revisao-sistematica-fermentation-2025",
+      "populacao": [
+        "diabetes"
+      ]
+    },
+    "fraiz-kombucha-revisao-sistematica-fermentation-2025-p014-02": {
+      "fonte_id": "fraiz-kombucha-revisao-sistematica-fermentation-2025",
+      "populacao": [
+        "diabetes"
+      ]
+    },
+    "fraiz-kombucha-revisao-sistematica-fermentation-2025-p019-04": {
+      "fonte_id": "fraiz-kombucha-revisao-sistematica-fermentation-2025",
+      "populacao": [
+        "diabetes"
+      ]
+    },
+    "fraiz-kombucha-revisao-sistematica-fermentation-2025-p020-02": {
+      "fonte_id": "fraiz-kombucha-revisao-sistematica-fermentation-2025",
+      "populacao": [
+        "geral"
+      ]
+    },
+    "fraiz-kombucha-revisao-sistematica-fermentation-2025-p020-06": {
+      "fonte_id": "fraiz-kombucha-revisao-sistematica-fermentation-2025",
+      "populacao": [
+        "diabetes"
+      ]
+    },
+    "fraiz-kombucha-revisao-sistematica-fermentation-2025-p021-02": {
+      "fonte_id": "fraiz-kombucha-revisao-sistematica-fermentation-2025",
+      "populacao": [
+        "diabetes"
+      ]
+    },
+    "fraiz-kombucha-revisao-sistematica-fermentation-2025-p023-02": {
+      "fonte_id": "fraiz-kombucha-revisao-sistematica-fermentation-2025",
+      "populacao": [
+        "geral"
+      ]
+    },
+    "franca-psicologia-nutricao-comportamento-alimentar-epsic-2012-p003-02": {
+      "fonte_id": "franca-psicologia-nutricao-comportamento-alimentar-epsic-2012",
+      "populacao": [
+        "hipertensao",
+        "diabetes",
+        "dislipidemia"
+      ]
+    },
+    "franca-psicologia-nutricao-comportamento-alimentar-epsic-2012-p007-08": {
+      "fonte_id": "franca-psicologia-nutricao-comportamento-alimentar-epsic-2012",
+      "populacao": [
+        "geral"
+      ]
+    },
+    "fusco-ansiedade-sono-compulsao-reeusp-2020-p002-02": {
+      "fonte_id": "fusco-ansiedade-sono-compulsao-reeusp-2020",
+      "populacao": [
+        "geral"
+      ]
+    },
+    "fusco-ansiedade-sono-compulsao-reeusp-2020-p002-03": {
+      "fonte_id": "fusco-ansiedade-sono-compulsao-reeusp-2020",
+      "populacao": [
+        "geral"
+      ]
+    },
+    "fusco-ansiedade-sono-compulsao-reeusp-2020-p003-01": {
+      "fonte_id": "fusco-ansiedade-sono-compulsao-reeusp-2020",
+      "populacao": [
+        "geral"
+      ]
+    },
+    "fusco-ansiedade-sono-compulsao-reeusp-2020-p003-03": {
+      "fonte_id": "fusco-ansiedade-sono-compulsao-reeusp-2020",
+      "populacao": [
+        "geral"
+      ]
+    },
+    "fusco-ansiedade-sono-compulsao-reeusp-2020-p003-08": {
+      "fonte_id": "fusco-ansiedade-sono-compulsao-reeusp-2020",
+      "populacao": [
+        "geral"
+      ]
+    },
+    "fusco-ansiedade-sono-compulsao-reeusp-2020-p006-05": {
+      "fonte_id": "fusco-ansiedade-sono-compulsao-reeusp-2020",
+      "populacao": [
+        "adolescentes"
+      ]
+    },
+    "guia-dietas-vegetarianas-svb-2012-p002-01": {
+      "fonte_id": "guia-dietas-vegetarianas-svb-2012",
+      "populacao": [
+        "geral"
+      ]
+    },
+    "guia-dietas-vegetarianas-svb-2012-p002-02": {
+      "fonte_id": "guia-dietas-vegetarianas-svb-2012",
+      "populacao": [
+        "geral"
+      ]
+    },
+    "guia-dietas-vegetarianas-svb-2012-p005-01": {
+      "fonte_id": "guia-dietas-vegetarianas-svb-2012",
+      "populacao": [
+        "geral"
+      ]
+    },
+    "guia-dietas-vegetarianas-svb-2012-p011-02": {
+      "fonte_id": "guia-dietas-vegetarianas-svb-2012",
+      "populacao": [
+        "diabetes",
+        "hipertensao",
+        "dislipidemia"
+      ]
+    },
+    "guia-dietas-vegetarianas-svb-2012-p012-04": {
+      "fonte_id": "guia-dietas-vegetarianas-svb-2012",
+      "populacao": [
+        "idosos",
+        "hipertensao"
+      ]
+    },
+    "guia-dietas-vegetarianas-svb-2012-p017-04": {
+      "fonte_id": "guia-dietas-vegetarianas-svb-2012",
+      "populacao": [
+        "geral"
+      ]
+    },
+    "guia-dietas-vegetarianas-svb-2012-p019-01": {
+      "fonte_id": "guia-dietas-vegetarianas-svb-2012",
+      "populacao": [
+        "diabetes",
+        "dislipidemia"
+      ]
+    },
+    "guia-dietas-vegetarianas-svb-2012-p032-02": {
+      "fonte_id": "guia-dietas-vegetarianas-svb-2012",
+      "populacao": [
+        "gestacao_lactacao"
+      ]
+    },
+    "guia-dietas-vegetarianas-svb-2012-p038-02": {
+      "fonte_id": "guia-dietas-vegetarianas-svb-2012",
+      "populacao": [
+        "geral"
+      ]
+    },
+    "guia-dietas-vegetarianas-svb-2012-p039-04": {
+      "fonte_id": "guia-dietas-vegetarianas-svb-2012",
+      "populacao": [
+        "idosos",
+        "gestacao_lactacao"
+      ]
+    },
+    "guia-dietas-vegetarianas-svb-2012-p040-03": {
+      "fonte_id": "guia-dietas-vegetarianas-svb-2012",
+      "populacao": [
+        "geral"
+      ]
+    },
+    "guia-dietas-vegetarianas-svb-2012-p040-04": {
+      "fonte_id": "guia-dietas-vegetarianas-svb-2012",
+      "populacao": [
+        "criancas"
+      ]
+    },
+    "guia-dietas-vegetarianas-svb-2012-p040-05": {
+      "fonte_id": "guia-dietas-vegetarianas-svb-2012",
+      "populacao": [
+        "gestacao_lactacao"
+      ]
+    },
+    "guia-dietas-vegetarianas-svb-2012-p041-02": {
+      "fonte_id": "guia-dietas-vegetarianas-svb-2012",
+      "populacao": [
+        "gestacao_lactacao",
+        "criancas"
+      ]
+    },
+    "guia-alimentar-populacao-brasileira-2014-p006-02": {
+      "fonte_id": "guia-alimentar-populacao-brasileira-2014",
+      "populacao": [
+        "geral"
+      ]
+    },
+    "guia-alimentar-populacao-brasileira-2014-p012-02": {
+      "fonte_id": "guia-alimentar-populacao-brasileira-2014",
+      "populacao": [
+        "geral"
+      ]
+    },
+    "guia-alimentar-populacao-brasileira-2014-p018-02": {
+      "fonte_id": "guia-alimentar-populacao-brasileira-2014",
+      "populacao": [
+        "geral"
+      ]
+    },
+    "guia-alimentar-populacao-brasileira-2014-p031-03": {
+      "fonte_id": "guia-alimentar-populacao-brasileira-2014",
+      "populacao": [
+        "geral"
+      ]
+    },
+    "guia-alimentar-populacao-brasileira-2014-p043-02": {
+      "fonte_id": "guia-alimentar-populacao-brasileira-2014",
+      "populacao": [
+        "geral"
+      ]
+    },
+    "guia-alimentar-populacao-brasileira-2014-p044-01": {
+      "fonte_id": "guia-alimentar-populacao-brasileira-2014",
+      "populacao": [
+        "geral"
+      ]
+    },
+    "guia-alimentar-populacao-brasileira-2014-p065-01": {
+      "fonte_id": "guia-alimentar-populacao-brasileira-2014",
+      "populacao": [
+        "geral"
+      ]
+    },
+    "guia-alimentar-populacao-brasileira-2014-p076-01": {
+      "fonte_id": "guia-alimentar-populacao-brasileira-2014",
+      "populacao": [
+        "geral"
+      ]
+    },
+    "guia-alimentar-populacao-brasileira-2014-p097-03": {
+      "fonte_id": "guia-alimentar-populacao-brasileira-2014",
+      "populacao": [
+        "geral"
+      ]
+    },
+    "guia-alimentar-populacao-brasileira-2014-p098-03": {
+      "fonte_id": "guia-alimentar-populacao-brasileira-2014",
+      "populacao": [
+        "geral"
+      ]
+    },
+    "guia-alimentar-populacao-brasileira-2014-p099-01": {
+      "fonte_id": "guia-alimentar-populacao-brasileira-2014",
+      "populacao": [
+        "adolescentes",
+        "criancas"
+      ]
+    },
+    "guia-alimentar-populacao-brasileira-2014-p114-03": {
+      "fonte_id": "guia-alimentar-populacao-brasileira-2014",
+      "populacao": [
+        "criancas"
+      ]
+    },
+    "guia-alimentar-populacao-brasileira-2014-p118-02": {
+      "fonte_id": "guia-alimentar-populacao-brasileira-2014",
+      "populacao": [
+        "criancas",
+        "adolescentes"
+      ]
+    },
+    "guia-alimentar-populacao-brasileira-2014-p119-01": {
+      "fonte_id": "guia-alimentar-populacao-brasileira-2014",
+      "populacao": [
+        "geral"
+      ]
+    },
+    "guia-alimentar-populacao-brasileira-2014-p119-02": {
+      "fonte_id": "guia-alimentar-populacao-brasileira-2014",
+      "populacao": [
+        "criancas",
+        "adolescentes"
+      ]
+    },
+    "guia-alimentar-populacao-brasileira-2014-p119-03": {
+      "fonte_id": "guia-alimentar-populacao-brasileira-2014",
+      "populacao": [
+        "criancas"
+      ]
+    },
+    "guia-alimentar-populacao-brasileira-2014-p121-02": {
+      "fonte_id": "guia-alimentar-populacao-brasileira-2014",
+      "populacao": [
+        "criancas"
+      ]
+    },
+    "guia-alimentar-populacao-brasileira-2014-p121-03": {
+      "fonte_id": "guia-alimentar-populacao-brasileira-2014",
+      "populacao": [
+        "geral"
+      ]
+    },
+    "guia-alimentar-populacao-brasileira-2014-p121-04": {
+      "fonte_id": "guia-alimentar-populacao-brasileira-2014",
+      "populacao": [
+        "geral"
+      ]
+    },
+    "guia-alimentar-populacao-brasileira-2014-p122-02": {
+      "fonte_id": "guia-alimentar-populacao-brasileira-2014",
+      "populacao": [
+        "geral"
+      ]
+    },
+    "guia-alimentar-populacao-brasileira-2014-p124-04": {
+      "fonte_id": "guia-alimentar-populacao-brasileira-2014",
+      "populacao": [
+        "criancas"
+      ]
+    },
+    "guia-alimentar-populacao-brasileira-2014-p128-02": {
+      "fonte_id": "guia-alimentar-populacao-brasileira-2014",
+      "populacao": [
+        "geral"
+      ]
+    },
+    "guia-alimentar-populacao-brasileira-2014-p129-02": {
+      "fonte_id": "guia-alimentar-populacao-brasileira-2014",
+      "populacao": [
+        "criancas",
+        "adolescentes"
+      ]
+    },
+    "guia-alimentar-populacao-brasileira-2014-p134-03": {
+      "fonte_id": "guia-alimentar-populacao-brasileira-2014",
+      "populacao": [
+        "geral"
+      ]
+    },
+    "guia-alimentar-populacao-brasileira-2014-p141-01": {
+      "fonte_id": "guia-alimentar-populacao-brasileira-2014",
+      "populacao": [
+        "geral"
+      ]
+    },
+    "guia-alimentar-populacao-brasileira-2014-p141-03": {
+      "fonte_id": "guia-alimentar-populacao-brasileira-2014",
+      "populacao": [
+        "criancas"
+      ]
+    },
+    "guia-alimentar-populacao-brasileira-2014-p142-03": {
+      "fonte_id": "guia-alimentar-populacao-brasileira-2014",
+      "populacao": [
+        "gestacao_lactacao",
+        "criancas",
+        "idosos"
+      ]
+    },
+    "guia-alimentar-populacao-brasileira-2014-p143-02": {
+      "fonte_id": "guia-alimentar-populacao-brasileira-2014",
+      "populacao": [
+        "geral"
+      ]
+    },
+    "guia-alimentar-populacao-brasileira-2014-p143-03": {
+      "fonte_id": "guia-alimentar-populacao-brasileira-2014",
+      "populacao": [
+        "geral"
+      ]
+    },
+    "guia-alimentar-populacao-brasileira-2014-p144-01": {
+      "fonte_id": "guia-alimentar-populacao-brasileira-2014",
+      "populacao": [
+        "criancas",
+        "adolescentes"
+      ]
+    },
+    "louzada-ultraprocessados-micronutrientes-rsp-2015-p002-02": {
+      "fonte_id": "louzada-ultraprocessados-micronutrientes-rsp-2015",
+      "populacao": [
+        "criancas"
+      ]
+    },
+    "louzada-ultraprocessados-micronutrientes-rsp-2015-p002-03": {
+      "fonte_id": "louzada-ultraprocessados-micronutrientes-rsp-2015",
+      "populacao": [
+        "adolescentes",
+        "idosos",
+        "criancas"
+      ]
+    },
+    "louzada-ultraprocessados-micronutrientes-rsp-2015-p002-04": {
+      "fonte_id": "louzada-ultraprocessados-micronutrientes-rsp-2015",
+      "populacao": [
+        "geral"
+      ]
+    },
+    "louzada-ultraprocessados-micronutrientes-rsp-2015-p006-03": {
+      "fonte_id": "louzada-ultraprocessados-micronutrientes-rsp-2015",
+      "populacao": [
+        "gestacao_lactacao",
+        "criancas"
+      ]
+    },
+    "louzada-ultraprocessados-micronutrientes-rsp-2015-p007-01": {
+      "fonte_id": "louzada-ultraprocessados-micronutrientes-rsp-2015",
+      "populacao": [
+        "criancas"
+      ]
+    },
+    "louzada-ultraprocessados-perfil-nutricional-rsp-2015-p007-03": {
+      "fonte_id": "louzada-ultraprocessados-perfil-nutricional-rsp-2015",
+      "populacao": [
+        "geral"
+      ]
+    },
+    "louzada-ultraprocessados-perfil-nutricional-rsp-2015-p008-02": {
+      "fonte_id": "louzada-ultraprocessados-perfil-nutricional-rsp-2015",
+      "populacao": [
+        "geral"
+      ]
+    },
+    "louzada-ultraprocessados-perfil-nutricional-rsp-2015-p009-01": {
+      "fonte_id": "louzada-ultraprocessados-perfil-nutricional-rsp-2015",
+      "populacao": [
+        "geral"
+      ]
+    },
+    "martins-ultraprocessados-rsp-2013-p008-09": {
+      "fonte_id": "martins-ultraprocessados-rsp-2013",
+      "populacao": [
+        "geral"
+      ]
+    },
+    "monteiro-nova-classificacao-alimentos-csp-2010-p002-01": {
+      "fonte_id": "monteiro-nova-classificacao-alimentos-csp-2010",
+      "populacao": [
+        "geral"
+      ]
+    },
+    "monteiro-nova-classificacao-alimentos-csp-2010-p009-05": {
+      "fonte_id": "monteiro-nova-classificacao-alimentos-csp-2010",
+      "populacao": [
+        "adolescentes",
+        "criancas"
+      ]
+    },
+    "moreira-rodrigues-conhecimento-nutricional-suplementacao-2014-p004-04": {
+      "fonte_id": "moreira-rodrigues-conhecimento-nutricional-suplementacao-2014",
+      "populacao": [
+        "geral"
+      ]
+    },
+    "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p016-01": {
+      "fonte_id": "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016",
+      "populacao": [
+        "geral"
+      ]
+    },
+    "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p022-03": {
+      "fonte_id": "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016",
+      "populacao": [
+        "geral"
+      ]
+    },
+    "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p025-01": {
+      "fonte_id": "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016",
+      "populacao": [
+        "geral"
+      ]
+    },
+    "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p025-02": {
+      "fonte_id": "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016",
+      "populacao": [
+        "criancas"
+      ]
+    },
+    "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p028-03": {
+      "fonte_id": "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016",
+      "populacao": [
+        "diabetes"
+      ]
+    },
+    "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p029-01": {
+      "fonte_id": "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016",
+      "populacao": [
+        "geral"
+      ]
+    },
+    "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p038-01": {
+      "fonte_id": "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016",
+      "populacao": [
+        "geral"
+      ]
+    },
+    "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p049-02": {
+      "fonte_id": "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016",
+      "populacao": [
+        "geral"
+      ]
+    },
+    "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p056-02": {
+      "fonte_id": "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016",
+      "populacao": [
+        "geral"
+      ]
+    },
+    "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p061-01": {
+      "fonte_id": "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016",
+      "populacao": [
+        "gestacao_lactacao"
+      ]
+    },
+    "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p064-02": {
+      "fonte_id": "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016",
+      "populacao": [
+        "diabetes",
+        "dislipidemia"
+      ]
+    },
+    "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p067-02": {
+      "fonte_id": "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016",
+      "populacao": [
+        "diabetes",
+        "dislipidemia"
+      ]
+    },
+    "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p077-01": {
+      "fonte_id": "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016",
+      "populacao": [
+        "diabetes"
+      ]
+    },
+    "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p077-02": {
+      "fonte_id": "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016",
+      "populacao": [
+        "diabetes"
+      ]
+    },
+    "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p081-02": {
+      "fonte_id": "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016",
+      "populacao": [
+        "idosos",
+        "diabetes"
+      ]
+    },
+    "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p085-01": {
+      "fonte_id": "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016",
+      "populacao": [
+        "geral"
+      ]
+    },
+    "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p086-01": {
+      "fonte_id": "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016",
+      "populacao": [
+        "diabetes",
+        "dislipidemia"
+      ]
+    },
+    "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p091-01": {
+      "fonte_id": "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016",
+      "populacao": [
+        "hipertensao"
+      ]
+    },
+    "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p093-02": {
+      "fonte_id": "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016",
+      "populacao": [
+        "geral"
+      ]
+    },
+    "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p097-02": {
+      "fonte_id": "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016",
+      "populacao": [
+        "dislipidemia"
+      ]
+    },
+    "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p101-03": {
+      "fonte_id": "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016",
+      "populacao": [
+        "gestacao_lactacao"
+      ]
+    },
+    "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p109-01": {
+      "fonte_id": "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016",
+      "populacao": [
+        "diabetes"
+      ]
+    },
+    "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p109-03": {
+      "fonte_id": "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016",
+      "populacao": [
+        "diabetes"
+      ]
+    },
+    "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p113-02": {
+      "fonte_id": "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016",
+      "populacao": [
+        "gestacao_lactacao",
+        "criancas"
+      ]
+    },
+    "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p117-02": {
+      "fonte_id": "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016",
+      "populacao": [
+        "criancas"
+      ]
+    },
+    "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p117-03": {
+      "fonte_id": "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016",
+      "populacao": [
+        "geral"
+      ]
+    },
+    "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p121-01": {
+      "fonte_id": "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016",
+      "populacao": [
+        "diabetes"
+      ]
+    },
+    "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p121-02": {
+      "fonte_id": "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016",
+      "populacao": [
+        "diabetes"
+      ]
+    },
+    "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p122-01": {
+      "fonte_id": "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016",
+      "populacao": [
+        "diabetes"
+      ]
+    },
+    "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p128-01": {
+      "fonte_id": "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016",
+      "populacao": [
+        "geral"
+      ]
+    },
+    "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p145-01": {
+      "fonte_id": "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016",
+      "populacao": [
+        "geral"
+      ]
+    },
+    "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p147-02": {
+      "fonte_id": "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016",
+      "populacao": [
+        "dislipidemia"
+      ]
+    },
+    "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p150-01": {
+      "fonte_id": "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016",
+      "populacao": [
+        "geral"
+      ]
+    },
+    "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p150-02": {
+      "fonte_id": "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016",
+      "populacao": [
+        "geral"
+      ]
+    },
+    "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p153-01": {
+      "fonte_id": "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016",
+      "populacao": [
+        "geral"
+      ]
+    },
+    "protocolos-guia-alimentar-fasciculo1-2021-p012-04": {
+      "fonte_id": "protocolos-guia-alimentar-fasciculo1-2021",
+      "populacao": [
+        "criancas",
+        "adolescentes",
+        "idosos",
+        "gestacao_lactacao"
+      ]
+    },
+    "protocolos-guia-alimentar-fasciculo1-2021-p015-04": {
+      "fonte_id": "protocolos-guia-alimentar-fasciculo1-2021",
+      "populacao": [
+        "idosos",
+        "gestacao_lactacao",
+        "criancas",
+        "adolescentes"
+      ]
+    },
+    "protocolos-guia-alimentar-fasciculo1-2021-p017-04": {
+      "fonte_id": "protocolos-guia-alimentar-fasciculo1-2021",
+      "populacao": [
+        "gestacao_lactacao",
+        "criancas",
+        "adolescentes",
+        "idosos"
+      ]
+    },
+    "protocolos-guia-alimentar-fasciculo1-2021-p020-03": {
+      "fonte_id": "protocolos-guia-alimentar-fasciculo1-2021",
+      "populacao": [
+        "geral"
+      ]
+    },
+    "protocolos-guia-alimentar-fasciculo1-2021-p021-04": {
+      "fonte_id": "protocolos-guia-alimentar-fasciculo1-2021",
+      "populacao": [
+        "geral"
+      ]
+    },
+    "protocolos-guia-alimentar-fasciculo1-2021-p025-01": {
+      "fonte_id": "protocolos-guia-alimentar-fasciculo1-2021",
+      "populacao": [
+        "criancas",
+        "adolescentes"
+      ]
+    },
+    "rossetti-universitarios-consumo-alimentar-san-2015-p002-02": {
+      "fonte_id": "rossetti-universitarios-consumo-alimentar-san-2015",
+      "populacao": [
+        "geral"
+      ]
+    },
+    "rossetti-universitarios-consumo-alimentar-san-2015-p002-03": {
+      "fonte_id": "rossetti-universitarios-consumo-alimentar-san-2015",
+      "populacao": [
+        "adolescentes"
+      ]
+    },
+    "salvi-estudantes-enfermagem-sono-reben-2020-p003-04": {
+      "fonte_id": "salvi-estudantes-enfermagem-sono-reben-2020",
+      "populacao": [
+        "geral"
+      ]
+    },
+    "salvi-estudantes-enfermagem-sono-reben-2020-p005-01": {
+      "fonte_id": "salvi-estudantes-enfermagem-sono-reben-2020",
+      "populacao": [
+        "geral"
+      ]
+    },
+    "salvi-estudantes-enfermagem-sono-reben-2020-p005-08": {
+      "fonte_id": "salvi-estudantes-enfermagem-sono-reben-2020",
+      "populacao": [
+        "adolescentes"
+      ]
+    },
+    "santos-barreiras-frutas-verduras-csc-2019-p002-02": {
+      "fonte_id": "santos-barreiras-frutas-verduras-csc-2019",
+      "populacao": [
+        "diabetes",
+        "hipertensao"
+      ]
+    },
+    "santos-barreiras-frutas-verduras-csc-2019-p002-04": {
+      "fonte_id": "santos-barreiras-frutas-verduras-csc-2019",
+      "populacao": [
+        "geral"
+      ]
+    },
+    "santos-barreiras-frutas-verduras-csc-2019-p009-03": {
+      "fonte_id": "santos-barreiras-frutas-verduras-csc-2019",
+      "populacao": [
+        "idosos"
+      ]
+    },
+    "sban-agua-hidratacao-saude-2016-p008-02": {
+      "fonte_id": "sban-agua-hidratacao-saude-2016",
+      "populacao": [
+        "criancas",
+        "adolescentes",
+        "gestacao_lactacao"
+      ]
+    },
+    "sban-agua-hidratacao-saude-2016-p008-05": {
+      "fonte_id": "sban-agua-hidratacao-saude-2016",
+      "populacao": [
+        "idosos",
+        "criancas"
+      ]
+    },
+    "sban-agua-hidratacao-saude-2016-p008-07": {
+      "fonte_id": "sban-agua-hidratacao-saude-2016",
+      "populacao": [
+        "gestacao_lactacao"
+      ]
+    },
+    "sban-agua-hidratacao-saude-2016-p009-04": {
+      "fonte_id": "sban-agua-hidratacao-saude-2016",
+      "populacao": [
+        "idosos",
+        "criancas",
+        "adolescentes",
+        "gestacao_lactacao"
+      ]
+    },
+    "sban-agua-hidratacao-saude-2016-p009-05": {
+      "fonte_id": "sban-agua-hidratacao-saude-2016",
+      "populacao": [
+        "criancas",
+        "idosos",
+        "gestacao_lactacao"
+      ]
+    },
+    "sban-agua-hidratacao-saude-2016-p009-06": {
+      "fonte_id": "sban-agua-hidratacao-saude-2016",
+      "populacao": [
+        "gestacao_lactacao",
+        "criancas",
+        "idosos"
+      ]
+    },
+    "sban-agua-hidratacao-saude-2016-p010-01": {
+      "fonte_id": "sban-agua-hidratacao-saude-2016",
+      "populacao": [
+        "gestacao_lactacao",
+        "criancas"
+      ]
+    },
+    "sban-agua-hidratacao-saude-2016-p011-01": {
+      "fonte_id": "sban-agua-hidratacao-saude-2016",
+      "populacao": [
+        "criancas",
+        "adolescentes"
+      ]
+    },
+    "sban-agua-hidratacao-saude-2016-p011-02": {
+      "fonte_id": "sban-agua-hidratacao-saude-2016",
+      "populacao": [
+        "geral"
+      ]
+    },
+    "sban-agua-hidratacao-saude-2016-p011-03": {
+      "fonte_id": "sban-agua-hidratacao-saude-2016",
+      "populacao": [
+        "criancas"
+      ]
+    },
+    "sban-agua-hidratacao-saude-2016-p012-06": {
+      "fonte_id": "sban-agua-hidratacao-saude-2016",
+      "populacao": [
+        "hipertensao",
+        "dislipidemia"
+      ]
+    },
+    "sban-agua-hidratacao-saude-2016-p013-02": {
+      "fonte_id": "sban-agua-hidratacao-saude-2016",
+      "populacao": [
+        "geral"
+      ]
+    },
+    "sban-agua-hidratacao-saude-2016-p013-03": {
+      "fonte_id": "sban-agua-hidratacao-saude-2016",
+      "populacao": [
+        "idosos",
+        "criancas",
+        "adolescentes"
+      ]
+    },
+    "sbme-modificacoes-dieteticas-suplementos-rbme-2009-p001-04": {
+      "fonte_id": "sbme-modificacoes-dieteticas-suplementos-rbme-2009",
+      "populacao": [
+        "adolescentes"
+      ]
+    },
+    "sbme-modificacoes-dieteticas-suplementos-rbme-2009-p002-02": {
+      "fonte_id": "sbme-modificacoes-dieteticas-suplementos-rbme-2009",
+      "populacao": [
+        "gestacao_lactacao"
+      ]
+    },
+    "sbme-modificacoes-dieteticas-suplementos-rbme-2009-p003-09": {
+      "fonte_id": "sbme-modificacoes-dieteticas-suplementos-rbme-2009",
+      "populacao": [
+        "gestacao_lactacao"
+      ]
+    },
+    "sbme-modificacoes-dieteticas-suplementos-rbme-2009-p006-09": {
+      "fonte_id": "sbme-modificacoes-dieteticas-suplementos-rbme-2009",
+      "populacao": [
+        "idosos"
+      ]
+    },
+    "sbme-modificacoes-dieteticas-suplementos-rbme-2009-p007-02": {
+      "fonte_id": "sbme-modificacoes-dieteticas-suplementos-rbme-2009",
+      "populacao": [
+        "idosos"
+      ]
+    },
+    "sbme-modificacoes-dieteticas-suplementos-rbme-2009-p007-04": {
+      "fonte_id": "sbme-modificacoes-dieteticas-suplementos-rbme-2009",
+      "populacao": [
+        "hipertensao",
+        "diabetes"
+      ]
+    },
+    "sbme-modificacoes-dieteticas-suplementos-rbme-2009-p009-04": {
+      "fonte_id": "sbme-modificacoes-dieteticas-suplementos-rbme-2009",
+      "populacao": [
+        "geral"
+      ]
+    },
+    "sbme-modificacoes-dieteticas-suplementos-rbme-2009-p009-16": {
+      "fonte_id": "sbme-modificacoes-dieteticas-suplementos-rbme-2009",
+      "populacao": [
+        "geral"
+      ]
+    },
+    "sbme-modificacoes-dieteticas-suplementos-rbme-2009-p010-08": {
+      "fonte_id": "sbme-modificacoes-dieteticas-suplementos-rbme-2009",
+      "populacao": [
+        "geral"
+      ]
+    },
+    "sbme-modificacoes-dieteticas-suplementos-rbme-2009-p010-10": {
+      "fonte_id": "sbme-modificacoes-dieteticas-suplementos-rbme-2009",
+      "populacao": [
+        "criancas",
+        "adolescentes"
+      ]
+    },
+    "souza-backes-universitarios-csc-2020-p005-01": {
+      "fonte_id": "souza-backes-universitarios-csc-2020",
+      "populacao": [
+        "geral"
+      ]
+    }
+  }
+}

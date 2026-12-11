@@ -119,6 +119,9 @@ uv run python -m src.evaluation.consulta_ingles gerar|buscar|lotes|importar|rela
 # a busca é montada por src/retrieval/busca_saude_fisica.py, o mesmo módulo do produto)
 uv run python -m src.evaluation.busca_saude_fisica gerar|buscar|lotes|importar|relatorio --conjunto dev|confirmacao
 
+# População do Trecho em Nutrição (issue #202; eval/populacao/criterios.md; rotular exige o Ollama; filtro desligado)
+uv run python -m src.evaluation.populacao rotular|aplicar|dividir|candidatos|lote|desempate|importar|medir [--split dev]
+
 # Golden set de Saúde Física (issue #98; informativo; --incluir-test para ler o holdout)
 uv run python -m src.evaluation.golden_saude_fisica validar [--incluir-test]
 uv run python -m src.evaluation.golden_saude_fisica estatisticas [--incluir-test]

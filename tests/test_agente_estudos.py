@@ -114,6 +114,7 @@ def test_schema_e_manifesto_suportam_area_estudos(tmp_path):
         "licenca": "pendente",
         "approval_status": "pendente",
         "area": "estudos",
+        "populacao": ["geral"],
     }
     jsonschema.validate(instance=trecho, schema=schema)
     chunk = trecho_para_chunk(trecho)

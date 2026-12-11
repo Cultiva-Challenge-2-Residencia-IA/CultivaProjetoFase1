@@ -77,6 +77,9 @@ HISTORICO_DB_PATH = Path(os.getenv("CULTIVA_HISTORICO_DB", str(DATA_DIR / "conve
 # CULTIVA_JANELA_HISTORICO mensagens (20). As respostas do assistente entram encurtadas.
 JANELA_HISTORICO = int(os.getenv("CULTIVA_JANELA_HISTORICO", "20"))
 ORCAMENTO_HISTORICO_TOKENS = int(os.getenv("CULTIVA_HISTORICO_TOKENS", "2500"))
+# Com o modelo externo escolhido no App, a janela do modelo é muito maior que a do local (OLLAMA_NUM_CTX).
+JANELA_HISTORICO_EXTERNO = int(os.getenv("CULTIVA_JANELA_HISTORICO_EXTERNO", "40"))
+ORCAMENTO_HISTORICO_TOKENS_EXTERNO = int(os.getenv("CULTIVA_HISTORICO_TOKENS_EXTERNO", "8000"))
 # Fatos do Usuário (issue #112): a memória fica desligada até o Usuário aceitar (opt-in). Sem App, o
 # aceite vem da API; CULTIVA_MEMORIA_PADRAO vale para quem ainda não respondeu, só em testes e uso
 # local com dados sintéticos: "desligada" (padrão), "ligada" ou "ligada_com_saude".
@@ -206,6 +209,13 @@ GROQ_TIMEOUT = float(os.getenv("GROQ_TIMEOUT", "30.0"))
 # Visão do Groq, só no reserva da importação de documentos e só com consentimento do pedido (ADR 0003, adendo).
 GROQ_VISION_MODEL = os.getenv("GROQ_VISION_MODEL", "meta-llama/llama-4-scout-17b-16e-instruct")
 
+# Modelo externo que a pessoa escolhe no App (`modelo: "externo"`), proposta do adendo ao ADR 0003. Sem a chave,
+# a opção fica indisponível. A reserva do Ollama (`permitir_externo`) e a visão continuam só no Groq.
+DEEPSEEK_API_KEY = os.getenv("DEEPSEEK_API_KEY", "")
+DEEPSEEK_BASE_URL = os.getenv("DEEPSEEK_BASE_URL", "https://api.deepseek.com")
+DEEPSEEK_MODEL = os.getenv("DEEPSEEK_MODEL", "deepseek-flash")
+DEEPSEEK_TIMEOUT = float(os.getenv("DEEPSEEK_TIMEOUT", "90.0"))
+
 # Configurações do Modelo Local (Ollama - Fallback Opcional)
 OLLAMA_BASE_URL = os.getenv("OLLAMA_BASE_URL", "http://localhost:11434")
 # Modelo principal e reserva escolhidos por medição na issue #55 (ADR 0004).
@@ -311,6 +321,9 @@ FILTRO_RELEVANCIA_NUTRICAO = _ligado("CULTIVA_FILTRO_RELEVANCIA_NUTRICAO", "fals
 # Em Nutrição, o cross-encoder não separou cobertos de sem cobertura (1 de 6) e o filtro segue desligado.
 FILTRO_RELEVANCIA_SAUDE_FISICA = _ligado("CULTIVA_FILTRO_RELEVANCIA_SAUDE_FISICA", "true")
 FILTRO_RELEVANCIA_ESTUDOS = _ligado("CULTIVA_FILTRO_RELEVANCIA_ESTUDOS", "false")
+# Filtro de população do Trecho em Nutrição (issue #202): Trecho de gestação, diabetes etc. só vai à síntese
+# quando a pergunta ou os Fatos do Usuário citam essa população. Critérios em eval/populacao/criterios.md.
+FILTRO_POPULACAO_NUTRICAO = _ligado("CULTIVA_FILTRO_POPULACAO_NUTRICAO", "false")
 FILTRO_RELEVANCIA_LIMIAR = float(os.getenv("FILTRO_RELEVANCIA_LIMIAR", "0.146"))
 # Limiar por área (issue #118): a escala do cross-encoder muda com o idioma das fontes (português em
 # Nutrição, inglês em Saúde Física). Sem o valor da área, vale o FILTRO_RELEVANCIA_LIMIAR.
@@ -330,6 +343,11 @@ AVALIADOR_EVIDENCIA_SAUDE_FISICA = _ligado("CULTIVA_AVALIADOR_EVIDENCIA_SAUDE_FI
 AVALIADOR_EVIDENCIA_VERSAO = os.getenv("CULTIVA_AVALIADOR_EVIDENCIA_VERSAO", "v1").strip().lower()
 if AVALIADOR_EVIDENCIA_VERSAO not in ("v1", "v2", "v3"):
     raise ValueError(f"CULTIVA_AVALIADOR_EVIDENCIA_VERSAO deve ser v1, v2 ou v3, e veio {AVALIADOR_EVIDENCIA_VERSAO!r}")
+# Versão do prompt da síntese de Nutrição e de Saúde Física (issue #134, eval/prompt_v6/criterios.md):
+# v4 (#67) ou v6 (resposta direta à pergunta primeiro, com exemplos). O v4 fica até a decisão da régua.
+PROMPT_SINTESE = os.getenv("CULTIVA_PROMPT_SINTESE", "v4").strip().lower()
+if PROMPT_SINTESE not in ("v4", "v6"):
+    raise ValueError(f"CULTIVA_PROMPT_SINTESE deve ser v4 ou v6, e veio {PROMPT_SINTESE!r}")
 # Trecho hipotético (HyDE) na busca só do Agente de Saúde Física (CULTIVA_HYDE_NA_BUSCA vale para as
 # duas). Desligado pela regra do dev: com o e5-large, MRR da fonte +0,037 (a regra pede +0,05), e as
 # duas consultas extras levam o agente de cerca de 1,3 s para 4,2 s. Com o MiniLM: +0,075 no dev, −0,042 no test.

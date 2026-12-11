@@ -28,20 +28,20 @@ import inspect
 import logging
 import re
 import time
-from typing import Any, Callable, Dict, Iterable, List, Mapping, Optional, Protocol, Sequence
+from typing import Any, Callable, Dict, Iterable, List, Mapping, Optional, Protocol, Sequence, Tuple
 
 from pydantic import BaseModel, Field
 
 from src.chat.fatos import FatosSQLite
 from src.chat.lacunas import LacunasSQLite
-from src.agent.contexto_externo import LIMITE_EXTERNO
+from src.agent.contexto_externo import ESCOLHEU_EXTERNO, LIMITE_EXTERNO
 from src.agent.llm_client import EXIGE_LLM, EXTERNO_PERMITIDO
 from src.config import (ACOES_PROPOSTAS, AGENTES_EM_PARALELO, CONSULTA_INGLES_SAUDE_FISICA, FATOS_ESCOLHA, FATOS_PRAZO_DIAS, FATOS_RESTRICAO_SEMPRE_NUTRICAO,
                         HYDE_NA_BUSCA, HYDE_NA_BUSCA_SAUDE_FISICA,
-                        INTENCAO_LLM, JANELA_HISTORICO, MEMORIA_PADRAO, ORCAMENTO_HISTORICO_TOKENS, REDACAO_LLM, REGISTRO_LACUNAS,
+                        INTENCAO_LLM, JANELA_HISTORICO, JANELA_HISTORICO_EXTERNO, ORCAMENTO_HISTORICO_TOKENS_EXTERNO, MEMORIA_PADRAO, ORCAMENTO_HISTORICO_TOKENS, REDACAO_LLM, REGISTRO_LACUNAS,
                         SUBPERGUNTA_NA_BUSCA_ESTUDOS, SUBPERGUNTA_NA_BUSCA_NUTRICAO,
                         SUBPERGUNTA_NA_BUSCA_SAUDE_FISICA, TOP_K_FINAL)
-from src.agent.estado_ollama import estado_por_mensagem
+from src.agent.estado_ollama import estado_por_mensagem, marcar_fora
 from src.agent.guardrails import LAW_8234_COMPLIANCE_NOTICE
 from src.agents.fisica.guardrail import AVISO_LEI_9696
 from src.guardrails.injection import MENSAGEM_INJECAO, has_prompt_injection
@@ -707,23 +707,30 @@ class ServicoDeChat:
     def enviar(self, chat: str, usuario_id: str, conversa_id: str, mensagem: str,
                top_k: int = TOP_K_FINAL, permitir_externo: bool = False,
                compartilhar_texto: bool = False,
-               contexto: Optional[ContextoDoApp] = None) -> RespostaDoChat:
-        """`permitir_externo`: o Usuário consentiu o envio da mensagem ao Groq se o Ollama estiver fora (ADR 0003).
+               contexto: Optional[ContextoDoApp] = None, modelo: Optional[str] = None) -> RespostaDoChat:
+        """`modelo`: escolha feita no App, que manda no envio externo ("externo" nunca tenta o Ollama; "cultiva"
+        nunca envia para fora). `permitir_externo`: o Usuário consentiu o envio da mensagem ao Groq se o Ollama estiver fora (ADR 0003).
         Os portões de risco e de alerta respondem antes e nunca dependem do LLM."""
         # `compartilhar_texto`: o Usuário aceitou que o texto mascarado da conversa vá aos traces do Langfuse
         # (ADR 0003, decisão 8). Sem o aceite, os traces levam só metadados.
+        if modelo is not None:
+            permitir_externo = modelo == "externo"
+        escolha = ESCOLHEU_EXTERNO.set(modelo == "externo")
         marcas = (EXIGE_LLM.set(self.exigir_llm), EXTERNO_PERMITIDO.set(permitir_externo),
                   LIMITE_EXTERNO.set({"atingido": False}),
                   definir_texto_permitido(texto_do_chat_permitido(compartilhar_texto)))
         try:
             # Estado do Ollama por mensagem (issue #207): só no produto, que exige o LLM.
             with estado_por_mensagem(self.exigir_llm):
+                if modelo == "externo":
+                    marcar_fora()  # o Ollama não é tentado: tudo segue pelo provedor escolhido
                 return self._enviar(chat, usuario_id, conversa_id, mensagem, top_k, contexto=contexto)
         finally:
             restaurar_texto_permitido(marcas[3])
             LIMITE_EXTERNO.reset(marcas[2])
             EXTERNO_PERMITIDO.reset(marcas[1])
             EXIGE_LLM.reset(marcas[0])
+            ESCOLHEU_EXTERNO.reset(escolha)
 
     def _enviar(self, chat: str, usuario_id: str, conversa_id: str, mensagem: str, top_k: int,
                 contexto: Optional[ContextoDoApp] = None) -> RespostaDoChat:
@@ -813,14 +820,22 @@ class ServicoDeChat:
                               "[tentativa de prompt injection]", MENSAGEM_INJECAO)
         return None
 
+    def _limites_do_historico(self) -> Tuple[int, int]:
+        """(mensagens, tokens): maiores quando a pessoa escolheu o modelo externo."""
+        if ESCOLHEU_EXTERNO.get():
+            return (max(self.janela, JANELA_HISTORICO_EXTERNO),
+                    max(self.orcamento_historico, ORCAMENTO_HISTORICO_TOKENS_EXTERNO))
+        return self.janela, self.orcamento_historico
+
     def _historico(self, chat: str, usuario_id: str, conversa_id: str) -> List[Mensagem]:
         # A Conversa atual tem prioridade no orçamento; o que sobra vai aos Chats de área (Chat geral).
-        proprio = no_orcamento(self.historico.recentes(usuario_id, conversa_id, self.janela), self.orcamento_historico)
+        janela, orcamento = self._limites_do_historico()
+        proprio = no_orcamento(self.historico.recentes(usuario_id, conversa_id, janela), orcamento)
         if chat != CHAT_GERAL:
             return proprio
-        restante = self.orcamento_historico - sum(tokens_estimados(m.texto) for m in proprio)
+        restante = orcamento - sum(tokens_estimados(m.texto) for m in proprio)
         dos_chats_de_area = no_orcamento(
-            self.historico.recentes_de_chats(usuario_id, AREAS, self.janela, conversa_id), restante)
+            self.historico.recentes_de_chats(usuario_id, AREAS, janela, conversa_id), restante)
         return dos_chats_de_area + proprio
 
     def _rotear(self, chat: str, mensagem: str, historico: Sequence[Mensagem],
@@ -911,7 +926,7 @@ class ServicoDeChat:
             return self._fixa(chat, usuario_id, conversa_id, "conversa", mensagem,
                               resposta_social(chat, social_pelas_regras, primeira), pelas_regras)
         historico = self._historico(chat, usuario_id, conversa_id)
-        historico_proprio = self.historico.recentes(usuario_id, conversa_id, self.janela)
+        historico_proprio = self.historico.recentes(usuario_id, conversa_id, self._limites_do_historico()[0])
         # Projetor de contexto (issue #112): os candidatos vão à reescrita, que escolhe por Subpergunta.
         candidatos = self._candidatos(usuario_id) if (self.llm is not None and self.reescrita_com_llm) else []
         inicio = time.perf_counter()

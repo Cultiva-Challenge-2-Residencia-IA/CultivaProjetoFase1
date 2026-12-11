@@ -14,6 +14,7 @@ from src.config import (
     AVALIADOR_EVIDENCIA_SAUDE_FISICA,
     FILTRO_RELEVANCIA_LIMIAR_NUTRICAO,
     FILTRO_RELEVANCIA_LIMIAR_SAUDE_FISICA,
+    FILTRO_POPULACAO_NUTRICAO,
     FILTRO_RELEVANCIA_NUTRICAO,
     FILTRO_RELEVANCIA_SAUDE_FISICA,
     PRESCRICAO_LLM,
@@ -83,6 +84,7 @@ class NutritionConsultantBaseline:
         reranker_na_busca: Optional[bool] = None,
         filtro_relevancia: Optional[bool] = None,
         avaliador_evidencia: Optional[bool] = None,
+        filtro_populacao: Optional[bool] = None,
     ) -> None:
         self.chunker = ContextualChunker()
         # Base padrão: Trechos do corpus curado (ADR 0002), com o gate de aprovação.
@@ -113,6 +115,9 @@ class NutritionConsultantBaseline:
             candidatos_reranker=RERANKER_CANDIDATOS,
         )
         self.filtro_reranker = reranker if filtro_relevancia else None
+        # Filtro de população do Trecho (issue #202): só em Nutrição, onde os Trechos têm o rótulo revisado.
+        self.filtro_populacao = (FILTRO_POPULACAO_NUTRICAO if filtro_populacao is None else filtro_populacao) and (
+            self.area == "nutricao")
         self.reranker_cruzado = reranker
         self.filtro_limiar = (FILTRO_RELEVANCIA_LIMIAR_SAUDE_FISICA if self.area == "saude_fisica"
                               else FILTRO_RELEVANCIA_LIMIAR_NUTRICAO)
