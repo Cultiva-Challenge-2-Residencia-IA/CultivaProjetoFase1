@@ -11,10 +11,13 @@ encaminhamento a profissional.
 
 from dataclasses import dataclass
 import json
+import re
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
+from src.agents.estudos.guardrail import DIAGNOSTICO_ESTUDOS, PRESCRICAO_ESTUDOS
 from src.guardrails.injection import has_prompt_injection, instrucao_ao_assistente
 from src.orquestrador.roteamento import AREA_ESTUDOS, AREA_NUTRICAO, AREA_SAUDE_FISICA
+from src.retrieval.hybrid_retriever import normalize_text
 
 AREA_TRANSVERSAL = "transversal"
 CATEGORIA_CONDICAO_SAUDE = "condicao_saude"
@@ -39,6 +42,19 @@ CATEGORIAS: Dict[str, Tuple[str, str]] = {
 }
 
 MAX_CARACTERES_DO_FATO = 160
+
+
+def contem_condicao_de_saude(texto: str) -> bool:
+    """Detecta diagnóstico, transtorno clínico ou medicamento para não vazar em `dificuldade_estudo` (LGPD, art. 11)."""
+    norm = normalize_text(texto)
+    if any(re.search(p, norm) for p, _ in DIAGNOSTICO_ESTUDOS + PRESCRICAO_ESTUDOS):
+        return True
+    return bool(re.search(
+        r"\b(tdah|dislexia|autism\w*|tea|ansiedad\w*|depress\w*|bipolar\w*|toc|"
+        r"ritalina|venvanse|metilfenidato|lisdexanfetamina|medicament\w*|remedi\w*|"
+        r"transtorn\w*|diagnostic\w*|psiquiatr\w*)\b",
+        norm,
+    ))
 
 
 def fato_seguro(texto: str) -> bool:
@@ -86,6 +102,7 @@ SISTEMA_EXTRACAO = "\n".join([
     "2. Uma frase curta por fato, em terceira pessoa (ex.: \"pratica musculação 4 vezes por semana\").",
     "3. Não deduza nem diagnostique: só o que está escrito.",
     "4. Sem nada a extrair, devolva a lista vazia.",
+    "5. Diagnóstico, transtorno, condição clínica ou medicamento (ex.: TDAH, dislexia, ansiedade, depressão, ritalina) vão só em \"condicao_saude\", nunca em \"dificuldade_estudo\".",
     "",
     'Responda só com JSON: {"fatos": [{"categoria": "...", "texto": "..."}]}',
 ])
@@ -107,6 +124,8 @@ def extrair_fatos(mensagem: str, llm, permitir_saude: bool) -> List[Tuple[str, s
         texto = " ".join(str(item.get("texto") or "").split())[:MAX_CARACTERES_DO_FATO]
         if categoria not in CATEGORIAS or not texto:
             continue
+        if categoria == "dificuldade_estudo" and contem_condicao_de_saude(texto):
+            categoria = CATEGORIA_CONDICAO_SAUDE
         if categoria == CATEGORIA_CONDICAO_SAUDE and not permitir_saude:
             continue
         fatos.append((categoria, texto))
