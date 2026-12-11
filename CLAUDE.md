@@ -26,6 +26,7 @@ Detalhe de cada módulo, decisões e números: [`docs/agentes/estado-do-codigo.m
 - `src/guardrails/`: risco (léxico e camada LLM local), sinal de alerta (léxico e camada LLM ligada por padrão via `CULTIVA_ALERTA_LLM`), prompt injection e máscara de dados pessoais.
 - `src/chat/`: serviço dos chats, Histórico, autenticação, Fatos do Usuário e lacunas; `src/api.py` expõe os endpoints.
 - `src/multimodal/`: PDF e foto enviados pelo usuário, só em memória (RNF26).
+- `src/operacao/`: operação em produção, só com a biblioteca padrão e o `httpx` (não importa o resto do produto): vigia da VPS, alertas por limite, drift semanal, leitura das métricas do Langfuse, envio pelo Telegram e log de acesso em JSON. Limites em `eval/operacao.toml`.
 - `src/evaluation/` e `eval/`: benchmarks, régua de perguntas reais, golden sets e resultados; `eval/holdouts.sha256.json` protege os `test`.
 - `src/observabilidade.py`: Langfuse opcional (ADR 0003); o Contexto do App é ocultado do início ao fim de cada pedido (inclusive valores curtos e a forma com a máscara de dados pessoais), sem armazenamento global. O span raiz `chat` abre antes dos portões; a falha do Ollama coberta pelo modelo externo e o 503 saem como WARNING (issue #207).
 - ADRs em `docs/adrs/`; vocabulário em `GLOSSARY.md`; padrões de revisão em `CODING_STANDARDS.md`.
@@ -150,6 +151,11 @@ uv run python -m src.demo_multimodal --salvar-artefatos
 
 # Experimento no Langfuse (opcional; exige uv sync --group observabilidade e as variáveis do .env.example)
 uv run python -m src.evaluation.langfuse_experimento --config completo --split dev
+
+# Operação em produção (src/operacao; infra/README.md, seção Monitoramento e alertas). Precisam das chaves do Langfuse de produção:
+uv run python -m src.operacao.limites [--estado .estado/limites.json]   # alertas por limite (workflow Monitoramento, de hora em hora)
+uv run python -m src.operacao.drift                                      # drift da semana contra as 4 anteriores (workflow Drift)
+uv run python -m src.operacao.vigia --teste                              # mensagem de teste pelo Telegram; --loop 300 é o serviço da VPS
 
 # Deploy na VPS (issue #160; passo a passo, índice vetorial calculado fora da VPS e Funnel em infra/README.md).
 # Automático a cada push na main, que só recebe PR com o CI verde (issue #163, .github/workflows/deploy.yml): a imagem vai
