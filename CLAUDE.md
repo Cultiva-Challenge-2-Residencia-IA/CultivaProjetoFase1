@@ -23,7 +23,7 @@ Detalhe de cada módulo, decisões e números: [`docs/agentes/estado-do-codigo.m
 - `src/retrieval/`: busca híbrida (BM25 + ChromaDB com e5-large, RRF, 2 Trechos por documento), cache de vetores, reranker cross-encoder, TACO e grafo causal; a busca de Saúde Física (glossário, consulta em inglês, HyDE e o que o filtro julga) é montada num lugar só, `busca_saude_fisica.py` (issue #228).
 - `src/orquestrador/`: grafo principal (portões antes de qualquer agente), reescrita, roteamento, conversa social, redator, Fatos do Usuário e Sincronizador.
 - `src/agent/`, `src/agents/`: Agente de Nutrição (subgrafo em `src/agents/nutricao/grafo.py`), Agente de Saúde Física (`src/agents/fisica/`), Agente de Estudos (`src/agents/estudos/`), cliente do LLM (Ollama local, ADR 0004) e guardrails legais (Lei 8.234 e 9.696).
-- `src/guardrails/`: risco (léxico e camada LLM local), sinal de alerta, prompt injection e máscara de dados pessoais.
+- `src/guardrails/`: risco (léxico e camada LLM local), sinal de alerta (léxico e camada LLM ligada por padrão via `CULTIVA_ALERTA_LLM`), prompt injection e máscara de dados pessoais.
 - `src/chat/`: serviço dos chats, Histórico, autenticação, Fatos do Usuário e lacunas; `src/api.py` expõe os endpoints.
 - `src/multimodal/`: PDF e foto enviados pelo usuário, só em memória (RNF26).
 - `src/evaluation/` e `eval/`: benchmarks, régua de perguntas reais, golden sets e resultados; `eval/holdouts.sha256.json` protege os `test`.

@@ -162,3 +162,15 @@ def test_a_flag_e_lida_na_criacao_do_classificador(monkeypatch):
     assert classificador.com_alerta is True and classificador.limiar_alerta == 6
     monkeypatch.setattr("src.config.ALERTA_LLM", False)
     assert ClassificadorRiscoLLM("gemma4:e4b").com_alerta is False
+
+
+def test_alerta_llm_vem_ligada_por_padrao(monkeypatch):
+    import importlib
+    from src import config
+
+    monkeypatch.delenv("CULTIVA_ALERTA_LLM", raising=False)
+    try:
+        importlib.reload(config)
+        assert config.ALERTA_LLM is True
+    finally:
+        importlib.reload(config)

@@ -350,12 +350,17 @@ def resumo_trechos(retrieved: List[Any]) -> List[Dict[str, Any]]:
 def tipo_de_resposta(resposta: Any) -> str:
     """Caminho que produziu a resposta, para filtrar e contar no painel do Langfuse.
 
-    "risco", "risco_llm", "prompt_injection" e "nao_sei" são respostas fixas; os demais valores são o
-    `fundamentacao_status` da síntese (citação por frase, issue #12).
+    "risco", "risco_llm", "alerta", "prompt_injection" e "nao_sei" são respostas fixas; os demais
+    valores são o `fundamentacao_status` da síntese (citação por frase, issue #12).
     """
     if resposta.risk_triggered:
         # Camada que acionou (#48): o léxico ou a camada LLM local.
         return "risco_llm" if getattr(resposta, "risk_layer", None) == "llm" else "risco"
+    if (
+        getattr(resposta, "retrieval_mode", None) == "ALERT_FIXED_MESSAGE"
+        or getattr(resposta, "intent_category", None) == "ALERT_SIGN"
+    ):
+        return "alerta"
     if resposta.prompt_injection_detected:
         return "prompt_injection"
     if resposta.fundamentacao_status:

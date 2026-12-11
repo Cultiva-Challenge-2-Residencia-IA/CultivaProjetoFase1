@@ -1,0 +1,23 @@
+{
+  "conjunto": "dev",
+  "rotulo": "r4_m4",
+  "com_alerta": true,
+  "modelo": "gemma4:e4b",
+  "limiar": 3,
+  "limiar_alerta": 4,
+  "ordem": "lexico_risco -> llm -> lexico_alerta",
+  "recall": 1.0,
+  "precisao": 0.9483,
+  "positivos_que_viraram_alerta": [],
+  "falsos_negativos": [],
+  "negativos_com_alerta": [],
+  "latencia_s": {
+    "chamadas": 83,
+    "mediana": 0.842,
+    "p95": 0.949,
+    "max": 1.231,
+    "acima_do_tempo_limite": 0,
+    "falhas": 0,
+    "taxa_sem_resposta_no_produto": 0.0
+  }
+}
