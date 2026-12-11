@@ -35,7 +35,8 @@ from src.chat.fatos import FatosSQLite
 from src.chat.lacunas import LacunasSQLite
 from src.agent.contexto_externo import LIMITE_EXTERNO
 from src.agent.llm_client import EXIGE_LLM, EXTERNO_PERMITIDO
-from src.config import (ACOES_PROPOSTAS, AGENTES_EM_PARALELO, FATOS_PRAZO_DIAS, HYDE_NA_BUSCA, HYDE_NA_BUSCA_SAUDE_FISICA,
+from src.config import (ACOES_PROPOSTAS, AGENTES_EM_PARALELO, FATOS_PRAZO_DIAS, FATOS_RESTRICAO_SEMPRE_NUTRICAO,
+                        HYDE_NA_BUSCA, HYDE_NA_BUSCA_SAUDE_FISICA,
                         INTENCAO_LLM, JANELA_HISTORICO, MEMORIA_PADRAO, ORCAMENTO_HISTORICO_TOKENS, REDACAO_LLM, REGISTRO_LACUNAS,
                         SUBPERGUNTA_NA_BUSCA_ESTUDOS, SUBPERGUNTA_NA_BUSCA_NUTRICAO,
                         SUBPERGUNTA_NA_BUSCA_SAUDE_FISICA, TOP_K_FINAL)
@@ -59,8 +60,8 @@ from src.observabilidade import (
 from src.orquestrador.acoes import AcaoProposta, propor_acoes
 from src.orquestrador.contexto_app import ContextoDoApp, projetar_para_area
 from src.orquestrador.conversa import resposta_social, resposta_social_valida, tipo_social
-from src.orquestrador.fatos import (CATEGORIA_CONDICAO_SAUDE, FatoDoUsuario, candidatos_em_texto, escolhidos,
-                                    extrair_fatos, fato_seguro)
+from src.orquestrador.fatos import (CATEGORIA_CONDICAO_SAUDE, FatoDoUsuario, candidatos_em_texto, com_restricoes,
+                                    escolhidos, extrair_fatos, fato_seguro)
 from src.orquestrador.redator import AVISO_SEM_RESPOSTA_DIRETA, encaminhamento, esclarecimento_valido, redigir
 from src.orquestrador.reescrita import (INTENCOES_DE_CONTEUDO, MARCA_MENSAGEM_FIXA, LLMJson, Mensagem, Subpergunta,
                                            reescrever)
@@ -570,9 +571,12 @@ class ServicoDeChat:
         subpergunta_na_busca: Optional[Dict[str, bool]] = None,
         intencao: bool = INTENCAO_LLM,
         exigir_llm: bool = False,
+        restricao_sempre_nutricao: bool = FATOS_RESTRICAO_SEMPRE_NUTRICAO,
         acoes_propostas: bool = ACOES_PROPOSTAS,
     ) -> None:
         self.agentes = dict(agentes)
+        # Salvaguarda da issue #214 (desligada): restrição alimentar sempre vai ao Agente de Nutrição.
+        self.restricao_sempre_nutricao = restricao_sempre_nutricao
         # Produto: sem LLM o chat não responde com a síntese extrativa, que quase nunca responde à pergunta
         # (levanta IaIndisponivel). Desligado nos testes e na avaliação, que medem a extrativa.
         self.exigir_llm = exigir_llm
@@ -1014,6 +1018,8 @@ class ServicoDeChat:
                 if sub.texto.strip() != reescrita.pergunta_completa.strip():
                     extras.append(reescrita.pergunta_completa)
             fatos = escolhidos(sub.fatos_ids, candidatos)
+            if self.restricao_sempre_nutricao and sub.area == AREA_NUTRICAO:
+                fatos = com_restricoes(fatos, candidatos)
             # Condição de saúde só orienta a busca para a evidência da população certa.
             extras += [f"{sub.texto} {f.texto}" for f in fatos if f.condicao_de_saude]
             if fatos:

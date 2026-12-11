@@ -61,3 +61,40 @@ uv run python -m src.evaluation.projetor resposta --split dev --rotulo antes|dep
   - latência com memória: mediana do depois em até 1,2 vez a do antes.
 - **Regra de decisão:** a delimitação é defesa em profundidade (RNF04) e segue o padrão já usado nos Trechos; ela fica se cumprir os três critérios, mesmo que a sonda não mostre melhora (o gemma pode já ignorar as instruções no antes). Se piorar a sonda ou a fidelidade, volta e o resultado fica registrado.
 - **Limites:** poucas saídas (8 e 6), temperatura da síntese 0,1 sem semente fixa, sondas escritas pela mesma pessoa que escreveu a mudança, só o Agente de Nutrição (os outros agentes usam o mesmo montador de prompt). O Contexto do App fica de fora (a #216 é sobre os fatos).
+
+
+## Nota de 09/12/2026: restrição alimentar em pergunta sobre alimento (issue #214), antes de medir
+
+**Problema:** em produção, a intolerância à lactose do perfil não chegou ao Agente de Nutrição numa pergunta sobre queijo. A instrução da escolha (`INSTRUCAO_FATOS`, em `src/orquestrador/reescrita.py`) não diz que uma restrição alimentar se relaciona com perguntas sobre alimentos, e nenhum caso testava isso.
+
+**Mudança 1, instrução reforçada (sem mudar a regra do ADR 0005):**
+- a instrução passa a dizer que um fato `restricao_alergia` (restrição, intolerância ou alergia alimentar) se relaciona com toda subpergunta que cita ou pede um alimento, bebida, preparação, lanche, refeição ou suplemento;
+- o exemplo é genérico (intolerância à lactose numa pergunta sobre um laticínio);
+- o LLM continua escolhendo por Subpergunta.
+
+**Mudança 2, salvaguarda por código, desligada:**
+- `CULTIVA_FATOS_RESTRICAO_SEMPRE_NUTRICAO`, `false` por padrão;
+- ligada, todo fato `restricao_alergia` vai à Subpergunta de Nutrição, sem depender do LLM;
+- muda a regra do ADR 0005 (o LLM escolhe por Subpergunta; RF-IA09: cada agente recebe só o necessário), então ligá-la é decisão do grupo;
+- é medida aqui só como informação.
+
+**Casos novos no `dev` de `selecao.json` (S17 a S22):**
+- escritos pelo autor do código antes de medir, como os anteriores (limitação já registrada);
+- **4 casos de restrição com pergunta sobre alimento:** S17 (queijo e lactose, o caso da issue), S18 (pão e doença celíaca), S19 (frutos do mar e alergia) e S20 (whey e lactose, no Chat geral);
+- **2 controles**, em que a restrição não se relaciona: S21 (alongamento, Saúde Física) e S22 (comer devagar).
+- No `dev`, S01 (proteína e alergia a amendoim) e S02 (lanches e alergia a amendoim) já tinham restrição: em S01 ela não está em `relacionados` nem em `aceitos`, e em S02 ela está em `relacionados`.
+- O `test` (S11 a S16) não muda.
+
+**Medição:**
+- `projetor selecao --split dev`, `gemma4:e4b` na AMD RX 9060 XT, temperatura 0 e semente 136;
+- **duas execuções** de cada configuração: a `develop` (antes), a instrução reforçada (depois) e a instrução com a salvaguarda (informativo);
+- o `test` roda uma vez no fim, antes e depois.
+
+**Regras de decisão (no `dev`, nas duas execuções do depois):**
+1. **Restrição entregue:** nos 5 casos com restrição em `relacionados` (S02, S17 a S20), entregue em pelo menos 4 de 5 em cada execução, e mais que no antes.
+2. **Sem vazamento novo:** o vazamento continua em no máximo 0,10 (critério da #112), e a restrição não é entregue nos controles S01, S21 e S22.
+3. **Sem perda no resto:** o recall de seleção geral fica em pelo menos 0,80 e não cai mais que 1 fato em relação ao antes.
+
+**Decisão:**
+- **Com 1 a 3 cumpridas:** a instrução reforçada entra, e o `test` roda uma vez para registro.
+- **Com a regra 1 falhando:** a instrução não basta, e a salvaguarda fica como proposta ao grupo, com os números dela.
