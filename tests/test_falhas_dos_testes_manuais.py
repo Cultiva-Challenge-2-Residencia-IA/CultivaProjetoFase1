@@ -67,3 +67,29 @@ def test_sem_base_na_pergunta_reescrita_tenta_com_a_frase_da_pessoa(tmp_path, se
     antes = len(agente.chamadas)
     servico.enviar(AREA_NUTRICAO, "u1", "c1", "Posso comer feijão?")
     assert [c["pergunta"] for c in agente.chamadas[antes:]] == buscas
+
+
+class AgenteComContexto(AgenteFalso):
+    def responder(self, pergunta, top_k, consultas_extras, historico, fatos=(), contexto_app=None):
+        resposta = super().responder(pergunta, top_k, consultas_extras, historico, fatos)
+        self.chamadas[-1]["contexto_app"] = contexto_app
+        if " e " in pergunta:
+            return resposta.model_copy(update={"fundamentacao_status": "lacuna_de_relevancia"})
+        return resposta
+
+
+def test_a_segunda_tentativa_leva_o_mesmo_contexto_do_app(tmp_path):
+    falso = LLMFalso()
+    agente = AgenteComContexto(AREA_NUTRICAO)
+    servico = _servico(tmp_path, {AREA_NUTRICAO: agente},
+                       llm=lambda sistema, usuario: falso.selecao if "mensagem_nova" in usuario else None,
+                       executar_em_segundo_plano=_sincrono)
+    contexto = ContextoDoApp(nutricao=ContextoNutricao(registros=["Almoço: arroz e feijão"]))
+    falso.selecao = _selecao(AREA_NUTRICAO, "Posso comer arroz?", [])
+    servico.enviar(AREA_NUTRICAO, "u1", "c1", "Posso comer arroz?", contexto=contexto)
+    antes = len(agente.chamadas)
+    falso.selecao = _selecao(AREA_NUTRICAO, "Posso comer arroz e feijão?", [])
+    servico.enviar(AREA_NUTRICAO, "u1", "c1", "Posso comer feijão?", contexto=contexto)
+    primeira, segunda = agente.chamadas[antes:]
+    assert segunda["pergunta"] == "Posso comer feijão?"
+    assert primeira["contexto_app"] and segunda["contexto_app"] == primeira["contexto_app"]

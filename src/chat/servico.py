@@ -1031,17 +1031,15 @@ class ServicoDeChat:
             aceita_contexto = "contexto_app" in inspect.signature(agente.responder).parameters
             inicio_area = time.perf_counter()
             with ocultar_contexto_app(contexto_area if aceita_contexto else {}):
-                if contexto_area and aceita_contexto:
-                    resposta = agente.responder(pergunta, top_k, extras, historico_da_area, fatos=fatos,
-                                                contexto_app=contexto_area)
-                else:
-                    resposta = agente.responder(pergunta, top_k, extras, historico_da_area, fatos=fatos)
+                com_contexto = {"contexto_app": contexto_area} if contexto_area and aceita_contexto else {}
+                resposta = agente.responder(pergunta, top_k, extras, historico_da_area, fatos=fatos, **com_contexto)
                 # A reescrita pode misturar a pergunta anterior com a nova, e a busca da mistura não achar
                 # nada: antes do "não sei", tenta uma vez com a frase da pessoa.
                 if (e_nao_sei(resposta) and not varias_areas
                         and normalize_text(pergunta) != normalize_text(mensagem)):
                     condicoes = [f"{mensagem} {f.texto}" for f in fatos if f.condicao_de_saude]
-                    segunda = agente.responder(mensagem, top_k, condicoes, historico_da_area, fatos=fatos)
+                    segunda = agente.responder(mensagem, top_k, condicoes, historico_da_area, fatos=fatos,
+                                               **com_contexto)
                     if not e_nao_sei(segunda):
                         resposta = segunda
             if not (contexto_area and aceita_contexto) or getattr(resposta, "abstencao", False) or getattr(
