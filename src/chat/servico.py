@@ -70,7 +70,7 @@ from src.orquestrador.roteamento import AREA_ESTUDOS, AREA_NUTRICAO, AREA_SAUDE_
 from src.orquestrador.sincronizador import MARCADOR_T, NOMES_DAS_AREAS, RespostaDeArea, sincronizar
 from src.rag.abstencao import MENSAGEM_NAO_SEI
 from src.rag.relevancia import INDICACAO_DO_PROFISSIONAL, PROFISSIONAL_POR_AREA
-from src.retrieval.busca_saude_fisica import BuscaSaudeFisica
+from src.retrieval.busca_saude_fisica import BuscaSaudeFisica, pergunta_da_busca
 from src.rag.verificador.citacoes import FRASE_SEM_BASE, MARCADOR, dividir_frases
 from src.retrieval.hybrid_retriever import normalize_text
 from src.retrieval.taco_tool import CABECALHO_DADOS_TACO
@@ -977,7 +977,7 @@ class ServicoDeChat:
                 self.fatos.registrar_entregas(usuario_id, conversa_id, sub.area, fatos, self.relogio())
             # Pergunta de uma área só, sem Histórico desta Conversa: vai como o usuário escreveu, a mesma
             # busca medida como base no dev. Com continuação ou com mais de uma área, vai a Subpergunta.
-            pergunta = mensagem if not varias_areas and not historico_proprio else sub.texto
+            pergunta = pergunta_da_busca(mensagem, sub.texto, varias_areas, bool(historico_proprio))
             # Issue #138: a Subpergunta, quando a reescrita escreveu a pergunta de outro jeito (por exemplo,
             # com o nome do exercício em inglês), entra também, fundida por RRF com a frase da pessoa.
             primeira = None

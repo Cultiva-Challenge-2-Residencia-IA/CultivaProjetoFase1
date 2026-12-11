@@ -23,7 +23,7 @@ from typing import Any, Dict, List, Optional
 
 from src.config import PROJECT_ROOT
 from src.evaluation.exploracao import areas_da_pergunta, grupo
-from src.retrieval.busca_saude_fisica import BuscaSaudeFisica
+from src.retrieval.busca_saude_fisica import BuscaSaudeFisica, pergunta_da_busca
 
 PASTA = PROJECT_ROOT / "eval" / "busca_saude_fisica"
 EXPLORACAO = PROJECT_ROOT / "eval" / "exploracao"
@@ -64,6 +64,15 @@ def cobertura_do_conjunto(conjunto: str) -> Dict[str, Dict[str, Any]]:
     return _ler(EXPLORACAO / "cobertura.json") if conjunto == "dev" else _ler(PASTA / "cobertura_confirmacao.json")
 
 
+def entradas_da_busca(pergunta: str, consulta: Dict[str, Any], busca: BuscaSaudeFisica):
+    """(consulta principal, extras, consulta do filtro), as mesmas do chat numa conversa sem Histórico.
+    Consultas geradas antes de `varias_areas` valem como de uma área só: a frase da pessoa."""
+    principal = pergunta_da_busca(pergunta, consulta["subpergunta"], consulta.get("varias_areas", False), False)
+    extras = busca.consultas_extras(principal, consulta["subpergunta"], consulta["pergunta_completa"],
+                                    consulta["trecho_hipotetico"], None, consulta_ingles_pronta=consulta["ingles"])
+    return principal, extras, busca.consulta_do_filtro(principal)
+
+
 def gerar(conjunto: str) -> int:
     """Reescrita (com a intenção, como no produto) e reformulação de cada pergunta, gravadas uma vez."""
     from src.agent.llm_json import ClienteJsonOllama
@@ -84,10 +93,13 @@ def gerar(conjunto: str) -> int:
         reescrita = reescrever(mascarar_dados_pessoais(p["pergunta"]), [], llm, com_intencao=True)
         segundos_reescrita = time.perf_counter() - inicio
         sub = next((s for s in reescrita.subperguntas if s.area == AREA), None)
+        varias_areas = len(reescrita.subperguntas) > 1
+        texto_da_sub = sub.texto if sub else p["pergunta"]
         inicio = time.perf_counter()
-        ingles = consulta_em_ingles(p["pergunta"], llm)
+        ingles = consulta_em_ingles(pergunta_da_busca(p["pergunta"], texto_da_sub, varias_areas, False), llm)
         gravadas["itens"][p["id"]] = {
-            "subpergunta": sub.texto if sub else p["pergunta"],
+            "subpergunta": texto_da_sub,
+            "varias_areas": varias_areas,
             "pergunta_completa": reescrita.pergunta_completa,
             "trecho_hipotetico": sub.trecho_hipotetico if sub else None,
             "ingles": ingles,
@@ -116,13 +128,11 @@ def buscar(conjunto: str) -> int:
         for p in perguntas:
             c = consultas[p["id"]]
             inicio = time.perf_counter()
-            extras = busca.consultas_extras(p["pergunta"], c["subpergunta"], c["pergunta_completa"],
-                                            c["trecho_hipotetico"], None, consulta_ingles_pronta=c["ingles"])
-            recuperados = retriever.retrieve(p["pergunta"], top_k=TOP_K)
+            principal, extras, filtro = entradas_da_busca(p["pergunta"], c, busca)
+            recuperados = retriever.retrieve(principal, top_k=TOP_K)
             if extras:
                 listas = [recuperados] + [retriever.retrieve(e, top_k=TOP_K) for e in extras]
                 recuperados = fundir_rrf(listas, top_k=TOP_K)
-            filtro = busca.consulta_do_filtro(p["pergunta"])
             notas = reranker.pontuar(filtro, [r.chunk.contextualized_text for r in recuperados],
                                      [r.chunk.chunk_id for r in recuperados])
             saida.append({"id": p["id"], "extras": extras, "segundos": round(time.perf_counter() - inicio, 3),

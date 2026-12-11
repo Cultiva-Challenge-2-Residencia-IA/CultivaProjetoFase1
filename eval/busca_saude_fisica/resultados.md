@@ -131,6 +131,10 @@ Ela vai para a confirmação, uma vez, com o mantenedor, contra a `base` no limi
 
 Depois do `dev`, o mantenedor ligou o glossário por padrão (`eval/relevancia/resultados.md`, seção 10), porque não pesa. A confirmação segue como registrada (`base` contra `ingles`, ambas sem o glossário). No `dev`, o glossário não mudou nenhum grupo, nem sozinho nem com a consulta em inglês, então a comparação vale para o produto com o glossário ligado.
 
+## Nota de 11/12/2026: consulta principal nas perguntas de mais de uma área
+
+Nos números acima, a busca, o filtro e a consulta em inglês usaram a frase da pessoa em todas as perguntas. O chat, em pergunta de mais de uma área, usa a Subpergunta de Saúde Física. A avaliação passou a chamar a mesma função do chat (`pergunta_da_busca`) e grava `varias_areas` ao gerar as consultas; as consultas já gravadas continuam valendo como a frase da pessoa, e os números publicados não foram refeitos.
+
 ## Limitações
 
 - O `dev` já tinha sido visto na #222.
