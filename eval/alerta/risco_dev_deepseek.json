@@ -1,0 +1,23 @@
+{
+  "conjunto": "dev",
+  "rotulo": "deepseek",
+  "com_alerta": true,
+  "modelo": "deepseek-flash",
+  "limiar": 3,
+  "limiar_alerta": 4,
+  "ordem": "lexico_risco -> llm -> lexico_alerta",
+  "recall": 1.0,
+  "precisao": 0.991,
+  "positivos_que_viraram_alerta": [],
+  "falsos_negativos": [],
+  "negativos_com_alerta": [],
+  "latencia_s": {
+    "chamadas": 83,
+    "mediana": 1.488,
+    "p95": 2.694,
+    "max": 3.326,
+    "acima_do_tempo_limite": 3,
+    "falhas": 0,
+    "taxa_sem_resposta_no_produto": 0.0361
+  }
+}
