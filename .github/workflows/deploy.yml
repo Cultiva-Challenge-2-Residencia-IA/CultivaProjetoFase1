@@ -131,7 +131,7 @@ jobs:
 
       - name: Restaurar o modelo de embeddings
         if: ${{ inputs.tag == '' }}
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           path: ${{ env.FASTEMBED_CACHE_PATH }}
           key: fastembed-multilingual-e5-large-v2
@@ -140,7 +140,7 @@ jobs:
       # de Nutrição). A chave de cada vetor é o hash do modelo e do texto, então só o que mudou é calculado.
       - name: Restaurar os vetores pré-calculados
         if: ${{ inputs.tag == '' }}
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           path: ${{ env.VETORES_CACHE }}
           key: vetores-deploy-${{ github.run_id }}
@@ -160,7 +160,7 @@ jobs:
           echo "mudou=$([ "$depois" != "$VETORES_SHA_ANTES" ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
       - name: Salvar os vetores pré-calculados
         if: ${{ inputs.tag == '' && steps.vetores.outputs.mudou == 'true' }}
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v6
         with:
           path: ${{ env.VETORES_CACHE }}
           key: vetores-deploy-${{ github.run_id }}-${{ github.run_attempt }}

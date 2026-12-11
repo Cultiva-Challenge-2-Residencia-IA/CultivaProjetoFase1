@@ -185,7 +185,7 @@ jobs:
       # (CacheDeVetores), então um cache antigo nunca devolve vetor errado.
       - name: Restaurar o modelo de embeddings
         id: modelo
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           path: ${{ env.FASTEMBED_CACHE_PATH }}
           # Sem o uv.lock na chave: o modelo não muda com as dependências, e cada cópia tem 2,2 GB.
@@ -196,7 +196,7 @@ jobs:
           restore-keys: fastembed-
       - name: Restaurar os vetores pré-calculados
         id: vetores
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           path: ${{ env.VETORES_CACHE }}
           key: vetores-e5-${{ github.run_id }}
@@ -209,7 +209,7 @@ jobs:
       # vetores: juntar os dois arquivos mudaria a versão do cache dos vetores e o perderia.
       - name: Restaurar as notas do reranker
         id: notas
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           path: ${{ env.RERANKER_CACHE_PATH }}
           key: notas-reranker-${{ github.run_id }}
@@ -290,19 +290,19 @@ jobs:
           echo "modelo=$([ -n "$(ls -A "$FASTEMBED_CACHE_PATH" 2>/dev/null)" ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
       - name: Salvar os vetores pré-calculados
         if: always() && steps.salvar.outputs.vetores == 'true'
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v6
         with:
           path: ${{ env.VETORES_CACHE }}
           key: vetores-e5-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Salvar as notas do reranker
         if: always() && steps.salvar.outputs.notas == 'true'
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v6
         with:
           path: ${{ env.RERANKER_CACHE_PATH }}
           key: notas-reranker-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Salvar o modelo de embeddings
         if: always() && steps.modelo.outputs.cache-hit != 'true' && steps.salvar.outputs.modelo == 'true'
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v6
         with:
           path: ${{ env.FASTEMBED_CACHE_PATH }}
           key: fastembed-multilingual-e5-large-v2
