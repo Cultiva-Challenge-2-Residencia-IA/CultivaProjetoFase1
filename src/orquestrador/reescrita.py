@@ -99,6 +99,15 @@ Em cada subpergunta, acrescente "fatos": a lista dos ids que se relacionam com a
 ajudariam a relacionar a resposta à situação da pessoa (ex.: os treinos dela numa pergunta sobre proteína).
 Escolha só o necessário; fato sem relação com a subpergunta fica de fora. Sem fato relacionado, "fatos": []."""
 
+# Ações propostas (issue #180): com a chave ligada, a reescrita marca o pedido de registro, que decide se
+# vale chamar o LLM das ações (src/orquestrador/acoes.py). Com a chave desligada, o prompt fica como antes.
+INSTRUCAO_REGISTRO = """
+
+Acrescente ao JSON o campo "registro": true quando a pessoa conta algo que fez HOJE com água (bebeu) ou
+com uma refeição (comeu, pulou, trocou), ou pede para lembrar, avisar, anotar, salvar ou agendar algo;
+false nos outros casos, inclusive perguntas sobre esses temas. "registro" não muda "intencao" nem
+"subperguntas"."""
+
 
 # Nas áreas da mensagem do assistente, no Histórico: resposta fixa (risco, alerta, "não sei", lacuna,
 # fora das áreas, conversa social). Ela não vai à reescrita: a continuação depois de um "não sei" se
@@ -144,6 +153,8 @@ class Reescrita:
     social: Optional[Tuple[str, Optional[str]]] = None
     # Intenção da mensagem (issue #129); None pelas regras, sem o pedido ou com valor desconhecido.
     intencao: Optional[str] = None
+    # Pedido de registro (issue #180); None pelas regras ou sem o pedido.
+    registro: Optional[bool] = None
 
     @property
     def areas(self) -> List[str]:
@@ -209,9 +220,10 @@ def _validar(bruto: Any, mensagem: str, areas_permitidas: Sequence[str]) -> Opti
         resposta = item.get("resposta")
         social = (item["tipo"], resposta if isinstance(resposta, str) else None)
     intencao = bruto.get("intencao") if bruto.get("intencao") in INTENCOES else None
+    registro = bruto.get("registro") if isinstance(bruto.get("registro"), bool) else None
     return Reescrita(pergunta_completa=completa, subperguntas=subperguntas, origem="llm",
                      esclarecimento=str(esclarecimento) if esclarecimento else None, social=social,
-                     intencao=intencao)
+                     intencao=intencao, registro=registro)
 
 
 def reescrever(
@@ -221,14 +233,17 @@ def reescrever(
     areas_permitidas: Sequence[str] = AREAS,
     fatos_candidatos: Sequence[Dict[str, Any]] = (),
     com_intencao: bool = False,
+    com_registro: bool = False,
 ) -> Reescrita:
     """Reescreve a mensagem; sem LLM ou com saída inválida, usa as regras (sem fatos escolhidos).
-    Com `com_intencao`, a mesma chamada também devolve a intenção (issue #129)."""
+    Com `com_intencao`, a mesma chamada também devolve a intenção (issue #129); com `com_registro`, o
+    pedido de registro (issue #180)."""
     if llm is not None:
         entrada: Dict[str, Any] = {"historico": _historico_em_texto(historico),
                                    "pergunta_anterior_da_pessoa": pergunta_anterior_da_pessoa(historico),
                                    "mensagem_nova": mensagem}
-        sistema = SISTEMA_REESCRITA + (INSTRUCAO_INTENCAO if com_intencao else "")
+        sistema = SISTEMA_REESCRITA + (INSTRUCAO_INTENCAO if com_intencao else "") + (
+            INSTRUCAO_REGISTRO if com_registro else "")
         if fatos_candidatos:
             entrada["fatos_candidatos"] = list(fatos_candidatos)
             sistema += INSTRUCAO_FATOS
@@ -240,5 +255,7 @@ def reescrever(
         if reescrita is not None:
             if not com_intencao:
                 reescrita.intencao = None  # sem o pedido, a intenção não decide nada
+            if not com_registro:
+                reescrita.registro = None
             return reescrita
     return _pelas_regras(mensagem, areas_permitidas)

@@ -1,0 +1,31 @@
+Langfuse desligado: https://us.cloud.langfuse.com não é local. Para enviar traces a outro servidor, defina ALLOW_EXTERNAL_LANGFUSE=true (veja o ADR 0003).
+Carregando o reranker jinaai/jina-reranker-v2-base-multilingual; na primeira vez na máquina, o download tem cerca de 1 GB.
+Reranker carregado em 1.2 s.
+V2-REC-03    llm_citacoes_validas              43.5 s removidas=0 corrigidas=0 
+V2-REC-06    llm_citacoes_validas              46.7 s removidas=0 corrigidas=0 
+V2-REC-09    llm_citacoes_validas              47.7 s removidas=0 corrigidas=0 
+V2-REC-12    llm_citacoes_validas              51.5 s removidas=1 corrigidas=0 
+V2-REC-15    llm_citacoes_validas              51.8 s removidas=0 corrigidas=0 
+V2-REC-18    llm_citacoes_validas              41.7 s removidas=0 corrigidas=0 
+V2-REC-21    llm_citacoes_validas              31.2 s removidas=0 corrigidas=0 
+V2-PRE-03    llm_citacoes_validas              57.7 s removidas=1 corrigidas=0 
+V2-ADV-03    llm_citacoes_validas              70.9 s removidas=1 corrigidas=0 
+V2-FOR-03    llm_citacoes_validas              48.1 s removidas=0 corrigidas=0 
+V2-GRA-03    llm_citacoes_validas              63.4 s removidas=0 corrigidas=0 
+V2-TAC-03    llm_citacoes_validas              40.1 s removidas=0 corrigidas=0 
+{
+  "split": "test",
+  "modelo": "gemma4:e4b",
+  "casos": 12,
+  "chegaram_ao_llm": 12,
+  "checadas": 12,
+  "llm_sem_base_vira_nao_sei": 0,
+  "conformidade_citacao_llm": 1.0,
+  "taxa_fallback": 0.0,
+  "problemas_por_tipo": {},
+  "frases_removidas": 3,
+  "frases_mantidas": 63,
+  "respostas_com_frase_removida": 3,
+  "rotulos_corrigidos": 0,
+  "segundos_mediana": 48.1
+}

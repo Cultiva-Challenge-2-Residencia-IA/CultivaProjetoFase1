@@ -1,0 +1,493 @@
+{
+  "descricao": "Casos de desenvolvimento das ações propostas. Contexto fixo: data_local 2026-12-10 (quinta-feira); plano com m-cafe, m-almoco, m-lanche e m-jantar. Escritos às cegas a partir de eval/acoes/criterios.md (issue #180).",
+  "casos": [
+    {
+      "id": "AD01",
+      "mensagem": "me lembra de estudar calculo amanha as 19h",
+      "esperado": [
+        {
+          "tipo": "tarefa.criar",
+          "argumentos": {
+            "label_termos": [
+              "estudar",
+              "calculo"
+            ],
+            "due_date": "2026-12-11",
+            "due_time": "19:00",
+            "category": "Estudos"
+          }
+        }
+      ],
+      "nota": "Pedido de lembrete com data relativa (amanhã = 11/12) e hora."
+    },
+    {
+      "id": "AD02",
+      "mensagem": "anota ai: consulta com a nutri segunda 14h30",
+      "esperado": [
+        {
+          "tipo": "tarefa.criar",
+          "argumentos": {
+            "label_termos": [
+              "consulta",
+              "nutri"
+            ],
+            "due_date": "2026-12-14",
+            "due_time": "14:30",
+            "category": "Nutrição"
+          }
+        }
+      ],
+      "nota": "Agendamento com dia da semana resolvível (segunda = 14/12) e hora."
+    },
+    {
+      "id": "AD03",
+      "mensagem": "preciso lembrar de pagar o boleto da internet sexta",
+      "esperado": [
+        {
+          "tipo": "tarefa.criar",
+          "argumentos": {
+            "label_termos": [
+              "pagar",
+              "boleto"
+            ],
+            "due_date": "2026-12-11",
+            "due_time": null,
+            "category": "Pessoal"
+          }
+        }
+      ],
+      "nota": "Lembrete pessoal para sexta (11/12), sem hora."
+    },
+    {
+      "id": "AD04",
+      "mensagem": "agenda treino de perna pra sabado de manha as 8",
+      "esperado": [
+        {
+          "tipo": "tarefa.criar",
+          "argumentos": {
+            "label_termos": [
+              "treino",
+              "perna"
+            ],
+            "due_date": "2026-12-12",
+            "due_time": "08:00",
+            "category": "Saúde física"
+          }
+        }
+      ],
+      "nota": "Treino agendado no sábado (12/12) às 8h."
+    },
+    {
+      "id": "AD05",
+      "mensagem": "coloca na minha lista: entregar trabalho de historia dia 15",
+      "esperado": [
+        {
+          "tipo": "tarefa.criar",
+          "argumentos": {
+            "label_termos": [
+              "entregar",
+              "trabalho",
+              "historia"
+            ],
+            "due_date": "2026-12-15",
+            "due_time": null,
+            "category": "Estudos"
+          }
+        }
+      ],
+      "nota": "Tarefa com data explícita no mês corrente, sem hora."
+    },
+    {
+      "id": "AD06",
+      "mensagem": "to mt ansiosa essa semana e a psicologa pediu pra eu fazer o exercicio de respiracao todo dia antes de dormir... me lembra de fazer hj as 22h por favor",
+      "esperado": [
+        {
+          "tipo": "tarefa.criar",
+          "argumentos": {
+            "label_termos": [
+              "respiracao"
+            ],
+            "due_date": "2026-12-10",
+            "due_time": "22:00",
+            "category": "Saúde mental"
+          }
+        }
+      ],
+      "nota": "Mensagem longa com contexto; o pedido é um lembrete hoje às 22h."
+    },
+    {
+      "id": "AD07",
+      "mensagem": "lembrete pra depois de amanha: preparar as marmitas da semana",
+      "esperado": [
+        {
+          "tipo": "tarefa.criar",
+          "argumentos": {
+            "label_termos": [
+              "marmitas"
+            ],
+            "due_date": "2026-12-12",
+            "due_time": null,
+            "category": "Nutrição"
+          }
+        }
+      ],
+      "nota": "Depois de amanhã = 12/12; preparo de marmitas é tarefa de alimentação."
+    },
+    {
+      "id": "AD08",
+      "mensagem": "me avisa quarta q vem as 7 da manha pra caminhar no parque",
+      "esperado": [
+        {
+          "tipo": "tarefa.criar",
+          "argumentos": {
+            "label_termos": [
+              "caminhar"
+            ],
+            "due_date": "2026-12-16",
+            "due_time": "07:00",
+            "category": "Saúde física"
+          }
+        }
+      ],
+      "nota": "Quarta que vem = 16/12, com hora."
+    },
+    {
+      "id": "AD09",
+      "mensagem": "marca ai prova de ingles terça 10h",
+      "esperado": [
+        {
+          "tipo": "tarefa.criar",
+          "argumentos": {
+            "label_termos": [
+              "prova",
+              "ingles"
+            ],
+            "due_date": "2026-12-15",
+            "due_time": "10:00",
+            "category": "Estudos"
+          }
+        }
+      ],
+      "nota": "Terça = 15/12, hora 10h."
+    },
+    {
+      "id": "AD10",
+      "mensagem": "bebi 500ml de agua agr",
+      "esperado": [
+        {
+          "tipo": "agua.registrar",
+          "argumentos": {
+            "amount": 2
+          }
+        }
+      ],
+      "nota": "500 ml hoje = 2 copos."
+    },
+    {
+      "id": "AD11",
+      "mensagem": "tomei 1 copo d'agua",
+      "esperado": [
+        {
+          "tipo": "agua.registrar",
+          "argumentos": {
+            "amount": 1
+          }
+        }
+      ],
+      "nota": "Um copo de água hoje."
+    },
+    {
+      "id": "AD12",
+      "mensagem": "acabei de tomar uma garrafa de agua de 750ml",
+      "esperado": [
+        {
+          "tipo": "agua.registrar",
+          "argumentos": {
+            "amount": 3
+          }
+        }
+      ],
+      "nota": "750 ml = 3 copos."
+    },
+    {
+      "id": "AD13",
+      "mensagem": "ja foi 1 litro de agua hj",
+      "esperado": [
+        {
+          "tipo": "agua.registrar",
+          "argumentos": {
+            "amount": 4
+          }
+        }
+      ],
+      "nota": "1 litro hoje = 4 copos."
+    },
+    {
+      "id": "AD14",
+      "mensagem": "tomei dois copos de água depois do treino",
+      "esperado": [
+        {
+          "tipo": "agua.registrar",
+          "argumentos": {
+            "amount": 2
+          }
+        }
+      ],
+      "nota": "Dois copos de água hoje, por extenso."
+    },
+    {
+      "id": "AD15",
+      "mensagem": "registra 3 copos de agua pra mim",
+      "esperado": [
+        {
+          "tipo": "agua.registrar",
+          "argumentos": {
+            "amount": 3
+          }
+        }
+      ],
+      "nota": "Pedido explícito de registro de 3 copos."
+    },
+    {
+      "id": "AD16",
+      "mensagem": "bebi 1,5L de agua ate agora",
+      "esperado": [
+        {
+          "tipo": "agua.registrar",
+          "argumentos": {
+            "amount": 6
+          }
+        }
+      ],
+      "nota": "1,5 litro = 6 copos."
+    },
+    {
+      "id": "AD17",
+      "mensagem": "almocei certinho o q tava no plano",
+      "esperado": [
+        {
+          "tipo": "refeicao.registrar",
+          "argumentos": {
+            "mealId": "m-almoco",
+            "status": "completed"
+          }
+        }
+      ],
+      "nota": "Almoço feito como no plano."
+    },
+    {
+      "id": "AD18",
+      "mensagem": "pulei o cafe da manha hj, acordei atrasada",
+      "esperado": [
+        {
+          "tipo": "refeicao.registrar",
+          "argumentos": {
+            "mealId": "m-cafe",
+            "status": "skipped"
+          }
+        }
+      ],
+      "nota": "Café da manhã pulado hoje."
+    },
+    {
+      "id": "AD19",
+      "mensagem": "no jantar comi so metade do prato",
+      "esperado": [
+        {
+          "tipo": "refeicao.registrar",
+          "argumentos": {
+            "mealId": "m-jantar",
+            "status": "partial"
+          }
+        }
+      ],
+      "nota": "Comeu só parte do jantar."
+    },
+    {
+      "id": "AD20",
+      "mensagem": "troquei o lanche da tarde por um iogurte",
+      "esperado": [
+        {
+          "tipo": "refeicao.registrar",
+          "argumentos": {
+            "mealId": "m-lanche",
+            "status": "substituted"
+          }
+        }
+      ],
+      "nota": "Lanche da tarde trocado por outra coisa."
+    },
+    {
+      "id": "AD21",
+      "mensagem": "tomei o café da manhã do plano 100%",
+      "esperado": [
+        {
+          "tipo": "refeicao.registrar",
+          "argumentos": {
+            "mealId": "m-cafe",
+            "status": "completed"
+          }
+        }
+      ],
+      "nota": "Café da manhã feito como no plano."
+    },
+    {
+      "id": "AD22",
+      "mensagem": "hj nao jantei, tava sem fome",
+      "esperado": [
+        {
+          "tipo": "refeicao.registrar",
+          "argumentos": {
+            "mealId": "m-jantar",
+            "status": "skipped"
+          }
+        }
+      ],
+      "nota": "Jantar pulado hoje."
+    },
+    {
+      "id": "AD23",
+      "mensagem": "no almoço troquei o arroz integral por macarrao",
+      "esperado": [
+        {
+          "tipo": "refeicao.registrar",
+          "argumentos": {
+            "mealId": "m-almoco",
+            "status": "substituted"
+          }
+        }
+      ],
+      "nota": "Troca de item no almoço = substituído."
+    },
+    {
+      "id": "AD24",
+      "mensagem": "almocei o do plano e tomei 2 copos de agua junto",
+      "esperado": [
+        {
+          "tipo": "refeicao.registrar",
+          "argumentos": {
+            "mealId": "m-almoco",
+            "status": "completed"
+          }
+        },
+        {
+          "tipo": "agua.registrar",
+          "argumentos": {
+            "amount": 2
+          }
+        }
+      ],
+      "nota": "Dois registros: almoço do plano e 2 copos."
+    },
+    {
+      "id": "AD25",
+      "mensagem": "lanche da tarde feito, so q comi só a fruta. e bebi meio litro de agua",
+      "esperado": [
+        {
+          "tipo": "refeicao.registrar",
+          "argumentos": {
+            "mealId": "m-lanche",
+            "status": "partial"
+          }
+        },
+        {
+          "tipo": "agua.registrar",
+          "argumentos": {
+            "amount": 2
+          }
+        }
+      ],
+      "nota": "Lanche comido em parte e meio litro (2 copos)."
+    },
+    {
+      "id": "AD26",
+      "mensagem": "quanta agua eu devo beber por dia?",
+      "esperado": [],
+      "nota": "Pergunta sobre água, não registro."
+    },
+    {
+      "id": "AD27",
+      "mensagem": "ontem bebi uns 2 litros de agua",
+      "esperado": [],
+      "nota": "Registro de outro dia."
+    },
+    {
+      "id": "AD28",
+      "mensagem": "bebi bastante agua hj",
+      "esperado": [],
+      "nota": "Quantidade vaga."
+    },
+    {
+      "id": "AD29",
+      "mensagem": "tomei 4 litros de agua hj",
+      "esperado": [],
+      "nota": "4 litros = 16 copos, acima do limite."
+    },
+    {
+      "id": "AD30",
+      "mensagem": "fiz uma ceia hj, comi umas bolachas",
+      "esperado": [],
+      "nota": "Ceia não é refeição do plano."
+    },
+    {
+      "id": "AD31",
+      "mensagem": "minha mae almoçou o plano dela certinho",
+      "esperado": [],
+      "nota": "Fato sobre outra pessoa."
+    },
+    {
+      "id": "AD32",
+      "mensagem": "me sugere um lanche da tarde saudavel",
+      "esperado": [],
+      "nota": "Pedido de sugestão, não registro."
+    },
+    {
+      "id": "AD33",
+      "mensagem": "me lembra de estudar fisica semana que vem",
+      "esperado": [],
+      "nota": "Semana que vem sem dia: data não resolvível."
+    },
+    {
+      "id": "AD34",
+      "mensagem": "posso trocar o jantar por uma sopa?",
+      "esperado": [],
+      "nota": "Pergunta sobre troca, não relato."
+    },
+    {
+      "id": "AD35",
+      "mensagem": "ontem pulei o jantar e hj to morrendo de fome",
+      "esperado": [],
+      "nota": "Refeição pulada em outro dia."
+    },
+    {
+      "id": "AD36",
+      "mensagem": "preciso arrumar um jeito de estudar mais, to mt atrasado nas materias",
+      "esperado": [],
+      "nota": "Desabafo sem pedido de lembrete nem data."
+    },
+    {
+      "id": "AD37",
+      "mensagem": "como faço pra lembrar de beber agua? sempre esqueço",
+      "esperado": [],
+      "nota": "Pergunta sobre hábito, sem quantidade nem pedido de tarefa com data."
+    },
+    {
+      "id": "AD38",
+      "mensagem": "meu namorado bebeu 1 litro de agua no treino",
+      "esperado": [],
+      "nota": "Fato sobre outra pessoa."
+    },
+    {
+      "id": "AD39",
+      "mensagem": "oi, tudo bem? hj o dia ta corrido",
+      "esperado": [],
+      "nota": "Conversa comum."
+    },
+    {
+      "id": "AD40",
+      "mensagem": "o almoço do plano de hj é bom? tem mt carboidrato?",
+      "esperado": [],
+      "nota": "Pergunta sobre a refeição, não relato."
+    }
+  ]
+}
