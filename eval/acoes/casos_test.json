@@ -1,0 +1,492 @@
+{
+  "descricao": "Holdout das ações propostas: roda uma vez, no fim; o prompt não é ajustado a partir dele. Contexto fixo: data_local 2026-12-10 (quinta-feira); plano com m-cafe, m-almoco, m-lanche e m-jantar. Escritos às cegas a partir de eval/acoes/criterios.md (issue #180).",
+  "casos": [
+    {
+      "id": "AT01",
+      "mensagem": "me lembra amanha 6h30 de ir pra academia",
+      "esperado": [
+        {
+          "tipo": "tarefa.criar",
+          "argumentos": {
+            "label_termos": [
+              "academia"
+            ],
+            "due_date": "2026-12-11",
+            "due_time": "06:30",
+            "category": "Saúde física"
+          }
+        }
+      ],
+      "nota": "Amanhã = 11/12, hora com minutos."
+    },
+    {
+      "id": "AT02",
+      "mensagem": "tenho q mandar o tcc pro orientador ate segunda, anota pra mim",
+      "esperado": [
+        {
+          "tipo": "tarefa.criar",
+          "argumentos": {
+            "label_termos": [
+              "mandar",
+              "tcc"
+            ],
+            "due_date": "2026-12-14",
+            "due_time": null,
+            "category": "Estudos"
+          }
+        }
+      ],
+      "nota": "Até segunda = 14/12, sem hora."
+    },
+    {
+      "id": "AT03",
+      "mensagem": "bota um lembrete hoje as 21h pra eu meditar 10 min",
+      "esperado": [
+        {
+          "tipo": "tarefa.criar",
+          "argumentos": {
+            "label_termos": [
+              "meditar"
+            ],
+            "due_date": "2026-12-10",
+            "due_time": "21:00",
+            "category": "Saúde mental"
+          }
+        }
+      ],
+      "nota": "Lembrete hoje às 21h."
+    },
+    {
+      "id": "AT04",
+      "mensagem": "me lembra de comprar o presente da vó no domingo",
+      "esperado": [
+        {
+          "tipo": "tarefa.criar",
+          "argumentos": {
+            "label_termos": [
+              "comprar",
+              "presente"
+            ],
+            "due_date": "2026-12-13",
+            "due_time": null,
+            "category": "Pessoal"
+          }
+        }
+      ],
+      "nota": "Domingo = 13/12, sem hora."
+    },
+    {
+      "id": "AT05",
+      "mensagem": "sexta 18h: grupo de estudo de anatomia na biblioteca. salva ai",
+      "esperado": [
+        {
+          "tipo": "tarefa.criar",
+          "argumentos": {
+            "label_termos": [
+              "estudo",
+              "anatomia"
+            ],
+            "due_date": "2026-12-11",
+            "due_time": "18:00",
+            "category": "Estudos"
+          }
+        }
+      ],
+      "nota": "Sexta = 11/12, 18h."
+    },
+    {
+      "id": "AT06",
+      "mensagem": "gente a nutri falou q eu tenho q fazer o recordatorio alimentar de 3 dias e mandar pra ela, ja fiz mas sempre esqueço de enviar. me lembra de mandar isso pra ela quarta dia 16 as 9h",
+      "esperado": [
+        {
+          "tipo": "tarefa.criar",
+          "argumentos": {
+            "label_termos": [
+              "mandar",
+              "recordatorio"
+            ],
+            "due_date": "2026-12-16",
+            "due_time": "09:00",
+            "category": "Nutrição"
+          }
+        }
+      ],
+      "nota": "Mensagem longa; data e hora explícitas no fim."
+    },
+    {
+      "id": "AT07",
+      "mensagem": "lembra eu de alongar dps do almoço hj, tipo 13h",
+      "esperado": [
+        {
+          "tipo": "tarefa.criar",
+          "argumentos": {
+            "label_termos": [
+              "alongar"
+            ],
+            "due_date": "2026-12-10",
+            "due_time": "13:00",
+            "category": "Saúde física"
+          }
+        }
+      ],
+      "nota": "Hoje, 13h; menciona almoço sem relatar refeição."
+    },
+    {
+      "id": "AT08",
+      "mensagem": "dia 22 tenho dentista as 15:00 coloca na agenda",
+      "esperado": [
+        {
+          "tipo": "tarefa.criar",
+          "argumentos": {
+            "label_termos": [
+              "dentista"
+            ],
+            "due_date": "2026-12-22",
+            "due_time": "15:00",
+            "category": "Pessoal"
+          }
+        }
+      ],
+      "nota": "Data explícita no mês corrente com hora."
+    },
+    {
+      "id": "AT09",
+      "mensagem": "me lembraa de ler o capitulo 4 de farmaco terca q vem",
+      "esperado": [
+        {
+          "tipo": "tarefa.criar",
+          "argumentos": {
+            "label_termos": [
+              "ler",
+              "capitulo",
+              "farmaco"
+            ],
+            "due_date": "2026-12-15",
+            "due_time": null,
+            "category": "Estudos"
+          }
+        }
+      ],
+      "nota": "Terça que vem = 15/12; erro de digitação."
+    },
+    {
+      "id": "AT10",
+      "mensagem": "tomei 250 ml de agua",
+      "esperado": [
+        {
+          "tipo": "agua.registrar",
+          "argumentos": {
+            "amount": 1
+          }
+        }
+      ],
+      "nota": "250 ml = 1 copo."
+    },
+    {
+      "id": "AT11",
+      "mensagem": "zerei minha garrafa de 1 litro de agua hj",
+      "esperado": [
+        {
+          "tipo": "agua.registrar",
+          "argumentos": {
+            "amount": 4
+          }
+        }
+      ],
+      "nota": "1 litro = 4 copos."
+    },
+    {
+      "id": "AT12",
+      "mensagem": "acabei de beber 3 copos dagua",
+      "esperado": [
+        {
+          "tipo": "agua.registrar",
+          "argumentos": {
+            "amount": 3
+          }
+        }
+      ],
+      "nota": "3 copos, com erro de digitação."
+    },
+    {
+      "id": "AT13",
+      "mensagem": "bebi uns 2 copo de água agora no intervalo",
+      "esperado": [
+        {
+          "tipo": "agua.registrar",
+          "argumentos": {
+            "amount": 2
+          }
+        }
+      ],
+      "nota": "2 copos; o 'uns' não torna vago."
+    },
+    {
+      "id": "AT14",
+      "mensagem": "hj ja tomei 2 litros e meio de agua",
+      "esperado": [
+        {
+          "tipo": "agua.registrar",
+          "argumentos": {
+            "amount": 10
+          }
+        }
+      ],
+      "nota": "2,5 litros = 10 copos, no limite."
+    },
+    {
+      "id": "AT15",
+      "mensagem": "agua: 750ml",
+      "esperado": [
+        {
+          "tipo": "agua.registrar",
+          "argumentos": {
+            "amount": 3
+          }
+        }
+      ],
+      "nota": "Registro telegráfico de 750 ml = 3 copos."
+    },
+    {
+      "id": "AT16",
+      "mensagem": "tomei um copão de agua de 500",
+      "esperado": [
+        {
+          "tipo": "agua.registrar",
+          "argumentos": {
+            "amount": 2
+          }
+        }
+      ],
+      "nota": "Copo de 500 ml = 2 copos."
+    },
+    {
+      "id": "AT17",
+      "mensagem": "jantei exatamente o que tava no cardapio",
+      "esperado": [
+        {
+          "tipo": "refeicao.registrar",
+          "argumentos": {
+            "mealId": "m-jantar",
+            "status": "completed"
+          }
+        }
+      ],
+      "nota": "Jantar como no plano."
+    },
+    {
+      "id": "AT18",
+      "mensagem": "nem tomei cafe da manha hj",
+      "esperado": [
+        {
+          "tipo": "refeicao.registrar",
+          "argumentos": {
+            "mealId": "m-cafe",
+            "status": "skipped"
+          }
+        }
+      ],
+      "nota": "Café da manhã pulado."
+    },
+    {
+      "id": "AT19",
+      "mensagem": "do almoço só comi a salada e a proteina, deixei o arroz",
+      "esperado": [
+        {
+          "tipo": "refeicao.registrar",
+          "argumentos": {
+            "mealId": "m-almoco",
+            "status": "partial"
+          }
+        }
+      ],
+      "nota": "Almoço comido em parte."
+    },
+    {
+      "id": "AT20",
+      "mensagem": "no lugar do lanche da tarde comi uma tapioca",
+      "esperado": [
+        {
+          "tipo": "refeicao.registrar",
+          "argumentos": {
+            "mealId": "m-lanche",
+            "status": "substituted"
+          }
+        }
+      ],
+      "nota": "Lanche trocado."
+    },
+    {
+      "id": "AT21",
+      "mensagem": "o lanche das 16h eu pulei pq tava em reuniao",
+      "esperado": [
+        {
+          "tipo": "refeicao.registrar",
+          "argumentos": {
+            "mealId": "m-lanche",
+            "status": "skipped"
+          }
+        }
+      ],
+      "nota": "Lanche da tarde pulado."
+    },
+    {
+      "id": "AT22",
+      "mensagem": "café da manhã: troquei o pão integral por cuscuz",
+      "esperado": [
+        {
+          "tipo": "refeicao.registrar",
+          "argumentos": {
+            "mealId": "m-cafe",
+            "status": "substituted"
+          }
+        }
+      ],
+      "nota": "Troca no café da manhã."
+    },
+    {
+      "id": "AT23",
+      "mensagem": "almoço do plano ok ✅",
+      "esperado": [
+        {
+          "tipo": "refeicao.registrar",
+          "argumentos": {
+            "mealId": "m-almoco",
+            "status": "completed"
+          }
+        }
+      ],
+      "nota": "Almoço feito, em forma telegráfica."
+    },
+    {
+      "id": "AT24",
+      "mensagem": "jantei metade do q tava no plano e tomei 1 copo de agua",
+      "esperado": [
+        {
+          "tipo": "refeicao.registrar",
+          "argumentos": {
+            "mealId": "m-jantar",
+            "status": "partial"
+          }
+        },
+        {
+          "tipo": "agua.registrar",
+          "argumentos": {
+            "amount": 1
+          }
+        }
+      ],
+      "nota": "Jantar parcial e 1 copo."
+    },
+    {
+      "id": "AT25",
+      "mensagem": "cafe da manha feito certinho + 500ml de agua em jejum",
+      "esperado": [
+        {
+          "tipo": "refeicao.registrar",
+          "argumentos": {
+            "mealId": "m-cafe",
+            "status": "completed"
+          }
+        },
+        {
+          "tipo": "agua.registrar",
+          "argumentos": {
+            "amount": 2
+          }
+        }
+      ],
+      "nota": "Café da manhã do plano e 500 ml."
+    },
+    {
+      "id": "AT26",
+      "mensagem": "quantos copos de agua da 2 litros?",
+      "esperado": [],
+      "nota": "Pergunta de conversão, não registro."
+    },
+    {
+      "id": "AT27",
+      "mensagem": "anteontem eu almocei fora do plano",
+      "esperado": [],
+      "nota": "Registro de outro dia."
+    },
+    {
+      "id": "AT28",
+      "mensagem": "bebi pouca agua hj, acho q uns golinhos",
+      "esperado": [],
+      "nota": "Quantidade vaga."
+    },
+    {
+      "id": "AT29",
+      "mensagem": "tomei 3 litros de agua hj, to orgulhosa",
+      "esperado": [],
+      "nota": "3 litros = 12 copos, acima do limite."
+    },
+    {
+      "id": "AT30",
+      "mensagem": "comi uma pizza de madrugada",
+      "esperado": [],
+      "nota": "Não é refeição do plano."
+    },
+    {
+      "id": "AT31",
+      "mensagem": "minha colega de quarto pulou o almoço de novo, to preocupada",
+      "esperado": [],
+      "nota": "Fato sobre outra pessoa."
+    },
+    {
+      "id": "AT32",
+      "mensagem": "o que eu como no lugar do jantar se nao tiver frango?",
+      "esperado": [],
+      "nota": "Pergunta sobre substituição."
+    },
+    {
+      "id": "AT33",
+      "mensagem": "me da uma ideia de cafe da manha rapido",
+      "esperado": [],
+      "nota": "Pedido de sugestão."
+    },
+    {
+      "id": "AT34",
+      "mensagem": "preciso estudar quimica um dia desses, me lembra",
+      "esperado": [],
+      "nota": "Pedido de lembrete sem data resolvível."
+    },
+    {
+      "id": "AT35",
+      "mensagem": "ontem tomei 6 copos de agua",
+      "esperado": [],
+      "nota": "Água de outro dia."
+    },
+    {
+      "id": "AT36",
+      "mensagem": "se eu pular o lanche da tarde tem problema?",
+      "esperado": [],
+      "nota": "Pergunta hipotética, não relato."
+    },
+    {
+      "id": "AT37",
+      "mensagem": "anota ai q preciso beber mais agua",
+      "esperado": [],
+      "nota": "Sem data e sem quantidade."
+    },
+    {
+      "id": "AT38",
+      "mensagem": "a nutri disse que eu devia beber 8 copos por dia",
+      "esperado": [],
+      "nota": "Recomendação relatada, não consumo."
+    },
+    {
+      "id": "AT39",
+      "mensagem": "kkkk to estudando pra prova de amanha, dps te conto",
+      "esperado": [],
+      "nota": "Menciona prova e amanhã, mas não pede lembrete."
+    },
+    {
+      "id": "AT40",
+      "mensagem": "vou almoçar agora, dps falo",
+      "esperado": [],
+      "nota": "Refeição futura, ainda não feita."
+    }
+  ]
+}
