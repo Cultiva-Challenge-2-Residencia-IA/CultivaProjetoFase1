@@ -182,3 +182,63 @@ def test_put_perfil_estudos_consentimento_saude_e_injection(tmp_path, monkeypatc
     )
     assert resp2.status_code == 200
     assert {f["categoria"] for f in resp2.json()["fatos"]} == {"objetivo_estudo", "horarios_estudo"}
+
+
+def _cliente_com_consentimento(tmp_path, monkeypatch, saude):
+    segredo = "s" * 32
+    monkeypatch.setenv("CULTIVA_AUTH_SEGREDO", segredo)
+    monkeypatch.delenv("CULTIVA_AUTH_DESLIGADA", raising=False)
+    servico = _servico_minimo(tmp_path)
+    monkeypatch.setattr(api, "get_servico_de_chat", lambda: servico)
+    servico.definir_consentimento("u1", memoria=True, saude=saude)
+    cabecalho = {"Authorization": f"Bearer {emitir_token('u1', segredo.encode('utf-8'))}"}
+    return TestClient(api.app), cabecalho
+
+
+def test_put_perfil_termo_clinico_em_estudos_nao_substitui_condicao_de_saude_guardada(tmp_path, monkeypatch):
+    cliente, cabecalho = _cliente_com_consentimento(tmp_path, monkeypatch, saude=True)
+    assert cliente.put("/chat/usuarios/u1/perfil", json={"condicao_saude": ["diabetes"]},
+                       headers=cabecalho).status_code == 200
+
+    # Sem a lista de condição de saúde no pedido, o termo clínico é descartado e "diabetes" fica.
+    resp = cliente.put("/chat/usuarios/u1/perfil",
+                       json={"dificuldade_estudo": ["procrastinação", "tomo ritalina"]}, headers=cabecalho)
+    assert resp.status_code == 200
+    assert resp.json()["descartados"] == ["dificuldade_estudo"]
+    fatos = {(f["categoria"], f["texto"]) for f in resp.json()["fatos"]}
+    assert fatos == {("condicao_saude", "diabetes"), ("dificuldade_estudo", "procrastinação")}
+
+    # Com a lista no pedido, o termo clínico entra junto dela, como condição de saúde.
+    resp = cliente.put("/chat/usuarios/u1/perfil",
+                       json={"condicao_saude": ["diabetes"], "dificuldade_estudo": ["tenho TDAH"]},
+                       headers=cabecalho)
+    assert resp.status_code == 200
+    assert resp.json()["descartados"] == []
+    fatos = {(f["categoria"], f["texto"]) for f in resp.json()["fatos"]}
+    assert ("condicao_saude", "diabetes") in fatos and ("condicao_saude", "tenho TDAH") in fatos
+    assert not any(c == "dificuldade_estudo" and "TDAH" in t for c, t in fatos)
+
+
+def test_put_perfil_termo_clinico_em_objetivo_estudo_e_descartado(tmp_path, monkeypatch):
+    cliente, cabecalho = _cliente_com_consentimento(tmp_path, monkeypatch, saude=False)
+    resp = cliente.put("/chat/usuarios/u1/perfil",
+                       json={"objetivo_estudo": "passar na prova apesar do TDAH", "horarios_estudo": "manhã"},
+                       headers=cabecalho)
+    assert resp.status_code == 200
+    assert resp.json()["descartados"] == ["objetivo_estudo"]
+    assert [(f["categoria"], f["texto"]) for f in resp.json()["fatos"]] == [("horarios_estudo", "manhã")]
+
+
+def test_termo_clinico_em_qualquer_categoria_de_estudos_na_extracao():
+    from src.orquestrador.fatos import contem_condicao_de_saude, extrair_fatos
+
+    llm = lambda _sys, _usr: {"fatos": [  # noqa: E731
+        {"categoria": "objetivo_estudo", "texto": "quer passar na prova apesar do TDAH"},
+        {"categoria": "horarios_estudo", "texto": "estuda depois de tomar ritalina"},
+        {"categoria": "objetivo_estudo", "texto": "quer fazer a remediação de cálculo"},
+    ]}
+    assert extrair_fatos("...", llm=llm, permitir_saude=False) == [
+        ("objetivo_estudo", "quer fazer a remediação de cálculo"),
+    ]
+    assert not contem_condicao_de_saude("estudo de remediação")
+    assert contem_condicao_de_saude("tomo remédio para dormir")

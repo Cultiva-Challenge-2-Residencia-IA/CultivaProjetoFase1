@@ -34,7 +34,8 @@ from src.chat.autenticacao import (
 from src.chat.jwt_supabase import JwksIndisponivel, verificador_do_ambiente
 from src.chat.servico import CHATS, ConversaDeOutroUsuario, MemoriaNaoConsentida, RespostaDoChat, ServicoDeChat
 from src.orquestrador.contexto_app import ContextoDoApp
-from src.orquestrador.fatos import contem_condicao_de_saude, fato_seguro
+from src.orquestrador.fatos import (CATEGORIA_CONDICAO_SAUDE, CATEGORIAS_ESTUDOS, contem_condicao_de_saude,
+                                    fato_seguro)
 from src.orquestrador.resumo_semanal import PedidoResumoSemanal, RespostaResumoSemanal, gerar_resumo_semanal
 from src.multimodal.imagem import (MAX_BYTES_IMAGEM, MAX_FOTOS, ImagemInvalida, ler_rotulo, perguntar_fotos,
                                    resumir_fotos)
@@ -310,20 +311,35 @@ class PerfilDoOnboarding(BaseModel):
         """(pares a gravar, categorias a limpar, campos descartados).
 
         Valor que dispara o detector de prompt injection é descartado (RNF04, issue #216): o campo, ou o item
-        da lista. Termo clínico/medicamento em `dificuldade_estudo` sem consentimento de saúde também é
-        descartado (LGPD, art. 11). Se todos os itens de uma lista forem descartados, a categoria não é gravada
-        nem limpa, e o que já existia fica. Os nomes dos campos descartados voltam ao App; o texto, nunca."""
+        da lista. Se todos os itens de uma lista forem descartados, a categoria não é gravada nem limpa, e o
+        que já existia fica. Os nomes dos campos descartados voltam ao App; o texto, nunca.
+
+        Termo clínico ou remédio num campo de Estudos ("tenho TDAH", "tomo ritalina") é dado sensível (LGPD,
+        art. 11) e não fica nesse campo. Ele só vai para `condicao_saude` quando o pedido também traz essa lista
+        com algum item gravável e há consentimento de saúde; senão, o campo volta em `descartados`. Assim, o
+        perfil nunca substitui as condições de saúde já guardadas sem que o App as tenha enviado."""
         pares: List[tuple] = []
         limpar: List[str] = []
         descartados: List[str] = []
+        clinicos: List[tuple] = []  # (campo de Estudos de onde veio, texto)
+
+        def situacao(campo: str, item: str) -> str:
+            if not fato_seguro(item):
+                return "injecao"
+            if campo in CATEGORIAS_ESTUDOS and contem_condicao_de_saude(item):
+                clinicos.append((campo, item))
+                return "clinico"
+            return "ok"
+
         for campo in ("objetivo_alimentar", "padrao_alimentar", "jejum_horarios",
                       "objetivo_treino", "frequencia_treino",
                       "horarios_estudo", "objetivo_estudo"):
             valor = getattr(self, campo)
             if valor and valor.strip():
-                if fato_seguro(valor):
+                estado = situacao(campo, valor.strip())
+                if estado == "ok":
                     pares.append((campo, valor.strip()))
-                else:
+                elif estado == "injecao":
                     descartados.append(campo)
         for campo in ("restricao_alergia", "atividade_praticada", "limitacao_fisica",
                       "dificuldade_estudo", "condicao_saude"):
@@ -334,23 +350,19 @@ class PerfilDoOnboarding(BaseModel):
             if not itens:
                 limpar.append(campo)
                 continue
-            seguros = []
-            descartou = False
-            for item in itens:
-                if not fato_seguro(item):
-                    descartou = True
-                    continue
-                if campo == "dificuldade_estudo" and contem_condicao_de_saude(item):
-                    if not permitir_saude:
-                        descartou = True
-                        continue
-                    pares.append(("condicao_saude", item))
-                    continue
-                seguros.append(item)
-            if descartou:
+            estados = [(item, situacao(campo, item)) for item in itens]
+            seguros = [item for item, estado in estados if estado == "ok"]
+            if any(estado == "injecao" for _, estado in estados):
                 descartados.append(campo)
             for item in seguros:
                 pares.append((campo, item))
+        if clinicos:
+            vai_gravar_saude = permitir_saude and any(c == CATEGORIA_CONDICAO_SAUDE for c, _ in pares)
+            for campo, item in clinicos:
+                if vai_gravar_saude:
+                    pares.append((CATEGORIA_CONDICAO_SAUDE, item))
+                elif campo not in descartados:
+                    descartados.append(campo)
         return pares, limpar, descartados
 
 
