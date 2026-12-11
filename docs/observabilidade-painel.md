@@ -2,7 +2,7 @@
 
 Painel da issue #46 (critério de aceite: taxa de acionamento do risco, do guardrail e da síntese extrativa, e latência p95, RNF29). O Langfuse não tem API para criar painéis, mas importa painéis e widgets em JSON. Os arquivos ficam em [`observabilidade-painel/`](observabilidade-painel/):
 
-- `painel-cultiva.json`: o painel inteiro, com os 11 cards posicionados;
+- `painel-cultiva.json`: o painel inteiro, com os 13 cards posicionados;
 - `widgets/*.json`: um arquivo por card, para importar um de cada vez.
 
 Os dados vêm de `src/observabilidade.py` e de `consult()`:
@@ -13,6 +13,7 @@ Os dados vêm de `src/observabilidade.py` e de `consult()`:
   - `tipo_resposta`, categórico;
   - indicadores 0/1, cuja média é a taxa: `sintese_extrativa`, `citacoes_validas`, `nao_sei`, `risco_acionado`, `prompt_injection`, `guardrail_lei_8234`;
 - score `resposta_incorreta`, gravado pelo `POST /feedback/incorrect` (RF-IA15);
+- score `relevancia_top1`: nota do reranker para o melhor Trecho da busca, que sobrevive ao modo só-metadados de produção (o `output` do span não);
 - `release` do trace: o commit do Git (ou `LANGFUSE_RELEASE`); `version`: a versão do prompt.
 
 ## Como importar
@@ -35,11 +36,13 @@ Todos usam o período escolhido no seletor do topo do painel (padrão: últimos 
 | `05-taxas-por-dia.json` | Taxas por dia (% das consultas) | As mesmas taxas, dia a dia |
 | `02-latencia-p95-consulta.json` | Tempo de resposta por dia (p95, RNF29) | O p95 da consulta, dia a dia |
 | `01-consultas-por-dia.json` | Consultas por dia | Quantidade de traces `consulta_nutricao` |
-| `04-latencia-llm-por-modelo.json` | Tempo do LLM por modelo (p95) | p95 das chamadas ao Ollama, por modelo |
-| `09-erros-do-llm.json` | Falhas do LLM por dia | Chamadas ao Ollama com nível `ERROR` |
+| `04-latencia-llm-por-modelo.json` | Tempo do LLM por modelo (p95) | p95 das chamadas ao LLM (Ollama e DeepSeek), por modelo |
+| `09-erros-do-llm.json` | Falhas do LLM por dia | Chamadas ao LLM com nível `ERROR`, por modelo |
 | `08-respostas-incorretas.json` | Respostas marcadas como incorretas (RF-IA15) | Soma do score `resposta_incorreta` |
-| `10-tokens-por-dia.json` | Tokens do LLM por dia | Soma dos tokens das gerações |
+| `10-tokens-por-dia.json` | Tokens do LLM por dia | Soma dos tokens das gerações, por modelo (os do DeepSeek são o custo variável) |
 | `11-taxas-por-versao.json` | Taxas por versão do código | Cada taxa por `release` (commit), para comparar antes e depois de um merge |
+| `12-modelo-que-respondeu.json` | Modelo que respondeu | Respostas por `modelo_usado`: quanto da carga vai para a IA externa |
+| `13-relevancia-do-melhor-trecho.json` | Relevância do melhor Trecho (média por dia) | Média do `relevancia_top1`, o sinal de drift da busca |
 
 ## Como ler
 

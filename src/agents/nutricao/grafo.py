@@ -157,6 +157,11 @@ def construir_subgrafo(consultor: Any) -> CompiledStateGraph:
             listas = [consultor.retriever.retrieve(c, top_k=k_busca) for c in base + extras]
             recuperados = listas[0] if len(listas) == 1 else fundir_rrf(listas, top_k=k_busca)
             obs.update(output=resumo_trechos(recuperados[:top_k]))
+            # Relevância do melhor Trecho como score do trace: o `output` do span não vai ao Langfuse em produção
+            # (só metadados), mas o score vai, e a queda dele ao longo das semanas é sinal de drift da busca.
+            notas = [r.rerank_score for r in recuperados[:top_k] if getattr(r, "rerank_score", None) is not None]
+            if notas:
+                obs.score_trace(name="relevancia_top1", value=float(max(notas)), data_type="NUMERIC")
         if not com_populacao:
             return {"recuperados": recuperados}
         citadas = populacoes_citadas([estado["pergunta"], estado.get("fatos") or ""])

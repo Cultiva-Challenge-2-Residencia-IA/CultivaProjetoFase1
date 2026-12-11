@@ -1,0 +1,32 @@
+# Limites dos alertas de produção (src/operacao/limites.py) e do relatório semanal de drift (src/operacao/drift.py).
+# Classificação: proposta técnica. Os valores partem das medições do projeto (por exemplo, o Chat geral levou cerca de
+# 49 s no gemma em 05/12/2026) e do RNF22; a calibração com tráfego real e a aprovação do grupo continuam pendentes.
+# Taxas e percentis só são avaliados com pelo menos `amostra_minima` chats na janela: antes disso, o resultado é
+# "amostra insuficiente", e não um alarme.
+
+[limites]
+janela_horas = 24
+amostra_minima = 20
+# p95 do chat inteiro (busca, portões, LLM e redação), em segundos. O RNF29 (3 s) vale para o fluxo de risco, não para o chat.
+p95_chat_segundos = 60
+# Fração das respostas que caíram na síntese extrativa (o LLM falhou, estourou o tempo ou teve a citação bloqueada).
+taxa_sintese_extrativa = 0.30
+# Fração das chamadas ao LLM (Ollama e DeepSeek) que terminaram com erro.
+taxa_erros_llm = 0.10
+# Tokens do DeepSeek por janela (custo variável; o preço está no ADR 0007).
+tokens_deepseek_por_janela = 2000000
+# Qualquer resposta marcada como incorreta (RF-IA15) na janela gera alerta.
+respostas_incorretas_maximo = 0
+
+[drift]
+dias_atual = 7
+dias_referencia = 28
+amostra_minima = 30
+# PSI das distribuições (por área e por tipo de resposta). Convenção de mercado: abaixo de 0,1 estável,
+# de 0,1 a 0,2 atenção, acima de 0,2 mudança relevante.
+psi_atencao = 0.10
+psi_alerta = 0.20
+# Variação absoluta de uma taxa (0 a 1) entre a semana atual e a referência.
+variacao_taxa = 0.05
+# Variação relativa de uma medida contínua (relevância da busca, p95 e tokens por chamada de um modelo).
+variacao_relativa = 0.30

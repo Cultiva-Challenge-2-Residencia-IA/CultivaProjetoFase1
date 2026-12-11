@@ -1,0 +1,38 @@
+# Relatório semanal de drift (src/operacao/drift.py): compara a semana atual com as quatro anteriores (perguntas,
+# busca, respostas e provedor do LLM) a partir das métricas do Langfuse de produção e manda o resumo pelo Telegram.
+# Mesmos secrets e variáveis do workflow Monitoramento. Roda toda segunda-feira, e à mão em Actions > Drift.
+name: Drift
+
+on:
+  schedule:
+    - cron: "17 9 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  drift:
+    name: Drift da semana
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install "httpx>=0.27.0"
+      - name: Comparar a semana com a referência
+        env:
+          LANGFUSE_BASE_URL: ${{ vars.LANGFUSE_BASE_URL_PROD || 'https://us.cloud.langfuse.com' }}
+          LANGFUSE_PUBLIC_KEY: ${{ secrets.LANGFUSE_PUBLIC_KEY_PROD }}
+          LANGFUSE_SECRET_KEY: ${{ secrets.LANGFUSE_SECRET_KEY_PROD }}
+          LANGFUSE_FILTRO_AMBIENTE: ${{ vars.LANGFUSE_FILTRO_AMBIENTE }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          if [ -z "$LANGFUSE_SECRET_KEY" ]; then
+            echo "::warning title=Sem chaves do Langfuse::configure os secrets LANGFUSE_PUBLIC_KEY_PROD e LANGFUSE_SECRET_KEY_PROD (infra/README.md); nada foi conferido"
+            exit 0
+          fi
+          python -m src.operacao.drift

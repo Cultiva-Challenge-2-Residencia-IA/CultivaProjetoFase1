@@ -1,0 +1,33 @@
+{
+  "$langfuseWidget": true,
+  "version": 1,
+  "name": "Modelo que respondeu",
+  "description": "Quantas respostas saíram de cada modelo (`modelo_usado`), no período escolhido no topo do painel. Mostra quanto das pessoas escolheu a IA externa e quanto da carga cai no computador com GPU.",
+  "view": "scores-categorical",
+  "dimensions": [
+    {
+      "field": "stringValue"
+    }
+  ],
+  "metrics": [
+    {
+      "measure": "count",
+      "agg": "count"
+    }
+  ],
+  "filters": [
+    {
+      "column": "name",
+      "operator": "any of",
+      "value": [
+        "modelo_usado"
+      ],
+      "type": "stringOptions"
+    }
+  ],
+  "chartType": "PIE",
+  "chartConfig": {
+    "type": "PIE"
+  },
+  "minVersion": 1
+}

@@ -58,18 +58,18 @@ Ollama reduz transferência e dependência de retenção/contrato de terceiro, m
 - Pendência do adendo de 2026-12-05: verificar retenção zero (ZDR) do Groq para os endpoints de importação, o contrato de não treinamento e a transferência internacional antes de ligar `ALLOW_EXTERNAL_LLM` com dados reais.
 - Pendência do adendo de 2026-12-06 (decisão 8): confirmar o contrato (DPA) do Langfuse Cloud e a transferência internacional. A aprovação da equipe já foi dada, e o texto só vai de quem aceitar compartilhar no app.
 
-## Adendo (2026-12-11): modelo externo escolhido pela pessoa (proposta técnica, aprovação pendente)
+## Adendo (2026-12-11): modelo externo escolhido pela pessoa (aprovado em 11/12/2026)
 
-* **Escolha por mensagem:** o App pode enviar `modelo` ao chat. `cultiva` usa só o Ollama e nunca envia nada para fora; `externo` envia a mensagem direto ao DeepSeek, e a escolha vale como consentimento daquele pedido. Sem o campo, nada muda: a reserva do Ollama continua no Groq, com `permitir_externo`.
-* **Provedor separado da reserva:** o DeepSeek só atende a escolha explícita. Quem consentiu a reserva "nos Estados Unidos" não passa a ter dados enviados à China. Visão e importação de documentos continuam no Groq.
+* **Escolha por mensagem:** o App pode enviar `modelo` ao chat. `cultiva` usa só o Ollama e nunca envia nada para fora; `externo` envia a mensagem direto ao DeepSeek, e a escolha vale como consentimento daquele pedido. Sem o campo, nada sai: a reserva no Groq, que este adendo preservava, acabou no adendo seguinte da saída do Groq.
+* **Provedor separado da reserva:** o DeepSeek só atende a escolha explícita. Quem consentiu a reserva "nos Estados Unidos" não passa a ter dados enviados à China. A visão e a importação de documentos passaram para o DeepSeek no adendo da saída do Groq.
 * **Desligado por padrão:** sem `DEEPSEEK_API_KEY` e `ALLOW_EXTERNAL_LLM=true`, o `GET /chat/status` não traz `ia_externa` e o App não mostra a escolha.
 * **O que vai junto:** o mesmo prompt da reserva (pergunta, Trechos, TACO, grafo, Histórico, Fatos e Contexto do App), com a máscara de dados pessoais, e um Histórico maior (40 mensagens e 8.000 tokens).
-* **Pendente antes de produção:** aprovação da equipe; termos do DeepSeek (retenção, uso para treino, local do processamento); dado de saúde é sensível (LGPD, art. 11) e há transferência internacional (art. 33), com consentimento específico no App e RIPD atualizado; medição dos portões de risco, alerta e prescrição com o DeepSeek, que foram calibrados no gemma.
+* **Condições registradas antes de produção** (a aprovação foi registrada em 11/12/2026; o cumprimento de cada item abaixo não está registrado aqui): termos do DeepSeek (retenção, uso para treino, local do processamento); dado de saúde é sensível (LGPD, art. 11) e há transferência internacional (art. 33), com consentimento específico no App e RIPD atualizado; medição dos portões de risco, alerta e prescrição com o DeepSeek, que foram calibrados no gemma.
 
 ## Adendo (2026-12-11): gemma e DeepSeek disponíveis, com a escolha da pessoa
 
 Decisão do mantenedor, depois das medições da #229 e da comparação em `eval/comparacao_modelos/`. Segue
-**pendente de aprovação do grupo** para uso com dados reais.
+**aprovado em 11/12/2026** para uso com dados reais.
 
 * **O que se mediu:** o DeepSeek responde mais (`responde` +11,5 p.p. na régua grande, +13 p.p. em 100 perguntas) e
   é menos fiel às fontes (`fiel` −5,6 e −10 p.p.). Pelos critérios registrados, ele **não substitui** o modelo local.
@@ -88,7 +88,7 @@ Decisão do mantenedor, depois das medições da #229 e da comparação em `eval
   rígidos demais e, por eles, a troca não passaria. As chaves valem para o servidor inteiro, então afetam também o
   gemma; as cinco juntas não foram medidas no DeepSeek em conjunto grande.
 
-## Adendo (2026-12-11): o Groq sai do produto (proposta técnica, aprovação pendente)
+## Adendo (2026-12-11): o Groq sai do produto (aprovado em 11/12/2026)
 
 Decisão do mantenedor: com o DeepSeek disponível, o Groq deixa de fazer sentido. Substitui a decisão 7 e os
 adendos de 05/12 e 06/12 no que tratam do Groq.

@@ -2,9 +2,13 @@
   "$langfuseWidget": true,
   "version": 1,
   "name": "Falhas do LLM por dia",
-  "description": "Chamadas ao Ollama que deram erro por dia, no período escolhido no topo do painel (padrão: últimos 7 dias). Quase sempre é tempo esgotado; nesses casos a resposta cai na síntese extrativa.",
+  "description": "Chamadas ao LLM (Ollama e DeepSeek) que deram erro por dia, por modelo, no período escolhido no topo do painel (padrão: últimos 7 dias). Quase sempre é tempo esgotado; nesses casos a resposta cai na síntese extrativa.",
   "view": "observations",
-  "dimensions": [],
+  "dimensions": [
+    {
+      "field": "providedModelName"
+    }
+  ],
   "metrics": [
     {
       "measure": "count",
@@ -13,10 +17,10 @@
   ],
   "filters": [
     {
-      "column": "name",
+      "column": "type",
       "operator": "any of",
       "value": [
-        "ollama"
+        "GENERATION"
       ],
       "type": "stringOptions"
     },
