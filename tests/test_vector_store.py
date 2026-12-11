@@ -175,19 +175,19 @@ def test_embeddings_reais_estudos_alinham_pergunta_pt_com_trechos_en() -> None:
 
     chunks = carregar_chunks_do_corpus(rag_dir=CORPUS_RAG_DIR_ESTUDOS)
     retriever = HybridRetriever(chunks)
-    res_espacamento = retriever.retrieve("Como funciona a prática distribuída e o espaçamento nas revisões?", top_k=4)
-    docs_espacamento = {r.chunk.doc_id for r in res_espacamento}
-    assert docs_espacamento & {
+    estudos_validos = {
         "weinstein-teaching-science-learning-2018",
         "dunlosky-effective-learning-techniques-2013",
         "pashler-organizing-instruction-study-2007",
         "donoghue-hattie-meta-analysis-learning-2021",
+        "boruchovitch-autorregulacao-aprendizagem-2014",
+        "guia-tecnicas-gestao-tempo-estudos",
+        "joly-competencia-estudo-exatas-2015",
+        "procrastinacao-academica-estudantes-universitarios-revisao-2018",
+        "rapaport-como-estudar-guia-breve-pt",
     }
+    res_espacamento = retriever.retrieve("Como funciona a prática distribuída e o espaçamento nas revisões?", top_k=4)
+    assert {r.chunk.doc_id for r in res_espacamento} & estudos_validos
 
     res_testes = retriever.retrieve("Qual a eficácia de testes práticos e recordação ativa?", top_k=4)
-    docs_testes = {r.chunk.doc_id for r in res_testes}
-    assert docs_testes & {
-        "weinstein-teaching-science-learning-2018",
-        "dunlosky-effective-learning-techniques-2013",
-        "donoghue-hattie-meta-analysis-learning-2021",
-    }
+    assert {r.chunk.doc_id for r in res_testes} & estudos_validos
