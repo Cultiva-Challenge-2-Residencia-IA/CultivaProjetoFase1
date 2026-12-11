@@ -93,3 +93,24 @@ def test_a_segunda_tentativa_leva_o_mesmo_contexto_do_app(tmp_path):
     primeira, segunda = agente.chamadas[antes:]
     assert segunda["pergunta"] == "Posso comer feijão?"
     assert primeira["contexto_app"] and segunda["contexto_app"] == primeira["contexto_app"]
+
+
+def test_as_tres_regras_desligam_pelas_chaves(tmp_path, monkeypatch):
+    import src.chat.servico as servico_mod
+
+    monkeypatch.setattr(servico_mod, "FALTA_O_PLANO_NO_RELATO", False)
+    agentes = {AREA_NUTRICAO: AgenteFalso(AREA_NUTRICAO)}
+    servico = _servico(tmp_path, agentes, llm=lambda sistema, usuario: None, acoes_propostas=True,
+                       executar_em_segundo_plano=_sincrono)
+    assert servico.enviar(AREA_NUTRICAO, "u1", "c1", "pulei o jantar").texto != FALTA_O_PLANO
+
+
+@pytest.mark.parametrize("ligada, buscas", [
+    (True, ["Posso comer arroz e feijão?", "Posso comer feijão?"]),
+    (False, ["Posso comer arroz e feijão?"]),
+])
+def test_segunda_busca_so_com_a_chave(tmp_path, monkeypatch, ligada, buscas):
+    import src.chat.servico as servico_mod
+
+    monkeypatch.setattr(servico_mod, "SEGUNDA_BUSCA_ANTES_DO_NAO_SEI", ligada)
+    test_sem_base_na_pergunta_reescrita_tenta_com_a_frase_da_pessoa(tmp_path, True, buscas)

@@ -136,6 +136,14 @@ INTENCAO_LLM = os.getenv("CULTIVA_INTENCAO", "true").strip().lower() in {"1", "t
 # tipo 1,00, argumentos 0,92 e nenhuma ação indevida (eval/acoes/resultados.md). Com a chave, a reescrita
 # também marca o pedido de registro.
 ACOES_PROPOSTAS = os.getenv("CULTIVA_ACOES_PROPOSTAS", "true").strip().lower() in {"1", "true", "sim", "yes"}
+# Regras por código do PR #251 (testes manuais de 10/12/2026), ligadas por padrão como entraram e ainda sem
+# medição num conjunto; as chaves existem para medir cada uma desligada na régua grande (#229).
+# Relato de refeição sem plano no pedido troca a resposta pela explicação do que falta para registrar.
+FALTA_O_PLANO_NO_RELATO = os.getenv("CULTIVA_FALTA_O_PLANO_NO_RELATO", "true").strip().lower() in {"1", "true", "sim", "yes"}
+# Reescrita sem nenhum radical da mensagem é descartada, e vale a frase da pessoa.
+REESCRITA_DESCARTA_TROCADA = os.getenv("CULTIVA_REESCRITA_DESCARTA_TROCADA", "true").strip().lower() in {"1", "true", "sim", "yes"}
+# Sem base na pergunta reescrita, o agente tenta uma vez a frase da pessoa antes do "não sei".
+SEGUNDA_BUSCA_ANTES_DO_NAO_SEI = os.getenv("CULTIVA_SEGUNDA_BUSCA_ANTES_DO_NAO_SEI", "true").strip().lower() in {"1", "true", "sim", "yes"}
 # Trecho hipotético (HyDE) e pergunta completa como consultas extras na busca. Desligado por padrão
 # pela regra registrada antes da medição: no dev, melhorou o MRR de Saúde Física (+0,161) e piorou o
 # de Nutrição (-0,069) (eval/multiagentes/resultados.md).
