@@ -23,6 +23,7 @@ from concurrent.futures import ThreadPoolExecutor
 import contextvars
 from datetime import datetime, timezone
 import hashlib
+from dataclasses import replace
 import inspect
 import logging
 import re
@@ -69,7 +70,8 @@ from src.orquestrador.restricao import CATEGORIA_RESTRICAO, mensagem_fixa, revis
 from src.orquestrador.roteamento import AREA_ESTUDOS, AREA_NUTRICAO, AREA_SAUDE_FISICA, AREAS, rotear_por_regras
 from src.orquestrador.sincronizador import MARCADOR_T, NOMES_DAS_AREAS, RespostaDeArea, sincronizar
 from src.rag.abstencao import MENSAGEM_NAO_SEI
-from src.rag.relevancia import INDICACAO_DO_PROFISSIONAL, PROFISSIONAL_POR_AREA, reformular
+from src.rag.relevancia import INDICACAO_DO_PROFISSIONAL, PROFISSIONAL_POR_AREA
+from src.retrieval.busca_saude_fisica import BuscaSaudeFisica, pergunta_da_busca
 from src.rag.verificador.citacoes import FRASE_SEM_BASE, MARCADOR, dividir_frases
 from src.retrieval.hybrid_retriever import normalize_text
 from src.retrieval.taco_tool import CABECALHO_DADOS_TACO
@@ -595,18 +597,15 @@ class ServicoDeChat:
         # Trecho hipotético como consulta extra na busca das duas áreas: desligado por padrão (medição do
         # dev da #99, que piorou Nutrição).
         self.hyde_na_busca = hyde_na_busca
-        # Só no Agente de Saúde Física (issue #105), cujas fontes estão quase todas em inglês; desligado
-        # por padrão (CULTIVA_HYDE_NA_BUSCA_SAUDE_FISICA).
-        self.hyde_na_busca_saude_fisica = hyde_na_busca_saude_fisica
         # Subpergunta da reescrita como consulta extra, por área (issue #138; CULTIVA_SUBPERGUNTA_NA_BUSCA_*).
         self.subpergunta_na_busca = dict(subpergunta_na_busca) if subpergunta_na_busca is not None else {
             AREA_NUTRICAO: SUBPERGUNTA_NA_BUSCA_NUTRICAO,
             AREA_SAUDE_FISICA: SUBPERGUNTA_NA_BUSCA_SAUDE_FISICA,
             AREA_ESTUDOS: SUBPERGUNTA_NA_BUSCA_ESTUDOS,
         }
-        # Consulta em inglês na busca de Saúde Física (issue #222; CULTIVA_CONSULTA_INGLES_SAUDE_FISICA),
-        # desligada por padrão.
-        self.consulta_ingles_saude_fisica = consulta_ingles_saude_fisica
+        # Peças da busca de Saúde Física (issues #105, #222 e #228; src/retrieval/busca_saude_fisica.py).
+        self.busca_saude_fisica = BuscaSaudeFisica(hyde=hyde_na_busca_saude_fisica,
+                                                   ingles=consulta_ingles_saude_fisica)
         self.risco_llm = risco_llm
         self.janela = janela
         self.orcamento_historico = orcamento_historico
@@ -632,6 +631,23 @@ class ServicoDeChat:
             executor = ThreadPoolExecutor(max_workers=1, thread_name_prefix="fatos")
             executar_em_segundo_plano = executor.submit
         self.executar_em_segundo_plano = executar_em_segundo_plano
+
+    # Compatibilidade: as chaves antigas do serviço leem e trocam a configuração da busca de Saúde Física.
+    @property
+    def hyde_na_busca_saude_fisica(self) -> bool:
+        return self.busca_saude_fisica.hyde
+
+    @hyde_na_busca_saude_fisica.setter
+    def hyde_na_busca_saude_fisica(self, valor: bool) -> None:
+        self.busca_saude_fisica = replace(self.busca_saude_fisica, hyde=valor)
+
+    @property
+    def consulta_ingles_saude_fisica(self) -> bool:
+        return self.busca_saude_fisica.ingles
+
+    @consulta_ingles_saude_fisica.setter
+    def consulta_ingles_saude_fisica(self, valor: bool) -> None:
+        self.busca_saude_fisica = replace(self.busca_saude_fisica, ingles=valor)
 
     # Consentimento e Fatos do Usuário (issue #112, LGPD art. 11 e art. 18).
     def definir_consentimento(self, usuario_id: str, memoria: bool, saude: bool = False) -> None:
@@ -1022,11 +1038,6 @@ class ServicoDeChat:
             subperguntas = proprias
 
         def responder_area(sub: Subpergunta):
-            extras: List[str] = []
-            if self.hyde_na_busca or (self.hyde_na_busca_saude_fisica and sub.area == AREA_SAUDE_FISICA):
-                extras = [t for t in (sub.trecho_hipotetico,) if t]
-                if sub.texto.strip() != reescrita.pergunta_completa.strip():
-                    extras.append(reescrita.pergunta_completa)
             ids = sub.fatos_ids
             if self.fatos_escolha == "chamada" and candidatos and self.llm is not None and self.reescrita_com_llm:
                 # Issue #225: uma chamada curta, só para os fatos desta Subpergunta (dados pessoais mascarados).
@@ -1035,24 +1046,28 @@ class ServicoDeChat:
             fatos = escolhidos(ids, candidatos)
             if self.restricao_sempre_nutricao and sub.area == AREA_NUTRICAO:
                 fatos = com_restricoes(fatos, candidatos)
-            # Condição de saúde só orienta a busca para a evidência da população certa.
-            extras += [f"{sub.texto} {f.texto}" for f in fatos if f.condicao_de_saude]
             if fatos:
                 self.fatos.registrar_entregas(usuario_id, conversa_id, sub.area, fatos, self.relogio())
             # Pergunta de uma área só, sem Histórico desta Conversa: vai como o usuário escreveu, a mesma
             # busca medida como base no dev. Com continuação ou com mais de uma área, vai a Subpergunta.
-            pergunta = mensagem if not varias_areas and not historico_proprio else sub.texto
+            pergunta = pergunta_da_busca(mensagem, sub.texto, varias_areas, bool(historico_proprio))
             # Issue #138: a Subpergunta, quando a reescrita escreveu a pergunta de outro jeito (por exemplo,
             # com o nome do exercício em inglês), entra também, fundida por RRF com a frase da pessoa.
+            primeira = None
             if (pergunta == mensagem and self.subpergunta_na_busca.get(sub.area)
-                    and normalize_text(sub.texto) != normalize_text(mensagem) and sub.texto not in extras):
-                extras.insert(0, sub.texto)
-            # Issue #222: as fontes de Saúde Física estão quase todas em inglês; uma chamada curta ao LLM
-            # reescreve a pergunta com os termos técnicos, e a consulta entra fundida por RRF. O filtro de
-            # relevância continua julgando contra a pergunta. O que vai ao LLM leva os dados mascarados.
-            if self.consulta_ingles_saude_fisica and sub.area == AREA_SAUDE_FISICA:
-                extras += [c for c in reformular(mascarar_dados_pessoais(pergunta), AREA_SAUDE_FISICA, self.llm,
-                                                 maximo=1) if c not in extras]
+                    and normalize_text(sub.texto) != normalize_text(mensagem)):
+                primeira = sub.texto
+            # A ordem das extras está só em src/retrieval/busca_saude_fisica.py (issue #228), a mesma das
+            # avaliações. Nas outras áreas, só o HyDE geral (`hyde_na_busca`) e as extras daqui.
+            busca = self.busca_saude_fisica if sub.area == AREA_SAUDE_FISICA else BuscaSaudeFisica(hyde=False,
+                                                                                                    ingles=False)
+            if self.hyde_na_busca:
+                busca = replace(busca, hyde=True)
+            extras = busca.consultas_extras(
+                pergunta, sub.texto, reescrita.pergunta_completa, sub.trecho_hipotetico, self.llm,
+                # Condição de saúde só orienta a busca para a evidência da população certa.
+                de_outras_origens=[f"{sub.texto} {f.texto}" for f in fatos if f.condicao_de_saude],
+                primeira=primeira)
             historico_da_area = [m for m in historico if m.e_da_area(sub.area)]
             contexto_area, campos_entregues = projetar_para_area(contexto, sub.area)
             agente = self.agentes[sub.area]

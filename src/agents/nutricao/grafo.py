@@ -201,11 +201,10 @@ def construir_subgrafo(consultor: Any) -> CompiledStateGraph:
             return {}
         consulta, top_k = estado["consulta_busca"], estado["top_k"]
         limiar = consultor.filtro_limiar
-        # Glossário de academia no filtro (CULTIVA_GLOSSARIO_NO_FILTRO): o filtro julga a consulta expandida,
-        # a mesma que a busca usou; sem a chave, julga a pergunta (eval/relevancia/criterios.md, seção 8).
-        expansao = getattr(consultor.retriever, "expansao_consulta", None)
-        if getattr(consultor, "filtro_consulta_expandida", False) and expansao is not None:
-            consulta = expansao(consulta)
+        # Saúde Física: o que o filtro julga vem do módulo da busca (issue #228; CULTIVA_GLOSSARIO_NO_FILTRO).
+        busca = getattr(consultor, "busca", None)
+        if busca is not None:
+            consulta = busca.consulta_do_filtro(consulta)
         with observacao("filtro_relevancia", tipo="evaluator", input={"query": consulta, "limiar": limiar}) as obs:
             julgamento = julgar(consulta, estado["recuperados"], reranker, limiar)
             reformuladas: List[str] = []

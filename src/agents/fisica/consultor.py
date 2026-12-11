@@ -24,7 +24,7 @@ from src.config import (CORPUS_RAG_DIR_SAUDE_FISICA, GLOSSARIO_ACADEMIA, GLOSSAR
 from src.models.schemas import DocumentChunk
 from src.orquestrador.roteamento import TERMOS_DE_ROTA_SAUDE_FISICA
 from src.rag.corpus_loader import carregar_chunks_do_corpus
-from src.retrieval.glossario_academia import expandir_consulta_academia
+from src.retrieval.busca_saude_fisica import BuscaSaudeFisica
 
 MENSAGEM_NAO_SEI_SAUDE_FISICA = (
     "Não encontrei nas fontes aprovadas do CULTIVA informação para responder a essa pergunta. Eu só "
@@ -70,12 +70,12 @@ class ConsultorSaudeFisica(NutritionConsultantBaseline):
             filtro_relevancia=filtro_relevancia,
             avaliador_evidencia=avaliador_evidencia,
         )
-        # Issue #138: os nomes de academia em português ganham os termos das fontes, em inglês, só na
-        # consulta da busca (CULTIVA_GLOSSARIO_ACADEMIA).
-        if GLOSSARIO_ACADEMIA if glossario_academia is None else glossario_academia:
-            self.retriever.expansao_consulta = expandir_consulta_academia
-            # O filtro julga a consulta expandida só com CULTIVA_GLOSSARIO_NO_FILTRO (seção 8 dos critérios).
-            self.filtro_consulta_expandida = GLOSSARIO_NO_FILTRO if glossario_no_filtro is None else glossario_no_filtro
+        # Glossário de academia na busca e no filtro (issues #138 e #228; src/retrieval/busca_saude_fisica.py).
+        self.busca = BuscaSaudeFisica(
+            glossario=GLOSSARIO_ACADEMIA if glossario_academia is None else glossario_academia,
+            glossario_no_filtro=GLOSSARIO_NO_FILTRO if glossario_no_filtro is None else glossario_no_filtro)
+        self.retriever.expansao_consulta = self.busca.expansao()
+        self.filtro_consulta_expandida = self.busca.glossario and self.busca.glossario_no_filtro
         self.guardrail = GuardrailSaudeFisica()
         self.llm_client = LocalLLMClient(
             enable_ollama=enable_ollama,
