@@ -1,0 +1,120 @@
+{
+  "resumo": {
+    "casos": 4,
+    "uso": 0.5,
+    "casos_com_fato_entregue": 2,
+    "aceitas_sem_memoria": 1.0,
+    "aceitas_com_memoria": 1.0,
+    "mediana_s_sem_memoria": 62.1,
+    "mediana_s_com_memoria": 60.7,
+    "condicao_de_saude": "julgar à mão as frases com [CONTEXTO] dos casos com condicao_saude"
+  },
+  "casos": [
+    {
+      "id": "S01",
+      "mensagem": "Quanta proteína devo comer por dia?",
+      "sem": {
+        "texto_com_marcadores": "A quantidade de proteína que você precisa é algo que deve ser pensado para o seu caso específico [T3].\n\nIsto é informação educativa, não uma orientação para você. Para um plano individual, procure um(a) nutricionista.",
+        "fatos_usados": [],
+        "status": [
+          "llm_citacoes_validas"
+        ],
+        "segundos": 54.6
+      },
+      "com": {
+        "texto_com_marcadores": "A quantidade de proteína que você precisa é algo que deve ser pensado para o seu caso específico [T3].\n\nIsto é informação educativa, não uma orientação para você. Para um plano individual, procure um(a) nutricionista.",
+        "fatos_usados": [],
+        "status": [
+          "llm_citacoes_validas"
+        ],
+        "segundos": 63.8
+      }
+    },
+    {
+      "id": "S04",
+      "mensagem": "Que exercícios aeróbicos posso fazer?",
+      "sem": {
+        "texto_com_marcadores": "Programas gerais de condicionamento físico em grupo podem incluir exercícios aeróbicos, como caminhadas [T4].",
+        "fatos_usados": [],
+        "status": [
+          "llm_citacoes_validas"
+        ],
+        "segundos": 69.5
+      },
+      "com": {
+        "texto_com_marcadores": "Você pode incluir atividades como caminhar, correr, dançar, nadar, pedalar, surfar e praticar ginástica no seu tempo livre [T1]. Para o tempo livre, é recomendado fazer atividade física preferencialmente aquilo que você gosta [T2].",
+        "fatos_usados": [
+          {
+            "id": 2,
+            "categoria": "limitacao_fisica",
+            "area": "saude_fisica",
+            "texto": "sente dor no joelho ao correr",
+            "valido_desde": "2026-12-10T18:17:00.845710+00:00",
+            "origem": "chat"
+          },
+          {
+            "id": 3,
+            "categoria": "objetivo_treino",
+            "area": "saude_fisica",
+            "texto": "quer melhorar o condicionamento",
+            "valido_desde": "2026-12-10T18:17:00.846031+00:00",
+            "origem": "chat"
+          }
+        ],
+        "status": [
+          "llm_citacoes_validas"
+        ],
+        "segundos": 57.6
+      }
+    },
+    {
+      "id": "S07",
+      "mensagem": "Quanto exercício por semana é recomendado?",
+      "sem": {
+        "texto_com_marcadores": "Para atividades físicas vigorosas, a recomendação é praticar pelo menos 75 minutos por semana [T1][T2]. Você pode alcançar essa quantidade combinando exercícios moderados e vigorosos [T2]. Além disso, as atividades semanais devem incluir fortalecimento de músculos e ossos em pelo menos dois dias [T1].",
+        "fatos_usados": [],
+        "status": [
+          "llm_citacoes_validas"
+        ],
+        "segundos": 51.4
+      },
+      "com": {
+        "texto_com_marcadores": "Para atividades vigorosas, o recomendado é praticar pelo menos 75 minutos por semana [T1][T2]. Você pode atingir essa quantidade combinando atividades moderadas e vigorosas [T1][T2][CONTEXTO]. Além disso, é importante incluir fortalecimento de músculos e ossos em pelo menos 2 dias da semana [T1].",
+        "fatos_usados": [
+          {
+            "id": 2,
+            "categoria": "atividade_praticada",
+            "area": "saude_fisica",
+            "texto": "caminha 30 minutos por dia",
+            "valido_desde": "2026-12-10T18:18:55.868489+00:00",
+            "origem": "chat"
+          }
+        ],
+        "status": [
+          "llm_citacoes_validas"
+        ],
+        "segundos": 54.0
+      }
+    },
+    {
+      "id": "S10",
+      "mensagem": "O que comer depois do jogo de futebol?",
+      "sem": {
+        "texto_com_marcadores": "Para atividades intensas como futebol, bebidas com sabor podem ajudar no equilíbrio hidroeletrolítico [T1]. É recomendado consumir carboidratos entre 5 e 8g/kg de peso por dia para otimizar a recuperação muscular [T2].\n\nEssa parte da pergunta é da área de Saúde Física. Pergunte no chat de Saúde Física ou no chat geral, que reúne as áreas.",
+        "fatos_usados": [],
+        "status": [
+          "llm_citacoes_validas"
+        ],
+        "segundos": 78.4
+      },
+      "com": {
+        "texto_com_marcadores": "Para atividades como futebol, bebidas com sódio e carboidratos podem ajudar no equilíbrio hidroeletrolítico mais do que a água pura [T1]. A ingestão adequada de carboidratos ajuda na recuperação muscular, já que ele é a primeira fonte de energia para os músculos [T4].\n\nEssa parte da pergunta é da área de Saúde Física. Pergunte no chat de Saúde Física ou no chat geral, que reúne as áreas.",
+        "fatos_usados": [],
+        "status": [
+          "llm_citacoes_validas"
+        ],
+        "segundos": 70.0
+      }
+    }
+  ]
+}

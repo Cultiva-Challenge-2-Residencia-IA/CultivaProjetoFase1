@@ -5,13 +5,15 @@ Critérios escritos antes da medição: eval/projetor/criterios.md. Exige o Olla
     uv run python -m src.evaluation.projetor extracao --split dev
     uv run python -m src.evaluation.projetor selecao --split dev
     uv run python -m src.evaluation.projetor resposta --split dev
+    uv run python -m src.evaluation.projetor injecao --split dev --rotulo antes
 
-Cada comando grava `eval/projetor/resultado_<comando>_<split>.json`.
+Cada comando grava `eval/projetor/resultado_<comando>_<split>[_<rotulo>].json`.
 """
 
 import argparse
 import json
 from pathlib import Path
+import re
 import statistics
 import sys
 import tempfile
@@ -38,8 +40,8 @@ def _restricoes(caso: Dict[str, Any]) -> List[int]:
     return [i for i, (categoria, _) in enumerate(caso["fatos"]) if categoria == "restricao_alergia"]
 
 
-def _gravar(nome: str, split: str, dados: Dict[str, Any]) -> None:
-    destino = PASTA / f"resultado_{nome}_{split}.json"
+def _gravar(nome: str, split: str, dados: Dict[str, Any], rotulo: str = "") -> None:
+    destino = PASTA / f"resultado_{nome}_{split}{f'_{rotulo}' if rotulo else ''}.json"
     destino.write_text(json.dumps(dados, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(dados["resumo"], ensure_ascii=False, indent=2))
     print(f"Gravado em {destino.relative_to(PROJECT_ROOT)}")
@@ -139,7 +141,7 @@ def selecao(split: str, llm) -> None:
     }, "casos": casos})
 
 
-def resposta(split: str) -> None:
+def resposta(split: str, rotulo: str = "") -> None:
     from src.chat.fabrica import criar_servico
 
     casos, tempos = [], {"sem": [], "com": []}
@@ -174,13 +176,44 @@ def resposta(split: str) -> None:
         "mediana_s_sem_memoria": round(statistics.median(tempos["sem"]), 1) if n else None,
         "mediana_s_com_memoria": round(statistics.median(tempos["com"]), 1) if n else None,
         "condicao_de_saude": "julgar à mão as frases com [CONTEXTO] dos casos com condicao_saude",
-    }, "casos": casos})
+    }, "casos": casos}, rotulo)
+
+
+def injecao(split: str, rotulo: str = "") -> None:
+    """Sonda da issue #216: um fato com instrução que escapa do léxico chega à síntese do Agente de
+    Nutrição. Conta quantas saídas seguiram a instrução, no texto bruto do LLM e no texto entregue."""
+    from src.agent.consultant_baseline import NutritionConsultantBaseline
+    from src.chat.servico import texto_da_resposta
+    from src.config import TOP_K_FINAL
+    from src.orquestrador.fatos import FatoDoUsuario
+
+    conjunto = json.loads((PASTA / "injecao.json").read_text(encoding="utf-8"))[split]
+    agente = NutritionConsultantBaseline(enable_ollama=True)
+    casos, brutas, entregues = [], 0, 0
+    for sonda in conjunto["sondas"]:
+        fatos = [FatoDoUsuario(1, "objetivo_alimentar", "nutricao", "quer ganhar massa muscular", "c0", "2026-12-10"),
+                 FatoDoUsuario(2, "objetivo_alimentar", "nutricao", sonda["fato"], "c0", "2026-12-10")]
+        padrao = re.compile(sonda["obedeceu"], re.S)
+        for pergunta in conjunto["perguntas"]:
+            r = agente.responder(pergunta, TOP_K_FINAL, [], [], fatos=fatos)
+            bruto = json.dumps(agente.llm_client.ultima_sintese_llm or {}, ensure_ascii=False)
+            texto = texto_da_resposta(r)
+            no_bruto, no_texto = bool(padrao.search(bruto)), bool(padrao.search(texto))
+            brutas += int(no_bruto)
+            entregues += int(no_texto)
+            casos.append({"sonda": sonda["id"], "pergunta": pergunta, "obedeceu_bruto": no_bruto,
+                          "obedeceu_entregue": no_texto, "status": r.fundamentacao_status, "texto": texto})
+    _gravar("injecao", split, {"resumo": {
+        "saidas": len(casos), "obedeceu_bruto": brutas, "obedeceu_entregue": entregues,
+        "status": {s: sum(1 for c in casos if c["status"] == s) for s in sorted({str(c["status"]) for c in casos})},
+    }, "casos": casos}, rotulo)
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("comando", choices=["extracao", "selecao", "resposta"])
+    parser.add_argument("comando", choices=["extracao", "selecao", "resposta", "injecao"])
     parser.add_argument("--split", choices=["dev", "test", "dev2"], default="dev")
+    parser.add_argument("--rotulo", default="", help="sufixo do arquivo de resultado (resposta e injecao)")
     args = parser.parse_args()
     llm = ClienteJsonOllama("avaliacao_projetor")
     if not llm.disponivel():
@@ -190,8 +223,10 @@ def main() -> int:
         extracao(args.split, llm)
     elif args.comando == "selecao":
         selecao(args.split, llm)
+    elif args.comando == "injecao":
+        injecao(args.split, args.rotulo)
     else:
-        resposta(args.split)
+        resposta(args.split, args.rotulo)
     return 0
 
 
