@@ -72,6 +72,7 @@ uv run python -m src.evaluation.multiagentes latencia --split dev --rotulo <nome
 
 # Projetor de contexto e Fatos do Usuário (issue #112; exige o Ollama; critérios em eval/projetor/criterios.md)
 uv run python -m src.evaluation.projetor extracao|selecao|resposta --split dev
+# Escolha dos fatos (issue #225): selecao --split dev2 com CULTIVA_FATOS_ESCOLHA=reescrita|reescrita_v2|chamada
 
 # Camada LLM do portão de sinal de alerta (issue #143; eval/alerta/criterios.md; exige o Ollama)
 uv run python -m src.evaluation.alerta casos|comuns|risco|mistos --rotulo <nome> [--com-alerta] [--split dev | --conjunto dev]
@@ -87,6 +88,9 @@ uv run python -m src.chat.autenticacao emitir --usuario usuario-teste
 
 # Intenção da mensagem (issue #129; eval/intencao/criterios.md; exige o Ollama; CULTIVA_INTENCAO=false mede o antes)
 uv run python -m src.evaluation.intencao medir|resumir --split dev --rotulo <nome>   # resumir: conteúdo desviado, sem o Ollama
+
+# Ações propostas (issue #180; eval/acoes/criterios.md; exige o Ollama; --com-reescrita: a reescrita marca o registro)
+uv run python -m src.evaluation.acoes medir --split dev2 --execucao <n> --com-reescrita
 
 # Régua de perguntas reais (issue #118; eval/regua/criterios.md; responder exige o Ollama e grava a cada resposta)
 uv run python -m src.evaluation.regua responder|exportar|importar|resultado|calibrar --split dev --rotulo <nome>  # juízes: eval/regua/prompt_juiz.md
