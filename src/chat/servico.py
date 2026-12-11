@@ -60,7 +60,7 @@ from src.observabilidade import (
 )
 from src.orquestrador.acoes import AcaoProposta, propor_acoes
 from src.orquestrador.contexto_app import ContextoDoApp, projetar_para_area
-from src.orquestrador.registros import AREAS as AREAS_DOS_REGISTROS, SEM_REGISTRO, responder_registros
+from src.orquestrador.registros import AREAS as AREAS_DOS_REGISTROS, responder_registros
 from src.orquestrador.conversa import resposta_social, resposta_social_valida, tipo_social
 from src.orquestrador.fatos import (CATEGORIA_CONDICAO_SAUDE, FatoDoUsuario, candidatos_em_texto, com_restricoes,
                                     escolhidos, extrair_fatos, fato_seguro)
@@ -922,17 +922,11 @@ class ServicoDeChat:
         texto_dos_registros = responder_registros(mensagem, contexto, areas_dos_registros, self.llm)
         if texto_dos_registros is not None:
             tempos["registros"] = time.perf_counter() - inicio_registros
-            entregues = {}
-            if texto_dos_registros != SEM_REGISTRO:
-                for area in areas_dos_registros:
-                    campos = projetar_para_area(contexto, area)[1]
-                    if campos:
-                        entregues[area] = campos
             self.historico.adicionar(usuario_id, conversa_id, chat, "usuario", mensagem)
             self.historico.adicionar(usuario_id, conversa_id, chat, "assistente", RESPOSTA_COM_REGISTROS_GUARDADA,
                                      [MARCA_MENSAGEM_FIXA])
             return RespostaDoChat(chat=chat, conversa_id=conversa_id, tipo="registros", texto=texto_dos_registros,
-                                  texto_com_marcadores=texto_dos_registros, contexto_campos_entregues=entregues)
+                                  texto_com_marcadores=texto_dos_registros)  # sem "Considerei do app": o texto já é o registro
         # Conversa social: as regras respondem na hora na primeira mensagem da Conversa (a saudação
         # inicial não espera o LLM) e sempre que a reescrita não usa LLM; nas demais, a reescrita decide.
         social_pelas_regras = tipo_social(mensagem)

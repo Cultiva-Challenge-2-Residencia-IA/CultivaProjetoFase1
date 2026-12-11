@@ -69,7 +69,7 @@ SISTEMA_REGISTROS = """Você responde a uma pergunta da pessoa usando SÓ os reg
 Regras:
 1. Use apenas o que está em "registros". Não use conhecimento próprio, não invente valor e não some, estime
    ou converta números (copos continuam copos).
-2. Diga o que a pessoa registrou, com as palavras e os números dos registros. Notas como "3/5" vão como estão.
+2. Responda só o que foi perguntado: não cite outros registros. Diga o que a pessoa registrou, com as palavras e os números dos registros. Notas como "3/5" vão como estão.
 3. Se o registro pedido não está em "registros", diga que não há esse registro para hoje.
 4. Não dê conselho, não diga se a quantidade é suficiente, adequada ou boa, não compare com meta, não
    escolha horário nem indique o que fazer. Para "já bebi água suficiente?", diga quanto foi registrado e que
@@ -82,7 +82,7 @@ Regras:
 # Palavras de conselho ou de julgamento que a saída do LLM não pode ter (RN01 a RN03).
 _CONSELHO_NA_SAIDA = re.compile(
     r"\b(recomend\w+|sugir\w*|sugest\w+|aconselh\w+|voce deve|deveria|precisa beber|tente|experimente|"
-    r"o ideal|ideal e|e o suficiente|esta suficiente|e suficiente|meta de|bom horario|melhor horario|"
+    r"o ideal|ideal e|(?<!se )(?<!se foi )(?<!se esta )\b(e|esta|foi) (o )?suficiente|meta de|bom horario|melhor horario|"
     r"reserve|aproveite|encaixe)\b")
 _NUMERO = re.compile(r"\d+(?:[.,]\d+)?")
 # Números por extenso que o LLM poderia usar no lugar de um dígito do registro; só valem se o dígito existe.
@@ -129,10 +129,16 @@ def resposta_valida(resposta: Any, registros_texto: str, mensagem: str) -> Optio
     return texto
 
 
+def _linhas_limpas(registros: Mapping[str, Any]) -> List[str]:
+    """Os registros como `energia: 1/5`, sem o rótulo do App, sem o nome da seção do check-in e sem a data."""
+    linhas = [re.sub(r"^checkin\.", "", linha.split("] ", 1)[-1])
+              for linha in formatar_contexto_para_prompt(registros).splitlines()]
+    return [linha for linha in linhas if not linha.startswith("data_local:")]
+
+
 def texto_dos_registros(registros: Mapping[str, Any]) -> str:
     """Frase fixa, montada pelo código, com os registros entregues: vale quando a saída do LLM reprova."""
-    itens = [linha.split("] ", 1)[-1] for linha in formatar_contexto_para_prompt(registros).splitlines()]
-    return "Seus registros de hoje no App: " + "; ".join(itens) + "."
+    return "Seus registros de hoje no App: " + "; ".join(_linhas_limpas(registros)) + "."
 
 
 def responder_registros(mensagem: str, contexto: Optional[ContextoDoApp], areas: Sequence[str],
@@ -147,8 +153,10 @@ def responder_registros(mensagem: str, contexto: Optional[ContextoDoApp], areas:
     if not campos:
         return SEM_REGISTRO
     registros_texto = formatar_contexto_para_prompt(registros)
+    # O LLM vê "energia: 1/5", e não o nome interno do campo, para não repeti-lo na resposta.
+    linhas = _linhas_limpas(registros)
     mascarada, _ = mascarar_guardando(mensagem)
-    entrada = {"mensagem": mascarada, "data": registros.get("data_local"), "registros": registros_texto.splitlines()}
+    entrada = {"mensagem": mascarada, "data": registros.get("data_local"), "registros": linhas}
     # Valores de saúde e agenda nunca vão ao Langfuse em texto, mesmo com o consentimento do texto (RNF05).
     marca = definir_texto_permitido(False)
     try:
