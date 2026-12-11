@@ -60,7 +60,7 @@ from src.observabilidade import (
 )
 from src.orquestrador.acoes import AcaoProposta, propor_acoes
 from src.orquestrador.contexto_app import ContextoDoApp, projetar_para_area
-from src.orquestrador.registros import AREAS as AREAS_DOS_REGISTROS, responder_registros
+from src.orquestrador.registros import AREAS as AREAS_DOS_REGISTROS, MARCA_REGISTROS, responder_registros
 from src.orquestrador.conversa import resposta_social, resposta_social_valida, tipo_social
 from src.orquestrador.fatos import (CATEGORIA_CONDICAO_SAUDE, FatoDoUsuario, candidatos_em_texto, com_restricoes,
                                     escolhidos, extrair_fatos, fato_seguro)
@@ -100,6 +100,7 @@ MENSAGEM_FORA_DAS_AREAS = (
 # Pedido só de registro, fora das áreas ("me lembra de pagar a conta amanhã"): com ação proposta, a
 # recusa daria a entender que nada foi feito; o texto apresenta o cartão da ação (#180).
 RESPOSTA_COM_REGISTROS_GUARDADA = "Respondi com os seus registros do App."
+TIPOS_DE_ROTINA = ("registros", "organizacao")
 TEXTO_SO_ACOES = "Posso anotar isso para você no app. Confira abaixo e confirme se estiver certo."
 # Mensagem que, além de pedir um registro, também pergunta algo: a resposta dos agentes continua.
 _PEDE_INFORMACAO = re.compile(
@@ -199,7 +200,7 @@ class RespostaDoChat(BaseModel):
     chat: str
     conversa_id: str
     # "risco", "alerta", "prompt_injection", "fora_das_areas", "outra_area", "agente", "sincronizada"
-    # ou "registros" (resposta com os registros do App, sem Trechos)
+    # "registros" ou "organizacao" (assistente de rotina com os registros do App, sem Trechos)
     tipo: str
     texto: str  # para exibir: citações como notas (¹ ²) no fim de cada parágrafo
     texto_com_marcadores: str = ""  # o mesmo texto com os [T#] em cada frase, para auditoria (RN04)
@@ -771,7 +772,7 @@ class ServicoDeChat:
                     inicio_acoes = time.perf_counter()
                     resposta.acoes = propor_acoes(mensagem, contexto, self.llm, sinais.get("registro"))
                     tempos["acoes"] = time.perf_counter() - inicio_acoes
-                if self.acoes_propostas and not pede_informacao(mensagem):
+                if self.acoes_propostas and not pede_informacao(mensagem) and resposta.tipo not in TIPOS_DE_ROTINA:
                     # Só registro: o texto fala da ação, e não da busca nas fontes (#180).
                     if resposta.acoes:
                         resposta.texto = resposta.texto_com_marcadores = TEXTO_SO_ACOES
@@ -919,14 +920,22 @@ class ServicoDeChat:
         # no SQLite (RNF05).
         areas_dos_registros = AREAS_DOS_REGISTROS if chat == CHAT_GERAL else (chat,)
         inicio_registros = time.perf_counter()
-        texto_dos_registros = responder_registros(mensagem, contexto, areas_dos_registros, self.llm)
-        if texto_dos_registros is not None:
+        recentes = self.historico.recentes(usuario_id, conversa_id, 6)
+        ultima_do_assistente = next((m for m in reversed(recentes) if m.papel == "assistente"), None)
+        resposta_registros = responder_registros(
+            mensagem, contexto, areas_dos_registros, self.llm,
+            conversa_recente=[m.texto for m in recentes if m.papel == "usuario"],
+            seguimento=bool(ultima_do_assistente and MARCA_REGISTROS in ultima_do_assistente.areas))
+        if resposta_registros is not None:
             tempos["registros"] = time.perf_counter() - inicio_registros
             self.historico.adicionar(usuario_id, conversa_id, chat, "usuario", mensagem)
             self.historico.adicionar(usuario_id, conversa_id, chat, "assistente", RESPOSTA_COM_REGISTROS_GUARDADA,
-                                     [MARCA_MENSAGEM_FIXA])
-            return RespostaDoChat(chat=chat, conversa_id=conversa_id, tipo="registros", texto=texto_dos_registros,
-                                  texto_com_marcadores=texto_dos_registros)  # sem "Considerei do app": o texto já é o registro
+                                     [MARCA_MENSAGEM_FIXA, MARCA_REGISTROS])
+            if self.acoes_propostas:
+                sinais["acoes"] = resposta_registros.tarefas  # o App grava só depois da confirmação (RF-A10)
+            return RespostaDoChat(chat=chat, conversa_id=conversa_id, tipo=resposta_registros.tipo,
+                                  texto=resposta_registros.texto,
+                                  texto_com_marcadores=resposta_registros.texto)  # sem "Considerei do app"
         # Conversa social: as regras respondem na hora na primeira mensagem da Conversa (a saudação
         # inicial não espera o LLM) e sempre que a reescrita não usa LLM; nas demais, a reescrita decide.
         social_pelas_regras = tipo_social(mensagem)
