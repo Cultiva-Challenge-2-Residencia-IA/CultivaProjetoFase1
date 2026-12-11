@@ -13,6 +13,8 @@ data/conversas.sqlite3*
 # Saídas brutas da comparação de modelos locais (issue #55), regeneráveis
 data/modelo_local/
 data/comparacao_guardrails/
+# CORAA (issue #155): CC BY-NC-ND 4.0, áudios e transcrições não entram no repositório
+data/coraa/
 
 # Versão gravada pelo deploy (.github/workflows/deploy.yml)
 RELEASE
