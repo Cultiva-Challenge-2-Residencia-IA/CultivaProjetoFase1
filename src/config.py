@@ -335,6 +335,11 @@ HYDE_NA_BUSCA_SAUDE_FISICA = _ligado("CULTIVA_HYDE_NA_BUSCA_SAUDE_FISICA", "fals
 SUBPERGUNTA_NA_BUSCA_NUTRICAO = _ligado("CULTIVA_SUBPERGUNTA_NA_BUSCA_NUTRICAO", "false")
 SUBPERGUNTA_NA_BUSCA_SAUDE_FISICA = _ligado("CULTIVA_SUBPERGUNTA_NA_BUSCA_SAUDE_FISICA", "false")
 SUBPERGUNTA_NA_BUSCA_ESTUDOS = _ligado("CULTIVA_SUBPERGUNTA_NA_BUSCA_ESTUDOS", "false")
+# Consulta em inglês na busca de Saúde Física (issue #222): a 1ª consulta de `reformular`, com os termos
+# técnicos em inglês, entra como consulta extra (RRF) em toda pergunta de Saúde Física. Desligada pela
+# regra da confirmação (eval/consulta_ingles/resultados.md): `funciona` +9 p.p., mas o "não sei" correto
+# caiu de 25 para 18, porque o filtro, calibrado sem ela, deixa passar Trechos em temas sem cobertura.
+CONSULTA_INGLES_SAUDE_FISICA = _ligado("CULTIVA_CONSULTA_INGLES_SAUDE_FISICA", "false")
 # Glossário de academia na consulta do Agente de Saúde Física (issue #138, camada 1;
 # src/retrieval/glossario_academia.py): acrescenta os termos das fontes em inglês à pergunta. Ligado por
 # decisão do mantenedor em 10/12/2026 (eval/relevancia/resultados.md, seção 10): sem LLM, cerca de 0,1 ms,

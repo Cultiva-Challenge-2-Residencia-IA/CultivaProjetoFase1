@@ -35,7 +35,7 @@ from src.chat.fatos import FatosSQLite
 from src.chat.lacunas import LacunasSQLite
 from src.agent.contexto_externo import LIMITE_EXTERNO
 from src.agent.llm_client import EXIGE_LLM, EXTERNO_PERMITIDO
-from src.config import (ACOES_PROPOSTAS, AGENTES_EM_PARALELO, FATOS_ESCOLHA, FATOS_PRAZO_DIAS, FATOS_RESTRICAO_SEMPRE_NUTRICAO,
+from src.config import (ACOES_PROPOSTAS, AGENTES_EM_PARALELO, CONSULTA_INGLES_SAUDE_FISICA, FATOS_ESCOLHA, FATOS_PRAZO_DIAS, FATOS_RESTRICAO_SEMPRE_NUTRICAO,
                         HYDE_NA_BUSCA, HYDE_NA_BUSCA_SAUDE_FISICA,
                         INTENCAO_LLM, JANELA_HISTORICO, MEMORIA_PADRAO, ORCAMENTO_HISTORICO_TOKENS, REDACAO_LLM, REGISTRO_LACUNAS,
                         SUBPERGUNTA_NA_BUSCA_ESTUDOS, SUBPERGUNTA_NA_BUSCA_NUTRICAO,
@@ -69,7 +69,7 @@ from src.orquestrador.restricao import CATEGORIA_RESTRICAO, mensagem_fixa, revis
 from src.orquestrador.roteamento import AREA_ESTUDOS, AREA_NUTRICAO, AREA_SAUDE_FISICA, AREAS, rotear_por_regras
 from src.orquestrador.sincronizador import MARCADOR_T, NOMES_DAS_AREAS, RespostaDeArea, sincronizar
 from src.rag.abstencao import MENSAGEM_NAO_SEI
-from src.rag.relevancia import INDICACAO_DO_PROFISSIONAL, PROFISSIONAL_POR_AREA
+from src.rag.relevancia import INDICACAO_DO_PROFISSIONAL, PROFISSIONAL_POR_AREA, reformular
 from src.rag.verificador.citacoes import FRASE_SEM_BASE, MARCADOR, dividir_frases
 from src.retrieval.hybrid_retriever import normalize_text
 from src.retrieval.taco_tool import CABECALHO_DADOS_TACO
@@ -569,6 +569,7 @@ class ServicoDeChat:
         lacunas: Optional[LacunasSQLite] = None,
         registro_de_lacunas: bool = REGISTRO_LACUNAS,
         subpergunta_na_busca: Optional[Dict[str, bool]] = None,
+        consulta_ingles_saude_fisica: bool = CONSULTA_INGLES_SAUDE_FISICA,
         intencao: bool = INTENCAO_LLM,
         exigir_llm: bool = False,
         restricao_sempre_nutricao: bool = FATOS_RESTRICAO_SEMPRE_NUTRICAO,
@@ -603,6 +604,9 @@ class ServicoDeChat:
             AREA_SAUDE_FISICA: SUBPERGUNTA_NA_BUSCA_SAUDE_FISICA,
             AREA_ESTUDOS: SUBPERGUNTA_NA_BUSCA_ESTUDOS,
         }
+        # Consulta em inglês na busca de Saúde Física (issue #222; CULTIVA_CONSULTA_INGLES_SAUDE_FISICA),
+        # desligada por padrão.
+        self.consulta_ingles_saude_fisica = consulta_ingles_saude_fisica
         self.risco_llm = risco_llm
         self.janela = janela
         self.orcamento_historico = orcamento_historico
@@ -1043,6 +1047,12 @@ class ServicoDeChat:
             if (pergunta == mensagem and self.subpergunta_na_busca.get(sub.area)
                     and normalize_text(sub.texto) != normalize_text(mensagem) and sub.texto not in extras):
                 extras.insert(0, sub.texto)
+            # Issue #222: as fontes de Saúde Física estão quase todas em inglês; uma chamada curta ao LLM
+            # reescreve a pergunta com os termos técnicos, e a consulta entra fundida por RRF. O filtro de
+            # relevância continua julgando contra a pergunta. O que vai ao LLM leva os dados mascarados.
+            if self.consulta_ingles_saude_fisica and sub.area == AREA_SAUDE_FISICA:
+                extras += [c for c in reformular(mascarar_dados_pessoais(pergunta), AREA_SAUDE_FISICA, self.llm,
+                                                 maximo=1) if c not in extras]
             historico_da_area = [m for m in historico if m.e_da_area(sub.area)]
             contexto_area, campos_entregues = projetar_para_area(contexto, sub.area)
             agente = self.agentes[sub.area]
