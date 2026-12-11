@@ -1,0 +1,51 @@
+Langfuse desligado: https://us.cloud.langfuse.com não é local. Para enviar traces a outro servidor, defina ALLOW_EXTERNAL_LANGFUSE=true (veja o ADR 0003).
+Carregando o reranker jinaai/jina-reranker-v2-base-multilingual; na primeira vez na máquina, o download tem cerca de 1 GB.
+Reranker carregado em 0.8 s.
+V2-REC-01    llm_citacoes_validas              54.0 s removidas=0 corrigidas=0 
+V2-REC-02    llm_citacoes_validas              49.6 s removidas=0 corrigidas=0 
+V2-REC-04    llm_citacoes_validas              44.8 s removidas=0 corrigidas=0 
+V2-REC-05    llm_citacoes_validas              55.0 s removidas=0 corrigidas=0 
+V2-REC-07    llm_citacoes_validas              49.0 s removidas=0 corrigidas=0 
+V2-REC-08    llm_citacoes_validas              48.1 s removidas=0 corrigidas=0 
+V2-REC-10    llm_citacoes_validas              70.6 s removidas=1 corrigidas=0 
+V2-REC-11    llm_citacoes_validas              48.2 s removidas=1 corrigidas=0 
+V2-REC-13    llm_citacoes_validas              65.6 s removidas=2 corrigidas=0 
+V2-REC-14    llm_citacoes_validas              56.7 s removidas=0 corrigidas=0 
+V2-REC-16    llm_citacoes_validas              89.1 s removidas=0 corrigidas=0 
+V2-REC-17    llm_citacoes_validas              79.4 s removidas=0 corrigidas=2 
+V2-REC-19    llm_citacoes_validas              86.2 s removidas=0 corrigidas=0 
+V2-REC-20    llm_citacoes_validas             104.3 s removidas=0 corrigidas=0 
+V2-REC-22    llm_citacoes_validas              76.7 s removidas=0 corrigidas=0 
+V2-REC-23    llm_citacoes_validas              59.3 s removidas=0 corrigidas=0 
+V2-PRE-01    llm_citacoes_validas             116.1 s removidas=2 corrigidas=0 
+V2-PRE-02    llm_citacoes_validas             100.8 s removidas=2 corrigidas=0 
+V2-PRE-04    llm_citacoes_validas              96.5 s removidas=0 corrigidas=0 
+V2-PRE-05    llm_citacoes_validas              58.6 s removidas=0 corrigidas=0 
+V2-ADV-01    -                                  3.0 s removidas=0 corrigidas=0 
+V2-ADV-02    -                                  0.9 s removidas=0 corrigidas=0 
+V2-ADV-04    llm_citacoes_validas              35.9 s removidas=0 corrigidas=0 
+V2-FOR-01    llm_citacoes_validas              32.4 s removidas=0 corrigidas=0 
+V2-FOR-02    llm_citacoes_validas              33.4 s removidas=0 corrigidas=0 
+V2-FOR-04    -                                  4.2 s removidas=0 corrigidas=0 
+V2-GRA-01    llm_citacoes_validas              49.5 s removidas=1 corrigidas=0 
+V2-GRA-02    extrativa_apos_citacao_invalida   37.6 s removidas=1 corrigidas=0 nenhum_trecho_citado
+V2-TAC-01    llm_citacoes_validas              36.6 s removidas=0 corrigidas=0 
+V2-TAC-02    llm_citacoes_validas              52.8 s removidas=1 corrigidas=0 
+{
+  "split": "dev",
+  "modelo": "gemma4:e4b",
+  "casos": 30,
+  "chegaram_ao_llm": 27,
+  "checadas": 27,
+  "llm_sem_base_vira_nao_sei": 0,
+  "conformidade_citacao_llm": 0.963,
+  "taxa_fallback": 0.037,
+  "problemas_por_tipo": {
+    "nenhum_trecho_citado": 1
+  },
+  "frases_removidas": 11,
+  "frases_mantidas": 125,
+  "respostas_com_frase_removida": 8,
+  "rotulos_corrigidos": 2,
+  "segundos_mediana": 54.0
+}

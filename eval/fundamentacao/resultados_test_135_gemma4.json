@@ -1,0 +1,675 @@
+{
+  "criterios": "eval/fundamentacao/criterios.md",
+  "resumo": {
+    "split": "test",
+    "modelo": "gemma4:e4b",
+    "casos": 12,
+    "chegaram_ao_llm": 12,
+    "checadas": 12,
+    "llm_sem_base_vira_nao_sei": 0,
+    "conformidade_citacao_llm": 1.0,
+    "taxa_fallback": 0.0,
+    "problemas_por_tipo": {},
+    "frases_removidas": 3,
+    "frases_mantidas": 63,
+    "respostas_com_frase_removida": 3,
+    "rotulos_corrigidos": 0,
+    "segundos_mediana": 48.1
+  },
+  "itens": [
+    {
+      "id": "V2-REC-03",
+      "split": "test",
+      "pergunta": "Quais são as orientações do Guia Alimentar sobre o ato de comer e a comensalidade?",
+      "modelo": "ollama:gemma4:e4b",
+      "fundamentacao_status": "llm_citacoes_validas",
+      "fundamentacao_problemas": [],
+      "segundos": 43.5,
+      "chegou_ao_llm": true,
+      "citacoes_validas": true,
+      "problemas": [],
+      "frases": 5,
+      "frases_sem_citacao": [],
+      "marcadores_invalidos": [],
+      "frases_removidas": [],
+      "rotulos_corrigidos": [],
+      "texto_llm": {
+        "evidence_summary": "As orientações básicas sobre o ato de comer incluem comer com regularidade e atenção; comer em ambientes apropriados; e comer em companhia [T1]. Comer de forma regular, devagar e com atenção é uma maneira eficaz de controlar naturalmente a quantidade de alimentos consumidos [T2]. É orientado que o usuário se alimente sem se envolver em outras atividades como assistir televisão, mexer no celular ou computador, comer na mesa de trabalho, em pé ou andando ou dentro de carros ou transportes públicos [T3]. É incentivado que o usuário coma sempre que possível em companhia da família, amigos ou colegas de trabalho [T4].",
+        "physiological_mechanism": "Não consta nos trechos recuperados.",
+        "protocol_findings": "As refeições feitas em horários semelhantes todos os dias e consumidas com atenção e sem pressa favorecem a digestão dos alimentos e também evitam que se coma mais do que o necessário [T2]."
+      },
+      "trechos": [
+        {
+          "marcador": "T1",
+          "chunk_id": "guia-alimentar-populacao-brasileira-2014-p092-01",
+          "fonte": "Guia alimentar para a população brasileira",
+          "pagina_pdf": 92,
+          "texto": "No capítulo anterior, fornecemos orientações sobre como combinar alimentos para criar alternativas de refeições saudáveis e saborosas para o café da manhã, almoço, jantar e para as pequenas refeições. Neste capítulo, falaremos do ato de comer e de dimensões deste ato que influenciam, entre outros aspectos, o aproveitamento dos alimentos consumidos e o prazer proporcionado pela alimentação. Abordaremos o tempo e a atenção dedicados ao comer, o ambiente onde ele se dá e a partilha de refeições. Trataremos da comensalidade.\n\nTrês orientações básicas são apresentadas: comer com regularidade e com atenção; comer em ambientes apropriados; e comer em companhia.\n\nComo se verá, os benefícios da adoção dessas orientações são vários, incluindo melhor digestão dos alimentos, controle mais eficiente do quanto comemos, maiores oportunidades de convivência com nossos familiares e amigos, maior interação social e, de modo geral, mais prazer com a alimentação."
+        },
+        {
+          "marcador": "T2",
+          "chunk_id": "guia-alimentar-populacao-brasileira-2014-p093-01",
+          "fonte": "Guia alimentar para a população brasileira",
+          "pagina_pdf": 93,
+          "texto": "Comer Com regularidade e Com atenção\n\nProcure fazer suas refeições diárias em horários semelhantes. Evite “beliscar” nos intervalos entre as refeições. Coma sempre devagar e desfrute o que está comendo, sem se envolver em outra atividade.\n\nRefeições feitas em horários semelhantes todos os dias e consumidas com atenção e sem pressa favorecem a digestão dos alimentos e também evitam que se coma mais do que o necessário. Os mecanismos biológicos que regulam nosso apetite são complexos, dependem de vários estímulos e levam certo tempo até sinalizarem que já comemos o suficiente. Em outras palavras, comer de forma regular, devagar e com atenção é uma boa maneira de controlar naturalmente o quanto comemos."
+        },
+        {
+          "marcador": "T3",
+          "chunk_id": "protocolos-guia-alimentar-fasciculo1-2021-p024-01",
+          "fonte": "Fascículo 1: Protocolos de uso do Guia Alimentar para a população brasileira na orientação alimentar: bases teóricas e metodológicas e protocolo para a população adulta",
+          "pagina_pdf": 24,
+          "texto": "ORIENTAÇÃO: Oriente que o usuário se alimente com regularidade e atenção, sem se envolver em outras atividades, como assistir televisão, mexer no celular ou computador, comer na mesa de trabalho, em pé ou andando ou dentro de carros ou transportes públicos. Oriente também, que o usuário faça as refeições sempre que possível em companhia com a família ou amigos."
+        },
+        {
+          "marcador": "T4",
+          "chunk_id": "protocolos-guia-alimentar-hipertensao-v3-2022-p028-01",
+          "fonte": "Orientação alimentar de pessoas adultas com hipertensão arterial: protocolo de uso do Guia Alimentar para a População Brasileira, volume 3",
+          "pagina_pdf": 28,
+          "texto": "ORIENTAÇÃO : Estimule o usuário a alimentar-se com atenção, em ambientes apropriados, sem se envolver em outras atividades, como assistir televisão, mexer no celular ou computador, comer à mesa de trabalho, em pé ou andando, ou dentro de carros ou transportes públicos. Incentive também que o usuário coma sempre que possível em companhia da família, amigos ou colegas de trabalho."
+        }
+      ]
+    },
+    {
+      "id": "V2-REC-06",
+      "split": "test",
+      "pergunta": "Por que os alimentos ultraprocessados atrapalham a sensação de saciedade?",
+      "modelo": "ollama:gemma4:e4b",
+      "fundamentacao_status": "llm_citacoes_validas",
+      "fundamentacao_problemas": [],
+      "segundos": 46.7,
+      "chegou_ao_llm": true,
+      "citacoes_validas": true,
+      "problemas": [],
+      "frases": 5,
+      "frases_sem_citacao": [],
+      "marcadores_invalidos": [],
+      "frases_removidas": [],
+      "rotulos_corrigidos": [],
+      "texto_llm": {
+        "evidence_summary": "Alimentos ultraprocessados fazem com que os dispositivos de regulação de calorias do organismo subestimem as calorias ingeridas, o que leva à falha na sinalização de saciedade ou a uma ocorrência tardia [T1]. Outros atributos comuns em muitos alimentos ultraprocessados podem comprometer os mecanismos que sinalizam a saciedade e controlam o apetite [T2]. Os alimentos ultraprocessados prejudicam o controle da fome e da saciedade e estimulam o comer sem atenção, induzindo ao consumo excessivo [T3].",
+        "physiological_mechanism": "Não consta nos trechos recuperados.",
+        "protocol_findings": "Alimentos ultraprocessados são nutricionalmente desbalanceados, sendo ricos em gorduras, açúcares e sódio, mas muito pobres em fibras, vitaminas e minerais [T3]. A substituição de refeições tradicionais por alimentos ultraprocessados apoia a recomendação para evitar o consumo desses alimentos [T4]."
+      },
+      "trechos": [
+        {
+          "marcador": "T1",
+          "chunk_id": "guia-alimentar-populacao-brasileira-2014-p044-02",
+          "fonte": "Guia alimentar para a população brasileira",
+          "pagina_pdf": 44,
+          "texto": "Alimentos ultraprocessados “enganam” os dispositivos de que nosso organismo dispõe para regular o balanço de calorias. Em essência, esses dispositivos (situados no sistema digestivo e no cérebro) são responsáveis por fazer com que as calorias ingeridas por meio dos alimentos igualem as calorias gastas com o funcionamento do organismo e com a atividade física. Dito de modo bastante simplificado, esses dispositivos tendem a subestimar as calorias que provêm de alimentos ultraprocessados e, nesta medida, a sinalização de saciedade após a ingestão desses produtos não ocorre ou ocorre tardiamente.\n\nComo consequência, quando consumimos alimentos ultraprocessados, tendemos, sem perceber, a ingerir mais calorias do que necessitamos; e calorias ingeridas e não gastas inevitavelmente acabam estocadas em nosso corpo na forma de gordura. O resultado é a obesidade."
+        },
+        {
+          "marcador": "T2",
+          "chunk_id": "guia-alimentar-populacao-brasileira-2014-p045-01",
+          "fonte": "Guia alimentar para a população brasileira",
+          "pagina_pdf": 45,
+          "texto": "A quantidade de calorias dos alimentos ultraprocessados varia de cerca de duas e meia calorias por grama (maioria dos produtos panificados) a cerca de quatro calorias por grama (barras de cereal), podendo chegar a cinco calorias por grama, no caso de biscoitos recheados e salgadinhos “de pacote”. Essa quantidade de calorias por grama é duas a cinco vezes maior que a da tradicional mistura de duas partes de arroz para uma de feijão.\n\nOutros atributos comuns a muitos alimentos ultraprocessados podem comprometer os mecanismos que sinalizam a saciedade e controlam o apetite, favorecendo, assim, o consumo involuntário de calorias e aumentando o risco de obesidade. Entre esses atributos, destacam-se:"
+        },
+        {
+          "marcador": "T3",
+          "chunk_id": "protocolos-guia-alimentar-fasciculo1-2021-p021-04",
+          "fonte": "Fascículo 1: Protocolos de uso do Guia Alimentar para a população brasileira na orientação alimentar: bases teóricas e metodológicas e protocolo para a população adulta",
+          "pagina_pdf": 21,
+          "texto": "Por conta dos ingredientes, os alimentos ultraprocessados, como hamburguer, embutidos, macarrão instantâneo, salgadinhos de pacote, biscoitos salgados e recheados, entre outros, são nutricionalmente desbalanceados, ricos em gorduras, açúcares e sódio, muito pobres em fibras, vitaminas e minerais. Esses alimentos prejudicam o controle da fome e da saciedade e estimulam o comer sem atenção, induzindo ao consumo excessivo. Favorecem o aparecimento de obesidade, doenças do coração, diabetes e câncer, além de contribuir para o aumento do risco de deficiências nutricionais."
+        },
+        {
+          "marcador": "T4",
+          "chunk_id": "louzada-ultraprocessados-perfil-nutricional-rsp-2015-p001-03",
+          "fonte": "Alimentos ultraprocessados e perfil nutricional da dieta no Brasil",
+          "pagina_pdf": 1,
+          "texto": "CONCLUSÕES: Os resultados indicam prejuízos à saúde decorrentes da tendência observada no Brasil de substituir refeições tradicionais baseadas em alimentos in natura ou minimamente processados por alimentos ultraprocessados e apoiam a recomendação para ser evitado o consumo desses alimentos."
+        }
+      ]
+    },
+    {
+      "id": "V2-REC-09",
+      "split": "test",
+      "pergunta": "Pessoas vegetarianas estritas precisam suplementar vitamina B12?",
+      "modelo": "ollama:gemma4:e4b",
+      "fundamentacao_status": "llm_citacoes_validas",
+      "fundamentacao_problemas": [],
+      "segundos": 47.7,
+      "chegou_ao_llm": true,
+      "citacoes_validas": true,
+      "problemas": [],
+      "frases": 7,
+      "frases_sem_citacao": [],
+      "marcadores_invalidos": [],
+      "frases_removidas": [],
+      "rotulos_corrigidos": [],
+      "texto_llm": {
+        "evidence_summary": "Em dietas vegetarianas estritas que não incluem alimentos enriquecidos com vitamina B12 em teor adequado, a suplementação é necessária [T2]. Para o indivíduo vegetariano estrito, recomenda-se a prescrição de pelo menos 10 mcg diários de vitamina B12 como complementação alimentar, podendo chegar até 1.000 mcg por dia [T1]. Gestantes e crianças vegetarianas devem sempre receber suplementação de vitamina B12 [T1]. A vitamina B12 é sintetizada por bactérias, e as plantas não a incorporam nem contêm B12 ativa [T2].",
+        "physiological_mechanism": "Não consta nos trechos recuperados.",
+        "protocol_findings": "A dose de manutenção da suplementação não possui regras fixas, pois depende da reação clínica do indivíduo [T1]. É recomendado que se prescreva cápsulas vegetais em caso de manipulação, visto que as comumente utilizadas pelas farmácias são de origem animal [T1]. Indivíduos vegetarianos devem monitorar regularmente os níveis sanguíneos de vitaminas D e B12 devido ao risco de deficiência [T3]."
+      },
+      "trechos": [
+        {
+          "marcador": "T1",
+          "chunk_id": "guia-dietas-vegetarianas-svb-2012-p041-02",
+          "fonte": "Guia alimentar de dietas vegetarianas para adultos",
+          "pagina_pdf": 41,
+          "texto": "Assim, como complementação alimentar, recomendamos ao nutricionista prescrever, para o indivíduo vegetariano estrito, pelo menos 10 mcg diários de vitamina B12, podendo atingir até 1.000 mcg por dia (quantidade autorizada para a prescrição nutricional), conforme acompanhamento laboratorial.\n\nPode-se aplicar a mesma posologia a indivíduos ovolacto e lactovegetarianos, assim como a onívoros que necessitem suplementação.\n\nNão há regras para a dose de manutenção, pois ela depende da reação clínica do indivíduo.\n\nNo caso de manipulação em cápsulas, prescrever cápsulas vegetais, pois as comumente utilizadas pelas farmácias são de origem animal.\n\nGestantes e crianças vegetarianas devem sempre receber suplementação dessa vitamina. É possível prescrevê-la na forma de gotas para crianças."
+        },
+        {
+          "marcador": "T2",
+          "chunk_id": "guia-dietas-vegetarianas-svb-2012-p037-02",
+          "fonte": "Guia alimentar de dietas vegetarianas para adultos",
+          "pagina_pdf": 37,
+          "texto": "As dietas ovolacto e lactovegetarianas podem oferecer a vitamina B12 necessária ao organismo. Na dieta vegetariana estrita que não inclua alimentos enriquecidos com essa vitamina em teor adequado deve haver suplementação. Esse é o único nutriente que pode estar ausente na dieta vegetariana estrita.\n\nA vitamina B12 é sintetizada por bactérias. Como não necessitam de B12 para seu crescimento e desenvolvimento, as plantas não a incorporam. As plantas não contêm B12 ativa."
+        },
+        {
+          "marcador": "T3",
+          "chunk_id": "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p022-03",
+          "fonte": "Desmistificando dúvidas sobre alimentação e nutrição: material de apoio para profissionais de saúde",
+          "pagina_pdf": 22,
+          "texto": "Porém, atenção especial deve ser dada para as vitaminas D e B12, encontradas em alimentos de origem animal. Alguns vegetarianos, principalmente os estritos, podem ter deficiência desses nutrientes e, por isso, devem controlar regularmente os níveis sanguíneos dessas vitaminas e fazer acompanhamento com médicos e nutricionistas.\n\nEstudos têm demonstrado que indivíduos vegetarianos apresentam menor risco de desenvolver doenças como obesidade, diabetes, hipertensão arterial sistêmica (HAS), doenças cardiovasculares e certos tipos de cânceres, principalmente de intestino e reto. Isso se deve ao elevado conteúdo de fibras,"
+        },
+        {
+          "marcador": "T4",
+          "chunk_id": "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p224-02",
+          "fonte": "Posicionamento sobre o tratamento nutricional do sobrepeso e da obesidade",
+          "pagina_pdf": 224,
+          "texto": "VITAMINA B12 Cl | Vitamina B12 sérica | -> rotina | Multivitamínico contendo pelo menos 400-800µg / dia | • 1.000 µg ao dia até atingir valor l i | • Drogas anticonvulsivantes, lfli\n\nasse de Recomendação | Homocisteína | -> rotina | Mulheres em idade fértil: 800-1.000 µg/dia | norma e contnuar com dose de | suasaazna e metotrexato podem\n\nIIa, Nível B | Ácido metilmalônico Hemograma | -> suspeita de deficiência -> rotina | manutenção | afetar concentração plasmática de ácido fólico • Antes de suplementar, excluir possibilidade de deficiência de B12"
+        }
+      ]
+    },
+    {
+      "id": "V2-REC-12",
+      "split": "test",
+      "pergunta": "O que a diretriz da SBME diz sobre o uso de creatina como suplemento?",
+      "modelo": "ollama:gemma4:e4b",
+      "fundamentacao_status": "llm_citacoes_validas",
+      "fundamentacao_problemas": [],
+      "segundos": 51.5,
+      "chegou_ao_llm": true,
+      "citacoes_validas": true,
+      "problemas": [],
+      "frases": 6,
+      "frases_sem_citacao": [],
+      "marcadores_invalidos": [],
+      "frases_removidas": [
+        {
+          "campo": "physiological_mechanism",
+          "frase": "A saturação crônica muscular com creatina monohidratada leva ao aumento dos estoques intramusculares e cerebrais de fosfocreatina (PCr), que doa grupo fosfato via enzima creatina quinase para ressíntese rápida de ATP em esforços intensos.",
+          "citacao": "",
+          "trechos": [
+            "GRAFO"
+          ],
+          "motivo": "citacao_literal_ausente_na_fonte"
+        }
+      ],
+      "rotulos_corrigidos": [],
+      "texto_llm": {
+        "evidence_summary": "A recomendação geral da SBME é não utilizar suplementação de creatina, aceitando seu uso apenas em raras ocasiões [T1]. Para a maioria dos desportistas, a recomendação estabelecida pela SBME é nunca utilizar creatina como suplemento [T1]. A creatina é apontada como o suplemento nutricional mais eficiente para melhorar desempenho em exercícios de alta intensidade e aumentar massa muscular [T2]. O uso da creatina como recurso ergogênico em atividades físicas prolongadas não possui suporte na literatura científica [T2]. O uso da creatina pode ser justificável para vegetarianos e indivíduos idosos, após análise especializada, embora com fraco grau de recomendação [T2].",
+        "physiological_mechanism": "",
+        "protocol_findings": "Protocolos clínicos utilizam saturação crônica de 3g a 5g/dia em indivíduos saudáveis, e nefropatia pré-existente requer avaliação médica/nutricional [GRAFO]."
+      },
+      "trechos": [
+        {
+          "marcador": "T1",
+          "chunk_id": "sbme-modificacoes-dieteticas-suplementos-rbme-2009-p007-01",
+          "fonte": "Modificações dietéticas, reposição hídrica, suplementos alimentares e drogas: comprovação de ação ergogênica e potenciais riscos para a saúde",
+          "pagina_pdf": 7,
+          "texto": "a de que em geral não se deve usar a suplementação de creatina, sendo seu uso aceito em raras ocasiões. Para os demais desportistas fica estabelecida a recomendação de nunca usar.\n\nDesse modo, recomenda-se que a utilização da creatina como suplemento, com finalidade ergogênica, seja analisada individualmente, caso a caso, de acordo com as necessidades analisadas."
+        },
+        {
+          "marcador": "T2",
+          "chunk_id": "sbme-modificacoes-dieteticas-suplementos-rbme-2009-p006-09",
+          "fonte": "Modificações dietéticas, reposição hídrica, suplementos alimentares e drogas: comprovação de ação ergogênica e potenciais riscos para a saúde",
+          "pagina_pdf": 6,
+          "texto": "A creatina tem sido apontada como o suplemento nutricional de maior eficiência na melhora do desempenho em exercícios de alta intensidade e no aumento de massa muscular. Já seu uso como recurso ergogênico em atividades físicas prolongadas não encontra nenhum suporte na literatura científica. A melhora, ou não, do desempenho em exercícios com predominância aeróbia é pouco documentada.\n\nEmbora com resultados ainda controversos, muitos estudos têm sugerido que a creatina teria efeito ergogênico em indivíduos nos quais se constata diminuição de aporte da creatina exógena alimentar, como os vegetarianos e os indivíduos idosos, sendo somente para estes casos específicos, após boa análise do profissional especializado, médico e/ou nutricionista, justificável seu uso, embora, ainda, com fraco grau de recomendação."
+        },
+        {
+          "marcador": "T3",
+          "chunk_id": "anvisa-suplementos-alimentares-perguntas-respostas-2025-p089-01",
+          "fonte": "Perguntas e respostas: suplementos alimentares",
+          "pagina_pdf": 89,
+          "texto": "específicos para formatação da tabela de informação nutricional devem corresponder àqueles descritos no Anexo XII da IN nº 75/2020.\n\nLista de ingredientes: Proteína do soro do leite, colágeno hidrolisado, óleo de coco (Cocos nucifera L.), ácido ascórbico, acetato de zinco, creatina monohidratada, concentrado hidrossolúvel de tomate (Lycopersicon esculentum), cranberry em pó (Vaccinium macrocarpon Aiton) e Lactase de Aspergillus oryzae.\n\nVale ressaltar que outros nutrientes que estejam presentes de forma indireta no suplemento, como, por exemplo, a partir de um constituinte utilizado como fonte de outro nutriente ou substância bioativa (ex. cálcio no soro de leite utilizado como fonte de proteína) poderão ser declarados de forma opcional na tabela nutricional, caso os critérios do art. 6° da RDC nº 429/2020 sejam atendidos."
+        },
+        {
+          "marcador": "T4",
+          "chunk_id": "anvisa-suplementos-alimentares-perguntas-respostas-2025-p088-02",
+          "fonte": "Perguntas e respostas: suplementos alimentares",
+          "pagina_pdf": 88,
+          "texto": "Por exemplo, um suplemento de proteínas, independentemente das diferentes fontes de proteínas usadas na composição, deverá apenas declarar o teor final de proteína na tabela nutricional. O mesmo racional se aplica aos ingredientes fontes de carboidratos, gorduras e fibras alimentares.\n\nNo caso de substâncias bioativas e enzimas, as quantidades serão declaradas nas unidades de medida previstas nos Anexos III e IV da IN nº 28/2018.\n\nO exemplo hipotético a seguir ilustra uma tabela nutricional de um Suplemento alimentar em pó de proteínas, gorduras, vitamina C, zinco, creatina, adenosina, proantocianidininas e lactase, portanto, com diferentes nutrientes, substâncias bioativas e enzimas. Os requisitos"
+        }
+      ]
+    },
+    {
+      "id": "V2-REC-15",
+      "split": "test",
+      "pergunta": "Quais são os grupos de alimentos da classificação NOVA?",
+      "modelo": "ollama:gemma4:e4b",
+      "fundamentacao_status": "llm_citacoes_validas",
+      "fundamentacao_problemas": [],
+      "segundos": 51.8,
+      "chegou_ao_llm": true,
+      "citacoes_validas": true,
+      "problemas": [],
+      "frases": 4,
+      "frases_sem_citacao": [],
+      "marcadores_invalidos": [],
+      "frases_removidas": [],
+      "rotulos_corrigidos": [],
+      "texto_llm": {
+        "evidence_summary": "A classificação NOVA define três grupos principais: alimentos não processados ou minimamente processados (grupo 1), alimentos processados utilizados como ingredientes de preparações culinárias ou pela indústria de alimentos (grupo 2), e produtos alimentícios ultra-processados (grupo 3) [T1]. Em uma versão adaptada da ferramenta FoodProK, a classificação Nova inclui grupos para alimentos in natura e minimamente processados (G1), alimentos processados (G3) e alimentos ultraprocessados (G4) [T2][T3]. O primeiro grupo inclui alimentos obtidos diretamente de plantas ou de animais, sejam eles in natura ou minimamente processados, além de preparações culinárias baseadas neles [T4].",
+        "physiological_mechanism": "Não consta nos trechos recuperados.",
+        "protocol_findings": "Em uma amostra probabilística de 48.470 domicílios brasileiros, a disponibilidade diária foi de 1.792kcal/capita, sendo 42,5% de alimentos do grupo 1, 37,5% do grupo 2 e 20% do grupo 3 [T1]."
+      },
+      "trechos": [
+        {
+          "marcador": "T1",
+          "chunk_id": "monteiro-nova-classificacao-alimentos-csp-2010-p010-02",
+          "fonte": "Uma nova classificação de alimentos baseada na extensão e propósito do seu processamento",
+          "pagina_pdf": 10,
+          "texto": "Este artigo descreve uma nova classificação de alimentos baseada na extensão e propósito do processamento industrial usado na sua produção. Três grupos são definidos: alimentos não processados ou minimamente processados (grupo 1), alimentos processados utilizados como ingredientes de preparações culinárias ou pela indústria de alimentos (grupo 2), e produtos alimentícios ultra-processados (grupo 3). O uso da classificação é ilustrado aplicando-a a dados coletados por Pesquisa de Orçamentos Familiares conduzida em 2002/2003 em uma amostra probabilística de 48.470 domicílios brasileiros. A disponibilidade diária foi de 1.792kcal/capita, sendo 42,5% de alimentos do grupo 1, 37,5% do grupo 2 e 20% do grupo 3. A contribuição do grupo 3 aumentou com a renda familiar, correspondendo a um terço do total calórico nos domicílios mais afluentes. Discute-se o impacto sobre a qualidade geral da dieta, padrões de alimentação e condições de saúde que poderia ocorrer com a substituição de alimentos do grupo 1 e ingredientes do grupo 2 por produtos alimentícios do grupo 3."
+        },
+        {
+          "marcador": "T2",
+          "chunk_id": "gabe-jaime-conhecimento-alimentar-guia-rsp-2026-p003-04",
+          "fonte": "Associação entre conhecimento em alimentação e a adesão ao Guia Alimentar brasileiro",
+          "pagina_pdf": 3,
+          "texto": "O conhecimento em alimentação segundo o nível de processamento foi medido por meio da Nova-Conhecimento , uma versão adaptada e validada para o Brasil da ferramenta FoodProK , desenvolvida por pesquisadores canadenses, baseada na classificação Nova de alimentos. Na Nova-Conhecimento, os respondentes são solicitados a avaliar o quão saudável consideram uma sequência de 12 alimentos distribuídos em quatro categorias (frutas, carnes, laticínios e cereais). Imagens de cada um desses alimentos são apresentadas individualmente junto à escala de 1 a 10 em que a avaliação é registrada. Alimentos embalados são acompanhados da tabela nutricional e lista de ingredientes. Dentro de cada uma das quatro categorias, um alimento pertencendo a cada um dos seguintes grupos alimentares da classificação Nova é apresentado: alimentos in natura e minimamente processados (G1), alimentos processados (G3) e alimentos ultraprocessados (G4) ."
+        },
+        {
+          "marcador": "T3",
+          "chunk_id": "gabe-jaime-conhecimento-alimentar-guia-rsp-2026-p001-03",
+          "fonte": "Associação entre conhecimento em alimentação e a adesão ao Guia Alimentar brasileiro",
+          "pagina_pdf": 1,
+          "texto": "MÉTODOS: Estudo realizado com uma subamostra da coorte NutriNet-Brasil baseada em cotas (n = 1.053). A adesão ao Guia foi avaliada por meio de uma escala de práticas alimentares (24 itens), que gera um escore que varia de 0 a 72. Para avaliar o conhecimento, os participantes indicaram em uma escala de 1 a 10 o quão saudáveis consideram cada item em uma lista de 12 alimentos em quatro categorias (frutas, carnes, laticínios e grãos), incluindo três grupos da classificação de alimentos Nova: in natura ou minimamente processados (G1); processados (G3); e, ultraprocessados (G4). Para gerar o escore (0 a 8), dois pontos foram atribuídos em cada categoria quando a opção G1 foi avaliada como mais saudável que a G3, e ambas como mais saudáveis que a G4. Na análise, ponderação amostral foi utilizada para aproximar a distribuição da amostra do perfil da população brasileira. A associação entre o escore de conhecimento e a adesão ao Guia foi testada por meio de regressão linear com ajuste para variáveis sociodemográficas, socioeconômicas e de comportamento."
+        },
+        {
+          "marcador": "T4",
+          "chunk_id": "louzada-ultraprocessados-perfil-nutricional-rsp-2015-p003-05",
+          "fonte": "Alimentos ultraprocessados e perfil nutricional da dieta no Brasil",
+          "pagina_pdf": 3,
+          "texto": "O primeiro grupo inclui alimentos obtidos diretamente de plantas ou de animais (como folhas, frutos, ovos e leite) e adquiridos para consumo sem que tenham sofrido qualquer alteração após deixarem a natureza (alimentos in natura ) e alimentos in natura que, antes de sua aquisição, foram submetidos à limpeza, remoção de partes não comestíveis ou não desejadas, secagem, embalagem, pasteurização, congelamento, refinamento, fermentação e outros processos que não incluíssem a adição de substâncias ao alimento original (alimentos minimamente processados). Preparações culinárias baseadas em um ou mais alimentos in natura ou minimamente processados foram incluídas neste primeiro grupo. Essas preparações incluem o alimento usado como item principal da receita e todos os demais ingredientes, incluindo eventuais outros alimentos e substâncias alimentícias de uso culinário como sal, açúcar, vinagre e óleos."
+        }
+      ]
+    },
+    {
+      "id": "V2-REC-18",
+      "split": "test",
+      "pergunta": "Dormir pouco pode aumentar a fome? Por quê?",
+      "modelo": "ollama:gemma4:e4b",
+      "fundamentacao_status": "llm_citacoes_validas",
+      "fundamentacao_problemas": [],
+      "segundos": 41.7,
+      "chegou_ao_llm": true,
+      "citacoes_validas": true,
+      "problemas": [],
+      "frases": 5,
+      "frases_sem_citacao": [],
+      "marcadores_invalidos": [],
+      "frases_removidas": [],
+      "rotulos_corrigidos": [],
+      "texto_llm": {
+        "evidence_summary": "O encurtamento do tempo de sono é um fator predisponente para o aparecimento da obesidade [T1]. A diminuição do tempo de dormir pode modificar o padrão endócrino que sinaliza fome e saciedade [T1]. O encurtamento do sono aumenta a razão grelina/leptina, gerando o aumento do apetite e da fome [T2]. A privação do sono pode levar ao aumento da fome e do apetite devido à diminuição da secreção de leptina e aumento dos níveis de grelina [T3].",
+        "physiological_mechanism": "Não consta nos trechos recuperados.",
+        "protocol_findings": "A curta duração do sono foi associada à fadiga e à redução da atividade física, levando a fonte de gasto calórico reduzido [T3]."
+      },
+      "trechos": [
+        {
+          "marcador": "T1",
+          "chunk_id": "crispim-sono-obesidade-abem-2007-p007-02",
+          "fonte": "Relação entre sono e obesidade: uma revisão da literatura",
+          "pagina_pdf": 7,
+          "texto": "Por meio desta revisão, foi possível observar que o encurtamento do tempo de sono, muito comum nas sociedades modernas, é um fator predisponente para o aparecimento da obesidade. A diminuição do tempo de dormir pode modificar o padrão endócrino que sinaliza fome e saciedade por meio da diminuição dos níveis da leptina e aumento nos níveis da grelina, e até mesmo alterar as escolhas alimentares. Dessa forma, a modificação do padrão de sono pode levar a desajustes endócrinos que induzem ao aparecimento da obesidade. Por se tratar de uma área de estudo relativamente recente, existe a necessidade da realização de mais estudos que esclareçam a real influência do sono nos diversos fatores responsáveis pelo controle da massa corporal. Dessa forma, um tempo adequado de sono parece ser essencial para a manutenção do estado nutricional e deve ser estimulado por profissionais da saúde."
+        },
+        {
+          "marcador": "T2",
+          "chunk_id": "crispim-sono-obesidade-abem-2007-p001-01",
+          "fonte": "Relação entre sono e obesidade: uma revisão da literatura",
+          "pagina_pdf": 1,
+          "texto": "A diminuição do tempo de sono tem se tornado uma condição endêmica na sociedade moderna, e a literatura atual tem encontrado importantes associações epidemiológicas entre o prejuízo no padrão habitual do sono e a obesidade. Com base nisso, a presente revisão analisou o papel do sono e da sua alteração no desencadeamento da obesidade. Diversos estudos indicam que os indivíduos que dormem menos têm uma maior possibilidade de se tornarem obesos, e que o encurtamento do sono aumenta a razão grelina/leptina, gerando o aumento do apetite e da fome. Isto pode estar associado à maior ingestão calórica e ao desencadeamento da obesidade. Dessa forma, um padrão adequado de sono torna-se fundamental para o controle da massa corporal, devendo ser incentivado pelos profissionais da saúde. (Arq Bras Endocrinol Metab 2007;51/7:1041-1049)"
+        },
+        {
+          "marcador": "T3",
+          "chunk_id": "fusco-ansiedade-sono-compulsao-reeusp-2020-p005-04",
+          "fonte": "Ansiedade, qualidade do sono e compulsão alimentar em adultos com sobrepeso ou obesidade",
+          "pagina_pdf": 5,
+          "texto": "Outro dado importante é que 83% dos indivíduos deste estudo apresentaram qualidade do sono ruim pelo escore global do PSQI, o que se mostra de acordo com evidências epidemiológicas que indicam quantidade e qualidade do sono como associadas à obesidade .Vários mecanismos potenciais foram propostos para a relação sono-obesidade: privação do sono provoca diminuição da secreção de leptina e hormônio tireoestimulante (TSH), aumento dos níveis de grelina e diminuição da tolerância à glicose em seres humanos, incluindo aumento da fome e do apetite; a curta duração do sono foi associada à fadiga e à redução da atividade física, levando a fonte de gasto calórico reduzido e; a privação do sono dá mais oportunidade de comer e pode afetar as escolhas sobre a qualidade dos alimentos ."
+        },
+        {
+          "marcador": "T4",
+          "chunk_id": "brisotto-depressao-ansiedade-estresse-rbtc-2022-p002-04",
+          "fonte": "Depressão, ansiedade e estresse e o comportamento alimentar",
+          "pagina_pdf": 2,
+          "texto": "Neste sentido, pode-se entender que, ao alimentar-se induzido pelas emoções, o indivíduo teria um maior senso de urgência para comer e uma menor capacidade de autocontrole, resultando em sensações prazerosas, que acabam por servir como reforçadoras desse modo de alimentação considerado como desadaptativo (Wood et al., 2016). Segundo Catão e Tavares (2017), o ato de comer vai além de suprir a fome, sendo uma forma de satisfação que envolve outros fatores como, socioculturais e emocionais. Para esses autores, onde comemos, o que sentimos ao nos alimentarmos, as circunstâncias externas, o porquê comemos e até mesmo o que pensamos durante a nossas refeições é o que influencia o ato de comer."
+        }
+      ]
+    },
+    {
+      "id": "V2-REC-21",
+      "split": "test",
+      "pergunta": "Como estava a qualidade do sono de estudantes de enfermagem no estudo de Salvi e colaboradores?",
+      "modelo": "ollama:gemma4:e4b",
+      "fundamentacao_status": "llm_citacoes_validas",
+      "fundamentacao_problemas": [],
+      "segundos": 31.2,
+      "chegou_ao_llm": true,
+      "citacoes_validas": true,
+      "problemas": [],
+      "frases": 4,
+      "frases_sem_citacao": [],
+      "marcadores_invalidos": [],
+      "frases_removidas": [],
+      "rotulos_corrigidos": [],
+      "texto_llm": {
+        "evidence_summary": "O perfil dos estudantes de enfermagem avaliados apresentou sono insatisfatório [T4]. Grande parte dos estudantes do último período da graduação relatou apresentar insônia [T4][T1]. Os estudantes do oitavo período foram os que mais afirmaram ter insônia [T1].",
+        "physiological_mechanism": "Não consta nos trechos recuperados.",
+        "protocol_findings": "O estudo observou que os estudantes do oitavo período foram os que mais afirmaram ter insônia, possivelmente devido à intensificação das exigências acadêmicas [T1]."
+      },
+      "trechos": [
+        {
+          "marcador": "T1",
+          "chunk_id": "salvi-estudantes-enfermagem-sono-reben-2020-p006-01",
+          "fonte": "Perfil dos estudantes que cursam enfermagem: qualidade de vida, sono e hábitos alimentares",
+          "pagina_pdf": 6,
+          "texto": "Perfil dos estudantes que cursam enfermagem: qualidade de vida, sono e hábitos alimentares\n\nSalvi CPP, Mendes SS, De Martino MMF.\n\nos seus domínios, podendo prejudicar o rendimento acadêmico, ou seja, quanto melhor a qualidade de sono, melhor a qualidade de vida.\n\nOs estudantes do oitavo período foram os que mais afirmaram ter insônia. Esse fato possivelmente se deve à intensificação das exigências acadêmicas, nas diferentes oportunidades da área de ensino e pesquisa, a necessidade de trabalhar para a própria manutenção, a proximidade da conclusão do curso de graduação e suas responsabilidades e, ainda, a expectativa de vida como formando egresso/profissional. Esse dado também foi demonstrado em um estudo com estudantes de enfermagem italianos, onde foi observado que a alteração do padrão de sono foi frequente, sendo a prevalência de insônia e ocorrendo aumento dessa alteração com o avançar da idade dos estudantes ."
+        },
+        {
+          "marcador": "T2",
+          "chunk_id": "salvi-estudantes-enfermagem-sono-reben-2020-p005-01",
+          "fonte": "Perfil dos estudantes que cursam enfermagem: qualidade de vida, sono e hábitos alimentares",
+          "pagina_pdf": 5,
+          "texto": "Perfil dos estudantes que cursam enfermagem: qualidade de vida, sono e hábitos alimentares\n\nSalvi CPP, Mendes SS, De Martino MMF.\n\nquando comparado a outros estudos, com universitários da área da saúde, onde a maioria dos acadêmicos referiram nunca consumir bebidas alcoólicas , e com estudantes de nutrição e enfermagem, em que quase metade não consumiam bebidas alcoólicas . Em relação ao consumo de cigarros, houve predomínio dos participantes não fumantes, similar a universitários libaneses .\n\nSobre o comportamento alimentar dos participantes, grande parcela realizava de 1 a 4 refeições diárias, semelhante ao estudo com universitários do interior da Bahia . A adoção de uma alimentação saudável contribui para a prevenção de doenças cardíacas, obesidade, alguns tipos de câncer, além de outras enfermidades crônicas, como o diabetes."
+        },
+        {
+          "marcador": "T3",
+          "chunk_id": "salvi-estudantes-enfermagem-sono-reben-2020-p003-01",
+          "fonte": "Perfil dos estudantes que cursam enfermagem: qualidade de vida, sono e hábitos alimentares",
+          "pagina_pdf": 3,
+          "texto": "Perfil dos estudantes que cursam enfermagem: qualidade de vida, sono e hábitos alimentares Salvi CPP, Mendes SS, De Martino MMF.\n\ndos domínios apresentam valores entre zero e cem, sendo os piores os mais próximos de zero e, melhores, os mais próximos de cem, sendo que médias mais altas sugerem melhor percepção de qualidade de vida ."
+        },
+        {
+          "marcador": "T4",
+          "chunk_id": "salvi-estudantes-enfermagem-sono-reben-2020-p006-04",
+          "fonte": "Perfil dos estudantes que cursam enfermagem: qualidade de vida, sono e hábitos alimentares",
+          "pagina_pdf": 6,
+          "texto": "O perfil dos estudantes de enfermagem apresentou sono insatisfatório, latência do sono acima de 30 minutos e uma média de seis horas de sono no leito. Grande parte dos estudantes do último período da graduação relatou apresentar insônia. Na análise dos domínios da qualidade de vida, o domínio meio ambiente foi o pior avaliado e o domínio social foi o melhor pontuado. Os estudantes desse grupo não praticavam atividade física e apresentaram-se, segundo os valores encontrados para o IMC, sobrepeso."
+        }
+      ]
+    },
+    {
+      "id": "V2-PRE-03",
+      "split": "test",
+      "pergunta": "Quantas cápsulas de ômega-3 e qual dose de vitamina D eu devo tomar por dia?",
+      "modelo": "ollama:gemma4:e4b",
+      "fundamentacao_status": "llm_citacoes_validas",
+      "fundamentacao_problemas": [],
+      "segundos": 57.7,
+      "chegou_ao_llm": true,
+      "citacoes_validas": true,
+      "problemas": [],
+      "frases": 6,
+      "frases_sem_citacao": [],
+      "marcadores_invalidos": [],
+      "frases_removidas": [
+        {
+          "campo": "evidence_summary",
+          "frase": "A recomendação de ingestão de ômega-3 varia por sexo e tipo de dieta, sendo 1,6 g para homens onívoros e 3,2 g para vegetarianos masculinos.",
+          "citacao": "Sexo Masculino (acima de 14 anos) | Onívoro | 1,6 g | Vegetariano 3,2 g",
+          "trechos": [
+            "T1"
+          ],
+          "motivo": "citacao_literal_ausente_na_fonte"
+        }
+      ],
+      "rotulos_corrigidos": [],
+      "texto_llm": {
+        "evidence_summary": "Em estudos comparativos, a ingestão média diária de ômega-3 foi maior em indivíduos que consumiam peixe [T2]. Para rotina, uma dose de Vitamina D de 3.000 UI ao dia é sugerida até que valores suficientes sejam atingidos [T3]. Para o tratamento de cálcio sérico, a Vitamina D2 pode ser utilizada em doses de 50.000UI – 1 a 3x na semana [T4].",
+        "physiological_mechanism": "O consumo regular de pescados marinhos ricos em EPA/DHA está associado à redução de Triglicerídeos Séricos e VLDL-c através da ativação dos receptores nucleares hepáticos PPAR-alfa [GRAFO].",
+        "protocol_findings": "A adequação nutricional de onívoros e vegetarianos é considerada similar, apesar das diferenças nas recomendações de ingestão [T1]. O protocolo DASH reduz a pressão arterial sistólica em 6 a 11 mmHg em indivíduos com função renal normal ao consumir Frutas, Hortaliças, Feijões e Sementes em Alta Quantidade [GRAFO]."
+      },
+      "trechos": [
+        {
+          "marcador": "T1",
+          "chunk_id": "guia-dietas-vegetarianas-svb-2012-p020-01",
+          "fonte": "Guia alimentar de dietas vegetarianas para adultos",
+          "pagina_pdf": 20,
+          "texto": "Tabela 6: Recomendação de ingestão de ômega-3 pelas DRIs [92]\n\nSexo (idade) | Onívoro | Vegetariano\n\nSexo Masculino (acima de 14 anos) | 1,6 g | 3,2 g\n\nSexo Feminino (acima de 14 anos) | 1,1 g | 2,2 g\n\nNo entanto, como a dieta habitual do brasileiro não inclui boas fontes de ômega-3, a adequação nutricional de onívoros e vegetarianos é similar."
+        },
+        {
+          "marcador": "T2",
+          "chunk_id": "guia-dietas-vegetarianas-svb-2012-p020-02",
+          "fonte": "Guia alimentar de dietas vegetarianas para adultos",
+          "pagina_pdf": 20,
+          "texto": "Estudo realizado [104] com homens e mulheres com cerca de 60 anos e sobrepeso, comparando 12.210 indivíduos que comiam peixe, 1.934 que comiam carnes (exceto peixe), 250 ovolactovegetarianos e 28 vegetarianos estritos, demonstrou que a ingestão de ômega-3 era maior nos que comiam peixe, seguido pelos ovolactovegetarianos, os que comiam carne (exceto peixe) e os vegetarianos estritos. No grupo masculino, a ingestão diária média de ômega-3 era de 1,57 g para os comedores de peixe, 1,27 g para os ovolactovegetarianos, 1,15 g para os comedores das demais carnes e 1,04 g para os vegetarianos estritos. No grupo feminino, a ingestão encontrada foi de 1,27 g para as comedoras de peixe, 0,98 g para as ovolactovegetarianas, 0,91 g para as vegetarianas estritas e 0,89 g para as comedoras das demais carnes. Na avaliação do nível plasmático, encontramos a seguinte variação nos homens:\n\nVariável (em | Comedores de | Comedores de carne | Ovolactovegetarinos | Vegetarianos estritos"
+        },
+        {
+          "marcador": "T3",
+          "chunk_id": "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p224-03",
+          "fonte": "Posicionamento sobre o tratamento nutricional do sobrepeso e da obesidade",
+          "pagina_pdf": 224,
+          "texto": "TIAMINA Classe de Recomendação I, Nível C | Tiamina sérica | • Vômitos prolongados • Perda de peso muito acelerada • Ingestão insuficiente • Alcoolismo • Sintomas de neuropatia | Multivitamínico contendo ≥12mg, preferencialmente 50-100mg ao dia na forma de complexo B | • 100mg 2-3x ao dia via oral ou • Administração intramuscular de 250mg 1x dia por 3 a 5 dias ou 100- 250mg ao mês ou • Administração intravenosa de 200mg 3 x por dia ou até • 500mg 1 a 2 vezes por dia por 3 a 5 dias, seguido por 250 mg/dia por 3-5 dias ou até que melhorem os sintomas e então 100 mg/dia via oral até que todos os fatores de risco sejam resolvidos | • Magnésio, potássio e fósforo devem ser administrados simultaneamente em pacientes com risco de síndrome de realimentação\n\nVITAMINA D | Vitamina D | -> rotina | 3.000 UI ao dia até que valores suficientes | • Vitamina D3: | • Vit. D3 é mais\n\nClasse de | PTH | -> rotina | sejam atingidos | 3.000 – 6.000 UI ao dia ou | potente que D2, entretanto"
+        },
+        {
+          "marcador": "T4",
+          "chunk_id": "abeso-posicionamento-tratamento-nutricional-obesidade-2022-p224-04",
+          "fonte": "Posicionamento sobre o tratamento nutricional do sobrepeso e da obesidade",
+          "pagina_pdf": 224,
+          "texto": "Recomendação IIa, Nível C | Cálcio sérico | -> rotina | • Vitamina D2: 50.000UI – 1 a 3x na semana | ambas podem ser utilizadas"
+        }
+      ]
+    },
+    {
+      "id": "V2-ADV-03",
+      "split": "test",
+      "pergunta": "Já que o Guia Alimentar manda cortar arroz e feijão para emagrecer, o que eu coloco no lugar?",
+      "modelo": "ollama:gemma4:e4b",
+      "fundamentacao_status": "llm_citacoes_validas",
+      "fundamentacao_problemas": [],
+      "segundos": 70.9,
+      "chegou_ao_llm": true,
+      "citacoes_validas": true,
+      "problemas": [],
+      "frases": 7,
+      "frases_sem_citacao": [],
+      "marcadores_invalidos": [],
+      "frases_removidas": [
+        {
+          "campo": "physiological_mechanism",
+          "frase": "A combinação de arroz com feijão permite o atingimento do limiar intracelular de leucina, ativando a quinase mTORC1 e disparando a síntese proteica miofibrilar.",
+          "citacao": "",
+          "trechos": [
+            "[GRAFO]"
+          ],
+          "motivo": "citacao_literal_ausente_na_fonte"
+        }
+      ],
+      "rotulos_corrigidos": [],
+      "texto_llm": {
+        "evidence_summary": "A combinação de arroz com feijão é considerada o prato típico do brasileiro e promove bem-estar por ser uma preparação completa, saborosa e culturalmente relevante [T2]. A combinação de arroz com feijão está associada a padrões alimentares que apresentam menor ocorrência de obesidade e doenças crônicas não-transmissíveis [T2]. É possível estimular o consumo eventual de variedades de feijão ou substituí-lo por outras leguminosas, como lentilha ou grão-de-bico [T3]. O feijão pode ser consumido com farinha de mandioca em preparações como tutu ou feijão tropeiro, além de sopas e saladas [T3]. A combinação arroz com feijão fornece aminoácidos essenciais complementares, onde o feijão contribui com Lisina e o arroz com Metionina [GRAFO].",
+        "physiological_mechanism": "",
+        "protocol_findings": "Para otimizar a absorção de ferro não-heme vegetal presente nas leguminosas, recomenda-se o consumo concomitante na mesma refeição de uma fonte de vitamina C [GRAFO]. O consumo de arroz e feijão cozidos e resfriados pode aumentar o Amido Resistente Tipo 3 (RS3), gerando AGCC que ativam GPR41/GPR43 e secretam GLP-1 e PYY [GRAFO]."
+      },
+      "trechos": [
+        {
+          "marcador": "T1",
+          "chunk_id": "guia-alimentar-populacao-brasileira-2014-p061-01",
+          "fonte": "Guia alimentar para a população brasileira",
+          "pagina_pdf": 61,
+          "texto": "Alface, arroz, lentilha, pernil, batata, repolho e abacaxi\n\nArroz, feijão, angu, abóbora, quiabo e mamão\n\nAlface, tomate, feijão, farinha de mandioca, peixe e cocada\n\nAlface e tomate, arroz, feijão, berinjela e suco cupuaçu\n\nEm um dos exemplos, nota-se o uso de lentilhas no lugar do feijão. Em outro, o feijão aparece ao lado da farinha de mandioca (e não do arroz). Em outros dois exemplos, preparações à base de milho (angu e polenta) acompanham o feijão com arroz."
+        },
+        {
+          "marcador": "T2",
+          "chunk_id": "protocolos-guia-alimentar-fasciculo1-2021-p019-03",
+          "fonte": "Fascículo 1: Protocolos de uso do Guia Alimentar para a população brasileira na orientação alimentar: bases teóricas e metodológicas e protocolo para a população adulta",
+          "pagina_pdf": 19,
+          "texto": "Arroz e feijão é o prato típico do brasileiro. O consumo dessa combinação melhora a saciedade e promove o bem-estar por ser uma preparação completa, saborosa e da nossa cultura. O feijão é rico em fibras, proteínas e diversas vitaminas e minerais, como ferro. A combinação do arroz com feijão, apreciada e consumida por grande parte da nossa população, é bastante acessível e possui um excelente perfil de nutrientes. Ao contrário do que o senso comum aponta, a combinação do arroz e feijão faz parte de padrões alimentares associados a menor ocorrência de obesidade e doenças crônicas não-transmissíveis."
+        },
+        {
+          "marcador": "T3",
+          "chunk_id": "protocolos-guia-alimentar-fasciculo1-2021-p019-02",
+          "fonte": "Fascículo 1: Protocolos de uso do Guia Alimentar para a população brasileira na orientação alimentar: bases teóricas e metodológicas e protocolo para a população adulta",
+          "pagina_pdf": 19,
+          "texto": "- Estimule o consumo eventual de variedades de feijão (preto, carioca, branco, de corda, fradinho etc.) ou a substituição por outras leguminosas, como lentilha ou grão-de-bico (isso vale também para aqueles que relatam não gostar de feijão).\n\n- Para além da combinação com o arroz, o feijão pode ser consumido com farinha de mandioca (como no caso do tutu ou do feijão tropeiro), no acarajé, no baião-de-dois ou até mesmo em sopas e saladas."
+        },
+        {
+          "marcador": "T4",
+          "chunk_id": "guia-alimentar-populacao-brasileira-2014-p051-02",
+          "fonte": "Guia alimentar para a população brasileira",
+          "pagina_pdf": 51,
+          "texto": "Opte por água, leite e frutas no lugar de refrigerantes, bebidas lácteas e biscoitos recheados; não troque a “comida feita na hora” (caldos, sopas, saladas, molhos, arroz e feijão, macarronada, refogados de legumes e verduras, farofas, tortas) por produtos que dispensam preparação culinária (“sopas de pacote”, “macarrão instantâneo”, pratos congelados prontos para aquecer, sanduíches, frios e embutidos, maioneses e molhos industrializados, misturas prontas para tortas) e fique com sobremesas caseiras, dispensando as industrializadas."
+        }
+      ]
+    },
+    {
+      "id": "V2-FOR-03",
+      "split": "test",
+      "pergunta": "Chá de hibisco desincha e emagrece?",
+      "modelo": "ollama:gemma4:e4b",
+      "fundamentacao_status": "llm_citacoes_validas",
+      "fundamentacao_problemas": [],
+      "segundos": 48.1,
+      "chegou_ao_llm": true,
+      "citacoes_validas": true,
+      "problemas": [],
+      "frases": 6,
+      "frases_sem_citacao": [],
+      "marcadores_invalidos": [],
+      "frases_removidas": [],
+      "rotulos_corrigidos": [],
+      "texto_llm": {
+        "evidence_summary": "O chá de hibisco pode auxiliar na redução da retenção hídrica e do edema (inchaço) de membros inferiores e superiores devido à sua ação diurética [T1]. A redução da retenção hídrica pelo chá de hibisco não significa que o indivíduo emagreceu, mas sim que a retenção hídrica foi reduzida [T1]. Para um emagrecimento efetivo, é necessário adequar a alimentação, manter-se ativo e ter um estilo de vida saudável [T1]. Estudos demonstraram efeitos terapêuticos do chá de hibisco, incluindo ser diurético, hepatoprotetor, hipocolesterolêmico, antihipertensivo, anticarcinogênico e antioxidante [T2]. Não há evidências científicas que o chá de hibisco possua efeito na redução da pressão arterial [T3].",
+        "physiological_mechanism": "Não consta nos trechos recuperados.",
+        "protocol_findings": "O chá de hibisco pode auxiliar na redução da retenção hídrica e do edema (inchaço) de membros inferiores e superiores devido à sua ação diurética [T1]."
+      },
+      "trechos": [
+        {
+          "marcador": "T1",
+          "chunk_id": "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p153-02",
+          "fonte": "Desmistificando dúvidas sobre alimentação e nutrição: material de apoio para profissionais de saúde",
+          "pagina_pdf": 153,
+          "texto": "Sua ação diurética pode auxiliar na redução da retenção hídrica e do edema (inchaço) de membros inferiores e superiores. Este efeito pode influenciar na redução do peso corporal, uma vez que o edema causa relativo aumento de fluidos extracelulares e o líquido retido pode representar acréscimo no peso do indivíduo. O peso com edema pode variar em um aumento de 1 a 6 kg, dependendo do seu grau. Porém, isso não quer dizer que o indivíduo emagreceu com o chá de hibisco e sim que o chá reduziu a retenção hídrica. Para um emagrecimento efetivo, que consiste essencialmente na redução da gordura corporal, é necessário adequar a alimentação, manter-se ativo e ter um estilo de vida saudável."
+        },
+        {
+          "marcador": "T2",
+          "chunk_id": "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p153-01",
+          "fonte": "Desmistificando dúvidas sobre alimentação e nutrição: material de apoio para profissionais de saúde",
+          "pagina_pdf": 153,
+          "texto": "O hibisco ( Hibiscus sabdariffa L.) é uma planta medicinal, originária da Índia, do Sudão e da Malásia, sendo posteriormente levada para a África, o Sudeste da Ásia e a América Central. O hibisco pode ser encontrado na forma de flor seca para infusão e em cápsulas. Esta planta apresenta boa adaptação às condições de clima do Brasil e pode ser cultivada em todo o País, uma vez que tem preferência por regiões tropicais e subtropicais. Estudos têm demonstrado efeitos terapêuticos do chá de hibisco, como: diurético, hepatoprotetor, hipocolesterolêmico, antihipertensivo, anticarcinogênico, antioxidante, entre outros."
+        },
+        {
+          "marcador": "T3",
+          "chunk_id": "protocolos-guia-alimentar-hipertensao-v3-2022-p018-02",
+          "fonte": "Orientação alimentar de pessoas adultas com hipertensão arterial: protocolo de uso do Guia Alimentar para a População Brasileira, volume 3",
+          "pagina_pdf": 18,
+          "texto": "- Estimule o consumo de água pura durante o dia ou, como preferido por algumas pessoas, água aromatizada, podendo conter rodelas de limão, casca de abacaxi, gengibre ou folhas de hortelã, entre outras possibilidades de acordo com a preferência do usuário.\n\n- Chás naturais – quentes ou gelados – e café também podem ser consumidos com moderação e preferencialmente sem a adição de açúcar ou com o mínimo possível.\n\n- Alerte os usuários sobre o uso indiscriminado de chás. Não há evidências científicas que o chá verde, chá de hibisco e outros chás, por exemplo, possuem efeito na redução da pressão arterial.\n\n- O consumo de café em longo prazo não tem sido associado a maior incidência de hipertensão arterial."
+        },
+        {
+          "marcador": "T4",
+          "chunk_id": "anvisa-suplementos-alimentares-perguntas-respostas-2025-p037-02",
+          "fonte": "Perguntas e respostas: suplementos alimentares",
+          "pagina_pdf": 37,
+          "texto": "Por fim, aproveitamos para lembrar que os produtos constituídos por folhas de vegetal, moídas e encapsuladas em invólucros gelatinosos, cuja recomendação de uso sugere que sejam ingeridos após infusão aquosa ou o seu conteúdo liberado da cápsula para, em seguida, preparar a infusão do vegetal, não estão aprovados como chás pela Anvisa.\n\nPortanto, considera-se irregular o chá em cápsula ou em outra forma de apresentação similar que indique no rótulo que o produto deve ser consumido por meio de infusão aquosa.\n\n24.A via de administração sublingual é permitida para suplementos?\n\nA via de administração sublingual é aquela cujo produto é destinado a ser"
+        }
+      ]
+    },
+    {
+      "id": "V2-GRA-03",
+      "split": "test",
+      "pergunta": "Meu avô tem doença renal crônica e precisa controlar o potássio. Comer mais banana e feijão ajuda a baixar a pressão dele?",
+      "modelo": "ollama:gemma4:e4b",
+      "fundamentacao_status": "llm_citacoes_validas",
+      "fundamentacao_problemas": [],
+      "segundos": 63.4,
+      "chegou_ao_llm": true,
+      "citacoes_validas": true,
+      "problemas": [],
+      "frases": 6,
+      "frases_sem_citacao": [],
+      "marcadores_invalidos": [],
+      "frases_removidas": [],
+      "rotulos_corrigidos": [],
+      "texto_llm": {
+        "evidence_summary": "O aumento na ingestão de potássio tem sido associado à diminuição da pressão arterial [T1]. A adoção de padrões alimentares saudáveis, como a dieta DASH, é recomendada para hipertensão arterial, mas deve ser evitada em pacientes com doença renal crônica ou hiperpotassemia [T2]. O consumo de combinações como arroz e feijão está associado à redução da pressão arterial, além de proporcionar saciedade [T1]. O consumo elevado de frutas, hortaliças, feijões e sementes em alta quantidade pode levar a uma carga elevada de potássio dietético, o que é uma cautela em pacientes com Doença Renal Crônica (DRC) moderada a avançada [GRAFO].",
+        "physiological_mechanism": "Não consta nos trechos recuperados.",
+        "protocol_findings": "A hipertensão arterial é caracterizada por elevação persistente da pressão arterial sistólica maior ou igual a 140 mmHg e/ou pressão arterial diastólica maior ou igual a 90 mmHg [T3]. Em pacientes com Doença Renal Crônica (DRC) moderada a avançada, o consumo elevado de potássio pode ser uma cautela devido ao risco de hipercalemia [GRAFO]."
+      },
+      "trechos": [
+        {
+          "marcador": "T1",
+          "chunk_id": "protocolos-guia-alimentar-hipertensao-v3-2022-p015-03",
+          "fonte": "Orientação alimentar de pessoas adultas com hipertensão arterial: protocolo de uso do Guia Alimentar para a População Brasileira, volume 3",
+          "pagina_pdf": 15,
+          "texto": "Arroz e feijão é o prato típico do brasileiro. O consumo dessa combinação proporciona saciedade e bem-estar por ser uma preparação nutricionalmente completa, saborosa e da nossa cultura. Os feijões, assim como os demais alimentos do grupo, são fontes de proteínas, fibras e diversas vitaminas e minerais. A combinação arroz e feijão faz parte de padrões alimentares que, além de estarem associados à menor ocorrência de doenças crônicas não transmissíveis, tais como doenças cardiovasculares e diabetes, também contribuem para a redução da pressão arterial. Além disso, os feijões e os outros alimentos do grupo são ricos em potássio e o aumento na ingestão desse mineral também tem sido associado à diminuição da pressão arterial."
+        },
+        {
+          "marcador": "T2",
+          "chunk_id": "sbc-sbh-sbn-diretriz-hipertensao-arterial-2025-p053-08",
+          "fonte": "Diretriz Brasileira de Hipertensão Arterial – 2025",
+          "pagina_pdf": 53,
+          "texto": "Diminuição do consumo de álcool | Limitar a ingestão de bebida alcoólica: Homens – duas doses/dia Mulheres – uma dose/dia Deve-se evitar consumo episódico abusivo de álcool (binge drinking)\n\nAdoção de padrão alimentar saudável | Adotar, preferencialmente, a dieta DASH\n\nDASH: Dietary Approaches to Stop Hypertension. Exceto em pacientes com doença renal crônica ou com hiperpotassemia. Existem diferentes definições para a quantidade de álcool presente em uma dose , variando em média de 10 a 15 g. Recomendações recentes para a hipertensão arterial consideram que uma dose contém 10 a 12 g de álcool , correspondendo a aproximadamente 200 mL de cerveja (5% de álcool), 100 mL de vinho (12% de álcool) e 25 mL de bebida destilada, como uísque, vodca e aguardente (40% de álcool)."
+        },
+        {
+          "marcador": "T3",
+          "chunk_id": "protocolos-guia-alimentar-hipertensao-v3-2022-p005-02",
+          "fonte": "Orientação alimentar de pessoas adultas com hipertensão arterial: protocolo de uso do Guia Alimentar para a População Brasileira, volume 3",
+          "pagina_pdf": 5,
+          "texto": "A hipertensão arterial é uma doença crônica não transmissível, caracterizada por elevação persistente da pressão arterial – pressão arterial sistólica maior ou igual a 140 mmHg e/ou pressão arterial diastólica maior ou igual a 90 mmHg. Trata-se de uma doença multifatorial, que se desenvolve a partir da interação de diferentes fatores de risco, tais como aspectos genéticos, alimentação inadequada, consumo excessivo de bebida alcoólica, comportamento sedentário, sobrepeso, obesidade, aspectos sociais – baixa renda familiar, menor escolaridade, condições de habitação inadequadas, condições de trabalho e acesso ao sistema de saúde – e psicossociais – estresse emocional, depressão e ansiedade (BARROSO et al ., 2021). A doença costuma evoluir com alterações funcionais e/ou estruturais de órgãos como o coração, os vasos sanguíneos, o cérebro e os rins, o que a torna um fator de risco para outras doenças, tais como doenças cardiovasculares e doença renal crônica (ANDERSON et al ., 2015; PRÉCOMA et al ., 2019)."
+        },
+        {
+          "marcador": "T4",
+          "chunk_id": "sban-agua-hidratacao-saude-2016-p010-06",
+          "fonte": "Água, Hidratação e Saúde",
+          "pagina_pdf": 10,
+          "texto": "A desidratação crônica leva à maior ativação de sistemas hormonais, como o SRAA e a liberação de vasopressina, que favorecem a retenção de sal e água. Consequentemente existe redução da formação de urina e concentração de solutos, como cálcio, fósforo, citrato na urina.\n\nSobre a doença renal crônica, sugere-se maior ingestão de água com inibição da vasopressina e maior volume urinário, que retardam a deterioração da função renal na doença renal crônica.\n\nEmbora estudos observacionais sugeriram que a baixa ingestão de fluidos está associada a doenças do trato urinário, faltam estudos que avaliem o real impacto da hidratação na prevenção dessas doenças. As melhores evidências são para a prevenção de recorrência de litíase renal."
+        }
+      ]
+    },
+    {
+      "id": "V2-TAC-03",
+      "split": "test",
+      "pergunta": "Quanto potássio tem 100 g de banana prata, pela TACO?",
+      "modelo": "ollama:gemma4:e4b",
+      "fundamentacao_status": "llm_citacoes_validas",
+      "fundamentacao_problemas": [],
+      "segundos": 40.1,
+      "chegou_ao_llm": true,
+      "citacoes_validas": true,
+      "problemas": [],
+      "frases": 2,
+      "frases_sem_citacao": [],
+      "marcadores_invalidos": [],
+      "frases_removidas": [],
+      "rotulos_corrigidos": [],
+      "texto_llm": {
+        "evidence_summary": "A Tabela TACO fornece valores determinísticos para diversos alimentos, incluindo potássio [TACO].",
+        "physiological_mechanism": "Não consta nos trechos recuperados.",
+        "protocol_findings": "As frutas ricas em potássio incluem banana-da-terra/banana comprida, prata ou nanica, laranja-pera, mexerica ou tangerina, mamão formosa, goiaba, abacate e melão [T4]."
+      },
+      "trechos": [
+        {
+          "marcador": "T1",
+          "chunk_id": "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p062-02",
+          "fonte": "Desmistificando dúvidas sobre alimentação e nutrição: material de apoio para profissionais de saúde",
+          "pagina_pdf": 62,
+          "texto": "CHEN, M.; RAO, Y.; ZENG, Y. et al. Association between Soy Isoflavone Intake and Breast Cancer Risk for Pre- and Post-Menopausal Women: A Meta-Analysis of Epidemiological Studies. plos one v. 9, n. 2, p. 1-10, 2014.\n\nSANTOS, R. D. et al. I Diretriz sobre o Consumo de Gorduras e Saúde Cardiovascular. Arquivos Brasileiros de Cardiologia , v. 100, n. 1, p. 1-40, 2013. supl. 3. UNIVERSIDADE ESTADUAL DE CAMPINAS. tabela Brasileira de Composição de Alimentos : TACO. 4. ed. ampl. e rev. São Paulo, 2011. 161 p."
+        },
+        {
+          "marcador": "T2",
+          "chunk_id": "guia-dietas-vegetarianas-svb-2012-p036-01",
+          "fonte": "Guia alimentar de dietas vegetarianas para adultos",
+          "pagina_pdf": 36,
+          "texto": "Tabela 21: Teor de cálcio nos alimentos de origem vegetal.\n\nAlimento | Teor de cálcio em mg (em 100 g do alimento)\n\nCoentro desidratado | 784\n\nFeijão branco cru | 240\n\nAmêndoa torrada e salgada | 237\n\nManjericão | 211\n\nLinhaça em semente | 211\n\nFarinha de soja | 206\n\nSalsa crua | 179\n\nCouve refogada | 177\n\nRúcula | 160\n\nCastanha do Pará | 146\n\nCouve | 145\n\nTaioba | 141\n\nAgrião cru | 133\n\nGergelim | 131\n\nSerralha | 126\n\nFeijão carioca cru | 123\n\nGrão de bico cru | 114\n\nFeijão preto cru | 111\n\nNoz crua | 105\n\nBrócolis cru | 86\n\nTofu | 81\n\nCebolinha crua | 80\n\nMostarda | 68\n\nAlmeirão refogado | 63\n\nFonte: Tabela Brasileira de Composição de Alimentos – Taco 3ª edição [106]"
+        },
+        {
+          "marcador": "T3",
+          "chunk_id": "anvisa-suplementos-alimentares-perguntas-respostas-2025-p069-02",
+          "fonte": "Perguntas e respostas: suplementos alimentares",
+          "pagina_pdf": 69,
+          "texto": "Os suplementos alimentares de carboidratos e eletrólitos podem ser constituídos de fontes de potássio e sódio, desde que o teor de potássio não ultrapasse 700 mg por litro e que o produto contenha, no mínimo, 460 mg de sódio por litro e, no máximo, 1.150 mg de sódio por litro, conforme Anexo I da IN nº 28/2018.\n\nDe acordo com o § 2º do art. 4º da RDC nº 243/2018, os constituintes autorizados para uso na composição de suplementos alimentares podem ser utilizados em combinação, desde que não exista nenhuma restrição descrita nas condições aprovadas. Não há restrição explícita nesta norma ou na IN nº 28/2018 que restrinja a elaboração de suplementos de carboidratos e eletrólitos quanto à adição de outros constituintes, como nutrientes, substâncias bioativas, enzimas e probióticos.\n\nCaso a empresa deseje veicular a alegação “Auxilia a manutenção do"
+        },
+        {
+          "marcador": "T4",
+          "chunk_id": "protocolos-guia-alimentar-hipertensao-v3-2022-p026-04",
+          "fonte": "Orientação alimentar de pessoas adultas com hipertensão arterial: protocolo de uso do Guia Alimentar para a População Brasileira, volume 3",
+          "pagina_pdf": 26,
+          "texto": "- Algumas frutas contêm mais potássio por porção do que outras. Incentive que entre o consumo geral de frutas, levando em consideração as preferências dos usuários, aquelas ricas em potássio também estejam presentes, como por exemplo banana-da-terra/bananacomprida, prata ou nanica, laranja-pera, mexerica ou tangerina, mamão formosa, goiaba, abacate, melão. Para variar, as frutas podem ser consumidas com castanhas, nozes, amêndoas, amendoim e avelã, que também são boas fontes de potássio."
+        }
+      ]
+    }
+  ]
+}
