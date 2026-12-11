@@ -284,3 +284,31 @@ def test_padrao_do_produto_liga_o_reranker_de_nutricao():
 
     fonte = Path(src.config.__file__).read_text(encoding="utf-8")
     assert '_ligado("CULTIVA_RERANKER_NUTRICAO", "true")' in fonte
+
+
+class RerankerDaConsulta(RerankerFalso):
+    """Nota alta só quando a consulta julgada traz o termo em inglês (como o cross-encoder com o glossário)."""
+
+    def _pontuar_modelo(self, consulta, textos):
+        return [0.9 if "deadlift" in consulta.lower() and "deadlift" in t.lower() else 0.01 for t in textos]
+
+
+@pytest.mark.parametrize("no_filtro,lacuna", [(True, False), (False, True)])
+def test_filtro_julga_a_consulta_expandida_so_com_a_chave(no_filtro, lacuna):
+    """Critérios da relevância, seção 8: com CULTIVA_GLOSSARIO_NO_FILTRO, o filtro julga a consulta do glossário."""
+    from src.retrieval.glossario_academia import expandir_consulta_academia
+
+    trechos = CHUNKS + [_chunk(6, "Romanian deadlift and hip extension strength.")]
+    consultor = ConsultorSaudeFisica(chunks=trechos, enable_ollama=False, glossario_academia=True,
+                                     glossario_no_filtro=no_filtro)
+    consultor.retriever = HybridRetriever(trechos, use_vector_store=False, vector_mode="legacy_lsa",
+                                          expansao_consulta=expandir_consulta_academia)
+    consultor.filtro_reranker, consultor.filtro_limiar = RerankerDaConsulta(), 0.5
+    resposta = consultor.responder("posso fazer stiff?", 4, [], [])
+    assert (resposta.fundamentacao_status == "lacuna_de_relevancia") is lacuna
+
+
+def test_sem_glossario_o_filtro_nao_expande():
+    consultor = ConsultorSaudeFisica(chunks=CHUNKS, enable_ollama=False, glossario_academia=False,
+                                     glossario_no_filtro=True)
+    assert getattr(consultor, "filtro_consulta_expandida", False) is False

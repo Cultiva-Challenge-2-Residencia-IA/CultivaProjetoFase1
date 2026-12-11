@@ -508,6 +508,140 @@ def medir_glossario() -> None:
     _salvar("glossario", "giria", resultado)
 
 
+# --- Glossário de academia: novo ciclo para ligar (critérios, seção 8; 09/12/2026) ---------------
+
+REVISAO_GLOSSARIO = DIR / "revisao_gabarito_glossario.json"
+JUIZ_GLOSSARIO = DIR / "juiz_glossario"
+
+
+def _revisao_do_gabarito() -> Dict[str, List[str]]:
+    """Fontes que o juiz às cegas aceitou por caso dos controles (sem editar os goldens)."""
+    return _json(REVISAO_GLOSSARIO)["fontes_aceitas"] if REVISAO_GLOSSARIO.exists() else {}
+
+
+def medir_glossario2() -> None:
+    """Gíria nova, controles com o gabarito original e o revisado, e o filtro com a consulta expandida."""
+    import random
+
+    from src.config import FILTRO_RELEVANCIA_LIMIAR_SAUDE_FISICA, RERANKER_MODELO
+    from src.rag.relevancia import julgar
+    from src.retrieval.glossario_academia import expandir_consulta_academia, termos_do_glossario
+
+    reranker = RerankerCruzado(RERANKER_MODELO)
+    retriever = com_reranker(indice("saude_fisica"), reranker)
+    retriever.retrieve("aquecimento antes do treino", top_k=K)
+    limiar = FILTRO_RELEVANCIA_LIMIAR_SAUDE_FISICA
+    revisao = _revisao_do_gabarito()
+
+    def buscar(pergunta: str, glossario: bool) -> Tuple[List[RetrievedChunk], float]:
+        retriever.expansao_consulta = expandir_consulta_academia if glossario else None
+        reranker._cache.clear()
+        inicio = time.perf_counter()
+        itens = retriever.retrieve(pergunta, top_k=K)
+        return itens, time.perf_counter() - inicio
+
+    def fonte_passa(consulta: str, itens: List[RetrievedChunk], esperadas: Sequence[str]) -> bool:
+        mantidos = julgar(consulta, itens, reranker, limiar).mantidos
+        return any(fonte_do_trecho(r.chunk.chunk_id) in esperadas for r in mantidos)
+
+    giria2 = _json(DIR / "giria_academia2.json")["casos"]
+    conjuntos = {
+        "giria2": [c for c in giria2 if c["fontes_esperadas"]],
+        "giria2_sem_cobertura": [c for c in giria2 if not c["fontes_esperadas"]],
+        "controle_105_dev": casos_saude_fisica("dev"),
+        "controle_98_dev": casos_saude_fisica_98("dev"),
+        "giria_antiga_informativo": [c for c in casos_giria_academia() if c["fontes_esperadas"]],
+    }
+    resultado: Dict[str, Any] = {"k": K, "reranker": RERANKER_MODELO, "limiar_filtro": limiar,
+                                 "gabarito_revisado": bool(revisao), "conjuntos": {}}
+    a_julgar: Dict[Tuple[str, str], Dict[str, str]] = {}
+    for nome, casos in conjuntos.items():
+        linhas = []
+        for caso in casos:
+            pergunta, esperadas = caso["pergunta"], list(caso["fontes_esperadas"])
+            revisadas = sorted(set(esperadas) | set(revisao.get(caso["id"], [])))
+            linha: Dict[str, Any] = {"id": caso["id"], "pergunta": pergunta, "termos": termos_do_glossario(pergunta)}
+            for cfg, glossario in (("base", False), ("glossario", True)):
+                itens, segundos = buscar(pergunta, glossario)
+                ids = [r.chunk.chunk_id for r in itens]
+                expandida = expandir_consulta_academia(pergunta) if glossario else pergunta
+                linha[cfg] = {**metricas_por_fonte(ids, esperadas), "s": round(segundos, 3), "recuperados": ids,
+                              "rr_revisado": metricas_por_fonte(ids, revisadas)["rr"],
+                              "acerto_revisado": metricas_por_fonte(ids, revisadas)["acerto"],
+                              "lacuna_filtro_pergunta": julgar(pergunta, itens, reranker, limiar).lacuna,
+                              "lacuna_filtro_expandida": julgar(expandida, itens, reranker, limiar).lacuna,
+                              "fonte_passa_pergunta": bool(esperadas) and fonte_passa(pergunta, itens, esperadas),
+                              "fonte_passa_expandida": bool(esperadas) and fonte_passa(expandida, itens, esperadas)}
+                # Revisão do gabarito: controles e gíria nova (nota de 10/12 dos critérios, seção 8).
+                if nome.startswith("controle_") or nome == "giria2":
+                    for r in itens:
+                        if fonte_do_trecho(r.chunk.chunk_id) not in esperadas:
+                            a_julgar.setdefault((caso["id"], r.chunk.chunk_id), {
+                                "pergunta": pergunta, "trecho": r.chunk.raw_text})
+            linhas.append(linha)
+        resumo: Dict[str, Any] = {"n": len(linhas), "com_termo": sum(bool(ln["termos"]) for ln in linhas)}
+        for m in ("acerto", "rr", "acerto_revisado", "rr_revisado", "lacuna_filtro_pergunta",
+                  "lacuna_filtro_expandida", "fonte_passa_pergunta", "fonte_passa_expandida"):
+            if not linhas:
+                continue
+            b = statistics.mean(float(ln["base"][m]) for ln in linhas)
+            g = statistics.mean(float(ln["glossario"][m]) for ln in linhas)
+            resumo[m] = {"base": round(b, 3), "glossario": round(g, 3), "diferenca": round(g - b, 3),
+                         "melhora": sum(float(ln["glossario"][m]) > float(ln["base"][m]) for ln in linhas),
+                         "piora": sum(float(ln["glossario"][m]) < float(ln["base"][m]) for ln in linhas)}
+        if linhas:
+            for cfg in ("base", "glossario"):
+                tempos = [ln[cfg]["s"] for ln in linhas]
+                resumo[f"segundos_{cfg}"] = {"mediana": round(statistics.median(tempos), 3),
+                                             "p95": round(_p95(tempos), 3)}
+        resultado["conjuntos"][nome] = {"resumo": resumo, "casos": linhas}
+        print(nome, json.dumps({k: v for k, v in resumo.items() if not k.startswith("segundos")}, ensure_ascii=False))
+
+    controles = [ln for nome in ("controle_105_dev", "controle_98_dev") for ln in resultado["conjuntos"][nome]["casos"]]
+    resultado["controles_juntos"] = {
+        m: {cfg: round(statistics.mean(float(ln[cfg][m]) for ln in controles), 3) for cfg in ("base", "glossario")}
+        for m in ("acerto", "rr", "acerto_revisado", "rr_revisado")}
+    print("controles juntos", json.dumps(resultado["controles_juntos"]))
+    _salvar("glossario2", "giria2", resultado)
+
+    if not revisao:
+        # Lote cego da revisão do gabarito: sem a configuração, em ordem embaralhada.
+        itens = sorted(a_julgar.items())
+        random.Random(138).shuffle(itens)
+        JUIZ_GLOSSARIO.mkdir(exist_ok=True)
+        lote = [{"item": f"i{n:03d}", "pergunta": d["pergunta"], "trecho": d["trecho"]} for n, (_, d) in enumerate(itens)]
+        chave = {f"i{n:03d}": {"caso": c, "chunk_id": t} for n, ((c, t), _) in enumerate(itens)}
+        for nome, dados in (("lote.json", lote), ("chave.json", chave)):
+            (JUIZ_GLOSSARIO / nome).write_text(json.dumps(dados, ensure_ascii=False, indent=2) + "\n",
+                                               encoding="utf-8", newline="\n")
+        print(f"lote da revisão do gabarito: {len(lote)} itens em {JUIZ_GLOSSARIO.relative_to(RAIZ)}")
+
+
+def importar_revisao_glossario() -> None:
+    """Fontes aceitas por caso: as de algum Trecho que os dois juízes (ou o desempate) julgaram `sim`."""
+    chave = _json(JUIZ_GLOSSARIO / "chave.json")
+    juizes = [_json(JUIZ_GLOSSARIO / f"julgamento_{j}.json") for j in ("j1", "j2")]
+    j3 = _json(JUIZ_GLOSSARIO / "julgamento_j3.json") if (JUIZ_GLOSSARIO / "julgamento_j3.json").exists() else {}
+    aceitas: Dict[str, set] = {}
+    divergentes = []
+    for item, dados in chave.items():
+        a, b = (j[item]["trata"] for j in juizes)
+        final = a if a == b else (j3[item]["trata"] if item in j3 else None)
+        if final is None:
+            divergentes.append(item)
+        elif final == "sim":
+            aceitas.setdefault(dados["caso"], set()).add(fonte_do_trecho(dados["chunk_id"]))
+    if divergentes:
+        lote = [i for i in _json(JUIZ_GLOSSARIO / "lote.json") if i["item"] in divergentes]
+        (JUIZ_GLOSSARIO / "lote_desempate.json").write_text(json.dumps(lote, ensure_ascii=False, indent=2) + "\n",
+                                                            encoding="utf-8", newline="\n")
+        print(f"{len(divergentes)} divergências em lote_desempate.json (juiz j3)")
+        return
+    REVISAO_GLOSSARIO.write_text(json.dumps({"fontes_aceitas": {k: sorted(v) for k, v in sorted(aceitas.items())}},
+                                            ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
+    print(f"revisão gravada: {sum(len(v) for v in aceitas.values())} fontes aceitas em {len(aceitas)} casos")
+
+
 def _acerto_roteamento(casos: List[Dict[str, Any]], chave_mensagem: str = "mensagem") -> Dict[str, Any]:
     from src.evaluation.multiagentes import areas_previstas
 
@@ -580,7 +714,7 @@ def medir_latencia(split: str) -> None:
 
 def main(argv: Optional[List[str]] = None) -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("medida", choices=["busca", "filtro", "reformulacao", "hyde", "roteamento", "latencia", "subpergunta", "glossario"])
+    parser.add_argument("medida", choices=["busca", "filtro", "reformulacao", "hyde", "roteamento", "latencia", "subpergunta", "glossario", "glossario2", "glossario2-importar"])
     parser.add_argument("--split", choices=["dev", "test"], default="dev")
     parser.add_argument("--modelos", nargs="+", default=MODELOS_CANDIDATOS)
     parser.add_argument("--modelo", default=MODELOS_CANDIDATOS[0], help="filtro: cross-encoder do filtro")
@@ -609,6 +743,10 @@ def main(argv: Optional[List[str]] = None) -> None:
         medir_subpergunta(args.split)
     elif args.medida == "glossario":
         medir_glossario()
+    elif args.medida == "glossario2":
+        medir_glossario2()
+    elif args.medida == "glossario2-importar":
+        importar_revisao_glossario()
 
 
 if __name__ == "__main__":
