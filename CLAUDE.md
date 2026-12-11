@@ -20,10 +20,10 @@ Detalhe de cada módulo, decisões e números: [`docs/agentes/estado-do-codigo.m
 
 - `corpus/`: manifesto, originais, Markdown, Trechos e scripts (`corpus/scripts/`, ambiente próprio em `corpus/.venv`); coletor de fontes (`coletar_fonte.py`, issue #106). Regras em `corpus/README.md` e na seção abaixo.
 - `src/rag/`: contrato do Trecho (ADR 0002), carga com o gate de aprovação, "não sei" (`abstencao.py`), filtro de relevância (`relevancia.py`) e checagem de citações (`verificador/citacoes.py`).
-- `src/retrieval/`: busca híbrida (BM25 + ChromaDB com e5-large, RRF, 2 Trechos por documento), cache de vetores, reranker cross-encoder, TACO e grafo causal.
+- `src/retrieval/`: busca híbrida (BM25 + ChromaDB com e5-large, RRF, 2 Trechos por documento), cache de vetores, reranker cross-encoder, TACO e grafo causal; a busca de Saúde Física (glossário, consulta em inglês, HyDE e o que o filtro julga) é montada num lugar só, `busca_saude_fisica.py` (issue #228).
 - `src/orquestrador/`: grafo principal (portões antes de qualquer agente), reescrita, roteamento, conversa social, redator, Fatos do Usuário, resumo semanal (`resumo_semanal.py`) e Sincronizador.
 - `src/agent/`, `src/agents/`: Agente de Nutrição (subgrafo em `src/agents/nutricao/grafo.py`), Agente de Saúde Física (`src/agents/fisica/`), Agente de Estudos (`src/agents/estudos/`), cliente do LLM (Ollama local, ADR 0004) e guardrails legais (Lei 8.234 e 9.696).
-- `src/guardrails/`: risco (léxico e camada LLM local), sinal de alerta, prompt injection e máscara de dados pessoais.
+- `src/guardrails/`: risco (léxico e camada LLM local), sinal de alerta (léxico e camada LLM ligada por padrão via `CULTIVA_ALERTA_LLM`), prompt injection e máscara de dados pessoais.
 - `src/chat/`: serviço dos chats, Histórico, autenticação, Fatos do Usuário e lacunas; `src/api.py` expõe os endpoints.
 - `src/multimodal/`: PDF e foto enviados pelo usuário, só em memória (RNF26).
 - `src/evaluation/` e `eval/`: benchmarks, régua de perguntas reais, golden sets e resultados; `eval/holdouts.sha256.json` protege os `test`.
@@ -72,6 +72,7 @@ uv run python -m src.evaluation.multiagentes latencia --split dev --rotulo <nome
 
 # Projetor de contexto e Fatos do Usuário (issue #112; exige o Ollama; critérios em eval/projetor/criterios.md)
 uv run python -m src.evaluation.projetor extracao|selecao|resposta --split dev
+# Escolha dos fatos (issue #225): selecao --split dev2 com CULTIVA_FATOS_ESCOLHA=reescrita|reescrita_v2|chamada
 
 # Camada LLM do portão de sinal de alerta (issue #143; eval/alerta/criterios.md; exige o Ollama)
 uv run python -m src.evaluation.alerta casos|comuns|risco|mistos --rotulo <nome> [--com-alerta] [--split dev | --conjunto dev]
@@ -107,6 +108,14 @@ uv run python -m src.evaluation.relevancia busca|filtro|reformulacao|hyde|roteam
 # Exploração com 200 perguntas da internet (eval/exploracao/criterios.md; sem LLM; juízes de relevância às cegas
 # por eval/exploracao/prompt_juiz.md): onde faltam fontes e onde a busca erra
 uv run python -m src.evaluation.exploracao juntar|buscar|lotes|importar|relatorio
+
+# Consulta em inglês na busca de Saúde Física (issue #222; eval/consulta_ingles/criterios.md; gerar exige o Ollama;
+# os juízes de relevância seguem eval/exploracao/prompt_juiz.md; a confirmação já foi rodada, uma vez)
+uv run python -m src.evaluation.consulta_ingles gerar|buscar|lotes|importar|relatorio --conjunto dev|confirmacao
+
+# Combinações da busca de Saúde Física (issue #228; eval/busca_saude_fisica/criterios.md; gerar exige o Ollama;
+# a busca é montada por src/retrieval/busca_saude_fisica.py, o mesmo módulo do produto)
+uv run python -m src.evaluation.busca_saude_fisica gerar|buscar|lotes|importar|relatorio --conjunto dev|confirmacao
 
 # Golden set de Saúde Física (issue #98; informativo; --incluir-test para ler o holdout)
 uv run python -m src.evaluation.golden_saude_fisica validar [--incluir-test]

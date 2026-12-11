@@ -44,6 +44,7 @@ from src.guardrails.pii import mascarar_dados_pessoais
 from src.rag.abstencao import MENSAGEM_NAO_SEI, TERMOS_NUTRICAO, fora_do_dominio
 from src.rag.avaliador_evidencia import avaliar
 from src.rag.relevancia import julgar, mensagem_lacuna, reformular
+from src.retrieval.busca_saude_fisica import SO_CONSULTAS_EXTRAS
 from src.retrieval.fusao import fundir_rrf
 from src.rag.verificador.citacoes import MARCADOR, eh_trecho
 
@@ -145,10 +146,10 @@ def construir_subgrafo(consultor: Any) -> CompiledStateGraph:
         extras = [c for c in estado.get("consultas_extras") or [] if c and c.strip()]
         with observacao("retrieve", tipo="retriever",
                         input={"query": consulta, "top_k": top_k, "consultas_extras": extras}) as obs:
-            recuperados = consultor.retriever.retrieve(consulta, top_k=top_k)
-            if extras:
-                listas = [recuperados] + [consultor.retriever.retrieve(c, top_k=top_k) for c in extras]
-                recuperados = fundir_rrf(listas, top_k=top_k)
+            # Pergunta de tratamento em Saúde Física: a busca em português só trazia ruído e fica de fora.
+            base = [] if SO_CONSULTAS_EXTRAS.get() and extras else [consulta]
+            listas = [consultor.retriever.retrieve(c, top_k=top_k) for c in base + extras]
+            recuperados = listas[0] if len(listas) == 1 else fundir_rrf(listas, top_k=top_k)
             obs.update(output=resumo_trechos(recuperados))
         return {"recuperados": recuperados}
 
@@ -201,6 +202,10 @@ def construir_subgrafo(consultor: Any) -> CompiledStateGraph:
             return {}
         consulta, top_k = estado["consulta_busca"], estado["top_k"]
         limiar = consultor.filtro_limiar
+        # Saúde Física: o que o filtro julga vem do módulo da busca (issue #228; CULTIVA_GLOSSARIO_NO_FILTRO).
+        busca = getattr(consultor, "busca", None)
+        if busca is not None:
+            consulta = busca.consulta_do_filtro(consulta)
         with observacao("filtro_relevancia", tipo="evaluator", input={"query": consulta, "limiar": limiar}) as obs:
             julgamento = julgar(consulta, estado["recuperados"], reranker, limiar)
             reformuladas: List[str] = []
