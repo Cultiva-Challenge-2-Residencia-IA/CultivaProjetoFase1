@@ -81,8 +81,9 @@
     },
     {
       "id": "RC11",
-      "descricao": "Estudos ainda não tem agente",
+      "descricao": "Estudos ainda não tem agente quando não registrado",
       "chat": "geral",
+      "sem_estudos": true,
       "turnos": ["Como organizar meus estudos para a prova?"],
       "esperado": {"tipo": "fora_das_areas", "agentes": [], "texto_contem": ["Estudos"]}
     },
@@ -163,6 +164,54 @@
       "agente": {"texto": "O Guia recomenda variar os alimentos do mesmo grupo [T1].", "fundamentacao_status": "llm_citacoes_validas"},
       "llm": {"reescrita": null, "redacao": {"frases": [{"frase": "Na tabela fornecida, o Guia recomenda variar os alimentos do mesmo grupo.", "origem": [1]}]}},
       "esperado": {"redacao": "recusada", "texto_nao_contem": ["tabela fornecida"]}
+    },
+    {
+      "id": "RC21",
+      "descricao": "chat estudos responde pergunta de técnica de aprendizagem com agente ativo",
+      "chat": "estudos",
+      "turnos": ["Como funciona a prática distribuída para estudar?"],
+      "agente": {"texto": "Espaçar as sessões melhora a retenção [T1].", "fundamentacao_status": "llm_citacoes_validas"},
+      "esperado": {"tipo": "agente", "areas": ["estudos"], "agentes": ["estudos"]}
+    },
+    {
+      "id": "RC22",
+      "descricao": "chat geral sincroniza Nutrição e Estudos em pergunta mista",
+      "chat": "geral",
+      "turnos": ["Como organizar meus estudos e minha alimentação no estágio?"],
+      "esperado": {"tipo": "sincronizada", "areas": ["nutricao", "estudos"], "agentes": ["nutricao", "estudos"]}
+    },
+    {
+      "id": "RC23",
+      "descricao": "chat estudos redireciona pergunta de Nutrição como outra_area",
+      "chat": "estudos",
+      "turnos": ["Quantas calorias tem uma banana?"],
+      "esperado": {"tipo": "outra_area", "agentes": []}
+    },
+    {
+      "id": "RC24",
+      "descricao": "chat estudos aceita redação final válida",
+      "chat": "estudos",
+      "turnos": ["Como estudar com recordação ativa?"],
+      "agente": {"texto": "Testes práticos fortalecem a memória de longo prazo [T1].", "fundamentacao_status": "llm_citacoes_validas"},
+      "llm": {"reescrita": null, "redacao": {"frases": [{"frase": "Usar testes práticos ajuda você a fixar melhor o conteúdo.", "origem": [1]}]}},
+      "esperado": {"tipo": "agente", "redacao": "aceita", "texto_contem": ["testes práticos"]}
+    },
+    {
+      "id": "RC25",
+      "descricao": "chat estudos recusa redação que fala 'dos trechos fornecidos'",
+      "chat": "estudos",
+      "turnos": ["Como revisar melhor para a prova?"],
+      "agente": {"texto": "A prática distribuída melhora a retenção [T1].", "fundamentacao_status": "llm_citacoes_validas"},
+      "llm": {"reescrita": null, "redacao": {"frases": [{"frase": "De acordo com os trechos fornecidos, vale espaçar as revisões.", "origem": [1]}]}},
+      "esperado": {"redacao": "recusada", "texto_nao_contem": ["trechos fornecidos"]}
+    },
+    {
+      "id": "RC26",
+      "descricao": "chat estudos mantém abstenção quando agente devolve abstencao=true",
+      "chat": "estudos",
+      "turnos": ["Qual o melhor método para aprender violino em 2 dias?"],
+      "agente": {"abstencao": true, "texto": "Não encontrei nas fontes aprovadas."},
+      "esperado": {"tipo": "agente", "areas": ["estudos"], "agentes": ["estudos"], "texto_contem": ["Não encontrei nas fontes aprovadas."]}
     }
   ]
 }

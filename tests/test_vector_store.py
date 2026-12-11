@@ -166,3 +166,34 @@ def test_hnsw_recupera_os_mesmos_vizinhos_da_busca_exata_e_e_estavel(tmp_path) -
         exatos = set(np.argsort(-(matriz @ q))[:24].tolist())
         acertos += len(exatos & {i for i, _ in hnsw})
     assert acertos / (24 * len(consultas)) >= 0.99
+
+
+@pytest.mark.embeddings_reais
+def test_embeddings_reais_estudos_alinham_pergunta_pt_com_trechos_en(tmp_path) -> None:
+    """Com e5-large real, perguntas em português recuperam fontes aprovadas em inglês de Estudos."""
+    from src.config import CORPUS_RAG_DIR_ESTUDOS
+
+    chunks = carregar_chunks_do_corpus(rag_dir=CORPUS_RAG_DIR_ESTUDOS)
+    store = NutritionVectorStore(
+        chunks=chunks,
+        persist_directory=tmp_path / "chroma_estudos",
+        collection_name="test_estudos_reais",
+        use_persistent=False,
+    )
+    retriever = HybridRetriever(chunks=chunks, vector_store=store)
+    res_espacamento = retriever.retrieve("Como funciona a prática distribuída e o espaçamento nas revisões?", top_k=4)
+    docs_espacamento = {r.chunk.doc_id for r in res_espacamento}
+    assert docs_espacamento & {
+        "weinstein-teaching-science-learning-2018",
+        "dunlosky-effective-learning-techniques-2013",
+        "pashler-organizing-instruction-study-2007",
+        "donoghue-hattie-meta-analysis-learning-2021",
+    }
+
+    res_testes = retriever.retrieve("Qual a eficácia de testes práticos e recordação ativa?", top_k=4)
+    docs_testes = {r.chunk.doc_id for r in res_testes}
+    assert docs_testes & {
+        "weinstein-teaching-science-learning-2018",
+        "dunlosky-effective-learning-techniques-2013",
+        "donoghue-hattie-meta-analysis-learning-2021",
+    }
