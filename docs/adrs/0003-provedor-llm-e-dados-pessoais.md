@@ -65,3 +65,25 @@ Ollama reduz transferência e dependência de retenção/contrato de terceiro, m
 * **Desligado por padrão:** sem `DEEPSEEK_API_KEY` e `ALLOW_EXTERNAL_LLM=true`, o `GET /chat/status` não traz `ia_externa` e o App não mostra a escolha.
 * **O que vai junto:** o mesmo prompt da reserva (pergunta, Trechos, TACO, grafo, Histórico, Fatos e Contexto do App), com a máscara de dados pessoais, e um Histórico maior (40 mensagens e 8.000 tokens).
 * **Pendente antes de produção:** aprovação da equipe; termos do DeepSeek (retenção, uso para treino, local do processamento); dado de saúde é sensível (LGPD, art. 11) e há transferência internacional (art. 33), com consentimento específico no App e RIPD atualizado; medição dos portões de risco, alerta e prescrição com o DeepSeek, que foram calibrados no gemma.
+
+## Adendo (2026-12-11): gemma e DeepSeek disponíveis, com a escolha da pessoa
+
+Decisão do mantenedor, depois das medições da #229 e da comparação em `eval/comparacao_modelos/`. Segue
+**pendente de aprovação do grupo** para uso com dados reais.
+
+* **O que se mediu:** o DeepSeek responde mais (`responde` +11,5 p.p. na régua grande, +13 p.p. em 100 perguntas) e
+  é menos fiel às fontes (`fiel` −5,6 e −10 p.p.). Pelos critérios registrados, ele **não substitui** o modelo local.
+* **Decisão:** manter os dois. A pessoa escolhe o padrão na primeira vez que entra num chat e troca quando quiser
+  pelo menu. Sem escolha, o App não envia a mensagem. A escolha da IA externa nomeia o DeepSeek e a China, e o
+  App grava a data e a versão do aceite.
+* **Onde vale:** só onde o servidor oferece o DeepSeek (`ia_externa` em `GET /chat/status`). A reserva automática do
+  Ollama continua no Groq.
+* **Antes de ligar em produção:** aprovação deste adendo, termos do DeepSeek (retenção, treino, local do
+  processamento), RIPD e arquitetura no `Documentacao-Cultiva` (LGPD, arts. 11 e 33), e a conferência de liberação
+  individual na saída.
+* **Riscos aceitos:** respostas menos fiéis na IA externa; e o modelo local depende do computador com GPU estar
+  ligado.
+* **Técnicas de melhoria (decisão do mantenedor, 11/12/2026):** ligar avaliador de evidência, reformulação da busca,
+  consulta em inglês, glossário no filtro e prompt v6. Os critérios registrados antes da medição foram julgados
+  rígidos demais e, por eles, a troca não passaria. As chaves valem para o servidor inteiro, então afetam também o
+  gemma; as cinco juntas não foram medidas no DeepSeek em conjunto grande.
