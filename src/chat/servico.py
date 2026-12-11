@@ -43,6 +43,7 @@ from src.config import (ACOES_PROPOSTAS, AGENTES_EM_PARALELO, CONSULTA_INGLES_SA
                         SUBPERGUNTA_NA_BUSCA_SAUDE_FISICA, TOP_K_FINAL)
 from src.agent.estado_ollama import estado_por_mensagem, marcar_fora
 from src.agent.guardrails import LAW_8234_COMPLIANCE_NOTICE
+from src.agents.estudos.guardrail import AVISO_ESTUDOS_SAUDE
 from src.agents.fisica.guardrail import AVISO_LEI_9696
 from src.guardrails.injection import MENSAGEM_INJECAO, has_prompt_injection
 from src.guardrails.pii import mascarar_dados_pessoais
@@ -143,11 +144,15 @@ def reescrita_trocou_a_pergunta(mensagem: str, reescrita: str) -> bool:
 
 
 # Nota legal fixa de cada área (RN02): quando está no texto, o profissional já foi indicado (issue #219).
-NOTA_LEGAL_POR_AREA = {AREA_NUTRICAO: LAW_8234_COMPLIANCE_NOTICE, AREA_SAUDE_FISICA: AVISO_LEI_9696}
+NOTA_LEGAL_POR_AREA = {
+    AREA_NUTRICAO: LAW_8234_COMPLIANCE_NOTICE,
+    AREA_SAUDE_FISICA: AVISO_LEI_9696,
+    AREA_ESTUDOS: AVISO_ESTUDOS_SAUDE,
+}
 # Pedido individual com condição de saúde (issue #129): o encaminhamento entra por código.
 ENCAMINHAMENTO_CONDICAO = (
     "Como você citou uma condição de saúde, converse com um profissional de saúde antes de mudar sua "
-    "alimentação ou seus exercícios."
+    "alimentação, seus exercícios ou sua rotina de estudos."
 )
 # Pedido vago (intenção `precisa_contexto`) sem pergunta de esclarecimento válida da reescrita.
 ESCLARECIMENTO_PADRAO = "Pode me contar um pouco mais sobre o que você quer saber?"

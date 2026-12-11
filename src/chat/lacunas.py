@@ -169,7 +169,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     sub = parser.add_subparsers(dest="comando", required=True)
     exportar = sub.add_parser("exportar", help="Lacunas em Markdown, por área")
     exportar.add_argument("--banco", type=Path, default=HISTORICO_DB_PATH, help="SQLite do Histórico")
-    exportar.add_argument("--area", choices=("nutricao", "saude_fisica"))
+    exportar.add_argument("--area", choices=("nutricao", "saude_fisica", "estudos"))
     exportar.add_argument("--desde", help="Data inicial (AAAA-MM-DD)")
     exportar.add_argument("--saida", type=Path, help="Arquivo de saída (padrão: tela)")
     args = parser.parse_args(argv)

@@ -35,10 +35,21 @@ TEMAS_SAUDE_FISICA = (
     "de treino e risco de lesão ou de doença em atletas, e exercício na dor lombar e na ciática, na "
     "tendinopatia do ombro, na entorse de tornozelo, na dor patelofemoral e na artrose"
 )
-TEMAS_POR_AREA = {"nutricao": TEMAS_NUTRICAO, "saude_fisica": TEMAS_SAUDE_FISICA}
+TEMAS_ESTUDOS = (
+    "estratégias de estudo e aprendizagem baseadas em evidências, como prática de recuperação "
+    "(testes práticos e flashcards), prática distribuída e espaçada, estudo intercalado, "
+    "autoexplicação, interrogação elaborativa, exemplos trabalhados, codificação dupla, resumo, "
+    "releitura e organização da rotina de estudos"
+)
+TEMAS_POR_AREA = {
+    "nutricao": TEMAS_NUTRICAO,
+    "saude_fisica": TEMAS_SAUDE_FISICA,
+    "estudos": TEMAS_ESTUDOS,
+}
 PROFISSIONAL_POR_AREA = {
     "nutricao": "um nutricionista",
     "saude_fisica": "um profissional de Educação Física ou um fisioterapeuta",
+    "estudos": "um professor, monitoria ou tutoria",
 }
 
 
@@ -87,9 +98,9 @@ def julgar(consulta: str, recuperados: Sequence[RetrievedChunk], reranker: Any, 
     return julgamento
 
 
-SISTEMA_REFORMULACAO = """Você reformula buscas para um assistente de saúde. As fontes de "nutricao" estão em português; as de "saude_fisica" estão quase todas em inglês (diretrizes da OMS, ACSM, NICE, JOSPT).
-A busca com a pergunta do usuário não achou trechos relevantes. Reescreva a pergunta como consultas de busca com os termos técnicos que uma diretriz usaria (por exemplo, "treinar perna" vira "lower body resistance training"; "dor nas costas" vira "low back pain").
-Responda SÓ com JSON: {"consultas": ["...", "..."]}, com no máximo 3 consultas curtas, em inglês para saude_fisica e em português para nutricao. Não responda a pergunta."""
+SISTEMA_REFORMULACAO = """Você reformula buscas para um assistente educativo. As fontes de "nutricao" estão em português; as de "saude_fisica" estão quase todas em inglês (diretrizes da OMS, ACSM, NICE, JOSPT); as fontes aprovadas de "estudos" estão em inglês (psicologia cognitiva e educacional).
+A busca com a pergunta do usuário não achou trechos relevantes. Reescreva a pergunta como consultas de busca com os termos técnicos que uma diretriz ou artigo científico usaria (por exemplo, "treinar perna" vira "lower body resistance training"; "dor nas costas" vira "low back pain"; "revisar com flashcards" vira "retrieval practice spaced repetition").
+Responda SÓ com JSON: {"consultas": ["...", "..."]}, com no máximo 3 consultas curtas, em inglês para saude_fisica e estudos e em português para nutricao. Não responda a pergunta."""
 
 
 def reformular(pergunta: str, area: str, llm: Optional[LLMJson], maximo: int = 3) -> List[str]:
