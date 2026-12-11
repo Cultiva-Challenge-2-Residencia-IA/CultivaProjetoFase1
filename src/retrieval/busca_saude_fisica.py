@@ -26,7 +26,9 @@ O serviço de chat, o consultor e as avaliações (`src/evaluation/consulta_ingl
 `src/evaluation/relevancia.py`) usam estas funções, para que a medição seja o produto.
 """
 
+from contextvars import ContextVar
 from dataclasses import dataclass
+import re
 from typing import Any, Callable, Dict, List, Optional, Sequence
 
 from src.config import (CONSULTA_INGLES_SAUDE_FISICA, GLOSSARIO_ACADEMIA, GLOSSARIO_NO_FILTRO,
@@ -45,6 +47,34 @@ def consultas_hyde(trecho_hipotetico: Optional[str], subpergunta: str, pergunta_
     if subpergunta.strip() != pergunta_completa.strip():
         extras.append(pergunta_completa)
     return extras
+
+
+# A busca usa só as consultas extras, sem a pergunta em português (ver `consulta_de_recomendacao`).
+SO_CONSULTAS_EXTRAS: ContextVar[bool] = ContextVar("so_consultas_extras", default=False)
+
+_PEDE_TRATAMENTO = re.compile(
+    r"\b(trat(ar|o|a|amento)|curar|cuidar d[aeo])\b|"
+    r"\bo que fazer\b.*\b(dor|les[aã]o|entorse|torci|torceu|tendin|distens|inflama)", re.IGNORECASE)
+
+SISTEMA_RECOMENDACAO = (
+    "Escreva UMA consulta em inglês para achar, numa diretriz clínica, a recomendação de tratamento da condição "
+    'da pergunta. Formato: "<fase, se couber> <condição em inglês> interventions clinicians should". Use o nome '
+    'clínico que a diretriz usa (dor na frente do joelho é "patellofemoral pain"). Escreva "acute" só para lesão '
+    'recente (entorse, distensão, pancada) e "chronic" só se a pessoa disser que é antiga. '
+    'Responda SÓ com JSON: {"consulta": "..."}')
+
+
+def consulta_de_recomendacao(pergunta: str, llm: Optional[LLMJson]) -> List[str]:
+    """Para pergunta sobre tratamento: a consulta na linguagem de recomendação das diretrizes, que a pergunta
+    em português não alcança (entorse: as recomendações ficavam abaixo da 20ª posição). Sem LLM, nada."""
+    if llm is None or not _PEDE_TRATAMENTO.search(pergunta):
+        return []
+    try:
+        bruto = llm(SISTEMA_RECOMENDACAO, mascarar_dados_pessoais(pergunta))
+    except Exception:
+        return []
+    consulta = str((bruto or {}).get("consulta") or "").strip() if isinstance(bruto, dict) else ""
+    return [consulta] if consulta else []
 
 
 def consulta_em_ingles(pergunta: str, llm: Optional[LLMJson]) -> List[str]:
