@@ -84,6 +84,49 @@ MENSAGEM_FORA_DAS_AREAS = (
 # Pedido só de registro, fora das áreas ("me lembra de pagar a conta amanhã"): com ação proposta, a
 # recusa daria a entender que nada foi feito; o texto apresenta o cartão da ação (#180).
 TEXTO_SO_ACOES = "Posso anotar isso para você no app. Confira abaixo e confirme se estiver certo."
+# Mensagem que, além de pedir um registro, também pergunta algo: a resposta dos agentes continua.
+_PEDE_INFORMACAO = re.compile(
+    r"\?|\b(me (diga|diz|explica|explique|fala|fale|conta|conte)|quero saber|queria saber|qual|quais|quanto|quanta|"
+    r"como (eu )?(posso|devo|faco|fazer)|o que|posso|devo)\b")
+_CONTA_REFEICAO = re.compile(
+    r"\b(comi|almocei|jantei|lanchei|merendei|pulei|nao comi|deixei de comer|substitui|troquei)\b"
+    r".*\b(cafe|almoco|jantar|janta|lanche|ceia|refeicao)\b|\b(almocei|jantei|lanchei|merendei)\b")
+FALTA_O_PLANO = (
+    "Para registrar uma refeição, preciso do seu plano alimentar. Crie o plano no agente de Nutrição e ative "
+    '"Compartilhar plano e registros de Nutrição" em Perfil > Dados e privacidade.'
+)
+# Palavras que não dizem o assunto, para comparar a mensagem com a pergunta reescrita.
+_PALAVRAS_SEM_ASSUNTO = frozenset(
+    "agora ainda como com para pra pelo pela isso essa esse este esta aquilo mais menos muito muita pouco "
+    "posso pode poderia fazer faco quero queria seria sobre entao tambem porque quando onde qual quais quanto "
+    "quanta vezes devo deve meu minha seus suas voce estou esta tenho tem faz fica algum alguma".split())
+_CONTINUACAO = re.compile(r"\s*(e|mas|ou|entao)\b")
+
+
+def pede_informacao(mensagem: str) -> bool:
+    return bool(_PEDE_INFORMACAO.search(normalize_text(mensagem)) or "?" in mensagem)
+
+
+def conta_refeicao_sem_plano(mensagem: str, contexto: Optional[ContextoDoApp]) -> bool:
+    """A pessoa conta o que fez com uma refeição, e o pedido não traz o plano para registrar."""
+    plano = contexto.nutricao.refeicoes if contexto is not None and contexto.nutricao is not None else []
+    return not plano and bool(_CONTA_REFEICAO.search(normalize_text(mensagem)))
+
+
+def _radicais(texto: str) -> set:
+    return {p[:5] for p in re.findall(r"\w+", normalize_text(texto))
+            if len(p) >= 4 and p not in _PALAVRAS_SEM_ASSUNTO}
+
+
+def reescrita_trocou_a_pergunta(mensagem: str, reescrita: str) -> bool:
+    """A mensagem tem assunto próprio e nada dele aparece na pergunta reescrita: o LLM repetiu a anterior.
+    Continuação ("e quais evitar?") e mensagem com uma palavra só de assunto ficam com a reescrita."""
+    da_pessoa = _radicais(mensagem)
+    if len(da_pessoa) < 2 or _CONTINUACAO.match(normalize_text(mensagem)):
+        return False
+    return not da_pessoa & _radicais(reescrita)
+
+
 # Nota legal fixa de cada área (RN02): quando está no texto, o profissional já foi indicado (issue #219).
 NOTA_LEGAL_POR_AREA = {AREA_NUTRICAO: LAW_8234_COMPLIANCE_NOTICE, AREA_SAUDE_FISICA: AVISO_LEI_9696}
 # Pedido individual com condição de saúde (issue #129): o encaminhamento entra por código.
@@ -731,6 +774,14 @@ class ServicoDeChat:
                     inicio_acoes = time.perf_counter()
                     resposta.acoes = propor_acoes(mensagem, contexto, self.llm, sinais.get("registro"))
                     tempos["acoes"] = time.perf_counter() - inicio_acoes
+                if self.acoes_propostas and not pede_informacao(mensagem):
+                    # Só registro: o texto fala da ação, e não da busca nas fontes (#180).
+                    if resposta.acoes:
+                        resposta.texto = resposta.texto_com_marcadores = TEXTO_SO_ACOES
+                        resposta.citacoes = []
+                    elif conta_refeicao_sem_plano(mensagem, contexto):
+                        resposta.texto = resposta.texto_com_marcadores = FALTA_O_PLANO
+                        resposta.citacoes = []
                 tempos["total"] = time.perf_counter() - inicio
                 resposta.tempos = {etapa: round(segundos, 3) for etapa, segundos in tempos.items()}
                 raiz.update(output={"tipo": resposta.tipo, "areas": resposta.areas, "texto": resposta.texto},
@@ -793,6 +844,11 @@ class ServicoDeChat:
                                    com_registro=self.acoes_propostas)
         else:
             reescrita = reescrever(mensagem, historico, None)
+        if reescrita_trocou_a_pergunta(mensagem, reescrita.pergunta_completa):
+            logger.warning("A reescrita perdeu o assunto da mensagem; vale a frase da pessoa.")
+            reescrita.pergunta_completa = mensagem
+            for sub in reescrita.subperguntas:
+                sub.texto = mensagem
         # As regras olham a mensagem e a pergunta completa: a reescrita resolve a continuação, mas às
         # vezes tira o termo de uma das áreas (medição do dev, eval/multiagentes/).
         regras = rotear_por_regras(f"{mensagem}\n{reescrita.pergunta_completa}")
@@ -980,6 +1036,14 @@ class ServicoDeChat:
                                                 contexto_app=contexto_area)
                 else:
                     resposta = agente.responder(pergunta, top_k, extras, historico_da_area, fatos=fatos)
+                # A reescrita pode misturar a pergunta anterior com a nova, e a busca da mistura não achar
+                # nada: antes do "não sei", tenta uma vez com a frase da pessoa.
+                if (e_nao_sei(resposta) and not varias_areas
+                        and normalize_text(pergunta) != normalize_text(mensagem)):
+                    condicoes = [f"{mensagem} {f.texto}" for f in fatos if f.condicao_de_saude]
+                    segunda = agente.responder(mensagem, top_k, condicoes, historico_da_area, fatos=fatos)
+                    if not e_nao_sei(segunda):
+                        resposta = segunda
             if not (contexto_area and aceita_contexto) or getattr(resposta, "abstencao", False) or getattr(
                 resposta, "guardrail_triggered", False
             ):
