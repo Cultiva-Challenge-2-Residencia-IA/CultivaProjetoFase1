@@ -68,12 +68,21 @@ from src.orquestrador.reescrita import (INSTRUCAO_FATOS_V2, INTENCOES_DE_CONTEUD
                                            Mensagem, Subpergunta, escolher_fatos, reescrever)
 from src.orquestrador.restricao import CATEGORIA_RESTRICAO, mensagem_fixa, revisar_restricao
 from src.orquestrador.roteamento import AREA_ESTUDOS, AREA_NUTRICAO, AREA_SAUDE_FISICA, AREAS, rotear_por_regras
-from src.orquestrador.sincronizador import MARCADOR_T, NOMES_DAS_AREAS, RespostaDeArea, sincronizar
+from src.orquestrador.sincronizador import NOMES_DAS_AREAS, RespostaDeArea, sincronizar
 from src.rag.abstencao import MENSAGEM_NAO_SEI
 from src.rag.relevancia import INDICACAO_DO_PROFISSIONAL, PROFISSIONAL_POR_AREA
 from src.retrieval.busca_saude_fisica import (BuscaSaudeFisica, SO_CONSULTAS_EXTRAS, consulta_de_recomendacao,
                                               pergunta_da_busca)
-from src.rag.verificador.citacoes import FRASE_SEM_BASE, MARCADOR, dividir_frases
+from src.rag.verificador.citacoes import (
+    FRASE_SEM_BASE,
+    MARCADOR,
+    _SOBRESCRITOS,
+    citacoes_do_texto,
+    dividir_frases,
+    em_notas,
+    nota,
+    numeracao_das_notas,
+)
 from src.retrieval.hybrid_retriever import normalize_text
 from src.retrieval.taco_tool import CABECALHO_DADOS_TACO
 
@@ -446,61 +455,12 @@ def texto_da_resposta(resposta: ConsultantResponse, com_nota_legal: bool = True,
     return texto
 
 
-_SOBRESCRITOS = str.maketrans("0123456789", "⁰¹²³⁴⁵⁶⁷⁸⁹")
-
-
-def nota(numero: int) -> str:
-    return str(numero).translate(_SOBRESCRITOS)
-
-
-def _chave_da_fonte(chunk) -> tuple:
-    return (chunk.title, chunk.pagina_pdf or chunk.section_path, chunk.fonte_url or chunk.doi or "")
-
-
-def numeracao_das_notas(texto: str, trechos: Sequence) -> Dict[int, int]:
-    """Número da nota de cada [T#]: pela ordem em que aparece no texto, a partir de 1, e o mesmo número
-    para Trechos da mesma fonte e página (issue #199; antes, [T2] virava ² e a mesma página se repetia)."""
-    numeracao: Dict[int, int] = {}
-    por_fonte: Dict[tuple, int] = {}
-    for marcador in MARCADOR_T.findall(texto):
-        n = int(marcador)
-        if n in numeracao or not 1 <= n <= len(trechos):
-            continue
-        numeracao[n] = por_fonte.setdefault(_chave_da_fonte(trechos[n - 1].chunk), len(por_fonte) + 1)
-    return numeracao
-
-
-def em_notas(texto: str, numeracao: Optional[Mapping[int, int]] = None) -> str:
-    """Tira os [T#] de dentro das frases e põe as notas no fim de cada parágrafo (¹ ²).
-
-    Com `numeracao` (`numeracao_das_notas`), as notas seguem a ordem do texto; sem ela, o número do [T#]."""
-    paragrafos = []
-    for paragrafo in texto.split("\n\n"):
-        numeros: List[int] = []
-        for n in MARCADOR_T.findall(paragrafo):
-            numero = int(n) if numeracao is None else numeracao.get(int(n))
-            if numero is not None and numero not in numeros:
-                numeros.append(numero)
-        # [GRAFO] e [TACO] também saem: são rótulos internos, e a TACO aparece nas fontes (issue #133).
-        limpo = re.sub(r"\s*\[(?:T\d+|CONTEXTO|GRAFO|TACO)\]", "", paragrafo).rstrip()
-        paragrafos.append(f"{limpo} {' '.join(nota(n) for n in numeros)}" if numeros else limpo)
-    return "\n\n".join(paragrafos)
-
-
-def citacoes_do_texto(texto: str, trechos: Sequence) -> List[str]:
-    """Uma citação por nota do texto, com fonte, seção e página (ou seção, no HTML), na numeração de
-    `numeracao_das_notas`: Trechos da mesma fonte e página dividem a nota (issue #199)."""
-    primeiro_trecho: Dict[int, int] = {}
-    for t, nota_n in numeracao_das_notas(texto, trechos).items():
-        primeiro_trecho.setdefault(nota_n, t)
-    citacoes = []
-    for n, t in sorted(primeiro_trecho.items()):
-        c = trechos[t - 1].chunk
-        onde = f"p. {c.pagina_pdf}" if c.pagina_pdf else f"seção '{c.section_path}'"
-        link = c.fonte_url or (f"https://doi.org/{c.doi}" if c.doi else "")
-        citacoes.append(f"{nota(n)} {c.title} — {c.source_organization} ({c.publication_year}), {onde}"
-                        + (f" | Link: {link}" if link else ""))
-    return citacoes
+# Reexportadas de src.rag.verificador.citacoes (mantidas aqui para compatibilidade com callers existentes).
+_SOBRESCRITOS = _SOBRESCRITOS
+nota = nota
+numeracao_das_notas = numeracao_das_notas
+em_notas = em_notas
+citacoes_do_texto = citacoes_do_texto
 
 
 class ConversaDeOutroUsuario(PermissionError):

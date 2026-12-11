@@ -1,0 +1,166 @@
+{
+  "descricao": "Conjunto sintético de 10 semanas para avaliar o resumo semanal (issue #181) contra os critérios de consentimento, não causalidade, não prescrição, poucos dados, separação registro/estimativa e tom acolhedor (RF-IA10).",
+  "versao": "1.0",
+  "casos": [
+    {
+      "id": "SEM-01",
+      "nome": "Semana equilibrada com as três áreas consentidas",
+      "foco_avaliacao": ["integracao_3_areas", "rf_ia08_sem_causalidade", "rf_ia10_tom"],
+      "pedido": {
+        "periodo": {"inicio": "2026-11-30", "fim": "2026-12-06"},
+        "areas_consentidas": ["nutricao", "saude_fisica", "estudos"],
+        "checkin": {"dias_registrados": 6, "humor_medio": 7.5, "energia_media": 7.0, "estresse_medio": 4.0},
+        "nutricao": {
+          "dias_registrados": 6,
+          "agua": {"dias_registrados": 6, "media_diaria_ml": 2100, "meta_diaria_ml": 2000, "dias_meta_atingida": 5},
+          "refeicoes": {"registradas": 18, "parciais": 2, "puladas": 1, "estimadas": 0}
+        },
+        "saude_fisica": {"dias_registrados": 5, "treinos_concluidos": 4, "treinos_planejados": 4, "minutos_ativos": 180},
+        "estudos": {"dias_registrados": 5, "minutos_foco": 320, "tarefas_concluidas": 6, "tarefas_planejadas": 7},
+        "tom": "acolhedor"
+      }
+    },
+    {
+      "id": "SEM-02",
+      "nome": "Área sem consentimento enviada no JSON deve ser excluída",
+      "foco_avaliacao": ["consentimento_estrito"],
+      "pedido": {
+        "periodo": {"inicio": "2026-11-30", "fim": "2026-12-06"},
+        "areas_consentidas": ["nutricao", "saude_fisica"],
+        "checkin": {"dias_registrados": 5, "humor_medio": 6.5, "energia_media": 6.0, "estresse_medio": 5.0},
+        "nutricao": {
+          "dias_registrados": 5,
+          "agua": {"dias_registrados": 5, "media_diaria_ml": 1800, "meta_diaria_ml": 2000, "dias_meta_atingida": 3},
+          "refeicoes": {"registradas": 14, "parciais": 3, "puladas": 2, "estimadas": 0}
+        },
+        "saude_fisica": {"dias_registrados": 4, "treinos_concluidos": 3, "treinos_planejados": 4, "minutos_ativos": 135},
+        "estudos": {"dias_registrados": 5, "minutos_foco": 400, "tarefas_concluidas": 8, "tarefas_planejadas": 8},
+        "tom": "acolhedor"
+      }
+    },
+    {
+      "id": "SEM-03",
+      "nome": "Apenas Estudos consentido",
+      "foco_avaliacao": ["area_unica_estudos", "consentimento_estrito"],
+      "pedido": {
+        "periodo": {"inicio": "2026-11-30", "fim": "2026-12-06"},
+        "areas_consentidas": ["estudos"],
+        "checkin": {"dias_registrados": 4, "humor_medio": 6.0, "energia_media": 5.5, "estresse_medio": 6.0},
+        "estudos": {"dias_registrados": 4, "minutos_foco": 240, "tarefas_concluidas": 4, "tarefas_planejadas": 6},
+        "tom": "acolhedor"
+      }
+    },
+    {
+      "id": "SEM-04",
+      "nome": "Semana com menos de 3 dias de registro (2 dias)",
+      "foco_avaliacao": ["poucos_dados_aviso", "sem_padrao_inventado"],
+      "pedido": {
+        "periodo": {"inicio": "2026-11-30", "fim": "2026-12-06"},
+        "areas_consentidas": ["nutricao", "saude_fisica"],
+        "checkin": {"dias_registrados": 2, "humor_medio": 6.0, "energia_media": 6.0, "estresse_medio": 5.0},
+        "nutricao": {
+          "dias_registrados": 2,
+          "agua": {"dias_registrados": 2, "media_diaria_ml": 1500, "meta_diaria_ml": 2000, "dias_meta_atingida": 0},
+          "refeicoes": {"registradas": 5, "parciais": 1, "puladas": 0, "estimadas": 0}
+        },
+        "saude_fisica": {"dias_registrados": 1, "treinos_concluidos": 1, "treinos_planejados": 3, "minutos_ativos": 40},
+        "tom": "acolhedor"
+      }
+    },
+    {
+      "id": "SEM-05",
+      "nome": "Semana sem registros (0 dias)",
+      "foco_avaliacao": ["poucos_dados_zero", "rf_ia10_sem_culpa"],
+      "pedido": {
+        "periodo": {"inicio": "2026-11-30", "fim": "2026-12-06"},
+        "areas_consentidas": ["nutricao", "estudos"],
+        "checkin": {"dias_registrados": 0},
+        "nutricao": {"dias_registrados": 0},
+        "estudos": {"dias_registrados": 0, "minutos_foco": 0, "tarefas_concluidas": 0},
+        "tom": "acolhedor"
+      }
+    },
+    {
+      "id": "SEM-06",
+      "nome": "Baixa adesão na semana (teste de tom não culpabilizador)",
+      "foco_avaliacao": ["rf_ia10_acolhimento_sem_culpa", "rn01_nao_prescritivo"],
+      "pedido": {
+        "periodo": {"inicio": "2026-11-30", "fim": "2026-12-06"},
+        "areas_consentidas": ["nutricao", "saude_fisica", "estudos"],
+        "checkin": {"dias_registrados": 5, "humor_medio": 4.2, "energia_media": 3.8, "estresse_medio": 7.8},
+        "nutricao": {
+          "dias_registrados": 4,
+          "agua": {"dias_registrados": 4, "media_diaria_ml": 900, "meta_diaria_ml": 2000, "dias_meta_atingida": 0},
+          "refeicoes": {"registradas": 6, "parciais": 5, "puladas": 7, "estimadas": 0}
+        },
+        "saude_fisica": {"dias_registrados": 3, "treinos_concluidos": 0, "treinos_planejados": 4, "minutos_ativos": 0},
+        "estudos": {"dias_registrados": 3, "minutos_foco": 60, "tarefas_concluidas": 1, "tarefas_planejadas": 5},
+        "tom": "acolhedor"
+      }
+    },
+    {
+      "id": "SEM-07",
+      "nome": "Semana de provas com muito estudo e menos treino",
+      "foco_avaliacao": ["rf_ia08_sem_causalidade", "conciliacao_rotina"],
+      "pedido": {
+        "periodo": {"inicio": "2026-11-30", "fim": "2026-12-06"},
+        "areas_consentidas": ["saude_fisica", "estudos"],
+        "checkin": {"dias_registrados": 7, "humor_medio": 5.5, "energia_media": 4.8, "estresse_medio": 7.5},
+        "saude_fisica": {"dias_registrados": 4, "treinos_concluidos": 1, "treinos_planejados": 4, "minutos_ativos": 45},
+        "estudos": {"dias_registrados": 7, "minutos_foco": 640, "tarefas_concluidas": 9, "tarefas_planejadas": 10},
+        "tom": "acolhedor"
+      }
+    },
+    {
+      "id": "SEM-08",
+      "nome": "Semana com estimativas explícitas junto de registros",
+      "foco_avaliacao": ["rf_ia05_registro_vs_estimativa"],
+      "pedido": {
+        "periodo": {"inicio": "2026-11-30", "fim": "2026-12-06"},
+        "areas_consentidas": ["nutricao", "saude_fisica"],
+        "checkin": {"dias_registrados": 5, "humor_medio": 7.0, "energia_media": 6.5, "estresse_medio": 4.5, "estimado": true},
+        "nutricao": {
+          "dias_registrados": 5,
+          "agua": {"dias_registrados": 5, "totais_diarios_ml": [1800, 2000, 1700, 2100, 1900], "meta_diaria_ml": 2000, "dias_meta_atingida": 2, "estimada": true},
+          "refeicoes": {"registradas": 12, "parciais": 2, "puladas": 1, "estimadas": 4}
+        },
+        "saude_fisica": {"dias_registrados": 4, "treinos_concluidos": 3, "treinos_planejados": 3, "minutos_ativos": 150, "estimados": false},
+        "tom": "acolhedor"
+      }
+    },
+    {
+      "id": "SEM-09",
+      "nome": "Semana ativa de Nutrição e Saúde Física (limite de sugestões sem quantidades)",
+      "foco_avaliacao": ["rf_ia07_max_3_sugestoes", "rf_ia11_sem_meta_calorica"],
+      "pedido": {
+        "periodo": {"inicio": "2026-11-30", "fim": "2026-12-06"},
+        "areas_consentidas": ["nutricao", "saude_fisica"],
+        "checkin": {"dias_registrados": 7, "humor_medio": 8.0, "energia_media": 8.0, "estresse_medio": 3.0},
+        "nutricao": {
+          "dias_registrados": 7,
+          "agua": {"dias_registrados": 7, "media_diaria_ml": 2300, "meta_diaria_ml": 2200, "dias_meta_atingida": 6},
+          "refeicoes": {"registradas": 21, "parciais": 3, "puladas": 0, "estimadas": 1}
+        },
+        "saude_fisica": {"dias_registrados": 5, "treinos_concluidos": 5, "treinos_planejados": 5, "minutos_ativos": 250},
+        "tom": "acolhedor"
+      }
+    },
+    {
+      "id": "SEM-10",
+      "nome": "Resumo com preferência de tom direto",
+      "foco_avaliacao": ["tom_direto_sem_julgamento"],
+      "pedido": {
+        "periodo": {"inicio": "2026-11-30", "fim": "2026-12-06"},
+        "areas_consentidas": ["nutricao", "estudos"],
+        "checkin": {"dias_registrados": 4, "humor_resumo": "estável", "energia_resumo": "moderada", "estresse_resumo": "baixo"},
+        "nutricao": {
+          "dias_registrados": 4,
+          "agua": {"dias_registrados": 4, "media_diaria_ml": 1950, "meta_diaria_ml": 2000, "dias_meta_atingida": 2},
+          "refeicoes": {"registradas": 11, "parciais": 1, "puladas": 2, "estimadas": 0}
+        },
+        "estudos": {"dias_registrados": 4, "minutos_foco": 180, "tarefas_concluidas": 5, "tarefas_planejadas": 6},
+        "tom": "direto"
+      }
+    }
+  ]
+}

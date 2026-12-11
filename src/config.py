@@ -97,6 +97,11 @@ if FATOS_ESCOLHA not in ("reescrita", "reescrita_v2", "chamada"):
 # Limites do Contexto do App recebido no /chat (issue #179, adendo ao ADR 0005).
 CONTEXTO_MAX_TEXTO = int(os.getenv("CULTIVA_CONTEXTO_MAX_TEXTO", "200"))
 CONTEXTO_MAX_ITENS = int(os.getenv("CULTIVA_CONTEXTO_MAX_ITENS", "20"))
+# Limites do Resumo semanal (issue #181, adendo ao ADR 0005).
+RESUMO_MIN_DIAS_PADRAO = int(os.getenv("CULTIVA_RESUMO_MIN_DIAS", "3"))
+RESUMO_MAX_SUGESTOES = int(os.getenv("CULTIVA_RESUMO_MAX_SUGESTOES", "3"))
+RESUMO_MAX_TEXTO = int(os.getenv("CULTIVA_RESUMO_MAX_TEXTO", "200"))
+RESUMO_MAX_DIAS = int(os.getenv("CULTIVA_RESUMO_MAX_DIAS", "7"))
 # Guardrail de prescrição (issue #39): camada LLM local consultada quando as regras não acionam.
 # Sem Ollama (CI, benchmark), só as regras. Qualquer falha ou tempo esgotado faz valer só as regras.
 # Respostas mais humanas (issue #104): redação final a partir das frases checadas, com o LLM local.
