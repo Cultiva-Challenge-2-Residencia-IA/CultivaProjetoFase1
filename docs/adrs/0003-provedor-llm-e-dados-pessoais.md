@@ -83,3 +83,7 @@ Decisão do mantenedor, depois das medições da #229 e da comparação em `eval
   individual na saída.
 * **Riscos aceitos:** respostas menos fiéis na IA externa; e o modelo local depende do computador com GPU estar
   ligado.
+* **Técnicas de melhoria (decisão do mantenedor, 11/12/2026):** ligar avaliador de evidência, reformulação da busca,
+  consulta em inglês, glossário no filtro e prompt v6. Os critérios registrados antes da medição foram julgados
+  rígidos demais e, por eles, a troca não passaria. As chaves valem para o servidor inteiro, então afetam também o
+  gemma; as cinco juntas não foram medidas no DeepSeek em conjunto grande.
