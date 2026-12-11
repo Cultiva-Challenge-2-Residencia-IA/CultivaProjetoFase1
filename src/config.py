@@ -75,6 +75,9 @@ HISTORICO_DB_PATH = Path(os.getenv("CULTIVA_HISTORICO_DB", str(DATA_DIR / "conve
 # CULTIVA_JANELA_HISTORICO mensagens (20). As respostas do assistente entram encurtadas.
 JANELA_HISTORICO = int(os.getenv("CULTIVA_JANELA_HISTORICO", "20"))
 ORCAMENTO_HISTORICO_TOKENS = int(os.getenv("CULTIVA_HISTORICO_TOKENS", "2500"))
+# Com o modelo externo escolhido no App, a janela do modelo é muito maior que a do local (OLLAMA_NUM_CTX).
+JANELA_HISTORICO_EXTERNO = int(os.getenv("CULTIVA_JANELA_HISTORICO_EXTERNO", "40"))
+ORCAMENTO_HISTORICO_TOKENS_EXTERNO = int(os.getenv("CULTIVA_HISTORICO_TOKENS_EXTERNO", "8000"))
 # Fatos do Usuário (issue #112): a memória fica desligada até o Usuário aceitar (opt-in). Sem App, o
 # aceite vem da API; CULTIVA_MEMORIA_PADRAO vale para quem ainda não respondeu, só em testes e uso
 # local com dados sintéticos: "desligada" (padrão), "ligada" ou "ligada_com_saude".
@@ -187,6 +190,13 @@ GROQ_FALLBACK_MODEL = os.getenv("GROQ_FALLBACK_MODEL", "qwen/qwen3.8-27b")
 GROQ_TIMEOUT = float(os.getenv("GROQ_TIMEOUT", "30.0"))
 # Visão do Groq, só no reserva da importação de documentos e só com consentimento do pedido (ADR 0003, adendo).
 GROQ_VISION_MODEL = os.getenv("GROQ_VISION_MODEL", "meta-llama/llama-4-scout-17b-16e-instruct")
+
+# Modelo externo que a pessoa escolhe no App (`modelo: "externo"`), proposta do adendo ao ADR 0003. Sem a chave,
+# a opção fica indisponível. A reserva do Ollama (`permitir_externo`) e a visão continuam só no Groq.
+DEEPSEEK_API_KEY = os.getenv("DEEPSEEK_API_KEY", "")
+DEEPSEEK_BASE_URL = os.getenv("DEEPSEEK_BASE_URL", "https://api.deepseek.com")
+DEEPSEEK_MODEL = os.getenv("DEEPSEEK_MODEL", "deepseek-flash")
+DEEPSEEK_TIMEOUT = float(os.getenv("DEEPSEEK_TIMEOUT", "90.0"))
 
 # Configurações do Modelo Local (Ollama - Fallback Opcional)
 OLLAMA_BASE_URL = os.getenv("OLLAMA_BASE_URL", "http://localhost:11434")

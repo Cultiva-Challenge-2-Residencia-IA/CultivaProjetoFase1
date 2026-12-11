@@ -7,6 +7,7 @@ from typing import Any, Dict, List, Optional, Tuple
 import httpx
 
 from src.agent.contexto_externo import (  # noqa: F401
+    ESCOLHEU_EXTERNO,
     EXIGE_LLM,
     EXTERNO_PERMITIDO,
     limite_externo_atingido,
@@ -16,6 +17,10 @@ from src.agent.estado_ollama import marcar_fora, ollama_fora, tem_estado
 from src.agent.ollama_stream import chamar_ollama
 from src.config import (
     ALLOW_EXTERNAL_LLM,
+    DEEPSEEK_API_KEY,
+    DEEPSEEK_BASE_URL,
+    DEEPSEEK_MODEL,
+    DEEPSEEK_TIMEOUT,
     GROQ_API_KEY,
     GROQ_BASE_URL,
     GROQ_FALLBACK_MODEL,
@@ -31,6 +36,7 @@ from src.config import (
     OLLAMA_THINK,
     amostragem_llm,
 )
+from src.agent.groq_json import sem_raciocinio
 from src.guardrails.injection import delimitar_como_dado
 from src.rag.verificador.citacoes import (
     CAMPOS_DO_LLM,
@@ -213,12 +219,19 @@ class LocalLLMClient:
     def ultimos_rotulos_corrigidos(self, valor: List[Dict[str, Any]]) -> None:
         self._estado_da_thread().rotulos_corrigidos = valor
 
+    def _provedor_externo(self) -> Tuple[str, str, List[str], float]:
+        """(chave, endereço, modelos, tempo limite) do provedor deste pedido: o escolhido pela pessoa ou o Groq."""
+        if ESCOLHEU_EXTERNO.get():
+            return DEEPSEEK_API_KEY, DEEPSEEK_BASE_URL.rstrip("/"), [DEEPSEEK_MODEL], DEEPSEEK_TIMEOUT
+        return (self.groq_api_key, self.groq_base_url, [self.groq_model, self.groq_fallback_model],
+                self.groq_timeout)
+
     def is_groq_available(self) -> bool:
         return bool(self.allow_external_llm and self.enable_groq and self.groq_api_key)
 
     def externo_configurado(self) -> bool:
-        """Groq liberado no ambiente (`ALLOW_EXTERNAL_LLM` e chave), mesmo com `LLM_PROVIDER=ollama`."""
-        return bool(self.allow_external_llm and self.groq_api_key)
+        """Provedor externo do pedido liberado no ambiente, mesmo com `LLM_PROVIDER=ollama`."""
+        return bool(self.allow_external_llm and self._provedor_externo()[0])
 
     def is_ollama_available(self) -> bool:
         if not self.enable_ollama:
@@ -292,10 +305,11 @@ class LocalLLMClient:
     def _call_groq_model(
         self, model_name: str, user_prompt: str, system_prompt: str = SYSTEM_PROMPT_CONSULTANT
     ) -> Optional[Dict[str, Any]]:
-        if not self.groq_api_key:
+        chave, endereco, _, tempo_limite = self._provedor_externo()
+        if not chave:
             return None
         headers = {
-            "Authorization": f"Bearer {self.groq_api_key}",
+            "Authorization": f"Bearer {chave}",
             "Content-Type": "application/json",
         }
         payload = {
@@ -306,6 +320,7 @@ class LocalLLMClient:
             ],
             "response_format": {"type": "json_object"},
             **amostragem_llm(),
+            **sem_raciocinio(endereco),
         }
         with observacao(
             "groq",
@@ -315,9 +330,9 @@ class LocalLLMClient:
             model_parameters={**amostragem_llm(), "response_format": "json_object"},
         ) as obs:
             try:
-                with httpx.Client(timeout=self.groq_timeout) as client:
+                with httpx.Client(timeout=tempo_limite) as client:
                     response = client.post(
-                        f"{self.groq_base_url}/chat/completions",
+                        f"{endereco}/chat/completions",
                         headers=headers,
                         # A pergunta já vem mascarada de _build_user_prompt (RNF05). Os Trechos, a TACO e o
                         # grafo não passam pela máscara: são texto público, e mascarar anos e faixas
@@ -713,7 +728,7 @@ class LocalLLMClient:
 
         # 1. Tenta Groq somente quando o envio externo foi explicitamente habilitado.
         if groq_ready:
-            for model_name in [self.groq_model, self.groq_fallback_model]:
+            for model_name in self._provedor_externo()[2]:
                 if not model_name:
                     continue
                 llm_result = self._call_groq_model(model_name, user_prompt, **extra)
@@ -737,7 +752,7 @@ class LocalLLMClient:
 
         # 3. Reserva externa: Ollama fora ou sem resposta (não rejeitada), com consentimento no pedido.
         if reserva_externa and not rejeitadas:
-            for model_name in [self.groq_model, self.groq_fallback_model]:
+            for model_name in self._provedor_externo()[2]:
                 if not model_name:
                     continue
                 llm_result = self._call_groq_model(model_name, user_prompt, **extra)

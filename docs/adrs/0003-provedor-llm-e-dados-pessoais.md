@@ -57,3 +57,11 @@ Ollama reduz transferência e dependência de retenção/contrato de terceiro, m
 - Validar a máscara com testes; não tratar esses testes como prova de anonimização completa.
 - Pendência do adendo de 2026-12-05: verificar retenção zero (ZDR) do Groq para os endpoints de importação, o contrato de não treinamento e a transferência internacional antes de ligar `ALLOW_EXTERNAL_LLM` com dados reais.
 - Pendência do adendo de 2026-12-06 (decisão 8): confirmar o contrato (DPA) do Langfuse Cloud e a transferência internacional. A aprovação da equipe já foi dada, e o texto só vai de quem aceitar compartilhar no app.
+
+## Adendo (2026-12-11): modelo externo escolhido pela pessoa (proposta técnica, aprovação pendente)
+
+* **Escolha por mensagem:** o App pode enviar `modelo` ao chat. `cultiva` usa só o Ollama e nunca envia nada para fora; `externo` envia a mensagem direto ao DeepSeek, e a escolha vale como consentimento daquele pedido. Sem o campo, nada muda: a reserva do Ollama continua no Groq, com `permitir_externo`.
+* **Provedor separado da reserva:** o DeepSeek só atende a escolha explícita. Quem consentiu a reserva "nos Estados Unidos" não passa a ter dados enviados à China. Visão e importação de documentos continuam no Groq.
+* **Desligado por padrão:** sem `DEEPSEEK_API_KEY` e `ALLOW_EXTERNAL_LLM=true`, o `GET /chat/status` não traz `ia_externa` e o App não mostra a escolha.
+* **O que vai junto:** o mesmo prompt da reserva (pergunta, Trechos, TACO, grafo, Histórico, Fatos e Contexto do App), com a máscara de dados pessoais, e um Histórico maior (40 mensagens e 8.000 tokens).
+* **Pendente antes de produção:** aprovação da equipe; termos do DeepSeek (retenção, uso para treino, local do processamento); dado de saúde é sensível (LGPD, art. 11) e há transferência internacional (art. 33), com consentimento específico no App e RIPD atualizado; medição dos portões de risco, alerta e prescrição com o DeepSeek, que foram calibrados no gemma.
