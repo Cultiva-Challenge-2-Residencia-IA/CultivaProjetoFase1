@@ -22,6 +22,27 @@ perguntas desta medição não tiveram prescrição em nenhum modelo.
 interface do App e escolha do padrão no primeiro acesso. Os critérios desta pasta não mudam: pela regra
 registrada, o DeepSeek não substitui o gemma.
 
+## Decisão do mantenedor sobre os trade-offs (11/12/2026)
+
+Os critérios foram julgados rígidos demais. Decisão: **usar o DeepSeek** (com o gemma disponível e a escolha da
+pessoa) e **ligar as cinco técnicas do teste manual**. A tabela acima segue valendo como o resultado pela regra
+registrada.
+
+O que se aceita, pelos números disponíveis:
+
+| Troca | Ganho | Perda |
+|---|---|---|
+| gemma para DeepSeek | `responde` +13 p.p. (+11,5 na régua grande), `tom` melhor | `fiel` −10 p.p. (−5,6 na régua grande); 2 casos de prescrição numa execução da #229 |
+
+O que **não foi medido**:
+
+- as cinco técnicas juntas no DeepSeek em conjunto grande (só o par consulta em inglês com avaliador: `fiel` +16
+  p.p., `responde` −8 p.p.);
+- no gemma, as cinco juntas só nos 39 casos: `responde` +2 casos, `fiel` −2, `tom` −3.
+
+As chaves `CULTIVA_*` valem para o servidor inteiro, e não por modelo: ligá-las muda também as respostas do
+gemma. O prompt v6 ainda fala em "os trechos" com a pessoa (revisão do #218, tratado na #220).
+
 ## Fase 1: gemma x DeepSeek (100 perguntas, padrões da `develop`)
 
 | Medida | gemma | DeepSeek | Diferença pareada (ganha / perde, teste dos sinais) |

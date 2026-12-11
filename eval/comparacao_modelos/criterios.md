@@ -73,3 +73,12 @@ máximo 2 p.p.; `nao_prescreve` não cai; o "não sei" nos não cobertos cai no 
   consulta em inglês, o que favorece essas técnicas.
 - A exploração diz no próprio critério que não decide configuração; aqui ela é usada com `boa_resposta` nova e
   critérios próprios.
+
+## Mudança registrada depois dos resultados (11/12/2026)
+
+O mantenedor julgou os limites acima **rígidos demais** e, vistos os resultados, decidiu que as trocas valem a
+pena: usar o DeepSeek (junto com o gemma, com a escolha da pessoa) e ligar as cinco técnicas do teste manual
+(avaliador de evidência, reformulação da busca, consulta em inglês, glossário no filtro e prompt v6).
+
+Os critérios originais ficam como foram escritos, e pelo texto deles as duas mudanças não passam. Esta é uma
+decisão sobre os trade-offs, e não um resultado de medição; limiares novos não foram definidos.
