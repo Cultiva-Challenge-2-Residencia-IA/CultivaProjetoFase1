@@ -60,7 +60,7 @@ from src.observabilidade import (
 )
 from src.orquestrador.acoes import AcaoProposta, propor_acoes
 from src.orquestrador.contexto_app import ContextoDoApp, projetar_para_area
-from src.orquestrador.registros import AREAS as AREAS_DOS_REGISTROS, MARCA_REGISTROS, responder_registros
+from src.orquestrador.registros import AREAS as AREAS_DOS_REGISTROS, MARCA_ORGANIZACAO, MARCA_REGISTROS, responder_registros
 from src.orquestrador.conversa import resposta_social, resposta_social_valida, tipo_social
 from src.orquestrador.fatos import (CATEGORIA_CONDICAO_SAUDE, FatoDoUsuario, candidatos_em_texto, com_restricoes,
                                     escolhidos, extrair_fatos, fato_seguro)
@@ -925,12 +925,14 @@ class ServicoDeChat:
         resposta_registros = responder_registros(
             mensagem, contexto, areas_dos_registros, self.llm,
             conversa_recente=[m.texto for m in recentes if m.papel == "usuario"],
-            seguimento=bool(ultima_do_assistente and MARCA_REGISTROS in ultima_do_assistente.areas))
+            seguimento=bool(ultima_do_assistente and MARCA_REGISTROS in ultima_do_assistente.areas),
+            assunto="organizacao" if ultima_do_assistente and MARCA_ORGANIZACAO in ultima_do_assistente.areas else None)
         if resposta_registros is not None:
             tempos["registros"] = time.perf_counter() - inicio_registros
             self.historico.adicionar(usuario_id, conversa_id, chat, "usuario", mensagem)
             self.historico.adicionar(usuario_id, conversa_id, chat, "assistente", RESPOSTA_COM_REGISTROS_GUARDADA,
-                                     [MARCA_MENSAGEM_FIXA, MARCA_REGISTROS])
+                                     [MARCA_MENSAGEM_FIXA, MARCA_REGISTROS]
+                                     + ([MARCA_ORGANIZACAO] if resposta_registros.tipo == "organizacao" else []))
             if self.acoes_propostas:
                 sinais["acoes"] = resposta_registros.tarefas  # o App grava só depois da confirmação (RF-A10)
             return RespostaDoChat(chat=chat, conversa_id=conversa_id, tipo=resposta_registros.tipo,

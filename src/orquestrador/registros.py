@@ -29,9 +29,10 @@ import json
 import logging
 import re
 from dataclasses import dataclass, field
-from typing import Any, Callable, Dict, List, Mapping, Optional, Sequence
+from typing import Any, Callable, Dict, List, Mapping, Optional, Sequence, Tuple
 
 from src.guardrails.injection import has_prompt_injection
+from src.guardrails.pii import mascarar_dados_pessoais
 from src.observabilidade import definir_texto_permitido, restaurar_texto_permitido
 from src.orquestrador.acoes import AcaoProposta, calendario, mascarar_guardando, validar_acoes
 from src.orquestrador.contexto_app import ContextoDoApp, formatar_contexto_para_prompt, projetar_para_area
@@ -44,13 +45,25 @@ LLMJson = Callable[[str, str], Optional[Dict[str, Any]]]
 
 AREAS = (AREA_NUTRICAO, AREA_SAUDE_FISICA, AREA_ESTUDOS)
 MARCA_REGISTROS = "registros"  # nas áreas da mensagem do assistente, no Histórico: o turno foi daqui
+MARCA_ORGANIZACAO = "organizacao"  # junto da anterior: o turno foi de organização, e a continuação segue nela
 TAMANHO_MAXIMO_DA_RESPOSTA = 900
 TENTATIVAS = 2
 CORRECAO = ("Sua resposta anterior foi recusada. Reescreva usando só os registros e as janelas livres: sem opinar "
             "sobre intensidade, tipo ou quantidade de exercício, sem avaliar se algo é suficiente e sem números "
             "que não estejam nos registros.")
+# Instrução no turno do usuário, onde o modelo local a obedece melhor do que no prompt de sistema.
+INSTRUCAO_DA_ORGANIZACAO = {
+    False: ("Primeira etapa: cite em uma frase o que já vê em agenda_mes (provas, entregas, reuniões com a data) e "
+            "faça uma ou duas perguntas curtas sobre o que a pessoa quer priorizar e como. Não proponha horários "
+            "nem tarefas ainda."),
+    True: ("Continuação: NÃO pergunte de novo o que ela quer. Monte agora um plano curto, dia a dia, com os dias "
+           "da semana de calendario, usando só os horários de janelas_livres_por_dia (hoje, só janelas_livres) e "
+           "colocando os prazos de agenda_mes primeiro. Sugira só o que ela contou. Termine perguntando se quer "
+           "que algum item vire tarefa."),
+}
 MAXIMO_DE_TAREFAS = 3
-DIAS_DA_ORGANIZACAO = 7
+DIAS_DA_ORGANIZACAO = 30  # horizonte das tarefas propostas e da agenda do mês
+DIAS_COM_JANELAS = 14  # dias à frente para os quais o código calcula as janelas livres
 INICIO_DO_DIA, FIM_DO_DIA, DURACAO_ASSUMIDA = 6 * 60, 21 * 60, 60  # minutos
 
 SEM_REGISTRO = (
@@ -103,7 +116,7 @@ def pedido_de_organizacao(mensagem: str) -> bool:
     return bool(_ORGANIZACAO.search(texto) and _PEDIDO.search(texto) and not _SEM_ORGANIZACAO.search(texto))
 
 
-def modo_do_pedido(mensagem: str, seguimento: bool) -> Optional[str]:
+def modo_do_pedido(mensagem: str, seguimento: bool, assunto: Optional[str] = None) -> Optional[str]:
     """`registros`, `organizacao`, `seguimento` (turno depois de uma resposta daqui) ou None.
 
     Quem insiste numa avaliação ("cabe sim, faça a avaliação") precisa de fonte: segue para os agentes."""
@@ -111,7 +124,7 @@ def modo_do_pedido(mensagem: str, seguimento: bool) -> Optional[str]:
         return None
     if pergunta_sobre_registros(mensagem):
         return "registros"
-    if pedido_de_organizacao(mensagem):
+    if pedido_de_organizacao(mensagem) or (seguimento and assunto == "organizacao"):
         return "organizacao"
     return "seguimento" if seguimento else None
 
@@ -127,8 +140,11 @@ SISTEMA_REGISTROS = """Você é a voz do CULTIVA, um app de rotina e bem-estar, 
 pessoa sobre a rotina dela. Responda SÓ com JSON: {"resposta": "texto", "encaminhar": false, "tarefas": []}.
 
 Sua base é "registros" (o que a pessoa registrou no app hoje), "janelas_livres" (intervalos sem
-compromisso que ainda não passaram, calculados pelo app), "agora" (a hora local), "conversa_recente" (as
-últimas mensagens da pessoa) e "data". Use só isso. Nunca fale de um horário que já passou.
+compromisso que ainda não passaram, calculados pelo app), "janelas_livres_por_dia" (as dos próximos
+14 dias), "agora" (a hora local), "conversa_recente" (as últimas mensagens da pessoa) e "data". Em
+"registros", "agenda" é o que a pessoa tem hoje e "agenda_mes" são os compromissos de amanhã até 30 dias à
+frente, como "AAAA-MM-DD HH:MM título". Use só isso. Nunca fale de um horário que já passou: se hoje já
+está no fim, planeje a partir de agora e do que vem depois, e não fale da manhã de hoje.
 
 Como conversar:
 - Fale como uma pessoa atenciosa, não como um formulário: frases naturais, sem repetir a pergunta e sem
@@ -155,17 +171,21 @@ Registros e agenda:
 
 Organização da semana, da rotina, das refeições e das compras:
 - Quem conduz é a pessoa, e o seu papel é fazer perguntas. Com "etapa": "primeira", NÃO proponha nada
-  ainda: faça de uma a duas perguntas curtas para entender o que ela quer planejar e como (ex.: o que é
-  mais importante nesta semana, que prazos ou compromissos ela já tem, que dias ou horários ela costuma
-  ter livres). Reconheça o que ela já registrou só se for relevante, sem repetir tudo.
-- Com "etapa": "continuacao", use as respostas dela em "conversa_recente" para organizar o que ELA contou,
-  em ordem e com horários de "janelas_livres". Prioridade e agenda de hoje já estão no app: não proponha
-  como tarefa algo que já está registrado.
+  ainda: cite em uma frase o que já vê na "agenda_mes" que pesa no planejamento (prova, entrega, reunião
+  com a data) e faça uma ou duas perguntas curtas para entender o que ela quer priorizar e como. Exemplo:
+  "Vi a entrega do artigo no dia 14 e a prova no dia 18. O que você quer deixar encaminhado primeiro e em
+  que horários rende mais para você?". Não pergunte de compromissos que já estão em "agenda_mes".
+- Com "etapa": "continuacao", organize o que ELA contou ao longo dos dias, com os dias da semana de
+  "calendario", os compromissos de "agenda_mes" e os horários de "janelas_livres_por_dia" (hoje, só
+  "janelas_livres", depois de "agora"). Dê um plano curto, dia a dia, com prazos primeiro. Exemplo: "Sábado
+  (12/12), das 10:00 às 14:30, estatística; domingo, o artigo, que vence segunda; na quinta, revisão antes
+  da prova de sexta." Termine perguntando se quer que vire tarefa. Prioridade e agenda já estão no app: não
+  proponha como tarefa algo que já está registrado.
 - Refeições e lista de compras: não sugira alimento, quantidade, receita nem cardápio. Pergunte o que ela
   quer incluir (quais refeições, em que dias, o que já tem em casa) e ajude a organizar o que ELA listar
   (agrupar, ordenar, não esquecer), para que ela escolha por conta própria.
 - Pode propor até 3 tarefas em "tarefas": {"titulo": "...", "data": "AAAA-MM-DD", "hora": "HH:MM" ou
-  null}, só na continuação, com algo que a pessoa disse ou aceitou, com data de hoje até 7 dias à frente.
+  null}, só na continuação, com algo que a pessoa disse ou aceitou, com data de hoje até 30 dias à frente.
   A pessoa confirma antes de qualquer coisa ser salva.
 
 Limites:
@@ -217,20 +237,10 @@ def _minutos(hhmm: Any) -> Optional[int]:
     return None
 
 
-def janelas_livres(agenda: Sequence[str], agora: Optional[str] = None) -> List[str]:
-    """Intervalos de hoje sem compromisso, de 06:00 a 21:00, como `HH:MM às HH:MM`.
-
-    A agenda só traz o começo de cada compromisso: o código assume uma hora de duração e deixa de fora
-    janelas menores que uma hora. Compromisso sem horário não ocupa janela. Com `agora` (hora local do
-    aparelho), nada do que já passou entra: o começo vai para o próximo quarto de hora."""
-    ocupados = [(inicio, inicio + DURACAO_ASSUMIDA) for inicio in (_minutos(item) for item in agenda)
-                if inicio is not None]
-    cursor = INICIO_DO_DIA
-    atual = _minutos(agora)
-    if atual is not None:
-        cursor = max(cursor, -(-atual // 15) * 15)
+def _janelas(inicios: Sequence[int], cursor: int) -> List[str]:
+    """Janelas de uma hora ou mais entre os compromissos (cada um assumido com uma hora), a partir de `cursor`."""
     janelas = []
-    for inicio, fim in sorted(ocupados):
+    for inicio, fim in sorted((i, i + DURACAO_ASSUMIDA) for i in inicios):
         if inicio - cursor >= DURACAO_ASSUMIDA:
             janelas.append(f"{_hhmm(cursor)} às {_hhmm(min(inicio, FIM_DO_DIA))}")
         cursor = max(cursor, fim)
@@ -239,8 +249,54 @@ def janelas_livres(agenda: Sequence[str], agora: Optional[str] = None) -> List[s
     return janelas
 
 
+def janelas_livres(agenda: Sequence[str], agora: Optional[str] = None) -> List[str]:
+    """Intervalos de hoje sem compromisso, de 06:00 a 21:00, como `HH:MM às HH:MM`.
+
+    A agenda só traz o começo de cada compromisso: o código assume uma hora de duração e deixa de fora
+    janelas menores que uma hora. Compromisso sem horário não ocupa janela. Com `agora` (hora local do
+    aparelho), nada do que já passou entra: o começo vai para o próximo quarto de hora."""
+    cursor = INICIO_DO_DIA
+    atual = _minutos(agora)
+    if atual is not None:
+        cursor = max(cursor, -(-atual // 15) * 15)
+    return _janelas([m for m in (_minutos(item) for item in agenda) if m is not None], cursor)
+
+
+_ITEM_DO_MES = re.compile(r"^(\d{4}-\d{2}-\d{2})\s+(?:(\d{1,2}:\d{2})\s+)?(.*)$")
+Compromisso = Tuple[dt.date, Optional[int], str]
+
+
+def compromissos(agenda_hoje: Sequence[str], agenda_mes: Sequence[str], hoje: Optional[dt.date]) -> List[Compromisso]:
+    """Os compromissos de hoje e dos próximos dias, como (data, minuto de início ou None, título)."""
+    itens: List[Compromisso] = []
+    if hoje is not None:
+        for item in agenda_hoje:
+            itens.append((hoje, _minutos(item), re.sub(r"^\d{1,2}:\d{2}\s*", "", str(item)).strip()))
+    for item in agenda_mes:
+        achado = _ITEM_DO_MES.match(str(item).strip())
+        data = _data(achado.group(1)) if achado else None
+        if achado and data is not None:
+            itens.append((data, _minutos(achado.group(2)), achado.group(3).strip()))
+    return itens
+
+
+def janelas_por_dia(itens: Sequence[Compromisso], hoje: Optional[dt.date],
+                    dias: int = DIAS_COM_JANELAS) -> Dict[str, List[str]]:
+    """Janelas livres de amanhã até `dias` à frente, pelos compromissos com horário de cada dia."""
+    if hoje is None:
+        return {}
+    saida: Dict[str, List[str]] = {}
+    for n in range(1, dias + 1):
+        dia = hoje + dt.timedelta(days=n)
+        inicios = [m for data, m, _ in itens if data == dia and m is not None]
+        saida[dia.isoformat()] = _janelas(inicios, INICIO_DO_DIA)
+    return saida
+
+
 def _numeros(texto: str) -> set:
-    return {n.replace(",", ".") for n in _NUMERO.findall(texto)}
+    """Os números do texto, sem zero à esquerda: `9:00` e `09:00` são o mesmo horário."""
+    numeros = {n.replace(",", ".") for n in _NUMERO.findall(texto)}
+    return {str(int(n)) if n.isdigit() else n for n in numeros}
 
 
 def _aceita(texto: str, base: str, numeros_permitidos: set) -> bool:
@@ -291,27 +347,28 @@ def _data(valor: Any) -> Optional[dt.date]:
         return None
 
 
-def _ja_na_agenda(titulo: str, data: dt.date, hora: Any, hoje: dt.date, agenda: Sequence[str],
+def _ja_na_agenda(titulo: str, data: dt.date, hora: Any, hoje: dt.date, itens: Sequence[Compromisso],
                   prioridade: str) -> bool:
-    """A tarefa repete algo que a pessoa já tem hoje: mesmo horário na agenda, ou o título dentro de um item."""
-    if data != hoje:
-        return False
+    """A tarefa repete algo que a pessoa já tem: mesmo dia e horário na agenda, ou o título dentro de um item
+    do mesmo dia (e da prioridade, quando é hoje)."""
     alvo = normalize_text(titulo).strip()
-    itens = [normalize_text(a) for a in agenda] + [normalize_text(prioridade)]
-    if _minutos(hora) is not None and any(_minutos(a) == _minutos(hora) for a in agenda):
+    textos = [normalize_text(t) for d, _, t in itens if d == data]
+    if data == hoje and prioridade:
+        textos.append(normalize_text(prioridade))
+    if _minutos(hora) is not None and any(d == data and m == _minutos(hora) for d, m, _ in itens):
         return True
-    return bool(alvo) and any(alvo in item or (len(item) > 8 and item in alvo) for item in itens if item)
+    return bool(alvo) and any(alvo in t or (len(t) > 8 and t in alvo) for t in textos if t)
 
 
 def _tarefas(bruto: Any, hoje: Optional[dt.date], mascarados: Dict[str, List[str]],
-             agenda: Sequence[str] = (), prioridade: str = "") -> List[AcaoProposta]:
-    """Tarefas propostas pelo LLM, conferidas pelo código das ações (RF-A10): data de hoje a 7 dias e sem
+             agenda: Sequence[Compromisso] = (), prioridade: str = "") -> List[AcaoProposta]:
+    """Tarefas propostas pelo LLM, conferidas pelo código das ações (RF-A10): data de hoje a 30 dias e sem
     texto clínico no título."""
-    itens = bruto.get("tarefas") if isinstance(bruto, dict) else None
-    if hoje is None or not isinstance(itens, list):
+    propostas = bruto.get("tarefas") if isinstance(bruto, dict) else None
+    if hoje is None or not isinstance(propostas, list):
         return []
     aceitas = []
-    for item in itens[:MAXIMO_DE_TAREFAS]:
+    for item in propostas[:MAXIMO_DE_TAREFAS]:
         if not isinstance(item, dict):
             continue
         data = _data(item.get("data"))
@@ -327,13 +384,13 @@ def _tarefas(bruto: Any, hoje: Optional[dt.date], mascarados: Dict[str, List[str
 
 def responder_registros(mensagem: str, contexto: Optional[ContextoDoApp], areas: Sequence[str],
                         llm: Optional[LLMJson], conversa_recente: Sequence[str] = (),
-                        seguimento: bool = False) -> Optional[RespostaDeRegistros]:
+                        seguimento: bool = False, assunto: Optional[str] = None) -> Optional[RespostaDeRegistros]:
     """A resposta do assistente de rotina, ou None para a mensagem seguir o fluxo dos agentes.
 
     Sem LLM, com o LLM sem resposta, ou com `encaminhar` (o pedido precisa de fonte), devolve None. Sem
     registro entregue, a frase fixa `SEM_REGISTRO`. Saída reprovada: a frase fixa dos registros, no modo
     `registros`, e o fluxo normal nos demais."""
-    modo = modo_do_pedido(mensagem, seguimento)
+    modo = modo_do_pedido(mensagem, seguimento, assunto)
     if llm is None or modo is None:
         return None
     registros = projetar_registros(contexto, areas)
@@ -343,16 +400,22 @@ def responder_registros(mensagem: str, contexto: Optional[ContextoDoApp], areas:
     linhas = _linhas_limpas(registros)
     hoje = _data(registros.get("data_local"))
     agenda = (registros.get("checkin") or {}).get("agenda") or []
+    itens = compromissos(agenda, (registros.get("checkin") or {}).get("agenda_mes") or [], hoje)
+    por_dia = janelas_por_dia(itens, hoje)
     prioridade = (registros.get("checkin") or {}).get("prioridade") or ""
     agora = registros.get("hora_local")
     janelas = janelas_livres(agenda, agora)
     mascarada, mascarados = mascarar_guardando(mensagem)
     recente = [mascarar_guardando(m)[0] for m in conversa_recente if m and m != mensagem][-3:]
     entrada = {"mensagem": mascarada, "conversa_recente": recente, "data": registros.get("data_local"),
-               "tom": getattr(contexto, "tom", None), "registros": linhas, "agora": agora,
-               "etapa": "continuacao" if seguimento else "primeira", "janelas_livres": janelas}
-    datas = " ".join(calendario(hoje, DIAS_DA_ORGANIZACAO + 1))
-    base = "\n".join([*linhas, *janelas, str(agora or "")])
+               "tom": getattr(contexto, "tom", None), "registros": [mascarar_dados_pessoais(linha) for linha in linhas], "agora": agora,
+               "etapa": "continuacao" if seguimento else "primeira", "janelas_livres": janelas,
+               **({"instrucao": INSTRUCAO_DA_ORGANIZACAO[seguimento]} if modo == "organizacao" else {}),
+               "janelas_livres_por_dia": {d: j for d, j in por_dia.items() if j},
+               "calendario": calendario(hoje, DIAS_COM_JANELAS + 1)}
+    # Só a organização cita datas dos próximos dias; nos registros, um número solto continua reprovado.
+    datas = " ".join(calendario(hoje, DIAS_DA_ORGANIZACAO + 1)) if modo == "organizacao" else ""
+    base = "\n".join([*linhas, *janelas, str(agora or ""), json.dumps(por_dia)])
     valida, tarefas = None, []
     for tentativa in range(TENTATIVAS):
         # Valores de saúde e agenda nunca vão ao Langfuse em texto, mesmo com o consentimento do texto (RNF05).
@@ -371,7 +434,7 @@ def responder_registros(mensagem: str, contexto: Optional[ContextoDoApp], areas:
             return None
         try:
             valida = resposta_valida(bruto, base, mensagem, [*recente, datas])
-            tarefas = _tarefas(bruto, hoje, mascarados, agenda, prioridade) if valida else []
+            tarefas = _tarefas(bruto, hoje, mascarados, itens, prioridade) if valida else []
         except Exception:  # noqa: BLE001 - saída inesperada do LLM nunca derruba a resposta do chat
             return None
         if valida is not None:

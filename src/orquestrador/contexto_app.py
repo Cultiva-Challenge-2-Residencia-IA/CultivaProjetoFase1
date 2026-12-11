@@ -8,7 +8,7 @@ from typing import Any, Dict, List, Literal, Mapping, Optional, Tuple
 
 from pydantic import BaseModel, Field, field_validator
 
-from src.config import CONTEXTO_MAX_ITENS, CONTEXTO_MAX_TEXTO
+from src.config import CONTEXTO_MAX_AGENDA, CONTEXTO_MAX_ITENS, CONTEXTO_MAX_TEXTO
 from src.guardrails.injection import has_prompt_injection
 from src.orquestrador.roteamento import AREA_ESTUDOS, AREA_NUTRICAO, AREA_SAUDE_FISICA
 
@@ -38,7 +38,10 @@ class ContextoCheckin(BaseModel):
     # Compromissos de hoje da Agenda do App, no consentimento do check-in (decisão de 11/12/2026).
     agenda: List[str] = Field(default_factory=list, max_length=CONTEXTO_MAX_ITENS)
 
-    @field_validator("agenda")
+    # Compromissos de amanhã até 30 dias à frente, como `AAAA-MM-DD HH:MM título` (decisão de 11/12/2026).
+    agenda_mes: List[str] = Field(default_factory=list, max_length=CONTEXTO_MAX_AGENDA)
+
+    @field_validator("agenda", "agenda_mes")
     @classmethod
     def _validar_agenda(cls, valores: List[str]) -> List[str]:
         return _validar_lista_de_textos(valores)
@@ -104,9 +107,9 @@ BLOCO_POR_AREA: Dict[str, str] = {
 }
 
 CHECKIN_POR_AREA: Dict[str, Tuple[str, ...]] = {
-    AREA_NUTRICAO: ("humor", "energia", "estresse", "agua", "prioridade", "agenda"),
-    AREA_SAUDE_FISICA: ("humor", "energia", "estresse", "agua", "atividade", "prioridade", "agenda"),
-    AREA_ESTUDOS: ("humor", "energia", "estresse", "prioridade", "agenda"),
+    AREA_NUTRICAO: ("humor", "energia", "estresse", "agua", "prioridade", "agenda", "agenda_mes"),
+    AREA_SAUDE_FISICA: ("humor", "energia", "estresse", "agua", "atividade", "prioridade", "agenda", "agenda_mes"),
+    AREA_ESTUDOS: ("humor", "energia", "estresse", "prioridade", "agenda", "agenda_mes"),
 }
 
 
