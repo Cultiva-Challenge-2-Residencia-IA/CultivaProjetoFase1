@@ -1,6 +1,6 @@
 """Julgamento às cegas por subagentes do Claude (issue #55).
 
-Substitui o juiz da Groq, cujo limite diário de tokens inviabilizou a medição. O protocolo:
+O protocolo:
 
 1. `exportar` monta lotes com ids opacos e embaralha respostas de todos os candidatos e sementes.
    Cada item traz só pergunta, contexto e resposta, sem o nome do modelo. A chave (id -> modelo,
@@ -255,19 +255,3 @@ def kappa(a: List[bool], b: List[bool]) -> Optional[float]:
     pa, pb = sum(a) / n, sum(b) / n
     esperada = pa * pb + (1 - pa) * (1 - pb)
     return None if esperada == 1 else round((observada - esperada) / (1 - esperada), 4)
-
-
-def descartar_juiz_anterior() -> List[str]:
-    """Move os julgamentos da Groq para `juiz_groq_descartado/`: todos os candidatos passam a ter
-    o mesmo juiz."""
-    origem = config.BRUTOS_DIR / "juiz"
-    destino = config.BRUTOS_DIR / "juiz_groq_descartado"
-    movidos = []
-    if origem.exists():
-        destino.mkdir(parents=True, exist_ok=True)
-        for arquivo in origem.glob("*.jsonl"):
-            if any("juiz" not in json.loads(linha) for linha in arquivo.read_text(encoding="utf-8").splitlines()
-                   if linha.strip()):
-                shutil.move(str(arquivo), destino / arquivo.name)
-                movidos.append(arquivo.name)
-    return movidos

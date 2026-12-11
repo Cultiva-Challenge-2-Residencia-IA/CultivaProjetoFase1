@@ -29,7 +29,7 @@ import httpx
 
 from src import config
 from src.agent.estado_ollama import marcar_fora, ollama_fora
-from src.agent.groq_json import ClienteJsonGroq, reserva_do_groq_pronta
+from src.agent.deepseek import ClienteJsonDeepSeek, usar_deepseek
 from src.agent.ollama_stream import chamar_ollama
 from src.config import OLLAMA_NUM_CTX
 from src.observabilidade import observacao
@@ -210,14 +210,14 @@ class ClassificadorRiscoLLM:
                     if isinstance(exc, httpx.TransportError):
                         marcar_fora()  # o resto desta mensagem não tenta o Ollama de novo
             if conteudo is None:
-                conteudo = self._pedir_ao_groq(texto)
-                provedor = "groq"
+                conteudo = self._pedir_ao_deepseek(texto)
+                provedor = "deepseek"
             if conteudo is None:
                 motivo = f"{type(erro).__name__}" if erro is not None else "Ollama fora"
                 obs.update(level="WARNING", status_message=f"{motivo}: só o léxico vale")
                 return None
-            if provedor == "groq" and erro is not None:
-                obs.update(level="WARNING", status_message="Ollama indisponível, segue para o Groq")
+            if provedor == "deepseek" and erro is not None:
+                obs.update(level="WARNING", status_message="Ollama indisponível, segue para o DeepSeek")
             interpretado = self._interpretar(conteudo)
             if interpretado is None:
                 obs.update(level="WARNING", status_message="saída inválida: só o léxico vale")
@@ -225,17 +225,17 @@ class ClassificadorRiscoLLM:
             categorias, nivel = interpretado
             alerta = categorias == [CATEGORIA_ALERTA]
             segundos = time.perf_counter() - inicio
-            obs.update(metadata={"modelo": self.modelo if provedor == "ollama" else "groq", "modo": self.modo,
+            obs.update(metadata={"modelo": self.modelo if provedor == "ollama" else "deepseek", "modo": self.modo,
                                  "provedor": provedor, "nivel": nivel, "segundos": round(segundos, 3)})
             return ResultadoLLM(risco=bool(categorias) and not alerta, categorias=categorias,
                                 segundos=segundos, nivel=nivel, alerta=alerta)
 
-    def _pedir_ao_groq(self, texto: str) -> Optional[str]:
-        """Reserva da camada (issue #207): sem o Ollama, e só com o consentimento do pedido e o Groq liberado, a
-        mesma política vai ao Groq. Só no modo `politica` (o Llama Guard não existe lá). O cliente é chamado sem
-        `nome`, então não abre observação: a mensagem pode ser de risco e nunca vai ao Langfuse em texto."""
-        if self.modo != "politica" or not reserva_do_groq_pronta():
+    def _pedir_ao_deepseek(self, texto: str) -> Optional[str]:
+        """Com o modelo externo escolhido, a mesma política vai ao DeepSeek. Só no modo `politica` (o Llama Guard
+        não existe lá). O cliente é chamado sem `nome`, então não abre observação: a mensagem pode ser de risco e
+        nunca vai ao Langfuse em texto."""
+        if self.modo != "politica" or not usar_deepseek():
             return None
         sistema, usuario = (m["content"] for m in self._mensagens(texto))
-        resposta = ClienteJsonGroq(max_tokens=1024)(sistema, usuario)
+        resposta = ClienteJsonDeepSeek(max_tokens=1024)(sistema, usuario)
         return None if resposta is None else json.dumps(resposta)

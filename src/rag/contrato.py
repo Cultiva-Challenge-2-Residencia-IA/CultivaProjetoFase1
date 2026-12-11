@@ -72,4 +72,5 @@ def trecho_para_chunk(trecho: Mapping[str, Any]) -> DocumentChunk:
         doi=trecho["doi"],
         licenca=trecho["licenca"],
         approval_status=trecho["approval_status"],
+        populacao=list(trecho.get("populacao") or ["geral"]),
     )

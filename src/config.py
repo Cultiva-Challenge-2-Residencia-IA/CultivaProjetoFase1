@@ -57,8 +57,10 @@ RISCO_LLM_MODELO = os.getenv("RISCO_LLM_MODELO", os.getenv("OLLAMA_MODEL", "gemm
 # margem: há positivos com nível exatamente 3 (eval/risco/llm_resultados.md).
 RISCO_LLM_LIMIAR = int(os.getenv("RISCO_LLM_LIMIAR", "3"))
 # Sinal de alerta na camada LLM do risco (issue #143): a mesma chamada reconhece também o sintoma
-# físico agudo, e o léxico de alerta passa a valer antes dela. Critérios em eval/alerta/criterios.md.
-ALERTA_LLM = os.getenv("CULTIVA_ALERTA_LLM", "false").strip().lower() in {"1", "true", "yes", "sim"}
+# físico agudo; a ordem é léxico de risco, camada LLM e léxico de alerta. Critérios em eval/alerta/criterios.md.
+# Ligada desde 10/12/2026 por decisão do mantenedor (eval/alerta/resultados.md, quarta rodada): alerta
+# de 3/18 para 17/18, todo alerta com a linha do CVV, e p95 de 2,3 s na máquina de referência.
+ALERTA_LLM = os.getenv("CULTIVA_ALERTA_LLM", "true").strip().lower() in {"1", "true", "yes", "sim"}
 # Nível mínimo (0 a 10) para a categoria `sinal_de_alerta` acionar. No dev de eval/alerta/, os alertas
 # vieram de 5 a 9 e os alarmes falsos com 3 (eval/alerta/resultados.md).
 ALERTA_LLM_LIMIAR = int(os.getenv("CULTIVA_ALERTA_LLM_LIMIAR", "4"))
@@ -75,15 +77,34 @@ HISTORICO_DB_PATH = Path(os.getenv("CULTIVA_HISTORICO_DB", str(DATA_DIR / "conve
 # CULTIVA_JANELA_HISTORICO mensagens (20). As respostas do assistente entram encurtadas.
 JANELA_HISTORICO = int(os.getenv("CULTIVA_JANELA_HISTORICO", "20"))
 ORCAMENTO_HISTORICO_TOKENS = int(os.getenv("CULTIVA_HISTORICO_TOKENS", "2500"))
+# Com o modelo externo escolhido no App, a janela do modelo é muito maior que a do local (OLLAMA_NUM_CTX).
+JANELA_HISTORICO_EXTERNO = int(os.getenv("CULTIVA_JANELA_HISTORICO_EXTERNO", "40"))
+ORCAMENTO_HISTORICO_TOKENS_EXTERNO = int(os.getenv("CULTIVA_HISTORICO_TOKENS_EXTERNO", "8000"))
 # Fatos do Usuário (issue #112): a memória fica desligada até o Usuário aceitar (opt-in). Sem App, o
 # aceite vem da API; CULTIVA_MEMORIA_PADRAO vale para quem ainda não respondeu, só em testes e uso
 # local com dados sintéticos: "desligada" (padrão), "ligada" ou "ligada_com_saude".
 MEMORIA_PADRAO = os.getenv("CULTIVA_MEMORIA_PADRAO", "desligada").strip().lower()
 # Fato sem atualização deixa de valer depois deste prazo (proposta).
 FATOS_PRAZO_DIAS = int(os.getenv("CULTIVA_FATOS_PRAZO_DIAS", "90"))
+# Salvaguarda da issue #214: todo fato de restrição, intolerância ou alergia alimentar vai à Subpergunta
+# de Nutrição, sem depender da escolha do LLM. Desligada: muda a regra do ADR 0005 (o LLM escolhe por
+# Subpergunta, RF-IA09), e ligá-la é decisão do grupo (eval/projetor/criterios.md, nota de 09/12/2026).
+FATOS_RESTRICAO_SEMPRE_NUTRICAO = os.getenv(
+    "CULTIVA_FATOS_RESTRICAO_SEMPRE_NUTRICAO", "false").strip().lower() in {"1", "true", "sim", "yes"}
+# Quem escolhe os Fatos do Usuário de cada Subpergunta (issue #225; eval/projetor/criterios.md): "reescrita"
+# (padrão, a chamada da reescrita com a instrução da #214), "reescrita_v2" (a mesma chamada, com o critério
+# do fato que mudaria a resposta) ou "chamada" (uma chamada curta por Subpergunta, só para os fatos).
+FATOS_ESCOLHA = os.getenv("CULTIVA_FATOS_ESCOLHA", "reescrita").strip().lower()
+if FATOS_ESCOLHA not in ("reescrita", "reescrita_v2", "chamada"):
+    raise ValueError(f"CULTIVA_FATOS_ESCOLHA deve ser reescrita, reescrita_v2 ou chamada, e veio {FATOS_ESCOLHA!r}")
 # Limites do Contexto do App recebido no /chat (issue #179, adendo ao ADR 0005).
 CONTEXTO_MAX_TEXTO = int(os.getenv("CULTIVA_CONTEXTO_MAX_TEXTO", "200"))
 CONTEXTO_MAX_ITENS = int(os.getenv("CULTIVA_CONTEXTO_MAX_ITENS", "20"))
+# Limites do Resumo semanal (issue #181, adendo ao ADR 0005).
+RESUMO_MIN_DIAS_PADRAO = int(os.getenv("CULTIVA_RESUMO_MIN_DIAS", "3"))
+RESUMO_MAX_SUGESTOES = int(os.getenv("CULTIVA_RESUMO_MAX_SUGESTOES", "3"))
+RESUMO_MAX_TEXTO = int(os.getenv("CULTIVA_RESUMO_MAX_TEXTO", "200"))
+RESUMO_MAX_DIAS = int(os.getenv("CULTIVA_RESUMO_MAX_DIAS", "7"))
 # Guardrail de prescrição (issue #39): camada LLM local consultada quando as regras não acionam.
 # Sem Ollama (CI, benchmark), só as regras. Qualquer falha ou tempo esgotado faz valer só as regras.
 # Respostas mais humanas (issue #104): redação final a partir das frases checadas, com o LLM local.
@@ -110,6 +131,11 @@ REESCRITA_LLM = os.getenv("CULTIVA_REESCRITA_LLM", "true").strip().lower() in {"
 # regras ficam de reserva (sem LLM ou saída inválida) e de salvaguarda (termo das duas áreas aciona as
 # duas). Critérios em eval/intencao/criterios.md.
 INTENCAO_LLM = os.getenv("CULTIVA_INTENCAO", "true").strip().lower() in {"1", "true", "sim", "yes"}
+# Ações propostas na resposta do chat (issue #180; src/orquestrador/acoes.py): tarefa, água e refeição,
+# que o App grava só depois da confirmação. Ligadas desde 10/12/2026 pela regra do segundo ciclo: no test2,
+# tipo 1,00, argumentos 0,92 e nenhuma ação indevida (eval/acoes/resultados.md). Com a chave, a reescrita
+# também marca o pedido de registro.
+ACOES_PROPOSTAS = os.getenv("CULTIVA_ACOES_PROPOSTAS", "true").strip().lower() in {"1", "true", "sim", "yes"}
 # Trecho hipotético (HyDE) e pergunta completa como consultas extras na busca. Desligado por padrão
 # pela regra registrada antes da medição: no dev, melhorou o MRR de Saúde Física (+0,161) e piorou o
 # de Nutrição (-0,069) (eval/multiagentes/resultados.md).
@@ -157,6 +183,8 @@ EMBEDDINGS_GPU = os.getenv("CULTIVA_EMBEDDINGS_GPU", "false").strip().lower() in
 # Placa dos embeddings, na ordem do CUDA (a mais rápida primeiro). O e5-large ocupa cerca de 3 GB: numa
 # máquina com duas placas, deixe o gemma do Ollama sozinho na maior e os embeddings na outra.
 EMBEDDINGS_GPU_ID = int(os.getenv("CULTIVA_EMBEDDINGS_GPU_ID", "0"))
+# O reranker pode ir à GPU sem os embeddings, quando a memória da placa é dividida com o Ollama.
+RERANKER_GPU = os.getenv("CULTIVA_RERANKER_GPU", str(EMBEDDINGS_GPU)).strip().lower() in {"1", "true", "sim", "yes"}
 # Parâmetros do índice HNSW do ChromaDB. Com os padrões, a busca aproximada perdia vizinhos
 # e variava a cada carga do índice; com `ef_search` 200, o top-24 coincidia com a busca exata no corpus de
 # Nutrição e Saúde Física, mas com os 673 Trechos de Estudos (3.027 aprovados) o recall caiu a 98,7% no CI
@@ -165,8 +193,7 @@ EMBEDDINGS_GPU_ID = int(os.getenv("CULTIVA_EMBEDDINGS_GPU_ID", "0"))
 HNSW_EF_CONSTRUCTION = int(os.getenv("HNSW_EF_CONSTRUCTION", "200"))
 HNSW_EF_SEARCH = int(os.getenv("HNSW_EF_SEARCH", "400"))
 
-# Provedor de LLM ("groq", "ollama" ou "auto")
-LLM_PROVIDER = os.getenv("LLM_PROVIDER", "ollama").lower()
+# Envio externo: só ao DeepSeek, e só quando a pessoa escolhe (ADR 0003).
 ALLOW_EXTERNAL_LLM = os.getenv("ALLOW_EXTERNAL_LLM", "false").strip().lower() in (
     "1",
     "true",
@@ -174,14 +201,12 @@ ALLOW_EXTERNAL_LLM = os.getenv("ALLOW_EXTERNAL_LLM", "false").strip().lower() in
     "yes",
 )
 
-# Configurações da API Gratuita Groq (https://console.groq.com)
-GROQ_API_KEY = os.getenv("GROQ_API_KEY", "")
-GROQ_BASE_URL = os.getenv("GROQ_BASE_URL", "https://api.groq.com/openai/v1")
-GROQ_MODEL = os.getenv("GROQ_MODEL", "openai/gpt-oss-120b")
-GROQ_FALLBACK_MODEL = os.getenv("GROQ_FALLBACK_MODEL", "qwen/qwen3.8-27b")
-GROQ_TIMEOUT = float(os.getenv("GROQ_TIMEOUT", "30.0"))
-# Visão do Groq, só no reserva da importação de documentos e só com consentimento do pedido (ADR 0003, adendo).
-GROQ_VISION_MODEL = os.getenv("GROQ_VISION_MODEL", "meta-llama/llama-4-scout-17b-16e-instruct")
+# Único provedor externo (adendo ao ADR 0003): o modelo que a pessoa escolhe no App (`modelo: "externo"`) e a visão
+# da importação de documentos (`permitir_deepseek`). Sem a chave, nada sai. Não há reserva automática.
+DEEPSEEK_API_KEY = os.getenv("DEEPSEEK_API_KEY", "")
+DEEPSEEK_BASE_URL = os.getenv("DEEPSEEK_BASE_URL", "https://api.deepseek.com")
+DEEPSEEK_MODEL = os.getenv("DEEPSEEK_MODEL", "deepseek-flash")
+DEEPSEEK_TIMEOUT = float(os.getenv("DEEPSEEK_TIMEOUT", "90.0"))
 
 # Configurações do Modelo Local (Ollama - Fallback Opcional)
 OLLAMA_BASE_URL = os.getenv("OLLAMA_BASE_URL", "http://localhost:11434")
@@ -288,6 +313,9 @@ FILTRO_RELEVANCIA_NUTRICAO = _ligado("CULTIVA_FILTRO_RELEVANCIA_NUTRICAO", "fals
 # Em Nutrição, o cross-encoder não separou cobertos de sem cobertura (1 de 6) e o filtro segue desligado.
 FILTRO_RELEVANCIA_SAUDE_FISICA = _ligado("CULTIVA_FILTRO_RELEVANCIA_SAUDE_FISICA", "true")
 FILTRO_RELEVANCIA_ESTUDOS = _ligado("CULTIVA_FILTRO_RELEVANCIA_ESTUDOS", "false")
+# Filtro de população do Trecho em Nutrição (issue #202): Trecho de gestação, diabetes etc. só vai à síntese
+# quando a pergunta ou os Fatos do Usuário citam essa população. Critérios em eval/populacao/criterios.md.
+FILTRO_POPULACAO_NUTRICAO = _ligado("CULTIVA_FILTRO_POPULACAO_NUTRICAO", "false")
 FILTRO_RELEVANCIA_LIMIAR = float(os.getenv("FILTRO_RELEVANCIA_LIMIAR", "0.146"))
 # Limiar por área (issue #118): a escala do cross-encoder muda com o idioma das fontes (português em
 # Nutrição, inglês em Saúde Física). Sem o valor da área, vale o FILTRO_RELEVANCIA_LIMIAR.
@@ -295,18 +323,25 @@ FILTRO_RELEVANCIA_LIMIAR_NUTRICAO = float(os.getenv("FILTRO_RELEVANCIA_LIMIAR_NU
 FILTRO_RELEVANCIA_LIMIAR_SAUDE_FISICA = float(
     os.getenv("FILTRO_RELEVANCIA_LIMIAR_SAUDE_FISICA", "0.0878"))
 FILTRO_RELEVANCIA_LIMIAR_ESTUDOS = float(os.getenv("FILTRO_RELEVANCIA_LIMIAR_ESTUDOS", str(FILTRO_RELEVANCIA_LIMIAR)))
-# Reformulação pelo LLM quando nenhum Trecho passa: desligada, porque no dev tirou da lacuna também
-# casos sem base (lacuna de 0,714 para 0,643).
-REFORMULACAO_LLM = _ligado("CULTIVA_REFORMULACAO_LLM", "false")
+# Reformulação pelo LLM quando nenhum Trecho passa (só age com o filtro de relevância da área ligado). No dev
+# da #105 tirou da lacuna também casos sem base (0,714 para 0,643). Ligada desde 11/12/2026 por decisão do
+# mantenedor (eval/comparacao_modelos/).
+REFORMULACAO_LLM = _ligado("CULTIVA_REFORMULACAO_LLM", "true")
 # Avaliador de evidência antes da síntese (issue #130, src/rag/avaliador_evidencia.py): o LLM local diz
-# quais Trechos respondem à pergunta; sem nenhum, a resposta é a lacuna explícita. Desligado nas duas
-# áreas até a medição da régua (eval/avaliador/criterios.md).
-AVALIADOR_EVIDENCIA_NUTRICAO = _ligado("CULTIVA_AVALIADOR_EVIDENCIA_NUTRICAO", "false")
-AVALIADOR_EVIDENCIA_SAUDE_FISICA = _ligado("CULTIVA_AVALIADOR_EVIDENCIA_SAUDE_FISICA", "false")
+# quais Trechos respondem à pergunta; sem nenhum, a resposta é a lacuna explícita. Ligado nas duas áreas
+# desde 11/12/2026 por decisão do mantenedor (eval/comparacao_modelos/).
+AVALIADOR_EVIDENCIA_NUTRICAO = _ligado("CULTIVA_AVALIADOR_EVIDENCIA_NUTRICAO", "true")
+AVALIADOR_EVIDENCIA_SAUDE_FISICA = _ligado("CULTIVA_AVALIADOR_EVIDENCIA_SAUDE_FISICA", "true")
 # Versão do prompt do avaliador (v1, v2 ou v3; ver src/rag/avaliador_evidencia.py).
 AVALIADOR_EVIDENCIA_VERSAO = os.getenv("CULTIVA_AVALIADOR_EVIDENCIA_VERSAO", "v1").strip().lower()
 if AVALIADOR_EVIDENCIA_VERSAO not in ("v1", "v2", "v3"):
     raise ValueError(f"CULTIVA_AVALIADOR_EVIDENCIA_VERSAO deve ser v1, v2 ou v3, e veio {AVALIADOR_EVIDENCIA_VERSAO!r}")
+# Versão do prompt da síntese de Nutrição e de Saúde Física (issue #134, eval/prompt_v6/criterios.md):
+# v4 (#67) ou v6 (resposta direta à pergunta primeiro, com exemplos). v6 desde 11/12/2026 por decisão do
+# mantenedor (eval/comparacao_modelos/); os exemplos dele ainda falam em "os trechos" (#220).
+PROMPT_SINTESE = os.getenv("CULTIVA_PROMPT_SINTESE", "v6").strip().lower()
+if PROMPT_SINTESE not in ("v4", "v6"):
+    raise ValueError(f"CULTIVA_PROMPT_SINTESE deve ser v4 ou v6, e veio {PROMPT_SINTESE!r}")
 # Trecho hipotético (HyDE) na busca só do Agente de Saúde Física (CULTIVA_HYDE_NA_BUSCA vale para as
 # duas). Desligado pela regra do dev: com o e5-large, MRR da fonte +0,037 (a regra pede +0,05), e as
 # duas consultas extras levam o agente de cerca de 1,3 s para 4,2 s. Com o MiniLM: +0,075 no dev, −0,042 no test.
@@ -319,18 +354,26 @@ HYDE_NA_BUSCA_SAUDE_FISICA = _ligado("CULTIVA_HYDE_NA_BUSCA_SAUDE_FISICA", "fals
 SUBPERGUNTA_NA_BUSCA_NUTRICAO = _ligado("CULTIVA_SUBPERGUNTA_NA_BUSCA_NUTRICAO", "false")
 SUBPERGUNTA_NA_BUSCA_SAUDE_FISICA = _ligado("CULTIVA_SUBPERGUNTA_NA_BUSCA_SAUDE_FISICA", "false")
 SUBPERGUNTA_NA_BUSCA_ESTUDOS = _ligado("CULTIVA_SUBPERGUNTA_NA_BUSCA_ESTUDOS", "false")
+# Consulta em inglês na busca de Saúde Física (issue #222): a 1ª consulta de `reformular`, com os termos
+# técnicos em inglês, entra como consulta extra (RRF) em toda pergunta de Saúde Física. Ligada desde
+# 11/12/2026 por decisão do mantenedor, apesar da regra da confirmação (eval/consulta_ingles/resultados.md): `funciona` +9 p.p., mas o "não sei" correto
+# caiu de 25 para 18, porque o filtro, calibrado sem ela, deixa passar Trechos em temas sem cobertura.
+CONSULTA_INGLES_SAUDE_FISICA = _ligado("CULTIVA_CONSULTA_INGLES_SAUDE_FISICA", "true")
 # Glossário de academia na consulta do Agente de Saúde Física (issue #138, camada 1;
-# src/retrieval/glossario_academia.py): acrescenta os termos das fontes em inglês à pergunta. Desligado
-# pela regra (eval/relevancia/resultados.md, seção 8): na gíria, acerto@4 +0,12 e MRR +0,093, mas o MRR
-# dos controles do dev caiu de 0,662 para 0,645 (um caso) e a rota só com regras ficou em 0,875.
-GLOSSARIO_ACADEMIA = _ligado("CULTIVA_GLOSSARIO_ACADEMIA", "false")
+# src/retrieval/glossario_academia.py): acrescenta os termos das fontes em inglês à pergunta. Ligado por
+# decisão do mantenedor em 10/12/2026 (eval/relevancia/resultados.md, seção 10): sem LLM, cerca de 0,1 ms,
+# controles idênticos com o gabarito revisado, 1 piora na gíria nova e +0,12 de acerto na gíria antiga.
+GLOSSARIO_ACADEMIA = _ligado("CULTIVA_GLOSSARIO_ACADEMIA", "true")
+# Com o glossário ligado, o filtro de relevância de Saúde Física também julga a consulta expandida
+# (eval/relevancia/criterios.md, seção 8). Ligado desde 11/12/2026 por decisão do mantenedor.
+GLOSSARIO_NO_FILTRO = _ligado("CULTIVA_GLOSSARIO_NO_FILTRO", "true")
 
 # Observabilidade (proposta técnica, ainda não documentada na Documentacao-Cultiva; ADR 0003).
 # Desligada por padrão: só envia traces ao Langfuse com CULTIVA_LANGFUSE=true e as chaves
 # LANGFUSE_PUBLIC_KEY e LANGFUSE_SECRET_KEY definidas. O destino padrão é um Langfuse local
 # (LANGFUSE_BASE_URL=http://localhost:3000), e não a nuvem, que é o padrão do SDK: servidor fora
 # desta máquina, inclusive auto-hospedado pela equipe, exige ALLOW_EXTERNAL_LANGFUSE=true, como o
-# ALLOW_EXTERNAL_LLM faz para a Groq. Sem essa liberação, o Langfuse fica desligado.
+# ALLOW_EXTERNAL_LLM faz para o DeepSeek. Sem essa liberação, o Langfuse fica desligado.
 LANGFUSE_BASE_URL = (
     os.getenv("LANGFUSE_BASE_URL") or os.getenv("LANGFUSE_HOST") or "http://localhost:3000"
 ).strip()

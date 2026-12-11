@@ -1,7 +1,7 @@
 import sys
 import threading
 import time
-from typing import Optional
+from typing import Literal, Optional
 from typing import List
 
 from fastapi.middleware.cors import CORSMiddleware
@@ -15,12 +15,12 @@ from src.rag.corpus_loader import inventario_de_fontes
 from fastapi.responses import JSONResponse
 from src.agent.estado_ollama import ollama_no_ar_em_cache
 from src.agent.llm_client import IaIndisponivel
-from src.agent.groq_json import ClienteJsonGroq, externo_liberado
+from src.agent.deepseek import ClienteJsonDeepSeek, modelo_externo_escolhivel
 from src.agent.llm_json import ClienteJsonOllama
 from src.multimodal.pdf import extrair_paginas
 from src.multimodal.plano_alimentar import IaLocalIndisponivel, PlanoInvalido, estruturar as estruturar_plano
 from src.multimodal.transcricao import transcrever, visao_externa, visao_ollama
-from src.config import GROQ_MODEL, GROQ_VISION_MODEL, OLLAMA_BASE_URL, OLLAMA_FALLBACK_MODEL, OLLAMA_MODEL
+from src.config import DEEPSEEK_MODEL, OLLAMA_BASE_URL, OLLAMA_FALLBACK_MODEL, OLLAMA_MODEL
 from src.config import CORS_ORIGENS, LIMITE_POR_MINUTO, TOP_K_FINAL
 from src.models.schemas import ConsultantResponse
 from src.agent.traceability import register_incorrect_feedback, save_response_trace
@@ -34,6 +34,8 @@ from src.chat.autenticacao import (
 from src.chat.jwt_supabase import JwksIndisponivel, verificador_do_ambiente
 from src.chat.servico import CHATS, ConversaDeOutroUsuario, MemoriaNaoConsentida, RespostaDoChat, ServicoDeChat
 from src.orquestrador.contexto_app import ContextoDoApp
+from src.orquestrador.fatos import fato_seguro
+from src.orquestrador.resumo_semanal import PedidoResumoSemanal, RespostaResumoSemanal, gerar_resumo_semanal
 from src.multimodal.imagem import (MAX_BYTES_IMAGEM, MAX_FOTOS, ImagemInvalida, ler_rotulo, perguntar_fotos,
                                    resumir_fotos)
 from src.multimodal.pdf import MAX_BYTES, PDFInvalido, perguntar_pdf, resumir_pdf
@@ -154,8 +156,12 @@ class MensagemDoChat(BaseModel):
     conversa_id: str = Field(..., min_length=1, max_length=200)
     mensagem: str = Field(..., min_length=1, max_length=4000)
     top_k: int = Field(default=TOP_K_FINAL, ge=1, le=10)
-    # O Usuário consentiu o envio ao Groq se o Ollama estiver fora (ADR 0003, adendo de 2026-12-06).
+    # Aceito e ignorado: o App até a 1.2.1 o envia depois de um aceite que fala em Groq, que saiu do produto.
+    # Esse aceite não vale para o DeepSeek.
     permitir_externo: bool = False
+    # Modelo escolhido no App: "cultiva" (só o Ollama, nada sai) ou "externo" (vai direto ao provedor externo,
+    # e a escolha vale como consentimento). Sem o campo, nada sai.
+    modelo: Optional[Literal["cultiva", "externo"]] = None
     # O Usuário aceitou compartilhar o texto mascarado da conversa com a equipe, para melhorar o serviço
     # (traces do Langfuse, ADR 0003, decisão 8). Sem o aceite, os traces levam só metadados.
     compartilhar_texto: bool = False
@@ -195,9 +201,8 @@ def health_check() -> dict:
         "vector_store": vector_stats,
         "taco_foods_loaded": len(consultant.taco_tool.foods) if consultant.taco_tool else 0,
         "knowledge_graph_stats": graph_stats,
-        "llm_provider": consultant.llm_client.provider,
-        "groq_configured": consultant.llm_client.is_groq_available(),
-        "groq_model": consultant.llm_client.groq_model,
+        "deepseek_configured": modelo_externo_escolhivel(),
+        "deepseek_model": DEEPSEEK_MODEL,
         "ollama_available": consultant.llm_client.is_ollama_available(),
         "primary_local_model": consultant.llm_client.primary_model,
     }
@@ -224,9 +229,13 @@ def incorrect_answer_feedback(request: IncorrectAnswerFeedback) -> dict:
 @app.get("/chat/status")
 def status_do_chat(_autenticado: Optional[str] = Depends(usuario_autenticado)) -> dict:
     """O Ollama está no ar? O App consulta de tempos em tempos para avisar a pessoa quando ele volta, depois de
-    um período em que as respostas vieram do Groq (issue #207). Sem o limite por minuto do chat: o resultado
+    um período fora (issue #207). Sem o limite por minuto do chat: o resultado
     fica em cache por alguns segundos."""
-    return {"ia_local": ollama_no_ar_em_cache(OLLAMA_BASE_URL)}
+    status = {"ia_local": ollama_no_ar_em_cache(OLLAMA_BASE_URL)}
+    if modelo_externo_escolhivel():
+        # O App só oferece a escolha do modelo quando o servidor diz qual provedor externo atende.
+        status["ia_externa"] = "deepseek"
+    return status
 
 
 @app.post("/chat/{chat}", response_model=RespostaDoChat)
@@ -240,17 +249,19 @@ def chat_endpoint(chat: str, pedido: MensagemDoChat,
         raise HTTPException(status_code=404, detail=f"Chat desconhecido. Use: {', '.join(CHATS)}.")
     try:
         extras = {"contexto": pedido.contexto} if pedido.contexto is not None else {}
+        if pedido.modelo is not None:
+            extras["modelo"] = pedido.modelo
         resposta = get_servico_de_chat().enviar(chat, usuario_id, pedido.conversa_id, pedido.mensagem,
-                                                top_k=pedido.top_k, permitir_externo=pedido.permitir_externo,
+                                                top_k=pedido.top_k,
                                                 compartilhar_texto=pedido.compartilhar_texto, **extras)
     except ConversaDeOutroUsuario:
         raise HTTPException(status_code=403, detail="Esta conversa_id pertence a outro Usuário.") from None
     except IaIndisponivel as erro:
-        # Sem LLM o chat não responde com a extrativa: o app explica o motivo e, se `externo_disponivel`,
-        # pede o consentimento para o Groq e repete o pedido.
+        # Sem LLM o chat não responde com a extrativa: o app explica o motivo. `externo_disponivel` fica sempre
+        # falso, para o App antigo não pedir um aceite que não leva a nada.
         return JSONResponse(status_code=503, content={
             "detail": "A IA não está disponível agora.", "codigo": "ia_local_indisponivel",
-            "externo_disponivel": erro.externo_disponivel, "limite_externo": erro.limite_externo})
+            "externo_disponivel": False, "limite_externo": erro.limite_externo})
     # RF-IA15: cada resposta de Agente de área entra no registro, como no /consult, para aceitar feedback.
     for resposta_da_area in resposta.respostas.values():
         save_response_trace(resposta_da_area)
@@ -292,14 +303,23 @@ class PerfilDoOnboarding(BaseModel):
     limitacao_fisica: Optional[List[str]] = Field(default=None, max_length=20)
     condicao_saude: Optional[List[str]] = Field(default=None, max_length=20)
 
-    def como_pares(self) -> tuple[List[tuple], List[str]]:
+    def como_pares(self) -> tuple[List[tuple], List[str], List[str]]:
+        """(pares a gravar, categorias a limpar, campos descartados).
+
+        Valor que dispara o detector de prompt injection é descartado (RNF04, issue #216): o campo, ou o item
+        da lista. Se todos os itens de uma lista forem descartados, a categoria não é gravada nem limpa, e o
+        que já existia fica. Os nomes dos campos descartados voltam ao App; o texto, nunca."""
         pares: List[tuple] = []
         limpar: List[str] = []
+        descartados: List[str] = []
         for campo in ("objetivo_alimentar", "padrao_alimentar", "jejum_horarios",
                       "objetivo_treino", "frequencia_treino"):
             valor = getattr(self, campo)
             if valor and valor.strip():
-                pares.append((campo, valor.strip()))
+                if fato_seguro(valor):
+                    pares.append((campo, valor.strip()))
+                else:
+                    descartados.append(campo)
         for campo in ("restricao_alergia", "atividade_praticada", "limitacao_fisica", "condicao_saude"):
             lista = getattr(self, campo)
             if lista is None:
@@ -307,10 +327,13 @@ class PerfilDoOnboarding(BaseModel):
             itens = [item.strip() for item in lista if item and item.strip()]
             if not itens:
                 limpar.append(campo)
-            else:
-                for item in itens:
-                    pares.append((campo, item))
-        return pares, limpar
+                continue
+            seguros = [item for item in itens if fato_seguro(item)]
+            if len(seguros) < len(itens):
+                descartados.append(campo)
+            for item in seguros:
+                pares.append((campo, item))
+        return pares, limpar, descartados
 
 
 @app.put("/chat/usuarios/{usuario_id}/perfil", dependencies=[Depends(limite_por_usuario)])
@@ -318,12 +341,13 @@ def definir_perfil(usuario_id: str, pedido: PerfilDoOnboarding,
                    autenticado: Optional[str] = Depends(usuario_autenticado)) -> dict:
     """Grava Fatos do Usuário vindos do onboarding (`origem: perfil`, issue #179)."""
     usuario_id = _usuario_do_pedido(autenticado, usuario_id)
-    pares, limpar = pedido.como_pares()
+    pares, limpar, descartados = pedido.como_pares()
     try:
         fatos = get_servico_de_chat().definir_perfil(usuario_id, pares, categorias_limpar=limpar)
     except MemoriaNaoConsentida as erro:
         return JSONResponse(status_code=409, content={"detail": str(erro), "codigo": "memoria_nao_consentida"})
-    return {"fatos": [f.como_dict() for f in fatos if f.origem == "perfil"]}
+    # `descartados`: campos que o detector de prompt injection barrou (só os nomes; issue #216).
+    return {"fatos": [f.como_dict() for f in fatos if f.origem == "perfil"], "descartados": descartados}
 
 
 @app.put("/chat/usuarios/{usuario_id}/memoria")
@@ -351,6 +375,42 @@ def apagar_fato(usuario_id: str, fato_id: int, autenticado: Optional[str] = Depe
     """Apaga um Fato do Usuário (LGPD, art. 18); fato de outro Usuário não é apagado."""
     usuario_id = _usuario_do_pedido(autenticado, usuario_id)
     return {"apagados": get_servico_de_chat().apagar_fato(usuario_id, fato_id)}
+
+
+def _gerar_resumo_semanal_sync(pedido: PedidoResumoSemanal, usuario_id: str) -> RespostaResumoSemanal:
+    servico = get_servico_de_chat()
+    return gerar_resumo_semanal(
+        pedido=pedido,
+        usuario_id=usuario_id,
+        llm=servico.llm,
+        agentes=servico.agentes,
+        fatos_store=servico.fatos,
+        memoria_padrao=servico.memoria_padrao,
+        prazo_fatos_dias=servico.prazo_fatos_dias,
+        relogio=servico.relogio,
+        exigir_llm=True,
+    )
+
+
+@app.post("/resumo/semanal", response_model=RespostaResumoSemanal, dependencies=[Depends(limite_por_usuario)])
+async def resumo_semanal(
+    pedido: PedidoResumoSemanal,
+    autenticado: Optional[str] = Depends(usuario_autenticado),
+) -> RespostaResumoSemanal:
+    """Resumo semanal sincronizado entre as áreas consentidas (issue #181, adendo ao ADR 0005)."""
+    usuario_id = _usuario_do_pedido(autenticado, pedido.usuario_id)
+    try:
+        return await run_in_threadpool(_gerar_resumo_semanal_sync, pedido, usuario_id)
+    except IaIndisponivel as erro:
+        return JSONResponse(
+            status_code=503,
+            content={
+                "detail": "A IA não está disponível agora.",
+                "codigo": "ia_local_indisponivel",
+                "externo_disponivel": False,
+                "limite_externo": erro.limite_externo,
+            },
+        )
 
 
 async def _ler_pdf(arquivo: UploadFile) -> bytes:
@@ -465,37 +525,37 @@ async def texto_de_pdf(arquivo: UploadFile = File(...)) -> dict:
             "paginas_escaneadas": len(paginas) - len(com_texto), "requer_confirmacao": True}
 
 
-def _transcrever_foto(dados: bytes, permitir_externo: bool):
-    externo = visao_externa(ClienteJsonGroq.de_visao()) if (permitir_externo and externo_liberado()) else None
-    return transcrever(dados, visao_ollama(), externo, permitir_externo and externo is not None,
-                       modelo_externo=GROQ_VISION_MODEL)
+def _transcrever_foto(dados: bytes, permitir_deepseek: bool):
+    consentido = permitir_deepseek and modelo_externo_escolhivel()
+    externo = visao_externa(ClienteJsonDeepSeek()) if consentido else None
+    return transcrever(dados, visao_ollama(), externo, consentido, modelo_externo=DEEPSEEK_MODEL)
 
 
 @app.post("/multimodal/imagem/documento/transcricao", dependencies=[Depends(limite_por_usuario)])
-async def transcricao_de_foto(arquivo: UploadFile = File(...), permitir_externo: bool = Form(False)) -> dict:
-    """Texto de uma foto de documento: OCR mais a visão do gemma local. Sem o modelo local, o Groq de visão
-    só entra com `permitir_externo=true` (ADR 0003, adendo); sem nenhum, devolve o texto do OCR com aviso."""
+async def transcricao_de_foto(arquivo: UploadFile = File(...), permitir_deepseek: bool = Form(False)) -> dict:
+    """Texto de uma foto de documento: OCR mais a visão do gemma local. Sem o modelo local, a visão do DeepSeek
+    só entra com `permitir_deepseek=true` (ADR 0003, adendo); sem nenhum, devolve o texto do OCR com aviso."""
     dados = await _ler_imagem(arquivo)
     try:
-        return (await run_in_threadpool(_transcrever_foto, dados, permitir_externo)).como_dict()
+        return (await run_in_threadpool(_transcrever_foto, dados, permitir_deepseek)).como_dict()
     except ImagemInvalida as erro:
         raise HTTPException(status_code=422, detail=str(erro)) from erro
 
 
-def _estruturar_plano(texto: str, permitir_externo: bool):
+def _estruturar_plano(texto: str, permitir_deepseek: bool):
     locais = [(OLLAMA_MODEL, ClienteJsonOllama("plano_alimentar", modelo=OLLAMA_MODEL, num_predict=4500))]
     if OLLAMA_FALLBACK_MODEL and OLLAMA_FALLBACK_MODEL != OLLAMA_MODEL:
         locais.append((OLLAMA_FALLBACK_MODEL,
                        ClienteJsonOllama("plano_alimentar", modelo=OLLAMA_FALLBACK_MODEL, num_predict=4500)))
-    externo = (GROQ_MODEL, ClienteJsonGroq()) if externo_liberado() else None
-    return estruturar_plano(texto, locais, externo, permitir_externo)
+    externo = (DEEPSEEK_MODEL, ClienteJsonDeepSeek()) if modelo_externo_escolhivel() else None
+    return estruturar_plano(texto, locais, externo, permitir_deepseek)
 
 
 @app.post("/multimodal/plano-alimentar", dependencies=[Depends(limite_por_usuario)])
 async def plano_alimentar(texto: Optional[str] = Form(None), arquivo: Optional[UploadFile] = File(None),
-                          permitir_externo: bool = Form(False)) -> dict:
+                          permitir_deepseek: bool = Form(False)) -> dict:
     """Plano alimentar estruturado a partir de `texto` (até 12.000 caracteres) ou de um PDF. O modelo copia, não
-    calcula. Sem IA local, responde 503 com `externo_disponivel`, para o App pedir consentimento."""
+    calcula. Sem IA local, responde 503 com `deepseek_disponivel`, para o App pedir consentimento."""
     if (texto and texto.strip()) == bool(arquivo is not None and arquivo.filename):
         raise HTTPException(status_code=422, detail="Envie `texto` ou `arquivo`, só um dos dois.")
     try:
@@ -505,14 +565,15 @@ async def plano_alimentar(texto: Optional[str] = Form(None), arquivo: Optional[U
             if not texto:
                 raise HTTPException(status_code=422, detail=(
                     "Este PDF não tem texto selecionável. Fotografe as páginas no Scanner, opção Documento."))
-        return (await run_in_threadpool(_estruturar_plano, texto or "", permitir_externo)).como_dict()
+        return (await run_in_threadpool(_estruturar_plano, texto or "", permitir_deepseek)).como_dict()
     except PDFInvalido as erro:
         raise HTTPException(status_code=422, detail=str(erro)) from erro
     except PlanoInvalido as erro:
         raise HTTPException(status_code=erro.status, detail=str(erro)) from erro
     except IaLocalIndisponivel as erro:
         return JSONResponse(status_code=503, content={
-            "detail": str(erro), "codigo": "ia_local_indisponivel", "externo_disponivel": erro.externo_disponivel})
+            "detail": str(erro), "codigo": "ia_local_indisponivel", "externo_disponivel": False,
+            "deepseek_disponivel": erro.externo_disponivel})
 
 
 def cli_main() -> None:

@@ -89,7 +89,7 @@ uv run python -m src.evaluation.modelo_local exportar-cego --fase finalistas   #
 uv run python -m src.evaluation.modelo_local importar-cego --fase finalistas
 uv run python -m src.evaluation.modelo_local exportar-cego --fase concordancia # 10% julgados de novo
 uv run python -m src.evaluation.modelo_local importar-cego --fase concordancia
-# (juiz anterior, na Groq: validar-juiz e julgar, com GROQ_API_KEY e ALLOW_EXTERNAL_LLM=true)
+# (o juiz anterior, pelo Groq, e os comandos validar-juiz e julgar foram removidos em 11/12/2026)
 uv sync --group modelo-local                                   # PyTorch para CPU e bert-score
 uv run python -m src.evaluation.modelo_local bertscore
 uv run python -m src.evaluation.modelo_local relatorio

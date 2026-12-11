@@ -41,7 +41,7 @@ def criar_servico(enable_ollama: bool = True, incluir_pendentes: bool = INCLUDE_
         # O mesmo limite de saída da síntese: com 1024, o JSON do Sincronizador chegou a ser cortado (#107).
         cliente = ClienteJsonOllama("reescrita_e_sincronizador", num_predict=OLLAMA_NUM_PREDICT)
         # Sempre o cliente: o Ollama pode voltar depois da subida da API, e cada chamada que falha cai nas regras
-        # (ou no Groq, com o consentimento do pedido).
+        # (ou vai ao DeepSeek, quando a pessoa o escolheu).
         llm = cliente
     return ServicoDeChat(
         agentes={AREA_NUTRICAO: nutricao, AREA_SAUDE_FISICA: fisica, AREA_ESTUDOS: estudos},

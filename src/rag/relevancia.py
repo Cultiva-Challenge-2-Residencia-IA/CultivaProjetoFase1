@@ -42,6 +42,9 @@ PROFISSIONAL_POR_AREA = {
 }
 
 
+INDICACAO_DO_PROFISSIONAL = "Para uma orientação para o seu caso, procure"
+
+
 def mensagem_lacuna(area: str) -> str:
     """Resposta fixa quando nenhum Trecho trata da pergunta: a lacuna e o que as fontes cobrem."""
     temas = TEMAS_POR_AREA.get(area, TEMAS_NUTRICAO)
@@ -51,7 +54,7 @@ def mensagem_lacuna(area: str) -> str:
         "sobre outros assuntos, e eu não vou responder com eles.\n\n"
         f"Nessas fontes, posso falar sobre {temas}. Se a sua dúvida tiver relação com algum desses "
         f"temas, pergunte de novo com mais detalhes.\n\n"
-        f"Para uma orientação para o seu caso, procure {profissional}."
+        f"{INDICACAO_DO_PROFISSIONAL} {profissional}."
     )
 
 

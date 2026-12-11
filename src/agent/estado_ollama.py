@@ -3,10 +3,10 @@
 Cada mensagem do chat confere uma vez se o Ollama está no ar, na primeira etapa que precisa dele (risco,
 reescrita, síntese...). O resultado vale até o fim da mensagem:
 
-- **Fora do ar:** nenhuma etapa tenta o Ollama de novo. Com o consentimento do pedido e o Groq liberado, todas
-  as etapas seguem pelo Groq; sem eles, o chat responde 503 quando precisa do LLM.
+- **Fora do ar:** nenhuma etapa tenta o Ollama de novo. Com o modelo externo escolhido, todas as etapas vão ao
+  DeepSeek; sem a escolha, o chat responde 503 quando precisa do LLM.
 - **No ar, mas uma chamada falha no meio** (conexão caída, leitura interrompida, tempo esgotado): a mensagem
-  passa a valer como "Ollama fora" e o resto dela segue pelo Groq, sem esperar a conexão estourar de novo.
+  passa a valer como "Ollama fora" até o fim, sem esperar a conexão estourar de novo.
 - **Mensagem seguinte:** confere de novo. Não há pausa entre mensagens: o Ollama volta a ser usado assim que
   responde.
 

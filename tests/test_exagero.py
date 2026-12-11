@@ -61,3 +61,14 @@ def test_limiar_do_nli_e_o_maior_com_remocao_indevida_ate_10_por_cento():
                  + [{"julgamento": "parcial", "pontuacao": p} for p in (0.05, 0.55)])
     limiar = exagero.escolher_limiar(pontuadas)
     assert limiar == 0.5  # remove só a sustentada de 0,1 (10%); 0,55 já removeria duas
+
+
+def test_verificador_local_aceita_o_prompt_da_135():
+    assert exagero.VerificadorExagero(prompt="exagero-v4").prompt == exagero.PROMPT_V4
+    assert exagero.VerificadorExagero().prompt == exagero.PROMPT
+
+
+def test_amostra_135_e_o_conjunto_da_decisao():
+    frases = exagero.carregar_amostra_135()
+    assert len(frases) == 60
+    assert sum(f["julgamento"] == "parcial" for f in frases) == 8

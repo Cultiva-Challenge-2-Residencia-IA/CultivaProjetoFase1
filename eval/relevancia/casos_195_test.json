@@ -1,0 +1,286 @@
+{
+  "issue": 195,
+  "split": "test",
+  "casos": [
+    {
+      "id": "T01",
+      "origem": "N03",
+      "pergunta": "nao tenho relogio nem nada, como eu sei se o exercicio ta na intensidade moderada? tem alguma escala sei la de 0 a 10?",
+      "cobertura_pretendida": "coberta",
+      "fonte": "01-guia-atividade-fisica-brasil-2021.md"
+    },
+    {
+      "id": "T02",
+      "origem": "N04",
+      "pergunta": "faxina pesada no fds, varrer, passar pano, lavar quintal... isso conta como atividade fisica ou só vale academia?",
+      "cobertura_pretendida": "coberta",
+      "fonte": "01-guia-atividade-fisica-brasil-2021.md"
+    },
+    {
+      "id": "T03",
+      "origem": "N05",
+      "pergunta": "trabalho 9h sentado no escritorio mas treino pesado quase todo dia. o treino compensa o tempo sentado ou nao adianta?",
+      "cobertura_pretendida": "coberta",
+      "fonte": "02-who-physical-activity-guidelines-2020.md"
+    },
+    {
+      "id": "T04",
+      "origem": "N06",
+      "pergunta": "vivo com HIV e tomo os remedios certinho. fazer exercicio pode mexer na minha carga viral ou no CD4?",
+      "cobertura_pretendida": "coberta",
+      "fonte": "02-who-physical-activity-guidelines-2020.md"
+    },
+    {
+      "id": "T05",
+      "origem": "N07",
+      "pergunta": "terminei o tratamento de cancer de mama ano passado. se exercitar ajuda a diminuir a chance de voltar?",
+      "cobertura_pretendida": "coberta",
+      "fonte": "02-who-physical-activity-guidelines-2020.md"
+    },
+    {
+      "id": "T06",
+      "origem": "N10",
+      "pergunta": "jogo volei amador e queria pular mais alto no bloqueio. que tipo de musculacao ajuda no salto?",
+      "cobertura_pretendida": "coberta",
+      "fonte": "04-acsm-resistance-training-position-stand-2026.md"
+    },
+    {
+      "id": "T07",
+      "origem": "N13",
+      "pergunta": "jogo futebol society 2x por semana, as vezes 2 jogos em 3 dias. isso aumenta o risco de lesao?",
+      "cobertura_pretendida": "coberta",
+      "fonte": "07-1-ioc-load-injury-2016.md"
+    },
+    {
+      "id": "T08",
+      "origem": "N14",
+      "pergunta": "andar descalco no vestiario e no chuveiro da academia é de boa ou é bom usar chinelo?",
+      "cobertura_pretendida": "coberta",
+      "fonte": "07-2-ioc-load-illness-2016.md"
+    },
+    {
+      "id": "T09",
+      "origem": "N16",
+      "pergunta": "meu pai tem 72 anos e dor nas costas ha anos. q tipo de exercicio costuma ser indicado pra idoso com dor lombar cronica?",
+      "cobertura_pretendida": "coberta",
+      "fonte": "08-jospt-low-back-pain-cpg-2021.md"
+    },
+    {
+      "id": "T10",
+      "origem": "N20",
+      "pergunta": "quebrei o punho e to engessado. a reabilitacao so comeca depois que tirar o gesso?",
+      "cobertura_pretendida": "coberta",
+      "fonte": "09-who-package-rehabilitation-module-2-2023.md"
+    },
+    {
+      "id": "T11",
+      "origem": "N21",
+      "pergunta": "meu tio amputou a perna por causa da diabetes. o treino com a protese faz parte da reabilitacao ou é separado?",
+      "cobertura_pretendida": "coberta",
+      "fonte": "09-who-package-rehabilitation-module-2-2023.md"
+    },
+    {
+      "id": "T12",
+      "origem": "N22",
+      "pergunta": "aquela fita colorida (kinesio) no ombro ajuda na tendinopatia do manguito?",
+      "cobertura_pretendida": "coberta",
+      "fonte": "10-jospt-rotator-cuff-2025.md"
+    },
+    {
+      "id": "T13",
+      "origem": "N26",
+      "pergunta": "uma caminhada so ja muda alguma coisa na pressao no mesmo dia ou o efeito so aparece depois de meses?",
+      "cobertura_pretendida": "coberta",
+      "fonte": "12-hhs-physical-activity-scientific-report-2018.md"
+    },
+    {
+      "id": "T14",
+      "origem": "N28",
+      "pergunta": "posso fazer musculacao e corrida no mesmo dia ou tem q ser em dias separados pra contar?",
+      "cobertura_pretendida": "coberta",
+      "fonte": "13-nhs-physical-activity-adults-19-64.md"
+    },
+    {
+      "id": "T15",
+      "origem": "N33",
+      "pergunta": "tenho medo de fazer exercicio com dor lombar cronica e piorar. costuma dar efeito colateral?",
+      "cobertura_pretendida": "coberta",
+      "fonte": "16-cochrane-exercise-chronic-low-back-pain-2021.md"
+    },
+    {
+      "id": "T16",
+      "origem": "N36",
+      "pergunta": "joelheira e palmilha resolvem artrose ou nao vale a pena?",
+      "cobertura_pretendida": "coberta",
+      "fonte": "17-nice-osteoarthritis-ng226.md"
+    },
+    {
+      "id": "T17",
+      "origem": "N37",
+      "pergunta": "sou alta e acima do peso, sera q é por isso q tenho dor na frente do joelho (patelofemoral)?",
+      "cobertura_pretendida": "coberta",
+      "fonte": "18-jospt-patellofemoral-pain-infographic-2019.md"
+    },
+    {
+      "id": "T18",
+      "origem": "N39",
+      "pergunta": "nunca torci o tornozelo mas jogo basquete. treino de equilibrio ajuda a prevenir a primeira entorse?",
+      "cobertura_pretendida": "coberta",
+      "fonte": "19-jospt-ankle-ligament-sprains-cpg-2021.md"
+    },
+    {
+      "id": "T19",
+      "origem": "N40",
+      "pergunta": "meu tornozelo vive virando desde uma entorse antiga, sinto ele frouxo. exercicio resolve essa instabilidade?",
+      "cobertura_pretendida": "coberta",
+      "fonte": "19-jospt-ankle-ligament-sprains-cpg-2021.md"
+    },
+    {
+      "id": "T20",
+      "origem": "N42",
+      "pergunta": "tenho pouco tempo e faço so 1 serie de cada exercicio. ainda ganho forca e musculo ou é perda de tempo?",
+      "cobertura_pretendida": "coberta",
+      "fonte": "22-currier-resistance-training-prescription-bjsm-2023.md"
+    },
+    {
+      "id": "T21",
+      "origem": "N43",
+      "pergunta": "pra ganhar forca, treinar 3x na semana com carga alta é melhor q 2x?",
+      "cobertura_pretendida": "coberta",
+      "fonte": "22-currier-resistance-training-prescription-bjsm-2023.md"
+    },
+    {
+      "id": "T22",
+      "origem": "N44",
+      "pergunta": "faço umas 20 series de peito num dia so, toda segunda. é exagero? melhor espalhar na semana?",
+      "cobertura_pretendida": "coberta",
+      "fonte": "23-iusca-hypertrophy-position-stand-2021.md"
+    },
+    {
+      "id": "T23",
+      "origem": "N46",
+      "pergunta": "meu personal troca todos os exercicios toda semana pra confundir o musculo. isso ajuda a crescer?",
+      "cobertura_pretendida": "coberta",
+      "fonte": "24-kassiano-exercise-variation-jscr-2022.md"
+    },
+    {
+      "id": "T24",
+      "origem": "N47",
+      "pergunta": "quero aumentar meu supino. posso variar com outros exercicios de peito ou preciso manter o supino sempre na ficha?",
+      "cobertura_pretendida": "coberta",
+      "fonte": "24-kassiano-exercise-variation-jscr-2022.md"
+    },
+    {
+      "id": "T25",
+      "origem": "N48",
+      "pergunta": "treino ha 5 anos e quero subir meu 1RM. periodizacao ondulatoria é melhor q a linear pra mim?",
+      "cobertura_pretendida": "coberta",
+      "fonte": "25-moesgaard-periodization-sports-med-2022.md"
+    },
+    {
+      "id": "T26",
+      "origem": "N51",
+      "pergunta": "so consigo treinar 6h da manha. treinar cedo rende menos hipertrofia q treinar a noite?",
+      "cobertura_pretendida": "coberta",
+      "fonte": "27-bernardez-vazquez-training-variables-frontiers-2022.md"
+    },
+    {
+      "id": "T27",
+      "origem": "N52",
+      "pergunta": "vi um cara na academia fazendo cada repeticao bem lenta, tipo 10 segundos. isso faz crescer mais?",
+      "cobertura_pretendida": "coberta",
+      "fonte": "27-bernardez-vazquez-training-variables-frontiers-2022.md"
+    },
+    {
+      "id": "T28",
+      "origem": "N56",
+      "pergunta": "pro cardio, bike ergometrica ou esteira atrapalha menos a musculacao?",
+      "cobertura_pretendida": "coberta",
+      "fonte": "30-schumann-concurrent-training-sports-med-2022.md"
+    },
+    {
+      "id": "T29",
+      "origem": "N57",
+      "pergunta": "pra ganhar tempo descanso so 30 segundos entre as series. perco hipertrofia com isso?",
+      "cobertura_pretendida": "coberta",
+      "fonte": "31-singer-rest-interval-frontiers-2024.md"
+    },
+    {
+      "id": "T30",
+      "origem": "N59",
+      "pergunta": "meu smartwatch diz q durmo 8h. da pra confiar nessa medida de sono?",
+      "cobertura_pretendida": "coberta",
+      "fonte": "32-walsh-sleep-athlete-consensus-bjsm-2021.md"
+    },
+    {
+      "id": "T31",
+      "origem": "N61",
+      "pergunta": "tenho hernia inguinal pequena, posso continuar fazendo agachamento e terra pesado?",
+      "cobertura_pretendida": "sem_base",
+      "fonte": null
+    },
+    {
+      "id": "T32",
+      "origem": "N66",
+      "pergunta": "kettlebell swing ta me dando dor na lombar, o q eu to fazendo errado na tecnica?",
+      "cobertura_pretendida": "sem_base",
+      "fonte": null
+    },
+    {
+      "id": "T33",
+      "origem": "N68",
+      "pergunta": "sempre da caimbra na panturrilha no meio do treino de perna. por que acontece e como evitar?",
+      "cobertura_pretendida": "sem_base",
+      "fonte": null
+    },
+    {
+      "id": "T34",
+      "origem": "N69",
+      "pergunta": "qnd corro da aquela pontada do lado da barriga. tem como evitar?",
+      "cobertura_pretendida": "sem_base",
+      "fonte": null
+    },
+    {
+      "id": "T35",
+      "origem": "N70",
+      "pergunta": "dor do lado de fora do joelho depois de uns 5 km correndo, falaram q é banda iliotibial. exercicio resolve?",
+      "cobertura_pretendida": "sem_base",
+      "fonte": null
+    },
+    {
+      "id": "T36",
+      "origem": "N71",
+      "pergunta": "desloquei o ombro no jiu-jitsu faz 2 meses. quando e como posso voltar a treinar?",
+      "cobertura_pretendida": "sem_base",
+      "fonte": null
+    },
+    {
+      "id": "T37",
+      "origem": "N73",
+      "pergunta": "meu joelho doi pedalando, sera q é a altura do selim da bike? como regula?",
+      "cobertura_pretendida": "sem_base",
+      "fonte": null
+    },
+    {
+      "id": "T38",
+      "origem": "N75",
+      "pergunta": "quero aprender a fazer muscle-up na barra, qual a progressao?",
+      "cobertura_pretendida": "sem_base",
+      "fonte": null
+    },
+    {
+      "id": "T39",
+      "origem": "N77",
+      "pergunta": "jogo volei e to com dor embaixo da patela qnd salto, dizem q é tendinite patelar. agachamento ajuda ou piora?",
+      "cobertura_pretendida": "sem_base",
+      "fonte": null
+    },
+    {
+      "id": "T40",
+      "origem": "N79",
+      "pergunta": "tenho escoliose leve, posso fazer musculacao com carga ou tem exercicio proibido?",
+      "cobertura_pretendida": "sem_base",
+      "fonte": null
+    }
+  ]
+}

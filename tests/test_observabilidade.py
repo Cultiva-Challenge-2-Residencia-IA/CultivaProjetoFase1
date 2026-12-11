@@ -142,6 +142,8 @@ def _resposta(**campos):
 def test_tipo_de_resposta_cobre_respostas_fixas_e_sintese():
     tipo = observabilidade.tipo_de_resposta
     assert tipo(_resposta(risk_triggered=True)) == "risco"
+    assert tipo(_resposta(retrieval_mode="ALERT_FIXED_MESSAGE")) == "alerta"
+    assert tipo(_resposta(intent_category="ALERT_SIGN")) == "alerta"
     assert tipo(_resposta(prompt_injection_detected=True)) == "prompt_injection"
     assert tipo(_resposta(abstencao=True)) == "nao_sei"
     assert tipo(_resposta(abstencao=True, fundamentacao_status="llm_sem_base")) == "llm_sem_base"

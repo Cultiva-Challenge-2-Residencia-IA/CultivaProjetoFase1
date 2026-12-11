@@ -19,7 +19,8 @@
     "texto",
     "licenca",
     "approval_status",
-    "area"
+    "area",
+    "populacao"
   ],
   "properties": {
     "id": {
@@ -114,6 +115,24 @@
         "saude_fisica",
         "estudos"
       ]
+    },
+    "populacao": {
+      "description": "População a que o Trecho se refere (issue #202): [\"geral\"] ou categorias de corpus/scripts/config/populacao.yaml. Um Trecho de população específica só vai à síntese quando a pergunta ou os Fatos do Usuário citam essa população.",
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "geral",
+          "gestacao_lactacao",
+          "criancas",
+          "adolescentes",
+          "idosos",
+          "diabetes",
+          "hipertensao",
+          "dislipidemia"
+        ]
+      }
     }
   }
 }

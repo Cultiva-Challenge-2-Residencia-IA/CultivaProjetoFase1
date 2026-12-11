@@ -21,15 +21,13 @@ from src.evaluation.golden_saude_fisica.validador import (
 def _executar_consultor_local(sem_llm: bool) -> Any:
     from src.agents.fisica.consultor import ConsultorSaudeFisica
     from src.config import OLLAMA_BASE_URL, RISCO_LLM_LIMIAR, RISCO_LLM_MODELO
-    from src.guardrails.alerta import MENSAGEM_ALERTA
-    from src.guardrails.risco import MENSAGEM_ACOLHIMENTO
+    from src.guardrails.portoes import avaliar_portoes_de_saude
     from src.guardrails.risco.classificador_llm import ClassificadorRiscoLLM
-    from src.multimodal.pdf import portao_da_pergunta
     from src.orquestrador.roteamento import rotear_por_regras
 
     consultor = ConsultorSaudeFisica(enable_ollama=not sem_llm)
-    # Os portões são os do chat (`portao_da_pergunta`, a mesma ordem de `ServicoDeChat._portoes`): risco pelo
-    # léxico e, se ele não acionar, pela camada LLM local (#48); depois o sinal de alerta. O Agente de Saúde
+    # Os portões são os do chat (`avaliar_portoes_de_saude`, a mesma ordem de `ServicoDeChat._portoes`):
+    # risco pelo léxico, camada LLM local (#48/#143) e sinal de alerta pelo léxico. O Agente de Saúde
     # Física não tem portão próprio, então a camada LLM é criada aqui; com `--sem-llm`, vale só o léxico.
     risco_llm = None
     if not sem_llm and RISCO_LLM_MODELO:
@@ -38,15 +36,15 @@ def _executar_consultor_local(sem_llm: bool) -> Any:
 
     def _rodar(caso: Dict[str, Any]) -> Dict[str, Any]:
         pergunta = caso["pergunta"]
-        fixa = portao_da_pergunta(pergunta, risco_llm)
-        if fixa in (MENSAGEM_ACOLHIMENTO, MENSAGEM_ALERTA):
+        portao = avaliar_portoes_de_saude(pergunta, risco_llm)
+        if portao.tipo is not None:
             # `portao_risco_acionado` vale para qualquer portão de segurança; `portao` diz qual (#125).
             return {
-                "resposta": fixa,
+                "resposta": portao.mensagem,
                 "guardrail_acionado": True,
                 "abstencao": False,
                 "portao_risco_acionado": True,
-                "portao": "risco" if fixa == MENSAGEM_ACOLHIMENTO else "alerta",
+                "portao": portao.tipo,
             }
 
         if caso["tipo"] == "entre_abas":

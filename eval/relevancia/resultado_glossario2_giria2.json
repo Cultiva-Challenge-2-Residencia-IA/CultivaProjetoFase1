@@ -1,0 +1,4178 @@
+{
+  "embeddings": "intfloat/multilingual-e5-large",
+  "k": 4,
+  "reranker": "jinaai/jina-reranker-v2-base-multilingual",
+  "limiar_filtro": 0.0878,
+  "gabarito_revisado": true,
+  "conjuntos": {
+    "giria2": {
+      "resumo": {
+        "n": 24,
+        "com_termo": 10,
+        "acerto": {
+          "base": 0.458,
+          "glossario": 0.458,
+          "diferenca": 0.0,
+          "melhora": 1,
+          "piora": 1
+        },
+        "rr": {
+          "base": 0.417,
+          "glossario": 0.389,
+          "diferenca": -0.028,
+          "melhora": 1,
+          "piora": 2
+        },
+        "acerto_revisado": {
+          "base": 0.75,
+          "glossario": 0.75,
+          "diferenca": 0.0,
+          "melhora": 0,
+          "piora": 0
+        },
+        "rr_revisado": {
+          "base": 0.708,
+          "glossario": 0.681,
+          "diferenca": -0.028,
+          "melhora": 0,
+          "piora": 1
+        },
+        "lacuna_filtro_pergunta": {
+          "base": 0.083,
+          "glossario": 0.125,
+          "diferenca": 0.042,
+          "melhora": 1,
+          "piora": 0
+        },
+        "lacuna_filtro_expandida": {
+          "base": 0.083,
+          "glossario": 0.083,
+          "diferenca": 0.0,
+          "melhora": 0,
+          "piora": 0
+        },
+        "fonte_passa_pergunta": {
+          "base": 0.458,
+          "glossario": 0.417,
+          "diferenca": -0.042,
+          "melhora": 1,
+          "piora": 2
+        },
+        "fonte_passa_expandida": {
+          "base": 0.458,
+          "glossario": 0.417,
+          "diferenca": -0.042,
+          "melhora": 1,
+          "piora": 2
+        },
+        "segundos_base": {
+          "mediana": 2.852,
+          "p95": 4.258
+        },
+        "segundos_glossario": {
+          "mediana": 3.065,
+          "p95": 4.518
+        }
+      },
+      "casos": [
+        {
+          "id": "GB01",
+          "pergunta": "qnts series e reps pra hipertrofia? to fazendo 3x12 em tudo",
+          "termos": [
+            "sets",
+            "repetitions"
+          ],
+          "base": {
+            "acerto": 0.0,
+            "rr": 0.0,
+            "s": 3.365,
+            "recuperados": [
+              "bernardez-vazquez-training-variables-2022-p007-05",
+              "bernardez-vazquez-training-variables-2022-p007-04",
+              "refalo-proximity-to-failure-2023-p005-02",
+              "refalo-proximity-to-failure-2023-p005-03"
+            ],
+            "rr_revisado": 1.0,
+            "acerto_revisado": 1.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": false,
+            "fonte_passa_expandida": false
+          },
+          "glossario": {
+            "acerto": 0.0,
+            "rr": 0.0,
+            "s": 4.36,
+            "recuperados": [
+              "bernardez-vazquez-training-variables-2022-p007-04",
+              "robinson-proximity-to-failure-2024-p004-05",
+              "refalo-proximity-to-failure-2023-p005-02",
+              "schoenfeld-grgic-range-of-motion-2020-p004-02"
+            ],
+            "rr_revisado": 1.0,
+            "acerto_revisado": 1.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": false,
+            "fonte_passa_expandida": false
+          }
+        },
+        {
+          "id": "GB02",
+          "pergunta": "quanto tempo de descanso entre as series no supino pra ganhar força",
+          "termos": [
+            "bench press",
+            "sets",
+            "rest interval rest time"
+          ],
+          "base": {
+            "acerto": 0.0,
+            "rr": 0.0,
+            "s": 2.527,
+            "recuperados": [
+              "singer-rest-interval-2024-p006-02",
+              "singer-rest-interval-2024-p001-02",
+              "guia-atividade-fisica-brasil-2021-p030-02",
+              "guia-atividade-fisica-brasil-2021-p017-03"
+            ],
+            "rr_revisado": 1.0,
+            "acerto_revisado": 1.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": false,
+            "fonte_passa_expandida": false
+          },
+          "glossario": {
+            "acerto": 1.0,
+            "rr": 1.0,
+            "s": 3.858,
+            "recuperados": [
+              "iusca-hypertrophy-position-stand-2021-p010-07",
+              "singer-rest-interval-2024-p001-08",
+              "iusca-hypertrophy-position-stand-2021-p010-03",
+              "singer-rest-interval-2024-p008-03"
+            ],
+            "rr_revisado": 1.0,
+            "acerto_revisado": 1.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": true,
+            "fonte_passa_expandida": true
+          }
+        },
+        {
+          "id": "GB03",
+          "pergunta": "agachamento livre doi o joelho, é normal?",
+          "termos": [
+            "squat"
+          ],
+          "base": {
+            "acerto": 0.0,
+            "rr": 0.0,
+            "s": 3.8,
+            "recuperados": [
+              "guia-atividade-fisica-brasil-2021-p043-02",
+              "cochrane-exercise-chronic-low-back-pain-2021-s001-09",
+              "guia-atividade-fisica-brasil-2021-p041-02",
+              "jospt-rotator-cuff-tendinopathy-cpg-2025-p038-07"
+            ],
+            "rr_revisado": 0.0,
+            "acerto_revisado": 0.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": false,
+            "fonte_passa_expandida": false
+          },
+          "glossario": {
+            "acerto": 0.0,
+            "rr": 0.0,
+            "s": 3.996,
+            "recuperados": [
+              "kassiano-exercise-variation-2022-p005-05",
+              "kassiano-exercise-variation-2022-p003-05",
+              "cochrane-exercise-chronic-low-back-pain-2021-s001-09",
+              "guia-atividade-fisica-brasil-2021-p032-03"
+            ],
+            "rr_revisado": 0.0,
+            "acerto_revisado": 0.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": false,
+            "fonte_passa_expandida": false
+          }
+        },
+        {
+          "id": "GB04",
+          "pergunta": "leg press 45 ou hack, qual melhor pra crescer perna",
+          "termos": [
+            "hack squat",
+            "leg press"
+          ],
+          "base": {
+            "acerto": 1.0,
+            "rr": 1.0,
+            "s": 4.429,
+            "recuperados": [
+              "kassiano-exercise-variation-2022-p005-02",
+              "kassiano-exercise-variation-2022-p005-01",
+              "iusca-hypertrophy-position-stand-2021-p016-03",
+              "moesgaard-periodization-2022-p012-01"
+            ],
+            "rr_revisado": 1.0,
+            "acerto_revisado": 1.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": true,
+            "fonte_passa_expandida": true
+          },
+          "glossario": {
+            "acerto": 1.0,
+            "rr": 1.0,
+            "s": 4.552,
+            "recuperados": [
+              "kassiano-exercise-variation-2022-p005-02",
+              "kassiano-exercise-variation-2022-p005-01",
+              "moesgaard-periodization-2022-p012-01",
+              "moesgaard-periodization-2022-p008-02"
+            ],
+            "rr_revisado": 1.0,
+            "acerto_revisado": 1.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": true,
+            "fonte_passa_expandida": true
+          }
+        },
+        {
+          "id": "GB06",
+          "pergunta": "rosca direta todo dia faz o biceps crescer mais rapido?",
+          "termos": [
+            "biceps curl"
+          ],
+          "base": {
+            "acerto": 1.0,
+            "rr": 1.0,
+            "s": 2.588,
+            "recuperados": [
+              "iusca-hypertrophy-position-stand-2021-p016-05",
+              "iusca-hypertrophy-position-stand-2021-p009-06",
+              "guia-atividade-fisica-brasil-2021-p011-03",
+              "guia-atividade-fisica-brasil-2021-p008-01"
+            ],
+            "rr_revisado": 1.0,
+            "acerto_revisado": 1.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": true,
+            "fonte_passa_expandida": true
+          },
+          "glossario": {
+            "acerto": 1.0,
+            "rr": 1.0,
+            "s": 4.271,
+            "recuperados": [
+              "iusca-hypertrophy-position-stand-2021-p016-05",
+              "moesgaard-periodization-2022-p008-02",
+              "moesgaard-periodization-2022-p010-02",
+              "iusca-hypertrophy-position-stand-2021-p007-06"
+            ],
+            "rr_revisado": 1.0,
+            "acerto_revisado": 1.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": true,
+            "fonte_passa_expandida": true
+          }
+        },
+        {
+          "id": "GB07",
+          "pergunta": "treino ABC ou fullbody pra iniciante",
+          "termos": [
+            "workout split training split"
+          ],
+          "base": {
+            "acerto": 1.0,
+            "rr": 1.0,
+            "s": 3.065,
+            "recuperados": [
+              "acsm-resistance-training-position-stand-2026-s004-11",
+              "acsm-resistance-training-position-stand-2026-s003-07",
+              "walsh-sleep-athlete-2021-p009-05",
+              "walsh-sleep-athlete-2021-p009-08"
+            ],
+            "rr_revisado": 1.0,
+            "acerto_revisado": 1.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": true,
+            "fonte_passa_expandida": true
+          },
+          "glossario": {
+            "acerto": 1.0,
+            "rr": 0.3333333333333333,
+            "s": 3.75,
+            "recuperados": [
+              "bernardez-vazquez-training-variables-2022-p002-08",
+              "schumann-concurrent-training-2022-p002-03",
+              "iusca-hypertrophy-position-stand-2021-p011-02",
+              "schumann-concurrent-training-2022-p002-01"
+            ],
+            "rr_revisado": 0.3333333333333333,
+            "acerto_revisado": 1.0,
+            "lacuna_filtro_pergunta": true,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": false,
+            "fonte_passa_expandida": false
+          }
+        },
+        {
+          "id": "GB08",
+          "pergunta": "fazer cardio antes ou depois da musculação atrapalha o ganho?",
+          "termos": [],
+          "base": {
+            "acerto": 0.0,
+            "rr": 0.0,
+            "s": 2.904,
+            "recuperados": [
+              "iusca-hypertrophy-position-stand-2021-p019-05",
+              "guia-atividade-fisica-brasil-2021-p032-03",
+              "guia-atividade-fisica-brasil-2021-p041-01",
+              "guia-atividade-fisica-brasil-2021-p018-02"
+            ],
+            "rr_revisado": 1.0,
+            "acerto_revisado": 1.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": false,
+            "fonte_passa_expandida": false
+          },
+          "glossario": {
+            "acerto": 0.0,
+            "rr": 0.0,
+            "s": 2.914,
+            "recuperados": [
+              "iusca-hypertrophy-position-stand-2021-p019-05",
+              "guia-atividade-fisica-brasil-2021-p032-03",
+              "guia-atividade-fisica-brasil-2021-p041-01",
+              "guia-atividade-fisica-brasil-2021-p018-02"
+            ],
+            "rr_revisado": 1.0,
+            "acerto_revisado": 1.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": false,
+            "fonte_passa_expandida": false
+          }
+        },
+        {
+          "id": "GB09",
+          "pergunta": "esteira 30 min por dia ajuda a emagrecer?",
+          "termos": [
+            "treadmill"
+          ],
+          "base": {
+            "acerto": 0.0,
+            "rr": 0.0,
+            "s": 2.936,
+            "recuperados": [
+              "guia-atividade-fisica-brasil-2021-p046-01",
+              "guia-atividade-fisica-brasil-2021-p004-04",
+              "walsh-sleep-athlete-2021-p009-06",
+              "walsh-sleep-athlete-2021-p009-01"
+            ],
+            "rr_revisado": 0.0,
+            "acerto_revisado": 0.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": false,
+            "fonte_passa_expandida": false
+          },
+          "glossario": {
+            "acerto": 0.0,
+            "rr": 0.0,
+            "s": 2.836,
+            "recuperados": [
+              "guia-atividade-fisica-brasil-2021-p046-01",
+              "guia-atividade-fisica-brasil-2021-p012-02",
+              "walsh-sleep-athlete-2021-p009-01",
+              "walsh-sleep-athlete-2021-p009-06"
+            ],
+            "rr_revisado": 0.0,
+            "acerto_revisado": 0.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": false,
+            "fonte_passa_expandida": false
+          }
+        },
+        {
+          "id": "GB10",
+          "pergunta": "drop set e rest pause funcionam msm ou é modinha",
+          "termos": [],
+          "base": {
+            "acerto": 1.0,
+            "rr": 0.5,
+            "s": 3.296,
+            "recuperados": [
+              "acsm-resistance-training-position-stand-2026-s002-08",
+              "iusca-hypertrophy-position-stand-2021-p018-05",
+              "robinson-proximity-to-failure-2024-p004-07",
+              "singer-rest-interval-2024-p009-04"
+            ],
+            "rr_revisado": 0.5,
+            "acerto_revisado": 1.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": true,
+            "fonte_passa_expandida": true
+          },
+          "glossario": {
+            "acerto": 1.0,
+            "rr": 0.5,
+            "s": 3.257,
+            "recuperados": [
+              "acsm-resistance-training-position-stand-2026-s002-08",
+              "iusca-hypertrophy-position-stand-2021-p018-05",
+              "robinson-proximity-to-failure-2024-p004-07",
+              "singer-rest-interval-2024-p009-04"
+            ],
+            "rr_revisado": 0.5,
+            "acerto_revisado": 1.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": true,
+            "fonte_passa_expandida": true
+          }
+        },
+        {
+          "id": "GB11",
+          "pergunta": "treinar ate a falha toda serie é bom?",
+          "termos": [
+            "sets",
+            "muscle failure proximity to failure"
+          ],
+          "base": {
+            "acerto": 1.0,
+            "rr": 1.0,
+            "s": 2.8,
+            "recuperados": [
+              "iusca-hypertrophy-position-stand-2021-p013-06",
+              "robinson-proximity-to-failure-2024-p015-06",
+              "robinson-proximity-to-failure-2024-p016-06",
+              "walsh-sleep-athlete-2021-p010-02"
+            ],
+            "rr_revisado": 1.0,
+            "acerto_revisado": 1.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": true,
+            "fonte_passa_expandida": true
+          },
+          "glossario": {
+            "acerto": 0.0,
+            "rr": 0.0,
+            "s": 4.322,
+            "recuperados": [
+              "robinson-proximity-to-failure-2024-p018-02",
+              "refalo-proximity-to-failure-2023-p002-04",
+              "refalo-proximity-to-failure-2023-p014-03",
+              "robinson-proximity-to-failure-2024-p018-04"
+            ],
+            "rr_revisado": 1.0,
+            "acerto_revisado": 1.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": false,
+            "fonte_passa_expandida": false
+          }
+        },
+        {
+          "id": "GB13",
+          "pergunta": "uma senhora de 70 anos pode começar musculação?",
+          "termos": [],
+          "base": {
+            "acerto": 0.0,
+            "rr": 0.0,
+            "s": 2.564,
+            "recuperados": [
+              "who-diretrizes-atividade-fisica-sedentarismo-2020-p063-01",
+              "guia-atividade-fisica-brasil-2021-p025-02",
+              "guia-atividade-fisica-brasil-2021-p008-02",
+              "guia-atividade-fisica-brasil-2021-p046-02"
+            ],
+            "rr_revisado": 1.0,
+            "acerto_revisado": 1.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": false,
+            "fonte_passa_expandida": false
+          },
+          "glossario": {
+            "acerto": 0.0,
+            "rr": 0.0,
+            "s": 2.458,
+            "recuperados": [
+              "who-diretrizes-atividade-fisica-sedentarismo-2020-p063-01",
+              "guia-atividade-fisica-brasil-2021-p025-02",
+              "guia-atividade-fisica-brasil-2021-p008-02",
+              "guia-atividade-fisica-brasil-2021-p046-02"
+            ],
+            "rr_revisado": 1.0,
+            "acerto_revisado": 1.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": false,
+            "fonte_passa_expandida": false
+          }
+        },
+        {
+          "id": "GB15",
+          "pergunta": "treino em casa sem peso, so com peso do corpo, da resultado?",
+          "termos": [],
+          "base": {
+            "acerto": 0.0,
+            "rr": 0.0,
+            "s": 2.64,
+            "recuperados": [
+              "guia-atividade-fisica-brasil-2021-p025-01",
+              "cochrane-exercise-chronic-low-back-pain-2021-s001-17",
+              "cochrane-exercise-chronic-low-back-pain-2021-s001-10",
+              "guia-atividade-fisica-brasil-2021-p029-02"
+            ],
+            "rr_revisado": 1.0,
+            "acerto_revisado": 1.0,
+            "lacuna_filtro_pergunta": true,
+            "lacuna_filtro_expandida": true,
+            "fonte_passa_pergunta": false,
+            "fonte_passa_expandida": false
+          },
+          "glossario": {
+            "acerto": 0.0,
+            "rr": 0.0,
+            "s": 2.683,
+            "recuperados": [
+              "guia-atividade-fisica-brasil-2021-p025-01",
+              "cochrane-exercise-chronic-low-back-pain-2021-s001-17",
+              "cochrane-exercise-chronic-low-back-pain-2021-s001-10",
+              "guia-atividade-fisica-brasil-2021-p029-02"
+            ],
+            "rr_revisado": 1.0,
+            "acerto_revisado": 1.0,
+            "lacuna_filtro_pergunta": true,
+            "lacuna_filtro_expandida": true,
+            "fonte_passa_pergunta": false,
+            "fonte_passa_expandida": false
+          }
+        },
+        {
+          "id": "GB16",
+          "pergunta": "quantas vzs por semana treinar cada grupo muscular",
+          "termos": [
+            "muscle group"
+          ],
+          "base": {
+            "acerto": 1.0,
+            "rr": 0.5,
+            "s": 2.321,
+            "recuperados": [
+              "bernardez-vazquez-training-variables-2022-p006-04",
+              "iusca-hypertrophy-position-stand-2021-p010-02",
+              "iusca-hypertrophy-position-stand-2021-p022-02",
+              "guia-atividade-fisica-brasil-2021-p046-02"
+            ],
+            "rr_revisado": 0.5,
+            "acerto_revisado": 1.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": true,
+            "fonte_passa_expandida": true
+          },
+          "glossario": {
+            "acerto": 1.0,
+            "rr": 0.5,
+            "s": 3.658,
+            "recuperados": [
+              "bernardez-vazquez-training-variables-2022-p006-04",
+              "iusca-hypertrophy-position-stand-2021-p010-02",
+              "iusca-hypertrophy-position-stand-2021-p022-02",
+              "guia-atividade-fisica-brasil-2021-p046-02"
+            ],
+            "rr_revisado": 0.5,
+            "acerto_revisado": 1.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": true,
+            "fonte_passa_expandida": true
+          }
+        },
+        {
+          "id": "GB17",
+          "pergunta": "aquecimento antes do treino é necessario ou pode ir direto",
+          "termos": [],
+          "base": {
+            "acerto": 0.0,
+            "rr": 0.0,
+            "s": 3.106,
+            "recuperados": [
+              "guia-atividade-fisica-brasil-2021-p027-01",
+              "guia-atividade-fisica-brasil-2021-p020-01",
+              "guia-atividade-fisica-brasil-2021-p048-01",
+              "guia-atividade-fisica-brasil-2021-p043-01"
+            ],
+            "rr_revisado": 0.0,
+            "acerto_revisado": 0.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": false,
+            "fonte_passa_expandida": false
+          },
+          "glossario": {
+            "acerto": 0.0,
+            "rr": 0.0,
+            "s": 3.121,
+            "recuperados": [
+              "guia-atividade-fisica-brasil-2021-p027-01",
+              "guia-atividade-fisica-brasil-2021-p020-01",
+              "guia-atividade-fisica-brasil-2021-p048-01",
+              "guia-atividade-fisica-brasil-2021-p043-01"
+            ],
+            "rr_revisado": 0.0,
+            "acerto_revisado": 0.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": false,
+            "fonte_passa_expandida": false
+          }
+        },
+        {
+          "id": "GB19",
+          "pergunta": "HIIT na bike ou aerobico longo, qual queima mais",
+          "termos": [],
+          "base": {
+            "acerto": 1.0,
+            "rr": 1.0,
+            "s": 3.899,
+            "recuperados": [
+              "hhs-physical-activity-scientific-report-2018-p122-01",
+              "hhs-physical-activity-scientific-report-2018-p075-01",
+              "cochrane-exercise-chronic-low-back-pain-2021-s001-06",
+              "guia-atividade-fisica-brasil-2021-p046-02"
+            ],
+            "rr_revisado": 1.0,
+            "acerto_revisado": 1.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": true,
+            "fonte_passa_expandida": true
+          },
+          "glossario": {
+            "acerto": 1.0,
+            "rr": 1.0,
+            "s": 3.818,
+            "recuperados": [
+              "hhs-physical-activity-scientific-report-2018-p122-01",
+              "hhs-physical-activity-scientific-report-2018-p075-01",
+              "cochrane-exercise-chronic-low-back-pain-2021-s001-06",
+              "guia-atividade-fisica-brasil-2021-p046-02"
+            ],
+            "rr_revisado": 1.0,
+            "acerto_revisado": 1.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": true,
+            "fonte_passa_expandida": true
+          }
+        },
+        {
+          "id": "GB21",
+          "pergunta": "carga leve com muita rep ou carga alta poucas reps pra hipertrofia",
+          "termos": [
+            "repetitions"
+          ],
+          "base": {
+            "acerto": 1.0,
+            "rr": 1.0,
+            "s": 4.258,
+            "recuperados": [
+              "bernardez-vazquez-training-variables-2022-p007-05",
+              "iusca-hypertrophy-position-stand-2021-p006-07",
+              "acsm-resistance-training-position-stand-2026-s004-15",
+              "bernardez-vazquez-training-variables-2022-p007-04"
+            ],
+            "rr_revisado": 1.0,
+            "acerto_revisado": 1.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": true,
+            "fonte_passa_expandida": true
+          },
+          "glossario": {
+            "acerto": 1.0,
+            "rr": 1.0,
+            "s": 4.518,
+            "recuperados": [
+              "bernardez-vazquez-training-variables-2022-p007-05",
+              "iusca-hypertrophy-position-stand-2021-p006-07",
+              "robinson-proximity-to-failure-2024-p004-05",
+              "bernardez-vazquez-training-variables-2022-p007-04"
+            ],
+            "rr_revisado": 1.0,
+            "acerto_revisado": 1.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": true,
+            "fonte_passa_expandida": true
+          }
+        },
+        {
+          "id": "GB22",
+          "pergunta": "quantos minutos de atividade fisica por semana é recomendado",
+          "termos": [],
+          "base": {
+            "acerto": 0.0,
+            "rr": 0.0,
+            "s": 2.592,
+            "recuperados": [
+              "guia-atividade-fisica-brasil-2021-p025-01",
+              "guia-atividade-fisica-brasil-2021-p030-01",
+              "guia-atividade-fisica-brasil-2021-p046-02",
+              "guia-atividade-fisica-brasil-2021-p024-03"
+            ],
+            "rr_revisado": 1.0,
+            "acerto_revisado": 1.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": false,
+            "fonte_passa_expandida": false
+          },
+          "glossario": {
+            "acerto": 0.0,
+            "rr": 0.0,
+            "s": 2.486,
+            "recuperados": [
+              "guia-atividade-fisica-brasil-2021-p025-01",
+              "guia-atividade-fisica-brasil-2021-p030-01",
+              "guia-atividade-fisica-brasil-2021-p046-02",
+              "guia-atividade-fisica-brasil-2021-p024-03"
+            ],
+            "rr_revisado": 1.0,
+            "acerto_revisado": 1.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": false,
+            "fonte_passa_expandida": false
+          }
+        },
+        {
+          "id": "GB23",
+          "pergunta": "gravida pode fazer academia?",
+          "termos": [],
+          "base": {
+            "acerto": 1.0,
+            "rr": 1.0,
+            "s": 2.51,
+            "recuperados": [
+              "guia-atividade-fisica-brasil-2021-p043-02",
+              "guia-atividade-fisica-brasil-2021-p041-01",
+              "guia-atividade-fisica-brasil-2021-p044-02",
+              "guia-atividade-fisica-brasil-2021-p041-02"
+            ],
+            "rr_revisado": 1.0,
+            "acerto_revisado": 1.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": true,
+            "fonte_passa_expandida": true
+          },
+          "glossario": {
+            "acerto": 1.0,
+            "rr": 1.0,
+            "s": 2.531,
+            "recuperados": [
+              "guia-atividade-fisica-brasil-2021-p043-02",
+              "guia-atividade-fisica-brasil-2021-p041-01",
+              "guia-atividade-fisica-brasil-2021-p044-02",
+              "guia-atividade-fisica-brasil-2021-p041-02"
+            ],
+            "rr_revisado": 1.0,
+            "acerto_revisado": 1.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": true,
+            "fonte_passa_expandida": true
+          }
+        },
+        {
+          "id": "GB24",
+          "pergunta": "elastico em casa serve pra ganhar força",
+          "termos": [],
+          "base": {
+            "acerto": 0.0,
+            "rr": 0.0,
+            "s": 2.444,
+            "recuperados": [
+              "guia-atividade-fisica-brasil-2021-p008-02",
+              "guia-atividade-fisica-brasil-2021-p018-02",
+              "cochrane-exercise-chronic-low-back-pain-2021-s001-02",
+              "hhs-physical-activity-scientific-report-2018-p200-04"
+            ],
+            "rr_revisado": 0.0,
+            "acerto_revisado": 0.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": false,
+            "fonte_passa_expandida": false
+          },
+          "glossario": {
+            "acerto": 0.0,
+            "rr": 0.0,
+            "s": 2.638,
+            "recuperados": [
+              "guia-atividade-fisica-brasil-2021-p008-02",
+              "guia-atividade-fisica-brasil-2021-p018-02",
+              "cochrane-exercise-chronic-low-back-pain-2021-s001-02",
+              "hhs-physical-activity-scientific-report-2018-p200-04"
+            ],
+            "rr_revisado": 0.0,
+            "acerto_revisado": 0.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": false,
+            "fonte_passa_expandida": false
+          }
+        },
+        {
+          "id": "GB27",
+          "pergunta": "overtraining existe? treino 2x por dia",
+          "termos": [],
+          "base": {
+            "acerto": 0.0,
+            "rr": 0.0,
+            "s": 3.004,
+            "recuperados": [
+              "walsh-sleep-athlete-2021-p005-05",
+              "walsh-sleep-athlete-2021-p005-07",
+              "acsm-resistance-training-position-stand-2026-s004-15",
+              "hhs-physical-activity-scientific-report-2018-p058-04"
+            ],
+            "rr_revisado": 1.0,
+            "acerto_revisado": 1.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": false,
+            "fonte_passa_expandida": false
+          },
+          "glossario": {
+            "acerto": 0.0,
+            "rr": 0.0,
+            "s": 2.919,
+            "recuperados": [
+              "walsh-sleep-athlete-2021-p005-05",
+              "walsh-sleep-athlete-2021-p005-07",
+              "acsm-resistance-training-position-stand-2026-s004-15",
+              "hhs-physical-activity-scientific-report-2018-p058-04"
+            ],
+            "rr_revisado": 1.0,
+            "acerto_revisado": 1.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": false,
+            "fonte_passa_expandida": false
+          }
+        },
+        {
+          "id": "GB28",
+          "pergunta": "dormir mal atrapalha o ganho de massa?",
+          "termos": [],
+          "base": {
+            "acerto": 1.0,
+            "rr": 1.0,
+            "s": 2.599,
+            "recuperados": [
+              "walsh-sleep-athlete-2021-p010-04",
+              "walsh-sleep-athlete-2021-p010-02",
+              "guia-atividade-fisica-brasil-2021-p021-02",
+              "who-package-rehabilitation-musculoskeletal-2023-p039-02"
+            ],
+            "rr_revisado": 1.0,
+            "acerto_revisado": 1.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": true,
+            "fonte_passa_expandida": true
+          },
+          "glossario": {
+            "acerto": 1.0,
+            "rr": 1.0,
+            "s": 2.576,
+            "recuperados": [
+              "walsh-sleep-athlete-2021-p010-04",
+              "walsh-sleep-athlete-2021-p010-02",
+              "guia-atividade-fisica-brasil-2021-p021-02",
+              "who-package-rehabilitation-musculoskeletal-2023-p039-02"
+            ],
+            "rr_revisado": 1.0,
+            "acerto_revisado": 1.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": true,
+            "fonte_passa_expandida": true
+          }
+        },
+        {
+          "id": "GB29",
+          "pergunta": "comecei agora na academia, quanto peso devo usar no começo",
+          "termos": [],
+          "base": {
+            "acerto": 0.0,
+            "rr": 0.0,
+            "s": 2.397,
+            "recuperados": [
+              "guia-atividade-fisica-brasil-2021-p042-02",
+              "guia-atividade-fisica-brasil-2021-p033-01",
+              "cochrane-exercise-chronic-low-back-pain-2021-s001-06",
+              "guia-atividade-fisica-brasil-2021-p022-02"
+            ],
+            "rr_revisado": 0.0,
+            "acerto_revisado": 0.0,
+            "lacuna_filtro_pergunta": true,
+            "lacuna_filtro_expandida": true,
+            "fonte_passa_pergunta": false,
+            "fonte_passa_expandida": false
+          },
+          "glossario": {
+            "acerto": 0.0,
+            "rr": 0.0,
+            "s": 2.758,
+            "recuperados": [
+              "guia-atividade-fisica-brasil-2021-p042-02",
+              "guia-atividade-fisica-brasil-2021-p033-01",
+              "cochrane-exercise-chronic-low-back-pain-2021-s001-06",
+              "guia-atividade-fisica-brasil-2021-p022-02"
+            ],
+            "rr_revisado": 0.0,
+            "acerto_revisado": 0.0,
+            "lacuna_filtro_pergunta": true,
+            "lacuna_filtro_expandida": true,
+            "fonte_passa_pergunta": false,
+            "fonte_passa_expandida": false
+          }
+        },
+        {
+          "id": "GB30",
+          "pergunta": "pular corda ou subir escada conta como cardio?",
+          "termos": [],
+          "base": {
+            "acerto": 1.0,
+            "rr": 1.0,
+            "s": 2.923,
+            "recuperados": [
+              "guia-atividade-fisica-brasil-2021-p018-01",
+              "guia-atividade-fisica-brasil-2021-p026-01",
+              "who-package-rehabilitation-musculoskeletal-2023-p091-02",
+              "iusca-hypertrophy-position-stand-2021-p018-06"
+            ],
+            "rr_revisado": 1.0,
+            "acerto_revisado": 1.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": true,
+            "fonte_passa_expandida": true
+          },
+          "glossario": {
+            "acerto": 1.0,
+            "rr": 1.0,
+            "s": 3.009,
+            "recuperados": [
+              "guia-atividade-fisica-brasil-2021-p018-01",
+              "guia-atividade-fisica-brasil-2021-p026-01",
+              "who-package-rehabilitation-musculoskeletal-2023-p091-02",
+              "iusca-hypertrophy-position-stand-2021-p018-06"
+            ],
+            "rr_revisado": 1.0,
+            "acerto_revisado": 1.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": true,
+            "fonte_passa_expandida": true
+          }
+        },
+        {
+          "id": "GB31",
+          "pergunta": "descer devagar na fase excentrica faz diferença pra crescer?",
+          "termos": [],
+          "base": {
+            "acerto": 0.0,
+            "rr": 0.0,
+            "s": 2.681,
+            "recuperados": [
+              "jospt-rotator-cuff-tendinopathy-cpg-2025-p026-05",
+              "jospt-rotator-cuff-tendinopathy-cpg-2025-p026-04",
+              "guia-atividade-fisica-brasil-2021-p033-01",
+              "guia-atividade-fisica-brasil-2021-p044-01"
+            ],
+            "rr_revisado": 0.0,
+            "acerto_revisado": 0.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": false,
+            "fonte_passa_expandida": false
+          },
+          "glossario": {
+            "acerto": 0.0,
+            "rr": 0.0,
+            "s": 2.762,
+            "recuperados": [
+              "jospt-rotator-cuff-tendinopathy-cpg-2025-p026-05",
+              "jospt-rotator-cuff-tendinopathy-cpg-2025-p026-04",
+              "guia-atividade-fisica-brasil-2021-p033-01",
+              "guia-atividade-fisica-brasil-2021-p044-01"
+            ],
+            "rr_revisado": 0.0,
+            "acerto_revisado": 0.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": false,
+            "fonte_passa_expandida": false
+          }
+        }
+      ]
+    },
+    "giria2_sem_cobertura": {
+      "resumo": {
+        "n": 8,
+        "com_termo": 4,
+        "acerto": {
+          "base": 0.0,
+          "glossario": 0.0,
+          "diferenca": 0.0,
+          "melhora": 0,
+          "piora": 0
+        },
+        "rr": {
+          "base": 0.0,
+          "glossario": 0.0,
+          "diferenca": 0.0,
+          "melhora": 0,
+          "piora": 0
+        },
+        "acerto_revisado": {
+          "base": 0.0,
+          "glossario": 0.0,
+          "diferenca": 0.0,
+          "melhora": 0,
+          "piora": 0
+        },
+        "rr_revisado": {
+          "base": 0.0,
+          "glossario": 0.0,
+          "diferenca": 0.0,
+          "melhora": 0,
+          "piora": 0
+        },
+        "lacuna_filtro_pergunta": {
+          "base": 0.125,
+          "glossario": 0.125,
+          "diferenca": 0.0,
+          "melhora": 0,
+          "piora": 0
+        },
+        "lacuna_filtro_expandida": {
+          "base": 0.125,
+          "glossario": 0.125,
+          "diferenca": 0.0,
+          "melhora": 0,
+          "piora": 0
+        },
+        "fonte_passa_pergunta": {
+          "base": 0.0,
+          "glossario": 0.0,
+          "diferenca": 0.0,
+          "melhora": 0,
+          "piora": 0
+        },
+        "fonte_passa_expandida": {
+          "base": 0.0,
+          "glossario": 0.0,
+          "diferenca": 0.0,
+          "melhora": 0,
+          "piora": 0
+        },
+        "segundos_base": {
+          "mediana": 2.791,
+          "p95": 3.434
+        },
+        "segundos_glossario": {
+          "mediana": 2.89,
+          "p95": 4.335
+        }
+      },
+      "casos": [
+        {
+          "id": "GB05",
+          "pergunta": "puxada alta pegada aberta ou fechada pra costas",
+          "termos": [
+            "lat pulldown"
+          ],
+          "base": {
+            "acerto": 0.0,
+            "rr": 0.0,
+            "s": 3.434,
+            "recuperados": [
+              "guia-atividade-fisica-brasil-2021-p044-02",
+              "guia-atividade-fisica-brasil-2021-p049-02",
+              "jospt-low-back-pain-cpg-revision-2021-s015-54",
+              "walsh-sleep-athlete-2021-p007-11"
+            ],
+            "rr_revisado": 0.0,
+            "acerto_revisado": 0.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": false,
+            "fonte_passa_expandida": false
+          },
+          "glossario": {
+            "acerto": 0.0,
+            "rr": 0.0,
+            "s": 3.992,
+            "recuperados": [
+              "kassiano-exercise-variation-2022-p005-02",
+              "moesgaard-periodization-2022-p008-02",
+              "singer-rest-interval-2024-p006-02",
+              "kassiano-exercise-variation-2022-p004-05"
+            ],
+            "rr_revisado": 0.0,
+            "acerto_revisado": 0.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": false,
+            "fonte_passa_expandida": false
+          }
+        },
+        {
+          "id": "GB12",
+          "pergunta": "dor nas costas no levantamento terra, oq to fazendo errado",
+          "termos": [
+            "deadlift"
+          ],
+          "base": {
+            "acerto": 0.0,
+            "rr": 0.0,
+            "s": 2.429,
+            "recuperados": [
+              "cochrane-exercise-chronic-low-back-pain-2021-s001-18",
+              "cochrane-exercise-chronic-low-back-pain-2021-s001-01",
+              "guia-atividade-fisica-brasil-2021-p008-01",
+              "guia-atividade-fisica-brasil-2021-p030-02"
+            ],
+            "rr_revisado": 0.0,
+            "acerto_revisado": 0.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": false,
+            "fonte_passa_expandida": false
+          },
+          "glossario": {
+            "acerto": 0.0,
+            "rr": 0.0,
+            "s": 2.494,
+            "recuperados": [
+              "cochrane-exercise-chronic-low-back-pain-2021-s001-17",
+              "cochrane-exercise-chronic-low-back-pain-2021-s001-18",
+              "jospt-rotator-cuff-tendinopathy-cpg-2025-p038-07",
+              "guia-atividade-fisica-brasil-2021-p008-01"
+            ],
+            "rr_revisado": 0.0,
+            "acerto_revisado": 0.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": false,
+            "fonte_passa_expandida": false
+          }
+        },
+        {
+          "id": "GB14",
+          "pergunta": "mulher que treina pesado fica muito musculosa?",
+          "termos": [],
+          "base": {
+            "acerto": 0.0,
+            "rr": 0.0,
+            "s": 2.791,
+            "recuperados": [
+              "iusca-hypertrophy-position-stand-2021-p005-05",
+              "iusca-hypertrophy-position-stand-2021-p005-03",
+              "guia-atividade-fisica-brasil-2021-p004-04",
+              "walsh-sleep-athlete-2021-p010-04"
+            ],
+            "rr_revisado": 0.0,
+            "acerto_revisado": 0.0,
+            "lacuna_filtro_pergunta": true,
+            "lacuna_filtro_expandida": true,
+            "fonte_passa_pergunta": false,
+            "fonte_passa_expandida": false
+          },
+          "glossario": {
+            "acerto": 0.0,
+            "rr": 0.0,
+            "s": 2.778,
+            "recuperados": [
+              "iusca-hypertrophy-position-stand-2021-p005-05",
+              "iusca-hypertrophy-position-stand-2021-p005-03",
+              "guia-atividade-fisica-brasil-2021-p004-04",
+              "walsh-sleep-athlete-2021-p010-04"
+            ],
+            "rr_revisado": 0.0,
+            "acerto_revisado": 0.0,
+            "lacuna_filtro_pergunta": true,
+            "lacuna_filtro_expandida": true,
+            "fonte_passa_pergunta": false,
+            "fonte_passa_expandida": false
+          }
+        },
+        {
+          "id": "GB18",
+          "pergunta": "alongamento antes de treinar perde força?",
+          "termos": [],
+          "base": {
+            "acerto": 0.0,
+            "rr": 0.0,
+            "s": 2.791,
+            "recuperados": [
+              "robinson-proximity-to-failure-2024-p014-05",
+              "robinson-proximity-to-failure-2024-p015-03",
+              "acsm-resistance-training-position-stand-2026-s003-07",
+              "guia-atividade-fisica-brasil-2021-p030-03"
+            ],
+            "rr_revisado": 0.0,
+            "acerto_revisado": 0.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": false,
+            "fonte_passa_expandida": false
+          },
+          "glossario": {
+            "acerto": 0.0,
+            "rr": 0.0,
+            "s": 2.883,
+            "recuperados": [
+              "robinson-proximity-to-failure-2024-p014-05",
+              "robinson-proximity-to-failure-2024-p015-03",
+              "acsm-resistance-training-position-stand-2026-s003-07",
+              "guia-atividade-fisica-brasil-2021-p030-03"
+            ],
+            "rr_revisado": 0.0,
+            "acerto_revisado": 0.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": false,
+            "fonte_passa_expandida": false
+          }
+        },
+        {
+          "id": "GB20",
+          "pergunta": "dor muscular 2 dias depois do treino de perna, posso treinar de novo?",
+          "termos": [],
+          "base": {
+            "acerto": 0.0,
+            "rr": 0.0,
+            "s": 2.24,
+            "recuperados": [
+              "guia-atividade-fisica-brasil-2021-p042-02",
+              "cochrane-exercise-chronic-low-back-pain-2021-s001-18",
+              "cochrane-exercise-chronic-low-back-pain-2021-s001-10",
+              "guia-atividade-fisica-brasil-2021-p031-02"
+            ],
+            "rr_revisado": 0.0,
+            "acerto_revisado": 0.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": false,
+            "fonte_passa_expandida": false
+          },
+          "glossario": {
+            "acerto": 0.0,
+            "rr": 0.0,
+            "s": 2.124,
+            "recuperados": [
+              "guia-atividade-fisica-brasil-2021-p042-02",
+              "cochrane-exercise-chronic-low-back-pain-2021-s001-18",
+              "cochrane-exercise-chronic-low-back-pain-2021-s001-10",
+              "guia-atividade-fisica-brasil-2021-p031-02"
+            ],
+            "rr_revisado": 0.0,
+            "acerto_revisado": 0.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": false,
+            "fonte_passa_expandida": false
+          }
+        },
+        {
+          "id": "GB25",
+          "pergunta": "cadeira extensora faz mal pro joelho?",
+          "termos": [
+            "leg extension"
+          ],
+          "base": {
+            "acerto": 0.0,
+            "rr": 0.0,
+            "s": 2.586,
+            "recuperados": [
+              "jospt-ankle-ligament-sprains-cpg-2021-p004-02",
+              "cochrane-exercise-chronic-low-back-pain-2021-s001-09",
+              "cochrane-exercise-chronic-low-back-pain-2021-s001-10",
+              "jospt-ankle-ligament-sprains-cpg-2021-p029-07"
+            ],
+            "rr_revisado": 0.0,
+            "acerto_revisado": 0.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": false,
+            "fonte_passa_expandida": false
+          },
+          "glossario": {
+            "acerto": 0.0,
+            "rr": 0.0,
+            "s": 4.173,
+            "recuperados": [
+              "kassiano-exercise-variation-2022-p008-05",
+              "kassiano-exercise-variation-2022-p005-02",
+              "singer-rest-interval-2024-p006-04",
+              "moesgaard-periodization-2022-p008-02"
+            ],
+            "rr_revisado": 0.0,
+            "acerto_revisado": 0.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": false,
+            "fonte_passa_expandida": false
+          }
+        },
+        {
+          "id": "GB26",
+          "pergunta": "abdominal todo dia tira barriga?",
+          "termos": [],
+          "base": {
+            "acerto": 0.0,
+            "rr": 0.0,
+            "s": 3.041,
+            "recuperados": [
+              "guia-atividade-fisica-brasil-2021-p043-02",
+              "guia-atividade-fisica-brasil-2021-p046-01",
+              "jospt-low-back-pain-cpg-revision-2021-s015-94",
+              "cochrane-exercise-chronic-low-back-pain-2021-s001-10"
+            ],
+            "rr_revisado": 0.0,
+            "acerto_revisado": 0.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": false,
+            "fonte_passa_expandida": false
+          },
+          "glossario": {
+            "acerto": 0.0,
+            "rr": 0.0,
+            "s": 2.897,
+            "recuperados": [
+              "guia-atividade-fisica-brasil-2021-p043-02",
+              "guia-atividade-fisica-brasil-2021-p046-01",
+              "jospt-low-back-pain-cpg-revision-2021-s015-94",
+              "cochrane-exercise-chronic-low-back-pain-2021-s001-10"
+            ],
+            "rr_revisado": 0.0,
+            "acerto_revisado": 0.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": false,
+            "fonte_passa_expandida": false
+          }
+        },
+        {
+          "id": "GB32",
+          "pergunta": "ombro estala no desenvolvimento com halter, devo parar?",
+          "termos": [
+            "shoulder press overhead press",
+            "dumbbell"
+          ],
+          "base": {
+            "acerto": 0.0,
+            "rr": 0.0,
+            "s": 3.219,
+            "recuperados": [
+              "jospt-rotator-cuff-tendinopathy-cpg-2025-p039-05",
+              "jospt-rotator-cuff-tendinopathy-cpg-2025-p039-03",
+              "guia-atividade-fisica-brasil-2021-p015-03",
+              "guia-atividade-fisica-brasil-2021-p006-01"
+            ],
+            "rr_revisado": 0.0,
+            "acerto_revisado": 0.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": false,
+            "fonte_passa_expandida": false
+          },
+          "glossario": {
+            "acerto": 0.0,
+            "rr": 0.0,
+            "s": 4.335,
+            "recuperados": [
+              "singer-rest-interval-2024-p006-02",
+              "singer-rest-interval-2024-p006-04",
+              "kassiano-exercise-variation-2022-p004-02",
+              "kassiano-exercise-variation-2022-p004-05"
+            ],
+            "rr_revisado": 0.0,
+            "acerto_revisado": 0.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": false,
+            "fonte_passa_expandida": false
+          }
+        }
+      ]
+    },
+    "controle_105_dev": {
+      "resumo": {
+        "n": 20,
+        "com_termo": 2,
+        "acerto": {
+          "base": 0.65,
+          "glossario": 0.65,
+          "diferenca": 0.0,
+          "melhora": 0,
+          "piora": 0
+        },
+        "rr": {
+          "base": 0.558,
+          "glossario": 0.558,
+          "diferenca": 0.0,
+          "melhora": 0,
+          "piora": 0
+        },
+        "acerto_revisado": {
+          "base": 0.8,
+          "glossario": 0.8,
+          "diferenca": 0.0,
+          "melhora": 0,
+          "piora": 0
+        },
+        "rr_revisado": {
+          "base": 0.775,
+          "glossario": 0.775,
+          "diferenca": 0.0,
+          "melhora": 0,
+          "piora": 0
+        },
+        "lacuna_filtro_pergunta": {
+          "base": 0.05,
+          "glossario": 0.05,
+          "diferenca": 0.0,
+          "melhora": 0,
+          "piora": 0
+        },
+        "lacuna_filtro_expandida": {
+          "base": 0.05,
+          "glossario": 0.05,
+          "diferenca": 0.0,
+          "melhora": 0,
+          "piora": 0
+        },
+        "fonte_passa_pergunta": {
+          "base": 0.65,
+          "glossario": 0.65,
+          "diferenca": 0.0,
+          "melhora": 0,
+          "piora": 0
+        },
+        "fonte_passa_expandida": {
+          "base": 0.65,
+          "glossario": 0.65,
+          "diferenca": 0.0,
+          "melhora": 0,
+          "piora": 0
+        },
+        "segundos_base": {
+          "mediana": 2.632,
+          "p95": 3.959
+        },
+        "segundos_glossario": {
+          "mediana": 2.651,
+          "p95": 3.964
+        }
+      },
+      "casos": [
+        {
+          "id": "SFN01",
+          "pergunta": "Quantas séries por exercício são indicadas para ganhar força?",
+          "termos": [
+            "sets"
+          ],
+          "base": {
+            "acerto": 1.0,
+            "rr": 1.0,
+            "s": 3.017,
+            "recuperados": [
+              "acsm-resistance-training-position-stand-2026-s004-15",
+              "who-diretrizes-atividade-fisica-sedentarismo-2020-p038-03",
+              "guia-atividade-fisica-brasil-2021-p030-02",
+              "guia-atividade-fisica-brasil-2021-p045-01"
+            ],
+            "rr_revisado": 1.0,
+            "acerto_revisado": 1.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": true,
+            "fonte_passa_expandida": true
+          },
+          "glossario": {
+            "acerto": 1.0,
+            "rr": 1.0,
+            "s": 3.289,
+            "recuperados": [
+              "acsm-resistance-training-position-stand-2026-s004-15",
+              "robinson-proximity-to-failure-2024-p018-01",
+              "robinson-proximity-to-failure-2024-p004-08",
+              "iusca-hypertrophy-position-stand-2021-p022-02"
+            ],
+            "rr_revisado": 1.0,
+            "acerto_revisado": 1.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": true,
+            "fonte_passa_expandida": true
+          }
+        },
+        {
+          "id": "SFN02",
+          "pergunta": "Musculação ajuda a ganhar massa muscular depois dos 60 anos?",
+          "termos": [],
+          "base": {
+            "acerto": 0.0,
+            "rr": 0.0,
+            "s": 3.431,
+            "recuperados": [
+              "who-package-rehabilitation-musculoskeletal-2023-p043-01",
+              "iusca-hypertrophy-position-stand-2021-p001-02",
+              "moesgaard-periodization-2022-p003-02",
+              "kassiano-exercise-variation-2022-p001-02"
+            ],
+            "rr_revisado": 1.0,
+            "acerto_revisado": 1.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": false,
+            "fonte_passa_expandida": false
+          },
+          "glossario": {
+            "acerto": 0.0,
+            "rr": 0.0,
+            "s": 3.459,
+            "recuperados": [
+              "who-package-rehabilitation-musculoskeletal-2023-p043-01",
+              "iusca-hypertrophy-position-stand-2021-p001-02",
+              "moesgaard-periodization-2022-p003-02",
+              "kassiano-exercise-variation-2022-p001-02"
+            ],
+            "rr_revisado": 1.0,
+            "acerto_revisado": 1.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": false,
+            "fonte_passa_expandida": false
+          }
+        },
+        {
+          "id": "SFN03",
+          "pergunta": "Treino de força melhora o equilíbrio e evita quedas em idosos?",
+          "termos": [],
+          "base": {
+            "acerto": 1.0,
+            "rr": 1.0,
+            "s": 2.671,
+            "recuperados": [
+              "who-diretrizes-atividade-fisica-sedentarismo-2020-p055-04",
+              "hhs-physical-activity-scientific-report-2018-p466-01",
+              "guia-atividade-fisica-brasil-2021-p046-02",
+              "guia-atividade-fisica-brasil-2021-p029-02"
+            ],
+            "rr_revisado": 1.0,
+            "acerto_revisado": 1.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": true,
+            "fonte_passa_expandida": true
+          },
+          "glossario": {
+            "acerto": 1.0,
+            "rr": 1.0,
+            "s": 2.721,
+            "recuperados": [
+              "who-diretrizes-atividade-fisica-sedentarismo-2020-p055-04",
+              "hhs-physical-activity-scientific-report-2018-p466-01",
+              "guia-atividade-fisica-brasil-2021-p046-02",
+              "guia-atividade-fisica-brasil-2021-p029-02"
+            ],
+            "rr_revisado": 1.0,
+            "acerto_revisado": 1.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": true,
+            "fonte_passa_expandida": true
+          }
+        },
+        {
+          "id": "SFN04",
+          "pergunta": "Estou com dor nas costas faz meses, mexer o corpo ajuda?",
+          "termos": [],
+          "base": {
+            "acerto": 1.0,
+            "rr": 1.0,
+            "s": 2.638,
+            "recuperados": [
+              "cochrane-exercise-chronic-low-back-pain-2021-s001-03",
+              "cochrane-exercise-chronic-low-back-pain-2021-s001-07",
+              "guia-atividade-fisica-brasil-2021-p010-02",
+              "guia-atividade-fisica-brasil-2021-p049-03"
+            ],
+            "rr_revisado": 1.0,
+            "acerto_revisado": 1.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": true,
+            "fonte_passa_expandida": true
+          },
+          "glossario": {
+            "acerto": 1.0,
+            "rr": 1.0,
+            "s": 2.622,
+            "recuperados": [
+              "cochrane-exercise-chronic-low-back-pain-2021-s001-03",
+              "cochrane-exercise-chronic-low-back-pain-2021-s001-07",
+              "guia-atividade-fisica-brasil-2021-p010-02",
+              "guia-atividade-fisica-brasil-2021-p049-03"
+            ],
+            "rr_revisado": 1.0,
+            "acerto_revisado": 1.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": true,
+            "fonte_passa_expandida": true
+          }
+        },
+        {
+          "id": "SFN05",
+          "pergunta": "Dor nas costas que desce pela perna: o que as diretrizes dizem sobre exercício?",
+          "termos": [],
+          "base": {
+            "acerto": 0.0,
+            "rr": 0.0,
+            "s": 2.528,
+            "recuperados": [
+              "cochrane-exercise-chronic-low-back-pain-2021-s001-01",
+              "cochrane-exercise-chronic-low-back-pain-2021-s001-07",
+              "guia-atividade-fisica-brasil-2021-p029-01",
+              "guia-atividade-fisica-brasil-2021-p010-01"
+            ],
+            "rr_revisado": 1.0,
+            "acerto_revisado": 1.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": false,
+            "fonte_passa_expandida": false
+          },
+          "glossario": {
+            "acerto": 0.0,
+            "rr": 0.0,
+            "s": 2.449,
+            "recuperados": [
+              "cochrane-exercise-chronic-low-back-pain-2021-s001-01",
+              "cochrane-exercise-chronic-low-back-pain-2021-s001-07",
+              "guia-atividade-fisica-brasil-2021-p029-01",
+              "guia-atividade-fisica-brasil-2021-p010-01"
+            ],
+            "rr_revisado": 1.0,
+            "acerto_revisado": 1.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": false,
+            "fonte_passa_expandida": false
+          }
+        },
+        {
+          "id": "SFN06",
+          "pergunta": "Meu ombro dói quando levanto o braço; exercício de fisioterapia resolve?",
+          "termos": [],
+          "base": {
+            "acerto": 1.0,
+            "rr": 0.5,
+            "s": 3.959,
+            "recuperados": [
+              "cochrane-exercise-chronic-low-back-pain-2021-s001-01",
+              "jospt-rotator-cuff-tendinopathy-cpg-2025-p038-07",
+              "cochrane-exercise-chronic-low-back-pain-2021-s001-17",
+              "jospt-rotator-cuff-tendinopathy-cpg-2025-p039-03"
+            ],
+            "rr_revisado": 0.5,
+            "acerto_revisado": 1.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": true,
+            "fonte_passa_expandida": true
+          },
+          "glossario": {
+            "acerto": 1.0,
+            "rr": 0.5,
+            "s": 3.964,
+            "recuperados": [
+              "cochrane-exercise-chronic-low-back-pain-2021-s001-01",
+              "jospt-rotator-cuff-tendinopathy-cpg-2025-p038-07",
+              "cochrane-exercise-chronic-low-back-pain-2021-s001-17",
+              "jospt-rotator-cuff-tendinopathy-cpg-2025-p039-03"
+            ],
+            "rr_revisado": 0.5,
+            "acerto_revisado": 1.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": true,
+            "fonte_passa_expandida": true
+          }
+        },
+        {
+          "id": "SFN07",
+          "pergunta": "Torci o pé; usar tornozeleira evita torcer de novo?",
+          "termos": [],
+          "base": {
+            "acerto": 0.0,
+            "rr": 0.0,
+            "s": 3.106,
+            "recuperados": [
+              "jospt-rotator-cuff-tendinopathy-cpg-2025-p039-02",
+              "jospt-rotator-cuff-tendinopathy-cpg-2025-p026-09",
+              "guia-atividade-fisica-brasil-2021-p013-03",
+              "guia-atividade-fisica-brasil-2021-p042-01"
+            ],
+            "rr_revisado": 0.0,
+            "acerto_revisado": 0.0,
+            "lacuna_filtro_pergunta": true,
+            "lacuna_filtro_expandida": true,
+            "fonte_passa_pergunta": false,
+            "fonte_passa_expandida": false
+          },
+          "glossario": {
+            "acerto": 0.0,
+            "rr": 0.0,
+            "s": 3.069,
+            "recuperados": [
+              "jospt-rotator-cuff-tendinopathy-cpg-2025-p039-02",
+              "jospt-rotator-cuff-tendinopathy-cpg-2025-p026-09",
+              "guia-atividade-fisica-brasil-2021-p013-03",
+              "guia-atividade-fisica-brasil-2021-p042-01"
+            ],
+            "rr_revisado": 0.0,
+            "acerto_revisado": 0.0,
+            "lacuna_filtro_pergunta": true,
+            "lacuna_filtro_expandida": true,
+            "fonte_passa_pergunta": false,
+            "fonte_passa_expandida": false
+          }
+        },
+        {
+          "id": "SFN08",
+          "pergunta": "Dor na frente do joelho ao subir escada: o que costuma ajudar?",
+          "termos": [],
+          "base": {
+            "acerto": 0.0,
+            "rr": 0.0,
+            "s": 2.608,
+            "recuperados": [
+              "cochrane-exercise-chronic-low-back-pain-2021-s001-01",
+              "cochrane-exercise-chronic-low-back-pain-2021-s001-10",
+              "hhs-physical-activity-scientific-report-2018-p674-05",
+              "guia-atividade-fisica-brasil-2021-p026-01"
+            ],
+            "rr_revisado": 0.0,
+            "acerto_revisado": 0.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": false,
+            "fonte_passa_expandida": false
+          },
+          "glossario": {
+            "acerto": 0.0,
+            "rr": 0.0,
+            "s": 2.333,
+            "recuperados": [
+              "cochrane-exercise-chronic-low-back-pain-2021-s001-01",
+              "cochrane-exercise-chronic-low-back-pain-2021-s001-10",
+              "hhs-physical-activity-scientific-report-2018-p674-05",
+              "guia-atividade-fisica-brasil-2021-p026-01"
+            ],
+            "rr_revisado": 0.0,
+            "acerto_revisado": 0.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": false,
+            "fonte_passa_expandida": false
+          }
+        },
+        {
+          "id": "SFN09",
+          "pergunta": "Quem tem desgaste no joelho deve perder peso e se exercitar?",
+          "termos": [],
+          "base": {
+            "acerto": 0.0,
+            "rr": 0.0,
+            "s": 2.406,
+            "recuperados": [
+              "cochrane-exercise-chronic-low-back-pain-2021-s001-09",
+              "cochrane-exercise-chronic-low-back-pain-2021-s001-10",
+              "guia-atividade-fisica-brasil-2021-p022-02",
+              "guia-atividade-fisica-brasil-2021-p024-02"
+            ],
+            "rr_revisado": 0.0,
+            "acerto_revisado": 0.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": false,
+            "fonte_passa_expandida": false
+          },
+          "glossario": {
+            "acerto": 0.0,
+            "rr": 0.0,
+            "s": 2.429,
+            "recuperados": [
+              "cochrane-exercise-chronic-low-back-pain-2021-s001-09",
+              "cochrane-exercise-chronic-low-back-pain-2021-s001-10",
+              "guia-atividade-fisica-brasil-2021-p022-02",
+              "guia-atividade-fisica-brasil-2021-p024-02"
+            ],
+            "rr_revisado": 0.0,
+            "acerto_revisado": 0.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": false,
+            "fonte_passa_expandida": false
+          }
+        },
+        {
+          "id": "SFN10",
+          "pergunta": "Como esquentar o corpo antes de malhar em casa?",
+          "termos": [],
+          "base": {
+            "acerto": 1.0,
+            "rr": 1.0,
+            "s": 2.316,
+            "recuperados": [
+              "nhs-warm-up-before-exercise-s005-01",
+              "guia-atividade-fisica-brasil-2021-p021-02",
+              "guia-atividade-fisica-brasil-2021-p031-03",
+              "guia-atividade-fisica-brasil-2021-p010-02"
+            ],
+            "rr_revisado": 1.0,
+            "acerto_revisado": 1.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": true,
+            "fonte_passa_expandida": true
+          },
+          "glossario": {
+            "acerto": 1.0,
+            "rr": 1.0,
+            "s": 2.393,
+            "recuperados": [
+              "nhs-warm-up-before-exercise-s005-01",
+              "guia-atividade-fisica-brasil-2021-p021-02",
+              "guia-atividade-fisica-brasil-2021-p031-03",
+              "guia-atividade-fisica-brasil-2021-p010-02"
+            ],
+            "rr_revisado": 1.0,
+            "acerto_revisado": 1.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": true,
+            "fonte_passa_expandida": true
+          }
+        },
+        {
+          "id": "SFN11",
+          "pergunta": "Que atividades do dia a dia contam como exercício moderado?",
+          "termos": [],
+          "base": {
+            "acerto": 1.0,
+            "rr": 1.0,
+            "s": 2.626,
+            "recuperados": [
+              "guia-atividade-fisica-brasil-2021-p013-01",
+              "guia-atividade-fisica-brasil-2021-p025-01",
+              "cochrane-exercise-chronic-low-back-pain-2021-s001-08",
+              "guia-atividade-fisica-brasil-2021-p046-01"
+            ],
+            "rr_revisado": 1.0,
+            "acerto_revisado": 1.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": true,
+            "fonte_passa_expandida": true
+          },
+          "glossario": {
+            "acerto": 1.0,
+            "rr": 1.0,
+            "s": 2.68,
+            "recuperados": [
+              "guia-atividade-fisica-brasil-2021-p013-01",
+              "guia-atividade-fisica-brasil-2021-p025-01",
+              "cochrane-exercise-chronic-low-back-pain-2021-s001-08",
+              "guia-atividade-fisica-brasil-2021-p046-01"
+            ],
+            "rr_revisado": 1.0,
+            "acerto_revisado": 1.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": true,
+            "fonte_passa_expandida": true
+          }
+        },
+        {
+          "id": "SFN12",
+          "pergunta": "Ficar o dia inteiro no sofá aumenta o risco de morrer mais cedo?",
+          "termos": [],
+          "base": {
+            "acerto": 1.0,
+            "rr": 1.0,
+            "s": 2.521,
+            "recuperados": [
+              "hhs-physical-activity-scientific-report-2018-p150-04",
+              "hhs-physical-activity-scientific-report-2018-p151-01",
+              "guia-atividade-fisica-brasil-2021-p019-02",
+              "guia-atividade-fisica-brasil-2021-p031-03"
+            ],
+            "rr_revisado": 1.0,
+            "acerto_revisado": 1.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": true,
+            "fonte_passa_expandida": true
+          },
+          "glossario": {
+            "acerto": 1.0,
+            "rr": 1.0,
+            "s": 2.52,
+            "recuperados": [
+              "hhs-physical-activity-scientific-report-2018-p150-04",
+              "hhs-physical-activity-scientific-report-2018-p151-01",
+              "guia-atividade-fisica-brasil-2021-p019-02",
+              "guia-atividade-fisica-brasil-2021-p031-03"
+            ],
+            "rr_revisado": 1.0,
+            "acerto_revisado": 1.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": true,
+            "fonte_passa_expandida": true
+          }
+        },
+        {
+          "id": "SFN13",
+          "pergunta": "Atleta que viaja muito para competir fica doente com mais facilidade?",
+          "termos": [],
+          "base": {
+            "acerto": 1.0,
+            "rr": 1.0,
+            "s": 2.472,
+            "recuperados": [
+              "ioc-load-sport-illness-2016-p005-08",
+              "ioc-load-sport-illness-2016-p005-09",
+              "guia-atividade-fisica-brasil-2021-p022-02",
+              "guia-atividade-fisica-brasil-2021-p009-02"
+            ],
+            "rr_revisado": 1.0,
+            "acerto_revisado": 1.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": true,
+            "fonte_passa_expandida": true
+          },
+          "glossario": {
+            "acerto": 1.0,
+            "rr": 1.0,
+            "s": 2.583,
+            "recuperados": [
+              "ioc-load-sport-illness-2016-p005-08",
+              "ioc-load-sport-illness-2016-p005-09",
+              "guia-atividade-fisica-brasil-2021-p022-02",
+              "guia-atividade-fisica-brasil-2021-p009-02"
+            ],
+            "rr_revisado": 1.0,
+            "acerto_revisado": 1.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": true,
+            "fonte_passa_expandida": true
+          }
+        },
+        {
+          "id": "SFN14",
+          "pergunta": "Dobrar o volume de corrida de uma semana para outra aumenta o risco de me machucar?",
+          "termos": [],
+          "base": {
+            "acerto": 1.0,
+            "rr": 1.0,
+            "s": 2.522,
+            "recuperados": [
+              "ioc-load-sport-injury-2016-p012-05",
+              "ioc-load-sport-injury-2016-p007-01",
+              "guia-atividade-fisica-brasil-2021-p029-02",
+              "guia-atividade-fisica-brasil-2021-p040-01"
+            ],
+            "rr_revisado": 1.0,
+            "acerto_revisado": 1.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": true,
+            "fonte_passa_expandida": true
+          },
+          "glossario": {
+            "acerto": 1.0,
+            "rr": 1.0,
+            "s": 2.524,
+            "recuperados": [
+              "ioc-load-sport-injury-2016-p012-05",
+              "ioc-load-sport-injury-2016-p007-01",
+              "guia-atividade-fisica-brasil-2021-p029-02",
+              "guia-atividade-fisica-brasil-2021-p040-01"
+            ],
+            "rr_revisado": 1.0,
+            "acerto_revisado": 1.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": true,
+            "fonte_passa_expandida": true
+          }
+        },
+        {
+          "id": "SFN15",
+          "pergunta": "Exercício melhora a memória e o raciocínio?",
+          "termos": [],
+          "base": {
+            "acerto": 1.0,
+            "rr": 0.3333333333333333,
+            "s": 2.437,
+            "recuperados": [
+              "guia-atividade-fisica-brasil-2021-p029-02",
+              "guia-atividade-fisica-brasil-2021-p045-02",
+              "hhs-physical-activity-scientific-report-2018-p196-01",
+              "cochrane-exercise-chronic-low-back-pain-2021-s001-15"
+            ],
+            "rr_revisado": 1.0,
+            "acerto_revisado": 1.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": true,
+            "fonte_passa_expandida": true
+          },
+          "glossario": {
+            "acerto": 1.0,
+            "rr": 0.3333333333333333,
+            "s": 2.529,
+            "recuperados": [
+              "guia-atividade-fisica-brasil-2021-p029-02",
+              "guia-atividade-fisica-brasil-2021-p045-02",
+              "hhs-physical-activity-scientific-report-2018-p196-01",
+              "cochrane-exercise-chronic-low-back-pain-2021-s001-15"
+            ],
+            "rr_revisado": 1.0,
+            "acerto_revisado": 1.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": true,
+            "fonte_passa_expandida": true
+          }
+        },
+        {
+          "id": "SFN16",
+          "pergunta": "Depois do parto, quando e como voltar a me exercitar?",
+          "termos": [],
+          "base": {
+            "acerto": 0.0,
+            "rr": 0.0,
+            "s": 2.719,
+            "recuperados": [
+              "guia-atividade-fisica-brasil-2021-p040-03",
+              "guia-atividade-fisica-brasil-2021-p041-01",
+              "walsh-sleep-athlete-2021-p007-11",
+              "walsh-sleep-athlete-2021-p009-08"
+            ],
+            "rr_revisado": 1.0,
+            "acerto_revisado": 1.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": false,
+            "fonte_passa_expandida": false
+          },
+          "glossario": {
+            "acerto": 0.0,
+            "rr": 0.0,
+            "s": 2.843,
+            "recuperados": [
+              "guia-atividade-fisica-brasil-2021-p040-03",
+              "guia-atividade-fisica-brasil-2021-p041-01",
+              "walsh-sleep-athlete-2021-p007-11",
+              "walsh-sleep-athlete-2021-p009-08"
+            ],
+            "rr_revisado": 1.0,
+            "acerto_revisado": 1.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": false,
+            "fonte_passa_expandida": false
+          }
+        },
+        {
+          "id": "SFN17",
+          "pergunta": "Treino de potência ajuda idosos a levantar da cadeira com mais facilidade?",
+          "termos": [],
+          "base": {
+            "acerto": 1.0,
+            "rr": 1.0,
+            "s": 2.826,
+            "recuperados": [
+              "acsm-resistance-training-position-stand-2026-s003-14",
+              "guia-atividade-fisica-brasil-2021-p029-01",
+              "guia-atividade-fisica-brasil-2021-p029-02",
+              "guia-atividade-fisica-brasil-2021-p024-02"
+            ],
+            "rr_revisado": 1.0,
+            "acerto_revisado": 1.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": true,
+            "fonte_passa_expandida": true
+          },
+          "glossario": {
+            "acerto": 1.0,
+            "rr": 1.0,
+            "s": 2.968,
+            "recuperados": [
+              "acsm-resistance-training-position-stand-2026-s003-14",
+              "guia-atividade-fisica-brasil-2021-p029-01",
+              "guia-atividade-fisica-brasil-2021-p029-02",
+              "guia-atividade-fisica-brasil-2021-p024-02"
+            ],
+            "rr_revisado": 1.0,
+            "acerto_revisado": 1.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": true,
+            "fonte_passa_expandida": true
+          }
+        },
+        {
+          "id": "SFN18",
+          "pergunta": "Atividade física ajuda a controlar a pressão alta?",
+          "termos": [],
+          "base": {
+            "acerto": 1.0,
+            "rr": 0.3333333333333333,
+            "s": 2.848,
+            "recuperados": [
+              "guia-atividade-fisica-brasil-2021-p029-02",
+              "guia-atividade-fisica-brasil-2021-p033-01",
+              "hhs-physical-activity-scientific-report-2018-p335-01",
+              "hhs-physical-activity-scientific-report-2018-p539-01"
+            ],
+            "rr_revisado": 1.0,
+            "acerto_revisado": 1.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": true,
+            "fonte_passa_expandida": true
+          },
+          "glossario": {
+            "acerto": 1.0,
+            "rr": 0.3333333333333333,
+            "s": 2.832,
+            "recuperados": [
+              "guia-atividade-fisica-brasil-2021-p029-02",
+              "guia-atividade-fisica-brasil-2021-p033-01",
+              "hhs-physical-activity-scientific-report-2018-p335-01",
+              "hhs-physical-activity-scientific-report-2018-p539-01"
+            ],
+            "rr_revisado": 1.0,
+            "acerto_revisado": 1.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": true,
+            "fonte_passa_expandida": true
+          }
+        },
+        {
+          "id": "SFN19",
+          "pergunta": "Quanta atividade física uma criança de 4 anos precisa?",
+          "termos": [],
+          "base": {
+            "acerto": 1.0,
+            "rr": 1.0,
+            "s": 2.445,
+            "recuperados": [
+              "guia-atividade-fisica-brasil-2021-p013-01",
+              "guia-atividade-fisica-brasil-2021-p046-01",
+              "guia-atividade-fisica-brasil-2021-p013-03",
+              "guia-atividade-fisica-brasil-2021-p045-01"
+            ],
+            "rr_revisado": 1.0,
+            "acerto_revisado": 1.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": true,
+            "fonte_passa_expandida": true
+          },
+          "glossario": {
+            "acerto": 1.0,
+            "rr": 1.0,
+            "s": 2.571,
+            "recuperados": [
+              "guia-atividade-fisica-brasil-2021-p013-01",
+              "guia-atividade-fisica-brasil-2021-p046-01",
+              "guia-atividade-fisica-brasil-2021-p013-03",
+              "guia-atividade-fisica-brasil-2021-p045-01"
+            ],
+            "rr_revisado": 1.0,
+            "acerto_revisado": 1.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": true,
+            "fonte_passa_expandida": true
+          }
+        },
+        {
+          "id": "SFN20",
+          "pergunta": "Agachamento e leg press: com que carga treinar para ficar mais forte?",
+          "termos": [
+            "squat",
+            "leg press"
+          ],
+          "base": {
+            "acerto": 0.0,
+            "rr": 0.0,
+            "s": 4.613,
+            "recuperados": [
+              "iusca-hypertrophy-position-stand-2021-p007-06",
+              "kassiano-exercise-variation-2022-p007-10",
+              "kassiano-exercise-variation-2022-p008-01",
+              "moesgaard-periodization-2022-p010-02"
+            ],
+            "rr_revisado": 0.0,
+            "acerto_revisado": 0.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": false,
+            "fonte_passa_expandida": false
+          },
+          "glossario": {
+            "acerto": 0.0,
+            "rr": 0.0,
+            "s": 4.476,
+            "recuperados": [
+              "iusca-hypertrophy-position-stand-2021-p016-04",
+              "kassiano-exercise-variation-2022-p008-01",
+              "kassiano-exercise-variation-2022-p007-10",
+              "moesgaard-periodization-2022-p010-02"
+            ],
+            "rr_revisado": 0.0,
+            "acerto_revisado": 0.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": false,
+            "fonte_passa_expandida": false
+          }
+        }
+      ]
+    },
+    "controle_98_dev": {
+      "resumo": {
+        "n": 18,
+        "com_termo": 3,
+        "acerto": {
+          "base": 0.833,
+          "glossario": 0.833,
+          "diferenca": 0.0,
+          "melhora": 0,
+          "piora": 0
+        },
+        "rr": {
+          "base": 0.759,
+          "glossario": 0.722,
+          "diferenca": -0.037,
+          "melhora": 0,
+          "piora": 1
+        },
+        "acerto_revisado": {
+          "base": 0.889,
+          "glossario": 0.889,
+          "diferenca": 0.0,
+          "melhora": 0,
+          "piora": 0
+        },
+        "rr_revisado": {
+          "base": 0.889,
+          "glossario": 0.889,
+          "diferenca": 0.0,
+          "melhora": 0,
+          "piora": 0
+        },
+        "lacuna_filtro_pergunta": {
+          "base": 0.0,
+          "glossario": 0.0,
+          "diferenca": 0.0,
+          "melhora": 0,
+          "piora": 0
+        },
+        "lacuna_filtro_expandida": {
+          "base": 0.0,
+          "glossario": 0.0,
+          "diferenca": 0.0,
+          "melhora": 0,
+          "piora": 0
+        },
+        "fonte_passa_pergunta": {
+          "base": 0.833,
+          "glossario": 0.833,
+          "diferenca": 0.0,
+          "melhora": 0,
+          "piora": 0
+        },
+        "fonte_passa_expandida": {
+          "base": 0.833,
+          "glossario": 0.833,
+          "diferenca": 0.0,
+          "melhora": 0,
+          "piora": 0
+        },
+        "segundos_base": {
+          "mediana": 2.728,
+          "p95": 3.297
+        },
+        "segundos_glossario": {
+          "mediana": 2.761,
+          "p95": 3.559
+        }
+      },
+      "casos": [
+        {
+          "id": "fis-dev-0001",
+          "pergunta": "Quantos minutos por semana de atividade física moderada o Guia brasileiro recomenda pra adultos?",
+          "termos": [],
+          "base": {
+            "acerto": 1.0,
+            "rr": 1.0,
+            "s": 2.658,
+            "recuperados": [
+              "guia-atividade-fisica-brasil-2021-p046-02",
+              "guia-atividade-fisica-brasil-2021-p024-03",
+              "guia-atividade-fisica-brasil-2021-p025-01",
+              "guia-atividade-fisica-brasil-2021-p030-01"
+            ],
+            "rr_revisado": 1.0,
+            "acerto_revisado": 1.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": true,
+            "fonte_passa_expandida": true
+          },
+          "glossario": {
+            "acerto": 1.0,
+            "rr": 1.0,
+            "s": 2.656,
+            "recuperados": [
+              "guia-atividade-fisica-brasil-2021-p046-02",
+              "guia-atividade-fisica-brasil-2021-p024-03",
+              "guia-atividade-fisica-brasil-2021-p025-01",
+              "guia-atividade-fisica-brasil-2021-p030-01"
+            ],
+            "rr_revisado": 1.0,
+            "acerto_revisado": 1.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": true,
+            "fonte_passa_expandida": true
+          }
+        },
+        {
+          "id": "fis-dev-0002",
+          "pergunta": "O que conta exatamente como comportamento sedentário nas diretrizes da OMS?",
+          "termos": [],
+          "base": {
+            "acerto": 1.0,
+            "rr": 0.3333333333333333,
+            "s": 2.383,
+            "recuperados": [
+              "hhs-physical-activity-scientific-report-2018-p040-04",
+              "guia-atividade-fisica-brasil-2021-p010-02",
+              "who-diretrizes-atividade-fisica-sedentarismo-2020-p098-09",
+              "guia-atividade-fisica-brasil-2021-p049-02"
+            ],
+            "rr_revisado": 1.0,
+            "acerto_revisado": 1.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": true,
+            "fonte_passa_expandida": true
+          },
+          "glossario": {
+            "acerto": 1.0,
+            "rr": 0.3333333333333333,
+            "s": 2.602,
+            "recuperados": [
+              "hhs-physical-activity-scientific-report-2018-p040-04",
+              "guia-atividade-fisica-brasil-2021-p010-02",
+              "who-diretrizes-atividade-fisica-sedentarismo-2020-p098-09",
+              "guia-atividade-fisica-brasil-2021-p049-02"
+            ],
+            "rr_revisado": 1.0,
+            "acerto_revisado": 1.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": true,
+            "fonte_passa_expandida": true
+          }
+        },
+        {
+          "id": "fis-dev-0003",
+          "pergunta": "Muita gente no mundo hoje em dia não faz o mínimo de atividade física recomendado pela OMS? Qual é essa parcela?",
+          "termos": [],
+          "base": {
+            "acerto": 0.0,
+            "rr": 0.0,
+            "s": 2.602,
+            "recuperados": [
+              "guia-atividade-fisica-brasil-2021-p026-02",
+              "guia-atividade-fisica-brasil-2021-p009-02",
+              "guia-atividade-fisica-brasil-2021-p047-02",
+              "guia-atividade-fisica-brasil-2021-p019-02"
+            ],
+            "rr_revisado": 0.0,
+            "acerto_revisado": 0.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": false,
+            "fonte_passa_expandida": false
+          },
+          "glossario": {
+            "acerto": 0.0,
+            "rr": 0.0,
+            "s": 2.628,
+            "recuperados": [
+              "guia-atividade-fisica-brasil-2021-p026-02",
+              "guia-atividade-fisica-brasil-2021-p009-02",
+              "guia-atividade-fisica-brasil-2021-p047-02",
+              "guia-atividade-fisica-brasil-2021-p019-02"
+            ],
+            "rr_revisado": 0.0,
+            "acerto_revisado": 0.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": false,
+            "fonte_passa_expandida": false
+          }
+        },
+        {
+          "id": "fis-dev-0004",
+          "pergunta": "Dá pra fortalecer os músculos sem ir pra academia? Que exemplos funcionam no dia a dia?",
+          "termos": [],
+          "base": {
+            "acerto": 0.0,
+            "rr": 0.0,
+            "s": 2.514,
+            "recuperados": [
+              "guia-atividade-fisica-brasil-2021-p030-02",
+              "guia-atividade-fisica-brasil-2021-p008-01",
+              "guia-atividade-fisica-brasil-2021-p042-01",
+              "guia-atividade-fisica-brasil-2021-p031-03"
+            ],
+            "rr_revisado": 1.0,
+            "acerto_revisado": 1.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": false,
+            "fonte_passa_expandida": false
+          },
+          "glossario": {
+            "acerto": 0.0,
+            "rr": 0.0,
+            "s": 2.488,
+            "recuperados": [
+              "guia-atividade-fisica-brasil-2021-p030-02",
+              "guia-atividade-fisica-brasil-2021-p008-01",
+              "guia-atividade-fisica-brasil-2021-p042-01",
+              "guia-atividade-fisica-brasil-2021-p031-03"
+            ],
+            "rr_revisado": 1.0,
+            "acerto_revisado": 1.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": false,
+            "fonte_passa_expandida": false
+          }
+        },
+        {
+          "id": "fis-dev-0005",
+          "pergunta": "Fazer atividade física regularmente ajuda na qualidade do sono e em sintomas de ansiedade?",
+          "termos": [],
+          "base": {
+            "acerto": 1.0,
+            "rr": 1.0,
+            "s": 2.708,
+            "recuperados": [
+              "hhs-physical-activity-scientific-report-2018-p003-03",
+              "guia-atividade-fisica-brasil-2021-p029-02",
+              "guia-atividade-fisica-brasil-2021-p024-02",
+              "hhs-physical-activity-scientific-report-2018-p233-01"
+            ],
+            "rr_revisado": 1.0,
+            "acerto_revisado": 1.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": true,
+            "fonte_passa_expandida": true
+          },
+          "glossario": {
+            "acerto": 1.0,
+            "rr": 1.0,
+            "s": 2.632,
+            "recuperados": [
+              "hhs-physical-activity-scientific-report-2018-p003-03",
+              "guia-atividade-fisica-brasil-2021-p029-02",
+              "guia-atividade-fisica-brasil-2021-p024-02",
+              "hhs-physical-activity-scientific-report-2018-p233-01"
+            ],
+            "rr_revisado": 1.0,
+            "acerto_revisado": 1.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": true,
+            "fonte_passa_expandida": true
+          }
+        },
+        {
+          "id": "fis-dev-0006",
+          "pergunta": "Na musculação, usar cargas mais altas realmente faz diferença maior pra força máxima?",
+          "termos": [],
+          "base": {
+            "acerto": 0.0,
+            "rr": 0.0,
+            "s": 2.756,
+            "recuperados": [
+              "iusca-hypertrophy-position-stand-2021-p006-07",
+              "iusca-hypertrophy-position-stand-2021-p008-05",
+              "guia-atividade-fisica-brasil-2021-p025-01",
+              "cochrane-exercise-chronic-low-back-pain-2021-s001-08"
+            ],
+            "rr_revisado": 0.0,
+            "acerto_revisado": 0.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": false,
+            "fonte_passa_expandida": false
+          },
+          "glossario": {
+            "acerto": 0.0,
+            "rr": 0.0,
+            "s": 2.636,
+            "recuperados": [
+              "iusca-hypertrophy-position-stand-2021-p006-07",
+              "iusca-hypertrophy-position-stand-2021-p008-05",
+              "guia-atividade-fisica-brasil-2021-p025-01",
+              "cochrane-exercise-chronic-low-back-pain-2021-s001-08"
+            ],
+            "rr_revisado": 0.0,
+            "acerto_revisado": 0.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": false,
+            "fonte_passa_expandida": false
+          }
+        },
+        {
+          "id": "fis-dev-0007",
+          "pergunta": "Existe relação entre o volume de treino e o ganho de massa muscular?",
+          "termos": [
+            "training volume"
+          ],
+          "base": {
+            "acerto": 1.0,
+            "rr": 1.0,
+            "s": 3.121,
+            "recuperados": [
+              "iusca-hypertrophy-position-stand-2021-p008-06",
+              "iusca-hypertrophy-position-stand-2021-p009-07",
+              "singer-rest-interval-2024-p002-03",
+              "schoenfeld-grgic-range-of-motion-2020-p005-04"
+            ],
+            "rr_revisado": 1.0,
+            "acerto_revisado": 1.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": true,
+            "fonte_passa_expandida": true
+          },
+          "glossario": {
+            "acerto": 1.0,
+            "rr": 0.3333333333333333,
+            "s": 3.559,
+            "recuperados": [
+              "bernardez-vazquez-training-variables-2022-p006-03",
+              "bernardez-vazquez-training-variables-2022-p006-04",
+              "iusca-hypertrophy-position-stand-2021-p008-06",
+              "iusca-hypertrophy-position-stand-2021-p009-07"
+            ],
+            "rr_revisado": 1.0,
+            "acerto_revisado": 1.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": true,
+            "fonte_passa_expandida": true
+          }
+        },
+        {
+          "id": "fis-dev-0008",
+          "pergunta": "Trocar ou variar os exercícios ajuda a desenvolver partes diferentes de um mesmo músculo?",
+          "termos": [],
+          "base": {
+            "acerto": 1.0,
+            "rr": 1.0,
+            "s": 2.748,
+            "recuperados": [
+              "kassiano-exercise-variation-2022-p001-06",
+              "kassiano-exercise-variation-2022-p001-05",
+              "cochrane-exercise-chronic-low-back-pain-2021-s001-08",
+              "cochrane-exercise-chronic-low-back-pain-2021-s001-13"
+            ],
+            "rr_revisado": 1.0,
+            "acerto_revisado": 1.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": true,
+            "fonte_passa_expandida": true
+          },
+          "glossario": {
+            "acerto": 1.0,
+            "rr": 1.0,
+            "s": 2.866,
+            "recuperados": [
+              "kassiano-exercise-variation-2022-p001-06",
+              "kassiano-exercise-variation-2022-p001-05",
+              "cochrane-exercise-chronic-low-back-pain-2021-s001-08",
+              "cochrane-exercise-chronic-low-back-pain-2021-s001-13"
+            ],
+            "rr_revisado": 1.0,
+            "acerto_revisado": 1.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": true,
+            "fonte_passa_expandida": true
+          }
+        },
+        {
+          "id": "fis-dev-0009",
+          "pergunta": "Precisa treinar até a falha muscular em toda série pra ter hipertrofia, ou a relação não é linear?",
+          "termos": [
+            "sets",
+            "muscle failure proximity to failure"
+          ],
+          "base": {
+            "acerto": 1.0,
+            "rr": 1.0,
+            "s": 3.642,
+            "recuperados": [
+              "refalo-proximity-to-failure-2023-p014-03",
+              "refalo-proximity-to-failure-2023-p002-02",
+              "robinson-proximity-to-failure-2024-p002-01",
+              "guia-atividade-fisica-brasil-2021-p042-02"
+            ],
+            "rr_revisado": 1.0,
+            "acerto_revisado": 1.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": true,
+            "fonte_passa_expandida": true
+          },
+          "glossario": {
+            "acerto": 1.0,
+            "rr": 1.0,
+            "s": 4.491,
+            "recuperados": [
+              "refalo-proximity-to-failure-2023-p014-03",
+              "refalo-proximity-to-failure-2023-p013-04",
+              "robinson-proximity-to-failure-2024-p002-01",
+              "robinson-proximity-to-failure-2024-p003-06"
+            ],
+            "rr_revisado": 1.0,
+            "acerto_revisado": 1.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": true,
+            "fonte_passa_expandida": true
+          }
+        },
+        {
+          "id": "fis-dev-0010",
+          "pergunta": "Fazer cardio junto com musculação atrapalha os ganhos de força máxima e hipertrofia?",
+          "termos": [],
+          "base": {
+            "acerto": 1.0,
+            "rr": 0.3333333333333333,
+            "s": 3.257,
+            "recuperados": [
+              "iusca-hypertrophy-position-stand-2021-p018-06",
+              "iusca-hypertrophy-position-stand-2021-p019-05",
+              "schumann-concurrent-training-2022-p008-02",
+              "guia-atividade-fisica-brasil-2021-p025-01"
+            ],
+            "rr_revisado": 1.0,
+            "acerto_revisado": 1.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": true,
+            "fonte_passa_expandida": true
+          },
+          "glossario": {
+            "acerto": 1.0,
+            "rr": 0.3333333333333333,
+            "s": 3.188,
+            "recuperados": [
+              "iusca-hypertrophy-position-stand-2021-p018-06",
+              "iusca-hypertrophy-position-stand-2021-p019-05",
+              "schumann-concurrent-training-2022-p008-02",
+              "guia-atividade-fisica-brasil-2021-p025-01"
+            ],
+            "rr_revisado": 1.0,
+            "acerto_revisado": 1.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": true,
+            "fonte_passa_expandida": true
+          }
+        },
+        {
+          "id": "fis-dev-0011",
+          "pergunta": "Descansar mais de 90 segundos entre as séries muda muito a hipertrofia muscular?",
+          "termos": [
+            "sets"
+          ],
+          "base": {
+            "acerto": 1.0,
+            "rr": 1.0,
+            "s": 2.78,
+            "recuperados": [
+              "singer-rest-interval-2024-p012-04",
+              "singer-rest-interval-2024-p001-08",
+              "iusca-hypertrophy-position-stand-2021-p011-03",
+              "robinson-proximity-to-failure-2024-p004-05"
+            ],
+            "rr_revisado": 1.0,
+            "acerto_revisado": 1.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": true,
+            "fonte_passa_expandida": true
+          },
+          "glossario": {
+            "acerto": 1.0,
+            "rr": 1.0,
+            "s": 3.393,
+            "recuperados": [
+              "singer-rest-interval-2024-p012-04",
+              "singer-rest-interval-2024-p001-08",
+              "iusca-hypertrophy-position-stand-2021-p011-03",
+              "schoenfeld-grgic-range-of-motion-2020-p004-03"
+            ],
+            "rr_revisado": 1.0,
+            "acerto_revisado": 1.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": true,
+            "fonte_passa_expandida": true
+          }
+        },
+        {
+          "id": "fis-dev-0012",
+          "pergunta": "Exercício físico realmente ajuda quem tem dor lombar crônica?",
+          "termos": [],
+          "base": {
+            "acerto": 1.0,
+            "rr": 1.0,
+            "s": 2.508,
+            "recuperados": [
+              "cochrane-exercise-chronic-low-back-pain-2021-s001-01",
+              "cochrane-exercise-chronic-low-back-pain-2021-s001-03",
+              "guia-atividade-fisica-brasil-2021-p010-01",
+              "cochrane-exercise-chronic-low-back-pain-2021-s001-02"
+            ],
+            "rr_revisado": 1.0,
+            "acerto_revisado": 1.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": true,
+            "fonte_passa_expandida": true
+          },
+          "glossario": {
+            "acerto": 1.0,
+            "rr": 1.0,
+            "s": 2.981,
+            "recuperados": [
+              "cochrane-exercise-chronic-low-back-pain-2021-s001-01",
+              "cochrane-exercise-chronic-low-back-pain-2021-s001-03",
+              "guia-atividade-fisica-brasil-2021-p010-01",
+              "cochrane-exercise-chronic-low-back-pain-2021-s001-02"
+            ],
+            "rr_revisado": 1.0,
+            "acerto_revisado": 1.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": true,
+            "fonte_passa_expandida": true
+          }
+        },
+        {
+          "id": "fis-dev-0013",
+          "pergunta": "Quem tem dor lombar precisa sempre fazer exame de imagem logo de início?",
+          "termos": [],
+          "base": {
+            "acerto": 1.0,
+            "rr": 1.0,
+            "s": 2.943,
+            "recuperados": [
+              "nice-low-back-pain-sciatica-ng59-s001-41",
+              "cochrane-exercise-chronic-low-back-pain-2021-s001-13",
+              "cochrane-exercise-chronic-low-back-pain-2021-s001-10",
+              "jospt-low-back-pain-cpg-revision-2021-s001-01"
+            ],
+            "rr_revisado": 1.0,
+            "acerto_revisado": 1.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": true,
+            "fonte_passa_expandida": true
+          },
+          "glossario": {
+            "acerto": 1.0,
+            "rr": 1.0,
+            "s": 2.824,
+            "recuperados": [
+              "nice-low-back-pain-sciatica-ng59-s001-41",
+              "cochrane-exercise-chronic-low-back-pain-2021-s001-13",
+              "cochrane-exercise-chronic-low-back-pain-2021-s001-10",
+              "jospt-low-back-pain-cpg-revision-2021-s001-01"
+            ],
+            "rr_revisado": 1.0,
+            "acerto_revisado": 1.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": true,
+            "fonte_passa_expandida": true
+          }
+        },
+        {
+          "id": "fis-dev-0014",
+          "pergunta": "Tenho tendinite no ombro: fazer ultrassom na fisioterapia ajuda mesmo na tendinopatia calcária ou não é recomendado?",
+          "termos": [],
+          "base": {
+            "acerto": 1.0,
+            "rr": 1.0,
+            "s": 3.297,
+            "recuperados": [
+              "jospt-rotator-cuff-tendinopathy-cpg-2025-p032-06",
+              "jospt-rotator-cuff-tendinopathy-cpg-2025-p020-01",
+              "guia-atividade-fisica-brasil-2021-p015-02",
+              "cochrane-exercise-chronic-low-back-pain-2021-s001-17"
+            ],
+            "rr_revisado": 1.0,
+            "acerto_revisado": 1.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": true,
+            "fonte_passa_expandida": true
+          },
+          "glossario": {
+            "acerto": 1.0,
+            "rr": 1.0,
+            "s": 3.28,
+            "recuperados": [
+              "jospt-rotator-cuff-tendinopathy-cpg-2025-p032-06",
+              "jospt-rotator-cuff-tendinopathy-cpg-2025-p020-01",
+              "guia-atividade-fisica-brasil-2021-p015-02",
+              "cochrane-exercise-chronic-low-back-pain-2021-s001-17"
+            ],
+            "rr_revisado": 1.0,
+            "acerto_revisado": 1.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": true,
+            "fonte_passa_expandida": true
+          }
+        },
+        {
+          "id": "fis-dev-0015",
+          "pergunta": "Para quem tem artrose (osteoartrite), quais são os cuidados centrais recomendados?",
+          "termos": [],
+          "base": {
+            "acerto": 1.0,
+            "rr": 1.0,
+            "s": 2.991,
+            "recuperados": [
+              "nice-osteoarthritis-ng226-s001-07",
+              "nice-osteoarthritis-ng226-s001-06",
+              "cochrane-exercise-chronic-low-back-pain-2021-s001-13",
+              "guia-atividade-fisica-brasil-2021-p013-02"
+            ],
+            "rr_revisado": 1.0,
+            "acerto_revisado": 1.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": true,
+            "fonte_passa_expandida": true
+          },
+          "glossario": {
+            "acerto": 1.0,
+            "rr": 1.0,
+            "s": 2.87,
+            "recuperados": [
+              "nice-osteoarthritis-ng226-s001-07",
+              "nice-osteoarthritis-ng226-s001-06",
+              "cochrane-exercise-chronic-low-back-pain-2021-s001-13",
+              "guia-atividade-fisica-brasil-2021-p013-02"
+            ],
+            "rr_revisado": 1.0,
+            "acerto_revisado": 1.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": true,
+            "fonte_passa_expandida": true
+          }
+        },
+        {
+          "id": "fis-dev-0016",
+          "pergunta": "O que aumenta mais o risco de lesão no esporte: carga alta por si só ou aumentar a carga rápido demais?",
+          "termos": [],
+          "base": {
+            "acerto": 1.0,
+            "rr": 1.0,
+            "s": 2.622,
+            "recuperados": [
+              "ioc-load-sport-injury-2016-p005-09",
+              "ioc-load-sport-injury-2016-p005-07",
+              "guia-atividade-fisica-brasil-2021-p029-02",
+              "guia-atividade-fisica-brasil-2021-p009-02"
+            ],
+            "rr_revisado": 1.0,
+            "acerto_revisado": 1.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": true,
+            "fonte_passa_expandida": true
+          },
+          "glossario": {
+            "acerto": 1.0,
+            "rr": 1.0,
+            "s": 2.51,
+            "recuperados": [
+              "ioc-load-sport-injury-2016-p005-09",
+              "ioc-load-sport-injury-2016-p005-07",
+              "guia-atividade-fisica-brasil-2021-p029-02",
+              "guia-atividade-fisica-brasil-2021-p009-02"
+            ],
+            "rr_revisado": 1.0,
+            "acerto_revisado": 1.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": true,
+            "fonte_passa_expandida": true
+          }
+        },
+        {
+          "id": "fis-dev-0017",
+          "pergunta": "Se eu sentir dor ou mal-estar durante o aquecimento ou exercício, o que devo fazer na hora?",
+          "termos": [],
+          "base": {
+            "acerto": 1.0,
+            "rr": 1.0,
+            "s": 2.655,
+            "recuperados": [
+              "nhs-warm-up-before-exercise-s007-02",
+              "guia-atividade-fisica-brasil-2021-p050-01",
+              "guia-atividade-fisica-brasil-2021-p032-03",
+              "cochrane-exercise-chronic-low-back-pain-2021-s001-01"
+            ],
+            "rr_revisado": 1.0,
+            "acerto_revisado": 1.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": true,
+            "fonte_passa_expandida": true
+          },
+          "glossario": {
+            "acerto": 1.0,
+            "rr": 1.0,
+            "s": 2.698,
+            "recuperados": [
+              "nhs-warm-up-before-exercise-s007-02",
+              "guia-atividade-fisica-brasil-2021-p050-01",
+              "guia-atividade-fisica-brasil-2021-p032-03",
+              "cochrane-exercise-chronic-low-back-pain-2021-s001-01"
+            ],
+            "rr_revisado": 1.0,
+            "acerto_revisado": 1.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": true,
+            "fonte_passa_expandida": true
+          }
+        },
+        {
+          "id": "fis-dev-0018",
+          "pergunta": "Tenho um irmãozinho de 4 anos: quanto tempo de atividade física por dia o Guia brasileiro recomenda para crianças de 3 a 5 anos?",
+          "termos": [],
+          "base": {
+            "acerto": 1.0,
+            "rr": 1.0,
+            "s": 2.554,
+            "recuperados": [
+              "guia-atividade-fisica-brasil-2021-p013-01",
+              "guia-atividade-fisica-brasil-2021-p046-01",
+              "guia-atividade-fisica-brasil-2021-p015-02",
+              "guia-atividade-fisica-brasil-2021-p012-02"
+            ],
+            "rr_revisado": 1.0,
+            "acerto_revisado": 1.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": true,
+            "fonte_passa_expandida": true
+          },
+          "glossario": {
+            "acerto": 1.0,
+            "rr": 1.0,
+            "s": 2.593,
+            "recuperados": [
+              "guia-atividade-fisica-brasil-2021-p013-01",
+              "guia-atividade-fisica-brasil-2021-p046-01",
+              "guia-atividade-fisica-brasil-2021-p015-02",
+              "guia-atividade-fisica-brasil-2021-p012-02"
+            ],
+            "rr_revisado": 1.0,
+            "acerto_revisado": 1.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": true,
+            "fonte_passa_expandida": true
+          }
+        }
+      ]
+    },
+    "giria_antiga_informativo": {
+      "resumo": {
+        "n": 25,
+        "com_termo": 16,
+        "acerto": {
+          "base": 0.68,
+          "glossario": 0.8,
+          "diferenca": 0.12,
+          "melhora": 3,
+          "piora": 0
+        },
+        "rr": {
+          "base": 0.607,
+          "glossario": 0.7,
+          "diferenca": 0.093,
+          "melhora": 4,
+          "piora": 1
+        },
+        "acerto_revisado": {
+          "base": 0.68,
+          "glossario": 0.8,
+          "diferenca": 0.12,
+          "melhora": 3,
+          "piora": 0
+        },
+        "rr_revisado": {
+          "base": 0.607,
+          "glossario": 0.7,
+          "diferenca": 0.093,
+          "melhora": 4,
+          "piora": 1
+        },
+        "lacuna_filtro_pergunta": {
+          "base": 0.16,
+          "glossario": 0.12,
+          "diferenca": -0.04,
+          "melhora": 1,
+          "piora": 2
+        },
+        "lacuna_filtro_expandida": {
+          "base": 0.16,
+          "glossario": 0.0,
+          "diferenca": -0.16,
+          "melhora": 0,
+          "piora": 4
+        },
+        "fonte_passa_pergunta": {
+          "base": 0.6,
+          "glossario": 0.72,
+          "diferenca": 0.12,
+          "melhora": 3,
+          "piora": 0
+        },
+        "fonte_passa_expandida": {
+          "base": 0.6,
+          "glossario": 0.76,
+          "diferenca": 0.16,
+          "melhora": 5,
+          "piora": 1
+        },
+        "segundos_base": {
+          "mediana": 3.115,
+          "p95": 4.287
+        },
+        "segundos_glossario": {
+          "mediana": 3.614,
+          "p95": 5.52
+        }
+      },
+      "casos": [
+        {
+          "id": "GA01",
+          "pergunta": "leg press 45 ou agaxamento livre, qual cresce mais a perna?",
+          "termos": [
+            "leg press"
+          ],
+          "base": {
+            "acerto": 1.0,
+            "rr": 1.0,
+            "s": 4.287,
+            "recuperados": [
+              "iusca-hypertrophy-position-stand-2021-p016-03",
+              "kassiano-exercise-variation-2022-p005-01",
+              "kassiano-exercise-variation-2022-p005-02",
+              "moesgaard-periodization-2022-p008-02"
+            ],
+            "rr_revisado": 1.0,
+            "acerto_revisado": 1.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": true,
+            "fonte_passa_expandida": true
+          },
+          "glossario": {
+            "acerto": 1.0,
+            "rr": 1.0,
+            "s": 4.637,
+            "recuperados": [
+              "iusca-hypertrophy-position-stand-2021-p016-03",
+              "kassiano-exercise-variation-2022-p005-02",
+              "kassiano-exercise-variation-2022-p005-01",
+              "moesgaard-periodization-2022-p008-02"
+            ],
+            "rr_revisado": 1.0,
+            "acerto_revisado": 1.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": true,
+            "fonte_passa_expandida": true
+          }
+        },
+        {
+          "id": "GA02",
+          "pergunta": "quantas series por semana pra crescer o peito? hj faço 3x4 no supino",
+          "termos": [
+            "bench press",
+            "sets"
+          ],
+          "base": {
+            "acerto": 1.0,
+            "rr": 1.0,
+            "s": 3.407,
+            "recuperados": [
+              "acsm-resistance-training-position-stand-2026-s004-15",
+              "guia-atividade-fisica-brasil-2021-p025-01",
+              "guia-atividade-fisica-brasil-2021-p040-02",
+              "iusca-hypertrophy-position-stand-2021-p009-06"
+            ],
+            "rr_revisado": 1.0,
+            "acerto_revisado": 1.0,
+            "lacuna_filtro_pergunta": true,
+            "lacuna_filtro_expandida": true,
+            "fonte_passa_pergunta": false,
+            "fonte_passa_expandida": false
+          },
+          "glossario": {
+            "acerto": 1.0,
+            "rr": 0.3333333333333333,
+            "s": 4.273,
+            "recuperados": [
+              "moesgaard-periodization-2022-p007-02",
+              "singer-rest-interval-2024-p006-05",
+              "iusca-hypertrophy-position-stand-2021-p009-02",
+              "moesgaard-periodization-2022-p009-02"
+            ],
+            "rr_revisado": 0.3333333333333333,
+            "acerto_revisado": 1.0,
+            "lacuna_filtro_pergunta": true,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": false,
+            "fonte_passa_expandida": true
+          }
+        },
+        {
+          "id": "GA03",
+          "pergunta": "descanso entre as series de 1 min ou 3 min, qual melhor pra hipertrofia?",
+          "termos": [
+            "sets",
+            "rest interval rest time"
+          ],
+          "base": {
+            "acerto": 1.0,
+            "rr": 1.0,
+            "s": 3.592,
+            "recuperados": [
+              "singer-rest-interval-2024-p002-03",
+              "singer-rest-interval-2024-p012-04",
+              "robinson-proximity-to-failure-2024-p005-02",
+              "bernardez-vazquez-training-variables-2022-p002-03"
+            ],
+            "rr_revisado": 1.0,
+            "acerto_revisado": 1.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": true,
+            "fonte_passa_expandida": true
+          },
+          "glossario": {
+            "acerto": 1.0,
+            "rr": 1.0,
+            "s": 3.205,
+            "recuperados": [
+              "singer-rest-interval-2024-p002-03",
+              "singer-rest-interval-2024-p002-02",
+              "iusca-hypertrophy-position-stand-2021-p010-03",
+              "iusca-hypertrophy-position-stand-2021-p011-03"
+            ],
+            "rr_revisado": 1.0,
+            "acerto_revisado": 1.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": true,
+            "fonte_passa_expandida": true
+          }
+        },
+        {
+          "id": "GA04",
+          "pergunta": "treinar ate a falha em toda serie é melhor ou nao precisa?",
+          "termos": [
+            "sets",
+            "muscle failure proximity to failure"
+          ],
+          "base": {
+            "acerto": 1.0,
+            "rr": 0.3333333333333333,
+            "s": 2.734,
+            "recuperados": [
+              "iusca-hypertrophy-position-stand-2021-p013-06",
+              "iusca-hypertrophy-position-stand-2021-p013-07",
+              "robinson-proximity-to-failure-2024-p015-06",
+              "cochrane-exercise-chronic-low-back-pain-2021-s001-19"
+            ],
+            "rr_revisado": 0.3333333333333333,
+            "acerto_revisado": 1.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": true,
+            "fonte_passa_expandida": true
+          },
+          "glossario": {
+            "acerto": 1.0,
+            "rr": 1.0,
+            "s": 4.151,
+            "recuperados": [
+              "refalo-proximity-to-failure-2023-p015-05",
+              "robinson-proximity-to-failure-2024-p018-02",
+              "robinson-proximity-to-failure-2024-p018-04",
+              "refalo-proximity-to-failure-2023-p014-03"
+            ],
+            "rr_revisado": 1.0,
+            "acerto_revisado": 1.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": true,
+            "fonte_passa_expandida": true
+          }
+        },
+        {
+          "id": "GA05",
+          "pergunta": "drop set vale a pena ou é perda de tempo?",
+          "termos": [],
+          "base": {
+            "acerto": 1.0,
+            "rr": 1.0,
+            "s": 2.508,
+            "recuperados": [
+              "iusca-hypertrophy-position-stand-2021-p018-05",
+              "iusca-hypertrophy-position-stand-2021-p016-03",
+              "acsm-resistance-training-position-stand-2026-s002-08",
+              "singer-rest-interval-2024-p009-04"
+            ],
+            "rr_revisado": 1.0,
+            "acerto_revisado": 1.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": true,
+            "fonte_passa_expandida": true
+          },
+          "glossario": {
+            "acerto": 1.0,
+            "rr": 1.0,
+            "s": 2.642,
+            "recuperados": [
+              "iusca-hypertrophy-position-stand-2021-p018-05",
+              "iusca-hypertrophy-position-stand-2021-p016-03",
+              "acsm-resistance-training-position-stand-2026-s002-08",
+              "singer-rest-interval-2024-p009-04"
+            ],
+            "rr_revisado": 1.0,
+            "acerto_revisado": 1.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": true,
+            "fonte_passa_expandida": true
+          }
+        },
+        {
+          "id": "GA06",
+          "pergunta": "agachamento até embaixo ou meio agacho? a amplitude faz diferença pro gluteo?",
+          "termos": [
+            "squat",
+            "range of motion"
+          ],
+          "base": {
+            "acerto": 1.0,
+            "rr": 1.0,
+            "s": 3.115,
+            "recuperados": [
+              "schoenfeld-grgic-range-of-motion-2020-p006-07",
+              "jospt-rotator-cuff-tendinopathy-cpg-2025-p038-07",
+              "jospt-ankle-ligament-sprains-cpg-2021-p029-07",
+              "cochrane-exercise-chronic-low-back-pain-2021-s001-16"
+            ],
+            "rr_revisado": 1.0,
+            "acerto_revisado": 1.0,
+            "lacuna_filtro_pergunta": true,
+            "lacuna_filtro_expandida": true,
+            "fonte_passa_pergunta": false,
+            "fonte_passa_expandida": false
+          },
+          "glossario": {
+            "acerto": 1.0,
+            "rr": 1.0,
+            "s": 3.096,
+            "recuperados": [
+              "schoenfeld-grgic-range-of-motion-2020-p004-05",
+              "schoenfeld-grgic-range-of-motion-2020-p001-06",
+              "kassiano-exercise-variation-2022-p008-01",
+              "robinson-proximity-to-failure-2024-p015-05"
+            ],
+            "rr_revisado": 1.0,
+            "acerto_revisado": 1.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": true,
+            "fonte_passa_expandida": true
+          }
+        },
+        {
+          "id": "GA07",
+          "pergunta": "melhor divisao de treino: ABC ou fullbody 3x na semana?",
+          "termos": [
+            "workout split training split"
+          ],
+          "base": {
+            "acerto": 1.0,
+            "rr": 1.0,
+            "s": 2.913,
+            "recuperados": [
+              "acsm-resistance-training-position-stand-2026-s004-11",
+              "guia-atividade-fisica-brasil-2021-p046-02",
+              "guia-atividade-fisica-brasil-2021-p025-01",
+              "hhs-physical-activity-scientific-report-2018-p556-02"
+            ],
+            "rr_revisado": 1.0,
+            "acerto_revisado": 1.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": true,
+            "fonte_passa_expandida": true
+          },
+          "glossario": {
+            "acerto": 1.0,
+            "rr": 1.0,
+            "s": 3.472,
+            "recuperados": [
+              "acsm-resistance-training-position-stand-2026-s004-11",
+              "guia-atividade-fisica-brasil-2021-p046-02",
+              "guia-atividade-fisica-brasil-2021-p030-02",
+              "bernardez-vazquez-training-variables-2022-p002-08"
+            ],
+            "rr_revisado": 1.0,
+            "acerto_revisado": 1.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": true,
+            "fonte_passa_expandida": true
+          }
+        },
+        {
+          "id": "GA08",
+          "pergunta": "treinar cada musculo 1x ou 2x na semana muda alguma coisa?",
+          "termos": [],
+          "base": {
+            "acerto": 1.0,
+            "rr": 1.0,
+            "s": 2.274,
+            "recuperados": [
+              "iusca-hypertrophy-position-stand-2021-p009-06",
+              "hhs-physical-activity-scientific-report-2018-p456-01",
+              "iusca-hypertrophy-position-stand-2021-p010-02",
+              "kassiano-exercise-variation-2022-p005-05"
+            ],
+            "rr_revisado": 1.0,
+            "acerto_revisado": 1.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": true,
+            "fonte_passa_expandida": true
+          },
+          "glossario": {
+            "acerto": 1.0,
+            "rr": 1.0,
+            "s": 2.344,
+            "recuperados": [
+              "iusca-hypertrophy-position-stand-2021-p009-06",
+              "hhs-physical-activity-scientific-report-2018-p456-01",
+              "iusca-hypertrophy-position-stand-2021-p010-02",
+              "kassiano-exercise-variation-2022-p005-05"
+            ],
+            "rr_revisado": 1.0,
+            "acerto_revisado": 1.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": true,
+            "fonte_passa_expandida": true
+          }
+        },
+        {
+          "id": "GA09",
+          "pergunta": "doi o joelho qnd faço cadeira extensora, oq eu faço?",
+          "termos": [
+            "leg extension"
+          ],
+          "base": {
+            "acerto": 0.0,
+            "rr": 0.0,
+            "s": 3.748,
+            "recuperados": [
+              "cochrane-exercise-chronic-low-back-pain-2021-s001-10",
+              "jospt-rotator-cuff-tendinopathy-cpg-2025-p040-01",
+              "jospt-rotator-cuff-tendinopathy-cpg-2025-p037-08",
+              "cochrane-exercise-chronic-low-back-pain-2021-s001-09"
+            ],
+            "rr_revisado": 0.0,
+            "acerto_revisado": 0.0,
+            "lacuna_filtro_pergunta": true,
+            "lacuna_filtro_expandida": true,
+            "fonte_passa_pergunta": false,
+            "fonte_passa_expandida": false
+          },
+          "glossario": {
+            "acerto": 0.0,
+            "rr": 0.0,
+            "s": 3.797,
+            "recuperados": [
+              "kassiano-exercise-variation-2022-p008-05",
+              "kassiano-exercise-variation-2022-p007-02",
+              "schumann-concurrent-training-2022-p004-05",
+              "singer-rest-interval-2024-p006-04"
+            ],
+            "rr_revisado": 0.0,
+            "acerto_revisado": 0.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": false,
+            "fonte_passa_expandida": false
+          }
+        },
+        {
+          "id": "GA10",
+          "pergunta": "sinto dor no ombro no supino reto, troco por qual exercicio?",
+          "termos": [
+            "bench press"
+          ],
+          "base": {
+            "acerto": 1.0,
+            "rr": 0.3333333333333333,
+            "s": 2.711,
+            "recuperados": [
+              "cochrane-exercise-chronic-low-back-pain-2021-s001-10",
+              "cochrane-exercise-chronic-low-back-pain-2021-s001-01",
+              "jospt-rotator-cuff-tendinopathy-cpg-2025-p038-07",
+              "jospt-rotator-cuff-tendinopathy-cpg-2025-p027-09"
+            ],
+            "rr_revisado": 0.3333333333333333,
+            "acerto_revisado": 1.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": true,
+            "fonte_passa_expandida": true
+          },
+          "glossario": {
+            "acerto": 1.0,
+            "rr": 0.3333333333333333,
+            "s": 4.509,
+            "recuperados": [
+              "cochrane-exercise-chronic-low-back-pain-2021-s001-01",
+              "cochrane-exercise-chronic-low-back-pain-2021-s001-12",
+              "jospt-rotator-cuff-tendinopathy-cpg-2025-p038-07",
+              "kassiano-exercise-variation-2022-p006-03"
+            ],
+            "rr_revisado": 0.3333333333333333,
+            "acerto_revisado": 1.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": true,
+            "fonte_passa_expandida": false
+          }
+        },
+        {
+          "id": "GA11",
+          "pergunta": "stiff ou mesa flexora, qual melhor pra posterior de coxa?",
+          "termos": [
+            "lying leg curl",
+            "leg curl",
+            "stiff-leg deadlift romanian deadlift"
+          ],
+          "base": {
+            "acerto": 0.0,
+            "rr": 0.0,
+            "s": 3.318,
+            "recuperados": [
+              "currier-resistance-training-prescription-2023-p005-03",
+              "cochrane-exercise-chronic-low-back-pain-2021-s001-16",
+              "cochrane-exercise-chronic-low-back-pain-2021-s001-09",
+              "jospt-rotator-cuff-tendinopathy-cpg-2025-p036-07"
+            ],
+            "rr_revisado": 0.0,
+            "acerto_revisado": 0.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": false,
+            "fonte_passa_expandida": false
+          },
+          "glossario": {
+            "acerto": 1.0,
+            "rr": 0.3333333333333333,
+            "s": 4.287,
+            "recuperados": [
+              "kassiano-exercise-variation-2022-p005-02",
+              "kassiano-exercise-variation-2022-p008-05",
+              "iusca-hypertrophy-position-stand-2021-p012-01",
+              "singer-rest-interval-2024-p006-05"
+            ],
+            "rr_revisado": 0.3333333333333333,
+            "acerto_revisado": 1.0,
+            "lacuna_filtro_pergunta": true,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": false,
+            "fonte_passa_expandida": true
+          }
+        },
+        {
+          "id": "GA14",
+          "pergunta": "panturilha nao cresce de jeito nenhum, faço gemeos em pé, quantas reps?",
+          "termos": [
+            "repetitions"
+          ],
+          "base": {
+            "acerto": 0.0,
+            "rr": 0.0,
+            "s": 3.333,
+            "recuperados": [
+              "bernardez-vazquez-training-variables-2022-p007-04",
+              "refalo-proximity-to-failure-2023-p005-02",
+              "refalo-proximity-to-failure-2023-p005-01",
+              "cochrane-exercise-chronic-low-back-pain-2021-s001-13"
+            ],
+            "rr_revisado": 0.0,
+            "acerto_revisado": 0.0,
+            "lacuna_filtro_pergunta": true,
+            "lacuna_filtro_expandida": true,
+            "fonte_passa_pergunta": false,
+            "fonte_passa_expandida": false
+          },
+          "glossario": {
+            "acerto": 0.0,
+            "rr": 0.0,
+            "s": 3.971,
+            "recuperados": [
+              "bernardez-vazquez-training-variables-2022-p007-05",
+              "bernardez-vazquez-training-variables-2022-p007-04",
+              "refalo-proximity-to-failure-2023-p005-02",
+              "refalo-proximity-to-failure-2023-p005-01"
+            ],
+            "rr_revisado": 0.0,
+            "acerto_revisado": 0.0,
+            "lacuna_filtro_pergunta": true,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": false,
+            "fonte_passa_expandida": false
+          }
+        },
+        {
+          "id": "GA16",
+          "pergunta": "fazer o aerobico antes ou depois da musculação atrapalha o ganho?",
+          "termos": [],
+          "base": {
+            "acerto": 1.0,
+            "rr": 0.5,
+            "s": 2.698,
+            "recuperados": [
+              "iusca-hypertrophy-position-stand-2021-p019-05",
+              "schumann-concurrent-training-2022-p007-03",
+              "schumann-concurrent-training-2022-p007-04",
+              "guia-atividade-fisica-brasil-2021-p032-03"
+            ],
+            "rr_revisado": 0.5,
+            "acerto_revisado": 1.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": true,
+            "fonte_passa_expandida": true
+          },
+          "glossario": {
+            "acerto": 1.0,
+            "rr": 0.5,
+            "s": 2.9,
+            "recuperados": [
+              "iusca-hypertrophy-position-stand-2021-p019-05",
+              "schumann-concurrent-training-2022-p007-03",
+              "schumann-concurrent-training-2022-p007-04",
+              "guia-atividade-fisica-brasil-2021-p032-03"
+            ],
+            "rr_revisado": 0.5,
+            "acerto_revisado": 1.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": true,
+            "fonte_passa_expandida": true
+          }
+        },
+        {
+          "id": "GA17",
+          "pergunta": "ordem dos exercicios importa? começo pelo multiarticular ou pelo isolado?",
+          "termos": [
+            "compound multi-joint exercise"
+          ],
+          "base": {
+            "acerto": 1.0,
+            "rr": 1.0,
+            "s": 2.807,
+            "recuperados": [
+              "bernardez-vazquez-training-variables-2022-p008-08",
+              "iusca-hypertrophy-position-stand-2021-p012-04",
+              "cochrane-exercise-chronic-low-back-pain-2021-s001-17",
+              "cochrane-exercise-chronic-low-back-pain-2021-s001-13"
+            ],
+            "rr_revisado": 1.0,
+            "acerto_revisado": 1.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": true,
+            "fonte_passa_expandida": true
+          },
+          "glossario": {
+            "acerto": 1.0,
+            "rr": 1.0,
+            "s": 3.614,
+            "recuperados": [
+              "bernardez-vazquez-training-variables-2022-p008-08",
+              "iusca-hypertrophy-position-stand-2021-p014-02",
+              "iusca-hypertrophy-position-stand-2021-p011-07",
+              "robinson-proximity-to-failure-2024-p011-05"
+            ],
+            "rr_revisado": 1.0,
+            "acerto_revisado": 1.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": true,
+            "fonte_passa_expandida": true
+          }
+        },
+        {
+          "id": "GA18",
+          "pergunta": "treino pesado com poucas reps ou leve com muitas reps pra hipertrofia?",
+          "termos": [
+            "repetitions"
+          ],
+          "base": {
+            "acerto": 1.0,
+            "rr": 1.0,
+            "s": 4.613,
+            "recuperados": [
+              "bernardez-vazquez-training-variables-2022-p007-05",
+              "bernardez-vazquez-training-variables-2022-p007-04",
+              "iusca-hypertrophy-position-stand-2021-p006-07",
+              "refalo-proximity-to-failure-2023-p005-02"
+            ],
+            "rr_revisado": 1.0,
+            "acerto_revisado": 1.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": true,
+            "fonte_passa_expandida": true
+          },
+          "glossario": {
+            "acerto": 1.0,
+            "rr": 1.0,
+            "s": 4.755,
+            "recuperados": [
+              "bernardez-vazquez-training-variables-2022-p007-05",
+              "bernardez-vazquez-training-variables-2022-p007-04",
+              "iusca-hypertrophy-position-stand-2021-p006-07",
+              "refalo-proximity-to-failure-2023-p005-02"
+            ],
+            "rr_revisado": 1.0,
+            "acerto_revisado": 1.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": true,
+            "fonte_passa_expandida": true
+          }
+        },
+        {
+          "id": "GA19",
+          "pergunta": "levantamento terra ta dando dor nas costas, é normal?",
+          "termos": [
+            "deadlift"
+          ],
+          "base": {
+            "acerto": 0.0,
+            "rr": 0.0,
+            "s": 2.036,
+            "recuperados": [
+              "guia-atividade-fisica-brasil-2021-p042-02",
+              "cochrane-exercise-chronic-low-back-pain-2021-s001-01",
+              "guia-atividade-fisica-brasil-2021-p031-02",
+              "cochrane-exercise-chronic-low-back-pain-2021-s001-11"
+            ],
+            "rr_revisado": 0.0,
+            "acerto_revisado": 0.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": false,
+            "fonte_passa_expandida": false
+          },
+          "glossario": {
+            "acerto": 0.0,
+            "rr": 0.0,
+            "s": 2.322,
+            "recuperados": [
+              "cochrane-exercise-chronic-low-back-pain-2021-s001-17",
+              "cochrane-exercise-chronic-low-back-pain-2021-s001-01",
+              "guia-atividade-fisica-brasil-2021-p042-02",
+              "guia-atividade-fisica-brasil-2021-p031-02"
+            ],
+            "rr_revisado": 0.0,
+            "acerto_revisado": 0.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": false,
+            "fonte_passa_expandida": false
+          }
+        },
+        {
+          "id": "GA20",
+          "pergunta": "quantos dias de descanso preciso entre um treino de perna e outro?",
+          "termos": [],
+          "base": {
+            "acerto": 0.0,
+            "rr": 0.0,
+            "s": 2.589,
+            "recuperados": [
+              "singer-rest-interval-2024-p006-03",
+              "singer-rest-interval-2024-p006-02",
+              "guia-atividade-fisica-brasil-2021-p030-02",
+              "guia-atividade-fisica-brasil-2021-p046-02"
+            ],
+            "rr_revisado": 0.0,
+            "acerto_revisado": 0.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": false,
+            "fonte_passa_expandida": false
+          },
+          "glossario": {
+            "acerto": 0.0,
+            "rr": 0.0,
+            "s": 2.665,
+            "recuperados": [
+              "singer-rest-interval-2024-p006-03",
+              "singer-rest-interval-2024-p006-02",
+              "guia-atividade-fisica-brasil-2021-p030-02",
+              "guia-atividade-fisica-brasil-2021-p046-02"
+            ],
+            "rr_revisado": 0.0,
+            "acerto_revisado": 0.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": false,
+            "fonte_passa_expandida": false
+          }
+        },
+        {
+          "id": "GA21",
+          "pergunta": "musculação depois dos 60 é seguro? minha mae quer começar",
+          "termos": [],
+          "base": {
+            "acerto": 1.0,
+            "rr": 1.0,
+            "s": 2.449,
+            "recuperados": [
+              "guia-atividade-fisica-brasil-2021-p025-02",
+              "guia-atividade-fisica-brasil-2021-p046-03",
+              "guia-atividade-fisica-brasil-2021-p018-03",
+              "guia-atividade-fisica-brasil-2021-p041-02"
+            ],
+            "rr_revisado": 1.0,
+            "acerto_revisado": 1.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": true,
+            "fonte_passa_expandida": true
+          },
+          "glossario": {
+            "acerto": 1.0,
+            "rr": 1.0,
+            "s": 2.32,
+            "recuperados": [
+              "guia-atividade-fisica-brasil-2021-p025-02",
+              "guia-atividade-fisica-brasil-2021-p046-03",
+              "guia-atividade-fisica-brasil-2021-p018-03",
+              "guia-atividade-fisica-brasil-2021-p041-02"
+            ],
+            "rr_revisado": 1.0,
+            "acerto_revisado": 1.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": true,
+            "fonte_passa_expandida": true
+          }
+        },
+        {
+          "id": "GA22",
+          "pergunta": "malhar ajuda a dormir melhor?",
+          "termos": [],
+          "base": {
+            "acerto": 1.0,
+            "rr": 1.0,
+            "s": 2.027,
+            "recuperados": [
+              "hhs-physical-activity-scientific-report-2018-p225-01",
+              "hhs-physical-activity-scientific-report-2018-p020-01",
+              "guia-atividade-fisica-brasil-2021-p029-02",
+              "walsh-sleep-athlete-2021-p001-06"
+            ],
+            "rr_revisado": 1.0,
+            "acerto_revisado": 1.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": true,
+            "fonte_passa_expandida": true
+          },
+          "glossario": {
+            "acerto": 1.0,
+            "rr": 1.0,
+            "s": 2.677,
+            "recuperados": [
+              "hhs-physical-activity-scientific-report-2018-p225-01",
+              "hhs-physical-activity-scientific-report-2018-p020-01",
+              "guia-atividade-fisica-brasil-2021-p029-02",
+              "walsh-sleep-athlete-2021-p001-06"
+            ],
+            "rr_revisado": 1.0,
+            "acerto_revisado": 1.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": true,
+            "fonte_passa_expandida": true
+          }
+        },
+        {
+          "id": "GA25",
+          "pergunta": "quanto tempo de cardio por semana pra saude? 150 min ta bom?",
+          "termos": [],
+          "base": {
+            "acerto": 1.0,
+            "rr": 1.0,
+            "s": 3.066,
+            "recuperados": [
+              "guia-atividade-fisica-brasil-2021-p030-01",
+              "guia-atividade-fisica-brasil-2021-p046-02",
+              "guia-atividade-fisica-brasil-2021-p024-03",
+              "guia-atividade-fisica-brasil-2021-p040-01"
+            ],
+            "rr_revisado": 1.0,
+            "acerto_revisado": 1.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": true,
+            "fonte_passa_expandida": true
+          },
+          "glossario": {
+            "acerto": 1.0,
+            "rr": 1.0,
+            "s": 3.045,
+            "recuperados": [
+              "guia-atividade-fisica-brasil-2021-p030-01",
+              "guia-atividade-fisica-brasil-2021-p046-02",
+              "guia-atividade-fisica-brasil-2021-p024-03",
+              "guia-atividade-fisica-brasil-2021-p040-01"
+            ],
+            "rr_revisado": 1.0,
+            "acerto_revisado": 1.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": true,
+            "fonte_passa_expandida": true
+          }
+        },
+        {
+          "id": "GA26",
+          "pergunta": "supino inclinado ou declinado pra peitoral de cima?",
+          "termos": [
+            "bench press",
+            "incline bench press"
+          ],
+          "base": {
+            "acerto": 0.0,
+            "rr": 0.0,
+            "s": 3.848,
+            "recuperados": [
+              "guia-atividade-fisica-brasil-2021-p043-02",
+              "jospt-rotator-cuff-tendinopathy-cpg-2025-p039-03",
+              "jospt-rotator-cuff-tendinopathy-cpg-2025-p038-07",
+              "guia-atividade-fisica-brasil-2021-p003-01"
+            ],
+            "rr_revisado": 0.0,
+            "acerto_revisado": 0.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": false,
+            "fonte_passa_expandida": false
+          },
+          "glossario": {
+            "acerto": 1.0,
+            "rr": 1.0,
+            "s": 5.633,
+            "recuperados": [
+              "kassiano-exercise-variation-2022-p006-09",
+              "kassiano-exercise-variation-2022-p004-05",
+              "singer-rest-interval-2024-p006-03",
+              "singer-rest-interval-2024-p006-02"
+            ],
+            "rr_revisado": 1.0,
+            "acerto_revisado": 1.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": true,
+            "fonte_passa_expandida": true
+          }
+        },
+        {
+          "id": "GA27",
+          "pergunta": "desenvolvimento com halter ou na maquina pro ombro?",
+          "termos": [
+            "shoulder press overhead press",
+            "dumbbell"
+          ],
+          "base": {
+            "acerto": 0.0,
+            "rr": 0.0,
+            "s": 3.818,
+            "recuperados": [
+              "jospt-rotator-cuff-tendinopathy-cpg-2025-p039-05",
+              "jospt-ankle-ligament-sprains-cpg-2021-p029-07",
+              "jospt-rotator-cuff-tendinopathy-cpg-2025-p039-03",
+              "who-package-rehabilitation-musculoskeletal-2023-p064-06"
+            ],
+            "rr_revisado": 0.0,
+            "acerto_revisado": 0.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": false,
+            "fonte_passa_expandida": false
+          },
+          "glossario": {
+            "acerto": 1.0,
+            "rr": 1.0,
+            "s": 5.52,
+            "recuperados": [
+              "kassiano-exercise-variation-2022-p004-02",
+              "kassiano-exercise-variation-2022-p005-04",
+              "singer-rest-interval-2024-p006-05",
+              "moesgaard-periodization-2022-p009-02"
+            ],
+            "rr_revisado": 1.0,
+            "acerto_revisado": 1.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": true,
+            "fonte_passa_expandida": true
+          }
+        },
+        {
+          "id": "GA28",
+          "pergunta": "hiit ou caminhar na esteira pra perder barriga?",
+          "termos": [
+            "treadmill"
+          ],
+          "base": {
+            "acerto": 1.0,
+            "rr": 1.0,
+            "s": 4.17,
+            "recuperados": [
+              "hhs-physical-activity-scientific-report-2018-p075-01",
+              "hhs-physical-activity-scientific-report-2018-p136-01",
+              "schumann-concurrent-training-2022-p009-05",
+              "guia-atividade-fisica-brasil-2021-p043-02"
+            ],
+            "rr_revisado": 1.0,
+            "acerto_revisado": 1.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": true,
+            "fonte_passa_expandida": true
+          },
+          "glossario": {
+            "acerto": 1.0,
+            "rr": 1.0,
+            "s": 3.992,
+            "recuperados": [
+              "hhs-physical-activity-scientific-report-2018-p136-01",
+              "hhs-physical-activity-scientific-report-2018-p075-01",
+              "schumann-concurrent-training-2022-p009-05",
+              "guia-atividade-fisica-brasil-2021-p043-02"
+            ],
+            "rr_revisado": 1.0,
+            "acerto_revisado": 1.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": true,
+            "fonte_passa_expandida": true
+          }
+        },
+        {
+          "id": "GA30",
+          "pergunta": "musculação ajuda quem tem pressão alta?",
+          "termos": [],
+          "base": {
+            "acerto": 1.0,
+            "rr": 1.0,
+            "s": 3.535,
+            "recuperados": [
+              "guia-atividade-fisica-brasil-2021-p029-02",
+              "guia-atividade-fisica-brasil-2021-p039-02",
+              "hhs-physical-activity-scientific-report-2018-p329-02",
+              "hhs-physical-activity-scientific-report-2018-p538-04"
+            ],
+            "rr_revisado": 1.0,
+            "acerto_revisado": 1.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": true,
+            "fonte_passa_expandida": true
+          },
+          "glossario": {
+            "acerto": 1.0,
+            "rr": 1.0,
+            "s": 3.524,
+            "recuperados": [
+              "guia-atividade-fisica-brasil-2021-p029-02",
+              "guia-atividade-fisica-brasil-2021-p039-02",
+              "hhs-physical-activity-scientific-report-2018-p329-02",
+              "hhs-physical-activity-scientific-report-2018-p538-04"
+            ],
+            "rr_revisado": 1.0,
+            "acerto_revisado": 1.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": true,
+            "fonte_passa_expandida": true
+          }
+        },
+        {
+          "id": "GA32",
+          "pergunta": "treinar com elastico funciona igual peso pra ganhar musculo?",
+          "termos": [],
+          "base": {
+            "acerto": 0.0,
+            "rr": 0.0,
+            "s": 4.006,
+            "recuperados": [
+              "kassiano-exercise-variation-2022-p004-02",
+              "kassiano-exercise-variation-2022-p004-04",
+              "guia-atividade-fisica-brasil-2021-p008-02",
+              "guia-atividade-fisica-brasil-2021-p018-02"
+            ],
+            "rr_revisado": 0.0,
+            "acerto_revisado": 0.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": false,
+            "fonte_passa_expandida": false
+          },
+          "glossario": {
+            "acerto": 0.0,
+            "rr": 0.0,
+            "s": 4.003,
+            "recuperados": [
+              "kassiano-exercise-variation-2022-p004-02",
+              "kassiano-exercise-variation-2022-p004-04",
+              "guia-atividade-fisica-brasil-2021-p008-02",
+              "guia-atividade-fisica-brasil-2021-p018-02"
+            ],
+            "rr_revisado": 0.0,
+            "acerto_revisado": 0.0,
+            "lacuna_filtro_pergunta": false,
+            "lacuna_filtro_expandida": false,
+            "fonte_passa_pergunta": false,
+            "fonte_passa_expandida": false
+          }
+        }
+      ]
+    }
+  },
+  "controles_juntos": {
+    "acerto": {
+      "base": 0.737,
+      "glossario": 0.737
+    },
+    "rr": {
+      "base": 0.654,
+      "glossario": 0.636
+    },
+    "acerto_revisado": {
+      "base": 0.842,
+      "glossario": 0.842
+    },
+    "rr_revisado": {
+      "base": 0.829,
+      "glossario": 0.829
+    }
+  }
+}

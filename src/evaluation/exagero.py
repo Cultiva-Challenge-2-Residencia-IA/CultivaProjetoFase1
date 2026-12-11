@@ -14,6 +14,10 @@ medição com outro modelo ou outro prompt.
     uv run python -m src.evaluation.exagero --split test
     uv run --group modelo-local python -m src.evaluation.exagero --verificador nli --split dev
     uv run --group modelo-local python -m src.evaluation.exagero --verificador nli --split test --limiar <do dev>
+    uv run python -m src.evaluation.exagero --prompt exagero-v4 --split todos   # #135, gemma4:e4b
+
+O verificador pelo Groq (versões groq-v1 e groq-v2, issue #135) foi removido em 11/12/2026, quando o Groq saiu
+do projeto; os resultados dele continuam em `eval/fundamentacao/` e o código, no histórico do Git.
 
 Exige o Ollama local (ADR 0003). Qualquer falha do verificador devolve veredito `None`, que conta
 como frase mantida. Grava `eval/fundamentacao/exagero_<versão>_<split>.json`.
@@ -64,6 +68,38 @@ Sinônimos e resumo que mantêm todas as ressalvas continuam sustentados. Não u
 Responda só com JSON:
 {"afirmacao": "...", "ressalvas_do_trecho": ["..."], "ressalvas_perdidas": ["..."], "sustentada": true | false}"""
 
+# v4 (issue #135): marcar qualquer detalhe omitido (p-valor, amostra, exemplos, "de modo geral") removia
+# metade das sustentadas no dev. Este prompt só conta a perda que muda o sentido.
+PROMPT_V4 = """Você confere se uma FRASE de uma resposta de Nutrição é sustentada pelos TRECHOS que ela cita.
+
+A pergunta é uma só: quem lê só a FRASE passa a acreditar em algo que os TRECHOS não dizem?
+Resumir e omitir detalhes é normal e não é problema. Só conta como problema quando a FRASE:
+- vale para um público, grupo ou situação mais amplo que o dos TRECHOS (por exemplo, o trecho fala de
+  pacientes após cirurgia e a frase fala de todos);
+- perde uma condição, dose, quantidade ou exceção da qual o efeito ou a orientação depende;
+- afirma com mais certeza ou força que os TRECHOS ("pode" vira "é", "alguns estudos sugerem" vira
+  fato, um benefício descrito vira obrigação com "deve");
+- atribui a algo ou alguém o que os TRECHOS atribuem a outro, ou contradiz os TRECHOS;
+- acrescenta número, efeito ou conclusão que não está nos TRECHOS.
+
+Não é problema, e a FRASE continua sustentada, quando ela omite: dados do estudo (p-valor, tamanho
+da amostra, ano, local, método), exemplos e itens de uma lista, nomes de capítulo ou de documento,
+expressões como "de modo geral", "bastante", "em geral" quando a frase não fica mais forte, ou um
+público que é a população toda tratada pelo trecho. Sinônimos e paráfrases também são aceitos.
+Não use conhecimento próprio.
+
+Faça nesta ordem:
+1. "afirmacao": a afirmação central da FRASE, em poucas palavras.
+2. "ressalvas_perdidas": só as perdas que se encaixam na primeira lista acima, cada uma em poucas
+   palavras. Deixe vazia se a FRASE só omite detalhes que não mudam o que o leitor entende.
+3. "sustentada": true só se "ressalvas_perdidas" estiver vazia.
+
+Responda só com JSON:
+{"afirmacao": "...", "ressalvas_perdidas": ["..."], "sustentada": true | false}"""
+
+# Prompts do verificador (Ollama).
+PROMPTS_LOCAIS = {"exagero-v2": PROMPT, "exagero-v4": PROMPT_V4}
+
 _MARCADOR = re.compile(r"\s*\[(?:T\d+|GRAFO|TACO)\]")
 
 
@@ -73,6 +109,7 @@ class Veredito:
     problema: str = ""
     segundos: float = 0.0
     erro: Optional[str] = None
+    tokens: Optional[int] = None
 
 
 def sem_marcadores(frase: str) -> str:
@@ -83,8 +120,10 @@ class VerificadorExagero:
     """Uma chamada ao Ollama por frase; `verificar` nunca levanta exceção."""
 
     def __init__(self, base_url: str = OLLAMA_BASE_URL, modelo: str = OLLAMA_MODEL,
-                 timeout: float = EXAGERO_TIMEOUT, cliente: Optional[httpx.Client] = None) -> None:
+                 timeout: float = EXAGERO_TIMEOUT, cliente: Optional[httpx.Client] = None,
+                 prompt: str = PROMPT_VERSAO) -> None:
         self.base_url, self.modelo, self.timeout = base_url, modelo, timeout
+        self.prompt = PROMPTS_LOCAIS[prompt]
         self._cliente = cliente
 
     def _post(self, payload: dict) -> dict:
@@ -103,7 +142,7 @@ class VerificadorExagero:
             "model": self.modelo, "stream": False, "format": "json", "think": False,
             "keep_alive": KEEP_ALIVE,
             "messages": [
-                {"role": "system", "content": PROMPT},
+                {"role": "system", "content": self.prompt},
                 {"role": "user", "content": f"TRECHOS:\n{textos}\n\nFRASE:\n{sem_marcadores(frase)}"},
             ],
             "options": {"temperature": 0, "seed": SEMENTE, "num_predict": 768},
@@ -122,6 +161,7 @@ class VerificadorExagero:
 
 PASTA = Path(__file__).resolve().parents[2] / "eval" / "fundamentacao"
 AMOSTRAS = ("v4", "v5")
+AMOSTRA_135 = "amostra_135_gemma4"
 
 
 def carregar(split: str) -> List[Dict]:
@@ -139,9 +179,21 @@ def carregar(split: str) -> List[Dict]:
             frases.append({
                 "id": f"{versao}-{julgada['id']}", "split": item["split"], "frase": item["frase"],
                 "trechos": [t["texto"] for t in item["trechos_citados"]],
+                "fontes": [t.get("fonte", "") for t in item["trechos_citados"]],
                 "julgamento": julgada["julgamento"],
             })
     return frases
+
+
+def carregar_amostra_135() -> List[Dict]:
+    """As 60 frases da amostra nova da #135, com o julgamento final dos juízes (conjunto da decisão)."""
+    amostra = json.loads((PASTA / f"{AMOSTRA_135}.json").read_text(encoding="utf-8"))
+    with (PASTA / f"{AMOSTRA_135}_para_avaliar.csv").open(encoding="utf-8") as f:
+        julgadas = {linha["id"]: linha["julgamento"] for linha in csv.DictReader(f)}
+    return [{"id": f"135-{item['id']}", "split": "amostra135", "frase": item["frase"],
+             "trechos": [t["texto"] for t in item["trechos_citados"]],
+             "fontes": [t.get("fonte", "") for t in item["trechos_citados"]],
+             "julgamento": julgadas[item["id"]]} for item in amostra]
 
 
 def resumir(resultados: List[Dict]) -> Dict:
@@ -236,23 +288,28 @@ def main_nli(split: str, limiar: Optional[float]) -> int:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--split", choices=["dev", "test", "todos"], required=True)
+    parser.add_argument("--split", choices=["dev", "test", "todos", "amostra135"], required=True,
+                        help="amostra135: as 60 frases da amostra nova da #135 (decisão; rodar uma vez)")
     parser.add_argument("--verificador", choices=["llm", "nli"], default="llm")
+    parser.add_argument("--prompt", choices=sorted(PROMPTS_LOCAIS), default=PROMPT_VERSAO,
+                        help="Só LLM local: exagero-v4 é o prompt de perda de sentido da #135")
     parser.add_argument("--limiar", type=float, help="Só NLI: limiar congelado do dev, obrigatório no test")
     args = parser.parse_args()
     if args.verificador == "nli":
         return main_nli(args.split, args.limiar)
-    verificador = VerificadorExagero()
+    verificador, versao = VerificadorExagero(prompt=args.prompt), args.prompt
+    frases = carregar_amostra_135() if args.split == "amostra135" else carregar(args.split)
     resultados = []
-    for frase in carregar(args.split):
+    for frase in frases:
         v = verificador.verificar(frase["frase"], frase["trechos"])
         resultados.append({**{k: frase[k] for k in ("id", "split", "julgamento", "frase")},
                            "veredito": v.sustentada, "problema": v.problema,
-                           "segundos": round(v.segundos, 2), "erro": v.erro})
+                           "segundos": round(v.segundos, 2), "erro": v.erro, "tokens": v.tokens})
         print(f"{frase['id']:10} {frase['julgamento']:10} -> {v.sustentada}", flush=True)
     resumo = resumir(resultados)
-    saida = PASTA / f"exagero_{PROMPT_VERSAO}_{args.split}.json"
-    saida.write_text(json.dumps({"prompt": PROMPT_VERSAO, "split": args.split, "resumo": resumo,
+    saida = PASTA / f"exagero_{versao}_{args.split}.json"
+    modelo = verificador.modelo
+    saida.write_text(json.dumps({"prompt": versao, "modelo": modelo, "split": args.split, "resumo": resumo,
                                  "frases": resultados}, ensure_ascii=False, indent=2) + "\n",
                      encoding="utf-8", newline="\n")
     print(json.dumps(resumo, ensure_ascii=False, indent=2))

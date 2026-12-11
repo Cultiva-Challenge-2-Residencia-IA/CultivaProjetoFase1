@@ -94,6 +94,7 @@ class ConsultorEstudos(NutritionConsultantBaseline):
             self.corpus_version = corpus_version_do_indice(self.chunks)
             self.retriever = _RetrieverVazio()  # type: ignore[assignment]
             self.filtro_reranker = None
+            self.filtro_populacao = False  # só em Nutrição (issue #202)
             self.reranker_cruzado = None
             self.filtro_limiar = FILTRO_RELEVANCIA_LIMIAR_ESTUDOS
             self.reformulacao_llm = None

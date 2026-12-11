@@ -21,7 +21,7 @@ python3 -m venv corpus/.venv              # pipeline de corpus
 corpus/.venv/bin/python -m pip install -r corpus/scripts/requirements.txt
 ```
 
-O LLM padrão é o Ollama local (ADR 0003, `docs/adrs/0003-provedor-llm-e-dados-pessoais.md`). Sem Ollama rodando, o consultor usa a síntese extrativa local, que é o modo do CI. A Groq só é usada com `LLM_PROVIDER=groq` e `ALLOW_EXTERNAL_LLM=true`, e não com dados pessoais reais. Chaves de API ficam no `.env`, que o Git ignora.
+O LLM padrão é o Ollama local (ADR 0003, `docs/adrs/0003-provedor-llm-e-dados-pessoais.md`). Sem Ollama rodando, o consultor usa a síntese extrativa local, que é o modo do CI. O DeepSeek, único provedor externo, só é usado com `ALLOW_EXTERNAL_LLM=true`, chave e a escolha da pessoa; no desenvolvimento, não com dados pessoais reais. Chaves de API ficam no `.env`, que o Git ignora.
 
 ## Fluxo de trabalho
 

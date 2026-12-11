@@ -612,7 +612,7 @@ def _resposta_em_tres_campos(resumo: str, mecanismo: str, protocolo: str) -> Con
 
 
 def test_frase_que_repete_outra_com_quase_as_mesmas_palavras_aparece_uma_vez_so():
-    """O modelo repetia a mesma informação nos três campos, com variações (resposta real do Groq)."""
+    """O modelo repetia a mesma informação nos três campos, com variações (resposta real de LLM)."""
     from src.chat.servico import texto_da_resposta
     texto = texto_da_resposta(_resposta_em_tres_campos(
         "A água consumida deve ser potável; se houver dúvidas sobre a qualidade, deve-se filtrá-la e fervê-la "
@@ -630,3 +630,35 @@ def test_frases_diferentes_com_algumas_palavras_em_comum_continuam_todas():
         "As fibras formam um gel que atrasa a absorção de gorduras no intestino [T2].",
         "Consumir aveia no café da manhã ajuda a manter a rotina de fibras [T3]."))
     assert "reduzem o colesterol" in texto and "gel que atrasa" in texto and "café da manhã" in texto
+
+
+def _llm_reescrita_e_reformulacao(consultas):
+    def llm(sistema: str, usuario: str) -> Optional[dict]:
+        if "prepara buscas" in sistema:
+            return {"pergunta_completa": "dor no joelho ao correr",
+                    "subperguntas": [{"area": "saude_fisica", "pergunta": "dor no joelho ao correr"}]}
+        if "reformula buscas" in sistema:
+            return {"consultas": consultas}
+        return None
+    return llm
+
+
+@pytest.mark.parametrize("ligada,esperado", [(True, ["patellofemoral pain running"]), (False, [])])
+def test_consulta_em_ingles_entra_so_com_a_chave_e_so_a_primeira(tmp_path, agentes, ligada, esperado):
+    """Issue #222: com a chave ligada, a 1ª consulta de `reformular` entra na busca de Saúde Física."""
+    servico = ServicoDeChat(agentes=agentes, historico=HistoricoSQLite(tmp_path / "c.sqlite3"),
+                            llm=_llm_reescrita_e_reformulacao(["patellofemoral pain running", "knee pain"]),
+                            consulta_ingles_saude_fisica=ligada)
+    servico.enviar(AREA_SAUDE_FISICA, "u1", "c1", "dor no joelho ao correr")
+    assert agentes[AREA_SAUDE_FISICA].chamadas[-1]["extras"] == esperado
+
+
+def test_consulta_em_ingles_nao_entra_na_busca_de_nutricao(tmp_path, agentes):
+    def llm(sistema: str, usuario: str) -> Optional[dict]:
+        if "prepara buscas" in sistema:
+            return {"pergunta_completa": "fibra", "subperguntas": [{"area": "nutricao", "pergunta": "fibra"}]}
+        return {"consultas": ["dietary fiber"]} if "reformula buscas" in sistema else None
+    servico = ServicoDeChat(agentes=agentes, historico=HistoricoSQLite(tmp_path / "c.sqlite3"), llm=llm,
+                            consulta_ingles_saude_fisica=True)
+    servico.enviar(AREA_NUTRICAO, "u1", "c1", "fibra")
+    assert agentes[AREA_NUTRICAO].chamadas[-1]["extras"] == []

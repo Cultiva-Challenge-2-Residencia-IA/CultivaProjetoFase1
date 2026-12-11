@@ -6,6 +6,12 @@ O corpus científico é separado dos dados pessoais. Não colocar aqui perfis, r
 
 ## Fontes e procedência
 
+### Estudos — novos documentos indicados em 10/12/2026
+
+Pashler et al. (2007) já constava no catálogo e foi preservado sem duplicação. Foram convertidos pelo pipeline local Boruchovitch (2014), Joly et al. (2015), a revisão sobre procrastinação acadêmica (2008–2017), o *Guia de Técnicas para a Gestão do Tempo de Estudos* e o guia traduzido de Rapaport. Os PDFs, Markdown e relatórios ficam em `estudos/`; todos seguem `approval_status: pendente` até revisão integral dos derivados e decisão explícita. Licenças não confirmadas estão como `pendente`.
+
+Não foi possível obter nesta execução o artigo Lima-Silva et al. via PePSIC (HTTP 403) nem os dois PDFs eduCAPES (a resposta recebida pelo downloader não era PDF). Permanecem catalogados, sem originais ou conversões; não entram nos Trechos. Repetir a aquisição e conferir autores, edição e licença no original antes de aprovar. O guia de Rapaport gerou avisos de OCR em 10 páginas, que exigem conferência no PDF.
+
 O catálogo é [`manifest.yaml`](manifest.yaml), mantendo `version: 1` e `sources`. Os campos `id`, `source`, `license` e `version` foram preservados e complementados com título, instituições, ano/edição, endereço efetivo de download, caminhos, SHA-256 e status.
 
 | Documento | Edição obtida | Páginas físicas do PDF | Origem utilizada |
@@ -378,7 +384,7 @@ corpus/.venv/bin/python corpus/scripts/prepare_rag.py                       # to
 corpus/.venv/bin/python corpus/scripts/prepare_rag.py --source <id-da-fonte> # uma fonte
 ```
 
-Campos: `id`, `fonte_id`, `titulo_fonte`, `instituicoes`, `ano`, `tipo_fonte`, `fonte_url`, `doi`, `pagina_pdf`, `secao`, `texto`, `licenca`, `approval_status`. O formato é o do [`schemas/trecho.schema.json`](schemas/trecho.schema.json) e do [ADR 0002](../docs/adrs/0002-contrato-corpus-retriever.md), validado no CI por `tests/test_contrato.py`. O `tipo_fonte` vem do `source_type` do manifesto (`diretriz`, `norma`, `metanalise`, `revisao` ou `estudo`), obrigatório em toda fonte. Fontes sem PDF (`kind: resumo_pubmed`) geram Trechos sem página, num único JSONL indicado em `rag_path`. Nenhuma fonte usa esse tipo hoje: os resumos do PubMed ficaram fora da entrega de 09/11/2026 (issue #28). O `pagina_pdf` é a posição física no PDF, a mesma dos marcadores e dos links do Markdown, para a citação apontar a página.
+Campos: `id`, `fonte_id`, `titulo_fonte`, `instituicoes`, `ano`, `tipo_fonte`, `fonte_url`, `doi`, `pagina_pdf`, `secao`, `texto`, `licenca`, `approval_status`, `area` e `populacao`. O `populacao` (issue #202) vem de `scripts/config/populacao.yaml`, juntado à seção da fonte no `rag.yaml`: mudar um rótulo exige regenerar os Trechos da fonte, como qualquer mudança no `rag.yaml`. Sem regra, o Trecho é `["geral"]`. O formato é o do [`schemas/trecho.schema.json`](schemas/trecho.schema.json) e do [ADR 0002](../docs/adrs/0002-contrato-corpus-retriever.md), validado no CI por `tests/test_contrato.py`. O `tipo_fonte` vem do `source_type` do manifesto (`diretriz`, `norma`, `metanalise`, `revisao` ou `estudo`), obrigatório em toda fonte. Fontes sem PDF (`kind: resumo_pubmed`) geram Trechos sem página, num único JSONL indicado em `rag_path`. Nenhuma fonte usa esse tipo hoje: os resumos do PubMed ficaram fora da entrega de 09/11/2026 (issue #28). O `pagina_pdf` é a posição física no PDF, a mesma dos marcadores e dos links do Markdown, para a citação apontar a página.
 
 O que o script faz:
 

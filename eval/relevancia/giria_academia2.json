@@ -1,0 +1,263 @@
+{
+  "descricao": "Gíria de academia, conjunto novo do ciclo de 09/12/2026 para ligar o glossário: escrito por um subagente sem acesso ao glossário, ao código e aos outros conjuntos; perguntas antes de abrir o corpus, fontes esperadas lendo os Trechos aprovados.",
+  "autor": "subagente do Claude, sem acesso ao glossário",
+  "data": "2026-12-09",
+  "casos": [
+    {
+      "id": "GB01",
+      "pergunta": "qnts series e reps pra hipertrofia? to fazendo 3x12 em tudo",
+      "cobertura": "coberto",
+      "fontes_esperadas": ["acsm-resistance-training-position-stand-2026", "iusca-hypertrophy-position-stand-2021"],
+      "evidencias": ["acsm-resistance-training-position-stand-2026-s004-15", "iusca-hypertrophy-position-stand-2021-p022-02", "iusca-hypertrophy-position-stand-2021-p022-01"],
+      "nota": "O ACSM recomenda pelo menos duas séries por exercício, com retorno decrescente perto de 18 a 20 séries semanais para hipertrofia; a IUSCA sugere cerca de 10 séries por músculo por semana e hipertrofia semelhante numa faixa ampla de cargas."
+    },
+    {
+      "id": "GB02",
+      "pergunta": "quanto tempo de descanso entre as series no supino pra ganhar força",
+      "cobertura": "coberto",
+      "fontes_esperadas": ["acsm-resistance-training-position-stand-2026", "iusca-hypertrophy-position-stand-2021"],
+      "evidencias": ["acsm-resistance-training-position-stand-2026-s003-03", "acsm-resistance-training-position-stand-2026-s004-08", "iusca-hypertrophy-position-stand-2021-p011-03"],
+      "nota": "O ACSM não encontrou efeito do descanso entre séries sobre a força e cita a recomendação anterior de 2 a 3 min; a IUSCA indica pelo menos 2 min em exercícios multiarticulares."
+    },
+    {
+      "id": "GB03",
+      "pergunta": "agachamento livre doi o joelho, é normal?",
+      "cobertura": "parcial",
+      "fontes_esperadas": ["jospt-patellofemoral-pain-infographic-2019"],
+      "evidencias": ["jospt-patellofemoral-pain-infographic-2019-p001-02", "jospt-patellofemoral-pain-infographic-2019-p001-03"],
+      "nota": "O infográfico trata de dor na patela: aumentar a atividade aos poucos, fortalecer quadril e joelho e ajustar a rotina de treino; não fala do agachamento em particular."
+    },
+    {
+      "id": "GB04",
+      "pergunta": "leg press 45 ou hack, qual melhor pra crescer perna",
+      "cobertura": "parcial",
+      "fontes_esperadas": ["iusca-hypertrophy-position-stand-2021", "kassiano-exercise-variation-2022"],
+      "evidencias": ["iusca-hypertrophy-position-stand-2021-p011-06", "kassiano-exercise-variation-2022-p007-03"],
+      "nota": "Combinar agachamento, leg press, afundo e terra (ou variações no hack e no Smith) deu hipertrofia mais uniforme do quadríceps que um exercício só; não há comparação direta leg press contra hack."
+    },
+    {
+      "id": "GB05",
+      "pergunta": "puxada alta pegada aberta ou fechada pra costas",
+      "cobertura": "nao_coberto",
+      "fontes_esperadas": [],
+      "evidencias": [],
+      "nota": "A puxada aparece só em tabelas de estudos; nenhum Trecho compara pegadas."
+    },
+    {
+      "id": "GB06",
+      "pergunta": "rosca direta todo dia faz o biceps crescer mais rapido?",
+      "cobertura": "parcial",
+      "fontes_esperadas": ["iusca-hypertrophy-position-stand-2021"],
+      "evidencias": ["iusca-hypertrophy-position-stand-2021-p022-03", "iusca-hypertrophy-position-stand-2021-p009-04"],
+      "nota": "Com volume igualado, treinar o músculo mais vezes por semana não traz benefício de hipertrofia; a síntese de proteína fica elevada por cerca de 48 h. Não fala da rosca em particular."
+    },
+    {
+      "id": "GB07",
+      "pergunta": "treino ABC ou fullbody pra iniciante",
+      "cobertura": "parcial",
+      "fontes_esperadas": ["acsm-resistance-training-position-stand-2026", "iusca-hypertrophy-position-stand-2021"],
+      "evidencias": ["acsm-resistance-training-position-stand-2026-s004-11", "iusca-hypertrophy-position-stand-2021-p022-03"],
+      "nota": "O ACSM diz que a recomendação antiga de 2 a 3 sessões de corpo inteiro para iniciantes se apoiava em poucos estudos; a IUSCA diz que a frequência por músculo não muda a hipertrofia com volume igualado. Não compara divisões."
+    },
+    {
+      "id": "GB08",
+      "pergunta": "fazer cardio antes ou depois da musculação atrapalha o ganho?",
+      "cobertura": "coberto",
+      "fontes_esperadas": ["schumann-concurrent-training-2022"],
+      "evidencias": ["schumann-concurrent-training-2022-p002-01", "schumann-concurrent-training-2022-p006-03", "schumann-concurrent-training-2022-p008-01"],
+      "nota": "O treino concorrente não atrapalha força máxima nem hipertrofia, mas pode reduzir a força explosiva quando feito na mesma sessão, sem efeito da ordem."
+    },
+    {
+      "id": "GB09",
+      "pergunta": "esteira 30 min por dia ajuda a emagrecer?",
+      "cobertura": "parcial",
+      "fontes_esperadas": ["hhs-physical-activity-scientific-report-2018", "who-diretrizes-atividade-fisica-sedentarismo-2020"],
+      "evidencias": ["hhs-physical-activity-scientific-report-2018-p319-05", "hhs-physical-activity-scientific-report-2018-p088-02", "who-diretrizes-atividade-fisica-sedentarismo-2020-p046-07"],
+      "nota": "Mais atividade física atenua o ganho de peso, sobretudo acima de 150 min por semana; o relatório de 2018 não examinou a perda de peso em si."
+    },
+    {
+      "id": "GB10",
+      "pergunta": "drop set e rest pause funcionam msm ou é modinha",
+      "cobertura": "coberto",
+      "fontes_esperadas": ["iusca-hypertrophy-position-stand-2021", "robinson-proximity-to-failure-2024"],
+      "evidencias": ["iusca-hypertrophy-position-stand-2021-p016-03", "iusca-hypertrophy-position-stand-2021-p018-05", "robinson-proximity-to-failure-2024-p002-03"],
+      "nota": "Drop set deu hipertrofia sem diferença significativa da série tradicional, podendo poupar tempo; estruturas alternativas de série mostram resultados equivalentes em meta-análises."
+    },
+    {
+      "id": "GB11",
+      "pergunta": "treinar ate a falha toda serie é bom?",
+      "cobertura": "coberto",
+      "fontes_esperadas": ["acsm-resistance-training-position-stand-2026", "iusca-hypertrophy-position-stand-2021"],
+      "evidencias": ["acsm-resistance-training-position-stand-2026-s004-16", "iusca-hypertrophy-position-stand-2021-p022-05"],
+      "nota": "Ir à falha não aumenta força nem hipertrofia; basta chegar perto (2 a 3 repetições na reserva), e quem é treinado pode usar a falha com moderação, na última série."
+    },
+    {
+      "id": "GB12",
+      "pergunta": "dor nas costas no levantamento terra, oq to fazendo errado",
+      "cobertura": "nao_coberto",
+      "fontes_esperadas": [],
+      "evidencias": [],
+      "nota": "Os guias de lombalgia tratam de manejo clínico; nenhum Trecho trata da técnica do levantamento terra nem de dor durante ele."
+    },
+    {
+      "id": "GB13",
+      "pergunta": "uma senhora de 70 anos pode começar musculação?",
+      "cobertura": "coberto",
+      "fontes_esperadas": ["acsm-resistance-training-position-stand-2026", "who-physical-activity-at-a-glance-2020", "hhs-physical-activity-scientific-report-2018"],
+      "evidencias": ["acsm-resistance-training-position-stand-2026-s004-12", "who-physical-activity-at-a-glance-2020-p007-04", "hhs-physical-activity-scientific-report-2018-p079-01"],
+      "nota": "O treino resistido é seguro para adultos de todas as idades; idosos devem incluir fortalecimento e equilíbrio para prevenir quedas."
+    },
+    {
+      "id": "GB14",
+      "pergunta": "mulher que treina pesado fica muito musculosa?",
+      "cobertura": "nao_coberto",
+      "fontes_esperadas": [],
+      "evidencias": [],
+      "nota": "Só há menção de passagem a diferenças de ativação muscular entre homens e mulheres; nada sobre o tamanho do ganho muscular em mulheres."
+    },
+    {
+      "id": "GB15",
+      "pergunta": "treino em casa sem peso, so com peso do corpo, da resultado?",
+      "cobertura": "coberto",
+      "fontes_esperadas": ["acsm-resistance-training-position-stand-2026", "nhs-physical-activity-adults-19-64"],
+      "evidencias": ["acsm-resistance-training-position-stand-2026-s004-07", "nhs-physical-activity-adults-19-64-s005-01"],
+      "nota": "O treino em casa melhorou força, resistência muscular e equilíbrio; o NHS lista exercícios com o peso do corpo, como flexões, entre as formas de fortalecimento."
+    },
+    {
+      "id": "GB16",
+      "pergunta": "quantas vzs por semana treinar cada grupo muscular",
+      "cobertura": "coberto",
+      "fontes_esperadas": ["iusca-hypertrophy-position-stand-2021", "acsm-resistance-training-position-stand-2026"],
+      "evidencias": ["iusca-hypertrophy-position-stand-2021-p022-03", "acsm-resistance-training-position-stand-2026-s004-13"],
+      "nota": "Uma vez por semana já dá hipertrofia com volume baixo a moderado; com volume igualado a frequência não muda o resultado, e convém limitar cerca de 10 séries por músculo por sessão."
+    },
+    {
+      "id": "GB17",
+      "pergunta": "aquecimento antes do treino é necessario ou pode ir direto",
+      "cobertura": "coberto",
+      "fontes_esperadas": ["nhs-warm-up-before-exercise"],
+      "evidencias": ["nhs-warm-up-before-exercise-s001-01", "nhs-warm-up-before-exercise-s007-01"],
+      "nota": "O NHS recomenda um aquecimento de pelo menos 6 minutos antes de exercícios mais intensos."
+    },
+    {
+      "id": "GB18",
+      "pergunta": "alongamento antes de treinar perde força?",
+      "cobertura": "nao_coberto",
+      "fontes_esperadas": [],
+      "evidencias": [],
+      "nota": "Os Trechos só definem alongamento estático e dinâmico; nada sobre efeito na força quando feito antes do treino."
+    },
+    {
+      "id": "GB19",
+      "pergunta": "HIIT na bike ou aerobico longo, qual queima mais",
+      "cobertura": "coberto",
+      "fontes_esperadas": ["hhs-physical-activity-scientific-report-2018"],
+      "evidencias": ["hhs-physical-activity-scientific-report-2018-p139-02", "hhs-physical-activity-scientific-report-2018-p136-03"],
+      "nota": "O HIIT melhora composição corporal e fatores de risco de forma comparável ao aeróbico contínuo moderado, com perda de peso pequena (cerca de 1 kg)."
+    },
+    {
+      "id": "GB20",
+      "pergunta": "dor muscular 2 dias depois do treino de perna, posso treinar de novo?",
+      "cobertura": "nao_coberto",
+      "fontes_esperadas": [],
+      "evidencias": [],
+      "nota": "A dor muscular tardia só aparece numa lista de temas de comentários públicos; nenhum Trecho orienta o treino com ela."
+    },
+    {
+      "id": "GB21",
+      "pergunta": "carga leve com muita rep ou carga alta poucas reps pra hipertrofia",
+      "cobertura": "coberto",
+      "fontes_esperadas": ["iusca-hypertrophy-position-stand-2021", "bernardez-vazquez-training-variables-2022", "currier-resistance-training-prescription-2023"],
+      "evidencias": ["iusca-hypertrophy-position-stand-2021-p022-01", "bernardez-vazquez-training-variables-2022-p007-06", "currier-resistance-training-prescription-2023-p008-04"],
+      "nota": "A hipertrofia é comparável numa faixa ampla de cargas, com vantagem prática para cargas moderadas e possível benefício de combinar faixas."
+    },
+    {
+      "id": "GB22",
+      "pergunta": "quantos minutos de atividade fisica por semana é recomendado",
+      "cobertura": "coberto",
+      "fontes_esperadas": ["nhs-physical-activity-adults-19-64", "who-diretrizes-atividade-fisica-sedentarismo-2020"],
+      "evidencias": ["nhs-physical-activity-adults-19-64-s001-01", "who-diretrizes-atividade-fisica-sedentarismo-2020-p046-07"],
+      "nota": "Pelo menos 150 min de atividade moderada ou 75 min de vigorosa por semana, mais fortalecimento em 2 dias."
+    },
+    {
+      "id": "GB23",
+      "pergunta": "gravida pode fazer academia?",
+      "cobertura": "coberto",
+      "fontes_esperadas": ["guia-atividade-fisica-brasil-2021", "who-diretrizes-atividade-fisica-sedentarismo-2020"],
+      "evidencias": ["guia-atividade-fisica-brasil-2021-p043-02", "who-diretrizes-atividade-fisica-sedentarismo-2020-p016-02", "who-diretrizes-atividade-fisica-sedentarismo-2020-p016-03"],
+      "nota": "A atividade física é segura para a maioria das gestantes, com 150 min semanais de aeróbico e fortalecimento, e quem já treinava antes pode continuar."
+    },
+    {
+      "id": "GB24",
+      "pergunta": "elastico em casa serve pra ganhar força",
+      "cobertura": "coberto",
+      "fontes_esperadas": ["acsm-resistance-training-position-stand-2026", "nhs-physical-activity-adults-19-64"],
+      "evidencias": ["acsm-resistance-training-position-stand-2026-s004-07", "acsm-resistance-training-position-stand-2026-s003-13", "nhs-physical-activity-adults-19-64-s005-01"],
+      "nota": "O treino com elástico aumenta força, hipertrofia e parte da função física; o NHS lista faixas elásticas entre as atividades de fortalecimento."
+    },
+    {
+      "id": "GB25",
+      "pergunta": "cadeira extensora faz mal pro joelho?",
+      "cobertura": "nao_coberto",
+      "fontes_esperadas": [],
+      "evidencias": [],
+      "nota": "A extensora aparece só em descrições de estudos de hipertrofia; nenhum Trecho trata de segurança para o joelho."
+    },
+    {
+      "id": "GB26",
+      "pergunta": "abdominal todo dia tira barriga?",
+      "cobertura": "nao_coberto",
+      "fontes_esperadas": [],
+      "evidencias": [],
+      "nota": "Nenhum Trecho trata de perda de gordura localizada com exercício abdominal."
+    },
+    {
+      "id": "GB27",
+      "pergunta": "overtraining existe? treino 2x por dia",
+      "cobertura": "parcial",
+      "fontes_esperadas": ["ioc-load-sport-injury-2016", "ioc-load-sport-illness-2016", "iusca-hypertrophy-position-stand-2021"],
+      "evidencias": ["ioc-load-sport-injury-2016-p001-05", "ioc-load-sport-illness-2016-p007-06", "iusca-hypertrophy-position-stand-2021-p014-02"],
+      "nota": "O COI descreve o contínuo de fadiga, overreaching e síndrome de overtraining e o papel da gestão de carga; foca atletas e não fala de dois treinos por dia."
+    },
+    {
+      "id": "GB28",
+      "pergunta": "dormir mal atrapalha o ganho de massa?",
+      "cobertura": "parcial",
+      "fontes_esperadas": ["walsh-sleep-athlete-2021"],
+      "evidencias": ["walsh-sleep-athlete-2021-p010-04", "walsh-sleep-athlete-2021-p007-01"],
+      "nota": "A perturbação do sono afeta recuperação, treino e desempenho de atletas, mas a evidência é fraca e não trata diretamente de hipertrofia."
+    },
+    {
+      "id": "GB29",
+      "pergunta": "comecei agora na academia, quanto peso devo usar no começo",
+      "cobertura": "parcial",
+      "fontes_esperadas": ["acsm-resistance-training-position-stand-2026"],
+      "evidencias": ["acsm-resistance-training-position-stand-2026-s004-04", "acsm-resistance-training-position-stand-2026-s004-17"],
+      "nota": "Para quem é inexperiente as cargas tendem a ser baixas no início e a progressão é necessária; iniciantes se beneficiam de vários programas. Não dá um valor de carga."
+    },
+    {
+      "id": "GB30",
+      "pergunta": "pular corda ou subir escada conta como cardio?",
+      "cobertura": "coberto",
+      "fontes_esperadas": ["nhs-physical-activity-adults-19-64", "guia-atividade-fisica-brasil-2021"],
+      "evidencias": ["nhs-physical-activity-adults-19-64-s003-01", "guia-atividade-fisica-brasil-2021-p008-02", "guia-atividade-fisica-brasil-2021-p026-01"],
+      "nota": "O NHS lista subir escadas e pular corda como atividades vigorosas; o Guia cita pular corda e subir escadas como atividade física."
+    },
+    {
+      "id": "GB31",
+      "pergunta": "descer devagar na fase excentrica faz diferença pra crescer?",
+      "cobertura": "coberto",
+      "fontes_esperadas": ["acsm-resistance-training-position-stand-2026", "iusca-hypertrophy-position-stand-2021"],
+      "evidencias": ["acsm-resistance-training-position-stand-2026-s003-13", "acsm-resistance-training-position-stand-2026-s003-12", "iusca-hypertrophy-position-stand-2021-p016-06"],
+      "nota": "Contrações excêntricas favorecem a hipertrofia em relação às concêntricas, mas repetições rápidas (0,5 s) ou lentas (8 s) e o tempo sob tensão não mudaram o resultado."
+    },
+    {
+      "id": "GB32",
+      "pergunta": "ombro estala no desenvolvimento com halter, devo parar?",
+      "cobertura": "nao_coberto",
+      "fontes_esperadas": [],
+      "evidencias": [],
+      "nota": "A diretriz do manguito rotador trata de dor e avaliação clínica; nenhum Trecho fala de estalo no ombro durante exercício."
+    }
+  ]
+}

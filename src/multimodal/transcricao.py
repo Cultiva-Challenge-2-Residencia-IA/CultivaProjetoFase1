@@ -1,7 +1,7 @@
 """Transcrição de foto de documento (plano de importação do App).
 
 O OCR (Tesseract do PyMuPDF) é sempre feito. Depois vem a visão do gemma local, que lê a imagem
-e devolve o texto; sem ela, o Groq de visão, só se o pedido trouxer consentimento (ADR 0003,
+e devolve o texto; sem ela, a visão do DeepSeek, só se o pedido trouxer consentimento (ADR 0003,
 adendo); sem nenhum LLM, a resposta é o próprio texto do OCR, com aviso. O texto vai para
 confirmação do Usuário (RF-A10) e a imagem não é gravada (RNF26).
 
@@ -41,7 +41,7 @@ Responda só com JSON: {"texto": "..."}"""
 class ResultadoTranscricao:
     texto: str = ""
     texto_ocr: str = ""
-    fonte: str = "ocr"  # "visao" (gemma local), "externo" (Groq, com consentimento) ou "ocr"
+    fonte: str = "ocr"  # "visao" (gemma local), "externo" (DeepSeek, com consentimento) ou "ocr"
     modelo: Optional[str] = None
     avisos: List[str] = field(default_factory=list)
     instrucao_escondida: bool = False
@@ -71,7 +71,7 @@ def visao_ollama(modelo: str = OLLAMA_MODEL, base_url: str = OLLAMA_BASE_URL) ->
 
 
 def visao_externa(cliente: Callable[..., Optional[Dict[str, Any]]]) -> Visao:
-    """Adapta o cliente do Groq (`ClienteJsonGroq`) ao contrato de `Visao`."""
+    """Adapta o cliente do DeepSeek (`ClienteJsonDeepSeek`) ao contrato de `Visao`."""
     def ler(dados: bytes) -> Optional[Dict[str, Any]]:
         return cliente("Você transcreve documentos.", PROMPT_TRANSCRICAO, dados)
     return ler

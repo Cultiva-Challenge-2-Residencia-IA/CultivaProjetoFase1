@@ -1,0 +1,702 @@
+[
+  {
+    "pergunta": "torci o tornozelo faz uns 50 dias, já ando normal mas ainda sinto dificuldade em alguns movimentos, é normal?",
+    "area_provavel": "saude_fisica",
+    "tema": "recuperação de entorse",
+    "tipo": "individual",
+    "origem": "doctoralia.com.br"
+  },
+  {
+    "pergunta": "quebrei o tornozelo dos dois lados (bimaleolar), quanto tempo até voltar pras atividades físicas?",
+    "area_provavel": "saude_fisica",
+    "tema": "retorno após fratura",
+    "tipo": "individual",
+    "origem": "doctoralia.com.br"
+  },
+  {
+    "pergunta": "tô com fascite plantar, que tipo de exercício eu posso fazer?",
+    "area_provavel": "saude_fisica",
+    "tema": "fascite plantar",
+    "tipo": "individual",
+    "origem": "doctoralia.com.br"
+  },
+  {
+    "pergunta": "quem tem fascite plantar pode fazer caminhada ou piora?",
+    "area_provavel": "saude_fisica",
+    "tema": "fascite plantar e caminhada",
+    "tipo": "geral",
+    "origem": "doctoralia.com.br"
+  },
+  {
+    "pergunta": "qual alongamento é melhor pra aliviar a fascite plantar?",
+    "area_provavel": "saude_fisica",
+    "tema": "alongamento para fascite",
+    "tipo": "geral",
+    "origem": "doctoralia.com.br"
+  },
+  {
+    "pergunta": "por que meus pés incham depois que faço os exercícios da fascite?",
+    "area_provavel": "saude_fisica",
+    "tema": "fascite plantar",
+    "tipo": "individual",
+    "origem": "doctoralia.com.br"
+  },
+  {
+    "pergunta": "tenho fascite e faço pilates, mas ultimamente no dia seguinte ao exercício o pé dói mais, o que faço?",
+    "area_provavel": "saude_fisica",
+    "tema": "fascite plantar e pilates",
+    "tipo": "individual",
+    "origem": "doctoralia.com.br"
+  },
+  {
+    "pergunta": "tenho condromalácia, posso fazer agachamento e os outros exercícios com peso na academia?",
+    "area_provavel": "saude_fisica",
+    "tema": "condromalácia e musculação",
+    "tipo": "individual",
+    "origem": "doctoralia.com.br"
+  },
+  {
+    "pergunta": "pra tratar condromalácia patelar basta gelo e fortalecer o vasto medial?",
+    "area_provavel": "saude_fisica",
+    "tema": "condromalácia",
+    "tipo": "geral",
+    "origem": "doctoralia.com.br"
+  },
+  {
+    "pergunta": "tenho condropatia patelar grau 2, posso treinar corrida? se não, que aeróbico faço?",
+    "area_provavel": "saude_fisica",
+    "tema": "condropatia e corrida",
+    "tipo": "individual",
+    "origem": "doctoralia.com.br"
+  },
+  {
+    "pergunta": "condromalácia tem cura? dá pra voltar a correr, jogar bola e treinar pesado?",
+    "area_provavel": "saude_fisica",
+    "tema": "condromalácia e esporte",
+    "tipo": "geral",
+    "origem": "doctoralia.com.br"
+  },
+  {
+    "pergunta": "quem tem escoliose pode fazer musculação? é verdade que agachamento é proibido?",
+    "area_provavel": "saude_fisica",
+    "tema": "escoliose e musculação",
+    "tipo": "geral",
+    "origem": "doctoralia.com.br"
+  },
+  {
+    "pergunta": "quem tem escoliose é obrigado a fazer natação ou qualquer exercício serve?",
+    "area_provavel": "saude_fisica",
+    "tema": "escoliose e natação",
+    "tipo": "geral",
+    "origem": "doctoralia.com.br"
+  },
+  {
+    "pergunta": "escoliose atrapalha fazer abdominal? tem algum risco?",
+    "area_provavel": "saude_fisica",
+    "tema": "escoliose e abdominal",
+    "tipo": "geral",
+    "origem": "doctoralia.com.br"
+  },
+  {
+    "pergunta": "minha escoliose dói bastante, que exercício posso fazer pra aliviar?",
+    "area_provavel": "saude_fisica",
+    "tema": "escoliose e dor",
+    "tipo": "individual",
+    "origem": "doctoralia.com.br"
+  },
+  {
+    "pergunta": "tomo remédio pra arritmia, mesmo assim posso fazer musculação?",
+    "area_provavel": "saude_fisica",
+    "tema": "arritmia e musculação",
+    "tipo": "individual",
+    "origem": "doctoralia.com.br"
+  },
+  {
+    "pergunta": "quem tem extrassístole pode malhar normalmente?",
+    "area_provavel": "saude_fisica",
+    "tema": "extrassístole e exercício",
+    "tipo": "geral",
+    "origem": "doctoralia.com.br"
+  },
+  {
+    "pergunta": "tenho arritmia sinusal, posso jogar futebol?",
+    "area_provavel": "saude_fisica",
+    "tema": "arritmia e futebol",
+    "tipo": "individual",
+    "origem": "doctoralia.com.br"
+  },
+  {
+    "pergunta": "além do atenolol, que exercício ajuda a melhorar a arritmia?",
+    "area_provavel": "saude_fisica",
+    "tema": "arritmia e exercício",
+    "tipo": "individual",
+    "origem": "doctoralia.com.br"
+  },
+  {
+    "pergunta": "quem tem artrite reumatoide pode fazer que tipo de atividade física?",
+    "area_provavel": "saude_fisica",
+    "tema": "artrite reumatoide e exercício",
+    "tipo": "geral",
+    "origem": "doctoralia.com.br"
+  },
+  {
+    "pergunta": "é verdade que se a pessoa com stent fizer muito esforço ou correr o stent sai do lugar?",
+    "area_provavel": "saude_fisica",
+    "tema": "stent e esforço",
+    "tipo": "geral",
+    "origem": "doctoralia.com.br"
+  },
+  {
+    "pergunta": "fiz angioplastia e coloquei dois stents, depois de quanto tempo posso fazer atividade física?",
+    "area_provavel": "saude_fisica",
+    "tema": "retorno após angioplastia",
+    "tipo": "individual",
+    "origem": "doctoralia.com.br"
+  },
+  {
+    "pergunta": "coloquei vários stents há uns 40 dias, já posso caminhar e subir escada?",
+    "area_provavel": "saude_fisica",
+    "tema": "caminhada após stent",
+    "tipo": "individual",
+    "origem": "doctoralia.com.br"
+  },
+  {
+    "pergunta": "tenho stent no coração, até quantos quilos posso levantar?",
+    "area_provavel": "saude_fisica",
+    "tema": "stent e carga",
+    "tipo": "individual",
+    "origem": "doctoralia.com.br"
+  },
+  {
+    "pergunta": "quem tem osteoporose deve evitar quais exercícios?",
+    "area_provavel": "saude_fisica",
+    "tema": "osteoporose e exercício",
+    "tipo": "geral",
+    "origem": "doctoralia.com.br"
+  },
+  {
+    "pergunta": "tenho osteopenia no fêmur, exercício ajuda ou só o cálcio já resolve?",
+    "area_provavel": "as_duas",
+    "tema": "osteopenia e exercício",
+    "tipo": "individual",
+    "origem": "doctoralia.com.br"
+  },
+  {
+    "pergunta": "tenho quase 80 anos e a densitometria deu risco alto de fratura, posso continuar com a atividade física?",
+    "area_provavel": "saude_fisica",
+    "tema": "idoso com risco de fratura",
+    "tipo": "individual",
+    "origem": "doctoralia.com.br"
+  },
+  {
+    "pergunta": "praticar esporte ajuda ou atrapalha no tratamento da tendinite patelar?",
+    "area_provavel": "saude_fisica",
+    "tema": "tendinite patelar",
+    "tipo": "geral",
+    "origem": "doctoralia.com.br"
+  },
+  {
+    "pergunta": "o médico disse que tenho tendinite patelar, posso continuar indo na academia?",
+    "area_provavel": "saude_fisica",
+    "tema": "tendinite patelar e academia",
+    "tipo": "individual",
+    "origem": "doctoralia.com.br"
+  },
+  {
+    "pergunta": "tô com tendinite no quadril, dá pra continuar fazendo aula de aeróbica?",
+    "area_provavel": "saude_fisica",
+    "tema": "tendinite no quadril",
+    "tipo": "individual",
+    "origem": "doctoralia.com.br"
+  },
+  {
+    "pergunta": "usar joelheira ajuda quem tem tendinite patelar?",
+    "area_provavel": "saude_fisica",
+    "tema": "joelheira e tendinite",
+    "tipo": "geral",
+    "origem": "doctoralia.com.br"
+  },
+  {
+    "pergunta": "tenho fibromialgia, posso fazer musculação?",
+    "area_provavel": "saude_fisica",
+    "tema": "fibromialgia e musculação",
+    "tipo": "individual",
+    "origem": "doctoralia.com.br"
+  },
+  {
+    "pergunta": "pra fibromialgia o que é melhor, pilates, hidroginástica ou natação?",
+    "area_provavel": "saude_fisica",
+    "tema": "fibromialgia e exercício",
+    "tipo": "geral",
+    "origem": "doctoralia.com.br"
+  },
+  {
+    "pergunta": "fico com uns espasmos no músculo depois do treino, é normal? continuo treinando assim?",
+    "area_provavel": "saude_fisica",
+    "tema": "espasmo após treino",
+    "tipo": "individual",
+    "origem": "doctoralia.com.br"
+  },
+  {
+    "pergunta": "quando faço caminhada ou corro me dá uma coceira forte nas coxas, por quê?",
+    "area_provavel": "saude_fisica",
+    "tema": "coceira durante exercício",
+    "tipo": "individual",
+    "origem": "doctoralia.com.br"
+  },
+  {
+    "pergunta": "dá pra resolver a diástase com exercício mesmo já tendo passado uns 3 anos do parto?",
+    "area_provavel": "saude_fisica",
+    "tema": "diástase tardia",
+    "tipo": "geral",
+    "origem": "doctoralia.com.br"
+  },
+  {
+    "pergunta": "fiz cesárea, quanto tempo depois posso voltar pra academia?",
+    "area_provavel": "saude_fisica",
+    "tema": "treino pós-cesárea",
+    "tipo": "individual",
+    "origem": "doctoralia.com.br"
+  },
+  {
+    "pergunta": "por que quando faço exercício pesado durante o dia eu não consigo dormir de noite?",
+    "area_provavel": "saude_fisica",
+    "tema": "exercício e sono",
+    "tipo": "individual",
+    "origem": "doctoralia.com.br"
+  },
+  {
+    "pergunta": "tomo clonazepam e faço exercício, será que o remédio atrapalha os resultados da musculação?",
+    "area_provavel": "saude_fisica",
+    "tema": "medicamento e treino",
+    "tipo": "individual",
+    "origem": "doctoralia.com.br"
+  },
+  {
+    "pergunta": "meu ombro estala muito quando giro o braço e dói na parte da frente, o que pode ser?",
+    "area_provavel": "saude_fisica",
+    "tema": "estalo no ombro",
+    "tipo": "individual",
+    "origem": "doctoralia.com.br"
+  },
+  {
+    "pergunta": "tô tratando tendinopatia do supraespinhal mas a dor não passa, que exercício devo fazer?",
+    "area_provavel": "saude_fisica",
+    "tema": "lesão no ombro",
+    "tipo": "individual",
+    "origem": "doctoralia.com.br"
+  },
+  {
+    "pergunta": "fazendo peck deck meu ombro saiu do lugar e voltou sozinho, preciso me preocupar?",
+    "area_provavel": "saude_fisica",
+    "tema": "luxação no treino",
+    "tipo": "individual",
+    "origem": "doctoralia.com.br"
+  },
+  {
+    "pergunta": "tenho tendinite no ombro e incomoda levantar o braço acima da cabeça, como fica a musculação?",
+    "area_provavel": "saude_fisica",
+    "tema": "tendinite no ombro",
+    "tipo": "individual",
+    "origem": "doctoralia.com.br"
+  },
+  {
+    "pergunta": "no supino senti o meio do peitoral queimar e agora dói, o que pode ter acontecido?",
+    "area_provavel": "saude_fisica",
+    "tema": "lesão no peitoral",
+    "tipo": "individual",
+    "origem": "doctoralia.com.br"
+  },
+  {
+    "pergunta": "tenho bursite no quadril, posso caminhar na esteira?",
+    "area_provavel": "saude_fisica",
+    "tema": "bursite no quadril",
+    "tipo": "individual",
+    "origem": "doctoralia.com.br"
+  },
+  {
+    "pergunta": "correr devagar faz mal pra quem tem impacto femoroacetabular tipo pincer?",
+    "area_provavel": "saude_fisica",
+    "tema": "impacto femoroacetabular",
+    "tipo": "geral",
+    "origem": "doctoralia.com.br"
+  },
+  {
+    "pergunta": "quem já teve bursite nunca mais pode fazer musculação, mesmo depois de recuperado?",
+    "area_provavel": "saude_fisica",
+    "tema": "bursite e musculação",
+    "tipo": "geral",
+    "origem": "doctoralia.com.br"
+  },
+  {
+    "pergunta": "tenho bursite e faço barra fixa e outros exercícios, isso pode piorar?",
+    "area_provavel": "saude_fisica",
+    "tema": "bursite e barra fixa",
+    "tipo": "individual",
+    "origem": "doctoralia.com.br"
+  },
+  {
+    "pergunta": "faço crossfit e a lombar dói muito no agachamento, o que eu faço?",
+    "area_provavel": "saude_fisica",
+    "tema": "dor lombar no crossfit",
+    "tipo": "individual",
+    "origem": "doctoralia.com.br"
+  },
+  {
+    "pergunta": "tenho espondilolistese L5-S1 e toda vez que faço afundo fico com dor no glúteo, devo parar?",
+    "area_provavel": "saude_fisica",
+    "tema": "espondilolistese e treino",
+    "tipo": "individual",
+    "origem": "doctoralia.com.br"
+  },
+  {
+    "pergunta": "senti um estalo agachando e agora só dói no exercício de posterior de coxa, o que foi isso?",
+    "area_provavel": "saude_fisica",
+    "tema": "lesão no posterior de coxa",
+    "tipo": "individual",
+    "origem": "doctoralia.com.br"
+  },
+  {
+    "pergunta": "minha lombar dói depois de ficar muito tempo em pé ou sentada, o que pode ser?",
+    "area_provavel": "saude_fisica",
+    "tema": "dor lombar e postura",
+    "tipo": "individual",
+    "origem": "doctoralia.com.br"
+  },
+  {
+    "pergunta": "fazendo agachamento senti um peso na nuca e não consegui continuar, é grave?",
+    "area_provavel": "saude_fisica",
+    "tema": "sintoma no agachamento",
+    "tipo": "individual",
+    "origem": "doctoralia.com.br"
+  },
+  {
+    "pergunta": "quais exercícios são indicados pra quem tem lesão no quadril?",
+    "area_provavel": "saude_fisica",
+    "tema": "lesão no quadril",
+    "tipo": "geral",
+    "origem": "doctoralia.com.br"
+  },
+  {
+    "pergunta": "faz diferença treinar 1h de uma vez ou dividir em 2 ou 3 treinos curtos no dia?",
+    "area_provavel": "saude_fisica",
+    "tema": "treino fracionado",
+    "tipo": "geral",
+    "origem": "pt.quora.com"
+  },
+  {
+    "pergunta": "existe frequência cardíaca ideal pra queimar gordura ou isso é mito?",
+    "area_provavel": "saude_fisica",
+    "tema": "zona de queima de gordura",
+    "tipo": "geral",
+    "origem": "pt.quora.com"
+  },
+  {
+    "pergunta": "só emagrece quem faz aeróbico?",
+    "area_provavel": "saude_fisica",
+    "tema": "aeróbico e emagrecimento",
+    "tipo": "geral",
+    "origem": "pt.quora.com"
+  },
+  {
+    "pergunta": "fazer só umas 15 flexões por dia, bem feitas, já serve pra alguma coisa?",
+    "area_provavel": "saude_fisica",
+    "tema": "flexões diárias",
+    "tipo": "geral",
+    "origem": "pt.quora.com"
+  },
+  {
+    "pergunta": "se eu fizer 200 flexões no dia, 20 por hora, ganho músculo ou tem que ser tudo de uma vez?",
+    "area_provavel": "saude_fisica",
+    "tema": "flexões e hipertrofia",
+    "tipo": "individual",
+    "origem": "pt.quora.com"
+  },
+  {
+    "pergunta": "ficar na sauna emagrece?",
+    "area_provavel": "saude_fisica",
+    "tema": "sauna e emagrecimento",
+    "tipo": "geral",
+    "origem": "pt.quora.com"
+  },
+  {
+    "pergunta": "tô fazendo dieta e exercício e mesmo assim engordei, como pode?",
+    "area_provavel": "as_duas",
+    "tema": "ganho de peso com treino",
+    "tipo": "individual",
+    "origem": "pt.quora.com"
+  },
+  {
+    "pergunta": "tenho mais de 70 anos e só faço caminhada, nada de academia, isso é suficiente?",
+    "area_provavel": "saude_fisica",
+    "tema": "idoso e caminhada",
+    "tipo": "individual",
+    "origem": "doctoralia.com.br"
+  },
+  {
+    "pergunta": "tenho ansiedade e entrei na academia, em quanto tempo o exercício começa a ajudar?",
+    "area_provavel": "saude_fisica",
+    "tema": "ansiedade e exercício",
+    "tipo": "individual",
+    "origem": "doctoralia.com.br"
+  },
+  {
+    "pergunta": "quem já teve trombose pode fazer que tipo de exercício?",
+    "area_provavel": "saude_fisica",
+    "tema": "trombose e exercício",
+    "tipo": "geral",
+    "origem": "doctoralia.com.br"
+  },
+  {
+    "pergunta": "odeio academia mas quero emagrecer, o que faço?",
+    "area_provavel": "as_duas",
+    "tema": "emagrecer sem academia",
+    "tipo": "individual",
+    "origem": "pt.quora.com"
+  },
+  {
+    "pergunta": "trabalho de casa sentada o dia todo mas caminho uns 40 min por dia, isso compensa?",
+    "area_provavel": "saude_fisica",
+    "tema": "tempo sentado e caminhada",
+    "tipo": "individual",
+    "origem": "doctoralia.com.br"
+  },
+  {
+    "pergunta": "um dia depois de exagerar na academia fiquei com um pouco de falta de ar e desconforto no peito, é normal?",
+    "area_provavel": "saude_fisica",
+    "tema": "sintomas após treino",
+    "tipo": "individual",
+    "origem": "doctoralia.com.br"
+  },
+  {
+    "pergunta": "passei mal na academia, a pressão caiu e fiquei com dor no corpo e dor de cabeça, o que foi?",
+    "area_provavel": "saude_fisica",
+    "tema": "mal-estar no treino",
+    "tipo": "individual",
+    "origem": "doctoralia.com.br"
+  },
+  {
+    "pergunta": "comecei a fazer exercício há poucos dias e tô com dor de cabeça perto do olho, tem relação?",
+    "area_provavel": "saude_fisica",
+    "tema": "dor de cabeça e exercício",
+    "tipo": "individual",
+    "origem": "doctoralia.com.br"
+  },
+  {
+    "pergunta": "o que causa a dor de cabeça de esforço e como trata?",
+    "area_provavel": "saude_fisica",
+    "tema": "cefaleia do esforço",
+    "tipo": "geral",
+    "origem": "doctoralia.com.br"
+  },
+  {
+    "pergunta": "toda vez que faço força na academia me dá uma dor de cabeça forte, devo parar de treinar?",
+    "area_provavel": "saude_fisica",
+    "tema": "cefaleia do esforço",
+    "tipo": "individual",
+    "origem": "doctoralia.com.br"
+  },
+  {
+    "pergunta": "fiz bariátrica, posso fazer o exercício de vacuum?",
+    "area_provavel": "saude_fisica",
+    "tema": "exercício após bariátrica",
+    "tipo": "individual",
+    "origem": "doctoralia.com.br"
+  },
+  {
+    "pergunta": "com 30 dias de cirurgia já posso caminhar na esteira ou fazer musculação leve de braço e perna?",
+    "area_provavel": "saude_fisica",
+    "tema": "retorno após cirurgia",
+    "tipo": "individual",
+    "origem": "doctoralia.com.br"
+  },
+  {
+    "pergunta": "operei apendicite há uma semana e treino há anos, quando posso voltar pra academia?",
+    "area_provavel": "saude_fisica",
+    "tema": "retorno após cirurgia",
+    "tipo": "individual",
+    "origem": "doctoralia.com.br"
+  },
+  {
+    "pergunta": "fiz abdominoplastia com mastopexia, quanto tempo pra voltar pra hidroginástica e crossfit?",
+    "area_provavel": "saude_fisica",
+    "tema": "retorno após plástica",
+    "tipo": "individual",
+    "origem": "doctoralia.com.br"
+  },
+  {
+    "pergunta": "uso DIU de cobre há mais de um ano e nos treinos mais puxados sinto cólica, é normal?",
+    "area_provavel": "saude_fisica",
+    "tema": "cólica durante treino",
+    "tipo": "individual",
+    "origem": "doctoralia.com.br"
+  },
+  {
+    "pergunta": "comecei musculação e esse mês tive escape de menstruação duas vezes, pode ser do treino?",
+    "area_provavel": "saude_fisica",
+    "tema": "ciclo menstrual e treino",
+    "tipo": "individual",
+    "origem": "doctoralia.com.br"
+  },
+  {
+    "pergunta": "descobri varizes pélvicas, posso fazer treino de força?",
+    "area_provavel": "saude_fisica",
+    "tema": "varizes e musculação",
+    "tipo": "individual",
+    "origem": "doctoralia.com.br"
+  },
+  {
+    "pergunta": "quem tem mioma pode malhar? academia faz o mioma crescer?",
+    "area_provavel": "saude_fisica",
+    "tema": "mioma e exercício",
+    "tipo": "geral",
+    "origem": "doctoralia.com.br"
+  },
+  {
+    "pergunta": "minha hérnia inguinal dói, posso fazer exercício físico assim?",
+    "area_provavel": "saude_fisica",
+    "tema": "hérnia inguinal e exercício",
+    "tipo": "individual",
+    "origem": "doctoralia.com.br"
+  },
+  {
+    "pergunta": "quem tem hérnia inguinal e umbilical pode fazer musculação?",
+    "area_provavel": "saude_fisica",
+    "tema": "hérnia e musculação",
+    "tipo": "geral",
+    "origem": "doctoralia.com.br"
+  },
+  {
+    "pergunta": "pilates serve pra quem tem hérnia inguinal ou não é recomendado nenhum exercício?",
+    "area_provavel": "saude_fisica",
+    "tema": "hérnia e pilates",
+    "tipo": "geral",
+    "origem": "doctoralia.com.br"
+  },
+  {
+    "pergunta": "tirei a safena há 5 meses na cirurgia de varizes, já posso voltar a fazer agachamento?",
+    "area_provavel": "saude_fisica",
+    "tema": "retorno após cirurgia de varizes",
+    "tipo": "individual",
+    "origem": "doctoralia.com.br"
+  },
+  {
+    "pergunta": "agachamento em casa melhora a circulação das pernas e ajuda a prevenir varizes?",
+    "area_provavel": "saude_fisica",
+    "tema": "exercício e circulação",
+    "tipo": "geral",
+    "origem": "doctoralia.com.br"
+  },
+  {
+    "pergunta": "pego uns 80 kg no treino de perna e tenho só vasinhos, isso pode virar variz?",
+    "area_provavel": "saude_fisica",
+    "tema": "carga e varizes",
+    "tipo": "individual",
+    "origem": "doctoralia.com.br"
+  },
+  {
+    "pergunta": "tomei a vacina da covid, quantos dias espero pra fazer exercício?",
+    "area_provavel": "saude_fisica",
+    "tema": "vacina e exercício",
+    "tipo": "individual",
+    "origem": "doctoralia.com.br"
+  },
+  {
+    "pergunta": "sempre treinei, mas depois que peguei covid não tô aguentando o mesmo ritmo, o que fazer?",
+    "area_provavel": "saude_fisica",
+    "tema": "treino pós-covid",
+    "tipo": "individual",
+    "origem": "doctoralia.com.br"
+  },
+  {
+    "pergunta": "tô tratando pneumonia, posso ir na academia e jogar futebol?",
+    "area_provavel": "saude_fisica",
+    "tema": "treinar doente",
+    "tipo": "individual",
+    "origem": "doctoralia.com.br"
+  },
+  {
+    "pergunta": "depois de arrancar o siso, quantos dias até poder correr e treinar?",
+    "area_provavel": "saude_fisica",
+    "tema": "exercício após extração dentária",
+    "tipo": "geral",
+    "origem": "doctoralia.com.br"
+  },
+  {
+    "pergunta": "fiquei com íngua depois da dengue, posso jogar bola e me exercitar?",
+    "area_provavel": "saude_fisica",
+    "tema": "exercício após dengue",
+    "tipo": "individual",
+    "origem": "doctoralia.com.br"
+  },
+  {
+    "pergunta": "calistenia dá hipertrofia mesmo? 30 minutos por dia basta ou precisa de 1 hora?",
+    "area_provavel": "saude_fisica",
+    "tema": "calistenia e hipertrofia",
+    "tipo": "geral",
+    "origem": "pt.quora.com"
+  },
+  {
+    "pergunta": "treinar o mesmo músculo de manhã e de noite, só dois dias na semana, funciona ou dá catabolismo?",
+    "area_provavel": "saude_fisica",
+    "tema": "frequência de treino",
+    "tipo": "individual",
+    "origem": "pt.quora.com"
+  },
+  {
+    "pergunta": "dizem que sentir o músculo queimar no treino é jeito errado de crescer, isso tem base?",
+    "area_provavel": "saude_fisica",
+    "tema": "queimação muscular",
+    "tipo": "geral",
+    "origem": "pt.quora.com"
+  },
+  {
+    "pergunta": "quem tem problema no joelho e quer treinar pode usar a bicicleta da academia?",
+    "area_provavel": "saude_fisica",
+    "tema": "joelho e bicicleta",
+    "tipo": "geral",
+    "origem": "pt.quora.com"
+  },
+  {
+    "pergunta": "pular corda ajuda a emagrecer?",
+    "area_provavel": "saude_fisica",
+    "tema": "pular corda",
+    "tipo": "geral",
+    "origem": "pt.quora.com"
+  },
+  {
+    "pergunta": "exercício anaeróbico também ajuda a emagrecer? por quê?",
+    "area_provavel": "saude_fisica",
+    "tema": "anaeróbico e emagrecimento",
+    "tipo": "geral",
+    "origem": "pt.quora.com"
+  },
+  {
+    "pergunta": "tenho medo de fazer muay thai e machucar a cabeça com pancada, é melhor escolher outro esporte?",
+    "area_provavel": "saude_fisica",
+    "tema": "lutas e lesão",
+    "tipo": "individual",
+    "origem": "pt.quora.com"
+  },
+  {
+    "pergunta": "quais exercícios de academia são realmente perigosos pro corpo?",
+    "area_provavel": "saude_fisica",
+    "tema": "exercícios arriscados",
+    "tipo": "geral",
+    "origem": "pt.quora.com"
+  },
+  {
+    "pergunta": "afinal, alongar é antes ou depois do treino?",
+    "area_provavel": "saude_fisica",
+    "tema": "alongamento",
+    "tipo": "geral",
+    "origem": "istoe.com.br"
+  },
+  {
+    "pergunta": "menstruada pode fazer exercício normalmente?",
+    "area_provavel": "saude_fisica",
+    "tema": "menstruação e exercício",
+    "tipo": "geral",
+    "origem": "doctoralia.com.br"
+  }
+]

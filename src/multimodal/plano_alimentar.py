@@ -1,7 +1,7 @@
 """Estruturação de um plano alimentar a partir de texto (plano de importação do App).
 
 O texto (digitado, ou extraído de um PDF) vira `{name, notes, meals[...]}`. Ordem de tentativa:
-gemma local, `qwen2.5:7b` local e, só com consentimento do pedido (ADR 0003, adendo), o Groq. Se
+gemma local, `qwen2.5:7b` local e, só com consentimento do pedido (ADR 0003, adendo), o DeepSeek. Se
 ninguém responder, `IaLocalIndisponivel` leva à API o 503 com `externo_disponivel`, para o App saber
 se pode pedir o consentimento e tentar de novo. O modelo só copia o que está no documento; a
 checagem contra a fonte continua no App. A resposta vai para confirmação (RF-A10) e o texto não é
@@ -89,7 +89,7 @@ class ResultadoPlano:
     plano: Dict[str, Any] = field(default_factory=dict)
     fonte_texto: str = ""
     modelo: Optional[str] = None
-    provedor: str = "ollama"  # "ollama" ou "groq"
+    provedor: str = "ollama"  # "ollama" ou "deepseek"
     avisos: List[str] = field(default_factory=list)
     segundos: float = 0.0
     requer_confirmacao: bool = True
@@ -121,7 +121,7 @@ def validar(bruto: Optional[Dict[str, Any]]) -> Tuple[Optional[Plano], List[str]
 
 def estruturar(texto: str, modelos: Sequence[Tuple[str, Modelo]], externo: Optional[Tuple[str, Modelo]] = None,
                permitir_externo: bool = False) -> ResultadoPlano:
-    """`modelos`: pares (nome, chamada) locais, na ordem de tentativa. `externo`: o Groq, usado só se
+    """`modelos`: pares (nome, chamada) locais, na ordem de tentativa. `externo`: o DeepSeek, usado só se
     `permitir_externo`."""
     inicio = time.perf_counter()
     texto = texto.strip()
@@ -134,7 +134,7 @@ def estruturar(texto: str, modelos: Sequence[Tuple[str, Modelo]], externo: Optio
     usuario = delimitar_como_dado(texto)
     tentativas = [(n, c, "ollama") for n, c in modelos]
     if permitir_externo and externo is not None:
-        tentativas.append((externo[0], externo[1], "groq"))
+        tentativas.append((externo[0], externo[1], "deepseek"))
     respondeu = False
     for nome, chamar, provedor in tentativas:
         bruto = chamar(INSTRUCAO, usuario)

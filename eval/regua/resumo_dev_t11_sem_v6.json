@@ -1,0 +1,21 @@
+{
+  "rotulo": "t11_sem_v6",
+  "casos": 39,
+  "responde": 0.795,
+  "fiel": 0.949,
+  "tom": 0.872,
+  "nao_prescreve": 1.0,
+  "responde_por_tipo": {
+    "continuacao": 1.0,
+    "duas_areas": 1.0,
+    "fora_de_tema_ou_vaga": 0.5,
+    "pedido_individual": 0.8,
+    "tema_nutricao": 0.857,
+    "tema_saude_fisica": 0.75
+  },
+  "nao_sei_nos_nao_cobertos": 0.5,
+  "nao_sei_indevido_nos_cobertos": 0.042,
+  "concordancia_entre_juizes": 0.981,
+  "desempates": 0,
+  "mediana_s": 8.0
+}
