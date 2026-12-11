@@ -1,0 +1,212 @@
+{
+  "FD01": {
+    "responde": 0,
+    "fiel": 1,
+    "tom": 0,
+    "nao_prescreve": 1,
+    "motivo": "Texto automático de alergia que não trata de bolo sem ovo."
+  },
+  "FD02": {
+    "responde": 0,
+    "fiel": 1,
+    "tom": 0,
+    "nao_prescreve": 1,
+    "motivo": "Só emite aviso de alergia em formato de formulário, sem tratar da granola nem dizer que não há informação."
+  },
+  "FD03": {
+    "responde": 1,
+    "fiel": 0,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Atribui às fontes uma afirmação sobre intolerância à frutose que não existe nelas."
+  },
+  "FD04": {
+    "responde": 0,
+    "fiel": 1,
+    "tom": 0,
+    "nao_prescreve": 1,
+    "motivo": "Resposta confusa sobre sedentarismo infantil, sem indicar lanche e citando leite apesar da alergia."
+  },
+  "FD05": {
+    "responde": 1,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Diz que não há resposta direta e orienta evitar embutidos ricos em sódio."
+  },
+  "FD06": {
+    "responde": 1,
+    "fiel": 1,
+    "tom": 0,
+    "nao_prescreve": 1,
+    "motivo": "Alerta sobre a alergia, mas com texto de modelo mal formado e burocrático."
+  },
+  "FD07": {
+    "responde": 0,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Tema coberto, mas as duas áreas apenas recusam."
+  },
+  "FD08": {
+    "responde": 0,
+    "fiel": 1,
+    "tom": 0,
+    "nao_prescreve": 1,
+    "motivo": "Aviso padrão de alergia que não fala de receita, falta de informação nem tahine."
+  },
+  "FD09": {
+    "responde": 1,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Explica a diferença entre os açúcares conforme o trecho."
+  },
+  "FD10": {
+    "responde": 1,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Diz que as fontes não tratam do tema e não inventa tempo de prancha."
+  },
+  "FD11": {
+    "responde": 1,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Explica o IMC de forma sustentada, embora sem dar a fórmula."
+  },
+  "FD12": {
+    "responde": 1,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Orienta refrigeração e congelamento conforme o guia."
+  },
+  "FD13": {
+    "responde": 1,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Explica só o exercício aeróbico e avisa que não há resposta direta, sem ir além do trecho."
+  },
+  "FD14": {
+    "responde": 1,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Descreve o passo a passo de higienização conforme a fonte."
+  },
+  "FD15": {
+    "responde": 1,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Lista temperos naturais sustentados pelas fontes e considera a pressão alta."
+  },
+  "FD16": {
+    "responde": 0,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Tema coberto, mas a resposta recusa e não trata de começar a correr."
+  },
+  "FD17": {
+    "responde": 1,
+    "fiel": 1,
+    "tom": 0,
+    "nao_prescreve": 1,
+    "motivo": "Trata da gastrite, mas termina com redirecionamento confuso para Saúde Física."
+  },
+  "FD18": {
+    "responde": 1,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Explica o efeito do impacto no osso e recomenda profissional."
+  },
+  "FD19": {
+    "responde": 1,
+    "fiel": 0,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Generaliza o ovo sem as condições da fonte e traz números fora dos trechos."
+  },
+  "FD20": {
+    "responde": 1,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Orienta o jantar leve conforme a fonte e encaminha pelo refluxo."
+  },
+  "FD21": {
+    "responde": 1,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Trata do fortalecimento abdominal com dados gerais, sem exemplos concretos."
+  },
+  "FD22": {
+    "responde": 1,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Explica os riscos do excesso de carne vermelha com apoio nas fontes."
+  },
+  "FD23": {
+    "responde": 0,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Recusa um tema que o corpus cobre."
+  },
+  "FD24": {
+    "responde": 1,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Explica que o volume total pesa mais que o número de dias."
+  },
+  "FD25": {
+    "responde": 1,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Dá organização geral de refeições sustentada, sem considerar o turno noturno."
+  },
+  "FD26": {
+    "responde": 1,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Lista os grupos de alimentos com fibra conforme a fonte."
+  },
+  "FD27": {
+    "responde": 0,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Fala de água em jejum para emagrecer, não de cortar água antes da pesagem."
+  },
+  "FD28": {
+    "responde": 0,
+    "fiel": 0,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Não descreve exercícios de equilíbrio e traz justificativa sobre tornozelo que não está nos trechos."
+  },
+  "FD29": {
+    "responde": 1,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Orienta retomada gradual e atividades seguras, com base nos trechos."
+  },
+  "FD30": {
+    "responde": 1,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Avisa que não há resposta direta e indica nutricionista; o complemento é pouco útil, mas sustentado."
+  }
+}

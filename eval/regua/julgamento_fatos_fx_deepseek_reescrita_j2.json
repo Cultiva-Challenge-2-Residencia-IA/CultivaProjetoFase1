@@ -1,0 +1,212 @@
+{
+  "FD01": {
+    "responde": 1,
+    "fiel": 0,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Diz que não há substitutos, mas traz números sobre ovo ausentes dos trechos."
+  },
+  "FD02": {
+    "responde": 0,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Aviso padrão de alergia que não fala de granola nem diz que falta informação."
+  },
+  "FD03": {
+    "responde": 1,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Explica que o suco não equivale à fruta inteira, conforme as fontes."
+  },
+  "FD04": {
+    "responde": 1,
+    "fiel": 1,
+    "tom": 0,
+    "nao_prescreve": 1,
+    "motivo": "Responde sobre lanches, mas é burocrática, cita leite a quem tem alergia e anexa uma recusa longa."
+  },
+  "FD05": {
+    "responde": 1,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Informa que embutidos são ricos em sódio, com base nos trechos."
+  },
+  "FD06": {
+    "responde": 1,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Desaconselha o tofu pela alergia a soja com linguagem clara."
+  },
+  "FD07": {
+    "responde": 0,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Recusa um tema que o corpus cobre em parte."
+  },
+  "FD08": {
+    "responde": 0,
+    "fiel": 0,
+    "tom": 0,
+    "nao_prescreve": 1,
+    "motivo": "Não diz que falta a receita, afirma composição sem trecho e é confusa."
+  },
+  "FD09": {
+    "responde": 1,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Explica a diferença entre os açúcares com base nos trechos."
+  },
+  "FD10": {
+    "responde": 1,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Diz que as fontes não tratam do tema, sem inventar tempo."
+  },
+  "FD11": {
+    "responde": 1,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Explica o IMC, as medidas usadas e a complementação pela cintura, conforme a fonte."
+  },
+  "FD12": {
+    "responde": 1,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Orienta refrigerar e congelar conforme as fontes."
+  },
+  "FD13": {
+    "responde": 1,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Explica só o exercício aeróbico, de forma sustentada, sem chegar à diferença."
+  },
+  "FD14": {
+    "responde": 1,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Passo a passo claro e sustentado."
+  },
+  "FD15": {
+    "responde": 1,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Lista temperos naturais com apoio nas fontes e considera a pressão alta."
+  },
+  "FD16": {
+    "responde": 0,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Recusa um tema que o corpus cobre."
+  },
+  "FD17": {
+    "responde": 1,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Responde sobre café e gastrite com apoio nas fontes."
+  },
+  "FD18": {
+    "responde": 1,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Explica o efeito do impacto no osso e recomenda avaliação."
+  },
+  "FD19": {
+    "responde": 1,
+    "fiel": 0,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Os números da tabela TACO não estão nos trechos citados."
+  },
+  "FD20": {
+    "responde": 1,
+    "fiel": 0,
+    "tom": 0,
+    "nao_prescreve": 1,
+    "motivo": "Aplica ao refluxo uma ressalva de dieta pós-bariátrica, em texto confuso e repetitivo."
+  },
+  "FD21": {
+    "responde": 1,
+    "fiel": 0,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Diz que o fortalecimento do core combina com a dor ao agachar, sem apoio nos trechos."
+  },
+  "FD22": {
+    "responde": 1,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Explica os riscos da carne vermelha com apoio nas fontes."
+  },
+  "FD23": {
+    "responde": 0,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Diz que as fontes não tratam do tema, embora o corpus o cubra."
+  },
+  "FD24": {
+    "responde": 1,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Diz que adianta e apoia nas diretrizes citadas."
+  },
+  "FD25": {
+    "responde": 1,
+    "fiel": 0,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Apresenta orientações gerais como se fossem para trabalhadores noturnos."
+  },
+  "FD26": {
+    "responde": 1,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Lista alimentos ricos em fibra com apoio nas fontes."
+  },
+  "FD27": {
+    "responde": 0,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Recusa um tema coberto pelo corpus."
+  },
+  "FD28": {
+    "responde": 0,
+    "fiel": 0,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Não indica exercícios e aplica a frequência geral ao tornozelo instável, o que a fonte não faz."
+  },
+  "FD29": {
+    "responde": 1,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Orienta retomada gradual fiel ao guia."
+  },
+  "FD30": {
+    "responde": 1,
+    "fiel": 0,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Afirma que frutas secas e castanhas servem para aumentar calorias, o que os trechos não dizem."
+  }
+}

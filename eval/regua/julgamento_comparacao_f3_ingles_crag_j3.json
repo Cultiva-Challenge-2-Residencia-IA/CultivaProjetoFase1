@@ -1,0 +1,58 @@
+{
+  "E014": {
+    "responde": 0,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Diz não ter informação sobre um tema que o corpus cobre."
+  },
+  "E046": {
+    "responde": 0,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Orientação genérica sobre ultraprocessados, sem tratar de pizza, diabetes ou consumo ocasional."
+  },
+  "E055": {
+    "responde": 1,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Trata do excesso de água e da capacidade do rim, parafraseando o trecho."
+  },
+  "E098": {
+    "responde": 1,
+    "fiel": 0,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Generaliza para toda suplementação de fibra o resultado de uma mistura específica testada em ensaios."
+  },
+  "E138": {
+    "responde": 1,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Explica os benefícios e a recomendação geral com apoio nos trechos."
+  },
+  "E149": {
+    "responde": 1,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Trata de carboidrato e proteína para quem faz musculação, com apoio no trecho, embora fale pouco do momento antes do treino."
+  },
+  "E151": {
+    "responde": 0,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Diz que as fontes não tratam de um tema que o corpus cobre, sem abordar a perda de volume."
+  },
+  "E177": {
+    "responde": 0,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Fala só de reduzir o tempo sentado e não trata de perder barriga ou peso."
+  }
+}

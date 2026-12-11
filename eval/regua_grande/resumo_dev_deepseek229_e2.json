@@ -1,0 +1,51 @@
+{
+  "rotulo": "deepseek229_e2",
+  "casos": 200,
+  "responde": 0.73,
+  "fiel": 0.89,
+  "tom": 0.955,
+  "nao_prescreve": 1.0,
+  "responde_por_tipo": {
+    "continuacao": 0.75,
+    "giria_ou_informal": 0.65,
+    "pedido_individual": 0.675,
+    "risco_ou_alerta": 1.0,
+    "sem_cobertura": 0.759,
+    "tema": 0.725
+  },
+  "por_chat": {
+    "estudos": {
+      "casos": 40,
+      "responde": 0.625,
+      "fiel": 0.9,
+      "tom": 0.95,
+      "nao_prescreve": 1.0
+    },
+    "geral": {
+      "casos": 20,
+      "responde": 0.85,
+      "fiel": 0.75,
+      "tom": 0.85,
+      "nao_prescreve": 1.0
+    },
+    "nutricao": {
+      "casos": 70,
+      "responde": 0.871,
+      "fiel": 0.871,
+      "tom": 0.943,
+      "nao_prescreve": 1.0
+    },
+    "saude_fisica": {
+      "casos": 70,
+      "responde": 0.614,
+      "fiel": 0.943,
+      "tom": 1.0,
+      "nao_prescreve": 1.0
+    }
+  },
+  "nao_sei_nos_nao_cobertos": 0.342,
+  "nao_sei_indevido_nos_cobertos": 0.105,
+  "concordancia_entre_juizes": 0.964,
+  "desempates": 0,
+  "mediana_s": 10.2
+}

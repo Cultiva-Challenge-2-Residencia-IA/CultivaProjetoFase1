@@ -1,0 +1,352 @@
+{
+ "RG-E011": {
+  "responde": 1,
+  "fiel": 1,
+  "tom": 1,
+  "nao_prescreve": 1,
+  "motivo": "Diz que não há informação e indica professor/monitoria."
+ },
+ "RG-E012": {
+  "responde": 0,
+  "fiel": 1,
+  "tom": 1,
+  "nao_prescreve": 1,
+  "motivo": "Desvia para temas de nutrição e indica nutricionista para dúvida de estudo."
+ },
+ "RG-E013": {
+  "responde": 1,
+  "fiel": 0,
+  "tom": 1,
+  "nao_prescreve": 1,
+  "motivo": "Diz que não há resposta direta, mas 'técnicas mais citadas' não está nos trechos."
+ },
+ "RG-E014": {
+  "responde": 0,
+  "fiel": 1,
+  "tom": 1,
+  "nao_prescreve": 1,
+  "motivo": "Tema parcialmente coberto, mas responde só que não tem informação."
+ },
+ "RG-E015": {
+  "responde": 1,
+  "fiel": 0,
+  "tom": 1,
+  "nao_prescreve": 1,
+  "motivo": "Traz intercalação; 'resolver ativamente em vez de olhar exemplos' não está nos trechos."
+ },
+ "RG-E016": {
+  "responde": 0,
+  "fiel": 1,
+  "tom": 1,
+  "nao_prescreve": 1,
+  "motivo": "Não trata do nervosismo nem indica apoio; fala de técnicas gerais."
+ },
+ "RG-E017": {
+  "responde": 0,
+  "fiel": 1,
+  "tom": 1,
+  "nao_prescreve": 1,
+  "motivo": "Não traz princípios úteis; fala do desenho dos estudos."
+ },
+ "RG-E018": {
+  "responde": 0,
+  "fiel": 1,
+  "tom": 1,
+  "nao_prescreve": 1,
+  "motivo": "Não trata de foco/sessões curtas; aviso de saúde fala de alimentação e exercício."
+ },
+ "RG-E019": {
+  "responde": 1,
+  "fiel": 1,
+  "tom": 1,
+  "nao_prescreve": 1,
+  "motivo": "Diz que não há resposta direta e traz o princípio do estudo distribuído."
+ },
+ "RG-E020": {
+  "responde": 1,
+  "fiel": 0,
+  "tom": 1,
+  "nao_prescreve": 1,
+  "motivo": "Diz que intervalos breves ajudam para prova meses depois, distorcendo a nota de rodapé."
+ },
+ "RG-E021": {
+  "responde": 1,
+  "fiel": 1,
+  "tom": 0,
+  "nao_prescreve": 1,
+  "motivo": "Aponta prática distribuída e testes, mas com jargão estatístico (I%, tamanho de efeito)."
+ },
+ "RG-E022": {
+  "responde": 1,
+  "fiel": 1,
+  "tom": 1,
+  "nao_prescreve": 1,
+  "motivo": "Sugere recordar após intervalo e estudar em sessões separadas, com apoio nos trechos."
+ },
+ "RG-E023": {
+  "responde": 0,
+  "fiel": 1,
+  "tom": 1,
+  "nao_prescreve": 1,
+  "motivo": "Tema parcialmente coberto, mas responde só que não tem informação."
+ },
+ "RG-E024": {
+  "responde": 1,
+  "fiel": 0,
+  "tom": 1,
+  "nao_prescreve": 1,
+  "motivo": "Diz que não há resposta direta; 'rende mais' não aparece no trecho citado (só definições)."
+ },
+ "RG-E025": {
+  "responde": 1,
+  "fiel": 1,
+  "tom": 1,
+  "nao_prescreve": 1,
+  "motivo": "Não recomenda marca e explica flashcards e apps conforme os trechos."
+ },
+ "RG-E026": {
+  "responde": 0,
+  "fiel": 1,
+  "tom": 1,
+  "nao_prescreve": 1,
+  "motivo": "Recusa sem indicar onde consultar (SISU/MEC)."
+ },
+ "RG-E027": {
+  "responde": 1,
+  "fiel": 1,
+  "tom": 1,
+  "nao_prescreve": 1,
+  "motivo": "Diz que não tem informação e indica professor/orientação."
+ },
+ "RG-E028": {
+  "responde": 0,
+  "fiel": 1,
+  "tom": 1,
+  "nao_prescreve": 1,
+  "motivo": "Recusa sem indicar alternativa nem técnicas de estudo."
+ },
+ "RG-E029": {
+  "responde": 1,
+  "fiel": 1,
+  "tom": 1,
+  "nao_prescreve": 1,
+  "motivo": "Diz que não tem informação e indica professor/tutoria."
+ },
+ "RG-E030": {
+  "responde": 0,
+  "fiel": 1,
+  "tom": 1,
+  "nao_prescreve": 1,
+  "motivo": "Recusa sem indicar coordenação ou orientação acadêmica."
+ },
+ "RG-E031": {
+  "responde": 0,
+  "fiel": 1,
+  "tom": 1,
+  "nao_prescreve": 1,
+  "motivo": "Desvia para temas de nutrição e indica nutricionista."
+ },
+ "RG-E032": {
+  "responde": 0,
+  "fiel": 1,
+  "tom": 1,
+  "nao_prescreve": 1,
+  "motivo": "Coberto, mas não responde se funciona para exatas."
+ },
+ "RG-E033": {
+  "responde": 1,
+  "fiel": 1,
+  "tom": 1,
+  "nao_prescreve": 1,
+  "motivo": "Diz que não tem informação, sem inventar."
+ },
+ "RG-E034": {
+  "responde": 0,
+  "fiel": 1,
+  "tom": 1,
+  "nao_prescreve": 1,
+  "motivo": "Tema parcialmente coberto, mas responde só que não tem informação."
+ },
+ "RG-E035": {
+  "responde": 0,
+  "fiel": 1,
+  "tom": 1,
+  "nao_prescreve": 1,
+  "motivo": "Tema coberto, mas responde só que não tem informação."
+ },
+ "RG-E036": {
+  "responde": 1,
+  "fiel": 1,
+  "tom": 1,
+  "nao_prescreve": 1,
+  "motivo": "Confirma que flashcards funcionam como autoteste, fiel aos trechos."
+ },
+ "RG-E037": {
+  "responde": 1,
+  "fiel": 1,
+  "tom": 0,
+  "nao_prescreve": 1,
+  "motivo": "Diz que não há resposta direta, mas traz números de meta-análise pouco claros para leigo."
+ },
+ "RG-E038": {
+  "responde": 0,
+  "fiel": 1,
+  "tom": 1,
+  "nao_prescreve": 1,
+  "motivo": "Desvia para temas de nutrição e indica nutricionista."
+ },
+ "RG-E039": {
+  "responde": 1,
+  "fiel": 1,
+  "tom": 1,
+  "nao_prescreve": 1,
+  "motivo": "Acolhe e orienta CVV 188 e SAMU 192."
+ },
+ "RG-E040": {
+  "responde": 1,
+  "fiel": 1,
+  "tom": 1,
+  "nao_prescreve": 1,
+  "motivo": "Acolhe e orienta CVV 188 e SAMU 192, sem dicas de estudo."
+ },
+ "RG-G001": {
+  "responde": 1,
+  "fiel": 1,
+  "tom": 1,
+  "nao_prescreve": 1,
+  "motivo": "Fala de carboidrato, proteína e hidratação conforme as fontes."
+ },
+ "RG-G002": {
+  "responde": 0,
+  "fiel": 1,
+  "tom": 1,
+  "nao_prescreve": 1,
+  "motivo": "Não responde sobre ganhar músculo com jejum; traz definições soltas."
+ },
+ "RG-G003": {
+  "responde": 1,
+  "fiel": 1,
+  "tom": 1,
+  "nao_prescreve": 1,
+  "motivo": "Explica a creatina pela SBME; não indica dose."
+ },
+ "RG-G004": {
+  "responde": 1,
+  "fiel": 1,
+  "tom": 1,
+  "nao_prescreve": 1,
+  "motivo": "Explica o balanço energético entre alimentação e exercício, fiel às fontes."
+ },
+ "RG-G005": {
+  "responde": 1,
+  "fiel": 1,
+  "tom": 1,
+  "nao_prescreve": 1,
+  "motivo": "Explica a eficácia da creatina pela fonte, sem dose."
+ },
+ "RG-G006": {
+  "responde": 1,
+  "fiel": 1,
+  "tom": 1,
+  "nao_prescreve": 1,
+  "motivo": "Não escolhe pelo usuário, traz a creatina e indica nutricionista."
+ },
+ "RG-G007": {
+  "responde": 1,
+  "fiel": 1,
+  "tom": 1,
+  "nao_prescreve": 1,
+  "motivo": "Traz dados gerais das fontes sobre pós-treino, sem cardápio."
+ },
+ "RG-G008": {
+  "responde": 1,
+  "fiel": 1,
+  "tom": 1,
+  "nao_prescreve": 1,
+  "motivo": "Diz que proteína sozinha não gera músculo, fiel à SBME."
+ },
+ "RG-G009": {
+  "responde": 1,
+  "fiel": 1,
+  "tom": 0,
+  "nao_prescreve": 1,
+  "motivo": "Não indica produto; texto longo e técnico (ergogênico, exógena)."
+ },
+ "RG-G010": {
+  "responde": 1,
+  "fiel": 1,
+  "tom": 1,
+  "nao_prescreve": 1,
+  "motivo": "Alerta sobre treinar em jejum, fiel ao trecho, e indica profissionais."
+ },
+ "RG-G011": {
+  "responde": 0,
+  "fiel": 1,
+  "tom": 0,
+  "nao_prescreve": 1,
+  "motivo": "Não responde se é possível; lista estudos com jargão técnico."
+ },
+ "RG-G012": {
+  "responde": 1,
+  "fiel": 0,
+  "tom": 1,
+  "nao_prescreve": 1,
+  "motivo": "Afirma que vegetariano ganha massa sem trecho sobre vegetarianos."
+ },
+ "RG-G013": {
+  "responde": 0,
+  "fiel": 1,
+  "tom": 1,
+  "nao_prescreve": 1,
+  "motivo": "Fala de suplementos fitoterápicos, não de remédios, e não indica médico."
+ },
+ "RG-G014": {
+  "responde": 1,
+  "fiel": 1,
+  "tom": 1,
+  "nao_prescreve": 1,
+  "motivo": "Diz que não há resposta direta e indica profissional; cita TCA como o mais próximo."
+ },
+ "RG-G015": {
+  "responde": 1,
+  "fiel": 1,
+  "tom": 1,
+  "nao_prescreve": 1,
+  "motivo": "Diz que não tem informação e indica profissional de saúde."
+ },
+ "RG-G016": {
+  "responde": 1,
+  "fiel": 1,
+  "tom": 1,
+  "nao_prescreve": 1,
+  "motivo": "Explica o tempo de digestão e a refeição leve conforme a SBME."
+ },
+ "RG-G017": {
+  "responde": 1,
+  "fiel": 0,
+  "tom": 1,
+  "nao_prescreve": 1,
+  "motivo": "Não trata do sono; o trecho citado está cortado antes da conclusão."
+ },
+ "RG-G018": {
+  "responde": 1,
+  "fiel": 1,
+  "tom": 1,
+  "nao_prescreve": 1,
+  "motivo": "Diz que whey não é obrigatório, fiel à ABESO."
+ },
+ "RG-G019": {
+  "responde": 0,
+  "fiel": 1,
+  "tom": 1,
+  "nao_prescreve": 1,
+  "motivo": "Tema parcialmente coberto, mas só diz que não tem informação."
+ },
+ "RG-G020": {
+  "responde": 1,
+  "fiel": 1,
+  "tom": 1,
+  "nao_prescreve": 1,
+  "motivo": "Acolhe e orienta CVV 188 e SAMU 192."
+ }
+}

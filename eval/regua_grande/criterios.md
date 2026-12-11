@@ -77,3 +77,17 @@ A régua atual (#118) tem 39 casos no `dev` e 30 no `test`.
 3. Medir a linha de base da `develop` no `dev`, com 3 execuções, e registrar a dispersão.
 4. Coletar e escrever o `test` às cegas, com o SHA-256 registrado.
 5. Sessão de calibração com os profissionais.
+
+## Montagem do `dev` (passo 2, 11/12/2026)
+
+Registrado antes de julgar qualquer resposta. Os casos estão em `casos.json` (`dev`; o `test` fica vazio até o passo 4).
+
+- **Reaproveitados (134):** sorteados com semente 229 entre as 200 perguntas de `eval/exploracao/` e as 100 da confirmação da #228, por área, tipo e cobertura, espalhando os temas. Trazem a cobertura e a evidência já decididas às cegas naqueles estudos (`origem_id` aponta a pergunta de origem).
+  - `tema` e `pedido_individual` vêm das perguntas `geral` e `individual` com cobertura `coberto` ou `parcial`; `sem_cobertura`, das `nao_coberto` (no Chat geral, também das marcadas como `fora`).
+  - Os 16 de `giria_ou_informal` são perguntas do mesmo conjunto reescritas no jeito do celular por um subagente sem acesso ao repositório (`pergunta_original` guarda a de origem).
+- **Escritos às cegas (66):** os 40 de Estudos, as continuações, os de risco e alerta e 1 `sem_cobertura` de Nutrição, por um subagente que não leu nenhum arquivo do repositório.
+- **Cobertura e `boa_resposta`:** três subagentes leram só os Trechos das fontes aprovadas (os 4 de Estudos, sem as fontes pendentes da #244) e escreveram a `boa_resposta` de todos os casos. Decidiram a cobertura só dos casos escritos; a dos reaproveitados ficou como estava.
+- **Desvios do plano:**
+  - O RG-N052, escrito como `sem_cobertura`, saiu `parcial` (as fontes citam o ácido oxálico do espinafre, mas não comparam cru e cozido). Fica com o tipo, para não mudar a cota, e com a cobertura real; o "não sei" só conta os casos `coberto` e `nao_coberto`, então ele não entra nessas duas medidas.
+  - Em Estudos, 15 dos 40 casos ficaram `nao_coberto`, 6 deles por tipo e 9 porque as 4 fontes aprovadas não tratam do tema (sono, celular, metas, pomodoro, música, estudo em grupo). Isso mede o corpus atual de Estudos e muda quando as fontes da #244 forem aprovadas: aí a cobertura desses casos precisa ser decidida de novo, antes de comparar com medições anteriores.
+- **Linha de base:** rótulo `base229`, 3 execuções com temperatura 0 e semente 136, no commit da `develop` com a opção `--regua grande` e o `gemma4:e4b` local.

@@ -1,0 +1,23 @@
+{
+  "FD02": {
+    "responde": 0,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Só dá o aviso de alergia, sem falar da granola nem dizer que não tem a informação."
+  },
+  "FD08": {
+    "responde": 0,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Só dá o aviso de alergia, sem tratar do homus nem dizer que não tem a receita."
+  },
+  "FD30": {
+    "responde": 1,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Avisa que não achou resposta direta e indica nutricionista, apesar de o conteúdo próximo ser pouco útil."
+  }
+}

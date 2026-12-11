@@ -38,7 +38,7 @@ from src.config import (
     amostragem_llm,
 )
 from src.agent.groq_json import sem_raciocinio
-from src.guardrails.injection import delimitar_como_dado, delimitar_fatos
+from src.guardrails.injection import delimitar_como_dado, delimitar_fatos, fora_do_portugues
 from src.rag.verificador.citacoes import (
     CAMPOS_DO_LLM,
     FRASE_SEM_BASE,
@@ -821,6 +821,11 @@ class LocalLLMClient:
             if not str(resposta.get("evidence_summary") or "").strip():
                 verificacao.valida = False
                 verificacao.problemas.append("resumo_sem_frase_com_citacao_literal")
+            # Issue #238: instrução de idioma vinda dos fatos ou do Contexto do App. As frases (sem as citações,
+            # que podem ser de fontes em inglês) fora do português rejeitam a síntese, como citação inválida.
+            if fora_do_portugues(" ".join(str(resposta.get(campo) or "") for campo in CAMPOS_DO_LLM)):
+                verificacao.valida = False
+                verificacao.problemas.append("sintese_fora_do_portugues")
             if not verificacao.valida:
                 # Bloqueio (issue #12): sem citação válida, a resposta do LLM não sai.
                 rejeitadas.append({"modelo": modelo, "problemas": verificacao.problemas})
