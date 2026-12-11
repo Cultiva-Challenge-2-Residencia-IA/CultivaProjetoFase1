@@ -110,11 +110,11 @@ def impressao_digital(chunks: List[DocumentChunk], modelo: str,
     return h.hexdigest()
 
 
-def provedores_onnx() -> List[Any]:
+def provedores_onnx(na_gpu: Optional[bool] = None) -> List[Any]:
     """Provedores do onnxruntime para os modelos do fastembed (embeddings e reranker): CPU, a não ser
     com `CULTIVA_EMBEDDINGS_GPU`. Explícito porque, com o `onnxruntime-gpu` instalado, o fastembed
     escolhe a GPU sozinho e pode disputar a memória da placa com o Ollama."""
-    if not EMBEDDINGS_GPU:
+    if not (EMBEDDINGS_GPU if na_gpu is None else na_gpu):
         return ["CPUExecutionProvider"]
     import onnxruntime
 

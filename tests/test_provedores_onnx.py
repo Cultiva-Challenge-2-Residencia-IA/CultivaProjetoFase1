@@ -26,6 +26,7 @@ def test_reranker_recebe_os_provedores(monkeypatch):
 
     monkeypatch.setattr(ce, "TextCrossEncoder", CrossEncoderFalso)
     monkeypatch.setattr(vector_store, "EMBEDDINGS_GPU", False)
+    monkeypatch.setattr(reranker_cruzado, "RERANKER_GPU", False)
     monkeypatch.setattr(reranker_cruzado, "_MODELOS", {})
     reranker_cruzado._modelo("modelo-falso")
     assert recebidos["providers"] == ["CPUExecutionProvider"]

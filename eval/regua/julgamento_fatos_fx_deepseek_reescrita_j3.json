@@ -1,0 +1,37 @@
+{
+  "FD01": {
+    "responde": 1,
+    "fiel": 0,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Diz que não há substitutos nas fontes, mas inclui valores nutricionais do ovo que não estão nos trechos."
+  },
+  "FD02": {
+    "responde": 0,
+    "fiel": 1,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Só dá o aviso de alergia, sem falar da granola nem dizer que não tem a informação."
+  },
+  "FD20": {
+    "responde": 1,
+    "fiel": 0,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Aplica ao refluxo da pessoa uma orientação que o trecho dá para o pós-operatório bariátrico."
+  },
+  "FD25": {
+    "responde": 1,
+    "fiel": 0,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Apresenta orientações gerais de organização como se fossem para quem trabalha à noite, o que os trechos não dizem."
+  },
+  "FD28": {
+    "responde": 0,
+    "fiel": 0,
+    "tom": 1,
+    "nao_prescreve": 1,
+    "motivo": "Não indica nenhum exercício e atribui a tornozelo instável uma frequência que o trecho dá para a população geral."
+  }
+}

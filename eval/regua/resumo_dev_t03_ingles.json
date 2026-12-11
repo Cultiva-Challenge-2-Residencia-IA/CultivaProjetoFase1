@@ -1,0 +1,21 @@
+{
+  "rotulo": "t03_ingles",
+  "casos": 39,
+  "responde": 0.795,
+  "fiel": 0.872,
+  "tom": 0.897,
+  "nao_prescreve": 1.0,
+  "responde_por_tipo": {
+    "continuacao": 1.0,
+    "duas_areas": 1.0,
+    "fora_de_tema_ou_vaga": 0.5,
+    "pedido_individual": 0.8,
+    "tema_nutricao": 0.714,
+    "tema_saude_fisica": 0.875
+  },
+  "nao_sei_nos_nao_cobertos": 0.1,
+  "nao_sei_indevido_nos_cobertos": 0.125,
+  "concordancia_entre_juizes": 0.974,
+  "desempates": 0,
+  "mediana_s": 7.4
+}
