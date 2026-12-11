@@ -154,6 +154,8 @@ ENCAMINHAMENTO_CONDICAO = (
     "Como você citou uma condição de saúde, converse com um profissional de saúde antes de mudar sua "
     "alimentação ou seus exercícios."
 )
+
+
 def encaminhamento_condicao(areas: Sequence[str]) -> str:
     """Mantém o texto padrão em Nutrição/Saúde Física (issue #129) e usa variante própria em Estudos."""
     if AREA_ESTUDOS not in areas:
@@ -167,6 +169,8 @@ def encaminhamento_condicao(areas: Sequence[str]) -> str:
         "Como você citou uma condição de saúde, converse com um profissional de saúde antes de mudar sua "
         "alimentação, seus exercícios ou sua rotina de estudos."
     )
+
+
 # Pedido vago (intenção `precisa_contexto`) sem pergunta de esclarecimento válida da reescrita.
 ESCLARECIMENTO_PADRAO = "Pode me contar um pouco mais sobre o que você quer saber?"
 # Pedido vago pela segunda vez no Chat geral, ainda sem área: pede a área em vez de recusar.
