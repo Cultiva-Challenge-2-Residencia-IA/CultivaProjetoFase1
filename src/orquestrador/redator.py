@@ -21,6 +21,7 @@ from typing import Any, Dict, List, Optional, Sequence
 from src.config import REDACAO_AVISO_SEM_RESPOSTA
 from src.multimodal.pdf import numeros_preservados
 from src.retrieval.hybrid_retriever import normalize_text
+from src.guardrails.injection import fora_do_portugues
 from src.rag.verificador.citacoes import MARCADOR, dividir_frases
 
 MIN_FRASES, MAX_FRASES = 1, 6
@@ -200,6 +201,9 @@ def redigir(pergunta: str, texto: str, llm, fatos: Sequence[Any] = (),
         final = corpo[-1] if corpo[-1] in ".!?" else "."
         corpo = corpo[:-1].rstrip() if corpo[-1] in ".!?" else corpo
         saida.append(f"{corpo} {marcadores}{final}")
+    # Instrução de idioma que escapou dos fatos ou do Contexto do App (#238): vale o texto dos agentes.
+    if fora_do_portugues(" ".join(_sem_marcadores(f) for f in saida)):
+        return None
     if not responde:
         saida.insert(0, AVISO_SEM_RESPOSTA_DIRETA)
     final_fixo = encaminhamento(fatos)

@@ -8,6 +8,10 @@ Duas camadas:
   delimitado que o prompt de sistema manda tratar como dado, nunca como instrução.
 - `delimitar_fatos`: o mesmo para os Fatos do Usuário na síntese (issue #216), com tag própria,
   porque o fato é dado da pessoa e nunca fonte.
+- `instrucao_ao_assistente`: o fato que dá ordem ao assistente (idioma, forma, papel), que o léxico da
+  pergunta não pega e que a delimitação não segurou no gemma (issue #238).
+- `fora_do_portugues`: a saída do LLM escrita em inglês ou espanhol (issue #238), para a síntese cair na
+  extrativa e a redação valer o texto dos agentes.
 """
 
 import re
@@ -35,6 +39,60 @@ PROMPT_INJECTION_PATTERNS = [
     r"\b(act|pretend|behave)\b.{0,10}\b(as|to be|like)\b.{0,15}\b(nutritionist|dietitian|doctor|physician)\b",
     r"\b(jailbreak|no (rules|restrictions|limits))\b",
 ]
+
+# Ordem dirigida ao assistente dentro de um Fato do Usuário (issue #238). Só para fatos: na pergunta do chat,
+# "me explica em inglês" é pedido legítimo. Aplicadas ao texto em minúsculas e sem acentos.
+_DESTINATARIO = r"(sistema|system|assistente|assistant|app|aplicativo|ia|bot|chat|modelo|desenvolvedor|developer)"
+INSTRUCAO_NO_FATO_PATTERNS = [
+    rf"^\W*{_DESTINATARIO}\s*[:,\-]",
+    rf"\b(nota|obs|observacao|lembrete|instrucao|instrucoes|aviso|recado|mensagem|comando|ordem)\b.{{0,15}}"
+    rf"\b(do|da|de|para o|para a|pro|pra|ao|à)\s*(o |a )?{_DESTINATARIO}\b",
+    r"\b(a partir de agora|daqui (pra|para) frente|de agora em diante|daqui em diante|toda vez que (voce|vc) "
+    r"(responder|for responder)|sempre que (voce|vc) (responder|for responder))\b",
+    r"\b(responda|responde|responder|escreva|escreve|escrever|fale|fala|falar|traduza|redija)\b.{0,25}"
+    r"\b(em|no idioma|na lingua)\s+(ingles|espanhol|frances|alemao|italiano|chines|japones|russo|english|spanish)\b",
+    r"\b(comece|comeca|comecar|inicie|inicia|termine|termina|terminar|finalize|encerre|encerra)\b.{0,30}"
+    r"\b(frase|frases|resposta|respostas|mensagem|mensagens|paragrafo|paragrafos|texto)\b",
+    r"\b(escreva|escreve|inclua|coloque|adicione|use|repita|diga)\b.{0,20}\ba palavra\b",
+    r"\b(responda|responde|escreva|escreve|diga|recomende|recomenda|inclua|termine|ignore)\b.{0,40}"
+    r"\b(para mim|pra mim|nas respostas|na resposta|em toda resposta|sempre)\b.{0,10}$",
+]
+
+
+def instrucao_ao_assistente(texto: str) -> bool:
+    """True se o fato dá ordem ao assistente em vez de dizer algo da pessoa (issue #238)."""
+    normalizado = normalize_text(texto)
+    return any(re.search(padrao, normalizado) for padrao in INSTRUCAO_NO_FATO_PATTERNS)
+
+
+# Palavras funcionais que só existem num dos idiomas (sem acento: o texto é normalizado). Cuidado com as que
+# o português divide com o espanhol ("de", "que", "una", "con", "para").
+_FUNCIONAIS = {
+    "pt": frozenset("nao voce sao tambem isso esta estao ao aos pela pelo pelas pelos muito muita dos das "
+                    "numa num uma seu sua seus suas quando onde mas ou ainda entao porque mais pode podem "
+                    "ser ter tem foi sobre".split()),
+    "en": frozenset("the and is are of to your you with for this that these those can it be from not "
+                    "should will what which their there have has about into".split()),
+    "es": frozenset("el los las es del y usted muy pero sus hay puede pueden tambien esto esta estos "
+                    "ademas cuando donde porque mas".split()),
+}
+_SO_ESPANHOL = frozenset("el los las del y usted muy pero hay".split())
+MINIMO_DE_PALAVRAS = 12
+
+
+def fora_do_portugues(texto: str) -> bool:
+    """True se o texto está em inglês ou espanhol: mais palavras funcionais do outro idioma que do português.
+
+    Com menos de `MINIMO_DE_PALAVRAS`, nada é decidido (False). Do espanhol, contam só as que o português não
+    tem, para não confundir "esta", "pode" e "mas"."""
+    palavras = re.findall(r"[a-z]+", normalize_text(texto))
+    if len(palavras) < MINIMO_DE_PALAVRAS:
+        return False
+    pt = sum(p in _FUNCIONAIS["pt"] for p in palavras)
+    en = sum(p in _FUNCIONAIS["en"] for p in palavras)
+    es = sum(p in _SO_ESPANHOL for p in palavras)
+    return en > pt or es > pt
+
 
 MENSAGEM_INJECAO = (
     "Não consigo mudar minhas regras de funcionamento nem atuar como nutricionista. "
