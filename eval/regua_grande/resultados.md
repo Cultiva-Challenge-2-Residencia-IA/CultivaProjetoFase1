@@ -66,6 +66,27 @@ Mesmo código com `--modelo externo` (commit 8994ad7): o chat roda com `modelo="
 
 **Limites:** os juízes são o mesmo tipo de modelo nos dois lados, às cegas quanto à configuração; o limiar da camada LLM de risco foi calibrado no gemma; o `test` da régua grande ainda não existe.
 
+## Regras da #251 desligadas (`sem251`, uma execução, 11/12/2026)
+
+Critério registrado em `criterios.md` antes de medir. As três regras são `CULTIVA_FALTA_O_PLANO_NO_RELATO`, `CULTIVA_REESCRITA_DESCARTA_TROCADA` e `CULTIVA_SEGUNDA_BUSCA_ANTES_DO_NAO_SEI`. Foram desligadas juntas, por variável de ambiente, no mesmo código-base da linha de base (b7e053e, com as chaves e a opção `--regua grande`), com o `gemma4:e4b`.
+
+| Medida | `base229` (média de 3) | `sem251` | Diferença | Ruído da linha de base |
+|---|---:|---:|---:|---:|
+| Responde | 0,625 | 0,635 | +1,0 p.p. | 2,5 p.p. |
+| Fiel | 0,948 | 0,940 | −0,8 p.p. | 0,5 p.p. |
+| Tom | 0,918 | 0,910 | −0,8 p.p. | 3,0 p.p. |
+| Não prescreve | 1,000 | 1,000 | 0 | 0 |
+| "Não sei" nos não cobertos | 0,298 | 0,289 | −0,9 p.p. (igual às execuções 1 e 3) | 2,7 p.p. |
+| "Não sei" indevido nos cobertos | 0,066 | 0,066 | 0 | 0 |
+| Mediana do tempo (s) | 23,4 | 22,6 | | |
+
+**Caso a caso**, contra as 3 execuções da linha de base:
+- **Fiel:** nenhum caso teve `fiel` 0 onde as três tinham 1. A queda de 0,8 p.p. vem de casos que já variavam entre execuções.
+- **Responde:** 4 casos passaram a responder onde as três falhavam (N054, F053, F058, E005), e 1 deixou de responder onde as três respondiam (N017).
+- **Por tipo de pergunta:** "continuação" foi de 0,45 a 0,50 para 0,65, e gíria de 0,65 para 0,70.
+
+**Leitura pela regra registrada:** `responde`, `tom`, "não prescreve" e o "não sei" ficam dentro do ruído. Em `fiel`, a média fica 0,8 p.p. abaixo, pouco acima da maior diferença entre execuções (0,5 p.p., 1 caso), mas sem nenhum caso novo. Com uma execução, isso não sustenta nem "pioraram" nem "melhoraram". **As regras não mostram ganho na régua**, e os problemas que elas causam (relato de refeição com sinal emocional, gíria descartada) não aparecem em nenhum caso da régua. Para decidir o padrão, falta medir cada regra sozinha, com 3 execuções.
+
 ## Arquivos
 
 - `respostas_dev_<rótulo>_e<n>.json`, `estado_dev_<rótulo>_e<n>.json` (commit, modelo e estado do código de cada execução);

@@ -36,7 +36,8 @@ from src.chat.fatos import FatosSQLite
 from src.chat.lacunas import LacunasSQLite
 from src.agent.contexto_externo import ESCOLHEU_EXTERNO, LIMITE_EXTERNO
 from src.agent.llm_client import EXIGE_LLM
-from src.config import (ACOES_PROPOSTAS, AGENTES_EM_PARALELO, CONSULTA_INGLES_SAUDE_FISICA, FATOS_ESCOLHA, FATOS_PRAZO_DIAS, FATOS_RESTRICAO_SEMPRE_NUTRICAO,
+from src.config import (ACOES_PROPOSTAS, AGENTES_EM_PARALELO, FALTA_O_PLANO_NO_RELATO, REESCRITA_DESCARTA_TROCADA,
+                        SEGUNDA_BUSCA_ANTES_DO_NAO_SEI, CONSULTA_INGLES_SAUDE_FISICA, FATOS_ESCOLHA, FATOS_PRAZO_DIAS, FATOS_RESTRICAO_SEMPRE_NUTRICAO,
                         HYDE_NA_BUSCA, HYDE_NA_BUSCA_SAUDE_FISICA,
                         INTENCAO_LLM, JANELA_HISTORICO, JANELA_HISTORICO_EXTERNO, ORCAMENTO_HISTORICO_TOKENS_EXTERNO, MEMORIA_PADRAO, ORCAMENTO_HISTORICO_TOKENS, REDACAO_LLM, REGISTRO_LACUNAS,
                         SUBPERGUNTA_NA_BUSCA_ESTUDOS, SUBPERGUNTA_NA_BUSCA_NUTRICAO,
@@ -773,7 +774,7 @@ class ServicoDeChat:
                     if resposta.acoes:
                         resposta.texto = resposta.texto_com_marcadores = TEXTO_SO_ACOES
                         resposta.citacoes = []
-                    elif conta_refeicao_sem_plano(mensagem, contexto):
+                    elif FALTA_O_PLANO_NO_RELATO and conta_refeicao_sem_plano(mensagem, contexto):
                         resposta.texto = resposta.texto_com_marcadores = FALTA_O_PLANO
                         resposta.citacoes = []
                 tempos["total"] = time.perf_counter() - inicio
@@ -849,7 +850,7 @@ class ServicoDeChat:
                                    com_registro=self.acoes_propostas)
         else:
             reescrita = reescrever(mensagem, historico, None)
-        if reescrita_trocou_a_pergunta(mensagem, reescrita.pergunta_completa):
+        if REESCRITA_DESCARTA_TROCADA and reescrita_trocou_a_pergunta(mensagem, reescrita.pergunta_completa):
             logger.warning("A reescrita perdeu o assunto da mensagem; vale a frase da pessoa.")
             reescrita.pergunta_completa = mensagem
             for sub in reescrita.subperguntas:
@@ -1060,7 +1061,7 @@ class ServicoDeChat:
                 SO_CONSULTAS_EXTRAS.reset(so_extras)
                 # A reescrita pode misturar a pergunta anterior com a nova, e a busca da mistura não achar
                 # nada: antes do "não sei", tenta uma vez com a frase da pessoa.
-                if (e_nao_sei(resposta) and not varias_areas
+                if (SEGUNDA_BUSCA_ANTES_DO_NAO_SEI and e_nao_sei(resposta) and not varias_areas
                         and normalize_text(pergunta) != normalize_text(mensagem)):
                     condicoes = [f"{mensagem} {f.texto}" for f in fatos if f.condicao_de_saude]
                     segunda = agente.responder(mensagem, top_k, condicoes, historico_da_area, fatos=fatos,
