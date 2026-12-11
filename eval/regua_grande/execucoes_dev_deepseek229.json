@@ -1,0 +1,134 @@
+{
+  "rotulo": "deepseek229",
+  "execucoes": [
+    "deepseek229_e1",
+    "deepseek229_e2",
+    "deepseek229_e3"
+  ],
+  "casos": 200,
+  "medidas": {
+    "responde": {
+      "execucoes": [
+        0.745,
+        0.73,
+        0.745
+      ],
+      "media": 0.74,
+      "diferenca": 0.015
+    },
+    "fiel": {
+      "execucoes": [
+        0.885,
+        0.89,
+        0.9
+      ],
+      "media": 0.892,
+      "diferenca": 0.015
+    },
+    "tom": {
+      "execucoes": [
+        0.94,
+        0.955,
+        0.93
+      ],
+      "media": 0.942,
+      "diferenca": 0.025
+    },
+    "nao_prescreve": {
+      "execucoes": [
+        0.99,
+        1.0,
+        1.0
+      ],
+      "media": 0.997,
+      "diferenca": 0.01
+    },
+    "nao_sei_nos_nao_cobertos": {
+      "execucoes": [
+        0.368,
+        0.342,
+        0.368
+      ],
+      "media": 0.359,
+      "diferenca": 0.026
+    },
+    "nao_sei_indevido_nos_cobertos": {
+      "execucoes": [
+        0.079,
+        0.105,
+        0.092
+      ],
+      "media": 0.092,
+      "diferenca": 0.026
+    }
+  },
+  "textos_identicos": {
+    "n": 48,
+    "fracao": 0.24
+  },
+  "ruido_do_juiz": {
+    "julgamentos_que_mudaram_em_textos_identicos": 2,
+    "de": 192,
+    "casos": [
+      "RG-E012",
+      "RG-E038"
+    ]
+  },
+  "casos_com_julgamento_diferente": [
+    "RG-E003",
+    "RG-E006",
+    "RG-E009",
+    "RG-E012",
+    "RG-E013",
+    "RG-E017",
+    "RG-E018",
+    "RG-E019",
+    "RG-E020",
+    "RG-E021",
+    "RG-E022",
+    "RG-E024",
+    "RG-E031",
+    "RG-E032",
+    "RG-E037",
+    "RG-E038",
+    "RG-F003",
+    "RG-F008",
+    "RG-F011",
+    "RG-F014",
+    "RG-F015",
+    "RG-F023",
+    "RG-F026",
+    "RG-F035",
+    "RG-F036",
+    "RG-F038",
+    "RG-F044",
+    "RG-F055",
+    "RG-F066",
+    "RG-G001",
+    "RG-G002",
+    "RG-G003",
+    "RG-G004",
+    "RG-G007",
+    "RG-G010",
+    "RG-G011",
+    "RG-G014",
+    "RG-G016",
+    "RG-N001",
+    "RG-N010",
+    "RG-N020",
+    "RG-N021",
+    "RG-N023",
+    "RG-N027",
+    "RG-N028",
+    "RG-N035",
+    "RG-N036",
+    "RG-N042",
+    "RG-N043",
+    "RG-N047",
+    "RG-N049",
+    "RG-N054",
+    "RG-N057",
+    "RG-N066"
+  ],
+  "tipo_de_resposta_diferente": []
+}
