@@ -8,7 +8,7 @@ from typing import Any, Dict, List, Literal, Mapping, Optional, Tuple
 
 from pydantic import BaseModel, Field, field_validator
 
-from src.config import CONTEXTO_MAX_ITENS, CONTEXTO_MAX_TEXTO
+from src.config import CONTEXTO_MAX_AGENDA, CONTEXTO_MAX_ITENS, CONTEXTO_MAX_TEXTO
 from src.guardrails.injection import has_prompt_injection
 from src.orquestrador.roteamento import AREA_ESTUDOS, AREA_NUTRICAO, AREA_SAUDE_FISICA
 
@@ -35,6 +35,16 @@ class ContextoCheckin(BaseModel):
     agua: Optional[str] = Field(default=None, max_length=CONTEXTO_MAX_TEXTO)
     atividade: Optional[str] = Field(default=None, max_length=CONTEXTO_MAX_TEXTO)
     prioridade: Optional[str] = Field(default=None, max_length=CONTEXTO_MAX_TEXTO)
+    # Compromissos de hoje da Agenda do App, no consentimento do check-in (decisão de 11/12/2026).
+    agenda: List[str] = Field(default_factory=list, max_length=CONTEXTO_MAX_ITENS)
+
+    # Compromissos de amanhã até 30 dias à frente, como `AAAA-MM-DD HH:MM título` (decisão de 11/12/2026).
+    agenda_mes: List[str] = Field(default_factory=list, max_length=CONTEXTO_MAX_AGENDA)
+
+    @field_validator("agenda", "agenda_mes")
+    @classmethod
+    def _validar_agenda(cls, valores: List[str]) -> List[str]:
+        return _validar_lista_de_textos(valores)
 
 
 class RefeicaoDoPlano(BaseModel):
@@ -83,6 +93,8 @@ class ContextoDoApp(BaseModel):
     treino: Optional[ContextoTreino] = None
     estudos: Optional[ContextoEstudos] = None
     data_local: Optional[str] = Field(default=None, max_length=CONTEXTO_MAX_TEXTO)
+    # Hora local do aparelho (HH:MM) no momento do pedido; serve para não propor horário que já passou.
+    hora_local: Optional[str] = Field(default=None, max_length=CONTEXTO_MAX_TEXTO)
     tom: Optional[Literal["acolhedor", "direto"]] = None
 
 
@@ -95,9 +107,9 @@ BLOCO_POR_AREA: Dict[str, str] = {
 }
 
 CHECKIN_POR_AREA: Dict[str, Tuple[str, ...]] = {
-    AREA_NUTRICAO: ("humor", "energia", "estresse", "agua", "prioridade"),
-    AREA_SAUDE_FISICA: ("humor", "energia", "estresse", "agua", "atividade", "prioridade"),
-    AREA_ESTUDOS: ("humor", "energia", "estresse", "prioridade"),
+    AREA_NUTRICAO: ("humor", "energia", "estresse", "agua", "prioridade", "agenda", "agenda_mes"),
+    AREA_SAUDE_FISICA: ("humor", "energia", "estresse", "agua", "atividade", "prioridade", "agenda", "agenda_mes"),
+    AREA_ESTUDOS: ("humor", "energia", "estresse", "prioridade", "agenda", "agenda_mes"),
 }
 
 
@@ -143,8 +155,14 @@ def projetar_para_area(contexto: Optional[ContextoDoApp], area: str) -> Tuple[Di
             projetado["data_local"] = data_limpa
             campos_entregues.append("data_local")
 
+    if contexto.hora_local is not None:
+        hora_limpa = _limpar_valor(contexto.hora_local)
+        if hora_limpa is not None:
+            projetado["hora_local"] = hora_limpa
+            campos_entregues.append("hora_local")
+
     if contexto.checkin is not None:
-        checkin_area: Dict[str, str] = {}
+        checkin_area: Dict[str, Any] = {}
         for campo in CHECKIN_POR_AREA.get(area, ()):
             valor = getattr(contexto.checkin, campo, None)
             limpo = _limpar_valor(valor) if valor is not None else None
