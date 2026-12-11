@@ -61,6 +61,12 @@ O `test` confirma ou não o RNF14 para o modelo escolhido, sem nova escolha.
 **Limite registrado:** o CORAA é fala espontânea de entrevistas e conversas, com ruído e hesitação. O uso no
 App é a pessoa ditando um registro curto. O WER do CORAA tende a ser pior que o do uso real.
 
+**Nota de 11/12/2026, depois do sorteio do `dev` e antes de transcrever qualquer segmento:** o ALIP (interior
+de São Paulo) e o TEDx só têm transcrição no CORAA, sem votos de anotação (`up_votes` e `down_votes` iguais a 0,
+`votes_for_second_voice` vazio). Com a regra acima, nenhum segmento deles era elegível e o sotaque ficava sem
+amostra. A regra de votos passa a valer só nos segmentos com votos; nos sem votos, valem as outras condições.
+O sorteio do `dev` foi refeito com a regra corrigida, com a mesma semente. Nenhum WER foi calculado antes.
+
 ## 2. Termos do domínio (informativo)
 
 Um conjunto pequeno de frases de registro, escritas antes de medir, com números, unidades e nomes de

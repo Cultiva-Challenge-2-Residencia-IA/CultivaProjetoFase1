@@ -110,13 +110,19 @@ def _metadados(split: str) -> List[Dict[str, str]]:
 
 def elegivel(linha: Dict[str, str]) -> bool:
     """Regra da seção 1 de criterios_audio.md, sem a duração (medida no áudio)."""
-    return (linha["variety"] == "pt_br" and int(linha["up_votes"]) > int(linha["down_votes"])
-            and int(linha["votes_for_second_voice"]) == 0 and len(linha["text"].split()) >= 3)
+    votos = lambda campo: int(linha[campo] or 0)  # noqa: E731
+    # ALIP e TEDx só têm transcrição, sem votos de anotação (0 e 0): as regras de voto valem onde há votos
+    # (nota de 11/12/2026 em criterios_audio.md, antes de transcrever).
+    com_votos = votos("up_votes") + votos("down_votes") > 0
+    return (linha["variety"] == "pt_br" and len(linha["text"].split()) >= 3
+            and (not com_votos or (votos("up_votes") > votos("down_votes") and votos("votes_for_second_voice") == 0)))
 
 
 def amostrar(split: str) -> None:
     linhas = [linha for linha in _metadados(split) if elegivel(linha)]
-    zip_remoto = zipfile.ZipFile(ArquivoHTTP(URL.format(nome=f"{split}.zip")))
+    # Com o zip inteiro em data/coraa/ (baixado antes, mais rápido), lê dele; senão, por faixas HTTP.
+    local = DADOS / f"{split}.zip"
+    zip_remoto = zipfile.ZipFile(local if local.exists() else ArquivoHTTP(URL.format(nome=f"{split}.zip")))
     nomes = {n.split("/", 1)[-1] if n.count("/") > 1 else n: n for n in zip_remoto.namelist()}
     amostra = []
     for sotaque in SOTAQUES + (INFORMATIVO,):
