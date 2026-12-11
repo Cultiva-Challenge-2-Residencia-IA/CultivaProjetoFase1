@@ -45,6 +45,7 @@ no maior número possível dos sem cobertura (critério: pelo menos 70%). Não u
 
 import argparse
 import contextlib
+import functools
 import hashlib
 import json
 import os
@@ -75,6 +76,8 @@ def _gravar(nome: str, dados: Any) -> None:
 def casos_do_split(split: str, teste_manual: bool = True) -> List[Dict[str, Any]]:
     """Casos da régua: no `dev`, os de `casos.json` e os do teste manual (issue #136); no `test`, só os de
     `casos.json`, que não muda (SHA-256 em eval/holdouts.sha256.json)."""
+    if split not in ("dev", "test"):  # conjuntos próprios de uma medição, em casos_<split>.json
+        return list(_ler(f"casos_{split}.json")["casos"])
     casos = list(_ler("casos.json")[split])
     if split == "dev" and teste_manual and (PASTA / CASOS_TESTE_MANUAL).exists():
         casos += _ler(CASOS_TESTE_MANUAL)["casos"]
@@ -143,12 +146,31 @@ def _trechos_citados(resposta) -> List[Dict[str, str]]:
     return saida
 
 
+def conferir_deepseek() -> Optional[str]:
+    """Motivo para não medir pelo DeepSeek: sem chave, ou com o Ollama no ar, que responderia no lugar dele."""
+    from src.agent.llm_json import ClienteJsonOllama
+    from src.config import ALLOW_EXTERNAL_LLM, DEEPSEEK_API_KEY
+
+    if not (DEEPSEEK_API_KEY and ALLOW_EXTERNAL_LLM):
+        return "defina DEEPSEEK_API_KEY e ALLOW_EXTERNAL_LLM=true"
+    if ClienteJsonOllama("conferencia").disponivel():
+        return "aponte OLLAMA_BASE_URL para http://127.0.0.1:1, senão o Ollama responde no lugar do DeepSeek"
+    return None
+
+
+def preparar_perfil(servico, caso: Dict[str, Any], usuario: str, conversa: str) -> None:
+    """Grava o consentimento e os Fatos do Usuário do caso, como no projetor (issue #112)."""
+    servico.definir_consentimento(usuario, memoria=True, saude=caso["saude"])
+    for categoria, texto in caso["fatos"]:
+        servico.fatos.registrar(usuario, f"{conversa}-perfil", categoria, texto, servico.relogio())
+
+
 def responder(split: str, rotulo: str, permitir_cpu: bool = False,
               ao_criar: Optional[Callable[[Any], None]] = None,
               na_pergunta: Optional[Callable[[Dict[str, Any]], ContextManager[Any]]] = None,
               campos_extras: Optional[Callable[[Dict[str, Any], Any], Dict[str, Any]]] = None,
               temperatura: Optional[float] = None, semente: Optional[int] = None,
-              teste_manual: bool = True) -> int:
+              teste_manual: bool = True, modelo: str = "gemma") -> int:
     """Roda cada caso no serviço de chat real e grava as respostas.
 
     Ganchos opcionais, usados pelo experimento de contexto oráculo (`src/evaluation/oraculo.py`, #131):
@@ -159,7 +181,13 @@ def responder(split: str, rotulo: str, permitir_cpu: bool = False,
     só tem gabarito para os de `casos.json`).
     """
     from src.chat.fabrica import criar_servico
-    from src.config import AGENTES_EM_PARALELO, PROMPT_SINTESE
+    from src.config import AGENTES_EM_PARALELO, DEEPSEEK_MODEL, FATOS_ESCOLHA, PROMPT_SINTESE
+
+    if modelo == "deepseek":
+        motivo = conferir_deepseek()
+        if motivo:
+            print(f"Recusado: {motivo}.", file=sys.stderr)
+            return 1
 
     amostragem = aplicar_amostragem(temperatura, semente)
     saida = f"respostas_{split}_{rotulo}.json"
@@ -170,7 +198,8 @@ def responder(split: str, rotulo: str, permitir_cpu: bool = False,
             print(f"Recusado: as respostas já gravadas usaram a amostragem {gravada}, e esta execução usaria "
                   f"{amostragem}. Use os mesmos --temperatura e --semente ou outro --rotulo.", file=sys.stderr)
             return 1
-    estado = {**estado_do_git(), "modelo": OLLAMA_MODEL, "amostragem": amostragem,
+    estado = {**estado_do_git(), "modelo": DEEPSEEK_MODEL if modelo == "deepseek" else OLLAMA_MODEL,
+              "amostragem": amostragem, "fatos_escolha": FATOS_ESCOLHA,
               "agentes_em_paralelo": AGENTES_EM_PARALELO, "prompt_sintese": PROMPT_SINTESE,
               "ollama_num_parallel": os.getenv("OLLAMA_NUM_PARALLEL")}
     print(f"Amostragem do LLM: {amostragem}", file=sys.stderr)
@@ -189,7 +218,10 @@ def responder(split: str, rotulo: str, permitir_cpu: bool = False,
         if servico.llm is None:
             print("Ollama indisponível.", file=sys.stderr)
             return 1
-        if not _conferir_gpu(permitir_cpu):
+        if modelo == "deepseek":
+            # O caminho da escolha do App: o Ollama não é tentado e tudo segue pelo DeepSeek.
+            servico.enviar = functools.partial(servico.enviar, modelo="externo")
+        elif not _conferir_gpu(permitir_cpu):
             return 1
         servico.executar_em_segundo_plano = lambda tarefa: None  # sem Fatos do Usuário na régua
         if ao_criar is not None:
@@ -197,11 +229,15 @@ def responder(split: str, rotulo: str, permitir_cpu: bool = False,
         inicio_total = time.perf_counter()
         for n, caso in enumerate(casos, 1):
             conversa = f"{rotulo}-{caso['id']}"
+            # Caso com perfil tem usuário próprio, para os fatos de um não chegarem a outro.
+            usuario = f"regua-{caso['id']}" if caso.get("fatos") else "regua"
+            if caso.get("fatos"):
+                preparar_perfil(servico, caso, usuario, conversa)
             for anterior in caso.get("historico", []):
-                servico.enviar(caso["chat"], "regua", conversa, anterior)
+                servico.enviar(caso["chat"], usuario, conversa, anterior)
             inicio = time.perf_counter()
             with (na_pergunta(caso) if na_pergunta is not None else contextlib.nullcontext()):
-                r = servico.enviar(caso["chat"], "regua", conversa, caso["pergunta"])
+                r = servico.enviar(caso["chat"], usuario, conversa, caso["pergunta"])
             segundos = round(time.perf_counter() - inicio, 1)
             registro = {
                 "id": caso["id"], "tipo": r.tipo, "areas": r.areas, "texto": r.texto,
@@ -212,6 +248,8 @@ def responder(split: str, rotulo: str, permitir_cpu: bool = False,
                 "consulta_da_busca": {a: x.effective_query for a, x in r.respostas.items()},
                 "trechos_citados": _trechos_citados(r),
             }
+            if caso.get("fatos"):
+                registro["fatos_usados"] = r.fatos_usados
             if campos_extras is not None:
                 registro.update(campos_extras(caso, r))
             registros.append(registro)
@@ -426,7 +464,8 @@ def _inteiro_positivo(valor: str) -> int:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("comando", choices=["responder", "exportar", "importar", "resultado", "calibrar", "execucoes"])
-    parser.add_argument("--split", choices=["dev", "test"], default="dev")
+    parser.add_argument("--split", choices=["dev", "test", "comparacao", "fatos", "ensaio"], default="dev")
+    parser.add_argument("--modelo", choices=["gemma", "deepseek"], default="gemma", help="responder: quem responde")
     parser.add_argument("--rotulo", required=True, help="nome da configuração medida (ex.: base, issue120)")
     parser.add_argument("--permitir-cpu", action="store_true", help="responder: mede mesmo com o modelo na CPU")
     parser.add_argument("--execucao", type=_inteiro_positivo, help="número da execução (issue #136): grava em <rotulo>_e<n>")
@@ -441,7 +480,8 @@ def main() -> int:
         return 0
     rotulo = rotulo_da_execucao(args.rotulo, args.execucao)
     if args.comando == "responder":
-        return responder(args.split, rotulo, args.permitir_cpu, temperatura=args.temperatura, semente=args.semente)
+        return responder(args.split, rotulo, args.permitir_cpu, temperatura=args.temperatura, semente=args.semente,
+                         modelo=args.modelo)
     comandos = {"exportar": exportar, "importar": importar, "resultado": resultado, "calibrar": calibrar}
     return comandos[args.comando](args.split, rotulo)
 

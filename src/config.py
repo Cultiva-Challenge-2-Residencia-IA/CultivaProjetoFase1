@@ -183,6 +183,8 @@ EMBEDDINGS_GPU = os.getenv("CULTIVA_EMBEDDINGS_GPU", "false").strip().lower() in
 # Placa dos embeddings, na ordem do CUDA (a mais rápida primeiro). O e5-large ocupa cerca de 3 GB: numa
 # máquina com duas placas, deixe o gemma do Ollama sozinho na maior e os embeddings na outra.
 EMBEDDINGS_GPU_ID = int(os.getenv("CULTIVA_EMBEDDINGS_GPU_ID", "0"))
+# O reranker pode ir à GPU sem os embeddings, quando a memória da placa é dividida com o Ollama.
+RERANKER_GPU = os.getenv("CULTIVA_RERANKER_GPU", str(EMBEDDINGS_GPU)).strip().lower() in {"1", "true", "sim", "yes"}
 # Parâmetros do índice HNSW do ChromaDB. Com os padrões, a busca aproximada perdia vizinhos
 # e variava a cada carga do índice; com `ef_search` 200, o top-24 coincidia com a busca exata no corpus de
 # Nutrição e Saúde Física, mas com os 673 Trechos de Estudos (3.027 aprovados) o recall caiu a 98,7% no CI

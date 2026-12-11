@@ -36,7 +36,7 @@ import threading
 import time
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
-from src.config import RERANKER_CACHE_PATH
+from src.config import RERANKER_CACHE_PATH, RERANKER_GPU
 
 _MODELOS: Dict[str, Any] = {}
 # O Chat geral roda os Agentes de área em paralelo (#107), e a API atende requisições em threads:
@@ -57,7 +57,7 @@ def _modelo(nome: str) -> Any:
         print(f"Carregando o reranker {nome}; na primeira vez na máquina, o download tem cerca de 1 GB.",
               file=sys.stderr, flush=True)
         inicio = time.perf_counter()
-        _MODELOS[nome] = TextCrossEncoder(model_name=nome, providers=provedores_onnx())
+        _MODELOS[nome] = TextCrossEncoder(model_name=nome, providers=provedores_onnx(na_gpu=RERANKER_GPU))
         print(f"Reranker carregado em {time.perf_counter() - inicio:.1f} s.", file=sys.stderr, flush=True)
         return _MODELOS[nome]
 

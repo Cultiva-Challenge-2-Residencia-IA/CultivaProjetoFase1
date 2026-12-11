@@ -97,6 +97,10 @@ uv run python -m src.evaluation.regua responder|exportar|importar|resultado|cali
 # Protocolo da #136: duas execuções, temperatura 0 e semente fixa; depois, média e diferença
 uv run python -m src.evaluation.regua responder --split dev --rotulo <nome> --execucao 1 --temperatura 0 --semente 136
 uv run python -m src.evaluation.regua execucoes --split dev --rotulo <nome>
+# Entre modelos (conjuntos próprios em casos_<split>.json; o DeepSeek exige OLLAMA_BASE_URL=http://127.0.0.1:1,
+# DEEPSEEK_API_KEY e ALLOW_EXTERNAL_LLM=true; via_deepseek roda os portões e a prescrição por ele e mostra o saldo)
+uv run python -m src.evaluation.regua responder --split comparacao --rotulo <nome> --modelo gemma|deepseek
+uv run python -m src.evaluation.via_deepseek saldo|alerta|prescricao ...
 
 # Contexto oráculo (issue #131; eval/oraculo/criterios.md; responder exige o Ollama; os juízes não leem eval/oraculo/mapa_dos_lotes.json)
 uv run python -m src.evaluation.oraculo responder --condicao o|ol
