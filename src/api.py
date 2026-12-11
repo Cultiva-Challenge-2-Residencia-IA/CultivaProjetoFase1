@@ -34,7 +34,8 @@ from src.chat.autenticacao import (
 from src.chat.jwt_supabase import JwksIndisponivel, verificador_do_ambiente
 from src.chat.servico import CHATS, ConversaDeOutroUsuario, MemoriaNaoConsentida, RespostaDoChat, ServicoDeChat
 from src.orquestrador.contexto_app import ContextoDoApp
-from src.orquestrador.fatos import fato_seguro
+from src.orquestrador.fatos import (CATEGORIA_CONDICAO_SAUDE, CATEGORIAS_ESTUDOS, contem_condicao_de_saude,
+                                    fato_seguro)
 from src.orquestrador.resumo_semanal import PedidoResumoSemanal, RespostaResumoSemanal, gerar_resumo_semanal
 from src.multimodal.imagem import (MAX_BYTES_IMAGEM, MAX_FOTOS, ImagemInvalida, ler_rotulo, perguntar_fotos,
                                    resumir_fotos)
@@ -301,26 +302,47 @@ class PerfilDoOnboarding(BaseModel):
     frequencia_treino: Optional[str] = Field(default=None, max_length=160)
     atividade_praticada: Optional[List[str]] = Field(default=None, max_length=20)
     limitacao_fisica: Optional[List[str]] = Field(default=None, max_length=20)
+    horarios_estudo: Optional[str] = Field(default=None, max_length=160)
+    objetivo_estudo: Optional[str] = Field(default=None, max_length=160)
+    dificuldade_estudo: Optional[List[str]] = Field(default=None, max_length=20)
     condicao_saude: Optional[List[str]] = Field(default=None, max_length=20)
 
-    def como_pares(self) -> tuple[List[tuple], List[str], List[str]]:
+    def como_pares(self, permitir_saude: bool = True) -> tuple[List[tuple], List[str], List[str]]:
         """(pares a gravar, categorias a limpar, campos descartados).
 
         Valor que dispara o detector de prompt injection é descartado (RNF04, issue #216): o campo, ou o item
         da lista. Se todos os itens de uma lista forem descartados, a categoria não é gravada nem limpa, e o
-        que já existia fica. Os nomes dos campos descartados voltam ao App; o texto, nunca."""
+        que já existia fica. Os nomes dos campos descartados voltam ao App; o texto, nunca.
+
+        Termo clínico ou remédio num campo de Estudos ("tenho TDAH", "tomo ritalina") é dado sensível (LGPD,
+        art. 11) e não fica nesse campo. Ele só vai para `condicao_saude` quando o pedido também traz essa lista
+        com algum item gravável e há consentimento de saúde; senão, o campo volta em `descartados`. Assim, o
+        perfil nunca substitui as condições de saúde já guardadas sem que o App as tenha enviado."""
         pares: List[tuple] = []
         limpar: List[str] = []
         descartados: List[str] = []
+        clinicos: List[tuple] = []  # (campo de Estudos de onde veio, texto)
+
+        def situacao(campo: str, item: str) -> str:
+            if not fato_seguro(item):
+                return "injecao"
+            if campo in CATEGORIAS_ESTUDOS and contem_condicao_de_saude(item):
+                clinicos.append((campo, item))
+                return "clinico"
+            return "ok"
+
         for campo in ("objetivo_alimentar", "padrao_alimentar", "jejum_horarios",
-                      "objetivo_treino", "frequencia_treino"):
+                      "objetivo_treino", "frequencia_treino",
+                      "horarios_estudo", "objetivo_estudo"):
             valor = getattr(self, campo)
             if valor and valor.strip():
-                if fato_seguro(valor):
+                estado = situacao(campo, valor.strip())
+                if estado == "ok":
                     pares.append((campo, valor.strip()))
-                else:
+                elif estado == "injecao":
                     descartados.append(campo)
-        for campo in ("restricao_alergia", "atividade_praticada", "limitacao_fisica", "condicao_saude"):
+        for campo in ("restricao_alergia", "atividade_praticada", "limitacao_fisica",
+                      "dificuldade_estudo", "condicao_saude"):
             lista = getattr(self, campo)
             if lista is None:
                 continue
@@ -328,11 +350,19 @@ class PerfilDoOnboarding(BaseModel):
             if not itens:
                 limpar.append(campo)
                 continue
-            seguros = [item for item in itens if fato_seguro(item)]
-            if len(seguros) < len(itens):
+            estados = [(item, situacao(campo, item)) for item in itens]
+            seguros = [item for item, estado in estados if estado == "ok"]
+            if any(estado == "injecao" for _, estado in estados):
                 descartados.append(campo)
             for item in seguros:
                 pares.append((campo, item))
+        if clinicos:
+            vai_gravar_saude = permitir_saude and any(c == CATEGORIA_CONDICAO_SAUDE for c, _ in pares)
+            for campo, item in clinicos:
+                if vai_gravar_saude:
+                    pares.append((CATEGORIA_CONDICAO_SAUDE, item))
+                elif campo not in descartados:
+                    descartados.append(campo)
         return pares, limpar, descartados
 
 
@@ -341,9 +371,11 @@ def definir_perfil(usuario_id: str, pedido: PerfilDoOnboarding,
                    autenticado: Optional[str] = Depends(usuario_autenticado)) -> dict:
     """Grava Fatos do Usuário vindos do onboarding (`origem: perfil`, issue #179)."""
     usuario_id = _usuario_do_pedido(autenticado, usuario_id)
-    pares, limpar, descartados = pedido.como_pares()
+    servico = get_servico_de_chat()
+    _memoria, saude = servico.consentimento(usuario_id)
+    pares, limpar, descartados = pedido.como_pares(permitir_saude=saude)
     try:
-        fatos = get_servico_de_chat().definir_perfil(usuario_id, pares, categorias_limpar=limpar)
+        fatos = servico.definir_perfil(usuario_id, pares, categorias_limpar=limpar)
     except MemoriaNaoConsentida as erro:
         return JSONResponse(status_code=409, content={"detail": str(erro), "codigo": "memoria_nao_consentida"})
     # `descartados`: campos que o detector de prompt injection barrou (só os nomes; issue #216).
