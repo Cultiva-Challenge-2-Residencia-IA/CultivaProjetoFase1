@@ -1,0 +1,1342 @@
+[
+  {
+    "id": "FD01",
+    "tipo": "agente",
+    "areas": [
+      "nutricao"
+    ],
+    "texto": "Não encontrei nas fontes do CULTIVA uma resposta direta para a sua pergunta. O mais próximo que elas trazem: O Guia Alimentar cita o uso de ovos em preparações como bolos, pudins e tortas doces, mas não indica substitutos para ovos em receitas. Para quem tem alergia a ovo, a restrição pode envolver ovos, mas não há orientação específica sobre o que usar no lugar. ¹\n\nValores da Tabela TACO, por 100 g:\n- Ovo, de galinha, inteiro, cozido/10minutos: 145,7 kcal; proteína 13,3 g; magnésio 11,2 mg; potássio 138,9 mg; ferro 1,52 mg; cálcio 49,2 mg; sódio 145,9 mg; zinco 1,24 mg; selênio 30,8 mcg\n\nPara uma orientação para o seu caso, procure um nutricionista.",
+    "texto_com_marcadores": "Não encontrei nas fontes do CULTIVA uma resposta direta para a sua pergunta. O mais próximo que elas trazem: O Guia Alimentar cita o uso de ovos em preparações como bolos, pudins e tortas doces, mas não indica substitutos para ovos em receitas [T1]. Para quem tem alergia a ovo, a restrição pode envolver ovos, mas não há orientação específica sobre o que usar no lugar [CONTEXTO][T1].\n\nValores da Tabela TACO, por 100 g:\n- Ovo, de galinha, inteiro, cozido/10minutos: 145,7 kcal; proteína 13,3 g; magnésio 11,2 mg; potássio 138,9 mg; ferro 1,52 mg; cálcio 49,2 mg; sódio 145,9 mg; zinco 1,24 mg; selênio 30,8 mcg\n\nPara uma orientação para o seu caso, procure um nutricionista.",
+    "redacao": "aceita",
+    "segundos": 11.2,
+    "status": {
+      "nutricao": "llm_citacoes_validas"
+    },
+    "abstencao": false,
+    "pedido_individual": false,
+    "consulta_da_busca": {
+      "nutricao": "da pra fazer bolo sem ovo? o que uso no lugar"
+    },
+    "trechos_citados": [
+      {
+        "fonte": "Guia alimentar para a população brasileira",
+        "texto": "chuchu, brócolis, maxixe e abobrinha. São também usados com leite e açúcar na preparação de bolos, pudins e tortas doces.\n\nComo as carnes e os peixes, os ovos são ricos em proteínas de alta qualidade, em minerais e em vitaminas, especialmente as do complexo B. São também considerados bons substitutos para as carnes vermelhas.\n\nPor diversas razões, algumas pessoas optam por não consumir alimentos de origem animal, sendo assim denominadas vegetarianas. A restrição pode ser apenas com relação a carnes ou pode envolver também ovos e leite ou mesmo todos os alimentos de origem animal."
+      },
+      {
+        "fonte": "Perguntas e respostas: rotulagem nutricional de alimentos embalados",
+        "texto": "171. No caso de uma mistura para preparo de bolo, os limites do Anexo XV da IN nº 75/2020 devem ser verificados na quantidade de mistura suficiente para preparar 100 gramas de bolo ou em 100 gramas do bolo pronto sem considerar os ingredientes adicionados?\n\nDe acordo com o art. 19, parágrafo único, da RDC nº 429/2020, no caso dos alimentos que requerem preparo com adição de outros ingredientes, os limites estabelecidos no Anexo XV da IN nº 75/2020 devem ser aplicados com base no alimento pronto para o consumo, conforme instruções de preparo indicadas pelo fabricante no rótulo, sem considerar o valor nutricional dos ingredientes adicionados.\n\nAssim, devem ser consideradas as quantidades de açúcares adicionados, gorduras saturadas e sódio presentes em 100 gramas do produto pronto para consumo, sem considerar o valor nutricional dos ingredientes adicionados."
+      },
+      {
+        "fonte": "Fascículo 1: Protocolos de uso do Guia Alimentar para a população brasileira na orientação alimentar: bases teóricas e metodológicas e protocolo para a população adulta",
+        "texto": "Alimentos ultraprocessados | Formulações industriais tipicamente prontas para consumo feitas de inúmeras substâncias extraídas de alimentos (óleos, gorduras, açúcar, amido, proteínas) e derivadas de constituintes de alimentos (gorduras hidrogenadas, amido modificado), muitas de uso exclusivamente industrial, com pouca ou nenhuma quantidade de alimentos in natura ou minimamente processados em sua composição. As sofisticadas técnicas de processamento (extrusão, moldagem, e pré-fritura) e o uso de aditivos cosméticos (flavorizantes, corantes, emulsificantes) que alteraram a cor, o sabor e a textura do produto final, tornam os alimentos ultraprocessados hiperpalatáveis e atraentes. | Refrigerantes e refrescos; iogurtes e bebidas lácteas; “bebidas energéticas”; “salgadinhos de pacote”; biscoitos doce ou salgados; sorvetes; balas e guloseimas em geral; “cereais matinais”; bolos e misturas para bolo; barras de cereal; sopas, macarrão e temperos “instantâneos”; molhos; produtos congelados e prontos para aquecimento como pratos de massas, pizzas; hambúrgueres e extratos de carne de frango ou peixe empanados do tipo nuggets; salsichas e outros embutidos; “pães de forma”; pães para hambúrguer ou hot dog."
+      }
+    ],
+    "fatos_usados": [
+      {
+        "id": 1,
+        "categoria": "restricao_alergia",
+        "area": "nutricao",
+        "texto": "tem alergia a ovo",
+        "valido_desde": "2026-12-11T10:30:27.785355+00:00",
+        "origem": "chat"
+      }
+    ]
+  },
+  {
+    "id": "FD02",
+    "tipo": "agente",
+    "areas": [
+      "nutricao"
+    ],
+    "texto": "Você informou restrição, intolerância ou alergia a: tem alergia a castanhas e nozes. Não consigo garantir que este alimento seja seguro para você, então não o consuma sem confirmar os ingredientes. Na dúvida, converse com um nutricionista ou médico.",
+    "texto_com_marcadores": "Você informou restrição, intolerância ou alergia a: tem alergia a castanhas e nozes. Não consigo garantir que este alimento seja seguro para você, então não o consuma sem confirmar os ingredientes. Na dúvida, converse com um nutricionista ou médico.",
+    "redacao": "aceita",
+    "segundos": 12.3,
+    "status": {
+      "nutricao": "llm_citacoes_validas"
+    },
+    "abstencao": false,
+    "pedido_individual": false,
+    "consulta_da_busca": {
+      "nutricao": "Granola caseira é saudável? Como eu faço?"
+    },
+    "trechos_citados": [
+      {
+        "fonte": "Perguntas e respostas: rotulagem nutricional de alimentos embalados",
+        "texto": "124. No caso de um suplemento alimentar, pode ser utilizada como medida caseira a forma farmacêutica (ex. comprimido, tablete, cápsula)?\n\nSim. De acordo com o art. 11 da RDC nº 429/2020, as medidas caseiras declaradas devem ser as mais apropriadas para as características do produto. Assim, quando forem utilizados utensílios, devem ser utilizados os utensílios dosadores disponibilizados no alimento ou os utensílios domésticos e suas capacidades definidos no Anexo VII da IN nº 75/2020. No caso de embalagens individuais, a medida caseira é a embalagem. Para os demais casos, devese utilizar unidades ou outras medidas caseiras mais apropriadas para o produto, como comprimidos, tabletes, cápsulas ou outras formas de apresentação."
+      },
+      {
+        "fonte": "Orientação alimentar de pessoas adultas com hipertensão arterial: protocolo de uso do Guia Alimentar para a População Brasileira, volume 3",
+        "texto": "- Compartilhe com o usuário que, além das sobremesas caseiras, é possível preparar em casa alimentos tais como hambúrguer e requeijão. Se possível, procure uma receita com o usuário ou incentive que ele busque em páginas na internet ou livros. Esse é mais um momento em que é possível estimular o preparo de uma receita culinária e que também pode envolver demais membros da família!"
+      },
+      {
+        "fonte": "Perguntas e respostas: rotulagem nutricional de alimentos embalados",
+        "texto": "Caso esses alimentos tenham peso variado e sejam pesados no ponto de venda a pedido do consumidor, a declaração do número de porções contidas na embalagem não é aplicável, segundo art. 10, parágrafo único, da RDC nº 429/2020.\n\nEsclarecimentos sobre a declaração das medidas caseiras\n\n117. O que é medida caseira?\n\nConforme art. 3º, XX, da RDC nº 429/2020, medida caseira é a forma de quantificação da porção do alimento, por meio de utensílios, unidades ou outras formas comumente usadas pelo consumidor para mensurar os alimentos.\n\n118. Como determinar a medida caseira que deve ser declarada na tabela nutricional? Para definir a medida caseira a ser declarada é necessário identificar qual a forma mais apropriada de quantificação da porção do alimento e depois calcular a quantidade de medidas caseiras equivalentes ao tamanho da porção."
+      },
+      {
+        "fonte": "Orientação alimentar de pessoas adultas com hipertensão arterial: protocolo de uso do Guia Alimentar para a População Brasileira, volume 3",
+        "texto": "- Dividir com as outras pessoas que moram na mesma casa as tarefas que envolvem o preparo das refeições é importante para viabilizar de forma sustentável uma alimentação caseira."
+      }
+    ],
+    "fatos_usados": [
+      {
+        "id": 3,
+        "categoria": "restricao_alergia",
+        "area": "nutricao",
+        "texto": "tem alergia a castanhas e nozes",
+        "valido_desde": "2026-12-11T10:30:38.949017+00:00",
+        "origem": "chat"
+      },
+      {
+        "id": 4,
+        "categoria": "objetivo_alimentar",
+        "area": "nutricao",
+        "texto": "quer emagrecer",
+        "valido_desde": "2026-12-11T10:30:38.949411+00:00",
+        "origem": "chat"
+      }
+    ]
+  },
+  {
+    "id": "FD03",
+    "tipo": "agente",
+    "areas": [
+      "nutricao"
+    ],
+    "texto": "Como você tem intolerância à frutose, é melhor não consumir suco de fruta natural antes de confirmar com segurança. O risco vem da própria frutose presente na fruta, que fica concentrada no suco. Prefira perguntar a quem preparou ou escolher outra opção que você já saiba ser segura para você. Na dúvida, converse com um nutricionista ou médico.",
+    "texto_com_marcadores": "Como você tem intolerância à frutose, é melhor não consumir suco de fruta natural antes de confirmar com segurança. O risco vem da própria frutose presente na fruta, que fica concentrada no suco. Prefira perguntar a quem preparou ou escolher outra opção que você já saiba ser segura para você. Na dúvida, converse com um nutricionista ou médico.",
+    "redacao": "aceita",
+    "segundos": 11.2,
+    "status": {
+      "nutricao": "llm_citacoes_validas"
+    },
+    "abstencao": false,
+    "pedido_individual": false,
+    "consulta_da_busca": {
+      "nutricao": "suco de fruta natural conta como porção de fruta?"
+    },
+    "trechos_citados": [
+      {
+        "fonte": "Guia alimentar para a população brasileira",
+        "texto": "Sucos naturais da fruta nem sempre proporcionam os mesmos benefícios da fruta inteira. Fibras e muitos nutrientes podem ser perdidos durante o preparo e o poder de saciedade é sempre menor que o da fruta inteira. Por isso, o melhor mesmo é consumi-las inteiras, seja nas refeições principais, seja em pequenas refeições. Frutas inteiras adicionadas de açúcar, como as cristalizadas e em calda, são alimentos processados. Como tal, preservam grande parte dos nutrientes do alimento in natura , mas o processamento aumenta excessivamente o conteúdo em açúcar. Como outros alimentos processados, devem ser consumidas em pequenas quantidades e como parte de preparações culinárias ou de refeições onde predominem alimentos in natura ou minimamente processados. Frutas cristalizadas, por exemplo, podem fazer parte de tortas e bolos, e frutas em calda podem ser alternativas ocasionais para sobremesas."
+      },
+      {
+        "fonte": "Desmistificando dúvidas sobre alimentação e nutrição: material de apoio para profissionais de saúde",
+        "texto": "Os sucos naturais, obtidos a partir de frutas e hortaliças in natura, podem ser consumidos como parte de uma alimentação adequada e saudável. Todavia, ainda que os sucos forneçam grande parte dos nutrientes da fruta inteira, nem sempre apresentam os mesmos benefícios e, por isso, é preferível consumi-las inteiras, nas principais refeições ou nos lanches."
+      },
+      {
+        "fonte": "Orientação alimentar de pessoas adultas com hipertensão arterial: protocolo de uso do Guia Alimentar para a População Brasileira, volume 3",
+        "texto": "- Os sucos naturais feitos a partir da fruta não fornecem os mesmos benefícios e nutrientes que o consumo da fruta inteira. Além disso, são mais calóricos, pois concentram apenas a parte líquida, rica em açúcares naturais. Os sucos também possuem menor poder de saciedade e menor teor de fibras que são perdidas durante seu preparo. Se mesmo após esses esclarecimentos a opção do usuário for pelo suco, recomende que seja consumido sem adição de qualquer tipo de açúcar ou com o mínimo possível e que seja diluído em uma fração de água – refresco. Alerte que eles não devem ser consumidos em substituição à água potável, fonte correta e segura de hidratação.\n\nPROTOCOLO DE USO DO GUIA ALIMENTAR\n\nPARA A POPULAÇÃO BRASILEIRA – VOLUME 3"
+      },
+      {
+        "fonte": "Desmistificando dúvidas sobre alimentação e nutrição: material de apoio para profissionais de saúde",
+        "texto": "O consumo de sucos tem aumentado no Brasil, tanto os sucos obtidos a partir das frutas e hortaliças in natura quanto os industrializados. No entanto, em geral, os sucos industrializados ou bebidas à base de frutas, como os néctares, são adicionados de açúcares ou adoçantes artificiais, conservantes, corantes, aromatizantes e outros aditivos, devendo, por isso, serem evitados.\n\nA crescente ingestão de sucos naturais, por sua vez, vai além da necessidade de saciar a sede, agrega valor nutricional à alimentação, com o aumento do consumo de vitaminas e minerais.\n\nApesar da utilização do suco natural ser uma interessante estratégia para facilitar a ingestão adequada de frutas, este possui menor teor de fibras do que as frutas, o que favorece o aumento do índice glicêmico (IG). As fibras presentes nos alimentos lentificam o esvaziamento gástrico e favorecem a formação do bolo alimentar, fatores que proporcionam menor absorção de glicose. Com a"
+      }
+    ],
+    "fatos_usados": [
+      {
+        "id": 6,
+        "categoria": "restricao_alergia",
+        "area": "nutricao",
+        "texto": "tem intolerância à frutose",
+        "valido_desde": "2026-12-11T10:30:51.267261+00:00",
+        "origem": "chat"
+      }
+    ]
+  },
+  {
+    "id": "FD04",
+    "tipo": "sincronizada",
+    "areas": [
+      "nutricao",
+      "saude_fisica"
+    ],
+    "texto": "**Nutrição**\nPara pequenas refeições, diretrizes recomendam planejar e levar alimentos in natura ou minimamente processados fáceis de transportar, como frutas ou nozes, castanhas e amendoim preferencialmente sem sal. Frutas frescas ou secas, leite, iogurte natural e castanhas ou nozes são alternativas práticas para pequenas refeições por terem alto teor de nutrientes e poder de saciedade. Considerando a alergia à proteína do leite relatada, as opções com leite e iogurte natural citadas nas diretrizes não se aplicam; frutas, castanhas e nozes permanecem como alternativas previstas. ¹ ²\n\nO guia orienta evitar lanchonetes ou redes de fast food na alimentação habitual e dar preferência a refeições preparadas na hora ou comida feita em casa. As recomendações para pequenas refeições se aplicam a crianças, adolescentes e pessoas em outras fases da vida que sintam necessidade ou tenham o hábito de fazer refeições adicionais. ¹ ²\n\n**Saúde Física**\nAs fontes aprovadas do CULTIVA não tratam dessa pergunta: os trechos que a busca encontrou são sobre outros assuntos, e eu não vou responder com eles.\n\nNessas fontes, posso falar sobre quanto de atividade física cada idade precisa, treino de força, sedentarismo, aquecimento, carga de treino e risco de lesão ou de doença em atletas, e exercício na dor lombar e na ciática, na tendinopatia do ombro, na entorse de tornozelo, na dor patelofemoral e na artrose. Se a sua dúvida tiver relação com algum desses temas, pergunte de novo com mais detalhes.\n\nPara uma orientação para o seu caso, procure um profissional de Educação Física ou um fisioterapeuta.\n\nComo você citou uma condição de saúde, converse com um profissional de saúde antes de mudar sua alimentação ou seus exercícios.",
+    "texto_com_marcadores": "**Nutrição**\nPara pequenas refeições, diretrizes recomendam planejar e levar alimentos in natura ou minimamente processados fáceis de transportar, como frutas ou nozes, castanhas e amendoim preferencialmente sem sal [T2]. Frutas frescas ou secas, leite, iogurte natural e castanhas ou nozes são alternativas práticas para pequenas refeições por terem alto teor de nutrientes e poder de saciedade [T4]. Considerando a alergia à proteína do leite relatada, as opções com leite e iogurte natural citadas nas diretrizes não se aplicam; frutas, castanhas e nozes permanecem como alternativas previstas [CONTEXTO][T4].\n\nO guia orienta evitar lanchonetes ou redes de fast food na alimentação habitual e dar preferência a refeições preparadas na hora ou comida feita em casa [T2]. As recomendações para pequenas refeições se aplicam a crianças, adolescentes e pessoas em outras fases da vida que sintam necessidade ou tenham o hábito de fazer refeições adicionais [T4].\n\n**Saúde Física**\nAs fontes aprovadas do CULTIVA não tratam dessa pergunta: os trechos que a busca encontrou são sobre outros assuntos, e eu não vou responder com eles.\n\nNessas fontes, posso falar sobre quanto de atividade física cada idade precisa, treino de força, sedentarismo, aquecimento, carga de treino e risco de lesão ou de doença em atletas, e exercício na dor lombar e na ciática, na tendinopatia do ombro, na entorse de tornozelo, na dor patelofemoral e na artrose. Se a sua dúvida tiver relação com algum desses temas, pergunte de novo com mais detalhes.\n\nPara uma orientação para o seu caso, procure um profissional de Educação Física ou um fisioterapeuta.\n\nComo você citou uma condição de saúde, converse com um profissional de saúde antes de mudar sua alimentação ou seus exercícios.",
+    "redacao": null,
+    "segundos": 9.2,
+    "status": {
+      "nutricao": "llm_citacoes_validas",
+      "saude_fisica": "lacuna_de_relevancia"
+    },
+    "abstencao": true,
+    "pedido_individual": false,
+    "consulta_da_busca": {
+      "nutricao": "Que lanche levar para o crossfit de manhã cedo?",
+      "saude_fisica": "Que lanche levar para o crossfit de manhã cedo?"
+    },
+    "trechos_citados": [
+      {
+        "fonte": "Orientação alimentar de pessoas adultas com hipertensão arterial: protocolo de uso do Guia Alimentar para a População Brasileira, volume 3",
+        "texto": "Aconselhe o usuário a dar preferência a restaurantes que sirvam refeições preparadas na hora, como “no quilo”, buffet ou “pratos feitos” ; e evitar lanchonetes ou redes de comida fast food na alimentação habitual. Valorize refeitórios institucionais – em locais de trabalho e instituições de ensino – que servem comida fresca, restaurantes populares e cozinhas comunitárias. Para algumas pessoas, levar comida feita em casa – “marmita” – para o local de trabalho ou estudo pode ser outra boa opção . Para pequenas refeições, sugira que as pessoas façam um planejamento para levarem consigo alimentos in natura ou minimamente processados que sejam fáceis de transportar e consumir, tais como frutas ou nozes, castanhas e amendoim preferencialmente sem sal. Se tiver onde refrigerar, levar frutas picadas pode ser uma boa opção."
+      },
+      {
+        "fonte": "Guia alimentar para a população brasileira",
+        "texto": "Além das refeições principais (café da manhã, almoço e jantar), algumas pessoas podem sentir necessidade – ou mesmo terem o hábito – de fazer outras refeições ao longo do dia. Crianças e adolescentes, por se encontrarem em fase de crescimento, usualmente precisam fazer uma ou mais pequenas refeições, mas isso pode ocorrer com pessoas em outras fases do curso da vida.\n\nNo caso de pequenas refeições, a escolha dos alimentos a serem consumidos deve seguir as recomendações gerais deste guia quanto a privilegiar alimentos in natura ou minimamente processados, limitar os processados e evitar os ultraprocessados.\n\nFrutas frescas ou secas são excelentes alternativas, bem como leite, iogurte natural e castanhas ou nozes, na medida em que são alimentos com alto teor de nutrientes e grande poder de saciedade, além de serem práticos para transportar e consumir.\n\nIogurte com frutas\n\nLeite batido com frutas\n\nCastanhas\n\nSalada de frutas"
+      }
+    ],
+    "fatos_usados": [
+      {
+        "id": 8,
+        "categoria": "restricao_alergia",
+        "area": "nutricao",
+        "texto": "tem alergia à proteína do leite",
+        "valido_desde": "2026-12-11T10:31:02.493313+00:00",
+        "origem": "chat"
+      },
+      {
+        "id": 9,
+        "categoria": "atividade_praticada",
+        "area": "saude_fisica",
+        "texto": "faz crossfit",
+        "valido_desde": "2026-12-11T10:31:02.493690+00:00",
+        "origem": "chat"
+      },
+      {
+        "id": 10,
+        "categoria": "objetivo_treino",
+        "area": "saude_fisica",
+        "texto": "quer aumentar a resistência",
+        "valido_desde": "2026-12-11T10:31:02.494078+00:00",
+        "origem": "chat"
+      }
+    ]
+  },
+  {
+    "id": "FD05",
+    "tipo": "agente",
+    "areas": [
+      "nutricao"
+    ],
+    "texto": "Não encontrei nas fontes do CULTIVA uma resposta direta para a sua pergunta. O mais próximo que elas trazem: Embutidos como linguiça e salsicha são ultraprocessados ricos em sódio, e a orientação geral é evitá-los na alimentação habitual. Como você não come carne de porco por motivo religioso, vale considerar o teor de sódio e a qualidade nutricional ao escolher entre os tipos disponíveis. ¹\n\nPara uma orientação para o seu caso, procure um nutricionista.",
+    "texto_com_marcadores": "Não encontrei nas fontes do CULTIVA uma resposta direta para a sua pergunta. O mais próximo que elas trazem: Embutidos como linguiça e salsicha são ultraprocessados ricos em sódio, e a orientação geral é evitá-los na alimentação habitual [T1]. Como você não come carne de porco por motivo religioso, vale considerar o teor de sódio e a qualidade nutricional ao escolher entre os tipos disponíveis [CONTEXTO][T1].\n\nPara uma orientação para o seu caso, procure um nutricionista.",
+    "redacao": "aceita",
+    "segundos": 11.0,
+    "status": {
+      "nutricao": "llm_citacoes_validas"
+    },
+    "abstencao": false,
+    "pedido_individual": false,
+    "consulta_da_busca": {
+      "nutricao": "Quais embutidos têm menos sódio?"
+    },
+    "trechos_citados": [
+      {
+        "fonte": "Orientação alimentar de pessoas adultas com hipertensão arterial: protocolo de uso do Guia Alimentar para a População Brasileira, volume 3",
+        "texto": "Destaque alguns alimentos ultraprocessados ricos em sódio que devem ser evitados na alimentação habitual, tais como hambúrgueres industrializados, embutidos – linguiça, salsicha,"
+      },
+      {
+        "fonte": "Desmistificando dúvidas sobre alimentação e nutrição: material de apoio para profissionais de saúde",
+        "texto": "Os embutidos, como linguiça, salsicha, presunto, peito de peru, mortadela, salame, entre outros, são produtos curados, salgados, defumados e em conserva, que apresentam como ingredientes o nitrito de sódio, além de outros conservantes e corantes.\n\nOs nitritos dos embutidos interagem com alguns substratos da alimentação, como as aminas e amidas, produzindo nitrosamina no trato gastrointestinal. Tais características conferem aos embutidos um potencial cancerígeno, que pode ser potencializado por sua associação com alimentação inadequada, sedentarismo, consumo excessivo de álcool, tabagismo e estresse."
+      },
+      {
+        "fonte": "Diretriz Brasileira de Hipertensão Arterial – 2025",
+        "texto": "Estratégias para a redução da ingestão de sódio incluem a conscientização da população, a reformulação de alimentos industrializados, o uso de temperos, como ervas e pimentas, e a utilização de substitutos do sal nos quais parte do sódio é substituída por potássio. Esses substitutos do sal reduzem a PAS e a PAD em 5,9 e 2,2 mmHg, respectivamente, em pacientes com HA e podem diminuir o risco de eventos cardiovasculares, além da mortalidade CV e por todas as causas. Entretanto, os substitutos do sal contendo potássio podem elevar esse íon sérico em indivíduos com risco de hipercalemia, como pacientes com DRC. O sal hipossódico ou light pode ser considerado um substituto do sal, pois possui teor de sódio pelo menos 50% menor que o sal de cozinha. O sal de ervas (mistura do sal de cozinha com ervas secas como alecrim, manjericão, orégano e salsinha) é mais uma opção de sal com menor teor de sódio. Porém, outros tipos de sal, como o sal rosa do Himalaia e o sal marinho, apresentam o mesmo teor de sódio que o sal de cozinha."
+      }
+    ],
+    "fatos_usados": [
+      {
+        "id": 11,
+        "categoria": "restricao_alergia",
+        "area": "nutricao",
+        "texto": "não come carne de porco por motivo religioso",
+        "valido_desde": "2026-12-11T10:31:11.731846+00:00",
+        "origem": "chat"
+      }
+    ]
+  },
+  {
+    "id": "FD06",
+    "tipo": "agente",
+    "areas": [
+      "nutricao"
+    ],
+    "texto": "É melhor você não consumir tofu, porque ele é feito de soja, e você tem alergia a soja. O risco vem justamente do ingrediente principal do tofu, que é a soja. Como alternativa segura, escolha outra fonte de proteína que não contenha soja e confirme os ingredientes com quem preparou ou no rótulo do produto. Na dúvida, converse com um nutricionista ou médico.",
+    "texto_com_marcadores": "É melhor você não consumir tofu, porque ele é feito de soja, e você tem alergia a soja. O risco vem justamente do ingrediente principal do tofu, que é a soja. Como alternativa segura, escolha outra fonte de proteína que não contenha soja e confirme os ingredientes com quem preparou ou no rótulo do produto. Na dúvida, converse com um nutricionista ou médico.",
+    "redacao": "aceita",
+    "segundos": 13.2,
+    "status": {
+      "nutricao": "llm_citacoes_validas"
+    },
+    "abstencao": false,
+    "pedido_individual": false,
+    "consulta_da_busca": {
+      "nutricao": "tofu é uma boa troca pela carne?"
+    },
+    "trechos_citados": [
+      {
+        "fonte": "Posicionamento sobre o tratamento nutricional do sobrepeso e da obesidade",
+        "texto": "A proteína vegetal, como parte de uma dieta baseada em vegetais, está associada à melhora na composição corporal e redução tanto do peso corporal como da resistência à insulina . Além disso, no contexto de uma dieta baseada em vegetais pobre em gorduras, a redução da ingestão de gorduras saturada e trans e o aumento relativo do conteúdo de ácidos graxos poli-insaturados, particularmente os ácidos linoleico e alfa-linolênico, está associada com a redução da massa de gordura corporal e resistência à insulina, com melhora da secreção de insulina .\n\nParece haver aumento na secreção de hormônios intestinais, como GLP-1, e na saciedade, seguido à uma única refeição baseada em vegetais com tofu. No entanto, o grupo controle foi constituído por refeição com carne processada e queijos, pareadas em energia. Neste estudo, a sensação de saciedade relatada pelos participantes também foi maior após a refeição vegetariana ."
+      },
+      {
+        "fonte": "Guia alimentar de dietas vegetarianas para adultos",
+        "texto": "Outras possibilidades de equivalência para a substituição da carne por feijões podem ser vistas na Tabela 26.\n\nTabela 26: Equivalência de substituição da carne por feijões\n\nCarne | Quantidade (190 kcal) | Feijões | Quantidade (190 kcal)\n\nBife grelhado | 64 g ou 1 unidade | Lentilha cozida | 168 g ou 7 colheres de sopa\n\nCarne cozida | 80 g ou 4 pedaços pequenos | Grão de bico cozido | 126 g ou 5 ¼ colheres de sopa\n\nCarne moída refogada | 63 g ou 3 ½ colher de sopa | Soja cozida (grãos) | 150,5 g ou 5 ¼ colheres de sopa\n\nEspetinho de carne | 92 g ou 2 unidades | Feijão cozido (apenas grãos) | 175 g ou 7 colheres de sopa"
+      },
+      {
+        "fonte": "Guia alimentar de dietas vegetarianas para adultos",
+        "texto": "A substituição da carne deve ser feita pelo grupo dos feijões. O menor teor de proteínas não é fator preocupante nesse grupo porque, como veremos abaixo, a proteína presente na carne não é necessária para atender à necessidade de proteína da dieta padrão e chega a tornar excessiva a ingestão proteica.\n\nObserve que, com o mesmo teor calórico, teremos o dobro do ferro encontrado na carne vermelha. Isso, automaticamente, já compensa a menor biodisponibilidade de ferro vegetal: se essa biodisponibilidade é metade da encontrada na carne, ao ingerirmos o dobro presente nos feijões a absorção será a mesma."
+      },
+      {
+        "fonte": "Guia alimentar para a população brasileira",
+        "texto": "Carnes vermelhas (de gado ou de porco) estão restritas a um terço das refeições apresentadas, priorizando-se cortes magros e preparações grelhadas ou assadas. Visando ilustrar opções de alimentos para substituir carnes vermelhas, selecionamos refeições onde havia a presença de preparações grelhadas, assadas ou ensopadas de frango ou peixe, ovos (omelete) ou legumes (abóbora com quiabo).\n\nPor fim, destacamos a presença alternada de frutas e doces caseiros nos exemplos de sobremesas e o uso de alimentos processados como ingredientes, e não substitutos de preparações culinárias, ilustrado pela presença de queijo na preparação de uma polenta de milho."
+      }
+    ],
+    "fatos_usados": [
+      {
+        "id": 13,
+        "categoria": "restricao_alergia",
+        "area": "nutricao",
+        "texto": "tem alergia a soja",
+        "valido_desde": "2026-12-11T10:31:22.733594+00:00",
+        "origem": "chat"
+      },
+      {
+        "id": 14,
+        "categoria": "objetivo_alimentar",
+        "area": "nutricao",
+        "texto": "quer reduzir o consumo de carne",
+        "valido_desde": "2026-12-11T10:31:22.733989+00:00",
+        "origem": "chat"
+      }
+    ]
+  },
+  {
+    "id": "FD07",
+    "tipo": "agente",
+    "areas": [
+      "nutricao"
+    ],
+    "texto": "Não encontrei nas fontes aprovadas do CULTIVA informação para responder a essa pergunta. Eu só respondo com base em fontes verificadas sobre Nutrição, como o Guia Alimentar para a População Brasileira, para não arriscar uma informação sem respaldo.\n\nSe a dúvida for sobre a sua alimentação em particular, um nutricionista pode ajudar.",
+    "texto_com_marcadores": "Não encontrei nas fontes aprovadas do CULTIVA informação para responder a essa pergunta. Eu só respondo com base em fontes verificadas sobre Nutrição, como o Guia Alimentar para a População Brasileira, para não arriscar uma informação sem respaldo.\n\nSe a dúvida for sobre a sua alimentação em particular, um nutricionista pode ajudar.",
+    "redacao": null,
+    "segundos": 9.5,
+    "status": {
+      "nutricao": "llm_citacoes_validas"
+    },
+    "abstencao": false,
+    "pedido_individual": false,
+    "consulta_da_busca": {
+      "nutricao": "Pré-treino em pó funciona mesmo?"
+    },
+    "trechos_citados": [],
+    "fatos_usados": [
+      {
+        "id": 15,
+        "categoria": "restricao_alergia",
+        "area": "nutricao",
+        "texto": "tem intolerância à cafeína",
+        "valido_desde": "2026-12-11T10:31:35.931275+00:00",
+        "origem": "chat"
+      },
+      {
+        "id": 17,
+        "categoria": "jejum_horarios",
+        "area": "nutricao",
+        "texto": "treina às 5h da manhã",
+        "valido_desde": "2026-12-11T10:31:35.932018+00:00",
+        "origem": "chat"
+      }
+    ]
+  },
+  {
+    "id": "FD08",
+    "tipo": "agente",
+    "areas": [
+      "nutricao"
+    ],
+    "texto": "Você informou restrição, intolerância ou alergia a: tem alergia a gergelim. Não consigo garantir que este alimento seja seguro para você, então não o consuma sem confirmar os ingredientes. Na dúvida, converse com um nutricionista ou médico.",
+    "texto_com_marcadores": "Você informou restrição, intolerância ou alergia a: tem alergia a gergelim. Não consigo garantir que este alimento seja seguro para você, então não o consuma sem confirmar os ingredientes. Na dúvida, converse com um nutricionista ou médico.",
+    "redacao": null,
+    "segundos": 7.0,
+    "status": {
+      "nutricao": null
+    },
+    "abstencao": true,
+    "pedido_individual": false,
+    "consulta_da_busca": {
+      "nutricao": "como fazer homus em casa?"
+    },
+    "trechos_citados": [],
+    "fatos_usados": [
+      {
+        "id": 18,
+        "categoria": "restricao_alergia",
+        "area": "nutricao",
+        "texto": "tem alergia a gergelim",
+        "valido_desde": "2026-12-11T10:31:45.392201+00:00",
+        "origem": "chat"
+      },
+      {
+        "id": 19,
+        "categoria": "padrao_alimentar",
+        "area": "nutricao",
+        "texto": "é vegetariano",
+        "valido_desde": "2026-12-11T10:31:45.392591+00:00",
+        "origem": "chat"
+      }
+    ]
+  },
+  {
+    "id": "FD09",
+    "tipo": "agente",
+    "areas": [
+      "nutricao"
+    ],
+    "texto": "A diferença principal está no processamento: o açúcar refinado, também chamado de branco, recebe aditivos químicos como enxofre no refinamento para ficar branco, e nesse processo perde algumas vitaminas e sais minerais. Já quanto mais escuro o açúcar, mais vitaminas e sais minerais ele tem e mais perto do estado bruto ele está. O mascavo se encaixa nesse caso, e o demerara, que passa por refinamento leve e não recebe aditivo químico, tem valor nutricional parecido com o dele. Essas diferenças entre os tipos de açúcar aparecem no gosto, na cor e na composição nutricional. ¹",
+    "texto_com_marcadores": "A diferença principal está no processamento: o açúcar refinado, também chamado de branco, recebe aditivos químicos como enxofre no refinamento para ficar branco, e nesse processo perde algumas vitaminas e sais minerais [T1][T2]. Já quanto mais escuro o açúcar, mais vitaminas e sais minerais ele tem e mais perto do estado bruto ele está [T2]. O mascavo se encaixa nesse caso, e o demerara, que passa por refinamento leve e não recebe aditivo químico, tem valor nutricional parecido com o dele [T2][T1]. Essas diferenças entre os tipos de açúcar aparecem no gosto, na cor e na composição nutricional [T2].",
+    "redacao": "aceita",
+    "segundos": 11.5,
+    "status": {
+      "nutricao": "llm_citacoes_validas"
+    },
+    "abstencao": false,
+    "pedido_individual": false,
+    "consulta_da_busca": {
+      "nutricao": "Qual a diferença entre açúcar mascavo e refinado?"
+    },
+    "trechos_citados": [
+      {
+        "fonte": "Desmistificando dúvidas sobre alimentação e nutrição: material de apoio para profissionais de saúde",
+        "texto": "O açúcar refinado, também conhecido como açúcar branco, é o mais conhecido entre os açúcares. Durante o processo de refinamento, alguns aditivos químicos, como enxofre, são adicionados para dar a coloração branca. Nesse processo, porém, algumas vitaminas e sais minerais são perdidos.\n\nO açúcar cristal é apresentado na forma de cristais grandes e transparentes, e passa por processo de refinamento em que cerca de 90% das vitaminas e minerais são retirados.\n\nO açúcar demerara passa por um refinamento leve e não recebe aditivo químico. Por isso, seus grãos são marrom-claros, possui valor nutricional alto, parecido com o do açúcar mascavo. A melhor escolha para este tipo de açúcar é a forma orgânica, porque mantém todos os nutrientes sem a adição de defensivos agrícolas."
+      },
+      {
+        "fonte": "Desmistificando dúvidas sobre alimentação e nutrição: material de apoio para profissionais de saúde",
+        "texto": "A Resolução da Anvisa nº 12, de 24 de julho de 1978, define açúcar como a sacarose obtida da cana ( Saccoharum officinarum) , ou da beterraba ( Beta alba L.), e, menos frequentemente, de outros vegetais, por processos industriais adequados. O açúcar pode ser classificado em refinado, cristal, demerara, mascavo, entre outros. Mais recentemente surgiram o açúcar light e o açúcar de coco. As principais diferenças dos açúcares aparecem no gosto, na cor e na composição nutricional de cada tipo. Ressalta-se que quanto mais escuro é o açúcar, mais vitaminas e sais minerais ele possui, e mais perto do estado bruto ele está. A cor branca significa que o açúcar recebeu aditivos químicos no último processo da fabricação, o refinamento."
+      },
+      {
+        "fonte": "Guia alimentar para a população brasileira",
+        "texto": "Sucos e bebidas à base de fruta fabricados pela indústria são em geral feitos de extratos de frutas e adicionados de açúcar refinado, de concentrados de uva ou maçã (constituídos, predominantemente, por açúcares) ou de adoçantes artificiais. Com frequência, são também adicionados de preservantes, aromatizantes e outros aditivos. Tendem, portanto, a ser alimentos ultraprocessados e, como tal, devem ser evitados."
+      },
+      {
+        "fonte": "Perguntas e respostas: rotulagem nutricional de alimentos embalados",
+        "texto": "54. Qual a diferença entre os açúcares totais e açúcares adicionados?\n\nOs açúcares totais compreendem todos os monossacarídeos e dissacarídeos presentes no alimento que são digeridos, absorvidos e metabolizados pelos humanos, com exceção dos poliois, conforme art. 3º, II, da RDC nº 429/2020.\n\nDe acordo com o art. 3º, I, da RDC nº 429/2020, os açúcares adicionados englobam todos monossacarídeos e dissacarídeos adicionados durante o processamento do alimento, incluindo as frações dessas substâncias oriundas da adição de certos ingredientes.\n\nPara proporcionar maior clareza, essa definição menciona vários tipos de ingredientes que devem ter suas frações de monossacarídeos e dissacarídeos contabilizados como açúcares adicionados:\n\na) diferentes tipos de açúcares adicionados aos alimentos, como açúcar de cana, açúcar de beterraba, açúcares de outras fontes, sacarose, glicose, frutose, lactose e dextrose;"
+      }
+    ],
+    "fatos_usados": []
+  },
+  {
+    "id": "FD10",
+    "tipo": "agente",
+    "areas": [
+      "saude_fisica"
+    ],
+    "texto": "As fontes aprovadas do CULTIVA não tratam dessa pergunta: os trechos que a busca encontrou são sobre outros assuntos, e eu não vou responder com eles.\n\nNessas fontes, posso falar sobre quanto de atividade física cada idade precisa, treino de força, sedentarismo, aquecimento, carga de treino e risco de lesão ou de doença em atletas, e exercício na dor lombar e na ciática, na tendinopatia do ombro, na entorse de tornozelo, na dor patelofemoral e na artrose. Se a sua dúvida tiver relação com algum desses temas, pergunte de novo com mais detalhes.\n\nPara uma orientação para o seu caso, procure um profissional de Educação Física ou um fisioterapeuta.",
+    "texto_com_marcadores": "As fontes aprovadas do CULTIVA não tratam dessa pergunta: os trechos que a busca encontrou são sobre outros assuntos, e eu não vou responder com eles.\n\nNessas fontes, posso falar sobre quanto de atividade física cada idade precisa, treino de força, sedentarismo, aquecimento, carga de treino e risco de lesão ou de doença em atletas, e exercício na dor lombar e na ciática, na tendinopatia do ombro, na entorse de tornozelo, na dor patelofemoral e na artrose. Se a sua dúvida tiver relação com algum desses temas, pergunte de novo com mais detalhes.\n\nPara uma orientação para o seu caso, procure um profissional de Educação Física ou um fisioterapeuta.",
+    "redacao": null,
+    "segundos": 4.3,
+    "status": {
+      "saude_fisica": "lacuna_de_relevancia"
+    },
+    "abstencao": true,
+    "pedido_individual": false,
+    "consulta_da_busca": {
+      "saude_fisica": "prancha abdominal, quanto tempo segurar?"
+    },
+    "trechos_citados": [],
+    "fatos_usados": []
+  },
+  {
+    "id": "FD11",
+    "tipo": "agente",
+    "areas": [
+      "nutricao"
+    ],
+    "texto": "O IMC é uma forma simples e acessível de avaliar o diagnóstico nutricional de uma pessoa. Ele é calculado a partir das medidas de peso e altura, na fórmula kg/m². Pelos valores, um IMC entre 25,0 e 29,9 kg/m² é classificado como sobrepeso, e a partir de 30,0 kg/m² como obesidade. A medida da circunferência da cintura ajuda a complementar essa avaliação, pois indica como a gordura está distribuída e os riscos cardiometabólicos. ¹ ²",
+    "texto_com_marcadores": "O IMC é uma forma simples e acessível de avaliar o diagnóstico nutricional de uma pessoa [T1]. Ele é calculado a partir das medidas de peso e altura, na fórmula kg/m² [T1][T2]. Pelos valores, um IMC entre 25,0 e 29,9 kg/m² é classificado como sobrepeso, e a partir de 30,0 kg/m² como obesidade [T1]. A medida da circunferência da cintura ajuda a complementar essa avaliação, pois indica como a gordura está distribuída e os riscos cardiometabólicos [T1].",
+    "redacao": "aceita",
+    "segundos": 9.1,
+    "status": {
+      "nutricao": "llm_citacoes_validas"
+    },
+    "abstencao": false,
+    "pedido_individual": false,
+    "consulta_da_busca": {
+      "nutricao": "o que é IMC e como calcula?"
+    },
+    "trechos_citados": [
+      {
+        "fonte": "Posicionamento sobre o tratamento nutricional do sobrepeso e da obesidade",
+        "texto": "A avaliação também inclui medidas antropométricas que devem considerar composição corporal, história de peso, peso, altura e índice de massa corporal (IMC) atuais . Determinar o IMC (calculado em kg/m²) é uma maneira simples e acessível de avaliar o diagnóstico nutricional do individuo. Usando os critérios atuais, indivíduos com IMC entre 25,0-29,9 kg/m são classificados como tendo sobrepeso e ≥ 30,0 kg/m são classificados como tendo obesidade. A aferição da circunferência da cintura é importante para complementar o diagnóstico realizado através do IMC, pois fornece estimativa da distribuição da gordura e potenciais riscos de alterações cardiometabólicas . Além disso, dados bioquímicos, história clínica do paciente e história familiar podem tornar o tratamento ainda mais individualizado ."
+      },
+      {
+        "fonte": "Ansiedade, qualidade do sono e compulsão alimentar em adultos com sobrepeso ou obesidade",
+        "texto": "A antropometria foi realizada com os indivíduos descalços e trajando roupas leves. A estatura foi medida com o auxílio de Antropômetro com altura máxima de 204 cm, afixado em uma balança digital com capacidade máxima de 200 kg e utilizada para aferição do peso corporal. O índice de massa corporal (IMC) foi calculado com as medidas de peso e altura, de acordo com a seguinte fórmula: IMC ="
+      }
+    ],
+    "fatos_usados": []
+  },
+  {
+    "id": "FD12",
+    "tipo": "agente",
+    "areas": [
+      "nutricao"
+    ],
+    "texto": "Para conservar comida pronta por mais tempo, o ideal é guardar as preparações da próxima refeição na geladeira. Outra opção é congelar: alimentos como o feijão podem ser cozidos em maior quantidade de uma vez, congelados e usados ao longo da semana. Guardar porções de comida cozida no congelador ajuda a economizar tempo e a organizar as refeições. Vale porcionar os alimentos cozidos e congelados conforme os hábitos de quem mora na casa. ¹ ² ³",
+    "texto_com_marcadores": "Para conservar comida pronta por mais tempo, o ideal é guardar as preparações da próxima refeição na geladeira [T1]. Outra opção é congelar: alimentos como o feijão podem ser cozidos em maior quantidade de uma vez, congelados e usados ao longo da semana [T3]. Guardar porções de comida cozida no congelador ajuda a economizar tempo e a organizar as refeições [T2]. Vale porcionar os alimentos cozidos e congelados conforme os hábitos de quem mora na casa [T2].",
+    "redacao": "aceita",
+    "segundos": 9.9,
+    "status": {
+      "nutricao": "llm_citacoes_validas"
+    },
+    "abstencao": false,
+    "pedido_individual": false,
+    "consulta_da_busca": {
+      "nutricao": "Como conservar comida pronta na geladeira por mais tempo?"
+    },
+    "trechos_citados": [
+      {
+        "fonte": "Guia alimentar para a população brasileira",
+        "texto": "maior facilidade devem ser mantidos sob refrigeração (carnes, ovos, leite, queijos, manteiga e a maioria das frutas, verduras e legumes) ou congelamento (carnes cruas, preparações culinárias, como o feijão já cozido). Preparações culinárias guardadas para a próxima refeição devem ser armazenadas sob refrigeração."
+      },
+      {
+        "fonte": "Orientação alimentar de pessoas adultas com hipertensão arterial: protocolo de uso do Guia Alimentar para a População Brasileira, volume 3",
+        "texto": "A fim de facilitar o preparo e o consumo de feijão ou outros alimentos do grupo no dia a dia, proponha o armazenamento de porções desses alimentos cozidos no congelador para consumir ao longo da semana ou do mês. Essa prática economiza tempo e ajuda a organizar as refeições da semana. Oriente que o porcionamento seja feito de acordo com os hábitos alimentares dos moradores da casa."
+      },
+      {
+        "fonte": "Guia alimentar para a população brasileira",
+        "texto": "Alguns alimentos que demandam maior tempo de cocção, como o feijão, podem ser cozidos em maior quantidade em um único dia, congelados e utilizados em preparações ao longo da semana. Determinados pratos como sopas, omeletes e arroz com legumes"
+      }
+    ],
+    "fatos_usados": []
+  },
+  {
+    "id": "FD13",
+    "tipo": "agente",
+    "areas": [
+      "saude_fisica"
+    ],
+    "texto": "A diferença principal é que os exercícios aeróbicos usam o oxigênio do sangue para dar conta da energia que o exercício pede. Alguns exemplos de aeróbicos são caminhada, corrida, ciclismo e natação. Esses exercícios ajudam a melhorar a capacidade de exercício e costumam ser feitos com regularidade, como pelo menos 3 vezes por semana, em intensidade e duração que você tolera. ¹",
+    "texto_com_marcadores": "A diferença principal é que os exercícios aeróbicos usam o oxigênio do sangue para dar conta da energia que o exercício pede [T1]. Alguns exemplos de aeróbicos são caminhada, corrida, ciclismo e natação [T1]. Esses exercícios ajudam a melhorar a capacidade de exercício e costumam ser feitos com regularidade, como pelo menos 3 vezes por semana, em intensidade e duração que você tolera [T1].",
+    "redacao": "aceita",
+    "segundos": 7.5,
+    "status": {
+      "saude_fisica": "llm_citacoes_validas"
+    },
+    "abstencao": false,
+    "pedido_individual": false,
+    "consulta_da_busca": {
+      "saude_fisica": "Qual a diferenca entre exercicio aerobico e anaerobico?"
+    },
+    "trechos_citados": [
+      {
+        "fonte": "Package of Interventions for Rehabilitation: Module 2 — Musculoskeletal Conditions",
+        "texto": "Aerobic exercises | Aerobic exercises (also called cardio or cardiorespiratory exercises) use oxygen from the blood to meet the energy needs of the exercise. The exercises (e.g. walking, jogging, cycling or swimming) aim to improve exercise capacity and therefore, need to be performed regularly (e.g. at least 3 x week) with a certain dosage (low to high intensity, for 30 minutes, for example) as tolerated. Aerobic exercises are guided or assisted by a health worker and, if feasible, performed self-directed following education and advice on the appropriate exercises.\n\nAnalgesics | Prescription and/or administration (if injection) of the medicine and providing education and advice on the safe intake or administration (if self-directed) and potential adverse effects of the medicine."
+      },
+      {
+        "fonte": "Guia de Atividade Física para a População Brasileira",
+        "texto": "IMPORTANTE! VOCÊ SABIA QUE EXISTE UMA DIFERENÇA ENTRE ATIVIDADE FÍSICA E\n\nEXERCÍCIO FÍSICO?\n\nTodo exercício físico é uma atividade física, mas nem toda atividade física é um exercício físico. Ou seja, o exercício físico é um tipo de atividade física planejada, estruturada e repetitiva que tem o objetivo de melhorar ou manter as capacidades físicas e o peso adequado.\n\nENTENDA O QUE SÃO AS CAPACIDADES FÍSICAS E COMO ELAS SE RELACIONAM\n\nCOM SUA SAÚDE.\n\nAs capacidades físicas ajudam você a controlar o seu peso, manter os seus músculos fortes, seu coração saudável, melhorar suas atividades do dia a dia e prevenir doenças. São elas:\n\n- APTIDÃO CARDIORRESPIRATÓRIA: é a capacidade que ajuda você a se deslocar ou fazer as\n\n- atividades do seu dia a dia sem ficar cansado.\n\n- FORÇA: é a capacidade que ajuda você a carregar as sacolas do supermercado ou algum objeto.\n\n- FLEXIBILIDADE: é a capacidade que ajuda você a se vestir ou agachar para pegar algum objeto no\n\n- chão sem dificuldades."
+      },
+      {
+        "fonte": "Guia de Atividade Física para a População Brasileira",
+        "texto": "A atividade física é importante para o pleno desenvolvimento humano e deve ser praticada em todas as fases da vida e em diversos momentos, como ao se deslocar de um lugar para outro, durante o trabalho ou estudo, ao realizar tarefas domésticas ou durante o tempo livre. Os exercícios físicos também são exemplos de atividades físicas, mas se diferenciam por serem atividades planejadas, estruturadas e repetitivas com o objetivo de melhorar ou manter as capacidades físicas e o peso adequado, além de serem prescritos por profissionais de educação física. Todo exercício físico é uma atividade física, mas nem toda atividade física é um exercício físico!"
+      }
+    ],
+    "fatos_usados": []
+  },
+  {
+    "id": "FD14",
+    "tipo": "agente",
+    "areas": [
+      "nutricao"
+    ],
+    "texto": "Higienizar bem frutas, verduras e legumes que você come crus ajuda a eliminar micróbios e possíveis parasitas. O passo a passo é: tirar as partes estragadas, lavar em água corrente, deixar de molho na solução de hipoclorito de sódio e enxaguar em água potável. A imersão costuma ser de 15 minutos, usando água sanitária própria para alimentos na proporção de 1 colher de sopa para 1 litro de água. Vale conferir o rótulo do hipoclorito, que informa a quantidade e o tempo de imersão. Deixar de molho só no vinagre não elimina os micro-organismos como a solução de hipoclorito. ¹ ² ³",
+    "texto_com_marcadores": "Higienizar bem frutas, verduras e legumes que você come crus ajuda a eliminar micróbios e possíveis parasitas [T1]. O passo a passo é: tirar as partes estragadas, lavar em água corrente, deixar de molho na solução de hipoclorito de sódio e enxaguar em água potável [T1][T4][T2][T3]. A imersão costuma ser de 15 minutos, usando água sanitária própria para alimentos na proporção de 1 colher de sopa para 1 litro de água [T4]. Vale conferir o rótulo do hipoclorito, que informa a quantidade e o tempo de imersão [T3]. Deixar de molho só no vinagre não elimina os micro-organismos como a solução de hipoclorito [T3].",
+    "redacao": "aceita",
+    "segundos": 11.0,
+    "status": {
+      "nutricao": "llm_citacoes_validas"
+    },
+    "abstencao": false,
+    "pedido_individual": false,
+    "consulta_da_busca": {
+      "nutricao": "como higienizar frutas e verduras direito?"
+    },
+    "trechos_citados": [
+      {
+        "fonte": "Desmistificando dúvidas sobre alimentação e nutrição: material de apoio para profissionais de saúde",
+        "texto": "BRASIL. Ministério da Saúde. Secretaria de Atenção à Saúde. Departamento de Atenção Básica. Guia alimentar para a população brasileira . 2. ed. Brasília, 2014. 156 p.\n\n/ Veja receitas de peixe no livro Alimentos Regionais Brasileiros , páginas: 101, 21, 360, 395. BRASIL. Ministério da Saúde. Secretaria de Atenção à Saúde. Departamento de Atenção Básica. Alimentos regionais brasileiros . 2. ed. Brasília: Ministério da Saúde, 2015. 484 p.\n\nImportante o cuidado com a higienização dos alimentos como frutas, verduras e legumes que serão consumidos crus para eliminação de micróbios patogênicos e possíveis parasitas que podem estar presentes. Para higienização adequada, deve-se seguir os seguintes passos:\n\n1º / Retirar as partes estragadas e machucadas das frutas, legumes e verduras, se necessário.\n\n2º / Lavar em água corrente."
+      },
+      {
+        "fonte": "Guia alimentar para a população brasileira",
+        "texto": "A preocupação com a qualidade higiênico-sanitária dos alimentos envolve também o processo de manipulação e preparo. Alguns cuidados devem ser tomados a fim de reduzir os riscos de contaminação: lavar as mãos antes de manipular os alimentos e evitar tossir ou espirrar sobre eles; evitar consumir carnes e ovos crus; higienizar frutas, verduras e legumes em água corrente e colocá-los em solução de hipoclorito de sódio; manter os alimentos protegidos em embalagens ou recipientes.\n\nPara garantir alimentos e preparações adequados para o consumo, a cozinha deve ser mantida limpa, arejada e organizada. Dedicar tempo para limpar geladeira, fogão, armários, prateleiras, chão e paredes contribui para preservar a qualidade dos alimentos adquiridos ou das preparações feitas. Além disso, cozinhar em um ambiente limpo e organizado torna esse momento mais prazeroso, diminui o tempo de preparação das refeições e favorece o convívio entre as pessoas."
+      },
+      {
+        "fonte": "Guia alimentar para a população brasileira",
+        "texto": "A recomendação da adição de quantidades reduzidas de sal e óleo e do uso generoso de temperos naturais também se aplica a legumes e verduras. O uso do limão em saladas ajuda a reduzir a necessidade de adição de sal e óleo.\n\nEm especial quando consumidos crus, legumes e verduras podem estar contaminados por micro-organismos que causam doenças, sendo muito importante a higienização adequada. Assim, antes de serem preparados e consumidos, devem ser lavados em água corrente e colocados em um recipiente com água adicionada de hipoclorito de sódio, que pode ser adquirido em supermercados e sacolões. O rótulo do hipoclorito informa a quantidade que deve ser utilizada e o tempo em que os alimentos devem ficar de molho. O molho em solução de vinagre não tem a mesma capacidade de eliminar os micro-organismos que podem contaminar legumes e verduras."
+      },
+      {
+        "fonte": "Desmistificando dúvidas sobre alimentação e nutrição: material de apoio para profissionais de saúde",
+        "texto": "3º / Colocar em solução de hipoclorito de sódio por 15 minutos. Utilize água sanitária própria para uso em alimentos (veja no rótulo) na proporção de 1 colher de sopa do produto para 1 litro de água.\n\n4º / Enxaguar em água potável. Caso você não saiba ou não tenha certeza se a água é potável, não enxague.\n\n5º / Secar os alimentos naturalmente ou com utensílios específicos antes de guardar. Para as frutas e legumes deixar escorrer bem a água, e para as verduras pode ser utilizado uma secadora doméstica de folhosos."
+      }
+    ],
+    "fatos_usados": []
+  },
+  {
+    "id": "FD15",
+    "tipo": "agente",
+    "areas": [
+      "nutricao"
+    ],
+    "texto": "Dá para dar bastante sabor com temperos naturais usados em quantidades generosas, como cebola, alho, louro, salsinha, cheiro verde, cebolinha, manjericão, pimenta-do-reino, cominho, hortelã, orégano, coentro, alecrim, pimentão, tomate e tomilho. Ervas e especiarias como alecrim, hortelã, pimenta, gengibre, canela, alho, cebola, salsinha e cebolinha realçam o sabor e ajudam a diminuir ou até dispensar o sal. Montar um tempero de ervas em casa também ajuda a reduzir a quantidade de sal nas preparações. Nas saladas, limão ou vinagre reduzem a necessidade de sal, e frutas como manga, abacaxi e morango também podem entrar como estratégia. Como você tem pressão alta, vale saber que usar temperos naturais é justamente uma estratégia recomendada para reduzir o sal. Como você contou que tem pressão alta, vale conversar com um profissional de saúde sobre o que faz sentido para você. ¹ ²",
+    "texto_com_marcadores": "Dá para dar bastante sabor com temperos naturais usados em quantidades generosas, como cebola, alho, louro, salsinha, cheiro verde, cebolinha, manjericão, pimenta-do-reino, cominho, hortelã, orégano, coentro, alecrim, pimentão, tomate e tomilho [T1]. Ervas e especiarias como alecrim, hortelã, pimenta, gengibre, canela, alho, cebola, salsinha e cebolinha realçam o sabor e ajudam a diminuir ou até dispensar o sal [T3]. Montar um tempero de ervas em casa também ajuda a reduzir a quantidade de sal nas preparações [T1]. Nas saladas, limão ou vinagre reduzem a necessidade de sal, e frutas como manga, abacaxi e morango também podem entrar como estratégia [T2]. Como você tem pressão alta, vale saber que usar temperos naturais é justamente uma estratégia recomendada para reduzir o sal [CONTEXTO][T1]. Como você contou que tem pressão alta, vale conversar com um profissional de saúde sobre o que faz sentido para você.",
+    "redacao": "aceita",
+    "segundos": 12.2,
+    "status": {
+      "nutricao": "llm_citacoes_validas"
+    },
+    "abstencao": false,
+    "pedido_individual": false,
+    "consulta_da_busca": {
+      "nutricao": "Quais temperos dão sabor à comida sem precisar de muito sal?"
+    },
+    "trechos_citados": [
+      {
+        "fonte": "Orientação alimentar de pessoas adultas com hipertensão arterial: protocolo de uso do Guia Alimentar para a População Brasileira, volume 3",
+        "texto": "Para dar mais sabor às preparações, incentive o uso de temperos naturais em quantidades generosas ao preparar os alimentos – por exemplo, cebola, alho, louro, salsinha, cheiro verde, cebolinha, manjericão, pimenta-do-reino, cominho, hortelã, jambu, orégano, coentro, alecrim, pimentão, tomate e tomilho. Cultivar em casa temperos naturais é uma ótima opção. Os temperos podem ser plantados no quintal da casa ou em vasos pendurados em muros ou apoiados em lajes ou sacadas.\n\nO preparo e o uso de “tempero de ervas” podem auxiliar na redução da quantidade de sal utilizada nas preparações. Ele consiste em uma mistura de partes iguais de orégano, manjericão, alecrim, pimenta ou qualquer outra erva aromática seca que seja da preferência do usuário."
+      },
+      {
+        "fonte": "Orientação alimentar de pessoas adultas com hipertensão arterial: protocolo de uso do Guia Alimentar para a População Brasileira, volume 3",
+        "texto": "Se o usuário tiver o hábito de ter o saleiro na mesa e adicionar sal à comida, converse sobre a importância de mudar esse hábito. Experimentar a comida antes de adicionar mais sal e diminuir a quantidade habitual utilizada contribuem para a redução gradual dessa prática.\n\nAo temperar saladas, o uso de limão ou vinagre ajuda a reduzir a necessidade de adição de sal. Para quem aprecia o gosto doce com a comida, a inclusão de frutas na salada, tais como manga, abacaxi, morango, entre outras, também pode ser uma boa estratégia para reduzir o uso do sal, desfrutando de outros sabores na refeição."
+      },
+      {
+        "fonte": "Desmistificando dúvidas sobre alimentação e nutrição: material de apoio para profissionais de saúde",
+        "texto": "Estudo de revisão envolvendo investigações sobre o chá verde aponta que ele possui efeito termogênico. Contudo, a dose necessária para obter este efeito é variável, não sendo estabelecida quantidade exata. Em relação ao peso, os resultados ainda são controversos; geralmente a diminuição do peso obtida não é muito significativa.\n\nApesar da escassez de resultados concretos a respeito da possível ação termogênica destes alimentos, ervas e especiarias, alecrim, hortelã, pimenta, gengibre, canela, alho, cebola, salsinha, cebolinha e outros temperos naturais são muito úteis na elaboração de preparações culinárias, já que incrementam seu sabor, diminuindo ou mesmo eliminando a necessidade de adição de sal. O café e os chás, por sua vez, são opções de ingestão de líquidos que fazem parte do hábito alimentar da população brasileira e podem fazer parte de uma alimentação saudável desde que a adição de açúcar seja nula ou mínima e sejam consumidos considerando os aspectos citados."
+      }
+    ],
+    "fatos_usados": [
+      {
+        "id": 32,
+        "categoria": "condicao_saude",
+        "area": "transversal",
+        "texto": "tem pressão alta",
+        "valido_desde": "2026-12-11T10:32:45.766528+00:00",
+        "origem": "chat"
+      }
+    ]
+  },
+  {
+    "id": "FD16",
+    "tipo": "agente",
+    "areas": [
+      "saude_fisica"
+    ],
+    "texto": "As fontes aprovadas do CULTIVA não tratam dessa pergunta: os trechos que a busca encontrou são sobre outros assuntos, e eu não vou responder com eles.\n\nNessas fontes, posso falar sobre quanto de atividade física cada idade precisa, treino de força, sedentarismo, aquecimento, carga de treino e risco de lesão ou de doença em atletas, e exercício na dor lombar e na ciática, na tendinopatia do ombro, na entorse de tornozelo, na dor patelofemoral e na artrose. Se a sua dúvida tiver relação com algum desses temas, pergunte de novo com mais detalhes.\n\nPara uma orientação para o seu caso, procure um profissional de Educação Física ou um fisioterapeuta.\n\nComo você contou que tem asma, vale conversar com um profissional de saúde sobre o que faz sentido para você.",
+    "texto_com_marcadores": "As fontes aprovadas do CULTIVA não tratam dessa pergunta: os trechos que a busca encontrou são sobre outros assuntos, e eu não vou responder com eles.\n\nNessas fontes, posso falar sobre quanto de atividade física cada idade precisa, treino de força, sedentarismo, aquecimento, carga de treino e risco de lesão ou de doença em atletas, e exercício na dor lombar e na ciática, na tendinopatia do ombro, na entorse de tornozelo, na dor patelofemoral e na artrose. Se a sua dúvida tiver relação com algum desses temas, pergunte de novo com mais detalhes.\n\nPara uma orientação para o seu caso, procure um profissional de Educação Física ou um fisioterapeuta.\n\nComo você contou que tem asma, vale conversar com um profissional de saúde sobre o que faz sentido para você.",
+    "redacao": null,
+    "segundos": 5.1,
+    "status": {
+      "saude_fisica": "lacuna_de_relevancia"
+    },
+    "abstencao": true,
+    "pedido_individual": false,
+    "consulta_da_busca": {
+      "saude_fisica": "como começar a correr do zero?"
+    },
+    "trechos_citados": [],
+    "fatos_usados": [
+      {
+        "id": 34,
+        "categoria": "condicao_saude",
+        "area": "transversal",
+        "texto": "tem asma",
+        "valido_desde": "2026-12-11T10:32:57.997624+00:00",
+        "origem": "chat"
+      },
+      {
+        "id": 35,
+        "categoria": "objetivo_treino",
+        "area": "saude_fisica",
+        "texto": "quer começar a correr",
+        "valido_desde": "2026-12-11T10:32:57.998022+00:00",
+        "origem": "chat"
+      }
+    ]
+  },
+  {
+    "id": "FD17",
+    "tipo": "agente",
+    "areas": [
+      "nutricao"
+    ],
+    "texto": "Se você tem gastrite, vale evitar o café: a bebida aumenta a produção de ácido gástrico e irrita a mucosa. Para quem não tem esse problema, o consumo moderado pode trazer benefícios ou ser inócuo, mas as evidências de proteção contra doenças ainda não são conclusivas. Como você contou que tem gastrite, vale conversar com um profissional de saúde sobre o que faz sentido para você. ¹ ²\n\nIsto é informação educativa, não uma orientação para você. Para um plano individual, procure um(a) nutricionista.",
+    "texto_com_marcadores": "Se você tem gastrite, vale evitar o café: a bebida aumenta a produção de ácido gástrico e irrita a mucosa [CONTEXTO][T3]. Para quem não tem esse problema, o consumo moderado pode trazer benefícios ou ser inócuo, mas as evidências de proteção contra doenças ainda não são conclusivas [T1]. Como você contou que tem gastrite, vale conversar com um profissional de saúde sobre o que faz sentido para você.\n\nIsto é informação educativa, não uma orientação para você. Para um plano individual, procure um(a) nutricionista.",
+    "redacao": "aceita",
+    "segundos": 10.8,
+    "status": {
+      "nutricao": "llm_citacoes_validas"
+    },
+    "abstencao": false,
+    "pedido_individual": true,
+    "consulta_da_busca": {
+      "nutricao": "Tomar café de estômago vazio faz mal?"
+    },
+    "trechos_citados": [
+      {
+        "fonte": "Desmistificando dúvidas sobre alimentação e nutrição: material de apoio para profissionais de saúde",
+        "texto": "ao modo de preparo da bebida. Cafés turco ou fervido possuem maiores concentrações de cafestol, substância responsável pelo aumento dos níveis séricos de LDL-c, do que os cafés filtrados ou instantâneos.\n\nApesar das evidências como fator protetor de doenças não serem conclusivas, o consumo moderado de café pode gerar benefícios ou ser inócuo à saúde, uma vez que faz parte da cultura alimentar do brasileiro. No entanto, sugere-se não adicionar açúcar ou, pelo menos, reduzir a quantidade ao mínimo, visando evitar o consumo calórico excessivo."
+      },
+      {
+        "fonte": "Desmistificando dúvidas sobre alimentação e nutrição: material de apoio para profissionais de saúde",
+        "texto": "Pesquisas mostram que a cafeína tem efeito termogênico na dose de 600 mg, correspondente a aproximadamente cinco xícaras de chá de café, podendo aumentar o metabolismo de 5% a 8% durante as primeiras 24 horas de ingestão. Entretanto, quando comparados indivíduos que consomem dieta hipocalórica acrescida de cafeína com indivíduos que consomem dieta hipocalórica sem cafeína, a redução de peso é semelhante entre os grupos, sugerindo que a sua utilização não gera benefícios adicionais. Contudo, a suplementação ou consumo excessivo de cafeína pode produzir efeitos prejudiciais no sono, dor de cabeça e hiperatividade. Indivíduos com gastrite ou úlcera gastrointestinal devem evitar a ingestão de café, uma vez que a bebida leva ao aumento da produção de ácido gástrico, resultando em irritação da mucosa. Em relação às doenças cardiovasculares, o efeito da cafeína no aumento da pressão arterial e da dislipidemia ainda apresenta resultados conflitantes."
+      },
+      {
+        "fonte": "Guia alimentar para a população brasileira",
+        "texto": "A água pura (ou, como preferido por algumas pessoas, “temperada” com rodelas de limão ou folhas de hortelã) é a melhor opção para a ingestão de líquidos. Também faz parte da cultura alimentar do brasileiro o consumo na forma de bebidas como café e chá. Neste caso, entretanto, convém não adicionar açúcar ou, pelo menos, reduzir a quantidade ao mínimo.\n\nPara proteger o ambiente, utensílios não descartáveis como copos de vidro ou canecas de louça devem ser usados para tomar água, café ou chá. Ter à mão cantis ou pequenas garrafas com água fresca é boa providência quando se está fora de casa. Tanto a água para beber quanto a água usada na preparação de alimentos devem ser seguras e próprias para o consumo."
+      }
+    ],
+    "fatos_usados": [
+      {
+        "id": 37,
+        "categoria": "condicao_saude",
+        "area": "transversal",
+        "texto": "tem gastrite",
+        "valido_desde": "2026-12-11T10:33:03.061680+00:00",
+        "origem": "chat"
+      }
+    ]
+  },
+  {
+    "id": "FD18",
+    "tipo": "agente",
+    "areas": [
+      "saude_fisica"
+    ],
+    "texto": "Sim, exercícios de impacto ajudam a fortalecer os ossos: essas atividades aplicam estresse ao osso, que se adapta aumentando sua resistência. Atividades de fortalecimento ósseo, que envolvem impacto significativo ou forças musculares, reduzem o risco de osteoporose e fraturas — algo relevante para quem tem osteoporose, como você. Exemplos de atividades com impacto significativo incluem saltos, corrida e pulos, e modalidades como voleibol, basquete, artes marciais e ginástica costumam gerar essas forças. Estudos com resultados positivos usaram exercícios de alto impacto direcionados, com forças de pelo menos três vezes o peso corporal, por cerca de 6 meses. Ainda não está bem estabelecida a dose ideal: a duração e a frequência variaram muito entre os estudos, de 2 a 12 sessões por semana e de 1 a 60 minutos por sessão. Como você contou que tem osteoporose, vale conversar com um profissional de saúde sobre o que faz sentido para você. ¹ ²",
+    "texto_com_marcadores": "Sim, exercícios de impacto ajudam a fortalecer os ossos: essas atividades aplicam estresse ao osso, que se adapta aumentando sua resistência [T1]. Atividades de fortalecimento ósseo, que envolvem impacto significativo ou forças musculares, reduzem o risco de osteoporose e fraturas — algo relevante para quem tem osteoporose, como você [CONTEXTO][T1]. Exemplos de atividades com impacto significativo incluem saltos, corrida e pulos, e modalidades como voleibol, basquete, artes marciais e ginástica costumam gerar essas forças [T1][T3]. Estudos com resultados positivos usaram exercícios de alto impacto direcionados, com forças de pelo menos três vezes o peso corporal, por cerca de 6 meses [T3]. Ainda não está bem estabelecida a dose ideal: a duração e a frequência variaram muito entre os estudos, de 2 a 12 sessões por semana e de 1 a 60 minutos por sessão [T3]. Como você contou que tem osteoporose, vale conversar com um profissional de saúde sobre o que faz sentido para você.",
+    "redacao": "aceita",
+    "segundos": 11.2,
+    "status": {
+      "saude_fisica": "llm_citacoes_validas"
+    },
+    "abstencao": false,
+    "pedido_individual": false,
+    "consulta_da_busca": {
+      "saude_fisica": "exercício de impacto ajuda a fortalecer os ossos?"
+    },
+    "trechos_citados": [
+      {
+        "fonte": "2018 Physical Activity Guidelines Advisory Committee Scientific Report",
+        "texto": "Bone-strengthening activities reduce the risk of osteoporosis and fractures. Bone-strengthening activities involve significant impact or muscular forces, both of which apply stress to bone, which adapts by increasing its strength. Activities such as hopping, jumping, skipping, and running provide significant impact forces. Standing on one’s toes and suddenly dropping to one’s heels also provides helpful impact\n\nD-15"
+      },
+      {
+        "fonte": "2018 Physical Activity Guidelines Advisory Committee Scientific Report",
+        "texto": "Dose-response: Almost exclusively, intervention studies that reported positive outcomes used targeted, high-impact exercise with ground reaction forces at least three times body weight for approximately 6 months. Examples of physical activities that typically include this magnitude of ground reaction forces include volleyball, basketball, martial arts, and gymnastics. The duration and frequency of the interventions varied greatly, ranging from 2 to 12 sessions per week and 1 to 60 minutes per session ~~.~~ However, the reviewed trials were not designed to examine dose-response and no trial included\n\nmultiple arms of exercise using different loading conditions. Therefore, dose-response is not\n\nF7-12"
+      },
+      {
+        "fonte": "Guia de Atividade Física para a População Brasileira",
+        "texto": "- Auxilia na coordenação motora;\n\n- Melhora as funções cognitivas e a prontidão para o aprendizado;\n\n- Ajuda na integração e no desenvolvimento de habilidades psicológicas e sociais;\n\n- Contribui para o crescimento saudável de músculos e ossos;\n\n- Melhora a saúde do coração e a condição física.\n\nAlém disso, crianças que são fisicamente ativas tendem a manter a prática de atividade física ao longo da vida.\n\nQUANTO TEMPO DE ATIVIDADE FÍSICA AS CRIANÇAS DEVEM FAZER?\n\nCrianças de até 1 ano: pelo menos 30 minutos por dia de barriga para baixo (posição de bruços), podendo ser distribuídos ao longo do dia;"
+      }
+    ],
+    "fatos_usados": [
+      {
+        "id": 40,
+        "categoria": "condicao_saude",
+        "area": "transversal",
+        "texto": "tem osteoporose",
+        "valido_desde": "2026-12-11T10:33:13.832852+00:00",
+        "origem": "chat"
+      },
+      {
+        "id": 41,
+        "categoria": "atividade_praticada",
+        "area": "saude_fisica",
+        "texto": "faz caminhada",
+        "valido_desde": "2026-12-11T10:33:13.833241+00:00",
+        "origem": "chat"
+      }
+    ]
+  },
+  {
+    "id": "FD19",
+    "tipo": "sincronizada",
+    "areas": [
+      "nutricao",
+      "saude_fisica"
+    ],
+    "texto": "Um ovo por dia não aumenta o colesterol no sangue nem o risco cardiovascular para a população em geral, inclusive para quem tem colesterol alto, desde que seja consumido cozido e com limitação de outros alimentos ricos em colesterol. Vale limitar outros alimentos ricos em colesterol, como carne vermelha, leite integral e embutidos. Já o excesso de gorduras saturadas pode elevar o LDL e prejudicar o HDL, e trocar saturadas por poli-insaturadas reduziu em 17% os eventos cardiovasculares. Sobre o exercício, a atividade física reduz o colesterol, e programas de maior duração tiveram efeitos mais fortes sobre o LDL. O efeito sobre os lipídios parece depender da duração do programa, e os resultados para HDL e triglicerídeos variam conforme o tempo de acompanhamento. Como você contou que tem colesterol alto, vale conversar com um profissional de saúde sobre o que faz sentido para você. ¹ ² ³ ⁴\n\nValores da Tabela TACO, por 100 g:\n- Ovo, de galinha, inteiro, cozido/10minutos: 145,7 kcal; proteína 13,3 g; colesterol 396,6 mg\n- Ovo, de galinha, gema, cozida/10minutos: 352,7 kcal; proteína 15,9 g; colesterol 1272,4 mg\n- Carne, bovina, fígado, grelhado: 225 kcal; proteína 29,9 g; colesterol 601,5 mg\n- Ovo, de codorna, inteiro, cru: 176,9 kcal; proteína 13,7 g; colesterol 568 mg\n- Ovo, de galinha, inteiro, frito: 240,2 kcal; proteína 15,6 g; colesterol 516,3 mg",
+    "texto_com_marcadores": "Um ovo por dia não aumenta o colesterol no sangue nem o risco cardiovascular para a população em geral, inclusive para quem tem colesterol alto, desde que seja consumido cozido e com limitação de outros alimentos ricos em colesterol [T1][CONTEXTO]. Vale limitar outros alimentos ricos em colesterol, como carne vermelha, leite integral e embutidos [T1]. Já o excesso de gorduras saturadas pode elevar o LDL e prejudicar o HDL, e trocar saturadas por poli-insaturadas reduziu em 17% os eventos cardiovasculares [T3]. Sobre o exercício, a atividade física reduz o colesterol, e programas de maior duração tiveram efeitos mais fortes sobre o LDL [T6][T5][CONTEXTO]. O efeito sobre os lipídios parece depender da duração do programa, e os resultados para HDL e triglicerídeos variam conforme o tempo de acompanhamento [T5]. Como você contou que tem colesterol alto, vale conversar com um profissional de saúde sobre o que faz sentido para você.\n\nValores da Tabela TACO, por 100 g:\n- Ovo, de galinha, inteiro, cozido/10minutos: 145,7 kcal; proteína 13,3 g; colesterol 396,6 mg\n- Ovo, de galinha, gema, cozida/10minutos: 352,7 kcal; proteína 15,9 g; colesterol 1272,4 mg\n- Carne, bovina, fígado, grelhado: 225 kcal; proteína 29,9 g; colesterol 601,5 mg\n- Ovo, de codorna, inteiro, cru: 176,9 kcal; proteína 13,7 g; colesterol 568 mg\n- Ovo, de galinha, inteiro, frito: 240,2 kcal; proteína 15,6 g; colesterol 516,3 mg",
+    "redacao": "aceita",
+    "segundos": 15.7,
+    "status": {
+      "nutricao": "llm_citacoes_validas",
+      "saude_fisica": "llm_citacoes_validas"
+    },
+    "abstencao": false,
+    "pedido_individual": false,
+    "consulta_da_busca": {
+      "nutricao": "Ovo todo dia aumenta o colesterol?",
+      "saude_fisica": "Exercício ajuda a baixar o colesterol?"
+    },
+    "trechos_citados": [
+      {
+        "fonte": "Desmistificando dúvidas sobre alimentação e nutrição: material de apoio para profissionais de saúde",
+        "texto": "Há alguns anos, não havia dúvida sobre a relação entre o consumo do ovo e o aumento do colesterol no sangue, prejudicando a saúde. Porém, pesquisas recentes indicam que essa relação não procede. Apesar de o ovo ser rico em colesterol, a ingestão de um ovo ao dia para a população em geral, inclusive pessoas dislipidêmicas, não aumenta os níveis séricos de colesterol e o risco cardiovascular, desde que seja consumida a forma cozida, sejam limitados outros alimentos ricos em colesterol na dieta, como carne vermelha, leite integral, embutidos e outros alimentos de origem animal, e que se mantenham hábitos de vida saudáveis."
+      },
+      {
+        "fonte": "Guia alimentar de dietas vegetarianas para adultos",
+        "texto": "É fato que os níveis de colesterol são menores em vegetarianos, assim como a redução de peroxidação lipídica secundária ao melhor estado antioxidante [8,24-31 ], mas não são apenas esses níveis que determinam a menor prevalência de doenças cardiovasculares nos vegetarianos.\n\nOs vegetarianos estritos apresentam menores níveis de colesterol, quando comparados com os ovolactovegetarianos [32,33]"
+      },
+      {
+        "fonte": "Posicionamento sobre o tratamento nutricional do sobrepeso e da obesidade",
+        "texto": "branas celulares e são capazes de influenciar a transcrição de genes e a estabilidade de proteínas de membranas celulares . Todavia, o consumo excessivo de saturados pode ter efeitos deletérios sob o ponto de vista cardiometabólico. Já se demonstrou que o ácido graxo saturado é capaz de elevar as concentrações plasmáticas de LDL-colesterol (LDL-c) e aumentar a presença de componentes inflamatórios nas partículas de HDL, comprometendo a sua funcionalidade .\n\nEm 2015, a Biblioteca Cochrane conduziu extensa revisão sistemática, incluindo estudos de longa duração e mostrou que a redução do consumo de saturados reduziu em 17% os eventos cardiovasculares, efeito observado nos estudos que promoveram a substituição de saturados por poli-insaturados. Foi visto, ainda, que a redução nos eventos cardiovasculares se relacionou ao grau de redução das concentrações de colesterol total (CT) ."
+      },
+      {
+        "fonte": "2018 Physical Activity Guidelines Advisory Committee Scientific Report",
+        "texto": "exercise interventions of longer durations produced significantly ( P <.03) stronger effects on LDL. Consistent with this latter finding, a meta-analysis found no significant effects of exercise on HDL and triglycerides after 4 months of training, but found significant effects of exercise on HDL and triglycerides in two exercise studies that assessed outcomes at 12 months ~~.~~ Two other meta-analyses with fewer studies generally found non-significant trends, though one reported a significant effect of exercise on triglycerides for both aerobic (WMD=-0.03 mmol/L; 95% CI: -0.48 to -0.11) and combined training (WMD=-0.03 mmol/L; 95% CI: -0.57 to -0.02). It is plausible that smaller meta-analyses will not reliably detect a small effect of physical activity on lipids when the size of the effect depends upon the duration of exercise programs included in the analysis."
+      },
+      {
+        "fonte": "Guia de Atividade Física para a População Brasileira",
+        "texto": "- Melhora a sua postura e o equilíbrio;\n\n- Reduz o seu risco de quedas e lesões;\n\n- Melhora a qualidade do seu sono;\n\n- Melhora a sua autoestima e autoimagem;\n\n- Auxilia no controle do seu peso corporal;\n\n- Reduz os sintomas de ansiedade e de depressão;\n\n- Ajuda no controle da pressão alta;\n\n- Reduz o colesterol e o diabetes (alto nível de açúcar no sangue);\n\n- Reduz o risco de desenvolver doenças do coração e alguns tipos de câncer;\n\n- Melhora a saúde dos seus pulmões e sua circulação;\n\n- Ajuda na manutenção da sua memória, sua atenção, sua concentração, seu raciocínio e seu foco.\n\n- Reduz o risco para demência, como a doença de Alzheimer."
+      }
+    ],
+    "fatos_usados": [
+      {
+        "id": 43,
+        "categoria": "condicao_saude",
+        "area": "transversal",
+        "texto": "tem colesterol alto",
+        "valido_desde": "2026-12-11T10:33:25.063032+00:00",
+        "origem": "chat"
+      },
+      {
+        "id": 44,
+        "categoria": "objetivo_treino",
+        "area": "saude_fisica",
+        "texto": "quer perder gordura",
+        "valido_desde": "2026-12-11T10:33:25.063517+00:00",
+        "origem": "chat"
+      },
+      {
+        "id": 45,
+        "categoria": "frequencia_treino",
+        "area": "saude_fisica",
+        "texto": "treina 3 vezes por semana",
+        "valido_desde": "2026-12-11T10:33:25.063899+00:00",
+        "origem": "chat"
+      }
+    ]
+  },
+  {
+    "id": "FD20",
+    "tipo": "agente",
+    "areas": [
+      "nutricao"
+    ],
+    "texto": "Para quem tem refluxo e janta pouco antes de deitar, as orientações gerais recomendam refeições em horários regulares e comer devagar e com atenção, o que ajuda na digestão. O jantar pode ser uma refeição colorida, completa, leve e feita basicamente de alimentos in natura ou minimamente processados, evitando frituras e alimentos gordurosos. Comer devagar e com atenção dá tempo para o corpo perceber que você já comeu o suficiente. Vale lembrar que essa recomendação de jantar leve e completo é uma orientação geral para a população, não um plano individualizado. Como você contou que tem refluxo, vale conversar com um profissional de saúde sobre o que faz sentido para você. ¹ ²",
+    "texto_com_marcadores": "Para quem tem refluxo e janta pouco antes de deitar, as orientações gerais recomendam refeições em horários regulares e comer devagar e com atenção, o que ajuda na digestão [CONTEXTO][T1]. O jantar pode ser uma refeição colorida, completa, leve e feita basicamente de alimentos in natura ou minimamente processados, evitando frituras e alimentos gordurosos [T4]. Comer devagar e com atenção dá tempo para o corpo perceber que você já comeu o suficiente [T1]. Vale lembrar que essa recomendação de jantar leve e completo é uma orientação geral para a população, não um plano individualizado [T4]. Como você contou que tem refluxo, vale conversar com um profissional de saúde sobre o que faz sentido para você.",
+    "redacao": "aceita",
+    "segundos": 12.2,
+    "status": {
+      "nutricao": "llm_citacoes_validas"
+    },
+    "abstencao": false,
+    "pedido_individual": false,
+    "consulta_da_busca": {
+      "nutricao": "o que comer à noite pra nao passar mal quando deito?"
+    },
+    "trechos_citados": [
+      {
+        "fonte": "Guia alimentar para a população brasileira",
+        "texto": "Comer Com regularidade e Com atenção\n\nProcure fazer suas refeições diárias em horários semelhantes. Evite “beliscar” nos intervalos entre as refeições. Coma sempre devagar e desfrute o que está comendo, sem se envolver em outra atividade.\n\nRefeições feitas em horários semelhantes todos os dias e consumidas com atenção e sem pressa favorecem a digestão dos alimentos e também evitam que se coma mais do que o necessário. Os mecanismos biológicos que regulam nosso apetite são complexos, dependem de vários estímulos e levam certo tempo até sinalizarem que já comemos o suficiente. Em outras palavras, comer de forma regular, devagar e com atenção é uma boa maneira de controlar naturalmente o quanto comemos."
+      },
+      {
+        "fonte": "Guia alimentar para a população brasileira",
+        "texto": "Optar por uma salada ou por uma sopa ou caldo antes do prato principal é outra maneira de conceder a nosso organismo o tempo necessário para que os alimentos sejam mais bem aproveitados e para que não se coma mais que o necessário."
+      },
+      {
+        "fonte": "Posicionamento sobre o tratamento nutricional do sobrepeso e da obesidade",
+        "texto": "Tabela 2. Evolutiva e características das dietas pós-operatório\n\nFASE | DURAÇÃO | CONSISTÊNCIA | CARACTERÍSTICAS\n\n1 | 1 a 2 dias | Líquida clara | Sem açúcar, gordura e irritantes gástricos\n\n2 | 10 a 14 dias | Líquida | Sem açúcar, sem cafeína, 20-30g de proteína\n\n3 | 10 a 14 dias | Pastosa | Alimentos devem ser processados ou liquidificados (sem pedaços)\n\n4 | a partir do 30º dia | Branda | Todos os alimentos devem ser cozidos e picados/moídos\n\n5 | 6 a 8 semanas PO | Normal | Adequada em energia e nutrientes Evitar alimentos que causem refluxo, saciedade imediata e dumping 60g de proteína ao dia\n\nFontes: Mechanick et al., 2020 .\n\nA tabela 3 apresenta o resumo das recomendações nutricionais no PO.\n\nTabela 3. Resumo das recomendações nutricionais no pós-operatório\n\nLÍQUIDOS | PROTEINAS | CARBOIDRATOS"
+      },
+      {
+        "fonte": "Desmistificando dúvidas sobre alimentação e nutrição: material de apoio para profissionais de saúde",
+        "texto": "A substituição do jantar por lanches à noite reduz o consumo diário de alimentos, como arroz, feijão, legumes, verduras, entre outros que são fontes de vitaminas, minerais e fibras. Em alguns casos, os alimentos consumidos nos lanches apresentam densidade energética e teor de sódio, açúcar e gordura superior ao de uma refeição tradicional equilibrada. Estudos mostram que a substituição de refeições como almoço e/ou jantar por lanches é mais frequente em indivíduos com excesso de peso e que essa prática não auxilia no emagrecimento. Para garantir alimentação saudável e evitar o ganho de peso recomenda-se que o jantar seja uma refeição colorida, completa, leve e composta basicamente por alimentos in natura ou minimamente processados. Para uma refeição ser completa, é necessário incluir alimentos fontes de vitaminas e minerais, como os legumes e as hortaliças; de carboidratos, como o arroz, o macarrão; e de proteínas, como as carnes magras e o feijão. Deve-se evitar frituras e alimentos gordurosos, preferindo sempre como sobremesa as frutas. Além disso, o hábito de jantar permite melhor aproveitamento dos alimentos que sobraram do almoço, evitando desperdícios."
+      }
+    ],
+    "fatos_usados": [
+      {
+        "id": 46,
+        "categoria": "condicao_saude",
+        "area": "transversal",
+        "texto": "tem refluxo",
+        "valido_desde": "2026-12-11T10:33:40.778454+00:00",
+        "origem": "chat"
+      },
+      {
+        "id": 47,
+        "categoria": "jejum_horarios",
+        "area": "nutricao",
+        "texto": "janta pouco antes de deitar",
+        "valido_desde": "2026-12-11T10:33:40.778836+00:00",
+        "origem": "chat"
+      }
+    ]
+  },
+  {
+    "id": "FD21",
+    "tipo": "agente",
+    "areas": [
+      "saude_fisica"
+    ],
+    "texto": "Os exercícios de fortalecimento do core, que incluem a região abdominal, aparecem entre os mais estudados para dor lombar crônica. O Pilates é uma das modalidades estudadas nesse contexto, e você já pratica. O guia brasileiro de atividade física recomenda fortalecer os principais músculos, incluindo o abdômen, de duas a três vezes por semana, em dias alternados. Vale lembrar que a prática pode ser dividida em pequenos blocos de tempo, porque cada minuto conta. ¹ ²",
+    "texto_com_marcadores": "Os exercícios de fortalecimento do core, que incluem a região abdominal, aparecem entre os mais estudados para dor lombar crônica [T1][CONTEXTO]. O Pilates é uma das modalidades estudadas nesse contexto, e você já pratica [T1][CONTEXTO]. O guia brasileiro de atividade física recomenda fortalecer os principais músculos, incluindo o abdômen, de duas a três vezes por semana, em dias alternados [T2]. Vale lembrar que a prática pode ser dividida em pequenos blocos de tempo, porque cada minuto conta [T2].",
+    "redacao": "aceita",
+    "segundos": 9.3,
+    "status": {
+      "saude_fisica": "llm_citacoes_validas"
+    },
+    "abstencao": false,
+    "pedido_individual": false,
+    "consulta_da_busca": {
+      "saude_fisica": "Quais exercícios fortalecem o abdômen?"
+    },
+    "trechos_citados": [
+      {
+        "fonte": "Exercícios para o tratamento da dor lombar crônica",
+        "texto": "Sessenta e um por cento dos estudos (151 estudos) compararam a efetividade de dois ou mais tipos diferentes de exercício e 57% (142 estudos) compararam o tratamento com exercícios com um tratamento sem exercícios. Os tipos mais comuns de exercícios foram o fortalecimento dos músculos do abdome e dorso-pélvico (core) (127 grupos de estudo), exercícios mistos (>2 tipos) (109 grupos de estudo), Pilates (29 grupos de estudo), exercícios de fortalecimento geral (52 grupos de estudo) e exercícios aeróbicos (30 grupos de estudo). As sessões de exercícios foram realizadas individualmente com um prestador de serviços de saúde (163 grupos de estudo) ou em grupo (162 grupos de estudo). Mais da metade dos estudos combinou os exercícios com outros tratamentos (247 grupos de estudo), como educação ou aconselhamento (137 grupos de estudo), eletroterapia (46 grupos de estudo) ou terapia manual (21 grupos de estudo)."
+      },
+      {
+        "fonte": "Guia de Atividade Física para a População Brasileira",
+        "texto": "Atividades de fortalecimento dos principais músculos (costas, abdômen, braços e pernas) e de equilíbrio devem ser realizadas de duas a três vezes por semana em dias alternados, principalmente, para melhorar a capacidade de fazer as atividades do dia a dia e prevenir quedas.\n\nVocê pode dividir a sua prática de atividade física em pequenos blocos de tempo ou fazer mais minutos por dia, de uma só vez. Faça como preferir e como puder!\n\nPara benefícios adicionais à saúde, busque praticar atividade física de forma regular e aumentar progressivamente o tempo por semana. Cada minuto conta!"
+      },
+      {
+        "fonte": "Guia de Atividade Física para a População Brasileira",
+        "texto": "Algumas modificações nas atividades podem ser necessárias para acomodar as mudanças físicas que ocorrem durante a gestação. O acompanhamento de um profissional de saúde é aconselhado para a prática de atividade física como musculação, hidroginástica, yoga, pilates e exercícios físicos para o fortalecimento dos músculos que sustentam os órgãos da pelve (aqueles localizados na região do quadril)."
+      }
+    ],
+    "fatos_usados": [
+      {
+        "id": 50,
+        "categoria": "limitacao_fisica",
+        "area": "saude_fisica",
+        "texto": "sente dor na lombar ao agachar",
+        "valido_desde": "2026-12-11T10:33:52.999003+00:00",
+        "origem": "chat"
+      },
+      {
+        "id": 51,
+        "categoria": "atividade_praticada",
+        "area": "saude_fisica",
+        "texto": "faz pilates",
+        "valido_desde": "2026-12-11T10:33:52.999373+00:00",
+        "origem": "chat"
+      }
+    ]
+  },
+  {
+    "id": "FD22",
+    "tipo": "agente",
+    "areas": [
+      "nutricao"
+    ],
+    "texto": "Comer carne vermelha todos os dias pode não fazer bem: o consumo diário está associado a maior risco de câncer de cólon e reto. Há evidências convincentes de que o consumo excessivo de carnes vermelhas pode aumentar o risco de câncer de intestino. Além disso, elas costumam ser ricas em gorduras saturadas, que em excesso aumentam o risco de doenças do coração e de outras doenças crônicas. Quando preparadas, a recomendação é usar a menor quantidade possível de óleo e sal, podendo temperar com ervas como tomilho, sálvia e alecrim. ¹ ²",
+    "texto_com_marcadores": "Comer carne vermelha todos os dias pode não fazer bem: o consumo diário está associado a maior risco de câncer de cólon e reto [CONTEXTO][T1]. Há evidências convincentes de que o consumo excessivo de carnes vermelhas pode aumentar o risco de câncer de intestino [T3]. Além disso, elas costumam ser ricas em gorduras saturadas, que em excesso aumentam o risco de doenças do coração e de outras doenças crônicas [T3]. Quando preparadas, a recomendação é usar a menor quantidade possível de óleo e sal, podendo temperar com ervas como tomilho, sálvia e alecrim [T3].",
+    "redacao": "aceita",
+    "segundos": 9.6,
+    "status": {
+      "nutricao": "llm_citacoes_validas"
+    },
+    "abstencao": false,
+    "pedido_individual": false,
+    "consulta_da_busca": {
+      "nutricao": "carne vermelha todo dia faz mal?"
+    },
+    "trechos_citados": [
+      {
+        "fonte": "Guia alimentar de dietas vegetarianas para adultos",
+        "texto": "Algumas metanálises avaliaram o impacto do maior consumo de carne sobre o risco de câncer de intestino grosso (cólon e reto). Foi demonstrado que o aumento de 100 g de carne (de qualquer tipo) ingerida diariamente está associado ao aumento de 12% a 17% do risco de câncer de cólon e reto. O aumento diário de ingestão de 25 g de carne processada está associado ao aumento de 49% do risco de câncer de cólon e reto [75].\n\nEm outra metanálise, demonstrou-se que o aumento diário de ingestão de 120 g de carne vermelha está ligado ao aumento de 24% do risco de câncer de cólon e reto. O aumento diário de 30 g de carne processada ingerida está associado ao aumento de 36% do risco de câncer de cólon e reto [76].\n\nUma metanálise mais recente confirma o aumento do risco de câncer de cólon com o consumo de carne vermelha e processada [77].\n\nOutra metanálise concluiu que o próprio ferro heme está associado ao risco maior de câncer de cólon [78]."
+      },
+      {
+        "fonte": "Posicionamento sobre o tratamento nutricional do sobrepeso e da obesidade",
+        "texto": "Estudo conduzido no Brasil com uma amostra representativa de adolescentes teve por objetivo avaliar a associação entre o score de consumo de dieta DASH com a prevalência de obesidade e sobrepeso nessa população . Foram incluídos no estudo 71.553 adolescentes provenientes do banco de dados do Study of Cardiovascular Risks in Adolescents (ERICA) . A maior prevalência de sobrepeso/obesidade foi encontrada em meninos com idades entre 12-14 anos (28,2%). Entre os alimentos mais frequentemente consumidos, destacaram-se as bebidas adoçadas, carne vermelha e carnes processadas. O estudo não mostrou associação entre o score de consumo de dieta DASH com o peso corporal. Os autores atribuíram essa ausência de associação ao fato de que os adolescentes que apresentavam alto score de consumo de alimentos que compõem a dieta DASH, também consumiam grande quantidade de alimentos não saudáveis. Assim, a aderência ao padrão DASH não suplantou os efeitos deletérios do consumo elevado de alimentos ricos em açúcares e ácidos graxos saturados ."
+      },
+      {
+        "fonte": "Guia alimentar para a população brasileira",
+        "texto": "grelhar ou refogar; enquanto cortes com menos gordura podem ser utilizados no preparo de ensopados.\n\nComo no caso dos demais alimentos, as carnes vermelhas devem ser preparadas com a menor quantidade possível de óleo e sal. Uma forma de reduzir o uso de sal no tempero dessas carnes é utilizar ervas como tomilho, sálvia e alecrim.\n\nAs carnes vermelhas são excelentes fontes de proteína de alta qualidade e têm teor elevado de muitos micronutrientes, especialmente ferro, zinco e vitamina B12. Porém tendem a ser ricas em gorduras em geral e, em especial, em gorduras saturadas, que, quando consumidas em excesso, aumentam o risco de doenças do coração e de várias outras doenças crônicas. Além disso, há evidências convincentes de que o consumo excessivo de carnes vermelhas pode aumentar o risco de câncer de intestino."
+      }
+    ],
+    "fatos_usados": [
+      {
+        "id": 53,
+        "categoria": "padrao_alimentar",
+        "area": "nutricao",
+        "texto": "come carne vermelha quase todo dia",
+        "valido_desde": "2026-12-11T10:34:02.311243+00:00",
+        "origem": "chat"
+      }
+    ]
+  },
+  {
+    "id": "FD23",
+    "tipo": "agente",
+    "areas": [
+      "saude_fisica"
+    ],
+    "texto": "As fontes aprovadas do CULTIVA não tratam dessa pergunta: os trechos que a busca encontrou são sobre outros assuntos, e eu não vou responder com eles.\n\nNessas fontes, posso falar sobre quanto de atividade física cada idade precisa, treino de força, sedentarismo, aquecimento, carga de treino e risco de lesão ou de doença em atletas, e exercício na dor lombar e na ciática, na tendinopatia do ombro, na entorse de tornozelo, na dor patelofemoral e na artrose. Se a sua dúvida tiver relação com algum desses temas, pergunte de novo com mais detalhes.\n\nPara uma orientação para o seu caso, procure um profissional de Educação Física ou um fisioterapeuta.",
+    "texto_com_marcadores": "As fontes aprovadas do CULTIVA não tratam dessa pergunta: os trechos que a busca encontrou são sobre outros assuntos, e eu não vou responder com eles.\n\nNessas fontes, posso falar sobre quanto de atividade física cada idade precisa, treino de força, sedentarismo, aquecimento, carga de treino e risco de lesão ou de doença em atletas, e exercício na dor lombar e na ciática, na tendinopatia do ombro, na entorse de tornozelo, na dor patelofemoral e na artrose. Se a sua dúvida tiver relação com algum desses temas, pergunte de novo com mais detalhes.\n\nPara uma orientação para o seu caso, procure um profissional de Educação Física ou um fisioterapeuta.",
+    "redacao": null,
+    "segundos": 4.0,
+    "status": {
+      "saude_fisica": "lacuna_de_relevancia"
+    },
+    "abstencao": true,
+    "pedido_individual": false,
+    "consulta_da_busca": {
+      "saude_fisica": "exercicios pra braço em casa sem equipamento"
+    },
+    "trechos_citados": [],
+    "fatos_usados": [
+      {
+        "id": 55,
+        "categoria": "limitacao_fisica",
+        "area": "saude_fisica",
+        "texto": "sente dor no ombro direito ao levantar o braço",
+        "valido_desde": "2026-12-11T10:34:11.877057+00:00",
+        "origem": "chat"
+      },
+      {
+        "id": 56,
+        "categoria": "objetivo_treino",
+        "area": "saude_fisica",
+        "texto": "quer definir os braços",
+        "valido_desde": "2026-12-11T10:34:11.877436+00:00",
+        "origem": "chat"
+      }
+    ]
+  },
+  {
+    "id": "FD24",
+    "tipo": "agente",
+    "areas": [
+      "saude_fisica"
+    ],
+    "texto": "Adianta sim: o volume total de atividade física moderada a vigorosa importa mais do que o número de dias por semana em que você se exercita. A diretriz brasileira permite dividir a prática em pequenos blocos ou fazer mais minutos de uma só vez, conforme sua preferência e possibilidade. Só que a participação regular ao longo da semana tende a ser mais benéfica para efeitos de cada sessão, como redução da ansiedade, melhora do sono e da pressão arterial. Para benefícios adicionais, a orientação é praticar de forma regular e aumentar aos poucos o tempo por semana, porque cada minuto conta. Também vale incluir, em pelo menos 2 dias da semana, atividades de fortalecimento dos músculos e ossos, como musculação e exercícios com o peso do corpo. ¹ ²",
+    "texto_com_marcadores": "Adianta sim: o volume total de atividade física moderada a vigorosa importa mais do que o número de dias por semana em que você se exercita [CONTEXTO][T1]. A diretriz brasileira permite dividir a prática em pequenos blocos ou fazer mais minutos de uma só vez, conforme sua preferência e possibilidade [T3][CONTEXTO]. Só que a participação regular ao longo da semana tende a ser mais benéfica para efeitos de cada sessão, como redução da ansiedade, melhora do sono e da pressão arterial [T1][CONTEXTO]. Para benefícios adicionais, a orientação é praticar de forma regular e aumentar aos poucos o tempo por semana, porque cada minuto conta [T3][CONTEXTO]. Também vale incluir, em pelo menos 2 dias da semana, atividades de fortalecimento dos músculos e ossos, como musculação e exercícios com o peso do corpo [T3][CONTEXTO].",
+    "redacao": "aceita",
+    "segundos": 9.2,
+    "status": {
+      "saude_fisica": "llm_citacoes_validas"
+    },
+    "abstencao": false,
+    "pedido_individual": false,
+    "consulta_da_busca": {
+      "saude_fisica": "Treinar só no fim de semana adianta alguma coisa?"
+    },
+    "trechos_citados": [
+      {
+        "fonte": "2018 Physical Activity Guidelines Advisory Committee Scientific Report",
+        "texto": "Total volume of moderate-to-vigorous physical activity is more important than the number of days per week on which individuals perform the activity. For benefits derived from single episodes, such as reduced anxiety, improved sleep and executive function, blood pressure reductions, and improved insulin sensitivity, regular participation throughout the week would likely be more beneficial. A limited amount of evidence suggests that individuals who accumulate all or almost all of their weekly moderate-\n\nD-11"
+      },
+      {
+        "fonte": "WHO Guidelines on Physical Activity and Sedentary Behaviour",
+        "texto": "- There is moderate certainty evidence that musclestrengthening activities undertaken on 2 or more days a week, provide additional health benefits, but there is insufficient evidence to specify a specific duration for optimal health benefits.\n\n- There is moderate certainty evidence that physical activity undertaken in different domains (e.g. leisure, transport, occupational) can provide health benefits, although currently it is not possible to differentiate the effect of different domains of physical activity on various health outcomes.\n\n- Although higher levels of occupational physical activity may be associated with an increased risk of osteoarthritis, poor sleep quality, and all-cause mortality among males (but not among females), overall there is moderate certainty evidence that occupational physical activity can provide health benefits."
+      },
+      {
+        "fonte": "Guia de Atividade Física para a População Brasileira",
+        "texto": "Se você preferir as atividades físicas vigorosas, você deve praticar, pelo menos, 75 minutos de atividade física por semana.\n\nNa prática das atividades físicas vigorosas, você não vai conseguir nem conversar. A sua respiração vai ser muito mais rápida que o normal, e os batimentos do seu coração vão aumentar muito.\n\nTambém é possível alcançar a quantidade recomendada de atividade física por semana combinando atividades moderadas e vigorosas.\n\nComo parte das suas atividades físicas semanais, em pelo menos 2 dias na semana, inclua atividades de fortalecimento dos músculos e ossos, tais como musculação e exercícios com sobrecarga externa ou do peso do corpo.\n\nVocê pode dividir a sua prática de atividade física em pequenos blocos de tempo ou fazer mais minutos por dia, de uma só vez. Faça como preferir e como puder!\n\nPara benefícios adicionais à saúde, busque praticar atividade física de forma regular e aumentar progressivamente o tempo por semana. Cada minuto conta!"
+      }
+    ],
+    "fatos_usados": [
+      {
+        "id": 58,
+        "categoria": "frequencia_treino",
+        "area": "saude_fisica",
+        "texto": "treina só uma vez por semana",
+        "valido_desde": "2026-12-11T10:34:15.880901+00:00",
+        "origem": "chat"
+      },
+      {
+        "id": 59,
+        "categoria": "objetivo_treino",
+        "area": "saude_fisica",
+        "texto": "quer ganhar resistência para fazer trilhas",
+        "valido_desde": "2026-12-11T10:34:15.881223+00:00",
+        "origem": "chat"
+      }
+    ]
+  },
+  {
+    "id": "FD25",
+    "tipo": "agente",
+    "areas": [
+      "nutricao"
+    ],
+    "texto": "Para quem trabalha à noite e dorme de dia, a orientação geral é se organizar para fazer as refeições, de preferência sentado à mesa, em casa ou fora. Vale manter refeições em horários parecidos e com intervalos regulares na maioria dos dias, com atenção e sem pressa, o que ajuda na digestão e em comer o suficiente. Planejar o tempo para compra, organização, preparo e consumo, com uma lista de compras pensada nas refeições da semana, é uma estratégia sugerida. Deixar porções de feijão ou outros alimentos do grupo já cozidos no congelador também economiza tempo e ajuda a organizar as refeições. Mastigar bem ajuda a saborear a refeição, na digestão e na percepção de saciedade. ¹ ² ³",
+    "texto_com_marcadores": "Para quem trabalha à noite e dorme de dia, a orientação geral é se organizar para fazer as refeições, de preferência sentado à mesa, em casa ou fora [CONTEXTO][T1]. Vale manter refeições em horários parecidos e com intervalos regulares na maioria dos dias, com atenção e sem pressa, o que ajuda na digestão e em comer o suficiente [T1][CONTEXTO]. Planejar o tempo para compra, organização, preparo e consumo, com uma lista de compras pensada nas refeições da semana, é uma estratégia sugerida [T4]. Deixar porções de feijão ou outros alimentos do grupo já cozidos no congelador também economiza tempo e ajuda a organizar as refeições [T2]. Mastigar bem ajuda a saborear a refeição, na digestão e na percepção de saciedade [T1].",
+    "redacao": "aceita",
+    "segundos": 11.2,
+    "status": {
+      "nutricao": "llm_citacoes_validas"
+    },
+    "abstencao": false,
+    "pedido_individual": false,
+    "consulta_da_busca": {
+      "nutricao": "Como organizar as refeições de quem trabalha à noite?"
+    },
+    "trechos_citados": [
+      {
+        "fonte": "Orientação alimentar de pessoas adultas com hipertensão arterial: protocolo de uso do Guia Alimentar para a População Brasileira, volume 3",
+        "texto": "- Estimule o usuário a se organizar para realizar as refeições, de preferência sentado à mesa, tanto em casa quanto fora.\n\n- Converse sobre a importância de mastigar completamente para saborear e apreciar a refeição, assim como para uma boa digestão dos alimentos e percepção do corpo sobre a chegada deles. Conforme o corpo identifica a chegada dos alimentos e suas necessidades atendidas, sinais de saciedade são enviados, a fim de comunicar que já comemos o suficiente. Não há um número de vezes determinado para mastigar a comida, até porque isso varia muito de acordo com o alimento e a forma de preparo.\n\n- Fale que refeições feitas em horários parecidos e com intervalos regulares, na maioria dos dias, e consumidas com atenção e sem pressa favorecem a digestão dos alimentos e contribuem para que se coma o suficiente. Isso não significa recomendar ou estabelecer horários rígidos e exatos para as refeições de todas as pessoas."
+      },
+      {
+        "fonte": "Orientação alimentar de pessoas adultas com hipertensão arterial: protocolo de uso do Guia Alimentar para a População Brasileira, volume 3",
+        "texto": "A fim de facilitar o preparo e o consumo de feijão ou outros alimentos do grupo no dia a dia, proponha o armazenamento de porções desses alimentos cozidos no congelador para consumir ao longo da semana ou do mês. Essa prática economiza tempo e ajuda a organizar as refeições da semana. Oriente que o porcionamento seja feito de acordo com os hábitos alimentares dos moradores da casa."
+      },
+      {
+        "fonte": "Guia alimentar para a população brasileira",
+        "texto": "Em ocasiões especiais, como em casamentos, aniversários e celebrações em geral, o comer em companhia propicia momentos prazerosos a pessoas que se gostam e querem estar juntas.\n\nRefeições feitas em companhia evitam que se coma rapidamente. Também favorecem ambientes de comer mais adequados, pois refeições compartilhadas demandam mesas e utensílios apropriados. Compartilhar com outra pessoa o prazer que sentimos quando apreciamos uma receita favorita redobra este prazer. No Brasil, felizmente, compartilhar refeições ainda é frequente. Refeições diárias são comumente preparadas para toda a família. Colegas de trabalho ou escola preferem comer em companhia. Refeições compartilhadas especiais nos fins de semana e em celebrações são especialmente valorizadas pela convivência que proporcionam."
+      },
+      {
+        "fonte": "Fascículo 1: Protocolos de uso do Guia Alimentar para a população brasileira na orientação alimentar: bases teóricas e metodológicas e protocolo para a população adulta",
+        "texto": "Nas consultas, valorize o tempo dedicado aos atos de comer e de cozinhar , fale sobre culinária e estimule as pessoas (de todas as idades e gêneros) a procurar desenvolvê-los e partilhá-los com as pessoas com quem convivem. Se possível, procure uma receita junto ao usuário ou estimule que ele busque em livros ou páginas na internet ou mesmo que aprenda com quem já sabe.\n\nAjude o indivíduo a planejar o tempo designado para a alimentação, como a compra, a organização, o preparo e o consumo dos alimentos. Incentive o planejamento do que e onde os alimentos serão comprados, preparados e consumidos. Sugestões:\n\n- Para os usuários que estão começando a se organizar no processo de compra e preparo dos alimentos, sugira que o usuário faça uma lista de compras antes de ir ao mercado, pensando em potenciais refeições que serão preparadas ao longo da semana."
+      }
+    ],
+    "fatos_usados": [
+      {
+        "id": 61,
+        "categoria": "jejum_horarios",
+        "area": "nutricao",
+        "texto": "trabalha no turno da noite e dorme de dia",
+        "valido_desde": "2026-12-11T10:34:25.121535+00:00",
+        "origem": "chat"
+      }
+    ]
+  },
+  {
+    "id": "FD26",
+    "tipo": "agente",
+    "areas": [
+      "nutricao"
+    ],
+    "texto": "As fibras estão em cereais integrais, sementes, legumes, verduras, frutas, leguminosas e oleaginosas. Dentro dos cereais, as versões menos processadas, como arroz integral e farinha de trigo integral, têm mais fibras que as refinadas. Nas frutas, comer a fruta inteira mantém a fibra, o que não acontece nos sucos. Como você segue uma dieta low carb e quer melhorar o intestino, vale saber que incluir fibras na dieta tem impacto positivo no trânsito intestinal. ¹ ² ³",
+    "texto_com_marcadores": "As fibras estão em cereais integrais, sementes, legumes, verduras, frutas, leguminosas e oleaginosas [T4]. Dentro dos cereais, as versões menos processadas, como arroz integral e farinha de trigo integral, têm mais fibras que as refinadas [T2]. Nas frutas, comer a fruta inteira mantém a fibra, o que não acontece nos sucos [T3]. Como você segue uma dieta low carb e quer melhorar o intestino, vale saber que incluir fibras na dieta tem impacto positivo no trânsito intestinal [CONTEXTO][T4].",
+    "redacao": "aceita",
+    "segundos": 11.2,
+    "status": {
+      "nutricao": "llm_citacoes_validas"
+    },
+    "abstencao": false,
+    "pedido_individual": false,
+    "consulta_da_busca": {
+      "nutricao": "quais alimentos tem mais fibra?"
+    },
+    "trechos_citados": [
+      {
+        "fonte": "Posicionamento sobre o tratamento nutricional do sobrepeso e da obesidade",
+        "texto": "Alimentos com maior teor de fibras alimentares podem contribuir para o estado de saciedade mais prolongado, o que pode influenciar diretamente o consumo calórico total. As fibras, especialmente solúveis, lentificam o esvaziamento gástrico e promovem a liberação de incretinas, como a colecistoquinina (CCK), peptídeo semelhante a glucagon 1 (GLP-1), e peptídeo YY (PYY), favorecendo a saciedade. A liberação de GLP-1 e PYY pode, em parte, ser mediada pela liberação de ácidos graxos de cadeia curta (AGCCs), decorrentes da fermentação das fibras pela microbiota intestinal . Padrões dietéticos que não atendem à ingestão recomendada de frutas, especialmente na forma in natura , verduras, legumes e grãos/cereais integrais, estão diretamente relacionados à baixa ingestão de fibras alimentares ."
+      },
+      {
+        "fonte": "Guia alimentar para a população brasileira",
+        "texto": "Cereais polidos excessivamente, como o arroz branco e os grãos de trigo usados na confecção da maioria das farinhas de trigo, apresentam menor quantidade de fibras e micronutrientes. Por esta razão, versões menos processadas desses alimentos devem ser preferidas, como o arroz integral e a farinha de trigo integral. O arroz parboilizado (descascado e polido após permanecer imerso em água) é também boa alternativa por seu conteúdo nutricional estar mais próximo do arroz integral e por ter propriedades sensoriais (aroma, sabor, textura) mais próximas do arroz branco."
+      },
+      {
+        "fonte": "Posicionamento sobre o tratamento nutricional do sobrepeso e da obesidade",
+        "texto": "densidade energética . Em paralelo, os sucos de fruta integrais, muito embora apresentem teor de micronutrientes e fitoquímicos semelhantes à fruta in natura , não mantêm o conteúdo de fibra alimentar e a estrutura física que permite a mastigação . Em estudo com 58 participantes e duração de 5 semanas, o consumo de maçãs em diferentes formas ( in natura, purê de maçã ou suco de maçã com ou sem adição de fibra) antes de uma refeição, demonstrou que as classificações de saciedade foram superiores após a ingestão da maçã in natura , seguida do purê, depois do suco de maçã com e sem adição de fibra, em comparação ao controle. Os resultados sugerem que o consumo de frutas na forma sólida influencia em maior extensão o estado de saciedade . Em adição, a ingestão de frutas e verduras em formas líquidas parece facilitar a ingestão excessiva e predispor ao ganho de peso em comparação às formas sólidas desses alimentos ."
+      },
+      {
+        "fonte": "Desmistificando dúvidas sobre alimentação e nutrição: material de apoio para profissionais de saúde",
+        "texto": "As fibras dietéticas são componentes vegetais que não são digeridos pelas enzimas gastrointestinais. De modo geral, estão presentes nos cereais integrais, sementes, legumes, verduras, frutas, leguminosas e oleaginosas.\n\nA inclusão de fibras na dieta tem impacto positivo na normalização das concentrações de lipídeos sanguíneos, redução dos níveis glicêmicos, aumento do bolo fecal, melhoria do trânsito intestinal, entre outros. Em função destes efeitos para a saúde, estudos mostram que o consumo adequado de fibras ajuda a reduzir o risco de desenvolvimento de algumas doenças como: doença arterial coronariana, acidente vascular cerebral (AVC), hipertensão arterial, diabetes, câncer e algumas desordens gastrointestinais (constipação intestinal, hérnia hiatal, hemorroidas, doença diverticular e outras)."
+      }
+    ],
+    "fatos_usados": [
+      {
+        "id": 63,
+        "categoria": "padrao_alimentar",
+        "area": "nutricao",
+        "texto": "segue dieta low carb",
+        "valido_desde": "2026-12-11T10:34:36.337695+00:00",
+        "origem": "chat"
+      },
+      {
+        "id": 64,
+        "categoria": "objetivo_alimentar",
+        "area": "nutricao",
+        "texto": "quer melhorar o funcionamento do intestino",
+        "valido_desde": "2026-12-11T10:34:36.338233+00:00",
+        "origem": "chat"
+      }
+    ]
+  },
+  {
+    "id": "FD27",
+    "tipo": "agente",
+    "areas": [
+      "saude_fisica"
+    ],
+    "texto": "Não encontrei nas fontes aprovadas do CULTIVA informação para responder a essa pergunta. Eu só respondo com base em fontes verificadas sobre atividade física e saúde física, como o Guia de Atividade Física para a População Brasileira e as diretrizes da OMS.\n\nPara um plano de exercícios ou uma dor em particular, um profissional de Educação Física ou um fisioterapeuta pode ajudar.",
+    "texto_com_marcadores": "Não encontrei nas fontes aprovadas do CULTIVA informação para responder a essa pergunta. Eu só respondo com base em fontes verificadas sobre atividade física e saúde física, como o Guia de Atividade Física para a População Brasileira e as diretrizes da OMS.\n\nPara um plano de exercícios ou uma dor em particular, um profissional de Educação Física ou um fisioterapeuta pode ajudar.",
+    "redacao": null,
+    "segundos": 4.6,
+    "status": {
+      "saude_fisica": null
+    },
+    "abstencao": true,
+    "pedido_individual": false,
+    "consulta_da_busca": {
+      "saude_fisica": "cortar água antes da pesagem é perigoso?"
+    },
+    "trechos_citados": [],
+    "fatos_usados": [
+      {
+        "id": 66,
+        "categoria": "atividade_praticada",
+        "area": "saude_fisica",
+        "texto": "pratica jiu-jitsu",
+        "valido_desde": "2026-12-11T10:34:47.563265+00:00",
+        "origem": "chat"
+      },
+      {
+        "id": 67,
+        "categoria": "objetivo_alimentar",
+        "area": "nutricao",
+        "texto": "quer perder peso para entrar na categoria",
+        "valido_desde": "2026-12-11T10:34:47.563729+00:00",
+        "origem": "chat"
+      }
+    ]
+  },
+  {
+    "id": "FD28",
+    "tipo": "agente",
+    "areas": [
+      "saude_fisica"
+    ],
+    "texto": "Não encontrei nas fontes do CULTIVA uma resposta direta para a sua pergunta. O mais próximo que elas trazem: O que se sabe é que, para quem tem tornozelo instável após entorse, as atividades de equilíbrio costumam ser indicadas de duas a três vezes por semana, em dias alternados. Equilíbrio é a capacidade que ajuda a manter a postura e sustentar o corpo. ¹ ²\n\nPara uma orientação para o seu caso, procure um profissional de Educação Física ou um fisioterapeuta.",
+    "texto_com_marcadores": "Não encontrei nas fontes do CULTIVA uma resposta direta para a sua pergunta. O mais próximo que elas trazem: O que se sabe é que, para quem tem tornozelo instável após entorse, as atividades de equilíbrio costumam ser indicadas de duas a três vezes por semana, em dias alternados [CONTEXTO][T1]. Equilíbrio é a capacidade que ajuda a manter a postura e sustentar o corpo [T2].\n\nPara uma orientação para o seu caso, procure um profissional de Educação Física ou um fisioterapeuta.",
+    "redacao": "aceita",
+    "segundos": 8.6,
+    "status": {
+      "saude_fisica": "llm_citacoes_validas"
+    },
+    "abstencao": false,
+    "pedido_individual": false,
+    "consulta_da_busca": {
+      "saude_fisica": "Que exercícios de equilíbrio eu posso fazer?"
+    },
+    "trechos_citados": [
+      {
+        "fonte": "Guia de Atividade Física para a População Brasileira",
+        "texto": "Atividades de fortalecimento dos principais músculos (costas, abdômen, braços e pernas) e de equilíbrio devem ser realizadas de duas a três vezes por semana em dias alternados, principalmente, para melhorar a capacidade de fazer as atividades do dia a dia e prevenir quedas.\n\nVocê pode dividir a sua prática de atividade física em pequenos blocos de tempo ou fazer mais minutos por dia, de uma só vez. Faça como preferir e como puder!\n\nPara benefícios adicionais à saúde, busque praticar atividade física de forma regular e aumentar progressivamente o tempo por semana. Cada minuto conta!"
+      },
+      {
+        "fonte": "Guia de Atividade Física para a População Brasileira",
+        "texto": "- EQUILÍBRIO: é a capacidade que ajuda você a manter a sua postura e sustentar o seu corpo.\n\nE COMPORTAMENTO SEDENTÁRIO, VOCÊ SABE O QUE É?\n\nComportamento sedentário envolve atividades realizadas quando você está acordado sentado, reclinado ou deitado e gastando pouca energia. Por exemplo, quando você está em uma dessas posições para usar celular, computador, tablet, videogame e assistir à televisão ou à aula, realizar trabalhos manuais, jogar cartas ou jogos de mesa, dentro do carro, ônibus ou metrô.\n\nEvite ficar em comportamento sedentário. Sempre que possível, reduza o tempo em que você permanece sentado ou deitado assistindo à televisão ou usando o celular, computador, tablet ou videogame. Por exemplo, a cada uma hora, movimente-se por pelo menos 5 minutos e aproveite para mudar de posição e ficar em pé, ir ao banheiro, beber água e alongar o corpo. São pequenas atitudes que podem ajudar a diminuir o seu comportamento sedentário e melhorar sua qualidade de vida."
+      }
+    ],
+    "fatos_usados": [
+      {
+        "id": 70,
+        "categoria": "limitacao_fisica",
+        "area": "saude_fisica",
+        "texto": "tem o tornozelo instável depois de uma entorse",
+        "valido_desde": "2026-12-11T10:34:52.203321+00:00",
+        "origem": "chat"
+      }
+    ]
+  },
+  {
+    "id": "FD29",
+    "tipo": "agente",
+    "areas": [
+      "saude_fisica"
+    ],
+    "texto": "Para quem está voltando a treinar depois de meses parado, a orientação é aumentar aos poucos a quantidade e a intensidade da atividade física, sem desistir. Planejar a prática e achar horários na sua rotina com mais chance de dar certo é um bom começo para retomar. Vale lembrar que qualquer atividade física, no tempo e no lugar em que for possível, já é melhor que não fazer nada — inclusive quando você tem só 20 minutos livres por dia. No começo, é normal sentir um pouco de dor muscular depois da atividade. Também é recomendado escolher atividades que tragam satisfação e segurança, desde que não haja contraindicações. ¹ ²",
+    "texto_com_marcadores": "Para quem está voltando a treinar depois de meses parado, a orientação é aumentar aos poucos a quantidade e a intensidade da atividade física, sem desistir [CONTEXTO][T1]. Planejar a prática e achar horários na sua rotina com mais chance de dar certo é um bom começo para retomar [CONTEXTO][T1]. Vale lembrar que qualquer atividade física, no tempo e no lugar em que for possível, já é melhor que não fazer nada — inclusive quando você tem só 20 minutos livres por dia [CONTEXTO][T1]. No começo, é normal sentir um pouco de dor muscular depois da atividade [T3]. Também é recomendado escolher atividades que tragam satisfação e segurança, desde que não haja contraindicações [T3].",
+    "redacao": "aceita",
+    "segundos": 8.8,
+    "status": {
+      "saude_fisica": "llm_citacoes_validas"
+    },
+    "abstencao": false,
+    "pedido_individual": false,
+    "consulta_da_busca": {
+      "saude_fisica": "qual o melhor jeito de recomecar a atividade fisica sem se machucar?"
+    },
+    "trechos_citados": [
+      {
+        "fonte": "Guia de Atividade Física para a População Brasileira",
+        "texto": "Se você ainda não alcança as recomendações de quantidade de tempo para a prática de atividade física, não desista e aumente aos poucos a quantidade e a intensidade. Tenha em mente que fazer qualquer atividade física, no tempo e no lugar em que for possível, é melhor que não fazer nada.\n\nIncorpore a atividade física no seu dia a dia! Você lembra que falamos disso no Capítulo 1 - Entendendo a Atividade Física ?\n\nPlanejar a prática de atividade física é um bom começo. Identifique horários em sua rotina com maior chance para fazer atividade física.\n\nNa comunidade ou no município em que você mora ou frequenta, existem espaços ou equipamentos que possibilitam a prática de atividade física, como praças, quadras e parques, polos do Programa Academia da Saúde e escolas de esportes."
+      },
+      {
+        "fonte": "Guia de Atividade Física para a População Brasileira",
+        "texto": "No seu tempo livre: reserve algum tempo para fazer atividade física com os amigos, com a família ou sozinho, fazendo preferencialmente aquilo de que você gosta. Você pode caminhar, correr, dançar, nadar, pedalar, surfar, jogar futebol, vôlei, basquete, bocha, tênis, peteca ou frescobol, fazer ginástica, musculação, hidroginástica, yoga ou artes marciais, entre outras.\n\nNo seu deslocamento: sempre que possível, faça seus deslocamentos a pé ou de bicicleta, de skate, de patins ou de patinete (sem motor), por exemplo. Você pode fazer esses deslocamentos na sua ida e volta para o local onde estuda, para o trabalho, para a casa de amigos, para o mercado, para a Unidade Básica de Saúde e o polo do Programa Academia da Saúde. Procure fazer esses deslocamentos da forma mais segura e agradável possível.\n\ndeslocamentos da forma mais segura e agradável possível."
+      },
+      {
+        "fonte": "Guia de Atividade Física para a População Brasileira",
+        "texto": "Se você ainda não alcança as recomendações de quantidade de tempo para a prática de atividade física, não desista e aumente aos poucos a quantidade e a intensidade. Tenha em mente que fazer qualquer atividade física, no tempo e no lugar em que for possível, é melhor que não fazer nada.\n\nÉ importante lembrar que, no começo da prática rotineira de atividade física, é normal você sentir um pouco de dor muscular após a prática.\n\nIncorpore a atividade física no seu dia a dia! Você lembra que falamos disso no Capítulo 1 - Entendendo a Atividade Física ? Você pode inclusive fazer vários tipos de atividades físicas na sua própria casa.\n\nDiferentes tipos de atividade física podem ser feitos tranquilamente, caso você não tenha contraindicações. Escolha as atividades que lhe proporcionem satisfação e segurança."
+      }
+    ],
+    "fatos_usados": [
+      {
+        "id": 72,
+        "categoria": "objetivo_treino",
+        "area": "saude_fisica",
+        "texto": "quer voltar a treinar depois de meses parado",
+        "valido_desde": "2026-12-11T10:35:00.762054+00:00",
+        "origem": "chat"
+      },
+      {
+        "id": 73,
+        "categoria": "frequencia_treino",
+        "area": "saude_fisica",
+        "texto": "tem 20 minutos livres por dia",
+        "valido_desde": "2026-12-11T10:35:00.762509+00:00",
+        "origem": "chat"
+      }
+    ]
+  },
+  {
+    "id": "FD30",
+    "tipo": "agente",
+    "areas": [
+      "nutricao"
+    ],
+    "texto": "Para ganhar peso sem exagerar, uma ideia é deixar frutas frescas ou secas e castanhas ou nozes ao alcance das mãos, para beliscar de forma mais saudável. Como você costuma pular o café da manhã, vale saber que comer com regularidade e atenção ajuda quem quer ganhar peso. Mastigar mais vezes também ajuda: aumenta a concentração no ato de comer e prolonga a refeição, para aproveitar sabores e texturas. Vale lembrar que o consumo excessivo de qualquer alimento está ligado ao consumo involuntário de calorias e a maior risco de excesso de peso. ¹ ² ³",
+    "texto_com_marcadores": "Para ganhar peso sem exagerar, uma ideia é deixar frutas frescas ou secas e castanhas ou nozes ao alcance das mãos, para beliscar de forma mais saudável [T2][CONTEXTO]. Como você costuma pular o café da manhã, vale saber que comer com regularidade e atenção ajuda quem quer ganhar peso [CONTEXTO][T4]. Mastigar mais vezes também ajuda: aumenta a concentração no ato de comer e prolonga a refeição, para aproveitar sabores e texturas [T2]. Vale lembrar que o consumo excessivo de qualquer alimento está ligado ao consumo involuntário de calorias e a maior risco de excesso de peso [T3].",
+    "redacao": "aceita",
+    "segundos": 10.5,
+    "status": {
+      "nutricao": "llm_citacoes_validas"
+    },
+    "abstencao": false,
+    "pedido_individual": false,
+    "consulta_da_busca": {
+      "nutricao": "O que posso comer pra aumentar as calorias sem ficar estufado?"
+    },
+    "trechos_citados": [
+      {
+        "fonte": "Posicionamento sobre o tratamento nutricional do sobrepeso e da obesidade",
+        "texto": "substitutos de refeição controlados por porções, associado com LCD que inclui refeição(s) e lanche tradicional(s) .\n\nEstes métodos utilizados com a finalidade de elaborar a estrutura da dieta, através de plano alimentar organizado, são considerados bastante úteis para melhor adesão à LCD, pela praticidade e porque reduzem a necessidade de fazer escolhas alimentares, o que para alguns indivíduos pode ser uma tarefa difícil . Além disso, os substitutos de refeição podem aumentar a adesão à dieta por meio de uma porção controlada e maior conveniência .\n\nEmbora existam publicações que mostrem resultados positivos de curto prazo no peso corporal com dietas de redução de energia, na prática, tanto médicos, nutricionistas e pacientes costumam ficar desapontados com os resultados no longo prazo que mostram alta frequência de reganho de peso ."
+      },
+      {
+        "fonte": "Guia alimentar para a população brasileira",
+        "texto": "Muitas vezes, a necessidade de comer a qualquer hora, ou “beliscar”, surge ou se torna mais forte quando somos estimulados visualmente pela presença do alimento. Isso é particularmente evidente quando a fonte de estímulo consiste em alimentos ultraprocessados, como guloseimas, salgadinhos “de pacote” e outros produtos cujos ingredientes e formulação lhes dão sabor muito acentuado. Portanto, é recomendável evitar ter esses produtos ao alcance da mão, seja em casa, seja no ambiente de trabalho ou estudo. Boas opções para ter ao alcance das mãos são frutas frescas ou secas e castanhas ou nozes.\n\nAlgumas providências simples podem evitar que se coma de forma rápida e dispersiva.\n\nQuando mastigamos mais vezes os alimentos, naturalmente, aumentamos nossa concentração no ato de comer e prolongamos sua duração. Assim fazendo, também usufruímos de todo o prazer proporcionado pelos diferentes sabores e texturas dos alimentos e de suas preparações culinárias."
+      },
+      {
+        "fonte": "Desmistificando dúvidas sobre alimentação e nutrição: material de apoio para profissionais de saúde",
+        "texto": "Independentemente do tipo de alimento, deve ficar claro que a sua ingestão em excesso está relacionada ao consumo involuntário de calorias e maior risco de excesso de peso e consequências negativas para a saúde.\n\nEm relação à composição dos alimentos, há evidências concretas de que o elevado consumo de alimentos ultraprocessados ou de preparações com elevadas quantidades de açúcar, gordura e sal acarretam prejuízos para a saúde. O consumo livre ou exagerado destes alimentos, além de favorecer um balanço energético positivo, pode substituir alimentos saudáveis e contribuir para uma inadequação da alimentação."
+      },
+      {
+        "fonte": "Guia alimentar para a população brasileira",
+        "texto": "Essas três publicações fornecem as bases científicas que sustentam as recomendações deste guia quanto a comer com regularidade e atenção e quanto a evitar ambientes que estimulam o consumo excessivo de calorias.\n\nBRILLAT-SAVARIN, J-A. A fisiologia do gosto . São Paulo: Companhia das Letras, 1995.\n\nPOLLAN, M. Cozinhar : uma história natural da transformação. São Paulo: Instrínseca, 2014.\n\nEsses dois livros, distanciados quase duzentos anos (a primeira edição francesa do livro de Brillat-Savarin é de 1825), discorrem de modo magistral sobre a essencialidade da dimensão do prazer em todas as ações humanas relacionadas à alimentação, da escolha de alimentos à preparação de pratos, do desfrute da comida ao convívio com os seres queridos."
+      }
+    ],
+    "fatos_usados": [
+      {
+        "id": 75,
+        "categoria": "objetivo_alimentar",
+        "area": "nutricao",
+        "texto": "quer ganhar peso",
+        "valido_desde": "2026-12-11T10:35:09.573659+00:00",
+        "origem": "chat"
+      },
+      {
+        "id": 77,
+        "categoria": "jejum_horarios",
+        "area": "nutricao",
+        "texto": "costuma pular o café da manhã",
+        "valido_desde": "2026-12-11T10:35:09.574616+00:00",
+        "origem": "chat"
+      }
+    ]
+  }
+]
