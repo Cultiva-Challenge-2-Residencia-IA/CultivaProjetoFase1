@@ -24,6 +24,8 @@ Marcadores usam a posição física no PDF, começando em 1; a numeração impre
 
 > **Nota de conversão — página 1:** OCR automático: conferir integralmente; pode haver fotografia ou página sem texto.
 
+> **Nota de conversão — página 1:** Conferida contra o PDF original (11/12/2026): capa/folha de rosto ("Como estudar: Um guia breve", William J. Rapaport, tradução Daniel Ribeiro Rodrigues); conteúdo íntegro.
+
 > **Nota de conversão — página 1:** Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa.
 
 Como estudar: Um guia breve
@@ -44,6 +46,8 @@ Daniel Ribeiro Rodrigues
 
 > **Nota de conversão — página 2:** OCR automático: conferir integralmente; pode haver fotografia ou página sem texto.
 
+> **Nota de conversão — página 2:** Conferida contra o PDF original (11/12/2026): página em branco separadora de capítulo (0 caracteres nativos, 0 imagens).
+
 <!-- Página sem texto extraível; consultar PDF original. -->
 
 ---
@@ -54,40 +58,42 @@ Daniel Ribeiro Rodrigues
 
 [Conferir no original](../originais/rapaport-como-estudar-guia-breve-pt.pdf#page=3)
 
-# **Sum´ario**
+> **Nota de conversão — página 3:** Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa.
 
-|**1**|**Intr**|**oduc¸˜ao**|**5**|
+# **Sumário**
+
+|**1**|**Intr**|**odução**|**5**|
 |---|---|---|---|
 |**2**|**Ger**|**encie o seu tempo**|**7**|
 |**3**|**Tom**|**e notas durante a aula e reescreva-as em casa**|**9**|
 ||3.1|Tome notas . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .|.<br>9|
 ||3.2|Tome notas completas . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .|.<br>9|
-||3.3|Use abreviac¸˜oes . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .|.<br>9|
-||3.4|Organizac¸˜ao n˜ao importa . . . . . . . . . . . . . . . . . . . . . . . . . . . .|.<br>11|
-||3.5|Fac¸a perguntas e coment´arios<br>. . . . . . . . . . . . . . . . . . . . . . . . .|.<br>11|
+||3.3|Use abreviações . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .|.<br>9|
+||3.4|Organização não importa . . . . . . . . . . . . . . . . . . . . . . . . . . . .|.<br>11|
+||3.5|Faça perguntas e comentários<br>. . . . . . . . . . . . . . . . . . . . . . . . .|.<br>11|
 ||3.6|Copie suas notas em casa . . . . . . . . . . . . . . . . . . . . . . . . . . . .|.<br>11|
-||3.7|N˜ao tome notas usando o computador . . . . . . . . . . . . . . . . . . . . .|.<br>13|
-||3.8|N˜ao dependa das notas de aula do seu professor . . . . . . . . . . . . . . .|.<br>14|
+||3.7|Não tome notas usando o computador . . . . . . . . . . . . . . . . . . . . .|.<br>13|
+||3.8|Não dependa das notas de aula do seu professor . . . . . . . . . . . . . . .|.<br>14|
 ||3.9|Leituras adicionais . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .|.<br>14|
-|**4**|**Estu**|**de as mat´erias dif´ıceis primeiro e estude em um lugar tranquilo**|**15**|
+|**4**|**Estu**|**de as matérias difíceis primeiro e estude em um lugar tranquilo**|**15**|
 |**5**|**Leia**|**os textos ativamente e lentamente, antes e depois da aula**|**17**|
-||5.1|Leia ativamente, n˜ao passivamente<br>. . . . . . . . . . . . . . . . . . . . . .|.<br>17|
+||5.1|Leia ativamente, não passivamente<br>. . . . . . . . . . . . . . . . . . . . . .|.<br>17|
 ||5.2|Leia lentamente . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .|.<br>17|
 ||5.3|Destaque o texto na margem . . . . . . . . . . . . . . . . . . . . . . . . . .|.<br>19|
-||5.4|Fac¸a anotac¸˜oes na margem . . . . . . . . . . . . . . . . . . . . . . . . . . .|.<br>20|
+||5.4|Faça anotações na margem . . . . . . . . . . . . . . . . . . . . . . . . . . .|.<br>20|
 ||5.5|Mantenha um caderno<br>. . . . . . . . . . . . . . . . . . . . . . . . . . . . .|.<br>20|
-||5.6|Leia literatura r´apida e passivamente pela primeira vez . . . . . . . . . . .|.<br>20|
+||5.6|Leia literatura rápida e passivamente pela primeira vez . . . . . . . . . . .|.<br>20|
 ||5.7|Leia antes e depois da aula . . . . . . . . . . . . . . . . . . . . . . . . . . .|.<br>21|
-|**6**|**Fac¸a**|**a lic¸˜ao de casa**|**23**|
+|**6**|**Faça**|**a lição de casa**|**23**|
 |**7**|**Estu**|**de para as provas**|**25**|
-||7.1|N˜ao estude para as provas! . . . . . . . . . . . . . . . . . . . . . . . . . . .|.<br>25|
+||7.1|Não estude para as provas! . . . . . . . . . . . . . . . . . . . . . . . . . . .|.<br>25|
 ||7.2|Gerencie o seu tempo . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .|.<br>25|
-||7.3|Como_n˜ao_estudar . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .|.<br>26|
-||7.4|Fac¸a um resumo para estudar . . . . . . . . . . . . . . . . . . . . . . . . . .|.<br>27|
-||7.5|Escreva dissertac¸˜oes e resolva problemas de exemplo<br>. . . . . . . . . . . .|.<br>27|
-||7.6|Fac¸a “Flashcards”<br>. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .|.<br>27|
+||7.3|Como_não_estudar . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .|.<br>26|
+||7.4|Faça um resumo para estudar . . . . . . . . . . . . . . . . . . . . . . . . . .|.<br>27|
+||7.5|Escreva dissertações e resolva problemas de exemplo<br>. . . . . . . . . . . .|.<br>27|
+||7.6|Faça “Flashcards”<br>. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .|.<br>27|
 ||7.7|Pare de estudar quando se sentir confiante . . . . . . . . . . . . . . . . . .|.<br>28|
-|**8**|**Fac¸a**|**a prova**|**29**|
+|**8**|**Faça**|**a prova**|**29**|
 
 3
 
@@ -99,19 +105,21 @@ Daniel Ribeiro Rodrigues
 
 [Conferir no original](../originais/rapaport-como-estudar-guia-breve-pt.pdf#page=4)
 
-_Sum´ario_
+> **Nota de conversão — página 4:** Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa.
 
-|**9**|**Na**|**hora de fazer pesquisa e escrever relat´orios**|**31**|
+_Sumário_
+
+|**9**|**Na**|**hora de fazer pesquisa e escrever relatórios**|**31**|
 |---|---|---|---|
 ||9.1|Escolha o tema com cuidado . . . . . . . . . . . . . . . . . . . .|. . . . . . .<br>31|
 ||9.2|Pesquise<br>. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .|. . . . . . .<br>31|
-||9.3|Fac¸a um esboc¸o<br>. . . . . . . . . . . . . . . . . . . . . . . . . . .|. . . . . . .<br>31|
-||9.4|Escreva, utilizando seu esboc¸o . . . . . . . . . . . . . . . . . . .|. . . . . . .<br>32|
+||9.3|Faça um esboço<br>. . . . . . . . . . . . . . . . . . . . . . . . . . .|. . . . . . .<br>31|
+||9.4|Escreva, utilizando seu esboço . . . . . . . . . . . . . . . . . . .|. . . . . . .<br>32|
 ||9.5|Edite<br>. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .|. . . . . . .<br>32|
 ||9.6|Gerencie seu tempo . . . . . . . . . . . . . . . . . . . . . . . . .|. . . . . . .<br>32|
 ||9.7|Alguns artigos online interessantes sobre a escrita . . . . . . . .|. . . . . . .<br>33|
 |**10 **|**Eu**|**realmente tenho de fazer tudo isto?**|**35**|
-|**11 **|**Exi**|**stem outros sites que d˜ao dicas de estudo?**|**37**|
+|**11 **|**Exi**|**stem outros sites que dão dicas de estudo?**|**37**|
 
 4
 
@@ -123,11 +131,13 @@ _Sum´ario_
 
 [Conferir no original](../originais/rapaport-como-estudar-guia-breve-pt.pdf#page=5)
 
-# **1 Introduc¸˜ao**
+> **Nota de conversão — página 5:** Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa.
 
-Acredita-se que todos n´os temos um “estilo de aprendizagem” diferente.
+# **1 Introdução**
 
-- Se vocˆe acredita na existˆencia e na validade dos estilos de aprendizagem, ent˜ao vocˆe pode se interessar em algumas das seguintes referˆencias:
+Acredita-se que todos nós temos um “estilo de aprendizagem” diferente.
+
+- Se você acredita na existência e na validade dos estilos de aprendizagem, então você pode se interessar em algumas das seguintes referências:
 
    - <u>Claxton & Murell 1987,</u>
 
@@ -145,23 +155,23 @@ Acredita-se que todos n´os temos um “estilo de aprendizagem” diferente.
 
    - Para algumas ferramentas direcionadas para diferentes estilos de aprendizagem, veja: “100 Helpful Web Tools for Every Kind of Learner”.
 
-- **Entretanto n˜ao existem evidˆencias que justifiquem o seu uso!** O principal estudo ´e o de Pashler, et al. 2009; veja tamb´em Glenn 2009/2010.
+- **Entretanto não existem evidências que justifiquem o seu uso!** O principal estudo é o de Pashler, et al. 2009; veja também Glenn 2009/2010.
 
-Mas, com certeza, todos n´os temos um “estilo de estudo” diferente.
+Mas, com certeza, todos nós temos um “estilo de estudo” diferente.
 
-**Mais importante, a forma que vocˆe est´a estudando agora pode n˜ao ser a melhor para vocˆe:** como pode saber? F´acil: se as suas notas n˜ao s˜ao as que gostaria de ter, ent˜ao vocˆe provavelmente precisa mudar sua forma de estudo!
+**Mais importante, a forma que você está estudando agora pode não ser a melhor para você:** como pode saber? Fácil: se as suas notas não são as que gostaria de ter, então você provavelmente precisa mudar sua forma de estudo!
 
 Um esclarecimento importante antes que comecemos:
 
-### **“Estudar” n˜ao ´e o mesmo que “fazer a lic¸˜ao de casa”!**
+### **“Estudar” não é o mesmo que “fazer a lição de casa”!**
 
-Estudar pode _incluir_ fazer a lic¸˜ao de casa, mas tamb´em ´e muito mais, como vocˆe ver´a. (Ent˜ao, se vocˆe disser que n˜ao tem lic¸˜ao de casa e que, portanto, n˜ao pode ou n˜ao tem que estudar, vocˆe est´a errado!).
+Estudar pode _incluir_ fazer a lição de casa, mas também é muito mais, como você verá. (Então, se você disser que não tem lição de casa e que, portanto, não pode ou não tem que estudar, você está errado!).
 
-Eu lhe darei algumas sugest˜oes sobre como estudar eficientemente. Elas funcionaram para mim quando eu estava no ensino m´edio, na faculdade, e na p´os-graduac¸˜ao.
+Eu lhe darei algumas sugestões sobre como estudar eficientemente. Elas funcionaram para mim quando eu estava no ensino médio, na faculdade, e na pós-graduação.
 
-N˜ao somente isso, mas elas funcionaram igualmente bem para mim em mat´erias das ciˆencias humanas (como filosofia e literatura) e em mat´erias das ciˆencias exatas (como matem´atica e ciˆencia da computac¸˜ao).
+Não somente isso, mas elas funcionaram igualmente bem para mim em matérias das ciências humanas (como filosofia e literatura) e em matérias das ciências exatas (como matemática e ciência da computação).
 
-Mas, na medida que o estilo de aprendizagem de todos n´os pode ser diferente, algumas das minhas sugest˜oes podem n˜ao funcionar para vocˆe, pelo menos n˜ao sem algumas modificac¸˜oes
+Mas, na medida que o estilo de aprendizagem de todos nós pode ser diferente, algumas das minhas sugestões podem não funcionar para você, pelo menos não sem algumas modificações
 
 5
 
@@ -173,11 +183,13 @@ Mas, na medida que o estilo de aprendizagem de todos n´os pode ser diferente, a
 
 [Conferir no original](../originais/rapaport-como-estudar-guia-breve-pt.pdf#page=6)
 
-_1 Introduc¸˜ao_
+> **Nota de conversão — página 6:** Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa.
 
-individuais. Mesmo assim, eu lhe pec¸o que as tente. A maioria dos estudantes bem sucedidos as usam (ou alguma variac¸˜ao sutil delas).
+_1 Introdução_
 
-Por favor, fique `a vontade para me mandar sugest˜oes de estudo que funcionaram para vocˆe. Eu tentarei inclu´ı-las em futuras vers˜oes deste guia.
+individuais. Mesmo assim, eu lhe peço que as tente. A maioria dos estudantes bem sucedidos as usam (ou alguma variação sutil delas).
+
+Por favor, fique à vontade para me mandar sugestões de estudo que funcionaram para você. Eu tentarei incluí-las em futuras versões deste guia.
 
 6
 
@@ -189,23 +201,25 @@ Por favor, fique `a vontade para me mandar sugest˜oes de estudo que funcionaram
 
 [Conferir no original](../originais/rapaport-como-estudar-guia-breve-pt.pdf#page=7)
 
+> **Nota de conversão — página 7:** Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa.
+
 # **2 Gerencie o seu tempo**
 
-A faculdade ´e um emprego de tempo integral. E gerenciar o seu tempo ´e importante.
+A faculdade é um emprego de tempo integral. E gerenciar o seu tempo é importante.
 
-- Se vocˆe tem um emprego “de verdade” depois da faculdade que vocˆe faz s´o por prazer (ou por algum dinheiro extra), ou se vocˆe participa de alguma atividade extracurricular (seja ela relacionada `a faculdade ou n˜ao), mantenha suas prioridades em mente:
+- Se você tem um emprego “de verdade” depois da faculdade que você faz só por prazer (ou por algum dinheiro extra), ou se você participa de alguma atividade extracurricular (seja ela relacionada à faculdade ou não), mantenha suas prioridades em mente:
 
-### **Sua educac¸˜ao deve vir em primeiro lugar!**
+### **Sua educação deve vir em primeiro lugar!**
 
-- Se vocˆe tem que trabalhar (caso precise se manter), vocˆe deve perceber as limitac¸˜oes que isto ocasiona no seu tempo de estudo.
+- Se você tem que trabalhar (caso precise se manter), você deve perceber as limitações que isto ocasiona no seu tempo de estudo.
 
-Qanto tempo deve-se dedicar aos estudos? Uma pesquisa recente da _Chronicle of Higher Education_ sugeriu que os estudantes n˜ao estudam o suficiente. Ent˜ao, quanto ´e o suficiente? Se vocˆe assumir que a sua educac¸˜ao ´e um emprego de per´ıodo integral, ent˜ao vocˆe deve dedicar-se a ela por pelo menos 40 horas por semana. Suponhamos que um cr´edito acadˆemico seja equivalente a uma hora por semana. Ent˜ao, se vocˆe faz 15 cr´editos, vocˆe passa por volta de 15 horas por semana na sala de aula. Subtraindo isso de 40, temos 25 horas que vocˆe deve passar estudando em casa (ou na biblioteca).
+Qanto tempo deve-se dedicar aos estudos? Uma pesquisa recente da _Chronicle of Higher Education_ sugeriu que os estudantes não estudam o suficiente. Então, quanto é o suficiente? Se você assumir que a sua educação é um emprego de período integral, então você deve dedicar-se a ela por pelo menos 40 horas por semana. Suponhamos que um crédito acadêmico seja equivalente a uma hora por semana. Então, se você faz 15 créditos, você passa por volta de 15 horas por semana na sala de aula. Subtraindo isso de 40, temos 25 horas que você deve passar estudando em casa (ou na biblioteca).
 
-Vocˆe deve espalh´a-las durante a semana. Suponha que vocˆe decida estudar de domingo at´e quinta-feira `a noite, deixando as sextas e s´abados livres (isto ´e, sem estudo). Dividindo essas 25 horas por esses 5 dias temos 5 horas de estudo por noite. Se vocˆe acha que ´e demais, ent˜ao planeje estudar `a tarde tamb´em, ou em parte do s´abado.
+Você deve espalhá-las durante a semana. Suponha que você decida estudar de domingo até quinta-feira à noite, deixando as sextas e sábados livres (isto é, sem estudo). Dividindo essas 25 horas por esses 5 dias temos 5 horas de estudo por noite. Se você acha que é demais, então planeje estudar à tarde também, ou em parte do sábado.
 
-O que foi dito acima s˜ao somente exemplos. Se vocˆe estiver fazendo um curso independente de 3 cr´editos, mas somente se encontra com o seu professor durante 1 hora por semana, ent˜ao vocˆe deve adicionar as 2 horas extras ao seu estudo em casa. Caso vocˆe trabalhe para ganhar algum dinheiro, subtraia suas horas de trabalho do seu _tempo livre_ , n˜ao do seu tempo de estudo! (Caso n˜ao queira fazer isso, ent˜ao considere sair do seu emprego ou reduzir o n´umero de disciplinas que est´a matriculado).
+O que foi dito acima são somente exemplos. Se você estiver fazendo um curso independente de 3 créditos, mas somente se encontra com o seu professor durante 1 hora por semana, então você deve adicionar as 2 horas extras ao seu estudo em casa. Caso você trabalhe para ganhar algum dinheiro, subtraia suas horas de trabalho do seu _tempo livre_ , não do seu tempo de estudo! (Caso não queira fazer isso, então considere sair do seu emprego ou reduzir o número de disciplinas que está matriculado).
 
-Caso, por exemplo, vocˆe seja um estudante de meio per´ıodo (digamos) fazendo trˆes mat´erias que equivalem a um total de 9 cr´editos e trabalhando (digamos) 20 horas por semana, ent˜ao vocˆe tem 20 horas por semana para poder dedicar-se aos seus estudos (40 horas de uma semana de trabalho t´ıpica menos 20 horas do seu emprego). Os 9 cr´editos equivalem a mais ou menos 9 horas de aulas. Ent˜ao, 20 - 9 = 11 horas de estudo em casa. Isto ´e mais ou menos 2,2 horas (2 horas e 12 minutos, para ser mais preciso) por dia (numa semana de 5 dias, assumindo que os s´abados e domingos n˜ao ser˜ao usados para estudo), ou mais ou menos 0,7 horas (42 minutos) por mat´eria, no caso de 3 mat´erias.
+Caso, por exemplo, você seja um estudante de meio período (digamos) fazendo três matérias que equivalem a um total de 9 créditos e trabalhando (digamos) 20 horas por semana, então você tem 20 horas por semana para poder dedicar-se aos seus estudos (40 horas de uma semana de trabalho típica menos 20 horas do seu emprego). Os 9 créditos equivalem a mais ou menos 9 horas de aulas. Então, 20 - 9 = 11 horas de estudo em casa. Isto é mais ou menos 2,2 horas (2 horas e 12 minutos, para ser mais preciso) por dia (numa semana de 5 dias, assumindo que os sábados e domingos não serão usados para estudo), ou mais ou menos 0,7 horas (42 minutos) por matéria, no caso de 3 matérias.
 
 7
 
@@ -217,23 +231,25 @@ Caso, por exemplo, vocˆe seja um estudante de meio per´ıodo (digamos) fazendo
 
 [Conferir no original](../originais/rapaport-como-estudar-guia-breve-pt.pdf#page=8)
 
+> **Nota de conversão — página 8:** Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa.
+
 _2 Gerencie o seu tempo_
 
-Se isso ainda parece demais, considere a diferenc¸a entre as mat´erias do ensino m´edio e as mat´erias da faculdade. No caso de uma mat´eria t´ıpica do ensino m´edio, as aulas s˜ao todos os dias, por mais ou menos 5 horas por semana. Mas, numa mat´eria t´ıpica da faculdade, as aulas duram mais ou menos 3 horas por semana, e mesmo assim esta almeja ser mais intensiva que uma mat´eria do ensino m´edio. Isso acontece porque na faculdade espera-se que vocˆe dedique mais do seu pr´oprio tempo aos estudos.
+Se isso ainda parece demais, considere a diferença entre as matérias do ensino médio e as matérias da faculdade. No caso de uma matéria típica do ensino médio, as aulas são todos os dias, por mais ou menos 5 horas por semana. Mas, numa matéria típica da faculdade, as aulas duram mais ou menos 3 horas por semana, e mesmo assim esta almeja ser mais intensiva que uma matéria do ensino médio. Isso acontece porque na faculdade espera-se que você dedique mais do seu próprio tempo aos estudos.
 
-Defina uma nota como objetivo. Se vocˆe n˜ao a conseguir, diminua atividades que n˜ao estejam relacionadas com a faculdade. (Caso vocˆe n˜ao possa, porque vocˆe trabalha para se sustentar, ent˜ao considere tornar-se um estudante de meio per´ıodo).
+Defina uma nota como objetivo. Se você não a conseguir, diminua atividades que não estejam relacionadas com a faculdade. (Caso você não possa, porque você trabalha para se sustentar, então considere tornar-se um estudante de meio período).
 
 Veja abaixo algumas dicas de como gerenciar o seu tempo durante as provas.
 
-Veja abaixo algumas dicas de como gerenciar o seu tempo quando vocˆe tem de fazer trabalhos.
+Veja abaixo algumas dicas de como gerenciar o seu tempo quando você tem de fazer trabalhos.
 
-Para alguns sites sobre gerenciamento de tempo, dˆe uma olhada em:
+Para alguns sites sobre gerenciamento de tempo, dê uma olhada em:
 
 - “How to be Punctual” (Como ser pontual).
 
-- … ou fac¸a uma pesquisa no Google sobre “time management” (gerenciamento de tempo) para mais ideias.
+- … ou faça uma pesquisa no Google sobre “time management” (gerenciamento de tempo) para mais ideias.
 
-- V´arios calend´arios, agendas, etc., para serem impressos podem ser encontrados em <u>ePrintableCalendars.com</u> e timeanddate.com.
+- Vários calendários, agendas, etc., para serem impressos podem ser encontrados em <u>ePrintableCalendars.com</u> e timeanddate.com.
 
 - Marie, Niclas (2014), “Tips for Making & Following a Study Schedule”.
 
@@ -247,27 +263,29 @@ Para alguns sites sobre gerenciamento de tempo, dˆe uma olhada em:
 
 [Conferir no original](../originais/rapaport-como-estudar-guia-breve-pt.pdf#page=9)
 
+> **Nota de conversão — página 9:** Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa.
+
 # **3 Tome notas durante a aula e reescreva-as em casa**
 
 ## **3.1 Tome notas**
 
-Um bom estudo em casa comec¸a com boas notas tomadas durante a aula. Do mesmo modo que temos estilos de aprendizado diferente, professores diferentes tˆem estilos de ensino diferente (e muitas vezes esses ´ultimos se chocam com os estilos de aprendizagem dos alunos!): alguns professores s˜ao mais te´oricos, outros estimulam discuss˜oes, outros “facilitam” o trabalho individual (como num laborat´orio, por exemplo), etc. Consequentemente, diferentes estilos de aula exigir˜ao versatilidade na hora de tomar notas. Mas, as sugest˜oes aqui descritas s˜ao gerais o suficiente para funcionar na maioria das situac¸˜oes.
+Um bom estudo em casa começa com boas notas tomadas durante a aula. Do mesmo modo que temos estilos de aprendizado diferente, professores diferentes têm estilos de ensino diferente (e muitas vezes esses últimos se chocam com os estilos de aprendizagem dos alunos!): alguns professores são mais teóricos, outros estimulam discussões, outros “facilitam” o trabalho individual (como num laboratório, por exemplo), etc. Consequentemente, diferentes estilos de aula exigirão versatilidade na hora de tomar notas. Mas, as sugestões aqui descritas são gerais o suficiente para funcionar na maioria das situações.
 
 ## **3.2 Tome notas completas**
 
-A ideia de tomar boas notas durante a aula ´e _escrever o m´aximo poss´ıvel_ . Existem muitas raz˜oes para fazer anotac¸˜oes da forma mais completa poss´ıvel:
+A ideia de tomar boas notas durante a aula é _escrever o máximo possível_ . Existem muitas razões para fazer anotações da forma mais completa possível:
 
-1. Forc¸ar-se a prestar atenc¸˜ao no que est´a acontecendo na aula.
+1. Forçar-se a prestar atenção no que está acontecendo na aula.
 
 2. Manter-se acordado (!).
 
 3. Ter de lembrar menos coisas.
 
-Vocˆe deve se concentrar em _fazer anotac¸˜oes_ ou se concentrar em _entender_ o que vocˆe est´a aprendendo? Paradoxalmente, eu preferiria fazer anotac¸˜oes do que entender! Entender pode vir depois, quando vocˆe revisar suas notas. Mas, se vocˆe fez anotac¸˜oes incompletas, vai ser mais dif´ıcil aprender o que n˜ao anotou.
+Você deve se concentrar em _fazer anotações_ ou se concentrar em _entender_ o que você está aprendendo? Paradoxalmente, eu preferiria fazer anotações do que entender! Entender pode vir depois, quando você revisar suas notas. Mas, se você fez anotações incompletas, vai ser mais difícil aprender o que não anotou.
 
-## **3.3 Use abreviac¸˜oes**
+## **3.3 Use abreviações**
 
-Fazer anotac¸˜oes completas requer que vocˆe escreva rapidamente, e como consequˆencia, que _use abreviac¸˜oes_ . Aqui est˜ao algumas que eu uso (muitas das quais eu copiei de outros alunos e professores), para lhe dar uma ideia de como vocˆe pode fazer abreviac¸˜oes. Se vocˆe manda mensagens de texto pelo celular, ent˜ao sabe de que tipo de abreviac¸˜oes eu estou falando. Useas quando for tomar notas durante a aula!
+Fazer anotações completas requer que você escreva rapidamente, e como consequência, que _use abreviações_ . Aqui estão algumas que eu uso (muitas das quais eu copiei de outros alunos e professores), para lhe dar uma ideia de como você pode fazer abreviações. Se você manda mensagens de texto pelo celular, então sabe de que tipo de abreviações eu estou falando. Useas quando for tomar notas durante a aula!
 
 9
 
@@ -279,9 +297,11 @@ Fazer anotac¸˜oes completas requer que vocˆe escreva rapidamente, e como cons
 
 [Conferir no original](../originais/rapaport-como-estudar-guia-breve-pt.pdf#page=10)
 
+> **Nota de conversão — página 10:** Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa.
+
 _3 Tome notas durante a aula e reescreva-as em casa_
 
-**ABREVIAC¸AO**<sup>**˜**</sup> **SIGNIFICADO** ent. entre conc. conceito pd. poder compt. computac¸˜ao comptl. computacional compl. completo descr. descric¸˜ao fn. func¸˜ao hum. humano …ndo (ex.: contndo) …ando (continuando) …l (ex.: comptl) …al (computacional) l´ıng. l´ıngua sign. significa sigdo. significado abrev. abreviac¸˜ao N.B. _nota bene_ /note bem propos. proposic¸˜ao prop. propriedade re. sobre (do Latim) rel. relac¸˜ao perg. pergunta …r (ex.: compr) …or (computador) dv. deve `as v. `as vezes af. afirmac¸˜ao id. ideia c/ com s/ sem fz. fazer ql. qual & e _∨_ ou (s´ımbolo l´ogico) _¬_ n˜ao/negac¸˜ao (s´ımbolo l´ogico) _⋄_ poss´ıvel/possibilidade (s´ımbolo l´ogico) □ necess´ario/necessariamente (s´ımbolo l´ogico) _∀_ todo/para todo/para cada (s´ımbolo l´ogico) _∃_ algum/h´a/existe/existem (s´ımbolo l´ogico)
+**ABREVIAÇÃO** **SIGNIFICADO** ent. entre conc. conceito pd. poder compt. computação comptl. computacional compl. completo descr. descrição fn. função hum. humano …ndo (ex.: contndo) …ando (continuando) …l (ex.: comptl) …al (computacional) líng. língua sign. significa sigdo. significado abrev. abreviação N.B. _nota bene_ /note bem propos. proposição prop. propriedade re. sobre (do Latim) rel. relação perg. pergunta …r (ex.: compr) …or (computador) dv. deve às v. às vezes af. afirmação id. ideia c/ com s/ sem fz. fazer ql. qual & e _∨_ ou (símbolo lógico) _¬_ não/negação (símbolo lógico) _⋄_ possível/possibilidade (símbolo lógico) □ necessário/necessariamente (símbolo lógico) _∀_ todo/para todo/para cada (símbolo lógico) _∃_ algum/há/existe/existem (símbolo lógico)
 
 10
 
@@ -293,29 +313,31 @@ _3 Tome notas durante a aula e reescreva-as em casa_
 
 [Conferir no original](../originais/rapaport-como-estudar-guia-breve-pt.pdf#page=11)
 
-_3.4 Organizac¸˜ao n˜ao importa_
+> **Nota de conversão — página 11:** Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa.
 
-Uma ideia relacionada baseia-se num sistema de taquigrafia chamado de Speedwriting. Haviam an´uncios no metrˆo de Nova York que tinham algo mais ou menos assim (em inglˆes):
+_3.4 Organização não importa_
+
+Uma ideia relacionada baseia-se num sistema de taquigrafia chamado de Speedwriting. Haviam anúncios no metrô de Nova York que tinham algo mais ou menos assim (em inglês):
 
 if u cn rd ths, u cn lrn spdwrtg
 
-A ideia principal das abreviac¸˜oes ´e usar abreviac¸˜oes que fac¸am sentido para _vocˆe_ . Vocˆe pode colocar uma legenda na margem do seu caderno para indicar quaisquer abreviac¸˜oes que vocˆe fizer.
+A ideia principal das abreviações é usar abreviações que façam sentido para _você_ . Você pode colocar uma legenda na margem do seu caderno para indicar quaisquer abreviações que você fizer.
 
-## **3.4 Organizac¸˜ao n˜ao importa**
+## **3.4 Organização não importa**
 
-Outra ideia chave das anotac¸˜oes ´e que vocˆe n˜ao tem que ser _organizado_ ; vocˆe s´o precisa escrever de forma _leg´ıvel o suficiente_ para poder ler suas anotac¸˜oes algumas horas (ou, no m´aximo, alguns dias) depois. A raz˜ao disso ficar´a clara depois.
+Outra ideia chave das anotações é que você não tem que ser _organizado_ ; você só precisa escrever de forma _legível o suficiente_ para poder ler suas anotações algumas horas (ou, no máximo, alguns dias) depois. A razão disso ficará clara depois.
 
-## **3.5 Fac¸a perguntas e coment´arios**
+## **3.5 Faça perguntas e comentários**
 
-Se vocˆe tem uma pergunta ou se algo vem `a mente enquanto toma notas, existem duas escolhas: vocˆe pode contribuir para a discuss˜ao em sala de aula fazendo a sua pergunta ou coment´ario. Ou vocˆe pode anotar sua pergunta ou coment´ario nas suas notas. Eu sempre sugiro que se fac¸a esta ´ultima opc¸˜ao, mas tamb´em a primeira sempre que poss´ıvel. Uma raz˜ao para que vocˆe sempre coloque a pergunta ou coment´ario nas suas anotac¸˜oes ´e que vocˆe n˜ao a esquecer´a; vocˆe sempre poder´a fazˆe-la depois, seja na aula ou pessoalmente para o professor ou um colega. Outra raz˜ao, claro, ´e que _caso_ decida fazˆe-la durante a aula, ela deve se tornar parte das notas de aula do dia! Uma t´ecnica que uso para distinguir minhas pr´oprias perguntas ou coment´arios do resto das notas ´e coloc´a-las na margem e/ou delimit´a-las com colchetes grandes **[** assim **]** .
+Se você tem uma pergunta ou se algo vem à mente enquanto toma notas, existem duas escolhas: você pode contribuir para a discussão em sala de aula fazendo a sua pergunta ou comentário. Ou você pode anotar sua pergunta ou comentário nas suas notas. Eu sempre sugiro que se faça esta última opção, mas também a primeira sempre que possível. Uma razão para que você sempre coloque a pergunta ou comentário nas suas anotações é que você não a esquecerá; você sempre poderá fazê-la depois, seja na aula ou pessoalmente para o professor ou um colega. Outra razão, claro, é que _caso_ decida fazê-la durante a aula, ela deve se tornar parte das notas de aula do dia! Uma técnica que uso para distinguir minhas próprias perguntas ou comentários do resto das notas é colocá-las na margem e/ou delimitá-las com colchetes grandes **[** assim **]** .
 
-A prop´osito, caso vocˆe tenha uma pergunta, especialmente se vocˆe precisa de explicac¸˜ao sobre algo que o professor disse ou escreveu (possivelmente porque estava inaud´ıvel ou ileg´ıvel), _pergunte_ ! _N˜ao_ fique com medo de perguntar! Eu lhe garanto que haver´a pelo menos outro colega na sala (geralmente mais que um) que ficar´a extremamente grato por vocˆe ter feito a exata pergunta que ele tinha medo de perguntar, e ele o ver´a como s´abio e corajoso por ter perguntado (assim como o professor!).
+A propósito, caso você tenha uma pergunta, especialmente se você precisa de explicação sobre algo que o professor disse ou escreveu (possivelmente porque estava inaudível ou ilegível), _pergunte_ ! _Não_ fique com medo de perguntar! Eu lhe garanto que haverá pelo menos outro colega na sala (geralmente mais que um) que ficará extremamente grato por você ter feito a exata pergunta que ele tinha medo de perguntar, e ele o verá como sábio e corajoso por ter perguntado (assim como o professor!).
 
 ## **3.6 Copie suas notas em casa**
 
-Veja que esta sec¸˜ao ´e intitulada “Tome notas durante a aula e reescreva-as em casa”; o t´ıtulo _n˜ao_ ´e “Tome notas durante a aula e estude-as em casa”. Claro que vocˆe deve estudar suas notas de aula em casa; mas somente (re) _lˆe-las_ ´e muito passivo. Um dos objetivos deste guia ´e destacar que o estudo deve ser _ativo_ . E muito f´acil<sup>´</sup> _somente_ ler passivamente e deixar que sua mente viaje ou at´e mesmo dormir.
+Veja que esta seção é intitulada “Tome notas durante a aula e reescreva-as em casa”; o título _não_ é “Tome notas durante a aula e estude-as em casa”. Claro que você deve estudar suas notas de aula em casa; mas somente (re) _lê-las_ é muito passivo. Um dos objetivos deste guia é destacar que o estudo deve ser _ativo_ . É muito fácil _somente_ ler passivamente e deixar que sua mente viaje ou até mesmo dormir.
 
-Al´em disso, muitas vezes as anotac¸˜oes est˜ao incompletas ou superficiais; somente lˆe-las n˜ao ajuda. Alguns dias ou meses depois de feitas, elas podem muito bem estar ileg´ıveis ou
+Além disso, muitas vezes as anotações estão incompletas ou superficiais; somente lê-las não ajuda. Alguns dias ou meses depois de feitas, elas podem muito bem estar ilegíveis ou
 
 11
 
@@ -327,17 +349,19 @@ Al´em disso, muitas vezes as anotac¸˜oes est˜ao incompletas ou superficiais;
 
 [Conferir no original](../originais/rapaport-como-estudar-guia-breve-pt.pdf#page=12)
 
+> **Nota de conversão — página 12:** Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa.
+
 _3 Tome notas durante a aula e reescreva-as em casa_
 
-incompreens´ıveis. Finalmente, se vocˆe n˜ao fizer algo ativo com suas anotac¸˜oes, vocˆe corre o risco de ter anotac¸˜oes desorganizadas ou de perdˆe-las.
+incompreensíveis. Finalmente, se você não fizer algo ativo com suas anotações, você corre o risco de ter anotações desorganizadas ou de perdê-las.
 
-O que eu sugiro ´e que vocˆe _estude suas anotac¸˜oes reescrevendo-as_ . Para cada mat´eria, compre um caderno separado daquele que vocˆe toma notas. Para as suas anotac¸˜oes permanentes (i.e., reescritas), eu recomendo um caderno que tenha folhas presas, como um caderno brochura ou espiral, n˜ao um caderno com folhas destac´aveis. Ent˜ao, o mais r´apido poss´ıvel depois da aula (de preferˆencia na mesma noite ou na pr´oxima), copie suas anotac¸˜oes para o carderno permanente.
+O que eu sugiro é que você _estude suas anotações reescrevendo-as_ . Para cada matéria, compre um caderno separado daquele que você toma notas. Para as suas anotações permanentes (i.e., reescritas), eu recomendo um caderno que tenha folhas presas, como um caderno brochura ou espiral, não um caderno com folhas destacáveis. Então, o mais rápido possível depois da aula (de preferência na mesma noite ou na próxima), copie suas anotações para o carderno permanente.
 
-A ideia principal por tr´as de reescrever suas notas de aula “brutas” (al´em de deix´a-las mais leg´ıveis e organizadas) ´e que o simples ato de copi´a-las ´e uma das melhores formas de estud´alas! Um estudo mais aprofundado das suas notas de aula pode ent˜ao ser feito a partir destas notas “permanentes”, que s˜ao mais limpas, mais leg´ıveis, mais organizadas e mais completas. Vocˆe encontrar´a algumas dicas de como fazer isso mais tarde.
+A ideia principal por trás de reescrever suas notas de aula “brutas” (além de deixá-las mais legíveis e organizadas) é que o simples ato de copiá-las é uma das melhores formas de estudálas! Um estudo mais aprofundado das suas notas de aula pode então ser feito a partir destas notas “permanentes”, que são mais limpas, mais legíveis, mais organizadas e mais completas. Você encontrará algumas dicas de como fazer isso mais tarde.
 
-Use esta oportunidade para preencher as lacunas da sua mem´oria enquanto elas ainda est˜ao frescas. Vocˆe pode descobrir que tem d´uvidas, talvez algo que vocˆe n˜ao conseguiu acompanhar ou entender, ou at´e mesmo uma pergunta “substancial”. Se sim, ´otimo! Anote sua pergunta e pergunte-a na pr´oxima aula.
+Use esta oportunidade para preencher as lacunas da sua memória enquanto elas ainda estão frescas. Você pode descobrir que tem dúvidas, talvez algo que você não conseguiu acompanhar ou entender, ou até mesmo uma pergunta “substancial”. Se sim, ótimo! Anote sua pergunta e pergunte-a na próxima aula.
 
-Use esta oportunidade para (re)organizar suas anotac¸˜oes de forma mais l´ogica ou coerente. Vocˆe pode escrever suas anotac¸˜oes permanentes em forma de t´opicos se achar melhor: n˜ao precisa seguir nenhum tipo “oficial” ou formal de t´opicos (ex.: usar o formato I.A.1.(a)(i) ou a regra (meio boba) que diz que sempre tem de haver pelo menos duas subsec¸˜oes, nunca somente uma), afinal de contas, estas s˜ao as _suas_ anotac¸˜oes. Pessoalmente, eu gosto de numerar as ideias principais (e separ´a-las com uma linha), recuando os t´opicos que contˆem detalhes:
+Use esta oportunidade para (re)organizar suas anotações de forma mais lógica ou coerente. Você pode escrever suas anotações permanentes em forma de tópicos se achar melhor: não precisa seguir nenhum tipo “oficial” ou formal de tópicos (ex.: usar o formato I.A.1.(a)(i) ou a regra (meio boba) que diz que sempre tem de haver pelo menos duas subseções, nunca somente uma), afinal de contas, estas são as _suas_ anotações. Pessoalmente, eu gosto de numerar as ideias principais (e separá-las com uma linha), recuando os tópicos que contêm detalhes:
 
 1. Ideia principal 1
 
@@ -369,17 +393,19 @@ etc.
 
 [Conferir no original](../originais/rapaport-como-estudar-guia-breve-pt.pdf#page=13)
 
-_3.7 N˜ao tome notas usando o computador_
+> **Nota de conversão — página 13:** Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa.
 
-## **3.7 N˜ao tome notas usando o computador**
+_3.7 Não tome notas usando o computador_
 
-A prop´osito, _n˜ao recomendo_ tomar notas usando um notebook _durante a aula_ . Vocˆe n˜ao deve fazer isto ao menos que digite _muito bem_ e saiba todos os atalhos do seu editor ou processador de texto “de cor”. (De qualquer forma, digitar pode ser bem barulhento e incomodar seus colegas de classe!).
+## **3.7 Não tome notas usando o computador**
 
-Digitar notas de aula num computador pode ser inconsistente com a minha recomendac¸˜ao de reescrever suas notas de aula. Reescrever num computador pode ter algumas vantagens em termos de monitorar suas notas ou, especialmente, em procur´a-las. E, claro, vocˆe pode _editar_ um arquivo de computador depois, mas editar n˜ao ´e o mesmo que _copiar_ , e estou recomendando copiar como um meio de estudo (por uma raz˜ao, isso lhe forc¸a a (re)ler todas as suas notas). Claro, vocˆe _pode_ copiar suas notas brutas num arquivo de computador mais organizado; isso depende do gosto de cada um, mas eu percebo que tenho uma maior compreens˜ao do que escrevo se eu anotar do que se eu digitar. (Como Usama Fayyad disse: os computadores s˜ao “´otimos em armazenar informac¸˜oes, mas nem tanto em registrar ideias impremeditadas, pensamentos e sentimentos. Por isso, o papel ainda ´e muito superior. Vocˆe pode segur´a-lo, dobr´a-lo, coloc´a-lo no bolso, olh´a-lo depois quando for conveniente” (como citado em <u>Swerdlow 1999:</u> 130)). Al´em disso, as suas anotac¸˜oes devem ser principalmente usadas para fazer um resumo que servir´a como <u>guia de estudo para as provas.</u> Nesse caso, anotac¸˜oes feitas a m˜ao servem t˜ao bem como anotac¸˜oes digitadas, especialmente caso vocˆe se sinta tentado a resumir somente copiando e colando de um arquivo de computador do que reescrevendo.
+A propósito, _não recomendo_ tomar notas usando um notebook _durante a aula_ . Você não deve fazer isto ao menos que digite _muito bem_ e saiba todos os atalhos do seu editor ou processador de texto “de cor”. (De qualquer forma, digitar pode ser bem barulhento e incomodar seus colegas de classe!).
 
-Pior ainda, vocˆe pode se sentir tentado a usar o computador, que at´e ent˜ao estava sendo ostensivamente usado para tomar notas, para navegar na internet, checar emails, ou conversar com os amigos. N˜ao fac¸a isso! (Para um debate interessante sobre este tema, veja <u>Adams 2006).</u>
+Digitar notas de aula num computador pode ser inconsistente com a minha recomendação de reescrever suas notas de aula. Reescrever num computador pode ter algumas vantagens em termos de monitorar suas notas ou, especialmente, em procurá-las. E, claro, você pode _editar_ um arquivo de computador depois, mas editar não é o mesmo que _copiar_ , e estou recomendando copiar como um meio de estudo (por uma razão, isso lhe força a (re)ler todas as suas notas). Claro, você _pode_ copiar suas notas brutas num arquivo de computador mais organizado; isso depende do gosto de cada um, mas eu percebo que tenho uma maior compreensão do que escrevo se eu anotar do que se eu digitar. (Como Usama Fayyad disse: os computadores são “ótimos em armazenar informações, mas nem tanto em registrar ideias impremeditadas, pensamentos e sentimentos. Por isso, o papel ainda é muito superior. Você pode segurá-lo, dobrá-lo, colocá-lo no bolso, olhá-lo depois quando for conveniente” (como citado em <u>Swerdlow 1999:</u> 130)). Além disso, as suas anotações devem ser principalmente usadas para fazer um resumo que servirá como <u>guia de estudo para as provas.</u> Nesse caso, anotações feitas a mão servem tão bem como anotações digitadas, especialmente caso você se sinta tentado a resumir somente copiando e colando de um arquivo de computador do que reescrevendo.
 
-Por esse motivo, desligue o seu computador durante a aula. E seu iPod. E o seu celular. E o seu pager. E tudo mais que possa distra´ı-lo. Para saber alguns motivos, veja:
+Pior ainda, você pode se sentir tentado a usar o computador, que até então estava sendo ostensivamente usado para tomar notas, para navegar na internet, checar emails, ou conversar com os amigos. Não faça isso! (Para um debate interessante sobre este tema, veja <u>Adams 2006).</u>
+
+Por esse motivo, desligue o seu computador durante a aula. E seu iPod. E o seu celular. E o seu pager. E tudo mais que possa distraí-lo. Para saber alguns motivos, veja:
 
 - Bugeja, Michael J. (2007), “Distractions in the Wireless Classroom”, _Chronicle of Higher Education_ (26 de janeiro): C1, C4.
 
@@ -399,11 +425,13 @@ Por esse motivo, desligue o seu computador durante a aula. E seu iPod. E o seu c
 
 [Conferir no original](../originais/rapaport-como-estudar-guia-breve-pt.pdf#page=14)
 
+> **Nota de conversão — página 14:** Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa.
+
 _3 Tome notas durante a aula e reescreva-as em casa_
 
-## **3.8 N˜ao dependa das notas de aula do seu professor**
+## **3.8 Não dependa das notas de aula do seu professor**
 
-Alguns professores disponibilizam suas pr´oprias notas de aula, muitas vezes dispon´ıveis na internet ou em PowerPoint (ou algum outro formato). Elas podem ser ´uteis, **mas vocˆe n˜ao deve depender delas** . Se tudo o que vocˆe fizer com elas for imprimi-las, talvez lˆe-las uma vez, e salv´a-las, elas ser˜ao in´uteis, porque vocˆe est´a usando-as _passivamente_ . Vocˆe precisa trat´a-las da mesma maneira que trataria suas notas de aula: reescreva-as! Melhor ainda: use-as para completar as lacunas das suas pr´oprias notas de aula reescritas, e para checar se cometeu algum erro nelas. (Vocˆe pode encontrar um assunto novo nas notas de aula do professor que _n˜ao_ foi discutido na aula, ou vocˆe pode encontrar um assunto nas suas notas que _foi_ discutido na aula, mas n˜ao foi adicionado `as notas preparadas).
+Alguns professores disponibilizam suas próprias notas de aula, muitas vezes disponíveis na internet ou em PowerPoint (ou algum outro formato). Elas podem ser úteis, **mas você não deve depender delas** . Se tudo o que você fizer com elas for imprimi-las, talvez lê-las uma vez, e salvá-las, elas serão inúteis, porque você está usando-as _passivamente_ . Você precisa tratá-las da mesma maneira que trataria suas notas de aula: reescreva-as! Melhor ainda: use-as para completar as lacunas das suas próprias notas de aula reescritas, e para checar se cometeu algum erro nelas. (Você pode encontrar um assunto novo nas notas de aula do professor que _não_ foi discutido na aula, ou você pode encontrar um assunto nas suas notas que _foi_ discutido na aula, mas não foi adicionado às notas preparadas).
 
 ## **3.9 Leituras adicionais**
 
@@ -411,7 +439,7 @@ Alguns professores disponibilizam suas pr´oprias notas de aula, muitas vezes di
 
 - Hoffmann, Roald; & McGuire, Saundra Y. (2010), “Learning and Teaching Strategies”, _American Scientist_ 98(5) (Setembro-Outubro): 378-382.
 
-   - A primeira das “Seis estrat´egias de aprendizado” dos autores <u>(p´ag. 378-379)</u> “´e fazer anotac¸˜oes `a m˜ao” e “reescrever suas anotac¸˜oes, `a m˜ao”.
+   - A primeira das “Seis estratégias de aprendizado” dos autores <u>(pág. 378-379)</u> “é fazer anotações à mão” e “reescrever suas anotações, à mão”.
 
 14
 
@@ -423,19 +451,21 @@ Alguns professores disponibilizam suas pr´oprias notas de aula, muitas vezes di
 
 [Conferir no original](../originais/rapaport-como-estudar-guia-breve-pt.pdf#page=15)
 
-# **4 Estude as mat´erias dif´ıceis primeiro e estude em um lugar tranquilo**
+> **Nota de conversão — página 15:** Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa.
 
-**Estude as mat´erias dif´ıceis primeiro** . Durante cada noite (ou dia) na hora de estudar ou de fazer a lic¸˜ao de casa, estude estas mat´erias primeiro, j´a que vocˆe precisar´a estar alerta e en´ergico. Deixe as mat´erias mais f´aceis, ou divertidas para depois.
+# **4 Estude as matérias difíceis primeiro e estude em um lugar tranquilo**
 
-**Estude em um lugar tranquilo** , quanto menos distrac¸˜oes, melhor. _N˜ao_ ouc¸a m´usica ou veja TV: ´e praticamente imposs´ıvel fazer duas coisas ao mesmo tempo se uma delas ´e estudar. (Para raz˜oes pelas quais ´e dif´ıcil—sen˜ao imposs´ıvel—fazer duas coisas ao mesmo tempo (“multitasking”), veja:
+**Estude as matérias difíceis primeiro** . Durante cada noite (ou dia) na hora de estudar ou de fazer a lição de casa, estude estas matérias primeiro, já que você precisará estar alerta e enérgico. Deixe as matérias mais fáceis, ou divertidas para depois.
 
-Willingham, Daniel T. (2010), “Have Technology and Multitasking Rewired How Students Learn?”, Ask the Cognitive Scientist, _<u>American Educator</u>_ (Ver˜ao): 23-28, 42. [PDF]
+**Estude em um lugar tranquilo** , quanto menos distrações, melhor. _Não_ ouça música ou veja TV: é praticamente impossível fazer duas coisas ao mesmo tempo se uma delas é estudar. (Para razões pelas quais é difícil—senão impossível—fazer duas coisas ao mesmo tempo (“multitasking”), veja:
 
-**Qando vocˆe deve estudar ou fazer a lic¸˜ao de casa?** E tentador deixar para fazer a lic¸˜ao<sup>´</sup> de casa no ´ultimo minuto. Existem pelo menos duas raz˜oes para fazer sua lic¸˜ao de casa o mais r´apido poss´ıvel e n˜ao adiar at´e a noite, quando n˜ao h´a luz solar (embora vocˆe certamente deva fazer uma pausa entre o fim das aulas do dia e o momento que vocˆe comec¸a a resolver a lic¸˜ao de casa):
+Willingham, Daniel T. (2010), “Have Technology and Multitasking Rewired How Students Learn?”, Ask the Cognitive Scientist, _<u>American Educator</u>_ (Verão): 23-28, 42. [PDF]
 
-1. E melhor terminar logo, e ter tempo para fazer tudo. Se vocˆe adiar, pode descobrir que<sup>´</sup> uma quest˜ao ou duas v˜ao levar mais tempo do que pensava. Caso vocˆe comece cedo e termine antes de relaxar, vocˆe ter´a tempo o suficiente at´e mesmo para aquelas quest˜oes mais dif´ıceis (mesmo que isso signifique n˜ao ter tempo para entrar no Facebook ou jogar videogame ou ler por prazer). A regra geral ´e: n˜ao coma a sobremesa primeiro!
+**Quando você deve estudar ou fazer a lição de casa?** É tentador deixar para fazer a lição de casa no último minuto. Existem pelo menos duas razões para fazer sua lição de casa o mais rápido possível e não adiar até a noite, quando não há luz solar (embora você certamente deva fazer uma pausa entre o fim das aulas do dia e o momento que você começa a resolver a lição de casa):
 
-2. Vocˆe est´a mais acordado durante o dia ou depois de relaxar por, digamos, mais ou menos uma hora depois do fim das aulas, do que estaria no fim do dia antes de dormir.
+1. É melhor terminar logo, e ter tempo para fazer tudo. Se você adiar, pode descobrir que uma questão ou duas vão levar mais tempo do que pensava. Caso você comece cedo e termine antes de relaxar, você terá tempo o suficiente até mesmo para aquelas questões mais difíceis (mesmo que isso signifique não ter tempo para entrar no Facebook ou jogar videogame ou ler por prazer). A regra geral é: não coma a sobremesa primeiro!
+
+2. Você está mais acordado durante o dia ou depois de relaxar por, digamos, mais ou menos uma hora depois do fim das aulas, do que estaria no fim do dia antes de dormir.
 
 15
 
@@ -449,6 +479,8 @@ Willingham, Daniel T. (2010), “Have Technology and Multitasking Rewired How St
 
 > **Nota de conversão — página 16:** OCR automático: conferir integralmente; pode haver fotografia ou página sem texto.
 
+> **Nota de conversão — página 16:** Conferida contra o PDF original (11/12/2026): página em branco separadora de capítulo (0 caracteres nativos, 0 imagens).
+
 <!-- Página sem texto extraível; consultar PDF original. -->
 
 ---
@@ -459,71 +491,41 @@ Willingham, Daniel T. (2010), “Have Technology and Multitasking Rewired How St
 
 [Conferir no original](../originais/rapaport-como-estudar-guia-breve-pt.pdf#page=17)
 
+> **Nota de conversão — página 17:** Conferida contra o PDF original (11/12/2026): texto nativo sem imagens. O algoritmo de leitura em bloco de código vem do PDF com as palavras coladas e acentos soltos (ex.: IFvoc^eaindan~aoaentende,THEN); foi transcrito em `replacements` com espaços e acentos, sem acrescentar palavras.
+
 > **Nota de conversão — página 17:** Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa.
 
 # **5 Leia os textos ativamente e lentamente, antes e depois da aula**
 
-## **5.1 Leia ativamente, n˜ao passivamente**
+## **5.1 Leia ativamente, não passivamente**
 
-Qando digo “texto”, quero dizer qualquer coisa que vocˆe tenha que ler: pode ser um livro did´atico, uma obra de ficc¸˜ao, um poema, uma redac¸˜ao, um artigo de um jornal ou revista, ou at´e mesmo uma apostila. Com somente uma excec¸˜ao, vocˆe n˜ao deve ler passivamente. Isto ´e, n˜ao leia o texto superficialmente sem pensar no que est´a lendo.
+Quando digo “texto”, quero dizer qualquer coisa que você tenha que ler: pode ser um livro didático, uma obra de ficção, um poema, uma redação, um artigo de um jornal ou revista, ou até mesmo uma apostila. Com somente uma exceção, você não deve ler passivamente. Isto é, não leia o texto superficialmente sem pensar no que está lendo.
 
-Se vocˆe ler sem pensar, garanto que sua mente vai eventualmente se dispersar, sua vis˜ao vai eventualmente ficar turva, e vocˆe vai dormir—´e uma forma de auto-hipnose. Ent˜ao, vocˆe deve ler ativamente. Usando um jarg˜ao computacional, vocˆe deve transformar o meio inerte do texto no papel em um meio _interativo_ , no qual vocˆe tem uma “conversa” com o texto, como se estivesse falando com o autor.
+Se você ler sem pensar, garanto que sua mente vai eventualmente se dispersar, sua visão vai eventualmente ficar turva, e você vai dormir—é uma forma de auto-hipnose. Então, você deve ler ativamente. Usando um jargão computacional, você deve transformar o meio inerte do texto no papel em um meio _interativo_ , no qual você tem uma “conversa” com o texto, como se estivesse falando com o autor.
 
 ## **5.2 Leia lentamente**
 
-“…uma verdade ineg´avel: na busca pelo conhecimento, mais devagar pode ser melhor.” —Gleick, James (2011), _Te Information_ (New York: Pantheon): 404.
+“…uma verdade inegável: na busca pelo conhecimento, mais devagar pode ser melhor.” —Gleick, James (2011), _Te Information_ (New York: Pantheon): 404.
 
-O primeiro passo da leitura ativa ´e ler _l-e-n-t-a-m-e-n-t-e_ . Aqui temos um algoritmo (i.e., um procedimento) que ilustra como ler qualquer texto, sobre qualquer assunto, lentamente e ativamente:
-
-```
-WHILErestarumafraseparaler,DO:
-```
+O primeiro passo da leitura ativa é ler _l-e-n-t-a-m-e-n-t-e_ . Aqui temos um algoritmo (i.e., um procedimento) que ilustra como ler qualquer texto, sobre qualquer assunto, lentamente e ativamente:
 
 ```
-BEGIN{while}
-Leia-a,LENTAMENTE;
-Casovoc^en~aoaentenda,THEN
-BEGIN{if}
-```
-
-```
-releiaomaterialqueprecedeafrase,LENTAMENTE;
-```
-
-```
-releiaafraseincompreens´ıvel,LENTAMENTE;
-```
-
-```
-IFvoc^eaindan~aoaentende,THEN
-```
-
-```
-pe¸caumamigoparalheexplicar;
-```
-
-```
-IFvoc^eaindan~aoaentende,THEN
-```
-
-```
-pe¸caaomonitordadisciplinaparalheexplicar;
-```
-
-```
-IFvoc^eaindan~aoaentende,THEN
-```
-
-```
-pe¸caaoprofessorparalheexplicar;
-```
-
-- `IF voc^e estiver num curso de p´os gradua¸c~ao e ainda n~ao entender, THEN escreva um artigo sobre o tema (!)`
-
-- `END { if }`
-
-```
-END;{while}
+WHILE restar uma frase para ler, DO:
+BEGIN {while}
+    Leia-a, LENTAMENTE;
+    Caso você não a entenda, THEN
+    BEGIN {if}
+        releia o material que precede a frase, LENTAMENTE;
+        releia a frase incompreensível, LENTAMENTE;
+        IF você ainda não a entende, THEN
+            peça um amigo para lhe explicar;
+        IF você ainda não a entende, THEN
+            peça ao monitor da disciplina para lhe explicar;
+        IF você ainda não a entende, THEN
+            peça ao professor para lhe explicar;
+        IF você estiver num curso de pós graduação e ainda não entender, THEN escreva um artigo sobre o tema (!)
+    END {if}
+END {while}
 ```
 
 17
@@ -536,31 +538,33 @@ END;{while}
 
 [Conferir no original](../originais/rapaport-como-estudar-guia-breve-pt.pdf#page=18)
 
+> **Nota de conversão — página 18:** Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa.
+
 _5 Leia os textos ativamente e lentamente, antes e depois da aula_
 
-J´a que n˜ao h´a uma frase seguinte (porque o teste Booleano no WHILE ´e falso), vocˆe entendeu o texto!
+Já que não há uma frase seguinte (porque o teste Booleano no WHILE é falso), você entendeu o texto!
 
-Para aqueles que podem n˜ao ser familiares com a leitura de programas de computador estruturados como este, aqui vai uma explicac¸˜ao: numa declarac¸˜ao “while”, se o teste inicial ´e falso, ent˜ao o resto da declarac¸˜ao n˜ao ´e executado. Ent˜ao, se vocˆe estiver no inicio ou no meio da leitura de um texto, _haver´a_ uma frase seguinte, ent˜ao vocˆe executa ( _DO_ ) o resto da declarac¸˜ao, o qual diz para ler a pr´oxima frase lentamente, etc. Entretanto, caso vocˆe tenha terminado de ler o texto por inteiro (e, felizmente, o tenha entendido), ent˜ao _n˜ao_ h´a uma pr´oxima frase, mostrando que vocˆe terminou! (As palavras entre chaves, como “ _{_ while _}_ ”, s˜ao apenas notac¸˜oes usadas em coment´arios de programas de computador, direcionadas para aqueles que ir˜ao lˆe-los, mas que s˜ao ignoradas pelo computador).
+Para aqueles que podem não ser familiares com a leitura de programas de computador estruturados como este, aqui vai uma explicação: numa declaração “while”, se o teste inicial é falso, então o resto da declaração não é executado. Então, se você estiver no inicio ou no meio da leitura de um texto, _haverá_ uma frase seguinte, então você executa ( _DO_ ) o resto da declaração, o qual diz para ler a próxima frase lentamente, etc. Entretanto, caso você tenha terminado de ler o texto por inteiro (e, felizmente, o tenha entendido), então _não_ há uma próxima frase, mostrando que você terminou! (As palavras entre chaves, como “ _{_ while _}_ ”, são apenas notações usadas em comentários de programas de computador, direcionadas para aqueles que irão lê-los, mas que são ignoradas pelo computador).
 
-Este algoritmo tem trˆes vantagens principais:
+Este algoritmo tem três vantagens principais:
 
-1. Ele lhe forc¸a a pensar ativamente em cada frase enquanto vocˆe a lˆe, antes de passar para a pr´oxima.
+1. Ele lhe força a pensar ativamente em cada frase enquanto você a lê, antes de passar para a próxima.
 
-2. Ele lhe retarda, para que vocˆe n˜ao continue lendo depois de um ponto que n˜ao tenha entendido. Isto ´e especialmente importante em disciplinas matem´aticas e cient´ıficas.
+2. Ele lhe retarda, para que você não continue lendo depois de um ponto que não tenha entendido. Isto é especialmente importante em disciplinas matemáticas e científicas.
 
-3. Ele pode ajud´a-lo a pedir ajuda ao seu professor, porque vocˆe pode mostr´a-lo exatamente onde vocˆe se perdeu. E sempre muito melhor mostrar ao professor o que vocˆe<sup>´</sup> n˜ao entende do que somente dizer que n˜ao entende o material.
+3. Ele pode ajudá-lo a pedir ajuda ao seu professor, porque você pode mostrá-lo exatamente onde você se perdeu. É sempre muito melhor mostrar ao professor o que você não entende do que somente dizer que não entende o material.
 
-4. Perceba que ele tamb´em lhe d´a uma oportunidade de interagir com os monitores e com seus colegas!
+4. Perceba que ele também lhe dá uma oportunidade de interagir com os monitores e com seus colegas!
 
-Como saber se vocˆe entendeu o que leu? F´acil: depois de cada frase, se pergunte: “Por quˆe?”. (Pressley & El-Dinary 1992).
+Como saber se você entendeu o que leu? Fácil: depois de cada frase, se pergunte: “Por quê?”. (Pressley & El-Dinary 1992).
 
-Para mais informac¸˜oes sobre a leitura lenta, veja:
+Para mais informações sobre a leitura lenta, veja:
 
 1. Pressley, Michael, & El-Dinary, Pamela Beard (1992),“Memory Strategy Instruction that promotes Good Information Processing”, in Douglas J. Herrmann, Herbert Weingartner, Alan Searleman, & Cathy McEvoy (eds.), _Memory Improvement: Implications for Memory Teory_ (New York: Springer-Verlag): 79-100.
 
 2. Fletcher, Lancelot R. (1994), “Slow Reading Lists (and the Meaning of Slow Reading)”.
 
-   - Nota: se vocˆe descer at´e o meio do texto no link acima, chegar´a numa sec¸˜ao chamada “What Do I Mean by “Slow Reading”?”.
+   - Nota: se você descer até o meio do texto no link acima, chegará numa seção chamada “What Do I Mean by “Slow Reading”?”.
 
 3. Hartman, Geoffrey H. (1996), “Te Fate of Reading Once More”, _PMLA (Proceedings of the Modern Language Association)_ 111(3) (May): 383-389; veja especialmente a p. 386.
 
@@ -578,23 +582,25 @@ Para mais informac¸˜oes sobre a leitura lenta, veja:
 
 [Conferir no original](../originais/rapaport-como-estudar-guia-breve-pt.pdf#page=19)
 
+> **Nota de conversão — página 19:** Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa.
+
 _5.3 Destaque o texto na margem_
 
 6. Bauerlein, Mark (2008), “Online Literacy Is a Lesser Kind: Slow Reading Counterbalances Web Skimming”, _Chronicle of Higher Education_ 54(31) (19 de setembro): B10-B11.
 
 7. Blessing, Kimberly A. (2013), “I Re-Read, therefore I Understand”, _Philosophy Now_ No. 94 (janeiro/fevereiro): 17.
 
-   - “Conselhos de Ren´e Descartes sobre a leitura de filosofia”:
+   - “Conselhos de René Descartes sobre a leitura de filosofia”:
 
-      - a) “Leia toda a obra completamente e rapidamente, como vocˆe leria um livro…”
+      - a) “Leia toda a obra completamente e rapidamente, como você leria um livro…”
 
-      - b) “Leia completamente uma segunda vez, prestando mais atenc¸˜ao…”
+      - b) “Leia completamente uma segunda vez, prestando mais atenção…”
 
       - c) “Leia completamente um terceira vez, mantendo as perguntas e problemas encontrados no passo dois em mente…”
 
       - d) “Se ainda houver algumas dificuldades, releia essas partes uma quarta vez…”
 
-8. E por motivos pelos quais a leitura dinˆamica _n˜ao_ funciona, veja:
+8. E por motivos pelos quais a leitura dinâmica _não_ funciona, veja:
 
    - Adams, Cecil (1992), “Does Speed Reading Training Actually Work?”, _Te Straight Dope_ (14 de fevereiro).
 
@@ -602,13 +608,13 @@ _5.3 Destaque o texto na margem_
 
 ## **5.3 Destaque o texto na margem**
 
-Existem outros truques para ler de forma ativa. Um deles, claro, ´e destacar passagens importantes ou interessantes. Existem v´arias maneiras de fazer isso. A _pior_ ´e usar um marcador de texto amarelo (ou rosa choque, ou qualquer cor que vocˆe queira). O principal problema com isso ´e que vocˆe tender´a a achar que toda frase ´e importante ou interessante. Isso n˜ao s´o acaba com o prop´osito de destacar—porque se _tudo_ foi destacado, ent˜ao nada o foi de verdade!— al´em de deixar as p´aginas do seu texto ´umidas, onduladas e geralmente bagunc¸adas.
+Existem outros truques para ler de forma ativa. Um deles, claro, é destacar passagens importantes ou interessantes. Existem várias maneiras de fazer isso. A _pior_ é usar um marcador de texto amarelo (ou rosa choque, ou qualquer cor que você queira). O principal problema com isso é que você tenderá a achar que toda frase é importante ou interessante. Isso não só acaba com o propósito de destacar—porque se _tudo_ foi destacado, então nada o foi de verdade!— além de deixar as páginas do seu texto úmidas, onduladas e geralmente bagunçadas.
 
-Essa t´ecnica pode ter outros problemas tamb´em:
+Essa técnica pode ter outros problemas também:
 
-Uma t´ecnica um pouco menos desorganizada, mas in´util do mesmo jeito ´e usar uma caneta ou l´apis para sublinhar passagens importantes ou interessantes. Eu lhe garanto que vocˆe vai acabar sublinhando cada frase de cada p´agina, sem ter ganho nada.
+Uma técnica um pouco menos desorganizada, mas inútil do mesmo jeito é usar uma caneta ou lápis para sublinhar passagens importantes ou interessantes. Eu lhe garanto que você vai acabar sublinhando cada frase de cada página, sem ter ganho nada.
 
-A t´ecnica que vou sugerir tamb´em est´a sujeita a esse problema, mas ela inclui uma maneira de super´a-lo, fazendo com que vocˆe destaque passagens diferentes em cada vez que reler o texto. O truque ´e destacar uma passagem, desenhando uma _linha vertical_ na margem. Eu gosto de usar a margem direita e um colchete direito em vez de uma linha: ]. Se vocˆe quiser deixar claro [exatamente onde a passagem destacada comec¸a ou termina], pode usar pequenos colchetes no texto, como eu fiz nesta frase, juntamente com a linha vertical na margem. Desta maneira, mesmo se vocˆe caiu no erro de destacar (i.e., fazer uma linha vertical) cada frase de cada p´agina, pelo menos a p´agina n˜ao fica arruinada. Al´em disso, quando vocˆe reler o texto (perceba que eu disse “quando”, n˜ao “se” :-) ), pode usar uma t´ecnica de destaque diferente (ex.: sublinhar) para destacar passagens mais importantes. As vezes,<sup>`</sup> eu
+A técnica que vou sugerir também está sujeita a esse problema, mas ela inclui uma maneira de superá-lo, fazendo com que você destaque passagens diferentes em cada vez que reler o texto. O truque é destacar uma passagem, desenhando uma _linha vertical_ na margem. Eu gosto de usar a margem direita e um colchete direito em vez de uma linha: ]. Se você quiser deixar claro [exatamente onde a passagem destacada começa ou termina], pode usar pequenos colchetes no texto, como eu fiz nesta frase, juntamente com a linha vertical na margem. Desta maneira, mesmo se você caiu no erro de destacar (i.e., fazer uma linha vertical) cada frase de cada página, pelo menos a página não fica arruinada. Além disso, quando você reler o texto (perceba que eu disse “quando”, não “se” :-) ), pode usar uma técnica de destaque diferente (ex.: sublinhar) para destacar passagens mais importantes. Às vezes, eu
 
 19
 
@@ -620,25 +626,27 @@ A t´ecnica que vou sugerir tamb´em est´a sujeita a esse problema, mas ela inc
 
 [Conferir no original](../originais/rapaport-como-estudar-guia-breve-pt.pdf#page=20)
 
+> **Nota de conversão — página 20:** Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa.
+
 _5 Leia os textos ativamente e lentamente, antes e depois da aula_
 
-uso colchetes duplos na margem numa segunda rodada de destaques: ]] e sublinho numa terceira rodada. (Se realmente for necess´ario, vocˆe pode usar marcador de textos amarelo numa quarta rodada).
+uso colchetes duplos na margem numa segunda rodada de destaques: ]] e sublinho numa terceira rodada. (Se realmente for necessário, você pode usar marcador de textos amarelo numa quarta rodada).
 
-## **5.4 Fac¸a anotac¸˜oes na margem**
+## **5.4 Faça anotações na margem**
 
-Vocˆe tamb´em deve fazer anotac¸˜oes na margem do texto ( _se_ houver espac¸o, e _se_ o texto for seu). Eu gosto de fazer referˆencias cruzadas na margem; ex., se uma passagem na p. 20 me lembra de alguma forma uma passagem na p. 10, eu escreveria “ver p. 10” na margem da p. 20, e “ver p. 20” na margem da p. 10. ou eu colocaria uma palavra-chave na margem se a passagem me lembra de uma ideia importante.
+Você também deve fazer anotações na margem do texto ( _se_ houver espaço, e _se_ o texto for seu). Eu gosto de fazer referências cruzadas na margem; ex., se uma passagem na p. 20 me lembra de alguma forma uma passagem na p. 10, eu escreveria “ver p. 10” na margem da p. 20, e “ver p. 20” na margem da p. 10. ou eu colocaria uma palavra-chave na margem se a passagem me lembra de uma ideia importante.
 
-Agora suponhamos que alguns meses (ou anos) depois, vocˆe queira encontrar aquela passagem interessante relacionada `a, digamos, consciˆencia; como vocˆe a encontraria? Vocˆe poderia, claro, folhear o livro at´e encontr´a-la, mas o que eu gosto de fazer ´e um ´ındice dos meus coment´arios marginais; vocˆe pode adicionar itens (ex., Consciˆencia: 10, 20) ao ´ındice do livro, caso ele tenha um ´ındice, ou usar uma p´agina em branco no fim do livro caso ele n˜ao tenha um ´ındice.
+Agora suponhamos que alguns meses (ou anos) depois, você queira encontrar aquela passagem interessante relacionada à, digamos, consciência; como você a encontraria? Você poderia, claro, folhear o livro até encontrá-la, mas o que eu gosto de fazer é um índice dos meus comentários marginais; você pode adicionar itens (ex., Consciência: 10, 20) ao índice do livro, caso ele tenha um índice, ou usar uma página em branco no fim do livro caso ele não tenha um índice.
 
 ## **5.5 Mantenha um caderno**
 
-Destacar tem a desvantagem de poder lev´a-lo a destacar tudo, e as margens tˆem a desvantagem de serem muitas vezes pequenas para fazer coment´arios. A melhor t´ecnica de leitura ativa ´e manter um caderno. Al´em de (ou em vez de) destacar uma passagem, copie-a— _literalmente_ —no seu caderno. Assegure-se de comec¸ar o seu caderno com uma citac¸˜ao completa do texto para us´a-lo numa bibliografia, e assegure-se de escrever o n´umero da p´agina de cada passagem que copiar. ( As<sup>`</sup> vezes gosto de usar uma caneta para o texto e um l´apis para o meu coment´ario).
+Destacar tem a desvantagem de poder levá-lo a destacar tudo, e as margens têm a desvantagem de serem muitas vezes pequenas para fazer comentários. A melhor técnica de leitura ativa é manter um caderno. Além de (ou em vez de) destacar uma passagem, copie-a— _literalmente_ —no seu caderno. Assegure-se de começar o seu caderno com uma citação completa do texto para usá-lo numa bibliografia, e assegure-se de escrever o número da página de cada passagem que copiar. ( Às vezes gosto de usar uma caneta para o texto e um lápis para o meu comentário).
 
-Estas notas podem ent˜ao ser usadas depois se vocˆe escrever um relat´orio ou artigo que discute o material contido no texto. Por essa raz˜ao, ´e ´util numerar suas notas. Eu acho o esquema seguinte ´util: numere cada p´agina do caderno com um numeral romano (I, II, etc.), numere cada passagem citada (ou coment´ario individual) com um numeral ar´abico (1, 2, etc.), e use uma letra (a, b, etc.) para cada coment´ario associado com uma passagem citada (ou com um coment´ario individual). Vocˆe pode ent˜ao se referir a cada passagem com um identificador (como XIV-7-b, i.e., coment´ario b sobre a citac¸˜ao 7, cujo coment´ario encontra-se localizado na p´agina XIV do caderno) que permitir´a encontr´a-la depois. Veja abaixo.
+Estas notas podem então ser usadas depois se você escrever um relatório ou artigo que discute o material contido no texto. Por essa razão, é útil numerar suas notas. Eu acho o esquema seguinte útil: numere cada página do caderno com um numeral romano (I, II, etc.), numere cada passagem citada (ou comentário individual) com um numeral arábico (1, 2, etc.), e use uma letra (a, b, etc.) para cada comentário associado com uma passagem citada (ou com um comentário individual). Você pode então se referir a cada passagem com um identificador (como XIV-7-b, i.e., comentário b sobre a citação 7, cujo comentário encontra-se localizado na página XIV do caderno) que permitirá encontrá-la depois. Veja abaixo.
 
-## **5.6 Leia literatura r´apida e passivamente pela primeira vez**
+## **5.6 Leia literatura rápida e passivamente pela primeira vez**
 
-<u>Antes,</u> eu havia dito que h´a uma excec¸˜ao ao m´etodo de leitura lenta e ativa. Se o texto for uma obra liter´aria (uma hist´oria, um romance, uma pec¸a, um poema, etc), ´e sempre melhor
+<u>Antes,</u> eu havia dito que há uma exceção ao método de leitura lenta e ativa. Se o texto for uma obra literária (uma história, um romance, uma peça, um poema, etc), é sempre melhor
 
 20
 
@@ -650,17 +658,19 @@ Estas notas podem ent˜ao ser usadas depois se vocˆe escrever um relat´orio ou
 
 [Conferir no original](../originais/rapaport-como-estudar-guia-breve-pt.pdf#page=21)
 
+> **Nota de conversão — página 21:** Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa.
+
 _5.7 Leia antes e depois da aula_
 
-lˆe-lo todo de uma vez, sem interrupc¸˜oes, como leria algo por divers˜ao, para que vocˆe possa conhecer o tema e apreci´a-lo como uma obra liter´aria. (Se houver ´audio, vocˆe pode achar ´util ouvir o ´audio _enquanto lˆe o texto_ ; eu descobri que isto ´e especialmente ´util na leitura de Shakespeare). Depois vocˆe pode usar as t´ecnicas de leitura lenta e ativa numa segunda (ou terceira, ou quarta, ou …) leitura, quando vocˆe estiver estudando o texto.
+lê-lo todo de uma vez, sem interrupções, como leria algo por diversão, para que você possa conhecer o tema e apreciá-lo como uma obra literária. (Se houver áudio, você pode achar útil ouvir o áudio _enquanto lê o texto_ ; eu descobri que isto é especialmente útil na leitura de Shakespeare). Depois você pode usar as técnicas de leitura lenta e ativa numa segunda (ou terceira, ou quarta, ou …) leitura, quando você estiver estudando o texto.
 
-Na verdade, mesmo para n˜ao-ficc¸˜ao, pode ser ´util ler o texto uma vez, rapidamente, para ter uma noc¸˜ao do mesmo, talvez tomando notas de algo que tenha lhe chamado a atenc¸˜ao, e ent˜ao executar as t´ecnicas de leitura lenta e ativa quando vocˆe estiver estudando o texto.
+Na verdade, mesmo para não-ficção, pode ser útil ler o texto uma vez, rapidamente, para ter uma noção do mesmo, talvez tomando notas de algo que tenha lhe chamado a atenção, e então executar as técnicas de leitura lenta e ativa quando você estiver estudando o texto.
 
-E no caso de vers˜oes em filme ou v´ıdeo? Elas podem ser ´uteis, mas em geral n˜ao existem subsititutos para a leitura. As pec¸as s˜ao excec¸˜ao, j´a que s˜ao feitas para serem vistas, n˜ao (somente) lidas. Se vocˆe decidir assistir al´em de ler, o que deve fazer primeiro? Eu prefiro assistir primeiro e ler logo em seguida. Qase sempre me desaponto com as adaptac¸˜oes cinematogr´aficas dos meus textos favoritos (porque elas n˜ao se encaixam com as imagens mentais que construo quando leio), mas quase nunca me desaponto com um texto depois de assistir uma adaptac¸˜ao cinematogr´atica. Al´em disso, se vocˆe assistir primeiro e ler depois, a adaptac¸˜ao pode ajud´a-lo a visualizar o que est´a lendo.
+E no caso de versões em filme ou vídeo? Elas podem ser úteis, mas em geral não existem subsititutos para a leitura. As peças são exceção, já que são feitas para serem vistas, não (somente) lidas. Se você decidir assistir além de ler, o que deve fazer primeiro? Eu prefiro assistir primeiro e ler logo em seguida. Qase sempre me desaponto com as adaptações cinematográficas dos meus textos favoritos (porque elas não se encaixam com as imagens mentais que construo quando leio), mas quase nunca me desaponto com um texto depois de assistir uma adaptação cinematogrática. Além disso, se você assistir primeiro e ler depois, a adaptação pode ajudá-lo a visualizar o que está lendo.
 
 ## **5.7 Leia antes e depois da aula**
 
-Idealmente, vocˆe deve ler um texto pelo menos duas vezes. Leia-o (talvez rapidamente) _antes_ da aula no qual ele ser´a discutido, para que fique familiarizado com o seu conte´udo. Ent˜ao, releia-o _depois_ da aula usando o <u>metodo lento e ativo´ .</u> Caso o tempo permita, vocˆe pode cortar caminho lendo o texto—lenta e ativamente!—somente _depois_ da aula.
+Idealmente, você deve ler um texto pelo menos duas vezes. Leia-o (talvez rapidamente) _antes_ da aula no qual ele será discutido, para que fique familiarizado com o seu conteúdo. Então, releia-o _depois_ da aula usando o <u>método lento e ativo.</u> Caso o tempo permita, você pode cortar caminho lendo o texto—lenta e ativamente!—somente _depois_ da aula.
 
 21
 
@@ -674,6 +684,8 @@ Idealmente, vocˆe deve ler um texto pelo menos duas vezes. Leia-o (talvez rapid
 
 > **Nota de conversão — página 22:** OCR automático: conferir integralmente; pode haver fotografia ou página sem texto.
 
+> **Nota de conversão — página 22:** Conferida contra o PDF original (11/12/2026): página em branco separadora de capítulo (0 caracteres nativos, 0 imagens).
+
 <!-- Página sem texto extraível; consultar PDF original. -->
 
 ---
@@ -684,13 +696,15 @@ Idealmente, vocˆe deve ler um texto pelo menos duas vezes. Leia-o (talvez rapid
 
 [Conferir no original](../originais/rapaport-como-estudar-guia-breve-pt.pdf#page=23)
 
-# **6 Fac¸a a lic¸˜ao de casa**
+> **Nota de conversão — página 23:** Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa.
 
-Nem ´e preciso dizer que vocˆe deve fazer sua lic¸˜ao de casa e fazˆe-la na hora certa.
+# **6 Faça a lição de casa**
 
-Disciplinas de matem´atica e ciˆencias (e algumas outras, al´em de cursos de l´ınguas estrangeiras) muitas vezes requerem que vocˆe fac¸a a lic¸˜ao de casa ou listas de exerc´ıcios. Eu recomendo veementemente que vocˆe _n˜ao_ somente resolva os exerc´ıcios e entregue-os. Em vez disso, resolva-os num rascunho, confira-os, e ent˜ao _passe-os a limpo_ . Entregue a c´opia que foi passada a limpo (e, claro, certifique-se que o seu nome esteja nela!). Vocˆe pode at´e querer fazer duas c´opias do seu trabalho no caso de o professor perdˆe-lo (improv´avel) ou n˜ao lhe devolver a tempo de estudar para uma prova (isso somente acontece em circunstˆancias raras, geralmente antes de uma prova (quando o professor tem muita coisa para fazer), apesar de nao ser incomum).
+Nem é preciso dizer que você deve fazer sua lição de casa e fazê-la na hora certa.
 
-E n˜ao escreva somente _as respostas_ . Escreva a pergunta _e_ a soluc¸˜ao completa, mostrando _como_ vocˆe chegou naquela resposta.
+Disciplinas de matemática e ciências (e algumas outras, além de cursos de línguas estrangeiras) muitas vezes requerem que você faça a lição de casa ou listas de exercícios. Eu recomendo veementemente que você _não_ somente resolva os exercícios e entregue-os. Em vez disso, resolva-os num rascunho, confira-os, e então _passe-os a limpo_ . Entregue a cópia que foi passada a limpo (e, claro, certifique-se que o seu nome esteja nela!). Você pode até querer fazer duas cópias do seu trabalho no caso de o professor perdê-lo (improvável) ou não lhe devolver a tempo de estudar para uma prova (isso somente acontece em circunstâncias raras, geralmente antes de uma prova (quando o professor tem muita coisa para fazer), apesar de nao ser incomum).
+
+E não escreva somente _as respostas_ . Escreva a pergunta _e_ a solução completa, mostrando _como_ você chegou naquela resposta.
 
 23
 
@@ -704,6 +718,8 @@ E n˜ao escreva somente _as respostas_ . Escreva a pergunta _e_ a soluc¸˜ao co
 
 > **Nota de conversão — página 24:** OCR automático: conferir integralmente; pode haver fotografia ou página sem texto.
 
+> **Nota de conversão — página 24:** Conferida contra o PDF original (11/12/2026): página em branco separadora de capítulo (0 caracteres nativos, 0 imagens).
+
 <!-- Página sem texto extraível; consultar PDF original. -->
 
 ---
@@ -714,33 +730,35 @@ E n˜ao escreva somente _as respostas_ . Escreva a pergunta _e_ a soluc¸˜ao co
 
 [Conferir no original](../originais/rapaport-como-estudar-guia-breve-pt.pdf#page=25)
 
+> **Nota de conversão — página 25:** Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa.
+
 # **7 Estude para as provas**
 
-## **7.1 N˜ao estude para as provas!**
+## **7.1 Não estude para as provas!**
 
-O quˆe?
+O quê?
 
-´E isso mesmo: vocˆe n˜ao deve estudar _somente_ para as provas. E vocˆe n˜ao deve estudar somente _por causa das_ provas.
+É isso mesmo: você não deve estudar _somente_ para as provas. E você não deve estudar somente _por causa das_ provas.
 
-Vocˆe deve “estudar para aprender e entender”:
+Você deve “estudar para aprender e entender”:
 
 - David Jaffee, “Stop Telling Students to Study for Exams”, _Chronicle of Higher Education_ (27 de abril de 2012): A35.
 
 - Henry L. Roediger III, “How Tests Make Us Smarter”, _New York Times_ (20 de julho de 2014): SR12.
 
-Mas caso vocˆe queira realmente estudar para aquela prova, aqui v˜ao algumas sugest˜oes:
+Mas caso você queira realmente estudar para aquela prova, aqui vão algumas sugestões:
 
 ## **7.2 Gerencie o seu tempo**
 
-A primeira regra ´e: **n˜ao estude na ´ultima hora!**
+A primeira regra é: **não estude na última hora!**
 
-<u>Antes, discutimos sobre gerencialmento de tempo.</u> Qando vocˆe tem provas, o gerenciamento de tempo torna-se ainda mais crucial.
+<u>Antes, discutimos sobre gerencialmento de tempo.</u> Quando você tem provas, o gerenciamento de tempo torna-se ainda mais crucial.
 
-Comece a estudar por volta de uma semana antes da prova. Passe pelo menos uma hora por noite (ou dia) estudando para a prova da maneira descrita abaixo. Tente passar a noite toda (e/ou dia) antes da prova estudando para ela. Claro, se vocˆe tiver duas provas no mesmo dia, ter´a de dividir o tempo pela metade.
+Comece a estudar por volta de uma semana antes da prova. Passe pelo menos uma hora por noite (ou dia) estudando para a prova da maneira descrita abaixo. Tente passar a noite toda (e/ou dia) antes da prova estudando para ela. Claro, se você tiver duas provas no mesmo dia, terá de dividir o tempo pela metade.
 
-Para as provas finais, tente passar o m´aximo poss´ıvel estudando. N˜ao se sinta tentado em fazer nada al´em de estudar durante o seu tempo livre na semana de provas. (Se vocˆe tem de tirar algum tempo para relaxar, fac¸a isso _depois_ que tiver estudado tudo para aquele dia). Se vocˆe tem _P_ provas e _D_ dias para estudar para elas, passe por volta de _P_ / _D_ dias estudando para cada prova. (Ex., caso vocˆe tenha 4 provas e 5 dias para estudar para elas, passe um pouco mais que 1 dia (1,25 dias para ser exato) estudando para cada prova).
+Para as provas finais, tente passar o máximo possível estudando. Não se sinta tentado em fazer nada além de estudar durante o seu tempo livre na semana de provas. (Se você tem de tirar algum tempo para relaxar, faça isso _depois_ que tiver estudado tudo para aquele dia). Se você tem _P_ provas e _D_ dias para estudar para elas, passe por volta de _P_ / _D_ dias estudando para cada prova. (Ex., caso você tenha 4 provas e 5 dias para estudar para elas, passe um pouco mais que 1 dia (1,25 dias para ser exato) estudando para cada prova).
 
-Se vocˆe tem alguns dias livres, ent˜ao algumas provas, ent˜ao mais alguns dias livres, ent˜ao mais algumas provas, etc., planeje o seu estudo para que vocˆe passe aproximadamente a mesma quantidade de tempo estudando para cada prova, certificando-se que a noite (ou dia) antes da prova ´e passada estudando para ela. Ex.: suponha que vocˆe tenha 2 dias livres para estudar antes da 1ª prova, ent˜ao um dia livre antes da 2ª e 3ª prova. Pense em cada dia como tendo trˆes partes: manh˜a, tarde e noite. Vamos assumir que cada prova esteja em
+Se você tem alguns dias livres, então algumas provas, então mais alguns dias livres, então mais algumas provas, etc., planeje o seu estudo para que você passe aproximadamente a mesma quantidade de tempo estudando para cada prova, certificando-se que a noite (ou dia) antes da prova é passada estudando para ela. Ex.: suponha que você tenha 2 dias livres para estudar antes da 1ª prova, então um dia livre antes da 2ª e 3ª prova. Pense em cada dia como tendo três partes: manhã, tarde e noite. Vamos assumir que cada prova esteja em
 
 25
 
@@ -752,30 +770,32 @@ Se vocˆe tem alguns dias livres, ent˜ao algumas provas, ent˜ao mais alguns di
 
 [Conferir no original](../originais/rapaport-como-estudar-guia-breve-pt.pdf#page=26)
 
+> **Nota de conversão — página 26:** Conferida contra o PDF original (11/12/2026): tabela/texto nativo sem imagens; aviso de cobertura lexical decorre de marcações ordinais LaTeX (1ª, 2ª, 3ª).
+
 > **Nota de conversão — página 26:** Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa.
 
 _7 Estude para as provas_
 
 |**DIA**|**PARTE DO DIA**|**OQUE FAZER**|
 |---|---|---|
-|Dia 1|manh˜a<br>tarde<br>noite|estudar para a 1ª prova<br>estudar para a 2ª prova<br>estudarpara a 3ªprova|
-|Dia 2|manh˜a<br>tarde<br>estudar<br>noite|estudar para a 1ª prova<br>para a 2ª ou 3ª prova (ou ambas)<br>estudarpara a 1ªprova|
-|Dia 3|manh˜a<br>tarde<br>noite|estudar para a 1ª prova<br>fazer a 1ª prova<br>estudarpara a 2ªprova|
-|Dia 4|manh˜a<br>tarde<br>noite|estudar para a 3ª prova<br>estudar para a 2ª prova<br>estudarpara a 3ªprova|
-|Dia 5|manh˜a<br>tarde<br>noite|estudar para a 2ª prova<br>fazer a 2ª prova<br>estudarpara a 3ªprova|
+|Dia 1|manhã<br>tarde<br>noite|estudar para a 1ª prova<br>estudar para a 2ª prova<br>estudarpara a 3ªprova|
+|Dia 2|manhã<br>tarde<br>estudar<br>noite|estudar para a 1ª prova<br>para a 2ª ou 3ª prova (ou ambas)<br>estudarpara a 1ªprova|
+|Dia 3|manhã<br>tarde<br>noite|estudar para a 1ª prova<br>fazer a 1ª prova<br>estudarpara a 2ªprova|
+|Dia 4|manhã<br>tarde<br>noite|estudar para a 3ª prova<br>estudar para a 2ª prova<br>estudarpara a 3ªprova|
+|Dia 5|manhã<br>tarde<br>noite|estudar para a 2ª prova<br>fazer a 2ª prova<br>estudarpara a 3ªprova|
 |Dia 6||fazer a 3ª prova|
 
-somente uma dessas partes (i.e., ela n˜ao ´e t˜ao grande para se estender por duas delas). Ent˜ao vocˆe pode dividir o seu tempo de estudo como mostrado na tabela. Note que vocˆe _n˜ao_ deve atrasar o estudo para a 3ª prova at´e depois da 2ª prova; comece a estudar para todas as provas imediatamente.
+somente uma dessas partes (i.e., ela não é tão grande para se estender por duas delas). Então você pode dividir o seu tempo de estudo como mostrado na tabela. Note que você _não_ deve atrasar o estudo para a 3ª prova até depois da 2ª prova; comece a estudar para todas as provas imediatamente.
 
-Al´em disso, vocˆe deve _distribuir_ o seu estudo, n˜ao “junt´a-lo” em uma s´o parte: “separe blocos de tempo durante cada semana para estudar o conte´udo para cada aula”; “a pr´atica massificada leva ao aprendizado r´apido e ao r´apido esquecimento, enquanto a pr´atica intercalada retarda o aprendizado, mas leva `a muito mais retenc¸˜ao”. (Dunlosky, John (2013), “Strengthening the Student Toolbox: Study Strategies to Boost Learning”, _<u>American Educator</u>_ 37(3) (Outono): 12-21).
+Além disso, você deve _distribuir_ o seu estudo, não “juntá-lo” em uma só parte: “separe blocos de tempo durante cada semana para estudar o conteúdo para cada aula”; “a prática massificada leva ao aprendizado rápido e ao rápido esquecimento, enquanto a prática intercalada retarda o aprendizado, mas leva à muito mais retenção”. (Dunlosky, John (2013), “Strengthening the Student Toolbox: Study Strategies to Boost Learning”, _<u>American Educator</u>_ 37(3) (Outono): 12-21).
 
-## **7.3 Como n˜ao estudar**
+## **7.3 Como não estudar**
 
-Acredite ou n˜ao, **reler o seu livro did´atico causa “pouco ou nenhum benef´ıcio” quando vocˆe est´a estudando para uma prova,** (Callender & McDaniel 2009; veja tamb´em John Dunlosky, “Strengthening the Student Toolbox: Study Strategies to Boost Learning”, _American Educator_ 37(3) (Outono 2013): 12-21).
+Acredite ou não, **reler o seu livro didático causa “pouco ou nenhum benefício” quando você está estudando para uma prova,** (Callender & McDaniel 2009; veja também John Dunlosky, “Strengthening the Student Toolbox: Study Strategies to Boost Learning”, _American Educator_ 37(3) (Outono 2013): 12-21).
 
-A maioria dos estudantes n˜ao percebe isso, porque eles tˆem uma “ilus˜ao de competˆencia” (isto ´e, vocˆe pensa que conhece o material melhor do que realmente conhece) quando eles releem notas e livros (Karpicke et al. 2009; Belluck 2011), especialmente quando releem _passivamente_ em vez de ativamente.
+A maioria dos estudantes não percebe isso, porque eles têm uma “ilusão de competência” (isto é, você pensa que conhece o material melhor do que realmente conhece) quando eles releem notas e livros (Karpicke et al. 2009; Belluck 2011), especialmente quando releem _passivamente_ em vez de ativamente.
 
-Um m´etodo de estudo que ´e melhor do que releitura passiva ´e o m´etodo **“releia-reciterevise”** (“3R”): “Leia o texto, deixe-o em um canto e recite em voz alta tudo que [vocˆe puder] lembrar, e ent˜ao leia o texto uma segunda vez” (McDaniel, et al., 2009).
+Um método de estudo que é melhor do que releitura passiva é o método **“releia-reciterevise”** (“3R”): “Leia o texto, deixe-o em um canto e recite em voz alta tudo que [você puder] lembrar, e então leia o texto uma segunda vez” (McDaniel, et al., 2009).
 
 26
 
@@ -787,27 +807,29 @@ Um m´etodo de estudo que ´e melhor do que releitura passiva ´e o m´etodo **�
 
 [Conferir no original](../originais/rapaport-como-estudar-guia-breve-pt.pdf#page=27)
 
-_7.4 Fac¸a um resumo para estudar_
+> **Nota de conversão — página 27:** Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa.
 
-Mais importante, **vocˆe aprende melhor e lembra mais por meio de testes repetidos** (tanto de exerc´ıcios feitos na sala de aula quanto daqueles resolvidos em casa) do que pela leitura repetida (Karpicke, et al., 2009). (Ent˜ao, quando seu professor lhe der v´arias quest˜oes ou lhe disser para memorizar algumas informac¸˜oes b´asicas, n˜ao reclame! Essa ´e a melhor forma de aprender e lembrar-se do que aprendeu).
+_7.4 Faça um resumo para estudar_
 
-As pr´oximas sec¸˜oes lhe dar˜ao algumas sugest˜oes sobre como fazer isso.
+Mais importante, **você aprende melhor e lembra mais por meio de testes repetidos** (tanto de exercícios feitos na sala de aula quanto daqueles resolvidos em casa) do que pela leitura repetida (Karpicke, et al., 2009). (Então, quando seu professor lhe der várias questões ou lhe disser para memorizar algumas informações básicas, não reclame! Essa é a melhor forma de aprender e lembrar-se do que aprendeu).
 
-## **7.4 Fac¸a um resumo para estudar**
+As próximas seções lhe darão algumas sugestões sobre como fazer isso.
 
-Use suas notas de aula reescritas, juntamente com o seu texto destacado e o caderno, para fazer um resumo do material. Tente colocar o m´aximo poss´ıvel de informac¸˜ao em uma das faces de somente uma ou duas folhas de papel (como naqueles resum˜oes que s˜ao muitas vezes vendidos nas papelarias). Ent˜ao estude somente por elas. (Vocˆe pode at´e combinar este resumo com “flashcards”).
+## **7.4 Faça um resumo para estudar**
 
-## **7.5 Escreva dissertac¸˜oes e resolva problemas de exemplo**
+Use suas notas de aula reescritas, juntamente com o seu texto destacado e o caderno, para fazer um resumo do material. Tente colocar o máximo possível de informação em uma das faces de somente uma ou duas folhas de papel (como naqueles resumões que são muitas vezes vendidos nas papelarias). Então estude somente por elas. (Você pode até combinar este resumo com “flashcards”).
 
-Em disciplinas nas quais vocˆe ter´a de escrever dissertac¸˜oes, “interrogue” o professor, e lhe fac¸a perguntas plaus´ıveis sobre as quest˜oes dissertativas, ou obtenha c´opias de provas antigas que possuam quest˜oes dissertativas. _Ent˜ao, escreva algumas dissertac¸˜oes de exemplo_ . Mesmo que as perguntas dissertativas que vocˆe encontrar ou criar n˜ao sejam aquelas da prova, vocˆe provavelmente descobrir´a que muito do que escreveu nas suas dissertac¸˜oes de exemplo feitas em preparac¸˜ao para a prova pode ser reciclado na hora da mesma. Vocˆe estar´a em uma posic¸˜ao de vantagem durante a prova, j´a que n˜ao precisar´a _criar_ uma resposta para a pergunta dissertativa do zero, mas simplesmente _lembrar-se_ das ideias principais de algum de seus exemplos escritos anteriormente como parte dos seus estudos.
+## **7.5 Escreva dissertações e resolva problemas de exemplo**
 
-Em disciplinas nas quais vocˆe ter´a que resolver problemas ou demonstrar provas, resolva muitos problemas do seu livro-texto ou de outros textos (os livros da s´erie _<u>Schaum’s Outline</u>_ <u>(McGraw-Hill) geralmente s˜ao muito bons neste aspecto).</u> Como vocˆe saber´a que suas respostas est˜ao corretas? A melhor forma ´e formar grupos, compostos por 2 ou mais colegas: resolva as mesmas quest˜oes e compare as respostas. Caso elas coincidam, elas est˜ao provavelmente corretas; caso contr´ario, procure o monitor ou professor da disciplina. Como j´a foi discutido na sec¸˜ao leia lentamente, ´e sempre bom pedir ajuda ao professor no caso de uma problema ou d´uvida espec´ıfica.
+Em disciplinas nas quais você terá de escrever dissertações, “interrogue” o professor, e lhe faça perguntas plausíveis sobre as questões dissertativas, ou obtenha cópias de provas antigas que possuam questões dissertativas. _Então, escreva algumas dissertações de exemplo_ . Mesmo que as perguntas dissertativas que você encontrar ou criar não sejam aquelas da prova, você provavelmente descobrirá que muito do que escreveu nas suas dissertações de exemplo feitas em preparação para a prova pode ser reciclado na hora da mesma. Você estará em uma posição de vantagem durante a prova, já que não precisará _criar_ uma resposta para a pergunta dissertativa do zero, mas simplesmente _lembrar-se_ das ideias principais de algum de seus exemplos escritos anteriormente como parte dos seus estudos.
 
-## **7.6 Fac¸a “Flashcards”**
+Em disciplinas nas quais você terá que resolver problemas ou demonstrar provas, resolva muitos problemas do seu livro-texto ou de outros textos (os livros da série _<u>Schaum’s Outline</u>_ <u>(McGraw-Hill) geralmente são muito bons neste aspecto).</u> Como você saberá que suas respostas estão corretas? A melhor forma é formar grupos, compostos por 2 ou mais colegas: resolva as mesmas questões e compare as respostas. Caso elas coincidam, elas estão provavelmente corretas; caso contrário, procure o monitor ou professor da disciplina. Como já foi discutido na seção leia lentamente, é sempre bom pedir ajuda ao professor no caso de uma problema ou dúvida específica.
 
-Para qualquer assunto, vocˆe pode fazer um conjunto de “flashcards”. Eu sugiro que se use papel A4 comum<sup>1</sup> , e n˜ao fichas. Divida cada p´agina pela metade, horizontalmente. A esquerda,<sup>`</sup> escreva uma “pergunta” que requer uma “resposta”, por examplo, o nome de um teorema,
+## **7.6 Faça “Flashcards”**
 
-> 1 **N. do T.** : O texto original lista as dimens˜oes do papel _Leter_ , 279,4 mm x 215,9 mm (11 × 8½ polegadas), sendo que este tipo de papel ´e padr˜ao apenas nos EUA, Canad´a e M´exico.
+Para qualquer assunto, você pode fazer um conjunto de “flashcards”. Eu sugiro que se use papel A4 comum<sup>1</sup> , e não fichas. Divida cada página pela metade, horizontalmente. À esquerda, escreva uma “pergunta” que requer uma “resposta”, por examplo, o nome de um teorema,
+
+> 1 **N. do T.** : O texto original lista as dimensões do papel _Leter_ , 279,4 mm x 215,9 mm (11 × 8½ polegadas), sendo que este tipo de papel é padrão apenas nos EUA, Canadá e México.
 
 27
 
@@ -819,21 +841,23 @@ Para qualquer assunto, vocˆe pode fazer um conjunto de “flashcards”. Eu sug
 
 [Conferir no original](../originais/rapaport-como-estudar-guia-breve-pt.pdf#page=28)
 
+> **Nota de conversão — página 28:** Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa.
+
 _7 Estude para as provas_
 
-um termo a ser definido, a afirmac¸˜ao de um teorema, etc. A direita, escreva a resposta, ex.,<sup>`</sup> a afirmac¸˜ao do teorema nomeado `a esquerda, a definic¸˜ao do termo `a esquerda, a prova do teorema declarado, etc. (Poderia ser at´e mesmo o seu resumo).
+um termo a ser definido, a afirmação de um teorema, etc. À direita, escreva a resposta, ex., a afirmação do teorema nomeado à esquerda, a definição do termo à esquerda, a prova do teorema declarado, etc. (Poderia ser até mesmo o seu resumo).
 
-Ent˜ao, _memorize_ as perguntas e respostas— _mas, n˜ao_ simplesmente as decore. Em vez disso, _escreva_ as respostas: cubra o lado direito da folha (as respostas) com uma folha branca de papel, e _escreva_ as respostas. Qando terminar uma p´agina, cheque as respostas e continue _escrevendo_ as respostas para as perguntas que vocˆe errou at´e acertar todas.
+Então, _memorize_ as perguntas e respostas— _mas, não_ simplesmente as decore. Em vez disso, _escreva_ as respostas: cubra o lado direito da folha (as respostas) com uma folha branca de papel, e _escreva_ as respostas. Quando terminar uma página, cheque as respostas e continue _escrevendo_ as respostas para as perguntas que você errou até acertar todas.
 
-Evidˆencias psicol´ogicas recentes sugerem que se aprende melhor errando do que quando se acerta tudo. Por isso, n˜ao se preocupe em errar algumas respostas! (Veja Roediger III, Henry L.; & Finn, Bridgid (2010), “Te Pluses of Geting It Wrong”, _Scientific American Mind_ 21(1) (March/April): 39–41).
+Evidências psicológicas recentes sugerem que se aprende melhor errando do que quando se acerta tudo. Por isso, não se preocupe em errar algumas respostas! (Veja Roediger III, Henry L.; & Finn, Bridgid (2010), “Te Pluses of Geting It Wrong”, _Scientific American Mind_ 21(1) (March/April): 39–41).
 
-Por que escrever, e n˜ao somente falar em voz alta? Porque vocˆe ter´a de _escrever_ as respostas na hora da prova; acostume-se a escrevˆe-las agora. (Claro, se for uma prova oral, falar em voz alta pode ser melhor do que escrever, mas se vocˆe _escrever_ as respostas e tiver uma boa mem´oria, ent˜ao, durante uma prova oral, vocˆe pode “ler” as respostas com os olhos da sua mente).
+Por que escrever, e não somente falar em voz alta? Porque você terá de _escrever_ as respostas na hora da prova; acostume-se a escrevê-las agora. (Claro, se for uma prova oral, falar em voz alta pode ser melhor do que escrever, mas se você _escrever_ as respostas e tiver uma boa memória, então, durante uma prova oral, você pode “ler” as respostas com os olhos da sua mente).
 
-Al´em disso, h´a evidˆencia que o tipo de “autoestudo” que se pode fazer com esta t´ecnica ´e uma das melhores maneiras de estudar: “fazer testes pr´aticos (em contraste com a mera leitura do material a ser estudado) pode aumentar substancialmente o aprendizado do aluno”, de acordo com John Dunlosky, “Strengthening the Student Toolbox: Study Strategies to Boost Learning”, _<u>American Educator</u>_ 37(3) (Outono 2013): 12-21.
+Além disso, há evidência que o tipo de “autoestudo” que se pode fazer com esta técnica é uma das melhores maneiras de estudar: “fazer testes práticos (em contraste com a mera leitura do material a ser estudado) pode aumentar substancialmente o aprendizado do aluno”, de acordo com John Dunlosky, “Strengthening the Student Toolbox: Study Strategies to Boost Learning”, _<u>American Educator</u>_ 37(3) (Outono 2013): 12-21.
 
 ## **7.7 Pare de estudar quando se sentir confiante**
 
-Como vocˆe sabe que estudou o suficiente? _N˜ao_ ´e quando estiver cansado de estudar! E _n˜ao_ ´e quando vocˆe j´a estudou todo o material uma vez! Vocˆe deve parar somente quando chegar o ponto em que se sente confiante e pronto para o que estiver na prova—quando vocˆe estiver ansioso para ver a prova e descobrir se adivinhou o seu conte´udo corretamente.
+Como você sabe que estudou o suficiente? _Não_ é quando estiver cansado de estudar! E _não_ é quando você já estudou todo o material uma vez! Você deve parar somente quando chegar o ponto em que se sente confiante e pronto para o que estiver na prova—quando você estiver ansioso para ver a prova e descobrir se adivinhou o seu conteúdo corretamente.
 
 28
 
@@ -845,15 +869,17 @@ Como vocˆe sabe que estudou o suficiente? _N˜ao_ ´e quando estiver cansado de
 
 [Conferir no original](../originais/rapaport-como-estudar-guia-breve-pt.pdf#page=29)
 
-# **8 Fac¸a a prova**
+> **Nota de conversão — página 29:** Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa.
+
+# **8 Faça a prova**
 
 Primeiro, leia toda a prova.
 
-Em uma quest˜ao dissertativa, fac¸a um “mind dump”: escreva, num rascunho, pequenos lembretes (palavras-chave) de tudo que lembrar sobre o tema da pergunta. Ent˜ao, crie um esboc¸o da sua resposta. Ent˜ao escreva a resposta. (Com sorte, grande parte da resposta pode ser “copiada da mem´oria” das respostas de exemplo que vocˆe escreveu durante o seu estudo).
+Em uma questão dissertativa, faça um “mind dump”: escreva, num rascunho, pequenos lembretes (palavras-chave) de tudo que lembrar sobre o tema da pergunta. Então, crie um esboço da sua resposta. Então escreva a resposta. (Com sorte, grande parte da resposta pode ser “copiada da memória” das respostas de exemplo que você escreveu durante o seu estudo).
 
-Para uma prova com problemas para resolver ou provas para escrever, fac¸a as mais f´aceis primeiro.
+Para uma prova com problemas para resolver ou provas para escrever, faça as mais fáceis primeiro.
 
-Qando vocˆe terminar, revise suas respostas com cuidado.
+Quando você terminar, revise suas respostas com cuidado.
 
 E, quando todas as suas provas acabarem, fique atento :-)
 
@@ -869,6 +895,8 @@ E, quando todas as suas provas acabarem, fique atento :-)
 
 > **Nota de conversão — página 30:** OCR automático: conferir integralmente; pode haver fotografia ou página sem texto.
 
+> **Nota de conversão — página 30:** Conferida contra o PDF original (11/12/2026): página em branco separadora de capítulo (0 caracteres nativos, 0 imagens).
+
 <!-- Página sem texto extraível; consultar PDF original. -->
 
 ---
@@ -879,23 +907,25 @@ E, quando todas as suas provas acabarem, fique atento :-)
 
 [Conferir no original](../originais/rapaport-como-estudar-guia-breve-pt.pdf#page=31)
 
-# **9 Na hora de fazer pesquisa e escrever relat´orios**
+> **Nota de conversão — página 31:** Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa.
+
+# **9 Na hora de fazer pesquisa e escrever relatórios**
 
 Do _For Beter of For Worse_
 
 ## **9.1 Escolha o tema com cuidado**
 
-Escolha seu tema sabiamente. Evite os dois extremos de um t´opico. Um t´opico que ´e t˜ao abrangente ou bem conhecido que existam muitas fontes de informac¸˜ao e um t´opico que ´e t˜ao limitado ou pouco conhecido no qual exista uma escassez de informac¸˜ao. Se vocˆe estiver com problemas para escolher um t´opico, converse com o seu professor.
+Escolha seu tema sabiamente. Evite os dois extremos de um tópico. Um tópico que é tão abrangente ou bem conhecido que existam muitas fontes de informação e um tópico que é tão limitado ou pouco conhecido no qual exista uma escassez de informação. Se você estiver com problemas para escolher um tópico, converse com o seu professor.
 
 ## **9.2 Pesquise**
 
-Uma vez escolhido o t´opico e encontrado materiais de pesquisa adequados, leia-os lenta e ativamente, e assegure-se de manter um caderno. N˜ao irei repetir os detalhes dessas sugest˜oes aqui, com uma excec¸˜ao: tenha certeza de anotar cuidadosamente suas fontes e o n´umero das p´aginas de todas as citac¸˜oes, para que vocˆe possa inclu´ı-las no seu relat´orio final.
+Uma vez escolhido o tópico e encontrado materiais de pesquisa adequados, leia-os lenta e ativamente, e assegure-se de manter um caderno. Não irei repetir os detalhes dessas sugestões aqui, com uma exceção: tenha certeza de anotar cuidadosamente suas fontes e o número das páginas de todas as citações, para que você possa incluí-las no seu relatório final.
 
-## **9.3 Fac¸a um esboc¸o**
+## **9.3 Faça um esboço**
 
-Este est´agio pode demandar diversas iterac¸˜oes. Vocˆe deve fazer um esboc¸o e agrupar suas notas em categorias que correspondam `as principais sec¸˜oes do seu esboc¸o. Mas qual delas vocˆe deve fazer primeiro? N˜ao importa. Vocˆe pode ter um esboc¸o claro em mente, neste caso, agrupar suas notas ser´a relativamente f´acil (apesar que vocˆe pode perceber que algumas notas n˜ao se encaixam completamente ou que algumas delas devem estar uma sec¸˜ao que vocˆe n˜ao tinha pensado inicialmente). Ou vocˆe pode precisar agrupar suas notas primeiro, para ver quais devem ir junto, e _ent˜ao_ criar um esboc¸o baseado nas categorias que descobrir durante o processo de agrupamento.
+Este estágio pode demandar diversas iterações. Você deve fazer um esboço e agrupar suas notas em categorias que correspondam às principais seções do seu esboço. Mas qual delas você deve fazer primeiro? Não importa. Você pode ter um esboço claro em mente, neste caso, agrupar suas notas será relativamente fácil (apesar que você pode perceber que algumas notas não se encaixam completamente ou que algumas delas devem estar uma seção que você não tinha pensado inicialmente). Ou você pode precisar agrupar suas notas primeiro, para ver quais devem ir junto, e _então_ criar um esboço baseado nas categorias que descobrir durante o processo de agrupamento.
 
-Como vocˆe pode fazer um esboc¸o? As sugest˜oes que se seguem funcionam para quase tudo que tiver de escrever. Primeiro, escreva um punhado de temas principais que vocˆe quer discutir (estas ser˜ao as categorias que vocˆe agrupou suas notas); descreva cada um usando apenas algumas palavras-chave. Decida a ordem que vocˆe quer escrever sobre eles, e ent˜ao— numa folha branca de papel—coloque cada um no cabec¸alho de uma coluna, algo mais ou menos assim:
+Como você pode fazer um esboço? As sugestões que se seguem funcionam para quase tudo que tiver de escrever. Primeiro, escreva um punhado de temas principais que você quer discutir (estas serão as categorias que você agrupou suas notas); descreva cada um usando apenas algumas palavras-chave. Decida a ordem que você quer escrever sobre eles, e então— numa folha branca de papel—coloque cada um no cabeçalho de uma coluna, algo mais ou menos assim:
 
 31
 
@@ -907,37 +937,39 @@ Como vocˆe pode fazer um esboc¸o? As sugest˜oes que se seguem funcionam para 
 
 [Conferir no original](../originais/rapaport-como-estudar-guia-breve-pt.pdf#page=32)
 
-_9 Na hora de fazer pesquisa e escrever relat´orios_
+> **Nota de conversão — página 32:** Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa.
 
-introduc¸˜ao t´opico1 t´opico2 t´opico3 <u>conclusao˜</u>
+_9 Na hora de fazer pesquisa e escrever relatórios_
 
-Estes ser˜ao as principais sec¸˜oes do seu artigo. Al´em disso, vocˆe sempre deve ter uma sec¸˜ao introdut´oria e uma sec¸˜ao conclusiva ou recapitulativa.
+introdução tópico1 tópico2 tópico3 <u>conclusão</u>
 
-Depois, em cada coluna, escreva as principais ideias que vocˆe deseja incluir, novamente ordenando-as e usando apenas algumas palavras-chave. Estas ser˜ao suas subsec¸˜oes. Sob cada uma delas, coloque os n´umeros de identificac¸˜ao dos itens nas suas notas que vocˆe quer incluir em cada subsec¸˜ao. (Vocˆe pode perceber que precisar´a repetir este processo recursivamente para as subsec¸˜oes, etc. Em caso afirmativo, fac¸a isto quando estiver pronto para escrever aquela subsec¸˜ao, n˜ao no in´ıcio. Este tipo de processo ´e chamado “top-down design and stepwise refinement”).
+Estes serão as principais seções do seu artigo. Além disso, você sempre deve ter uma seção introdutória e uma seção conclusiva ou recapitulativa.
 
-## **9.4 Escreva, utilizando seu esboc¸o**
+Depois, em cada coluna, escreva as principais ideias que você deseja incluir, novamente ordenando-as e usando apenas algumas palavras-chave. Estas serão suas subseções. Sob cada uma delas, coloque os números de identificação dos itens nas suas notas que você quer incluir em cada subseção. (Você pode perceber que precisará repetir este processo recursivamente para as subseções, etc. Em caso afirmativo, faça isto quando estiver pronto para escrever aquela subseção, não no início. Este tipo de processo é chamado “top-down design and stepwise refinement”).
+
+## **9.4 Escreva, utilizando seu esboço**
 
 “How can I tell what I think until I see what I say?”
 
-(Algo como: Como posso dizer o que penso at´e que eu veja o que digo?)
+(Algo como: Como posso dizer o que penso até que eu veja o que digo?)
 
-Uma vez com o seu esboc¸o pronto, comece a escrever, usando seu esboc¸o e notas como um guia. N˜ao passe muito tempo editando o que vocˆe escreve neste est´agio. S´o escreva. (Devo notar que algumas pessoas preferem “escrever livremente”, uma t´ecnica na qual vocˆe _n˜ao_ passa tempo preparando um esboc¸o antes de escrever. Se isso funciona para vocˆe, v´a em frente).
+Uma vez com o seu esboço pronto, comece a escrever, usando seu esboço e notas como um guia. Não passe muito tempo editando o que você escreve neste estágio. Só escreva. (Devo notar que algumas pessoas preferem “escrever livremente”, uma técnica na qual você _não_ passa tempo preparando um esboço antes de escrever. Se isso funciona para você, vá em frente).
 
-A prop´osito, ´e sempre ´util acompanhar onde vocˆe est´a no seu esboc¸o, tanto para vocˆe como escritor e para o seu leitor, dando um nome para cada sec¸˜ao e subsec¸˜ao, como eu fiz neste documento.
+A propósito, é sempre útil acompanhar onde você está no seu esboço, tanto para você como escritor e para o seu leitor, dando um nome para cada seção e subseção, como eu fiz neste documento.
 
 ## **9.5 Edite**
 
-Depois de ter escrito o seu primeiro rascunho, reescreva o que vocˆe escreveu, usando o <u>metodo de leitura lenta e ativa´ , e revise (ou “edite”) o que escreveu.</u> Ent˜ao pec¸a a um amigo para ler e lhe dar uma opini˜ao. Ent˜ao revise novamente, e prepare a vers˜ao final.
+Depois de ter escrito o seu primeiro rascunho, reescreva o que você escreveu, usando o <u>método de leitura lenta e ativa, e revise (ou “edite”) o que escreveu.</u> Então peça a um amigo para ler e lhe dar uma opinião. Então revise novamente, e prepare a versão final.
 
 ## **9.6 Gerencie seu tempo**
 
-E n˜ao procrastine!
+E não procrastine!
 
-Para algumas dicas sobre como procrastinar a procrastinac¸˜ao, veja:
+Para algumas dicas sobre como procrastinar a procrastinação, veja:
 
 - Slatalla, Michelle (2007), “Te Big Dilly-Dally”, _New York Times Education Life_ (7 de Janeiro): 14-15.
 
-Por outro lado, para um argumento _em favor_ da procrastinac¸˜ao, veja:
+Por outro lado, para um argumento _em favor_ da procrastinação, veja:
 
 - Pannapacker, W.A. (2009), “How to Procrastinate Like Leonardo da Vinci, _Chronicle of Higher Education: Te Chronicle Review_ 55(24) (20 de fevereiro): B4-B5.
 
@@ -951,6 +983,8 @@ Por outro lado, para um argumento _em favor_ da procrastinac¸˜ao, veja:
 
 [Conferir no original](../originais/rapaport-como-estudar-guia-breve-pt.pdf#page=33)
 
+> **Nota de conversão — página 33:** Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa.
+
 _9.7 Alguns artigos online interessantes sobre a escrita_
 
 ## **9.7 Alguns artigos online interessantes sobre a escrita**
@@ -959,15 +993,15 @@ _9.7 Alguns artigos online interessantes sobre a escrita_
 
 Resumo:
 
-   - Encontre um assunto que vocˆe se importa.
+   - Encontre um assunto que você se importa.
 
-   - N˜ao divague.
+   - Não divague.
 
    - Seja simples.
 
    - Tenha a coragem de reduzir.
 
-   - Soe como vocˆe mesmo.
+   - Soe como você mesmo.
 
    - Diga o que quer dizer.
 
@@ -989,6 +1023,8 @@ Resumo:
 
 > **Nota de conversão — página 34:** OCR automático: conferir integralmente; pode haver fotografia ou página sem texto.
 
+> **Nota de conversão — página 34:** Conferida contra o PDF original (11/12/2026): página em branco separadora de capítulo (0 caracteres nativos, 0 imagens).
+
 <!-- Página sem texto extraível; consultar PDF original. -->
 
 ---
@@ -999,23 +1035,25 @@ Resumo:
 
 [Conferir no original](../originais/rapaport-como-estudar-guia-breve-pt.pdf#page=35)
 
+> **Nota de conversão — página 35:** Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa.
+
 # **10 Eu realmente tenho de fazer tudo isto?**
 
-Neste momento, vocˆe provavelmente est´a se perguntando se vocˆe realmente tem de fazer _tudo_ isto. Parece ser um tremendo trabalho.
+Neste momento, você provavelmente está se perguntando se você realmente tem de fazer _tudo_ isto. Parece ser um tremendo trabalho.
 
-Bem, claro que vocˆe n˜ao tem de fazer tudo isto de uma vez. Tente v´arias destas sugest˜oes para ver qual delas funciona para vocˆe. Tente algumas variac¸˜oes que podem adequar-se melhor ao seu estilo de aprendizagem ou circunstˆancias pessoais. Mas, a longo prazo, n˜ao existe um caminho r´apido e f´acil para estudar. Estudar ´e trabalho duro e _deve_ levar muito tempo.
+Bem, claro que você não tem de fazer tudo isto de uma vez. Tente várias destas sugestões para ver qual delas funciona para você. Tente algumas variações que podem adequar-se melhor ao seu estilo de aprendizagem ou circunstâncias pessoais. Mas, a longo prazo, não existe um caminho rápido e fácil para estudar. Estudar é trabalho duro e _deve_ levar muito tempo.
 
-Ent˜ao, vocˆe realmente _tem_ de fazer tudo isto? Sim (ou coisas bem parecidas)— _se_ vocˆe realmente quiser aprender o que est´a no material (e ter boas notas).
+Então, você realmente _tem_ de fazer tudo isto? Sim (ou coisas bem parecidas)— _se_ você realmente quiser aprender o que está no material (e ter boas notas).
 
-Finalmente, se servir de ajuda, aqui est˜ao alguns coment´arios de estudantes e outros que tentaram alguns destes m´etodos:
+Finalmente, se servir de ajuda, aqui estão alguns comentários de estudantes e outros que tentaram alguns destes métodos:
 
-- “… esta ´e a forma que vocˆe me ensinou a estudar anos atr´as e finalmente valeu a pena ano passado!” (um estudante no segundo ano de faculdade que cursou o ensino m´edio nos anos 70 e tem uma m´edia 3,00 na faculdade).
+- “… esta é a forma que você me ensinou a estudar anos atrás e finalmente valeu a pena ano passado!” (um estudante no segundo ano de faculdade que cursou o ensino médio nos anos 70 e tem uma média 3,00 na faculdade).
 
-- “Obrigado pelo guia. Ele tem umas dicas ´otimas! Fiquei surpreso que j´a uso algumas das dicas. (Ex.: eu abrev. e cndnso minhas anotac¸˜oes). Mas eu tenho uma sugest˜ao: na hora de revisar para uma prova/exame, s´o estude o que vocˆe n˜ao esteja familiar. Isto reduz o tempo de estudo e ajuda se vocˆe estuda na ´ultima hora como eu. :) Bem, isso pode n˜ao funcionar para vocˆe, mas quem sabe?”
+- “Obrigado pelo guia. Ele tem umas dicas ótimas! Fiquei surpreso que já uso algumas das dicas. (Ex.: eu abrev. e cndnso minhas anotações). Mas eu tenho uma sugestão: na hora de revisar para uma prova/exame, só estude o que você não esteja familiar. Isto reduz o tempo de estudo e ajuda se você estuda na última hora como eu. :) Bem, isso pode não funcionar para você, mas quem sabe?”
 
-- “… incentive alguns grupos de estudo! N˜ao 5 em um grupo, porque seriam muitas pessoas, mas o ambiente de estudo ´e t˜ao importante quanto o pr´oprio estudo; a mudanc¸a de ambiente ´e boa `as vezes para tornar seu estudo melhor. Obrigado por suas dicas ´uteis, elas me ajudam muito a perceber algumas das minhas fraquezas na hora de estudar.”
+- “… incentive alguns grupos de estudo! Não 5 em um grupo, porque seriam muitas pessoas, mas o ambiente de estudo é tão importante quanto o próprio estudo; a mudança de ambiente é boa às vezes para tornar seu estudo melhor. Obrigado por suas dicas úteis, elas me ajudam muito a perceber algumas das minhas fraquezas na hora de estudar.”
 
-- “Eu gostaria de repassar um pouco de uma t´ecnica que funcionou bem para mim em quase todas as minhas aulas. Pensar sobre o assunto—muitas vezes em conjunto com uma discuss˜ao com os outros—antes de aprofundar nele foi minha chave para o sucesso. Depois de pensar um pouco nele, eu escrevia uma s´erie de perguntas l´ogicas e fundamentais, as quais eu procurava responder, j´a que elas esclareceriam o assunto. Sabe, torn´a-lo perspicaz. Eu lia/ouvia/assistia com essas perguntas em mente, notando outros pontos que o autor/professor tentava passar. Se as minhas perguntas (as quais eram fundamentais para um claro entendimento) ficavam sem resposta, eu procurava
+- “Eu gostaria de repassar um pouco de uma técnica que funcionou bem para mim em quase todas as minhas aulas. Pensar sobre o assunto—muitas vezes em conjunto com uma discussão com os outros—antes de aprofundar nele foi minha chave para o sucesso. Depois de pensar um pouco nele, eu escrevia uma série de perguntas lógicas e fundamentais, as quais eu procurava responder, já que elas esclareceriam o assunto. Sabe, torná-lo perspicaz. Eu lia/ouvia/assistia com essas perguntas em mente, notando outros pontos que o autor/professor tentava passar. Se as minhas perguntas (as quais eram fundamentais para um claro entendimento) ficavam sem resposta, eu procurava
 
 35
 
@@ -1027,15 +1065,17 @@ Finalmente, se servir de ajuda, aqui est˜ao alguns coment´arios de estudantes 
 
 [Conferir no original](../originais/rapaport-como-estudar-guia-breve-pt.pdf#page=36)
 
+> **Nota de conversão — página 36:** Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa.
+
 _10 Eu realmente tenho de fazer tudo isto?_
 
-as respostas atrav´es de outros materiais escritos, visuais ou auditivos. Procurar o professor depois da aula ou perguntar durante a mesma ajudava na maioria das vezes. Uma vez com o b´asico bem fixo na mente, prosseguir era f´acil e divertido. Estudar e aprender assim tamb´em me ajudou a me preparar para as provas. Claramente, se eu pudesse pensar numa pergunta, havia uma boa chance de quem fizesse a prova pensasse nela tamb´em. Esta t´ecnica n˜ao ´e uma panaceia para todos os problemas relacionados ao estudo, entretanto ela estabelece um sistema no qual se pode aprofundar de maneira individualizada. Tamb´em recomendo que se visite a sec¸˜ao infantil da biblioteca quando se for revisitar ou tentar dominar o b´asico de algumas coisas. Livros escritos nesse n´ıvel, apesar de serem muitas vezes bem simplificados, apresentam ideias e conceitos de uma forma clara e facilmente compreens´ıvel, o que geralmente falta em livros introdut´orios escritos para adultos. N˜ao existe substituto a uma boa fundac¸˜ao na qual se pode adicionar mais conhecimento.” — Mark L. Ames
+as respostas através de outros materiais escritos, visuais ou auditivos. Procurar o professor depois da aula ou perguntar durante a mesma ajudava na maioria das vezes. Uma vez com o básico bem fixo na mente, prosseguir era fácil e divertido. Estudar e aprender assim também me ajudou a me preparar para as provas. Claramente, se eu pudesse pensar numa pergunta, havia uma boa chance de quem fizesse a prova pensasse nela também. Esta técnica não é uma panaceia para todos os problemas relacionados ao estudo, entretanto ela estabelece um sistema no qual se pode aprofundar de maneira individualizada. Também recomendo que se visite a seção infantil da biblioteca quando se for revisitar ou tentar dominar o básico de algumas coisas. Livros escritos nesse nível, apesar de serem muitas vezes bem simplificados, apresentam ideias e conceitos de uma forma clara e facilmente compreensível, o que geralmente falta em livros introdutórios escritos para adultos. Não existe substituto a uma boa fundação na qual se pode adicionar mais conhecimento.” — Mark L. Ames
 
-- “Gostaria de lhe agradecer pelo esforc¸o em fazer este guia… Mas tem uma coisa que eu gostaria de sugerir para… futuros “upgrades” deste texto: eu acho que vocˆe tem de mencionar que tamb´em ´e importante estar em boa condic¸˜ao f´ısica, quero dizer: dormir 8 horas por dia, comer bem… O que eu gostaria de destacar ´e que, na minha opini˜ao, seria bom dizer aos estudantes que eles tˆem de estar em sua melhor condic¸˜ao para estudar/fazer uma prova/trabalho.” — Diego Fern´andez Fern´andez, estudante da E.U.I.T.I.O (Engenharia da Computac¸˜ao), Oviedo (Espanha).
+- “Gostaria de lhe agradecer pelo esforço em fazer este guia… Mas tem uma coisa que eu gostaria de sugerir para… futuros “upgrades” deste texto: eu acho que você tem de mencionar que também é importante estar em boa condição física, quero dizer: dormir 8 horas por dia, comer bem… O que eu gostaria de destacar é que, na minha opinião, seria bom dizer aos estudantes que eles têm de estar em sua melhor condição para estudar/fazer uma prova/trabalho.” — Diego Fernández Fernández, estudante da E.U.I.T.I.O (Engenharia da Computação), Oviedo (Espanha).
 
-- “Gostaria de lhe agradecer muito pelo documento “Como Estudar” que eu descobri na internet. Ele ´e muito informativo, e vai me ajudar com as minhas atividades do dia a dia. Apenas gostaria de tˆe-lo quando eu estava no ensino m´edio!” — Joseph Di Lillo, Chefe da equipe—SAP Service Desk.
+- “Gostaria de lhe agradecer muito pelo documento “Como Estudar” que eu descobri na internet. Ele é muito informativo, e vai me ajudar com as minhas atividades do dia a dia. Apenas gostaria de tê-lo quando eu estava no ensino médio!” — Joseph Di Lillo, Chefe da equipe—SAP Service Desk.
 
-- “Muito obrigado pelo ´otimo guia de estudos. Eu sou um orientador do ensino m´edio, e temos lecionado uma disciplina de t´ecnicas de estudo para os calouros por dois anos… Suas ideias realmente me inspiraram, e muitas das teorias s˜ao as mesmas que estamos apresentando, mas de uma maneira _nova_ ! Obrigado pelas ´otimas dicas!” — Trinity Walsh, Conselheiro de orientac¸˜ao, Elder High School, Cincinnati, OH.
+- “Muito obrigado pelo ótimo guia de estudos. Eu sou um orientador do ensino médio, e temos lecionado uma disciplina de técnicas de estudo para os calouros por dois anos… Suas ideias realmente me inspiraram, e muitas das teorias são as mesmas que estamos apresentando, mas de uma maneira _nova_ ! Obrigado pelas ótimas dicas!” — Trinity Walsh, Conselheiro de orientação, Elder High School, Cincinnati, OH.
 
 Goldbaum, Ellen (17 de dezembro de 2009), “UB Professor’s Online Study Guide Makes a Great Gif Tat Keeps On Giving”, University at Buffalo NewsCenter.
 
@@ -1049,11 +1089,13 @@ Goldbaum, Ellen (17 de dezembro de 2009), “UB Professor’s Online Study Guide
 
 [Conferir no original](../originais/rapaport-como-estudar-guia-breve-pt.pdf#page=37)
 
-# **11 Existem outros sites que d˜ao dicas de estudo?**
+> **Nota de conversão — página 37:** Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa.
 
-Sim, aqui est˜ao alguns que pareceram bons para mim, muitos deles tˆem outros links para vocˆe acessar:
+# **11 Existem outros sites que dão dicas de estudo?**
 
-- Te Harvard Guide to Happiness (extra´ıdo do _<u>Te New York Times</u>_ (18 de abril de 2001)).
+Sim, aqui estão alguns que pareceram bons para mim, muitos deles têm outros links para você acessar:
+
+- Te Harvard Guide to Happiness (extraído do _<u>Te New York Times</u>_ (18 de abril de 2001)).
 
 - Study Guides and Strategies
 
@@ -1087,6 +1129,8 @@ Sim, aqui est˜ao alguns que pareceram bons para mim, muitos deles tˆem outros 
 
 > **Nota de conversão — página 38:** OCR automático: conferir integralmente; pode haver fotografia ou página sem texto.
 
+> **Nota de conversão — página 38:** Conferida contra o PDF original (11/12/2026): página em branco separadora de capítulo (0 caracteres nativos, 0 imagens).
+
 <!-- Página sem texto extraível; consultar PDF original. -->
 
 ---
@@ -1097,7 +1141,7 @@ Sim, aqui est˜ao alguns que pareceram bons para mim, muitos deles tˆem outros 
 
 [Conferir no original](../originais/rapaport-como-estudar-guia-breve-pt.pdf#page=39)
 
-# **Referˆencias**
+# **Referências**
 
 Adams, Dennis (2006), “Wireless Laptops in the Classroom (and the Sesame Street Syndrome)”, _Communications of the ACM_ 49 (9 de setembro): 25-27.
 
@@ -1111,7 +1155,7 @@ Glenn, David (8 de janeiro de 2010), “Customized Teaching Fails a Test”, _Ch
 
 - Publicado online como “Matching Teaching Style to Learning Style May Not Help Students” (15 de dezembro de 2009).
 
-- Veja tamb´em: “An Assortment of Learning Styles”, _Chronicle of Higher Education_ (8 de janeiro de 2010): A8; publicado online em 15 de dezembro de 2009.
+- Veja também: “An Assortment of Learning Styles”, _Chronicle of Higher Education_ (8 de janeiro de 2010): A8; publicado online em 15 de dezembro de 2009.
 
 Holland, John L. (1966), _Te Psychology of Vocational Choice_ (Waltham, MA: Ginn & Co.). Karpicke, Jeffrey D.; Butler, Andrew C.; & Roediger III, Henry L. (2009), “Metacognitive Strategie in Student learning: Do Students practise Retrieval When Tey Study on Teir Own?”, _Memory_ 17(4): 471–479.
 
@@ -1121,7 +1165,7 @@ McDaniel, Mark A.; Howard, Daniel C.; & Einstein, Gilles O. (2009), “Te Read-R
 
 Pashler, Harold; McDaniel, Mark; Rohrer, Doug; & Bjork, Robert (2009), “Learning Styles: Concepts and Evidence”, _Psychological Science in the Public Interest_ 9(3): 105–119.
 
-- Veja tamb´em:
+- Veja também:
 
 Mayer, Richard E. (2009), “Editorial: Advances in Applying the Science of Learning and <u>Instruction to Education”,</u> _Psychological Science in the Public Interest_ 9(3): i-ii.
 

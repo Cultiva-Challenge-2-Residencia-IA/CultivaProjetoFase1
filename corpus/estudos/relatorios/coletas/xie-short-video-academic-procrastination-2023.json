@@ -1,0 +1,49 @@
+{
+  "id": "xie-short-video-academic-procrastination-2023",
+  "modo": "coletar",
+  "script": "corpus/scripts/coletar_fonte.py",
+  "script_sha256": "9665a491b8a509e09797145ade549299bccbba3bbb7123cdcd7f61dfcf13aa29",
+  "lista_de_dominios": {
+    "caminho": "corpus\\fontes_confiaveis.yaml",
+    "version": 1,
+    "sha256": "c275cdb81bb087d74c23f0e09c7b0f1ebfe12851f6d3d3386ae95060067a6340"
+  },
+  "regra": {
+    "host": "www.ebi.ac.uk",
+    "instituicao": "Europe PMC (API REST)"
+  },
+  "url_solicitada": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10756502/fullTextXML",
+  "url_final": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10756502/fullTextXML",
+  "saltos": [
+    {
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10756502/fullTextXML",
+      "status": 200
+    }
+  ],
+  "cabecalhos": {
+    "content-type": "application/xml"
+  },
+  "obtido_em": "2026-12-11T20:01:16+00:00",
+  "formato": "jats",
+  "tamanho_bytes": 126651,
+  "sha256": "58ca03dea26e41b812cb1823a709d557e4a0a35294d75680b6162110f83f362e",
+  "metadados_da_api": {
+    "title": "The effect of short-form video addiction on undergraduates' academic procrastination: a moderated mediation model",
+    "authors": [
+      "Xie J",
+      "Xu X",
+      "Zhang Y",
+      "Tan Y",
+      "Wu D",
+      "Shi M",
+      "Huang H"
+    ],
+    "journal": "Frontiers in psychology",
+    "year": 2023,
+    "doi": "10.3389/fpsyg.2023.1298361",
+    "pmcid": "PMC10756502",
+    "source": "https://europepmc.org/article/PMC/PMC10756502",
+    "license": "CC-BY"
+  },
+  "motivo": "Substitui lima-silva-procrastinacao-ansiedade-2021 (PePSIC HTTP 403); cobre procrastinação acadêmica e distrações digitais em universitários (issue #244)."
+}
