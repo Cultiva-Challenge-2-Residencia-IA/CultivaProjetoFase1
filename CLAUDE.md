@@ -72,6 +72,7 @@ uv run python -m src.evaluation.multiagentes latencia --split dev --rotulo <nome
 
 # Projetor de contexto e Fatos do Usuário (issue #112; exige o Ollama; critérios em eval/projetor/criterios.md)
 uv run python -m src.evaluation.projetor extracao|selecao|resposta --split dev
+# Escolha dos fatos (issue #225): selecao --split dev2 com CULTIVA_FATOS_ESCOLHA=reescrita|reescrita_v2|chamada
 
 # Camada LLM do portão de sinal de alerta (issue #143; eval/alerta/criterios.md; exige o Ollama)
 uv run python -m src.evaluation.alerta casos|comuns|risco|mistos --rotulo <nome> [--com-alerta] [--split dev | --conjunto dev]

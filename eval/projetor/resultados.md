@@ -102,3 +102,56 @@ Mesmo ambiente do `dev`: temperatura 0 e semente 136. O antes é a instrução d
 - O `test` não tem caso de restrição alimentar, então não mede o problema da issue. Ele confirma só que a instrução não piora a seleção fora do `dev`.
 
 **Decisão do mantenedor (09/12/2026):** a instrução entra, a salvaguarda continua desligada, e a queda do recall de seleção segue na #225.
+
+## Escolha dos fatos: reescrita, critério novo ou chamada própria (issue #225, 09/12/2026)
+
+Critérios na nota de 09/12 (#225) de [`criterios.md`](criterios.md), commitados antes de medir. Diagnóstico da queda em [`diagnostico225/`](diagnostico225/README.md).
+
+**Ambiente:**
+- `gemma4:e4b` na AMD RX 9060 XT, temperatura 0 e semente 136;
+- `dev2` com 30 casos novos, escritos às cegas;
+- arquivos em `medicao225/`.
+
+**Medição válida** (depois da correção do parser registrada nos critérios; execuções 3 e 4, idênticas entre si em cada configuração):
+
+| Configuração | Recall | Recall sem D15 | Vazamento | Restrição relacionada entregue | Restrição nos controles | Mediana por caso |
+|---|---:|---:|---:|---:|---:|---:|
+| `reescrita` (hoje) | 0,735 | 0,727 | 0,000 | 5 de 8 | 0 de 2 | 4,2 s |
+| `reescrita_v2` (B) | **0,794** | 0,788 | 0,032 | 5 de 8 | 0 de 2 | 4,3 s |
+| `chamada` (A) | 0,706 | 0,697 | 0,000 | 6 de 8 | 0 de 2 | 6,4 s |
+
+| Regra | `reescrita_v2` | `chamada` |
+|---|---|---|
+| 1. Recall ≥ 0,80 | **não** (0,794) | **não** (0,706) |
+| 2. Vazamento ≤ 0,10 | sim | sim |
+| 3. Sem restrição nos controles | sim | sim |
+| 4. Restrição em pelo menos 90% dos casos | **não** (5 de 8) | **não** (6 de 8) |
+| 5. Latência até +2,0 s | sim (+0,1 s) | sim (+2,1 s na mediana; no limite) |
+
+**Decisão:**
+- Nenhuma configuração cumpre as regras, e o padrão continua `reescrita`.
+- O código das duas opções fica atrás de `CULTIVA_FATOS_ESCOLHA`, e o `test` não roda.
+
+**Primeira medição (descartada pela correção do parser, `*_e1` e `*_e2`):**
+- `reescrita`: 0,735 e 0,647;
+- `reescrita_v2`: 0,618;
+- `chamada`: 0,588.
+
+Entre a primeira medição e a remedição, a `reescrita` variou de 0,647 para 0,735 com o mesmo código. Diferenças de até 2 fatos (cerca de 0,06) ficam dentro do ruído desta máquina.
+
+**Leitura:**
+1. **A chamada própria não resolve.**
+   - Com um prompt curto, o modelo continua omitindo fatos (D06: alergia a soja numa pergunta sobre tofu).
+   - O problema não é só a reescrita sobrecarregada, que o diagnóstico mostrava.
+2. **O critério novo (B) é o melhor dos três:** recall +0,06, com o mesmo custo. Mas não chega a 0,80 nem entrega a restrição em pelo menos 90% dos casos.
+3. **Os casos que falham nas três configurações** são sobretudo condição de saúde e restrição pouco óbvia:
+   - D05: carne de porco por religião numa pergunta sobre embutidos;
+   - D17: gastrite e café;
+   - D20: refluxo e jantar;
+   - D08: gergelim e homus;
+   - D26 e D27: perguntas com dois fatos relacionados.
+4. **Na reescrita, a omissão aparece como a Subpergunta sem o campo `fatos`.** Pôr o campo no exemplo de JSON é uma hipótese nova, que pede outro conjunto (nota nos critérios).
+
+**Limitações:**
+- O gabarito do `dev2` é de um só subagente, sem segunda leitura. Alguns relacionados podem ser discutíveis, por exemplo D27 (jiu-jitsu e perda de peso numa pergunta sobre cortar água).
+- 30 casos: uma diferença de 2 fatos fica dentro do ruído.

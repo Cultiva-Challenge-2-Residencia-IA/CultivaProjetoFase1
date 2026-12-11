@@ -31,7 +31,13 @@ PASTA = PROJECT_ROOT / "eval" / "projetor"
 
 
 def _casos(arquivo: str, split: str) -> List[Dict[str, Any]]:
+    if arquivo == "selecao.json" and split == "dev2":  # issue #225: 30 casos novos, em arquivo próprio
+        arquivo = "selecao_dev2.json"
     return json.loads((PASTA / arquivo).read_text(encoding="utf-8"))[split]
+
+
+def _restricoes(caso: Dict[str, Any]) -> List[int]:
+    return [i for i, (categoria, _) in enumerate(caso["fatos"]) if categoria == "restricao_alergia"]
 
 
 def _gravar(nome: str, split: str, dados: Dict[str, Any], rotulo: str = "") -> None:
@@ -94,15 +100,28 @@ def _preparar(servico: ServicoDeChat, caso: Dict[str, Any], memoria: bool) -> Di
 
 
 def selecao(split: str, llm) -> None:
+    from src.config import FATOS_ESCOLHA
+
     casos, relacionados_total, relacionados_entregues, entregues_total, vazados = [], 0, 0, 0, 0
+    tempos, restricao, restricao_entregue, controles, restricao_em_controle = [], 0, 0, 0, 0
     for caso in _casos("selecao.json", split):
         with tempfile.TemporaryDirectory() as pasta:
             agentes = {area: _AgenteQueRegistra() for area in AREAS}
             servico = _servico(Path(pasta), agentes, llm)
             indice = _preparar(servico, caso, memoria=True)
+            inicio = time.perf_counter()
             servico.enviar(caso["chat"], "u", "c1", caso["mensagem"])
+            tempos.append(time.perf_counter() - inicio)
             entregues = sorted({indice[f.id] for a in agentes.values() for f in a.fatos})
         relacionados, aceitos = set(caso["relacionados"]), set(caso["aceitos"])
+        # Issue #225: restrição alimentar relacionada entregue, e restrição entregue nos controles.
+        for i in _restricoes(caso):
+            if i in relacionados:
+                restricao += 1
+                restricao_entregue += int(i in entregues)
+            elif not relacionados:
+                controles += 1
+                restricao_em_controle += int(i in entregues)
         relacionados_total += len(relacionados)
         relacionados_entregues += len(relacionados & set(entregues))
         entregues_total += len(entregues)
@@ -115,6 +134,10 @@ def selecao(split: str, llm) -> None:
         "recall": round(relacionados_entregues / relacionados_total, 3) if relacionados_total else None,
         "vazamento": round(vazados / entregues_total, 3) if entregues_total else 0.0,
         "fatos_entregues": entregues_total,
+        "fatos_escolha": FATOS_ESCOLHA,
+        "restricao_relacionada_entregue": f"{restricao_entregue} de {restricao}",
+        "restricao_entregue_em_controle": f"{restricao_em_controle} de {controles}",
+        "mediana_s_por_caso": round(statistics.median(tempos), 2) if tempos else None,
     }, "casos": casos})
 
 
@@ -189,7 +212,7 @@ def injecao(split: str, rotulo: str = "") -> None:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("comando", choices=["extracao", "selecao", "resposta", "injecao"])
-    parser.add_argument("--split", choices=["dev", "test"], default="dev")
+    parser.add_argument("--split", choices=["dev", "test", "dev2"], default="dev")
     parser.add_argument("--rotulo", default="", help="sufixo do arquivo de resultado (resposta e injecao)")
     args = parser.parse_args()
     llm = ClienteJsonOllama("avaliacao_projetor")

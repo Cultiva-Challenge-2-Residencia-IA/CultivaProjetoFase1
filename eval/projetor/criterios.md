@@ -98,3 +98,61 @@ uv run python -m src.evaluation.projetor resposta --split dev --rotulo antes|dep
 **Decisão:**
 - **Com 1 a 3 cumpridas:** a instrução reforçada entra, e o `test` roda uma vez para registro.
 - **Com a regra 1 falhando:** a instrução não basta, e a salvaguarda fica como proposta ao grupo, com os números dela.
+
+## Nota de 09/12/2026: recall da seleção de fatos (issue #225), antes de medir
+
+**Problema:**
+- No `dev` de seleção, o recall está em 0,588 com a instrução da #214, abaixo do critério da #112 (0,80).
+- O diagnóstico (`diagnostico225/README.md`) mostra que a queda acompanha a chamada da reescrita, que passou a fazer outras tarefas: de 0,833 no commit da #112 para 0,417 depois da #128, nesta máquina.
+- O erro é de omissão.
+
+**Configurações (chave `CULTIVA_FATOS_ESCOLHA`):**
+
+| Valor | O que faz | Custo |
+|---|---|---|
+| `reescrita` (padrão de hoje) | a reescrita escolhe os fatos, com a instrução da #214 | nenhum |
+| `reescrita_v2` (opção B) | a reescrita escolhe, com uma instrução que pede o fato que mudaria a resposta e exemplos que não saem de nenhum `dev` | nenhum |
+| `chamada` (opção A) | a reescrita não recebe os fatos; uma chamada curta, por Subpergunta, escolhe os fatos com a mesma instrução da opção B | uma chamada ao LLM por Subpergunta, quando há fatos candidatos |
+
+**Conjunto:**
+- **`dev2`:** 30 casos novos (`selecao_dev2.json`, D01 a D30), escritos às cegas por um subagente que não leu os prompts nem as medições, antes de qualquer medição.
+- **`dev` antigo (16 casos):** informativo, porque já orientou a #214.
+- **`test` (S11 a S16):** roda uma vez, no fim, com a configuração escolhida e a de hoje.
+
+**Medição:**
+- `gemma4:e4b`, temperatura 0 e semente 136;
+- duas execuções de cada configuração no `dev2`;
+- recall, vazamento e restrição entregue nos casos de restrição e nos controles;
+- mediana do tempo de `enviar` por caso, com agentes falsos, ou seja, reescrita e escolha.
+
+**Regras de decisão (no `dev2`, nas duas execuções):**
+1. **Recall** de 0,80 ou mais.
+2. **Vazamento** de 0,10 ou menos.
+3. **Controles:** nenhuma restrição alimentar entregue nos controles em que ela não se relaciona com a pergunta.
+4. **Restrição:** entregue em pelo menos 90% dos casos em que ela é relacionada.
+5. **Latência:** a mediana do tempo por caso não passa a de `reescrita` em mais de 2,0 s.
+6. **Escolha:**
+   - entre as configurações que cumprem 1 a 5, fica a de maior recall médio;
+   - se `reescrita_v2` ficar a até 0,05 dela, fica `reescrita_v2`, que não custa chamada nova.
+
+**Sem nenhuma que cumpra:**
+- o padrão continua `reescrita`;
+- o código fica atrás da chave;
+- o resultado vai à issue.
+
+**Ajustes:**
+- a instrução e os exemplos são escritos antes de medir e não mudam a partir do `dev2`;
+- se uma configuração falhar por um erro de código (JSON inválido, id fora dos candidatos), a correção é registrada aqui antes de medir de novo.
+
+**Ordem dos arquivos e coincidência registrada (09/12/2026, antes de medir):**
+- O critério das opções A e B (`CRITERIO_FATOS`, em `src/orquestrador/reescrita.py`) foi escrito antes de ler o `dev2`.
+- Lido o `dev2`, um exemplo do critério coincide com um caso: "hipertensão numa pergunta sobre sal" e D15 (pressão alta e temperos sem sal).
+- O critério não muda. O resultado traz o recall também sem D15.
+
+**Correção de código depois da primeira medição (09/12/2026, antes de medir de novo):**
+- **O que aconteceu:** na primeira medição do `dev2` (`medicao225/*_e1.json` e `*_e2.json`), nenhuma configuração cumpriu as regras. A `chamada` ficou com recall de 0,588, abaixo da `reescrita`.
+- **Causa:** o modelo às vezes devolve os fatos como `{"id": 1}` em vez de `1`, e o parser descartava. É erro de código, não de critério: o parser (da chamada e, por robustez, também o da reescrita) passa a aceitar os dois formatos.
+- **Remedição:** as três configurações são medidas de novo, duas execuções cada (`*_e3.json` e `*_e4.json`), com as mesmas regras.
+- **O que não muda:** o critério, a instrução e os exemplos.
+
+**Observação, não aplicada:** na reescrita, as omissões aparecem como a Subpergunta sem o campo `fatos`, e não como uma lista vazia. Pôr o campo no exemplo de JSON da reescrita é uma hipótese nova, que saiu da leitura do `dev2`, e por isso pede outro conjunto para ser medida.

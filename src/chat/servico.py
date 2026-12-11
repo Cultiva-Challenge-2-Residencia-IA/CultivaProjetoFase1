@@ -35,7 +35,7 @@ from src.chat.fatos import FatosSQLite
 from src.chat.lacunas import LacunasSQLite
 from src.agent.contexto_externo import LIMITE_EXTERNO
 from src.agent.llm_client import EXIGE_LLM, EXTERNO_PERMITIDO
-from src.config import (ACOES_PROPOSTAS, AGENTES_EM_PARALELO, FATOS_PRAZO_DIAS, FATOS_RESTRICAO_SEMPRE_NUTRICAO,
+from src.config import (ACOES_PROPOSTAS, AGENTES_EM_PARALELO, FATOS_ESCOLHA, FATOS_PRAZO_DIAS, FATOS_RESTRICAO_SEMPRE_NUTRICAO,
                         HYDE_NA_BUSCA, HYDE_NA_BUSCA_SAUDE_FISICA,
                         INTENCAO_LLM, JANELA_HISTORICO, MEMORIA_PADRAO, ORCAMENTO_HISTORICO_TOKENS, REDACAO_LLM, REGISTRO_LACUNAS,
                         SUBPERGUNTA_NA_BUSCA_ESTUDOS, SUBPERGUNTA_NA_BUSCA_NUTRICAO,
@@ -63,8 +63,8 @@ from src.orquestrador.conversa import resposta_social, resposta_social_valida, t
 from src.orquestrador.fatos import (CATEGORIA_CONDICAO_SAUDE, FatoDoUsuario, candidatos_em_texto, com_restricoes,
                                     escolhidos, extrair_fatos, fato_seguro)
 from src.orquestrador.redator import AVISO_SEM_RESPOSTA_DIRETA, encaminhamento, esclarecimento_valido, redigir
-from src.orquestrador.reescrita import (INTENCOES_DE_CONTEUDO, MARCA_MENSAGEM_FIXA, LLMJson, Mensagem, Subpergunta,
-                                           reescrever)
+from src.orquestrador.reescrita import (INSTRUCAO_FATOS_V2, INTENCOES_DE_CONTEUDO, MARCA_MENSAGEM_FIXA, LLMJson,
+                                           Mensagem, Subpergunta, escolher_fatos, reescrever)
 from src.orquestrador.restricao import CATEGORIA_RESTRICAO, mensagem_fixa, revisar_restricao
 from src.orquestrador.roteamento import AREA_ESTUDOS, AREA_NUTRICAO, AREA_SAUDE_FISICA, AREAS, rotear_por_regras
 from src.orquestrador.sincronizador import MARCADOR_T, NOMES_DAS_AREAS, RespostaDeArea, sincronizar
@@ -572,11 +572,14 @@ class ServicoDeChat:
         intencao: bool = INTENCAO_LLM,
         exigir_llm: bool = False,
         restricao_sempre_nutricao: bool = FATOS_RESTRICAO_SEMPRE_NUTRICAO,
+        fatos_escolha: str = FATOS_ESCOLHA,
         acoes_propostas: bool = ACOES_PROPOSTAS,
     ) -> None:
         self.agentes = dict(agentes)
         # Salvaguarda da issue #214 (desligada): restrição alimentar sempre vai ao Agente de Nutrição.
         self.restricao_sempre_nutricao = restricao_sempre_nutricao
+        # Quem escolhe os fatos de cada Subpergunta (issue #225; CULTIVA_FATOS_ESCOLHA).
+        self.fatos_escolha = fatos_escolha
         # Produto: sem LLM o chat não responde com a síntese extrativa, que quase nunca responde à pergunta
         # (levanta IaIndisponivel). Desligado nos testes e na avaliação, que medem a extrativa.
         self.exigir_llm = exigir_llm
@@ -844,8 +847,11 @@ class ServicoDeChat:
         if self.llm is not None and self.reescrita_com_llm:
             mascarado = [Mensagem(m.papel, mascarar_dados_pessoais(m.texto), m.area, list(m.areas))
                          for m in historico]
+            # Com a escolha em chamada própria (issue #225), a reescrita não recebe os fatos.
             reescrita = reescrever(mascarar_dados_pessoais(mensagem), mascarado, self.llm,
-                                   fatos_candidatos=candidatos_em_texto(candidatos), com_intencao=self.intencao,
+                                   fatos_candidatos=() if self.fatos_escolha == "chamada" else candidatos_em_texto(candidatos),
+                                   instrucao_fatos=INSTRUCAO_FATOS_V2 if self.fatos_escolha == "reescrita_v2" else None,
+                                   com_intencao=self.intencao,
                                    com_registro=self.acoes_propostas)
         else:
             reescrita = reescrever(mensagem, historico, None)
@@ -1017,7 +1023,12 @@ class ServicoDeChat:
                 extras = [t for t in (sub.trecho_hipotetico,) if t]
                 if sub.texto.strip() != reescrita.pergunta_completa.strip():
                     extras.append(reescrita.pergunta_completa)
-            fatos = escolhidos(sub.fatos_ids, candidatos)
+            ids = sub.fatos_ids
+            if self.fatos_escolha == "chamada" and candidatos and self.llm is not None and self.reescrita_com_llm:
+                # Issue #225: uma chamada curta, só para os fatos desta Subpergunta (dados pessoais mascarados).
+                ids = escolher_fatos(mascarar_dados_pessoais(sub.texto), sub.area, candidatos_em_texto(candidatos),
+                                     self.llm)
+            fatos = escolhidos(ids, candidatos)
             if self.restricao_sempre_nutricao and sub.area == AREA_NUTRICAO:
                 fatos = com_restricoes(fatos, candidatos)
             # Condição de saúde só orienta a busca para a evidência da população certa.

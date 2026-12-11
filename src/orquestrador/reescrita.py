@@ -102,6 +102,57 @@ Um fato "restricao_alergia" (restrição, intolerância ou alergia alimentar) se
 que cita ou pede um alimento, bebida, preparação, lanche, refeição ou suplemento (ex.: intolerância à lactose
 numa pergunta sobre um laticínio): é um dado de segurança alimentar e não pode ficar de fora."""
 
+# Issue #225: o critério da escolha dos fatos que pede o fato que mudaria a resposta, com exemplos que não
+# saem de nenhum `dev`. Serve à instrução da reescrita (`reescrita_v2`) e à chamada própria (`chamada`).
+CRITERIO_FATOS = """Um fato entra quando mudaria ou orientaria a resposta àquela pergunta, se quem responde o
+conhecesse. Para cada fato, pergunte-se: "quem respondesse a esta pergunta para esta pessoa levaria isto em
+conta?". Se sim, inclua. Inclua, por exemplo:
+- hipertensão numa pergunta sobre sal ou embutidos;
+- dor no joelho numa pergunta sobre corrida ou agachamento;
+- treino para uma maratona numa pergunta sobre carboidratos;
+- restrição, intolerância ou alergia alimentar em toda pergunta que cite ou peça um alimento, bebida,
+  preparação, lanche, refeição ou suplemento: é um dado de segurança alimentar.
+Deixe de fora o fato que não muda nada na resposta (ex.: alergia a ovo numa pergunta sobre postura na
+corrida). Sem fato que mude a resposta, a lista fica vazia."""
+
+INSTRUCAO_FATOS_V2 = """
+
+Você também recebe "fatos_candidatos": fatos que a própria pessoa contou sobre a vida dela, cada um com "id".
+Em cada subpergunta, acrescente "fatos": a lista dos ids que entram por este critério.
+""" + CRITERIO_FATOS
+
+SISTEMA_ESCOLHA_FATOS = """Você escolhe, para um assistente de alimentação e atividade física, quais fatos que a
+própria pessoa contou devem acompanhar a pergunta dela até quem vai responder. Não responda a pergunta.
+Você recebe "area", "pergunta" e "fatos_candidatos" (cada um com "id", "categoria" e "texto").
+""" + CRITERIO_FATOS + """
+Responda SÓ com JSON: {"fatos": [ids]}."""
+
+
+def escolher_fatos(pergunta: str, area: str, fatos_candidatos: Sequence[Dict[str, Any]],
+                   llm: Optional[LLMJson]) -> List[int]:
+    """Opção A da issue #225: uma chamada curta, por Subpergunta, só para escolher os fatos. Sem LLM, com
+    saída inválida ou com o Ollama fora, nenhum fato (como a reescrita pelas regras)."""
+    if llm is None or not fatos_candidatos:
+        return []
+    entrada = {"area": area, "pergunta": pergunta, "fatos_candidatos": list(fatos_candidatos)}
+    try:
+        bruto = llm(SISTEMA_ESCOLHA_FATOS, json.dumps(entrada, ensure_ascii=False))
+    except Exception:  # Ollama fora ou tempo esgotado: segue sem fatos
+        return []
+    validos = {c.get("id") for c in fatos_candidatos}
+    ids: List[int] = []
+    for valor in bruto.get("fatos") if isinstance(bruto, dict) and isinstance(bruto.get("fatos"), list) else []:
+        if isinstance(valor, dict):  # o modelo às vezes devolve {"id": 1} em vez de 1
+            valor = valor.get("id")
+        try:
+            numero = int(valor)
+        except (TypeError, ValueError):
+            continue
+        if numero in validos and numero not in ids:
+            ids.append(numero)
+    return ids
+
+
 # Ações propostas (issue #180): com a chave ligada, a reescrita marca o pedido de registro, que decide se
 # vale chamar o LLM das ações (src/orquestrador/acoes.py). Com a chave desligada, o prompt fica como antes.
 INSTRUCAO_REGISTRO = """
@@ -211,6 +262,8 @@ def _validar(bruto: Any, mensagem: str, areas_permitidas: Sequence[str]) -> Opti
         hipotetico = str(item.get("trecho_hipotetico") or "").strip() or None
         ids = []
         for valor in item.get("fatos") if isinstance(item.get("fatos"), list) else []:
+            if isinstance(valor, dict):  # o modelo às vezes devolve {"id": 1} em vez de 1 (issue #225)
+                valor = valor.get("id")
             try:
                 ids.append(int(valor))
             except (TypeError, ValueError):
@@ -235,6 +288,7 @@ def reescrever(
     llm: Optional[LLMJson],
     areas_permitidas: Sequence[str] = AREAS,
     fatos_candidatos: Sequence[Dict[str, Any]] = (),
+    instrucao_fatos: Optional[str] = None,
     com_intencao: bool = False,
     com_registro: bool = False,
 ) -> Reescrita:
@@ -249,7 +303,7 @@ def reescrever(
             INSTRUCAO_REGISTRO if com_registro else "")
         if fatos_candidatos:
             entrada["fatos_candidatos"] = list(fatos_candidatos)
-            sistema += INSTRUCAO_FATOS
+            sistema += instrucao_fatos or INSTRUCAO_FATOS
         usuario = json.dumps(entrada, ensure_ascii=False)
         try:
             reescrita = _validar(llm(sistema, usuario), mensagem, areas_permitidas)
