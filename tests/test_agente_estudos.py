@@ -349,3 +349,35 @@ def test_chat_geral_misto_com_estudos_sem_corpus_separa_a_abstencao_por_area(tmp
     assert set(resp.areas) == {AREA_NUTRICAO, AREA_ESTUDOS}
     assert "**Nutrição**" in resp.texto and "**Estudos**" in resp.texto
     assert MENSAGEM_NAO_SEI_ESTUDOS.split("\n")[0] in resp.texto
+
+
+def test_reformular_estudos_e_contexto_app_por_area():
+    from src.orquestrador.contexto_app import (
+        ContextoCheckin,
+        ContextoDoApp,
+        ContextoEstudos,
+        ContextoNutricao,
+        projetar_para_area,
+    )
+    from src.rag.relevancia import reformular
+
+    assert reformular("Como estudar com flashcards?", "estudos", llm=None) == []
+    consultas = reformular(
+        "Como estudar com flashcards?",
+        "estudos",
+        llm=lambda _sys, _usr: {"consultas": ["retrieval practice spaced repetition", "flashcards memory"]},
+    )
+    assert consultas == ["retrieval practice spaced repetition", "flashcards memory"]
+
+    ctx = ContextoDoApp(
+        checkin=ContextoCheckin(humor="focado", energia="alta", agua="1,5 L"),
+        nutricao=ContextoNutricao(registros=["almoço"]),
+        estudos=ContextoEstudos(materias=["Cálculo I"], tarefas_proximas=["Prova sexta"]),
+    )
+    projetado, campos = projetar_para_area(ctx, AREA_ESTUDOS)
+    assert set(campos) == {"checkin.humor", "checkin.energia", "estudos.materias", "estudos.tarefas_proximas"}
+    assert projetado["estudos"]["materias"] == ["Cálculo I"]
+    assert projetado["estudos"]["tarefas_proximas"] == ["Prova sexta"]
+    assert projetado["checkin"]["humor"] == "focado"
+    assert "agua" not in projetado["checkin"]
+    assert "nutricao" not in projetado

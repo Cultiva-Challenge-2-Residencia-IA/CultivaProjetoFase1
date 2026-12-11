@@ -166,3 +166,28 @@ def test_hnsw_recupera_os_mesmos_vizinhos_da_busca_exata_e_e_estavel(tmp_path) -
         exatos = set(np.argsort(-(matriz @ q))[:24].tolist())
         acertos += len(exatos & {i for i, _ in hnsw})
     assert acertos / (24 * len(consultas)) >= 0.99
+
+
+@pytest.mark.embeddings_reais
+def test_embeddings_reais_estudos_alinham_pergunta_pt_com_trechos_en() -> None:
+    """Com e5-large real, perguntas em português recuperam fontes aprovadas em inglês de Estudos."""
+    from src.config import CORPUS_RAG_DIR_ESTUDOS
+
+    chunks = carregar_chunks_do_corpus(rag_dir=CORPUS_RAG_DIR_ESTUDOS)
+    retriever = HybridRetriever(chunks)
+    estudos_validos = {
+        "weinstein-teaching-science-learning-2018",
+        "dunlosky-effective-learning-techniques-2013",
+        "pashler-organizing-instruction-study-2007",
+        "donoghue-hattie-meta-analysis-learning-2021",
+        "boruchovitch-autorregulacao-aprendizagem-2014",
+        "guia-tecnicas-gestao-tempo-estudos",
+        "joly-competencia-estudo-exatas-2015",
+        "procrastinacao-academica-estudantes-universitarios-revisao-2018",
+        "rapaport-como-estudar-guia-breve-pt",
+    }
+    res_espacamento = retriever.retrieve("Como funciona a prática distribuída e o espaçamento nas revisões?", top_k=4)
+    assert {r.chunk.doc_id for r in res_espacamento} & estudos_validos
+
+    res_testes = retriever.retrieve("Qual a eficácia de testes práticos e recordação ativa?", top_k=4)
+    assert {r.chunk.doc_id for r in res_testes} & estudos_validos
