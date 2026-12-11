@@ -92,6 +92,10 @@ _Evitar_: memória do app, perfil (quando se refere ao estado do dia enviado no 
 Resposta do chat que não vem de Trechos: responde a pergunta sobre os próprios registros do App ("como está minha energia hoje?") e conduz o pedido de organização (planejar a semana, prioridades, refeições, lista de compras), com o Contexto do App, o tom do Perfil e as janelas livres calculadas pelo código. Não cita fonte, não avalia suficiência nem sugere alimento, quantidade ou treino; o que precisa de fonte segue para os Agentes de área.
 _Evitar_: agente de rotina (não é um Agente de área e não recebe corpus)
 
+**Transcrição**:
+Texto que o modelo de fala local extraiu do áudio do Usuário (`POST /multimodal/audio/transcricao`, issue #155). É sempre uma proposta: só vale depois que a pessoa corrige e confirma (RF-A10), e a confirmação passa de novo pelos Portões. Com risco, alerta ou injeção, a Transcrição não é devolvida.
+_Evitar_: registro (antes da confirmação), legenda
+
 **Ação proposta**:
 Sugestão estruturada devolvida pela API no campo `acoes` da resposta (por exemplo, registrar água, refeição ou tarefa) para que o App grave no banco do Usuário somente após confirmação explícita. Nunca é prescritiva e nunca é proposta quando um Portão barra a mensagem.
 _Evitar_: gravação automática, tool call executado

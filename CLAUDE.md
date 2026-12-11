@@ -25,7 +25,7 @@ Detalhe de cada módulo, decisões e números: [`docs/agentes/estado-do-codigo.m
 - `src/agent/`, `src/agents/`: Agente de Nutrição (subgrafo em `src/agents/nutricao/grafo.py`), Agente de Saúde Física (`src/agents/fisica/`), Agente de Estudos (`src/agents/estudos/`), cliente do LLM (Ollama local, ADR 0004) e guardrails legais (Lei 8.234 e 9.696).
 - `src/guardrails/`: risco (léxico e camada LLM local), sinal de alerta (léxico e camada LLM ligada por padrão via `CULTIVA_ALERTA_LLM`), prompt injection e máscara de dados pessoais.
 - `src/chat/`: serviço dos chats, Histórico, autenticação, Fatos do Usuário e lacunas; `src/api.py` expõe os endpoints.
-- `src/multimodal/`: PDF e foto enviados pelo usuário, só em memória (RNF26).
+- `src/multimodal/`: PDF, foto e áudio enviados pelo usuário, só em memória (RNF26); o áudio é transcrito localmente (`audio.py`, issue #155).
 - `src/operacao/`: operação em produção, só com a biblioteca padrão e o `httpx` (não importa o resto do produto): vigia da VPS, alertas por limite, drift semanal, leitura das métricas do Langfuse, envio pelo Telegram e log de acesso em JSON. Limites em `eval/operacao.toml`.
 - `src/evaluation/` e `eval/`: benchmarks, régua de perguntas reais, golden sets e resultados; `eval/holdouts.sha256.json` protege os `test`.
 - `src/observabilidade.py`: Langfuse opcional (ADR 0003); o Contexto do App é ocultado do início ao fim de cada pedido (inclusive valores curtos e a forma com a máscara de dados pessoais), sem armazenamento global. O span raiz `chat` abre antes dos portões; a falha do Ollama coberta pelo modelo externo e o 503 saem como WARNING (issue #207).
@@ -145,6 +145,10 @@ uv run python -m src.evaluation.resumo_semanal [--com-ollama]
 
 # Demonstração da entrega (regrava entrega_semanal/ com --salvar-artefatos)
 uv run python -m src.demo_entrega --salvar-artefatos
+
+# Áudio (issue #155; eval/multimodal/criterios_audio.md): transcrição local com o faster-whisper (grupo opcional)
+uv sync --group audio
+uv run python -m src.evaluation.audio amostrar|wer|termos|risco|longo --split dev --modelo small|medium   # CORAA fica em data/coraa/ (CC BY-NC-ND)
 
 # Demonstração da entrega multimodal (issue #97; regrava entrega_multimodal/; exige o Ollama)
 uv run python -m src.demo_multimodal --salvar-artefatos
