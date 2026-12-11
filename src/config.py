@@ -81,6 +81,17 @@ ORCAMENTO_HISTORICO_TOKENS = int(os.getenv("CULTIVA_HISTORICO_TOKENS", "2500"))
 MEMORIA_PADRAO = os.getenv("CULTIVA_MEMORIA_PADRAO", "desligada").strip().lower()
 # Fato sem atualização deixa de valer depois deste prazo (proposta).
 FATOS_PRAZO_DIAS = int(os.getenv("CULTIVA_FATOS_PRAZO_DIAS", "90"))
+# Salvaguarda da issue #214: todo fato de restrição, intolerância ou alergia alimentar vai à Subpergunta
+# de Nutrição, sem depender da escolha do LLM. Desligada: muda a regra do ADR 0005 (o LLM escolhe por
+# Subpergunta, RF-IA09), e ligá-la é decisão do grupo (eval/projetor/criterios.md, nota de 09/12/2026).
+FATOS_RESTRICAO_SEMPRE_NUTRICAO = os.getenv(
+    "CULTIVA_FATOS_RESTRICAO_SEMPRE_NUTRICAO", "false").strip().lower() in {"1", "true", "sim", "yes"}
+# Quem escolhe os Fatos do Usuário de cada Subpergunta (issue #225; eval/projetor/criterios.md): "reescrita"
+# (padrão, a chamada da reescrita com a instrução da #214), "reescrita_v2" (a mesma chamada, com o critério
+# do fato que mudaria a resposta) ou "chamada" (uma chamada curta por Subpergunta, só para os fatos).
+FATOS_ESCOLHA = os.getenv("CULTIVA_FATOS_ESCOLHA", "reescrita").strip().lower()
+if FATOS_ESCOLHA not in ("reescrita", "reescrita_v2", "chamada"):
+    raise ValueError(f"CULTIVA_FATOS_ESCOLHA deve ser reescrita, reescrita_v2 ou chamada, e veio {FATOS_ESCOLHA!r}")
 # Limites do Contexto do App recebido no /chat (issue #179, adendo ao ADR 0005).
 CONTEXTO_MAX_TEXTO = int(os.getenv("CULTIVA_CONTEXTO_MAX_TEXTO", "200"))
 CONTEXTO_MAX_ITENS = int(os.getenv("CULTIVA_CONTEXTO_MAX_ITENS", "20"))
@@ -330,10 +341,13 @@ SUBPERGUNTA_NA_BUSCA_ESTUDOS = _ligado("CULTIVA_SUBPERGUNTA_NA_BUSCA_ESTUDOS", "
 # caiu de 25 para 18, porque o filtro, calibrado sem ela, deixa passar Trechos em temas sem cobertura.
 CONSULTA_INGLES_SAUDE_FISICA = _ligado("CULTIVA_CONSULTA_INGLES_SAUDE_FISICA", "false")
 # Glossário de academia na consulta do Agente de Saúde Física (issue #138, camada 1;
-# src/retrieval/glossario_academia.py): acrescenta os termos das fontes em inglês à pergunta. Desligado
-# pela regra (eval/relevancia/resultados.md, seção 8): na gíria, acerto@4 +0,12 e MRR +0,093, mas o MRR
-# dos controles do dev caiu de 0,662 para 0,645 (um caso) e a rota só com regras ficou em 0,875.
-GLOSSARIO_ACADEMIA = _ligado("CULTIVA_GLOSSARIO_ACADEMIA", "false")
+# src/retrieval/glossario_academia.py): acrescenta os termos das fontes em inglês à pergunta. Ligado por
+# decisão do mantenedor em 10/12/2026 (eval/relevancia/resultados.md, seção 10): sem LLM, cerca de 0,1 ms,
+# controles idênticos com o gabarito revisado, 1 piora na gíria nova e +0,12 de acerto na gíria antiga.
+GLOSSARIO_ACADEMIA = _ligado("CULTIVA_GLOSSARIO_ACADEMIA", "true")
+# Com o glossário ligado, o filtro de relevância de Saúde Física também julga a consulta expandida
+# (eval/relevancia/criterios.md, seção 8). Desligado até a medição do novo ciclo.
+GLOSSARIO_NO_FILTRO = _ligado("CULTIVA_GLOSSARIO_NO_FILTRO", "false")
 
 # Observabilidade (proposta técnica, ainda não documentada na Documentacao-Cultiva; ADR 0003).
 # Desligada por padrão: só envia traces ao Langfuse com CULTIVA_LANGFUSE=true e as chaves

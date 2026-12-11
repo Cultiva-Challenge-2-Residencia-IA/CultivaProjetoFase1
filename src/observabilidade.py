@@ -47,6 +47,7 @@ from src.config import (
     LANGFUSE_TEXTO_DO_CHAT,
     destino_local,
 )
+from src.guardrails.injection import remover_delimitadores
 from src.guardrails.pii import mascarar_dados_pessoais
 
 _cliente: Any = None
@@ -62,8 +63,14 @@ def ocultar_fatos(fatos: Any) -> None:
     """Registra (texto, categoria) de Fatos do Usuário para nunca irem em texto ao Langfuse."""
     with _trava_fatos:
         for texto, categoria in fatos:
-            if texto and len(texto) >= 4:
-                _fatos_ocultos[texto] = categoria
+            if not texto:
+                continue
+            # O prompt leva o fato mascarado e sem delimitadores falsos (#216): cada forma também é
+            # registrada, senão a máscara não a reconhece.
+            mascarado = mascarar_dados_pessoais(texto)
+            for forma in (texto, mascarado, remover_delimitadores(texto), remover_delimitadores(mascarado)):
+                if len(forma) >= 4:
+                    _fatos_ocultos[forma] = categoria
 
 
 def _sem_fatos(texto: str) -> str:
