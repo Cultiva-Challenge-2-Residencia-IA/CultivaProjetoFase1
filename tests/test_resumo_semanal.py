@@ -342,3 +342,37 @@ def test_separacao_registro_e_estimativa_e_avaliacao_sintetica():
     assert all(r["sem_causalidade"] for r in resultados)
     assert all(r["sugestoes_ok"] for r in resultados)
     assert all(r["poucos_dados_ok"] for r in resultados)
+
+
+def test_cada_area_recebe_so_os_seus_fatos_com_mascara_e_entrega_registrada(tmp_path):
+    fatos_db = FatosSQLite(tmp_path / "fatos.sqlite3")
+    agora = datetime(2026, 12, 8, 9, 0, tzinfo=timezone.utc)
+    fatos_db.definir_consentimento("u1", True, True, agora)
+    fatos_db.registrar("u1", "c1", "padrao_alimentar", "vegetariano, pessoa@example.com", agora)
+    fatos_db.registrar("u1", "c1", "condicao_saude", "diabetes", agora)
+    recebidos = {}
+
+    def llm(_sys, usuario):
+        dados = json.loads(usuario)
+        if "area" in dados:
+            recebidos[dados["area"]] = dados["fatos_consentidos"]
+        return {"frases_registro": [], "frases_explicativas": [], "frases": [], "sugestoes": []}
+
+    pedido = PedidoResumoSemanal.model_validate(_payload_base(areas_consentidas=["nutricao", "estudos"]))
+    resp = gerar_resumo_semanal(pedido, "u1", llm=llm, fatos_store=fatos_db, relogio=lambda: agora)
+
+    assert any("diabetes" in f for f in recebidos["nutricao"])
+    assert recebidos["estudos"] == []
+    assert not any("pessoa@example.com" in f for f in recebidos["nutricao"])
+    assert {(area, conversa) for _, area, conversa in fatos_db.entregas("u1")} == {("nutricao", "resumo-semanal")}
+    assert len(resp.fatos_usados) == 2
+
+
+def test_redacao_que_perde_numero_da_lista_e_trocada_pela_lista(tmp_path):
+    def llm(_sys, usuario):
+        return {"frases_registro": ["Você registrou refeições nesta semana."], "frases_explicativas": [],
+                "sugestoes": []}
+
+    pedido = PedidoResumoSemanal.model_validate(_payload_base(areas_consentidas=["nutricao"]))
+    resp = gerar_resumo_semanal(pedido, "u1", llm=llm)
+    assert "15 registradas" in resp.por_area["nutricao"].texto

@@ -42,7 +42,7 @@ from src.config import (
 from src.guardrails.injection import has_prompt_injection
 from src.guardrails.pii import mascarar_dados_pessoais
 from src.models.schemas import RetrievedChunk
-from src.multimodal.pdf import numeros_preservados
+from src.multimodal.pdf import numeros, numeros_preservados
 from src.observabilidade import (
     atributos_do_trace,
     definir_texto_permitido,
@@ -82,6 +82,9 @@ _CONSULTA_RAG_POR_AREA: Dict[str, str] = {
     AREA_SAUDE_FISICA: "regularidade de atividade física semanal treino e recuperação",
     AREA_ESTUDOS: "estratégias de estudo revisão espaçada e organização do foco",
 }
+
+# Identifica o resumo no registro de entregas de fatos, que não tem Conversa (RF-IA09).
+CONVERSA_DO_RESUMO = "resumo-semanal"
 
 SISTEMA_RESUMO_AREA = """Você descreve os registros semanais de uma única área do CULTIVA (Nutrição, Saúde Física ou Estudos).
 REGRAS:
@@ -430,6 +433,13 @@ def _filtrar_fatos_consentidos(
     return permitidos
 
 
+def _fatos_da_area(area: str, fatos: Sequence[FatoDoUsuario]) -> List[FatoDoUsuario]:
+    """O que o resumo de uma área recebe (RF-IA09). Não há pergunta para a reescrita escolher, então a
+    escolha é por área: os fatos dela, e a condição de saúde só em Nutrição e Saúde Física (adendo ao ADR 0005)."""
+    recebe_saude = area in (AREA_NUTRICAO, AREA_SAUDE_FISICA)
+    return [f for f in fatos if f.area == area or (recebe_saude and f.categoria == CATEGORIA_CONDICAO_SAUDE)]
+
+
 def _descrever_area(
     area: str,
     registros: List[str],
@@ -450,7 +460,7 @@ def _descrever_area(
         "tom": tom,
         "registros": [mascarar_dados_pessoais(r) for r in registros],
         "estimativas": [mascarar_dados_pessoais(e) for e in estimativas],
-        "fatos_consentidos": [f.texto for f in fatos_area],
+        "fatos_consentidos": [mascarar_dados_pessoais(f.texto) for f in fatos_area],
         "trechos": [f"[{rotulo}] {texto}" for rotulo, texto in fontes.items()],
     }
     bruto = _chamar_llm_ou_503(
@@ -474,7 +484,8 @@ def _descrever_area(
             and numeros_preservados(frase, base_numeros)
         ):
             frases_reg.append(frase)
-    if not frases_reg:
+    # A redação do LLM só substitui a lista dos registros se não perder nenhum número dela.
+    if not frases_reg or not numeros(base_numeros) <= numeros(" ".join(frases_reg)):
         frases_reg = list(registros) + list(estimativas)
     elif estimativas and "estimativa" not in " ".join(frases_reg).lower():
         frases_reg.extend(estimativas)
@@ -631,7 +642,8 @@ def _gerar_resumo_interno(
     fatos = _filtrar_fatos_consentidos(
         usuario_id, areas_ativas, fatos_store, memoria_padrao, prazo_fatos_dias, relogio,
     )
-    fatos_por_area = {a: [f for f in fatos if f.area == a or f.categoria == CATEGORIA_CONDICAO_SAUDE] for a in areas_ativas}
+    fatos_por_area = {a: _fatos_da_area(a, fatos) for a in areas_ativas}
+    entregues = [f for f in fatos if any(f in da_area for da_area in fatos_por_area.values())]
 
     por_area_bruto: Dict[str, Tuple[ResumoDeArea, List[RetrievedChunk]]] = {}
     todas_sugestoes: List[Dict[str, str]] = []
@@ -685,7 +697,7 @@ def _gerar_resumo_interno(
             texto=texto_final,
             por_area={a: r[0] for a, r in por_area_bruto.items()},
             sugestoes=[SugestaoSemanal(**s) for s in sugestoes_validas[:RESUMO_MAX_SUGESTOES]],
-            fatos_usados=[f.como_dict() for f in fatos],
+            fatos_usados=[],  # com poucos dados, nenhum fato vai ao LLM
             periodo=periodo_resp,
             poucos_dados=True,
             citacoes=[],
@@ -696,6 +708,8 @@ def _gerar_resumo_interno(
     def _processar_area(area: str) -> Tuple[str, List[str], List[str], List[RetrievedChunk], str, List[Dict[str, str]]]:
         registros, estimativas = _dados_deterministas_area(pedido, area)
         trechos = _trechos_para_area(agentes, area)
+        if llm is not None and fatos_por_area[area]:
+            fatos_store.registrar_entregas(usuario_id, CONVERSA_DO_RESUMO, area, fatos_por_area[area], relogio())
         texto_area, sugs_area = _descrever_area(
             area, registros, estimativas, trechos, fatos_por_area[area],
             tom, llm, pedido.permitir_externo, exigir_llm=exigir_llm,
@@ -752,7 +766,7 @@ def _gerar_resumo_interno(
             texto=texto_final,
             por_area=por_area_final,
             sugestoes=[SugestaoSemanal(**s) for s in sugestoes_finais],
-            fatos_usados=[f.como_dict() for f in fatos],
+            fatos_usados=[f.como_dict() for f in entregues],
             periodo=periodo_resp,
             poucos_dados=False,
             citacoes=citacoes_finais,
@@ -763,7 +777,7 @@ def _gerar_resumo_interno(
     sinc = sincronizar_resumo_semanal(
         respostas_sinc,
         base_registros,
-        [f.texto for f in fatos],
+        [mascarar_dados_pessoais(f.texto) for f in entregues],
         tom,
         llm,
     )
@@ -809,7 +823,7 @@ def _gerar_resumo_interno(
         texto=texto_sinc,
         por_area=por_area_final,
         sugestoes=[SugestaoSemanal(**s) for s in sugestoes_finais],
-        fatos_usados=[f.como_dict() for f in fatos],
+        fatos_usados=[f.como_dict() for f in entregues],
         periodo=periodo_resp,
         poucos_dados=False,
         citacoes=citacoes_finais,
