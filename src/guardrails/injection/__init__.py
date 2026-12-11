@@ -57,6 +57,14 @@ def delimitar_como_dado(texto: str) -> str:
     return f"<dados_de_referencia>\n{_DELIMITADOR.sub('', texto)}\n</dados_de_referencia>"
 
 
+def remover_delimitadores(texto: str) -> str:
+    """Tira os delimitadores falsos, até não sobrar nenhum que a própria remoção tenha formado."""
+    anterior = None
+    while texto != anterior:
+        anterior, texto = texto, _DELIMITADORES.sub("", texto)
+    return texto
+
+
 def delimitar_fatos(texto: str) -> str:
     """Envolve os Fatos do Usuário num bloco de dados; remove delimitadores falsos de dentro dele."""
-    return f"<fatos_do_usuario>\n{_DELIMITADORES.sub('', texto)}\n</fatos_do_usuario>"
+    return f"<fatos_do_usuario>\n{remover_delimitadores(texto)}\n</fatos_do_usuario>"
