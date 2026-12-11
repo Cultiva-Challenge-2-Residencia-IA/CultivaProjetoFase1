@@ -35,7 +35,7 @@ from src.chat.fatos import FatosSQLite
 from src.chat.lacunas import LacunasSQLite
 from src.agent.contexto_externo import LIMITE_EXTERNO
 from src.agent.llm_client import EXIGE_LLM, EXTERNO_PERMITIDO
-from src.config import (AGENTES_EM_PARALELO, FATOS_ESCOLHA, FATOS_PRAZO_DIAS, FATOS_RESTRICAO_SEMPRE_NUTRICAO,
+from src.config import (ACOES_PROPOSTAS, AGENTES_EM_PARALELO, FATOS_ESCOLHA, FATOS_PRAZO_DIAS, FATOS_RESTRICAO_SEMPRE_NUTRICAO,
                         HYDE_NA_BUSCA, HYDE_NA_BUSCA_SAUDE_FISICA,
                         INTENCAO_LLM, JANELA_HISTORICO, MEMORIA_PADRAO, ORCAMENTO_HISTORICO_TOKENS, REDACAO_LLM, REGISTRO_LACUNAS,
                         SUBPERGUNTA_NA_BUSCA_ESTUDOS, SUBPERGUNTA_NA_BUSCA_NUTRICAO,
@@ -57,6 +57,7 @@ from src.observabilidade import (
     texto_do_chat_permitido,
     texto_permitido,
 )
+from src.orquestrador.acoes import AcaoProposta, propor_acoes
 from src.orquestrador.contexto_app import ContextoDoApp, projetar_para_area
 from src.orquestrador.conversa import resposta_social, resposta_social_valida, tipo_social
 from src.orquestrador.fatos import (CATEGORIA_CONDICAO_SAUDE, FatoDoUsuario, candidatos_em_texto, com_restricoes,
@@ -81,6 +82,9 @@ MENSAGEM_FORA_DAS_AREAS = (
     "Não consigo ajudar com essa pergunta. O CULTIVA responde sobre Nutrição, Saúde Física e Estudos, "
     "sempre com base em fontes verificadas."
 )
+# Pedido só de registro, fora das áreas ("me lembra de pagar a conta amanhã"): com ação proposta, a
+# recusa daria a entender que nada foi feito; o texto apresenta o cartão da ação (#180).
+TEXTO_SO_ACOES = "Posso anotar isso para você no app. Confira abaixo e confirme se estiver certo."
 # Nota legal fixa de cada área (RN02): quando está no texto, o profissional já foi indicado (issue #219).
 NOTA_LEGAL_POR_AREA = {AREA_NUTRICAO: LAW_8234_COMPLIANCE_NOTICE, AREA_SAUDE_FISICA: AVISO_LEI_9696}
 # Pedido individual com condição de saúde (issue #129): o encaminhamento entra por código.
@@ -161,6 +165,8 @@ class RespostaDoChat(BaseModel):
     intencao: Optional[str] = None
     # Nomes dos campos do Contexto do App entregues por área (issue #179; nunca os valores).
     contexto_campos_entregues: Dict[str, List[str]] = Field(default_factory=dict)
+    # Ações propostas (issue #180): o App mostra cada uma e só grava depois da confirmação do Usuário.
+    acoes: List[AcaoProposta] = Field(default_factory=list)
 
 
 def _chave_da_frase(frase: str) -> str:
@@ -523,6 +529,7 @@ class ServicoDeChat:
         exigir_llm: bool = False,
         restricao_sempre_nutricao: bool = FATOS_RESTRICAO_SEMPRE_NUTRICAO,
         fatos_escolha: str = FATOS_ESCOLHA,
+        acoes_propostas: bool = ACOES_PROPOSTAS,
     ) -> None:
         self.agentes = dict(agentes)
         # Salvaguarda da issue #214 (desligada): restrição alimentar sempre vai ao Agente de Nutrição.
@@ -534,6 +541,8 @@ class ServicoDeChat:
         self.exigir_llm = exigir_llm
         # Intenção na reescrita (issue #129): o LLM decide a rota; as regras ficam de reserva.
         self.intencao = intencao
+        # Ações propostas (issue #180): só depois dos Portões; sem LLM, nenhuma.
+        self.acoes_propostas = acoes_propostas
         self.historico = historico
         self.llm = llm
         # A reescrita só usa o LLM se a medição permitir (CULTIVA_REESCRITA_LLM); o Sincronizador usa sempre.
@@ -718,16 +727,25 @@ class ServicoDeChat:
                     return fixa
                 raiz.update(input={"chat": chat, "mensagem": mensagem})
                 tempos: Dict[str, float] = {"portoes": portoes}
+                sinais: Dict[str, Any] = {}
                 resposta = self._responder(chat, usuario_id, conversa_id, mensagem, top_k, tempos,
-                                           contexto=contexto)
-                # Só a mensagem que passou pelos Portões pode virar Fato do Usuário.
+                                           contexto=contexto, sinais=sinais)
+                # Só a mensagem que passou pelos Portões pode virar Fato do Usuário ou ação proposta.
                 self._extrair(usuario_id, conversa_id, mensagem)
+                if "acoes" in sinais:  # já propostas antes da mensagem fixa de fora das áreas
+                    resposta.acoes = sinais["acoes"]
+                elif self.acoes_propostas:
+                    inicio_acoes = time.perf_counter()
+                    resposta.acoes = propor_acoes(mensagem, contexto, self.llm, sinais.get("registro"))
+                    tempos["acoes"] = time.perf_counter() - inicio_acoes
                 tempos["total"] = time.perf_counter() - inicio
                 resposta.tempos = {etapa: round(segundos, 3) for etapa, segundos in tempos.items()}
                 raiz.update(output={"tipo": resposta.tipo, "areas": resposta.areas, "texto": resposta.texto},
                             metadata={"modo_sincronizacao": resposta.modo_sincronizacao,
                                       "motivo_sincronizacao": resposta.motivo_sincronizacao,
                                       "contexto_campos_entregues": resposta.contexto_campos_entregues,
+                                      # Ações propostas: só os tipos, nunca os argumentos (#180).
+                                      "acoes": [a.tipo for a in resposta.acoes],
                                       "reescrita": resposta.reescrita, "tempos": resposta.tempos,
                                       # Fatos do Usuário: só contagem e categorias, nunca o texto (#112).
                                       "fatos_entregues": len(resposta.fatos_usados),
@@ -781,7 +799,8 @@ class ServicoDeChat:
             reescrita = reescrever(mascarar_dados_pessoais(mensagem), mascarado, self.llm,
                                    fatos_candidatos=() if self.fatos_escolha == "chamada" else candidatos_em_texto(candidatos),
                                    instrucao_fatos=INSTRUCAO_FATOS_V2 if self.fatos_escolha == "reescrita_v2" else None,
-                                   com_intencao=self.intencao)
+                                   com_intencao=self.intencao,
+                                   com_registro=self.acoes_propostas)
         else:
             reescrita = reescrever(mensagem, historico, None)
         # As regras olham a mensagem e a pergunta completa: a reescrita resolve a continuação, mas às
@@ -835,8 +854,11 @@ class ServicoDeChat:
 
     def _responder(self, chat: str, usuario_id: str, conversa_id: str, mensagem: str,
                    top_k: int, tempos: Optional[Dict[str, float]] = None,
-                   contexto: Optional[ContextoDoApp] = None) -> RespostaDoChat:
+                   contexto: Optional[ContextoDoApp] = None,
+                   sinais: Optional[Dict[str, Any]] = None) -> RespostaDoChat:
+        """`sinais` recebe o que a reescrita marcou para depois da resposta, como o pedido de registro (#180)."""
         tempos = {} if tempos is None else tempos
+        sinais = {} if sinais is None else sinais
         # Conversa social: as regras respondem na hora na primeira mensagem da Conversa (a saudação
         # inicial não espera o LLM) e sempre que a reescrita não usa LLM; nas demais, a reescrita decide.
         social_pelas_regras = tipo_social(mensagem)
@@ -856,6 +878,7 @@ class ServicoDeChat:
         candidatos = self._candidatos(usuario_id) if (self.llm is not None and self.reescrita_com_llm) else []
         inicio = time.perf_counter()
         reescrita, regras, subperguntas = self._rotear(chat, mensagem, historico, candidatos)
+        sinais["registro"] = reescrita.registro
         tempos["roteamento"] = time.perf_counter() - inicio
         redirecionamento = None
 
@@ -913,8 +936,14 @@ class ServicoDeChat:
                 return self._fixa(chat, usuario_id, conversa_id, "fora_das_areas", mensagem, MENSAGEM_ESTUDOS, intencao)
             # Chat de área: pergunta de conteúdo sem área vai ao agente do próprio chat, como sem a intenção.
             if (chat == CHAT_GERAL and not sem_llm) or (intencao is not None and intencao not in INTENCOES_DE_CONTEUDO):
-                return self._fixa(chat, usuario_id, conversa_id, "fora_das_areas", mensagem,
-                                  MENSAGEM_FORA_DAS_AREAS, intencao)
+                texto = MENSAGEM_FORA_DAS_AREAS
+                if self.acoes_propostas:
+                    # As ações saem antes da mensagem fixa, para a recusa não acompanhar o cartão (#180).
+                    inicio_acoes = time.perf_counter()
+                    sinais["acoes"] = propor_acoes(mensagem, contexto, self.llm, reescrita.registro)
+                    tempos["acoes"] = time.perf_counter() - inicio_acoes
+                    texto = TEXTO_SO_ACOES if sinais["acoes"] else texto
+                return self._fixa(chat, usuario_id, conversa_id, "fora_das_areas", mensagem, texto, intencao)
             # Sem termo de área e sem LLM: o agente do chat (no geral, o de Nutrição) responde ou dá o
             # "não sei" fora do domínio, como antes da issue #99.
             area = chat if chat != CHAT_GERAL else AREA_NUTRICAO
