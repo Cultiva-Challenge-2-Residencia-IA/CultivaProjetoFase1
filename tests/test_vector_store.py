@@ -169,18 +169,12 @@ def test_hnsw_recupera_os_mesmos_vizinhos_da_busca_exata_e_e_estavel(tmp_path) -
 
 
 @pytest.mark.embeddings_reais
-def test_embeddings_reais_estudos_alinham_pergunta_pt_com_trechos_en(tmp_path) -> None:
+def test_embeddings_reais_estudos_alinham_pergunta_pt_com_trechos_en() -> None:
     """Com e5-large real, perguntas em português recuperam fontes aprovadas em inglês de Estudos."""
     from src.config import CORPUS_RAG_DIR_ESTUDOS
 
     chunks = carregar_chunks_do_corpus(rag_dir=CORPUS_RAG_DIR_ESTUDOS)
-    store = NutritionVectorStore(
-        chunks=chunks,
-        persist_directory=tmp_path / "chroma_estudos",
-        collection_name="test_estudos_reais",
-        use_persistent=False,
-    )
-    retriever = HybridRetriever(chunks=chunks, vector_store=store)
+    retriever = HybridRetriever(chunks)
     res_espacamento = retriever.retrieve("Como funciona a prática distribuída e o espaçamento nas revisões?", top_k=4)
     docs_espacamento = {r.chunk.doc_id for r in res_espacamento}
     assert docs_espacamento & {
