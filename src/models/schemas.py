@@ -34,6 +34,8 @@ class DocumentChunk(BaseModel):
     doi: Optional[str] = None
     licenca: Optional[str] = None
     approval_status: Optional[str] = None
+    # População a que o Trecho se refere (issue #202): ["geral"] ou categorias do populacao.yaml.
+    populacao: List[str] = Field(default_factory=lambda: ["geral"])
 
 
 class CuratedSourceRecord(BaseModel):

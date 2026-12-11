@@ -43,7 +43,9 @@ from src.models.schemas import (
 from src.guardrails.pii import mascarar_dados_pessoais
 from src.rag.abstencao import MENSAGEM_NAO_SEI, TERMOS_NUTRICAO, fora_do_dominio
 from src.rag.avaliador_evidencia import avaliar
+from src.rag.populacao import filtrar_por_populacao, populacoes_citadas
 from src.rag.relevancia import julgar, mensagem_lacuna, reformular
+from src.retrieval.busca_saude_fisica import SO_CONSULTAS_EXTRAS
 from src.retrieval.fusao import fundir_rrf
 from src.rag.verificador.citacoes import MARCADOR, eh_trecho
 
@@ -68,6 +70,7 @@ class EstadoNutricao(TypedDict, total=False):
     contexto_taco: str
     caminhos_grafo: List[CausalGraphPath]
     contexto_grafo: str
+    lacuna_populacao: bool  # o filtro de população (#202) tirou todos os Trechos da busca
     similaridade: Optional[float]
     consultas_reformuladas: List[str]
     avaliacao_evidencia: Optional[Dict[str, str]]  # chunk_id -> sim, em_parte ou nao (issue #130)
@@ -143,14 +146,25 @@ def construir_subgrafo(consultor: Any) -> CompiledStateGraph:
             return {"recuperados": []}
         consulta, top_k = estado["consulta_busca"], estado["top_k"]
         extras = [c for c in estado.get("consultas_extras") or [] if c and c.strip()]
+        # Filtro de população (#202): a busca traz mais candidatos para sobrar top_k depois de tirar os de
+        # outra população.
+        com_populacao = bool(getattr(consultor, "filtro_populacao", False))
+        k_busca = top_k * 3 if com_populacao else top_k
         with observacao("retrieve", tipo="retriever",
                         input={"query": consulta, "top_k": top_k, "consultas_extras": extras}) as obs:
-            recuperados = consultor.retriever.retrieve(consulta, top_k=top_k)
-            if extras:
-                listas = [recuperados] + [consultor.retriever.retrieve(c, top_k=top_k) for c in extras]
-                recuperados = fundir_rrf(listas, top_k=top_k)
-            obs.update(output=resumo_trechos(recuperados))
-        return {"recuperados": recuperados}
+            # Pergunta de tratamento em Saúde Física: a busca em português só trazia ruído e fica de fora.
+            base = [] if SO_CONSULTAS_EXTRAS.get() and extras else [consulta]
+            listas = [consultor.retriever.retrieve(c, top_k=k_busca) for c in base + extras]
+            recuperados = listas[0] if len(listas) == 1 else fundir_rrf(listas, top_k=k_busca)
+            obs.update(output=resumo_trechos(recuperados[:top_k]))
+        if not com_populacao:
+            return {"recuperados": recuperados}
+        citadas = populacoes_citadas([estado["pergunta"], estado.get("fatos") or ""])
+        with observacao("filtro_populacao", tipo="evaluator", input={"populacoes_citadas": sorted(citadas)}) as obs:
+            mantidos, removidos = filtrar_por_populacao(recuperados, citadas, top_k)
+            obs.update(output={"mantidos": [r.chunk.chunk_id for r in mantidos],
+                               "removidos": [r.chunk.chunk_id for r in removidos]})
+        return {"recuperados": mantidos, "lacuna_populacao": bool(recuperados) and not mantidos}
 
     def tabela_taco(estado: EstadoNutricao) -> dict:
         if consultor.taco_tool is None:
@@ -196,11 +210,23 @@ def construir_subgrafo(consultor: Any) -> CompiledStateGraph:
 
     def filtro_relevancia(estado: EstadoNutricao) -> dict:
         # Corrective RAG local (issue #105): só Trechos que tratam da pergunta vão para a síntese.
+        if estado.get("lacuna_populacao") and not estado["registros_taco"] and not estado["caminhos_grafo"]:
+            # Todos os Trechos eram de outra população (#202): lacuna explícita, como no filtro de relevância.
+            avaliacao = estado["avaliacao"]
+            return {"resposta": consultor._resposta_fixa(
+                estado["pergunta"], mensagem_lacuna(getattr(consultor, "area", "nutricao")),
+                guardrail_triggered=avaliacao.is_restricted_by_law_8234, intent_category="NO_EVIDENCE",
+                legal_compliance_notice=avaliacao.legal_notice_required, abstencao=True,
+                similaridade_maxima=estado["similaridade"], retrieval_mode="ABSTENTION_FIXED_MESSAGE")}
         reranker = getattr(consultor, "filtro_reranker", None)
         if reranker is None or not estado["recuperados"]:
             return {}
         consulta, top_k = estado["consulta_busca"], estado["top_k"]
         limiar = consultor.filtro_limiar
+        # Saúde Física: o que o filtro julga vem do módulo da busca (issue #228; CULTIVA_GLOSSARIO_NO_FILTRO).
+        busca = getattr(consultor, "busca", None)
+        if busca is not None:
+            consulta = busca.consulta_do_filtro(consulta)
         with observacao("filtro_relevancia", tipo="evaluator", input={"query": consulta, "limiar": limiar}) as obs:
             julgamento = julgar(consulta, estado["recuperados"], reranker, limiar)
             reformuladas: List[str] = []

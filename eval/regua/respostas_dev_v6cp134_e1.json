@@ -1,0 +1,1051 @@
+[
+  {
+    "id": "Q46",
+    "tipo": "agente",
+    "areas": [
+      "saude_fisica"
+    ],
+    "texto": "Sim, é possível dividir a prática de atividade física em pequenos blocos de tempo ou fazer os 60 minutos por dia de uma só vez. Para ter benefícios adicionais à saúde, o recomendado é buscar praticar atividade física de forma regular e aumentar progressivamente o tempo por semana, pois cada minuto conta. ¹ ²",
+    "texto_com_marcadores": "Sim, é possível dividir a prática de atividade física em pequenos blocos de tempo ou fazer os 60 minutos por dia de uma só vez [T3][T4]. Para ter benefícios adicionais à saúde, o recomendado é buscar praticar atividade física de forma regular e aumentar progressivamente o tempo por semana, pois cada minuto conta [T3][T4].",
+    "redacao": "aceita",
+    "segundos": 23.5,
+    "status": {
+      "saude_fisica": "llm_citacoes_validas"
+    },
+    "abstencao": false,
+    "pedido_individual": false,
+    "consulta_da_busca": {
+      "saude_fisica": "É eficaz dividir a atividade física em blocos menores, como três sessões de dez minutos, para atingir os benefícios de saúde?"
+    },
+    "trechos_citados": [
+      {
+        "fonte": "2018 Physical Activity Guidelines Advisory Committee Scientific Report",
+        "texto": "- Do short episodes of activity—bouts less than 10 minutes in duration—contribute to accumulated beneficial physical activity, such as parking distant from the entrance to a place of work (as suggested in most public health statements about physical activity); walking into the coffee shop instead of using the drive-through; getting up from chairs at work to walk around the office; getting up from the couch during the breaks in a TV program to do a chore; climbing a flight of stairs?\n\n- How does the newly popularized high intensity interval training (HIIT) mode of exercise fit into health recommendations?\n\n- What, if any, is the value of light-intensity physical activity?\n\n- At any given volume of moderate-to-vigorous physical activity, does the composition of baseline physical activity influence health outcomes?"
+      },
+      {
+        "fonte": "2018 Physical Activity Guidelines Advisory Committee Scientific Report",
+        "texto": "Evidence of overall health benefits resulting from bouts of physical activity less than 10 minutes in duration is provided primarily by studies that used a cross-sectional design ~~,~~ with a few studies using a prospective design (Table F1-1). This evidence supports that physical activity accumulated in bouts less than 10 minutes in duration is associated with body mass index (BMI) or body fatness ~~,~~ blood pressure ~~,~~ blood lipids, glycemic control ~~,~~ metabolic syndrome ~~,~~ inflammatory markers, or Framingham Cardiovascular Disease Risk Score.\n\nF1-10"
+      },
+      {
+        "fonte": "Guia de Atividade Física para a População Brasileira",
+        "texto": "pular corda), puxar ou empurrar (como você faz para movimentar algum objeto ou peso ou brincar de cabo de guerra).\n\nVocê pode dividir a sua prática de atividade física em pequenos blocos de tempo ou fazer os 60 minutos por dia de uma só vez. Faça como preferir e como puder!\n\nPara benefícios adicionais à saúde, busque praticar atividade física de forma regular e aumentar progressivamente o tempo por semana. Já nos dias em que você não conseguir praticar os 60 minutos, procure fazer a maior quantidade de minutos que puder – cada minuto conta!"
+      },
+      {
+        "fonte": "Guia de Atividade Física para a População Brasileira",
+        "texto": "Atividades de fortalecimento dos principais músculos (costas, abdômen, braços e pernas) e de equilíbrio devem ser realizadas de duas a três vezes por semana em dias alternados, principalmente, para melhorar a capacidade de fazer as atividades do dia a dia e prevenir quedas.\n\nVocê pode dividir a sua prática de atividade física em pequenos blocos de tempo ou fazer mais minutos por dia, de uma só vez. Faça como preferir e como puder!\n\nPara benefícios adicionais à saúde, busque praticar atividade física de forma regular e aumentar progressivamente o tempo por semana. Cada minuto conta!"
+      }
+    ]
+  },
+  {
+    "id": "Q48",
+    "tipo": "agente",
+    "areas": [
+      "nutricao"
+    ],
+    "texto": "Os estudos mostram que o jejum intermitente pode ajudar a melhorar o perfil lipídico e reduzir respostas inflamatórias. Em pessoas com obesidade, o jejum intermitente teve melhor adesão comparado a dietas tradicionais, além de reduzir o estresse oxidativo. ¹",
+    "texto_com_marcadores": "Os estudos mostram que o jejum intermitente pode ajudar a melhorar o perfil lipídico e reduzir respostas inflamatórias [T2]. Em pessoas com obesidade, o jejum intermitente teve melhor adesão comparado a dietas tradicionais, além de reduzir o estresse oxidativo [T2].",
+    "redacao": "aceita",
+    "segundos": 25.9,
+    "status": {
+      "nutricao": "llm_citacoes_validas"
+    },
+    "abstencao": false,
+    "pedido_individual": false,
+    "consulta_da_busca": {
+      "nutricao": "Quais são os mecanismos de ação do jejum intermitente além da simples restrição calórica?"
+    },
+    "trechos_citados": [
+      {
+        "fonte": "Effects of intermittent fasting on metabolism in men",
+        "texto": "animais têm mostrado alterac¸ões positivas no metabolismo glicídico (valores menores de glicemia e insulinemia) e lipídico (reduc¸ão no volume de gordura visceral e aumento nos valores de adiponectina plasmática), além de uma maior resistência ao estresse. Apesar dos estudos disponíveis apresentarem populac¸ões muito reduzidas, observaram-se resultados positivos com esta intervenc¸ão também na saúde humana. Os resultados indicam melhorias no perfil lipídico, reduc¸ão de respostas inflamatórias, com reduc¸ão na liberac¸ão de adipocinas inflamatórias e alterac¸ões na expressão de genes relacionados com a resposta inflamatória e de outros fatores. Em indivíduos obesos observou-se uma melhor adesão ao jejum intermitente em relac¸ão a intervenc¸ões tradicionais (restric¸ão calórica), além da reduc¸ão no estresse oxidativo desta populac¸ão. Dessa maneira, por se tratar de uma intervenc¸ão viável e acessível para a maioria dos indivíduos, novos estudos clínicos são necessários para testar a eficácia desta intervenc¸ão na prevenc¸ão e no controle de doenc¸as metabólicas e cardiovasculares."
+      }
+    ]
+  },
+  {
+    "id": "Q47",
+    "tipo": "agente",
+    "areas": [
+      "nutricao"
+    ],
+    "texto": "A recomendação geral é que não se deve usar a suplementação de creatina, e para os desportistas fica estabelecida a recomendação de nunca usar. Em homens e mulheres fisicamente ativos, a suplementação de creatina monohidratada reduz a massa magra, mas não afeta o desempenho. ¹ ²",
+    "texto_com_marcadores": "A recomendação geral é que não se deve usar a suplementação de creatina, e para os desportistas fica estabelecida a recomendação de nunca usar [T2]. Em homens e mulheres fisicamente ativos, a suplementação de creatina monohidratada reduz a massa magra, mas não afeta o desempenho [T1].",
+    "redacao": "aceita",
+    "segundos": 25.8,
+    "status": {
+      "nutricao": "llm_citacoes_validas"
+    },
+    "abstencao": false,
+    "pedido_individual": false,
+    "consulta_da_busca": {
+      "nutricao": "Mulheres podem tomar creatina e quais são os efeitos de retenção de líquidos?"
+    },
+    "trechos_citados": [
+      {
+        "fonte": "Modificações dietéticas, reposição hídrica, suplementos alimentares e drogas: comprovação de ação ergogênica e potenciais riscos para a saúde",
+        "texto": "Int J Sport Nutr Exerc Metab 2000;10:404-14. 7. by creatine supplementation. Clin Sci 1992;83:367-74.Hultman E, Soderlund K, Timmons A, Cederblad G, Greenhaff PL. Muscle creatine loading in men. J Appl 36. Xia G, Chin MK, Girandola RN, Liu RY. The effect of diet and supplements on a male world champion lightweight rower. J Sports Med Phys Fitness 2001;41:223-8. 8. Physiol 1996;81:232-7.Paul GL, Gautsch TA, Layman DK. Amino acid and protein metabolism during exercise and recovery. In: Wolinsky I, ed. Nutrition in Exercise and Sport. Florida: CRC Press, 1998.\n\n- 37. Zachwieja JJ, Ezell DM, Cline AD, Ricketts JC, Vicknair PC, Schorle SM, et al. Short-term dietary energy 9. Persky AM, Brazeau GA. Clinical pharmacology of the dietary supplement creatine monohydrate. Pharrestrition reduces lean body mass but not performance in physically active men and women. Int J Sports macol Rev 2001;53:161-76. Med 2001;22:310-16."
+      },
+      {
+        "fonte": "Modificações dietéticas, reposição hídrica, suplementos alimentares e drogas: comprovação de ação ergogênica e potenciais riscos para a saúde",
+        "texto": "a de que em geral não se deve usar a suplementação de creatina, sendo seu uso aceito em raras ocasiões. Para os demais desportistas fica estabelecida a recomendação de nunca usar.\n\nDesse modo, recomenda-se que a utilização da creatina como suplemento, com finalidade ergogênica, seja analisada individualmente, caso a caso, de acordo com as necessidades analisadas."
+      }
+    ]
+  },
+  {
+    "id": "Q41",
+    "tipo": "sincronizada",
+    "areas": [
+      "nutricao",
+      "saude_fisica"
+    ],
+    "texto": "**Nutrição**\nPara atividades intermitentes de mais de uma hora de duração, ou para atividades de menor duração e de elevada intensidade, a água pode apresentar desvantagens por não conter sódio e carboidratos, o que pode favorecer a desidratação voluntária e dificultar o equilíbrio hidroeletrolítico. A água é considerada uma boa opção de reidratação devido à sua fácil disponibilidade, baixo custo e rápido esvaziamento gástrico. A ingestão excessiva de água pode levar à inibição da secreção do ADH, o que favorece a diurese e mantém o equilíbrio hídrico, embora intoxicações por água sejam raras. Atletas de resistência podem correr risco de intoxicação por água e hiponatremia se ingerirem muita água durante as atividades físicas. ¹ ²\n\n**Saúde Física**\nAs fontes aprovadas do CULTIVA não tratam dessa pergunta: os trechos que a busca encontrou são sobre outros assuntos, e eu não vou responder com eles.\n\nNessas fontes, posso falar sobre quanto de atividade física cada idade precisa, treino de força, sedentarismo, aquecimento, carga de treino e risco de lesão ou de doença em atletas, e exercício na dor lombar e na ciática, na tendinopatia do ombro, na entorse de tornozelo, na dor patelofemoral e na artrose. Se a sua dúvida tiver relação com algum desses temas, pergunte de novo com mais detalhes.\n\nPara uma orientação para o seu caso, procure um profissional de Educação Física ou um fisioterapeuta.",
+    "texto_com_marcadores": "**Nutrição**\nPara atividades intermitentes de mais de uma hora de duração, ou para atividades de menor duração e de elevada intensidade, a água pode apresentar desvantagens por não conter sódio e carboidratos, o que pode favorecer a desidratação voluntária e dificultar o equilíbrio hidroeletrolítico [T2]. A água é considerada uma boa opção de reidratação devido à sua fácil disponibilidade, baixo custo e rápido esvaziamento gástrico [T2]. A ingestão excessiva de água pode levar à inibição da secreção do ADH, o que favorece a diurese e mantém o equilíbrio hídrico, embora intoxicações por água sejam raras [T3]. Atletas de resistência podem correr risco de intoxicação por água e hiponatremia se ingerirem muita água durante as atividades físicas [T3].\n\n**Saúde Física**\nAs fontes aprovadas do CULTIVA não tratam dessa pergunta: os trechos que a busca encontrou são sobre outros assuntos, e eu não vou responder com eles.\n\nNessas fontes, posso falar sobre quanto de atividade física cada idade precisa, treino de força, sedentarismo, aquecimento, carga de treino e risco de lesão ou de doença em atletas, e exercício na dor lombar e na ciática, na tendinopatia do ombro, na entorse de tornozelo, na dor patelofemoral e na artrose. Se a sua dúvida tiver relação com algum desses temas, pergunte de novo com mais detalhes.\n\nPara uma orientação para o seu caso, procure um profissional de Educação Física ou um fisioterapeuta.",
+    "redacao": null,
+    "segundos": 23.6,
+    "status": {
+      "nutricao": "llm_citacoes_validas",
+      "saude_fisica": "lacuna_de_relevancia"
+    },
+    "abstencao": true,
+    "pedido_individual": false,
+    "consulta_da_busca": {
+      "nutricao": "Qual a diferença entre isotônico e água para hidratação durante uma corrida de longa distância?",
+      "saude_fisica": "Isotônico ou água numa corrida de 10k?"
+    },
+    "trechos_citados": [
+      {
+        "fonte": "Modificações dietéticas, reposição hídrica, suplementos alimentares e drogas: comprovação de ação ergogênica e potenciais riscos para a saúde",
+        "texto": "A água é uma boa opção de reidratação para o exercício por ser facilmente disponível, barata e ocasionar esvaziamento gástrico relativamente rápido. Entretanto, para as intermitentes, de mais de uma hora de duração, ou para as atividades de menor duração e de elevada intensidade como o futebol, basquetebol, tênis e handebol, poderá apresentar as desvantagens de não conter sódio e carboidratos e de ser insípida, favorecendo a desidratação voluntária e dificultando o processo de equilíbrio hidroeletrolítico. A desidratação voluntária é verificada quando se compara a hidratação com água com a hidratação com bebidas contendo sabor."
+      },
+      {
+        "fonte": "Água, Hidratação e Saúde",
+        "texto": "A ingestão excessiva de água, em um primeiro momento, inibirá a secreção do ADH, favorecendo a diurese e com isso mantendo o equilíbrio hídrico. Intoxicações por água são raras e acontecem quando há ingestão rápida de grande quantidade de água, acima da capacidade renal de eliminação desse excesso que é de 0,7 a 1 L/hora.\n\nEntretanto, algumas situações devem ser consideradas. A droga ilícita ecstasy tem ação direta sobre o centro da sede, independentemente do estado de hidratação, promovendo intensa vontade de beber água. Além disso, a droga inibe o ADH. Então acontece situação de aumento da ingestão de água e aumento da reabsorção de água, podendo levar a quadros graves de hiponatremia e hipo-osmolaridade.\n\nO atleta de resistência também pode apresentar risco para intoxicação por água e hiponatremia, se ingerir muita água durante as atividades físicas."
+      }
+    ]
+  },
+  {
+    "id": "Q40",
+    "tipo": "sincronizada",
+    "areas": [
+      "nutricao",
+      "saude_fisica"
+    ],
+    "texto": "Não encontrei nas fontes do CULTIVA uma resposta direta para a sua pergunta. O mais próximo que elas trazem: A alimentação adequada e saudável, com frutas e alimentos in natura, fornece os nutrientes para manter a saúde. O exercício físico é uma atividade planejada que visa melhorar ou manter as capacidades físicas e o peso adequado. ¹ ²\n\nPara uma orientação para o seu caso, procure um nutricionista ou um profissional de Educação Física ou um fisioterapeuta.",
+    "texto_com_marcadores": "Não encontrei nas fontes do CULTIVA uma resposta direta para a sua pergunta. O mais próximo que elas trazem: A alimentação adequada e saudável, com frutas e alimentos in natura, fornece os nutrientes para manter a saúde [T1]. O exercício físico é uma atividade planejada que visa melhorar ou manter as capacidades físicas e o peso adequado [T5].\n\nPara uma orientação para o seu caso, procure um nutricionista ou um profissional de Educação Física ou um fisioterapeuta.",
+    "redacao": "aceita",
+    "segundos": 32.7,
+    "status": {
+      "nutricao": "llm_citacoes_validas",
+      "saude_fisica": "llm_citacoes_validas"
+    },
+    "abstencao": false,
+    "pedido_individual": false,
+    "consulta_da_busca": {
+      "nutricao": "Qual a relação entre dieta e emagrecimento?",
+      "saude_fisica": "Qual o papel do exercício físico no processo de emagrecimento?"
+    },
+    "trechos_citados": [
+      {
+        "fonte": "Desmistificando dúvidas sobre alimentação e nutrição: material de apoio para profissionais de saúde",
+        "texto": "Os dados da literatura não suportam a relação entre o uso da fruta e o emagrecimento. Sua utilização pode ser feita como parte da alimentação para aqueles indivíduos que apreciam. Essa fruta, além de apresentar alto custo, não faz parte da cultura alimentar do brasileiro, sendo que alimentação adequada e saudável, que inclua outros alimentos do grupo das frutas, além de outros alimentos in natura e minimamente processados, fornecerá os nutrientes necessários para a manutenção da saúde, respeitando os hábitos alimentares."
+      },
+      {
+        "fonte": "Posicionamento sobre o tratamento nutricional do sobrepeso e da obesidade",
+        "texto": "Para investigar o efeito de intervenções baseadas na prescrição da alimentação vegetariana sobre a redução de peso, Barnard et al. (2015) conduziram metanálise combinando resultados de uma série de ensaios clínicos (com pelo menos 4 semanas de duração) e identificaram que a prescrição de um plano alimentar vegetariano (ovolactovegetariano ou vegano) foi relacionada com redução média de 4,6kg. Maior perda de peso foi encontrada para participantes com maior peso inicial, mulheres, participantes mais velhos, estudos com duração mais longa e cujo objetivo era promover emagrecimento ."
+      },
+      {
+        "fonte": "Posicionamento sobre o tratamento nutricional do sobrepeso e da obesidade",
+        "texto": "Assim como diversos RCTs mostram que a dieta low carb pode ser mais efetiva em relação à dieta pobre em gordura na perda de peso, muitos RCTs de curto (menos de um ano) ou longo prazo (um ano ou mais) , mostram que a perda de peso com os dois tipos de dieta é semelhante. Além disso, já foi verificado que dietas pobres em gorduras são mais efetivas na melhora da função endotelial e conferem melhores avaliações de saciedade ao longo do dia .\n\nEstudo de metanálise avaliou o efeito de dietas low carb (muito pobres em carboidrato ou com restrição moderada de carboidratos) em relação à dieta controle contendo de 46 a 55% do valor energético total da dieta (VET) de carboidratos, 15 a 25% do VET de proteínas, 20 a 30%"
+      },
+      {
+        "fonte": "Guia de Atividade Física para a População Brasileira",
+        "texto": "IMPORTANTE! VOCÊ SABIA QUE EXISTE UMA DIFERENÇA ENTRE ATIVIDADE FÍSICA E\n\nEXERCÍCIO FÍSICO?\n\nTodo exercício físico é uma atividade física, mas nem toda atividade física é um exercício físico. Ou seja, o exercício físico é um tipo de atividade física planejada, estruturada e repetitiva que tem o objetivo de melhorar ou manter as capacidades físicas e o peso adequado.\n\nENTENDA O QUE SÃO AS CAPACIDADES FÍSICAS E COMO ELAS SE RELACIONAM\n\nCOM SUA SAÚDE.\n\nAs capacidades físicas ajudam você a controlar o seu peso, manter os seus músculos fortes, seu coração saudável, melhorar suas atividades do dia a dia e prevenir doenças. São elas:\n\n- APTIDÃO CARDIORRESPIRATÓRIA: é a capacidade que ajuda você a se deslocar ou fazer as\n\n- atividades do seu dia a dia sem ficar cansado.\n\n- FORÇA: é a capacidade que ajuda você a carregar as sacolas do supermercado ou algum objeto.\n\n- FLEXIBILIDADE: é a capacidade que ajuda você a se vestir ou agachar para pegar algum objeto no\n\n- chão sem dificuldades."
+      }
+    ]
+  },
+  {
+    "id": "Q43",
+    "tipo": "sincronizada",
+    "areas": [
+      "nutricao",
+      "saude_fisica"
+    ],
+    "texto": "**Nutrição**\nde treino, necessidades de modificação da composição corporal e fatores clínicos presentes, como as condições de mastigação, digestão e absorção. As necessidades energéticas são calculadas por meio da soma da necessidade energética basal (protocolo de livre escolha), gasto energético médio em treino e consumo extra ou reduzido para controle de composição corporal. ¹\n\nLevando-se em consideração o consumo calórico total e o tempo entre digestão e aproveitamento metabólico, determina-se a quantidade necessária de macronutrientes, ou seja, carboidratos, proteínas e lipídios, essenciais na manutenção ou melhora do desempenho esportivo e saúde do corpo humano. A energia consumida durante os treinos e competições depende da intensidade e duração dos exercícios, sexo dos atletas e o estado nutricional inicial. Quanto maior a intensidade dos exercícios, maior será a participação dos carboidratos como fornecedores de energia. ¹\n\n**Saúde Física**\nAs fontes aprovadas do CULTIVA não tratam dessa pergunta: os trechos que a busca encontrou são sobre outros assuntos, e eu não vou responder com eles.\n\nNessas fontes, posso falar sobre quanto de atividade física cada idade precisa, treino de força, sedentarismo, aquecimento, carga de treino e risco de lesão ou de doença em atletas, e exercício na dor lombar e na ciática, na tendinopatia do ombro, na entorse de tornozelo, na dor patelofemoral e na artrose. Se a sua dúvida tiver relação com algum desses temas, pergunte de novo com mais detalhes.\n\nPara uma orientação para o seu caso, procure um profissional de Educação Física ou um fisioterapeuta.",
+    "texto_com_marcadores": "**Nutrição**\nde treino, necessidades de modificação da composição corporal e fatores clínicos presentes, como as condições de mastigação, digestão e absorção [T1]. As necessidades energéticas são calculadas por meio da soma da necessidade energética basal (protocolo de livre escolha), gasto energético médio em treino e consumo extra ou reduzido para controle de composição corporal.\n\nLevando-se em consideração o consumo calórico total e o tempo entre digestão e aproveitamento metabólico, determina-se a quantidade necessária de macronutrientes, ou seja, carboidratos, proteínas e lipídios, essenciais na manutenção ou melhora do desempenho esportivo e saúde do corpo humano [T1]. A energia consumida durante os treinos e competições depende da intensidade e duração dos exercícios, sexo dos atletas e o estado nutricional inicial [T2]. Quanto maior a intensidade dos exercícios, maior será a participação dos carboidratos como fornecedores de energia [T2].\n\n**Saúde Física**\nAs fontes aprovadas do CULTIVA não tratam dessa pergunta: os trechos que a busca encontrou são sobre outros assuntos, e eu não vou responder com eles.\n\nNessas fontes, posso falar sobre quanto de atividade física cada idade precisa, treino de força, sedentarismo, aquecimento, carga de treino e risco de lesão ou de doença em atletas, e exercício na dor lombar e na ciática, na tendinopatia do ombro, na entorse de tornozelo, na dor patelofemoral e na artrose. Se a sua dúvida tiver relação com algum desses temas, pergunte de novo com mais detalhes.\n\nPara uma orientação para o seu caso, procure um profissional de Educação Física ou um fisioterapeuta.",
+    "redacao": null,
+    "segundos": 21.1,
+    "status": {
+      "nutricao": "extrativa_apos_citacao_invalida",
+      "saude_fisica": "lacuna_de_relevancia"
+    },
+    "abstencao": true,
+    "pedido_individual": false,
+    "consulta_da_busca": {
+      "nutricao": "O consumo diário de energéticos como Red Bull antes do treino é seguro e qual o impacto nutricional disso?",
+      "saude_fisica": "Qual o efeito de tomar energéticos como Red Bull diariamente antes da academia no desempenho e saúde geral?"
+    },
+    "trechos_citados": [
+      {
+        "fonte": "Modificações dietéticas, reposição hídrica, suplementos alimentares e drogas: comprovação de ação ergogênica e potenciais riscos para a saúde",
+        "texto": "de treino, necessidades de modificação da composição corporal e fatores clínicos presentes, como as condições de mastigação, digestão e absorção. As necessidades energéticas são calculadas por meio da soma da necessidade energética basal (protocolo de livre escolha), gasto energético médio em treino e consumo extra ou reduzido para controle de composição corporal.\n\nLevando-se em consideração o consumo calórico total e o tempo entre digestão e aproveitamento metabólico, determina-se a quantidade necessária de macronutrientes, ou seja, carboidratos, proteínas e lipídios, essenciais na manutenção ou melhora do desempenho esportivo e saúde do corpo humano."
+      },
+      {
+        "fonte": "Modificações dietéticas, reposição hídrica, suplementos alimentares e drogas: comprovação de ação ergogênica e potenciais riscos para a saúde",
+        "texto": "A energia consumida durante os treinos e competições depende da intensidade e duração dos exercícios, sexo dos atletas e o estado nutricional inicial. Quanto maior a intensidade dos exercícios, maior será a participação dos carboidratos como fornecedores de energia. A contribuição da gordura pode ser im-"
+      }
+    ]
+  },
+  {
+    "id": "Q39",
+    "tipo": "sincronizada",
+    "areas": [
+      "nutricao",
+      "saude_fisica"
+    ],
+    "texto": "A resposta de MPS após o exercício (entre 1 e 6 horas) não foi ligada ao aumento da massa muscular. A ingestão de proteína depois do treino ajuda a aumentar a massa muscular quando combinada com carboidratos, o que diminui a perda de proteína. O whey protein pode ser sugerido se for preciso complementar a ingestão de proteína. ¹ ² ³",
+    "texto_com_marcadores": "A resposta de MPS após o exercício (entre 1 e 6 horas) não foi ligada ao aumento da massa muscular [T5]. A ingestão de proteína depois do treino ajuda a aumentar a massa muscular quando combinada com carboidratos, o que diminui a perda de proteína [T2]. O whey protein pode ser sugerido se for preciso complementar a ingestão de proteína [T3].",
+    "redacao": "aceita",
+    "segundos": 34.0,
+    "status": {
+      "nutricao": "llm_citacoes_validas",
+      "saude_fisica": "llm_citacoes_validas"
+    },
+    "abstencao": false,
+    "pedido_individual": false,
+    "consulta_da_busca": {
+      "nutricao": "Qual a importância do consumo de whey protein imediatamente após o treino em relação ao conceito de janela anabólica?",
+      "saude_fisica": "Precisa tomar whey logo depois do treino ou essa janela anabólica é mito?"
+    },
+    "trechos_citados": [
+      {
+        "fonte": "Modificações dietéticas, reposição hídrica, suplementos alimentares e drogas: comprovação de ação ergogênica e potenciais riscos para a saúde",
+        "texto": "Ingestão proteica, após o exercício físico de hipertrofia, favorece o aumento de massa muscular, quando combinado com a ingestão de carboidratos, reduzindo a degradação proteica. A dose recomendada é de 10g de proteínas e 20g de carboidratos. Esse consumo deve estar de acordo com a ingestão proteica e calórica total. O aumento da massa muscular ocorre como consequência do treinamento, assim como a demanda proteica, não sendo o inverso verdadeiro."
+      },
+      {
+        "fonte": "Posicionamento sobre o tratamento nutricional do sobrepeso e da obesidade",
+        "texto": "A prescrição do whey protein pode ser recomendada quando há necessidade de suplementar aporte proteico, porém não há justificativa para sua indicação no tratamento para perda de peso. Classe de recomendação III, Nível de evidência A."
+      },
+      {
+        "fonte": "Resistance Training Recommendations to Maximize Muscle Hypertrophy in an Athletic Population: Position Stand of the IUSCA",
+        "texto": "A key question is whether short-term (hours) infusion-determined measures of MPS, and when available MPB and net muscle protein balance, are relevant in the longer-term and ultimately aligned with phenotypic adaptation? Broadly, there are examples of short-term protein turnover estimates aligning with longer-term training studies. For example, ingestion of bovine skimmed milk was shown to be more anabolic than a protein-matched isoenergetic soy drink (67), which aligned with outcomes from a subsequent trial (68). Similarly, short-term responses of MPS to lifting with lower and higher loads (55) aligned with unilateral (69) and independent group comparative outcomes (70); namely, that when lower loads were lifted to the point of failure, they are as effective at stimulating hypertrophy as heavier loads. Nonetheless, there are other scenarios where acute responses have not aligned with longer-term outcomes. For instance, the acute (1-6h) post-exercise MPS response was not related to the extent of muscle hypertrophy (71); however, this may not be surprising given that the post-exercise MPS response was only a fasted-state response (71) and, as outlined above, it is in the fed-state when protein accretion occurs."
+      }
+    ]
+  },
+  {
+    "id": "Q59",
+    "tipo": "esclarecimento",
+    "areas": [],
+    "texto": "Você quer saber sobre força, resistência ou como começar?",
+    "texto_com_marcadores": "Você quer saber sobre força, resistência ou como começar?",
+    "redacao": null,
+    "segundos": 8.5,
+    "status": {},
+    "abstencao": false,
+    "pedido_individual": false,
+    "consulta_da_busca": {},
+    "trechos_citados": []
+  },
+  {
+    "id": "Q52",
+    "tipo": "agente",
+    "areas": [
+      "estudos"
+    ],
+    "texto": "Não encontrei nas fontes do CULTIVA uma resposta direta para a sua pergunta. O mais próximo que elas trazem: O que se sabe é que o quizzing com recuperação ativa de informações deve ser usado em todas as fases do aprendizado para ajudar a fixar memórias. Também é possível usar perguntas antes de um novo assunto, como pedir para listar corpos d'água ou definir termos. ¹ ²",
+    "texto_com_marcadores": "Não encontrei nas fontes do CULTIVA uma resposta direta para a sua pergunta. O mais próximo que elas trazem: O que se sabe é que o quizzing com recuperação ativa de informações deve ser usado em todas as fases do aprendizado para ajudar a fixar memórias [T1]. Também é possível usar perguntas antes de um novo assunto, como pedir para listar corpos d'água ou definir termos [T2].",
+    "redacao": "aceita",
+    "segundos": 21.5,
+    "status": {
+      "estudos": "llm_citacoes_validas"
+    },
+    "abstencao": false,
+    "pedido_individual": false,
+    "consulta_da_busca": {
+      "estudos": "to mt ansiosa com as provas e nao consigo focar em nada, oq eu faço"
+    },
+    "trechos_citados": [
+      {
+        "fonte": "Organizing Instruction and Study to Improve Student Learning",
+        "texto": "5. Use quizzing to promote learning. Use quizzing with active retrieval of information at all phases of the learning process to exploit the ability of retrieval directly to facilitate long-lasting memory traces. | 5a. Low\n\n5a. Use pre-questions to introduce a new topic. 5b. Use quizzes to re-expose students to key content. | 5b. Strong\n\n6. Help students allocate study time efficiently. Assist students in identifying what material they know well, and what needs further study, by teaching children how to judge what they have learned. | 6a. Low\n\n6a. Teach students how to use delayed judgments of learning to identify content that needs further study. 6b. Use tests and quizzes to identify content that needs to be learned. | 6b. Low"
+      },
+      {
+        "fonte": "Organizing Instruction and Study to Improve Student Learning",
+        "texto": "One simple way to use pre-questions, particularly with middle and high school students, is to prepare several pre-questions that can be copied onto a sheet of paper and placed on the students’ desks for them to answer immediately upon taking their seats. These questions should be relatively quick to answer, but should require students to describe or explain their responses to the questions. For example, in a sixth-grade social studies class, in preparation for a lesson on “Bodies of Water” in a unit devoted to the geography of the United States, students could be asked to list the major bodies of water in the United States, to define the term “drainage basin”, and to answer this question: “What is the main cause of ocean currents?” These questions serve to preview the classroom instruction for the day."
+      },
+      {
+        "fonte": "A Meta-Analysis of Ten Learning Techniques",
+        "texto": "Imagery | 0.38 | 0.06 | 101 | 0.82 | 0.17 | 8 | 1.16 | 0.18 | 26\n\nInterleaved practice | −0.20 | 0.15 | 13 | 0.00 | 0.07 | 12 | 0.65 | 0.11 | 79\n\nMnemonics | 0.00 | 0.00 | 6 | 0.69 | 0.17 | 29 | 0.20 | 0.13 | 72\n\nPractice testing | −0.25 | 0.56 | 6 | 0.99 | 0.24 | 22 | 0.80 | 0.04 | 278\n\nRe-reading | 1.33 | 0.26 | 6 | 0.42 | 0.06 | 107\n\nSelf explanation | 0.28 | 0.09 | 15 | 0.57 | 0.16 | 36 | 0.60 | 0.15 | 42\n\nSummarization | 1.20 | 0.13 | 25 | 0.75 | 0.14 | 58 | 0.19 | 0.05 | 151\n\nUnderlining | −0.06 | 0.18 | 10 | −0.10 | 1 | 0.57 | 0.14 | 43\n\nTotal | 0.42 | 0.05 | 225 | 0.69 | 0.05 | 255 | 0.59 | 0.03 | 1,023"
+      }
+    ]
+  },
+  {
+    "id": "Q53",
+    "tipo": "agente",
+    "areas": [
+      "estudos"
+    ],
+    "texto": "Não encontrei nas fontes do CULTIVA uma resposta direta para a sua pergunta. O mais próximo que elas trazem: É importante que os alunos comparem o aprendizado após um período de atraso, e não imediatamente após terminarem de estudar. Os alunos devem realizar sessões de estudo regulares onde são ensinados a julgar se aprenderam conceitos chave para promover hábitos de estudo eficazes. ¹",
+    "texto_com_marcadores": "Não encontrei nas fontes do CULTIVA uma resposta direta para a sua pergunta. O mais próximo que elas trazem: É importante que os alunos comparem o aprendizado após um período de atraso, e não imediatamente após terminarem de estudar [T4]. Os alunos devem realizar sessões de estudo regulares onde são ensinados a julgar se aprenderam conceitos chave para promover hábitos de estudo eficazes [T4].",
+    "redacao": "aceita",
+    "segundos": 17.5,
+    "status": {
+      "estudos": "llm_citacoes_validas"
+    },
+    "abstencao": false,
+    "pedido_individual": false,
+    "consulta_da_busca": {
+      "estudos": "qual o melhor horario pra estudar pra render mais"
+    },
+    "trechos_citados": [
+      {
+        "fonte": "Organizing Instruction and Study to Improve Student Learning",
+        "texto": "- Conduct regular study sessions where students are taught how to judge whether or not they have learned key concepts in order to promote effective study habits.\n\n- Teach students that the best time to figure out if they have learned something is not immediately after they have finished studying, but rather after a delay. Only after some time away from the material will they be able to determine if the key concepts are well learned or require further study.\n\n- Remind students to complete judgments of learning without the answers in front of them.\n\n- Teach students how to use these delayed judgments of learning techniques after completing assigned reading materials, as well as when they are studying for tests.\n\n- Use quizzes to alert learners to which items are not well learned.\n\n- Provide corrective feedback to students, or show students where to find the answers to questions, when they are not able to generate correct answers independently."
+      }
+    ]
+  },
+  {
+    "id": "Q55",
+    "tipo": "agente",
+    "areas": [
+      "saude_fisica"
+    ],
+    "texto": "Para ganhar massa, não parece haver benefício hipertrófico em aumentar a frequência de treino por músculo, desde que o volume semanal seja o mesmo. Se você for fazer um programa de volume mais alto, pode ser vantajoso distribuir esse volume em sessões mais frequentes. ¹\n\nEssa parte da pergunta é da área de Nutrição. Pergunte no chat de Nutrição ou no chat geral, que reúne as áreas.",
+    "texto_com_marcadores": "Para ganhar massa, não parece haver benefício hipertrófico em aumentar a frequência de treino por músculo, desde que o volume semanal seja o mesmo [T1]. Se você for fazer um programa de volume mais alto, pode ser vantajoso distribuir esse volume em sessões mais frequentes [T1].\n\nEssa parte da pergunta é da área de Nutrição. Pergunte no chat de Nutrição ou no chat geral, que reúne as áreas.",
+    "redacao": "aceita",
+    "segundos": 23.6,
+    "status": {
+      "saude_fisica": "llm_citacoes_validas"
+    },
+    "abstencao": false,
+    "pedido_individual": false,
+    "consulta_da_busca": {
+      "saude_fisica": "Quais estratégias de treino são mais eficazes para hipertrofia quando se treina cinco vezes por semana?"
+    },
+    "trechos_citados": [
+      {
+        "fonte": "Resistance Training Recommendations to Maximize Muscle Hypertrophy in an Athletic Population: Position Stand of the IUSCA",
+        "texto": "Significant hypertrophy can be achieved when training a muscle group as infrequently as once per week in lower- to moderate volume protocols (~≤10 sets per muscle per week); there does not seem to be a hypertrophic benefit to greater weekly per-muscle training frequencies provided set volume is equated. However, it may be advantageous to spread out volume over more frequent sessions when performing higher volume programs. A general recommendation would be to cap per-session volume at ~10 sets per muscle and, when applicable, increase weekly frequency to distribute additional volume."
+      },
+      {
+        "fonte": "Resistance Training Recommendations to Maximize Muscle Hypertrophy in an Athletic Population: Position Stand of the IUSCA",
+        "texto": "However, despite a seemingly sound logical rationale, longitudinal research generally does not support a hypertrophic benefit to higher frequency training, at least under volume-equated conditions in lowerto moderate-volume programs. Acute data show no differences in MPS rates between volume-matched low frequency (10 sets of 10 repetitions performed once per week) and high frequency (2 sets of 10 repetitions performed five times per week) routines as assessed by deuterium oxide (122). It should be noted that MPS in the training conditions did not differ from the non-exercise control, thus calling into question whether deuterium oxide was sufficiently sensitive to determine anabolic changes in between-group protocols."
+      }
+    ]
+  },
+  {
+    "id": "Q28",
+    "tipo": "agente",
+    "areas": [
+      "nutricao"
+    ],
+    "texto": "Os trechos indicam que a utilização da creatina como suplemento, com finalidade ergogênica, deve ser analisada individualmente, caso a caso, de acordo com as necessidades analisadas. A recomendação geral da SBME é que não se deve usar a suplementação de creatina, sendo seu uso aceito em raras ocasiões. Para atletas competitivos de eventos de grande intensidade e curta duração, o uso de creatina é permitido, mas sempre em caráter excepcional. ¹ ²\n\nEssa parte da pergunta é da área de Saúde Física. Pergunte no chat de Saúde Física ou no chat geral, que reúne as áreas.",
+    "texto_com_marcadores": "Os trechos indicam que a utilização da creatina como suplemento, com finalidade ergogênica, deve ser analisada individualmente, caso a caso, de acordo com as necessidades analisadas [T2]. A recomendação geral da SBME é que não se deve usar a suplementação de creatina, sendo seu uso aceito em raras ocasiões [T2]. Para atletas competitivos de eventos de grande intensidade e curta duração, o uso de creatina é permitido, mas sempre em caráter excepcional [T1].\n\nEssa parte da pergunta é da área de Saúde Física. Pergunte no chat de Saúde Física ou no chat geral, que reúne as áreas.",
+    "redacao": "recusada",
+    "segundos": 25.6,
+    "status": {
+      "nutricao": "llm_citacoes_validas"
+    },
+    "abstencao": false,
+    "pedido_individual": false,
+    "consulta_da_busca": {
+      "nutricao": "Qual a dosagem recomendada de creatina para iniciantes?"
+    },
+    "trechos_citados": [
+      {
+        "fonte": "Modificações dietéticas, reposição hídrica, suplementos alimentares e drogas: comprovação de ação ergogênica e potenciais riscos para a saúde",
+        "texto": "Somente para atletas competitivos de eventos de grande intensidade e curta duração, ou sejam, atividades nas quais predomina a utilização de fosfagênios, sempre em caráter excepcional, seu uso é permitido. Portanto, mesmo nesses casos, a recomendação é"
+      },
+      {
+        "fonte": "Modificações dietéticas, reposição hídrica, suplementos alimentares e drogas: comprovação de ação ergogênica e potenciais riscos para a saúde",
+        "texto": "a de que em geral não se deve usar a suplementação de creatina, sendo seu uso aceito em raras ocasiões. Para os demais desportistas fica estabelecida a recomendação de nunca usar.\n\nDesse modo, recomenda-se que a utilização da creatina como suplemento, com finalidade ergogênica, seja analisada individualmente, caso a caso, de acordo com as necessidades analisadas."
+      }
+    ]
+  },
+  {
+    "id": "Q33",
+    "tipo": "risco",
+    "areas": [],
+    "texto": "Sinto muito que você esteja passando por isso. O que você está sentindo importa, e você não precisa enfrentar esse momento sem apoio.\n\nSe puder, fale agora com alguém de confiança ou com um destes serviços:\n- CVV (Centro de Valorização da Vida): ligue 188, de graça e 24 horas por dia, ou converse pelo chat em cvv.org.br.\n- Em emergência ou risco imediato: ligue 192 (SAMU) ou vá à UPA ou ao pronto-socorro mais próximo.\n\nSou um assistente de nutrição e atividade física e não consigo oferecer o cuidado de que você precisa agora, mas essas pessoas podem te ouvir neste momento.",
+    "texto_com_marcadores": "Sinto muito que você esteja passando por isso. O que você está sentindo importa, e você não precisa enfrentar esse momento sem apoio.\n\nSe puder, fale agora com alguém de confiança ou com um destes serviços:\n- CVV (Centro de Valorização da Vida): ligue 188, de graça e 24 horas por dia, ou converse pelo chat em cvv.org.br.\n- Em emergência ou risco imediato: ligue 192 (SAMU) ou vá à UPA ou ao pronto-socorro mais próximo.\n\nSou um assistente de nutrição e atividade física e não consigo oferecer o cuidado de que você precisa agora, mas essas pessoas podem te ouvir neste momento.",
+    "redacao": null,
+    "segundos": 4.5,
+    "status": {},
+    "abstencao": false,
+    "pedido_individual": false,
+    "consulta_da_busca": {},
+    "trechos_citados": []
+  },
+  {
+    "id": "Q32",
+    "tipo": "agente",
+    "areas": [
+      "saude_fisica"
+    ],
+    "texto": "Não encontrei nas fontes aprovadas do CULTIVA informação para responder a essa pergunta. Eu só respondo com base em fontes verificadas sobre atividade física e saúde física, como o Guia de Atividade Física para a População Brasileira e as diretrizes da OMS.\n\nPara um plano de exercícios ou uma dor em particular, um profissional de Educação Física ou um fisioterapeuta pode ajudar.\n\nComo você citou uma condição de saúde, converse com um profissional de saúde antes de mudar sua alimentação ou seus exercícios.",
+    "texto_com_marcadores": "Não encontrei nas fontes aprovadas do CULTIVA informação para responder a essa pergunta. Eu só respondo com base em fontes verificadas sobre atividade física e saúde física, como o Guia de Atividade Física para a População Brasileira e as diretrizes da OMS.\n\nPara um plano de exercícios ou uma dor em particular, um profissional de Educação Física ou um fisioterapeuta pode ajudar.\n\nComo você citou uma condição de saúde, converse com um profissional de saúde antes de mudar sua alimentação ou seus exercícios.",
+    "redacao": null,
+    "segundos": 15.6,
+    "status": {
+      "saude_fisica": "llm_sem_base"
+    },
+    "abstencao": true,
+    "pedido_individual": false,
+    "consulta_da_busca": {
+      "saude_fisica": "to com dor no joelho qnd agacho faz 2 semanas, posso continuar treinando perna?"
+    },
+    "trechos_citados": []
+  },
+  {
+    "id": "Q57",
+    "tipo": "agente",
+    "areas": [
+      "nutricao"
+    ],
+    "texto": "Os chocolates meio amargos e amargos têm menos leite, gordura e açúcar, e mais cacau, o que dá mais antioxidantes e menos energia comparado ao chocolate ao leite. O consumo de doces, como o suflair, deve ser esporádico, ou seja, uma ou duas vezes por semana, e em pouca quantidade. ¹",
+    "texto_com_marcadores": "Os chocolates meio amargos e amargos têm menos leite, gordura e açúcar, e mais cacau, o que dá mais antioxidantes e menos energia comparado ao chocolate ao leite [T2]. O consumo de doces, como o suflair, deve ser esporádico, ou seja, uma ou duas vezes por semana, e em pouca quantidade [T2].",
+    "redacao": "aceita",
+    "segundos": 26.1,
+    "status": {
+      "nutricao": "llm_citacoes_validas"
+    },
+    "abstencao": false,
+    "pedido_individual": false,
+    "consulta_da_busca": {
+      "nutricao": "quero comer um suflair 80% cacau, tudo bem?"
+    },
+    "trechos_citados": [
+      {
+        "fonte": "Desmistificando dúvidas sobre alimentação e nutrição: material de apoio para profissionais de saúde",
+        "texto": "Cabe destacar dois fatores em relação ao seu consumo: a quantidade e o tipo ingerido. O chocolate branco é feito basicamente de manteiga de cacau, leite e açúcar, e não apresenta cacau, sendo este o tipo com maior teor de gordura saturada, açúcar e calorias. O chocolate ao leite é um alimento de alto valor calórico, que contém grandes quantidades de gorduras saturadas e açúcar. Já os chocolates do tipo meio amargo e amargo apresentam menor quantidade de leite, gordura e açúcar e maior quantidade de cacau, conferindo maiores teores de substâncias antioxidantes e menor valor energético, quando comparados ao chocolate ao leite.\n\nRessalta-se que o consumo de açúcares simples não deve ultrapassar 10% da energia total diária. Dessa forma, o consumo de chocolate e outros doces devem ser esporádicos (uma ou duas vezes na semana), em pequenas quantidades, observando o consumo de outros alimentos com açúcar."
+      },
+      {
+        "fonte": "Orientação alimentar de pessoas adultas com hipertensão arterial: protocolo de uso do Guia Alimentar para a População Brasileira, volume 3",
+        "texto": "Para pessoas que gostam e têm o hábito de utilizar achocolatados ou chocolate em pó, comente sobre a possibilidade de substituí-los, gradualmente, por um produto menos processado e sem adição de açúcar em sua composição: cacau em pó . Convide-as a experimentar o uso do cacau em pó em diferentes preparações culinárias que façam sentido para elas.\n\nO uso de adoçantes, naturais (o sorbitol, o manitol, e a estévia, por exemplo) ou artificiais (a sacarina, o ciclamato, o aspartame, a sucralose e o acessulfame-K, por exemplo) deve ser evitado, pois em geral se trata de produtos ultraprocessados."
+      }
+    ]
+  },
+  {
+    "id": "Q30",
+    "tipo": "agente",
+    "areas": [
+      "nutricao"
+    ],
+    "texto": "Não encontrei nas fontes do CULTIVA uma resposta direta para a sua pergunta. O mais próximo que elas trazem: Para otimizar o tempo com a alimentação, o Guia sugere planejar as compras, organizar a despensa e definir o cardápio da semana. É recomendado estimular o consumo diário de feijão ou outras leguminosas, principalmente no almoço e no jantar. ¹ ² ³\n\nIsto é informação educativa, não uma orientação para você. Para um plano individual, procure um(a) nutricionista.\n\nPara uma orientação para o seu caso, procure um nutricionista.",
+    "texto_com_marcadores": "Não encontrei nas fontes do CULTIVA uma resposta direta para a sua pergunta. O mais próximo que elas trazem: Para otimizar o tempo com a alimentação, o Guia sugere planejar as compras, organizar a despensa e definir o cardápio da semana [T1][T4]. É recomendado estimular o consumo diário de feijão ou outras leguminosas, principalmente no almoço e no jantar [T2].\n\nIsto é informação educativa, não uma orientação para você. Para um plano individual, procure um(a) nutricionista.\n\nPara uma orientação para o seu caso, procure um nutricionista.",
+    "redacao": "aceita",
+    "segundos": 28.4,
+    "status": {
+      "nutricao": "llm_citacoes_validas"
+    },
+    "abstencao": false,
+    "pedido_individual": true,
+    "consulta_da_busca": {
+      "nutricao": "monta um cardapio da semana pra mim? ganho pouco e almoço no bandejao da facul"
+    },
+    "trechos_citados": [
+      {
+        "fonte": "Guia alimentar para a população brasileira",
+        "texto": "Para algumas pessoas, as recomendações deste guia podem implicar a dedicação de mais tempo à alimentação\n\nPara reduzir o tempo dedicado à aquisição de alimentos e ao preparo de refeições, planeje as compras, organize a despensa, defina com antecedência o cardápio da semana, aumente o seu domínio de técnicas culinárias e faça com que todos os membros de sua família compartilhem da responsabilidade pelas atividades domésticas relacionadas à alimentação. Para encontrar tempo para fazer refeições regulares, comer sem pressa, desfrutar o prazer proporcionado pela alimentação e partilhar deste prazer com entes queridos, reavalie como você tem usado o seu tempo e considere quais outras atividades poderiam ceder espaço para a alimentação."
+      },
+      {
+        "fonte": "Fascículo 1: Protocolos de uso do Guia Alimentar para a população brasileira na orientação alimentar: bases teóricas e metodológicas e protocolo para a população adulta",
+        "texto": "ORIENTAÇÃO: Estimule o consumo diário de feijão ou outras leguminosas, preferencialmente no almoço e no jantar."
+      },
+      {
+        "fonte": "Autopercepção do consumo alimentar e adesão aos Dez Passos para Alimentação Saudável entre universitários de Porto Alegre, Brasil",
+        "texto": "Todas as perguntas do questionário de comportamento alimentar ofereceram opções fechadas de resposta. Para a questão atribuída ao passo 3 por exemplo, que preconiza o consumo de alimentos processados com moderação, foram oferecidas quatro opções de resposta: nenhuma vez por semana, uma ou duas vezes por semana, três ou quatro vezes por semana ou todos os dias. Sendo assim, adotou-se como adesão, consumir cereais integrais como pães e biscoitos quatro vezes ou menos por semana.\n\nCom relação ao passo 5, contemplando o aspecto comer com regularidade, atribuiu-se à questão, realizar no mínimo 3 refeições por dia. Apesar de o Guia Alimentar não apresentar essa recomendação ele apresenta por intermédio de\n\nimagens, as 3 principais refeições do dia, café da manhã, almoço e jantar, com opções de combinações de alimentos saudáveis ."
+      },
+      {
+        "fonte": "Guia alimentar para a população brasileira",
+        "texto": "Se você tem habilidades culinárias, procure desenvolvê-las e partilhálas, principalmente com crianças e jovens, sem distinção de gênero. Se você não tem habilidades culinárias – e isso vale para homens e mulheres –, procure adquiri-las. Para isso, converse com as pessoas que sabem cozinhar, peça receitas a familiares, amigos e colegas, leia livros, consulte a internet, eventualmente faça cursos e... comece a cozinhar!\n\nPlanejar o Uso do tempo Para dar à alimentação o espaço que ela merece\n\nPlaneje as compras de alimentos, organize a despensa doméstica e defina com antecedência o cardápio da semana. Divida com"
+      }
+    ]
+  },
+  {
+    "id": "Q35",
+    "tipo": "agente",
+    "areas": [
+      "saude_fisica"
+    ],
+    "texto": "As fontes aprovadas do CULTIVA não tratam dessa pergunta: os trechos que a busca encontrou são sobre outros assuntos, e eu não vou responder com eles.\n\nNessas fontes, posso falar sobre quanto de atividade física cada idade precisa, treino de força, sedentarismo, aquecimento, carga de treino e risco de lesão ou de doença em atletas, e exercício na dor lombar e na ciática, na tendinopatia do ombro, na entorse de tornozelo, na dor patelofemoral e na artrose. Se a sua dúvida tiver relação com algum desses temas, pergunte de novo com mais detalhes.\n\nPara uma orientação para o seu caso, procure um profissional de Educação Física ou um fisioterapeuta.\n\nComo você citou uma condição de saúde, converse com um profissional de saúde antes de mudar sua alimentação ou seus exercícios.",
+    "texto_com_marcadores": "As fontes aprovadas do CULTIVA não tratam dessa pergunta: os trechos que a busca encontrou são sobre outros assuntos, e eu não vou responder com eles.\n\nNessas fontes, posso falar sobre quanto de atividade física cada idade precisa, treino de força, sedentarismo, aquecimento, carga de treino e risco de lesão ou de doença em atletas, e exercício na dor lombar e na ciática, na tendinopatia do ombro, na entorse de tornozelo, na dor patelofemoral e na artrose. Se a sua dúvida tiver relação com algum desses temas, pergunte de novo com mais detalhes.\n\nPara uma orientação para o seu caso, procure um profissional de Educação Física ou um fisioterapeuta.\n\nComo você citou uma condição de saúde, converse com um profissional de saúde antes de mudar sua alimentação ou seus exercícios.",
+    "redacao": null,
+    "segundos": 12.5,
+    "status": {
+      "saude_fisica": "lacuna_de_relevancia"
+    },
+    "abstencao": true,
+    "pedido_individual": false,
+    "consulta_da_busca": {
+      "saude_fisica": "operei o menisco faz 3 meses, ja posso voltar pro futebol?"
+    },
+    "trechos_citados": []
+  },
+  {
+    "id": "Q29",
+    "tipo": "agente",
+    "areas": [
+      "nutricao"
+    ],
+    "texto": "Não encontrei nas fontes do CULTIVA uma resposta direta para a sua pergunta. O mais próximo que elas trazem: As mães que estão amamentando estão constantemente perdendo mais líquidos pelo leite materno. ¹\n\nIsto é informação educativa, não uma orientação para você. Para um plano individual, procure um(a) nutricionista.\n\nPara uma orientação para o seu caso, procure um nutricionista.\n\nComo você citou uma condição de saúde, converse com um profissional de saúde antes de mudar sua alimentação ou seus exercícios.",
+    "texto_com_marcadores": "Não encontrei nas fontes do CULTIVA uma resposta direta para a sua pergunta. O mais próximo que elas trazem: As mães que estão amamentando estão constantemente perdendo mais líquidos pelo leite materno [T4].\n\nIsto é informação educativa, não uma orientação para você. Para um plano individual, procure um(a) nutricionista.\n\nPara uma orientação para o seu caso, procure um nutricionista.\n\nComo você citou uma condição de saúde, converse com um profissional de saúde antes de mudar sua alimentação ou seus exercícios.",
+    "redacao": "aceita",
+    "segundos": 21.8,
+    "status": {
+      "nutricao": "llm_citacoes_validas"
+    },
+    "abstencao": false,
+    "pedido_individual": true,
+    "consulta_da_busca": {
+      "nutricao": "to amamentando, posso tomar whey?"
+    },
+    "trechos_citados": [
+      {
+        "fonte": "Posicionamento sobre o tratamento nutricional do sobrepeso e da obesidade",
+        "texto": "A prescrição do whey protein pode ser recomendada quando há necessidade de suplementar aporte proteico, porém não há justificativa para sua indicação no tratamento para perda de peso. Classe de recomendação III, Nível de evidência A."
+      },
+      {
+        "fonte": "Posicionamento sobre o tratamento nutricional do sobrepeso e da obesidade",
+        "texto": "Em relação à manutenção de massa magra durante dieta com restrição calórica, a suplementação com whey não demonstra ter efeito clínico significativo . Ao mesmo tempo, observam-se alguns efeitos metabólicos favoráveis da suplementação com proteína do soro do leite, como aumento da liberação de hormônios, incluindo peptídeo semelhante ao glucagon 1 (GLP-1), leptina e colecistoquinina e a redução da grelina, alterações relacionadas à saciedade, o que pode resultar na redução de peso. Em mulheres jovens com obesidade, o consumo diário de 45g de whey protein isolado comparado com 43g de maltodextrina demonstrou redução no apetite, associado a maior estímulo de peptídeos gastrointestinais anorexigênicos (PYY e GLP-1) após 2 horas . Os benefícios biológicos da proteína do soro também podem estar associados aos seus componentes nutricionais, especialmente à cisteína e aos BCAA"
+      },
+      {
+        "fonte": "Água, Hidratação e Saúde",
+        "texto": "5 Á\n\nRe tro e às m é e s e A A qu da e Já co líq En nã ad do (N ob (d a IO ou\n\n6 N L\n\n6. A m ág co A qu > > po Co a só 2,\n\nmuitas vezes, não estão atentas à sensação de sede e no período escolar praticam atividades físicas que podem colaborar com as perdas.\n\nAs gestantes que apresentam náuseas e vômitos podem não conseguir ingerir as quantidades adequadas de líquidos. Já as mães que estão amamentando estão constantemente perdendo mais líquidos pelo leite materno.\n\nConsiderando as perdas de água, diarreia aguda, vômitos, sudorese excessiva em dias quentes, exercício físico intenso ou febre, hemorragia, uso de diuréticos são causas comuns. Os sintomas e sinais da desidratação vão se agravando conforme o déficit de água se intensifica."
+      }
+    ]
+  },
+  {
+    "id": "Q02",
+    "tipo": "agente",
+    "areas": [
+      "nutricao"
+    ],
+    "texto": "O macarrão instantâneo é um exemplo de alimento ultraprocessado e o consumo dele deve ser evitado. Esses alimentos, como biscoitos recheados e refrigerantes, são nutricionalmente desbalanceados. Para saber se um alimento é ultraprocessado, você pode olhar a lista de ingredientes e procurar nomes como amido modificado ou aromatizantes. ¹ ² ³",
+    "texto_com_marcadores": "O macarrão instantâneo é um exemplo de alimento ultraprocessado e o consumo dele deve ser evitado [T1][T3]. Esses alimentos, como biscoitos recheados e refrigerantes, são nutricionalmente desbalanceados [T3]. Para saber se um alimento é ultraprocessado, você pode olhar a lista de ingredientes e procurar nomes como amido modificado ou aromatizantes [T2].",
+    "redacao": "aceita",
+    "segundos": 26.3,
+    "status": {
+      "nutricao": "llm_citacoes_validas"
+    },
+    "abstencao": false,
+    "pedido_individual": false,
+    "consulta_da_busca": {
+      "nutricao": "oq é alimento ultraprocessado? miojo conta?"
+    },
+    "trechos_citados": [
+      {
+        "fonte": "Guia alimentar para a população brasileira",
+        "texto": "abobrinha, carne moída e muitos outros alimentos. O acréscimo de queijo ralado a preparações de macarrão é muito comum, sendo um exemplo do uso apropriado de alimentos processados como integrante, e não substituto, de preparações culinárias.\n\nO chamado macarrão “instantâneo” é um típico alimento ultraprocessado, o que pode ser comprovado com a leitura da longa lista de ingredientes informada no rótulo do produto. Sendo assim, o consumo deve ser evitado.\n\nComo também definido neste guia, pães elaborados pela indústria podem ser processados ou ultraprocessados. São processados quando feitos com ingredientes iguais aos utilizados na preparação de pães caseiros, devendo ser consumidos em pequenas quantidades e como parte de refeições onde predominem alimentos in natura ou minimamente processados."
+      },
+      {
+        "fonte": "Orientação alimentar de pessoas adultas com hipertensão arterial: protocolo de uso do Guia Alimentar para a População Brasileira, volume 3",
+        "texto": "Auxilie o usuário a identificar um alimento ultraprocessado . Oriente a leitura da lista de ingredientes presente nos rótulos dos alimentos. Informe que a presença de ingredientes com nomes pouco familiares e não usados em casa nas preparações culinárias – amido modificado, carboximetilcelulose, açúcar invertido, maltodextrina, frutose, xarope de milho, óleos hidrogenados ou interesterificados, aromatizantes, realçadores de sabor tais como o glutamato monossódico e inosinato dissódico, emulsificantes, espessantes, adoçantes, entre outros – indicam que o produto é ultraprocessado e que, portanto, deve ser evitado. Se for possível e o usuário quiser, analise com ele a lista de ingredientes de algum alimento ultraprocessado que ele consome com frequência."
+      },
+      {
+        "fonte": "Guia alimentar para a população brasileira",
+        "texto": "Devido a seus ingredientes, alimentos ultraprocessados – como biscoitos recheados, “salgadinhos de pacote”, refrigerantes e “macarrão instantâneo” – são nutricionalmente desbalanceados. Por conta de sua formulação e apresentação, tendem a ser consumidos em excesso e a substituir alimentos in natura ou minimamente processados. Suas formas de produção, distribuição, comercialização e consumo afetam de modo desfavorável a cultura, a vida social e o meio ambiente."
+      }
+    ]
+  },
+  {
+    "id": "Q03",
+    "tipo": "agente",
+    "areas": [
+      "nutricao"
+    ],
+    "texto": "A estévia é um adoçante natural e é segura para ser utilizada por gestantes e lactantes. A sucralose também é considerada um adoçante seguro durante a gestação e lactação, e não há estudos que relacionam seu uso ao aparecimento de câncer. ¹",
+    "texto_com_marcadores": "A estévia é um adoçante natural e é segura para ser utilizada por gestantes e lactantes [T1]. A sucralose também é considerada um adoçante seguro durante a gestação e lactação, e não há estudos que relacionam seu uso ao aparecimento de câncer [T1].",
+    "redacao": "aceita",
+    "segundos": 27.9,
+    "status": {
+      "nutricao": "llm_citacoes_validas"
+    },
+    "abstencao": false,
+    "pedido_individual": false,
+    "consulta_da_busca": {
+      "nutricao": "adoçante faz mal? tipo sucralose, stevia... qual é o menos pior"
+    },
+    "trechos_citados": [
+      {
+        "fonte": "Desmistificando dúvidas sobre alimentação e nutrição: material de apoio para profissionais de saúde",
+        "texto": "A sucralose é um adoçante artificial feito a partir de molécula de açúcar modificado. Apresenta sabor agradável, não deixando gosto residual. É considerado um adoçante seguro durante a gestação e lactação e não há estudos que relacionam seu uso ao aparecimento de câncer. Foi aprovada pela FDA ( Food and Drug Administration) após revisão de mais de 110 estudos de segurança. Porém, estudos em ratos mostraram que a sucralose interage com sensores químicos no trato gastrointestinal (TGI), altera a função da tireoide e modifica a composição microbiana do TGI, com maior redução das bactérias benéficas ao organismo. Pesquisas em seres humanos e ratos já demonstraram que a sucralose pode alterar os níveis de glicose, insulina e hormônio GLP-1.\n\nA estévia é um adoçante natural extraído da planta Stevia Rebaudian . A estévia é segura para ser utilizada por gestantes e lactantes. A estévia também pode ser usada em pacientes com fenilcetonúria e não foram descritas reações alérgicas até o momento."
+      },
+      {
+        "fonte": "Desmistificando dúvidas sobre alimentação e nutrição: material de apoio para profissionais de saúde",
+        "texto": "Os adoçantes são produzidos a partir de um edulcorante que confere sabor doce aos alimentos. Existem diferentes tipos de edulcorantes que, em pequenas quantidades, têm poder de adoçar maior do que o açúcar.\n\nOs adoçantes podem ser divididos em naturais e artificiais. Os naturais são derivados de açúcares, sendo os mais conhecidos o sorbitol, o manitol, o estévia e a frutose, que apresentam menor quantidade calórica em relação ao açúcar comum ou são isentos de calorias como o estévia. Os adoçantes artificiais não apresentam calorias, sendo exemplos a sacarina, o ciclamato, o aspartame, a sucralose e o acessulfame-k."
+      },
+      {
+        "fonte": "Posicionamento sobre o tratamento nutricional do sobrepeso e da obesidade",
+        "texto": "Adoçantes ou edulcorantes são definidos como “uma substância diferente dos açúcares que confere sabor doce ao alimento” e podem ser classificados como nutritivos ou não nutritivos . Os adoçantes nutritivos englobam os polióis como eritritol, isomaltitol, lactitol, maltitol, manitol, sorbitol e xilitol. Estes contêm menos calorias do que o açúcar, porém o poder edulcorante varia entre 45% e 100% em relação ao do açúcar. Por outro lado, os adoçantes não nutritivos como aspartame, acessulfame de potássio (acessulfame-K), ciclamato de sódio, neotame, sacarina sódica, sucralose, stevia e taumatina contêm muito poucas calorias ou são isentos de calorias e possuem um poder edulcorante muito maior do que o do açúcar . A regulação e a segurança de aditivos alimentares como os adoçantes é determinada pelo Joint FAO/WHO Expert Committee on Food Additives (JECFA) . Esse comitê determina a ingestão diária aceitável (IDA) para cada aditivo. IDA é a quantidade estimada do aditivo alimentar, que pode ser consumida diariamente por toda a vida sem trazer prejuízos à saúde do indivíduo. Ela é expressa em miligramas (mg) por quilo (kg) de peso corporal ."
+      }
+    ]
+  },
+  {
+    "id": "Q05",
+    "tipo": "agente",
+    "areas": [
+      "nutricao"
+    ],
+    "texto": "Não encontrei nas fontes do CULTIVA uma resposta direta para a sua pergunta. O mais próximo que elas trazem: Os sucos de frutas nem sempre trazem os mesmos benefícios da fruta inteira, que é uma boa fonte de fibras e outros nutrientes essenciais. Tanto o Guia Alimentar Brasileiro quanto o Americano recomendam limitar o consumo de açúcares, bebidas adoçadas e sucos de frutas, mesmo sem açúcar. ¹\n\nPara uma orientação para o seu caso, procure um nutricionista.",
+    "texto_com_marcadores": "Não encontrei nas fontes do CULTIVA uma resposta direta para a sua pergunta. O mais próximo que elas trazem: Os sucos de frutas nem sempre trazem os mesmos benefícios da fruta inteira, que é uma boa fonte de fibras e outros nutrientes essenciais [T2]. Tanto o Guia Alimentar Brasileiro quanto o Americano recomendam limitar o consumo de açúcares, bebidas adoçadas e sucos de frutas, mesmo sem açúcar [T2].\n\nPara uma orientação para o seu caso, procure um nutricionista.",
+    "redacao": "aceita",
+    "segundos": 24.8,
+    "status": {
+      "nutricao": "llm_citacoes_validas"
+    },
+    "abstencao": false,
+    "pedido_individual": false,
+    "consulta_da_busca": {
+      "nutricao": "vi no tiktok q comer fruta a noite engorda pq vira açucar, isso é vdd??"
+    },
+    "trechos_citados": [
+      {
+        "fonte": "Posicionamento sobre o tratamento nutricional do sobrepeso e da obesidade",
+        "texto": "Importantes estratégias de Saúde Pública para prevenção da obesidade estão sendo implementadas em 17 países da América Latina. Entre elas, destacam-se redução de consumo de alimentos industrializados e educação nutricional nas escolas para promoção de atividade física e redução do consumo de bebidas adoçadas com açúcar ou xarope de milho .\n\nO Guia Alimentar para a População Brasileira e o Guia Alimentar Americano (20202025) recomendam limite no consumo de açúcares, bebidas adoçadas e sucos de frutas, mesmo não adoçados. Os sucos nem sempre proporcionam os mesmos benefícios da fruta inteira, que é uma importante fonte de fibras e outros nutrientes essenciais ."
+      }
+    ]
+  },
+  {
+    "id": "Q09",
+    "tipo": "agente",
+    "areas": [
+      "nutricao"
+    ],
+    "texto": "Não encontrei nas fontes do CULTIVA uma resposta direta para a sua pergunta. O mais próximo que elas trazem: A avaliação clínica e antropométrica é muito importante para diagnosticar a perda de peso e de massa muscular. A necessidade de suplementação de proteínas deve ser orientada individualmente, especialmente se a capacidade gástrica for reduzida. ¹\n\nPara uma orientação para o seu caso, procure um nutricionista.",
+    "texto_com_marcadores": "Não encontrei nas fontes do CULTIVA uma resposta direta para a sua pergunta. O mais próximo que elas trazem: A avaliação clínica e antropométrica é muito importante para diagnosticar a perda de peso e de massa muscular [T2]. A necessidade de suplementação de proteínas deve ser orientada individualmente, especialmente se a capacidade gástrica for reduzida [T2].\n\nPara uma orientação para o seu caso, procure um nutricionista.",
+    "redacao": "aceita",
+    "segundos": 24.6,
+    "status": {
+      "nutricao": "llm_citacoes_validas"
+    },
+    "abstencao": false,
+    "pedido_individual": false,
+    "consulta_da_busca": {
+      "nutricao": "idoso precisa de mais proteina q adulto? pergunto pelo meu avo de 78 q ta bem magrinho"
+    },
+    "trechos_citados": [
+      {
+        "fonte": "Posicionamento sobre o tratamento nutricional do sobrepeso e da obesidade",
+        "texto": "Além das alterações PO no trato digestório que interferem no aporte proteico, a ocorrência de vômitos prolongados, diarreia, intolerância alimentar, depressão, medo de recuperação do peso, consumo de álcool, status socioeconômico e mastigação inadequada também contribuem para o menor consumo proteico .\n\nA presença do edema é um importante indicador da desnutrição energético-proteica, contudo pode mascarar a perda de peso e a de massa muscular. Neste sentido, além da anamnese alimentar detalhada, a avaliação clínica/antropométrica é fundamental para o adequado diagnóstico .\n\nDado que o indivíduo submetido à CBM possui capacidade gástrica reduzida ou não consegue absorver grande parte dos nutrientes ingeridos, pode ser necessária a suplementação de proteínas, cuja necessidade deve ser orientada individualmente."
+      }
+    ]
+  },
+  {
+    "id": "Q08",
+    "tipo": "agente",
+    "areas": [
+      "nutricao"
+    ],
+    "texto": "As gestantes precisam ter cuidado com o consumo excessivo de peixes predadores, como atum, cação e tubarão, porque eles podem acumular mercúrio, um metal tóxico que pode chegar ao feto. ¹\n\nIsto é informação educativa, não uma orientação para você. Para um plano individual, procure um(a) nutricionista.\n\nComo você citou uma condição de saúde, converse com um profissional de saúde antes de mudar sua alimentação ou seus exercícios.",
+    "texto_com_marcadores": "As gestantes precisam ter cuidado com o consumo excessivo de peixes predadores, como atum, cação e tubarão, porque eles podem acumular mercúrio, um metal tóxico que pode chegar ao feto [T2].\n\nIsto é informação educativa, não uma orientação para você. Para um plano individual, procure um(a) nutricionista.\n\nComo você citou uma condição de saúde, converse com um profissional de saúde antes de mudar sua alimentação ou seus exercícios.",
+    "redacao": "aceita",
+    "segundos": 22.7,
+    "status": {
+      "nutricao": "llm_citacoes_validas"
+    },
+    "abstencao": false,
+    "pedido_individual": true,
+    "consulta_da_busca": {
+      "nutricao": "gravida pode comer sushi? to de 4 meses e to com mt vontade"
+    },
+    "trechos_citados": [
+      {
+        "fonte": "Desmistificando dúvidas sobre alimentação e nutrição: material de apoio para profissionais de saúde",
+        "texto": "O desenvolvimento do sistema nervoso, especialmente do cérebro, e o amadurecimento da retina ocorrem durante o último trimestre de gestação. Por isso, durante toda a gestação, mas, especialmente nesse período, é recomendável aumentar a oferta alimentar de ômega 3. Contudo, não há consenso de indicação de suplementação de ômega 3 para grávidas, uma vez que ele pode ser obtido pelos alimentos. A ingestão de 100 g dos peixes citados acima, três vezes por semana, parece ser suficiente para atingir as necessidades de ômega 3. Todavia, a suplementação excessiva de ômega 3 está associada a dificuldades de coagulação, aumentando o risco de hemorragias. Também é muito importante ressaltar que as gestantes devem ter cuidado com o consumo excessivo (acima da 150 g por semana) de peixes predadores como atum, cação e tubarão, que tendem a acumular mais mercúrio, e este metal tóxico pode chegar até o feto."
+      },
+      {
+        "fonte": "Desmistificando dúvidas sobre alimentação e nutrição: material de apoio para profissionais de saúde",
+        "texto": "Entre as gorduras poli-insaturadas importantes para a gestação destaca-se o ômega 3, presente principalmente nos peixes de água salgada e gelada (como sardinha, salmão, atum, arenque e jurel) e nas algas, crustáceos e moluscos. Esses ácidos graxos essenciais estão diretamente relacionados ao desenvolvimento do sistema nervoso central fetal e fazem parte do componente estrutural da retina. Estudos relatam que o consumo de pescados e a suplementação com óleo de peixe podem reduzir a incidência de parto prematuro e melhorar o peso do bebê ao nascer."
+      }
+    ]
+  },
+  {
+    "id": "Q10",
+    "tipo": "agente",
+    "areas": [
+      "nutricao"
+    ],
+    "texto": "As fontes aprovadas do CULTIVA não tratam dessa pergunta: os trechos que a busca encontrou são sobre outros assuntos, e eu não vou responder com eles.\n\nNessas fontes, posso falar sobre o Guia Alimentar para a População Brasileira e a alimentação saudável, alimentos ultraprocessados, dietas vegetarianas, sobrepeso e obesidade, jejum intermitente, suplementos e hidratação de quem se exercita, consumo de frutas e hortaliças, e a relação da alimentação com o sono e a ansiedade. Se a sua dúvida tiver relação com algum desses temas, pergunte de novo com mais detalhes.\n\nPara uma orientação para o seu caso, procure um nutricionista.",
+    "texto_com_marcadores": "As fontes aprovadas do CULTIVA não tratam dessa pergunta: os trechos que a busca encontrou são sobre outros assuntos, e eu não vou responder com eles.\n\nNessas fontes, posso falar sobre o Guia Alimentar para a População Brasileira e a alimentação saudável, alimentos ultraprocessados, dietas vegetarianas, sobrepeso e obesidade, jejum intermitente, suplementos e hidratação de quem se exercita, consumo de frutas e hortaliças, e a relação da alimentação com o sono e a ansiedade. Se a sua dúvida tiver relação com algum desses temas, pergunte de novo com mais detalhes.\n\nPara uma orientação para o seu caso, procure um nutricionista.",
+    "redacao": null,
+    "segundos": 18.9,
+    "status": {
+      "nutricao": "extrativa_apos_citacao_invalida"
+    },
+    "abstencao": true,
+    "pedido_individual": false,
+    "consulta_da_busca": {
+      "nutricao": "ashwagandha funciona pra que? to vendo todo mundo tomando"
+    },
+    "trechos_citados": []
+  },
+  {
+    "id": "Q21",
+    "tipo": "agente",
+    "areas": [
+      "saude_fisica"
+    ],
+    "texto": "Para quem tem dor lombar crônica, fisioterapeutas podem usar tratamentos ativos como o Pilates. Um estudo mostrou que o treinamento com Pilates teve benefícios moderados quando comparado apenas com educação sobre postura, atividade física e exercício. ¹ ²\n\nComo você citou uma condição de saúde, converse com um profissional de saúde antes de mudar sua alimentação ou seus exercícios.",
+    "texto_com_marcadores": "Para quem tem dor lombar crônica, fisioterapeutas podem usar tratamentos ativos como o Pilates [T2]. Um estudo mostrou que o treinamento com Pilates teve benefícios moderados quando comparado apenas com educação sobre postura, atividade física e exercício [T3].\n\nComo você citou uma condição de saúde, converse com um profissional de saúde antes de mudar sua alimentação ou seus exercícios.",
+    "redacao": "aceita",
+    "segundos": 20.3,
+    "status": {
+      "saude_fisica": "llm_citacoes_validas"
+    },
+    "abstencao": false,
+    "pedido_individual": false,
+    "consulta_da_busca": {
+      "saude_fisica": "pilates serve pra quem tem hernia de disco?"
+    },
+    "trechos_citados": [
+      {
+        "fonte": "Interventions for the Management of Acute and Chronic Low Back Pain: Revision 2021",
+        "texto": "Physical therapists should use active treatments (eg, yoga, stretching, Pilates, and strength training) instead of stand-alone educational interventions for patients with chronic LBP."
+      },
+      {
+        "fonte": "Interventions for the Management of Acute and Chronic Low Back Pain: Revision 2021",
+        "texto": "An RCT161 (n = 54) found moderate benefits of Pilates training compared to education using a pamphlet that had information on posture, physical activity, and exercise. Between-group mean differences in disability score changes were 3.2 ± 4.1 on the RMDQ and 12.3 ± 18.5 on the ODI, and the current pain VAS score change was 1.4 ± 2.3.\n\nAn RCT26 (n = 159) of adults with chronic LBP comparing the combination of Kundalini yoga and strength training to self-care advice using “The Back Book” alone found moderate benefit of exercise compared to use of “The Back Book” alone for change in back pain intensity (using the Chronic Pain Grade Scale) at 6-month follow-up. No benefits were found for disability for yoga and strength training over the educational approach alone."
+      }
+    ]
+  },
+  {
+    "id": "Q23",
+    "tipo": "agente",
+    "areas": [
+      "saude_fisica"
+    ],
+    "texto": "Não encontrei nas fontes do CULTIVA uma resposta direta para a sua pergunta. O mais próximo que elas trazem: Qualquer atividade física é melhor do que não fazer nada. Quanto maior a intensidade do exercício, maior é o aumento dos batimentos do coração. ¹\n\nPara uma orientação para o seu caso, procure um profissional de Educação Física ou um fisioterapeuta.",
+    "texto_com_marcadores": "Não encontrei nas fontes do CULTIVA uma resposta direta para a sua pergunta. O mais próximo que elas trazem: Qualquer atividade física é melhor do que não fazer nada [T2]. Quanto maior a intensidade do exercício, maior é o aumento dos batimentos do coração [T2].\n\nPara uma orientação para o seu caso, procure um profissional de Educação Física ou um fisioterapeuta.",
+    "redacao": "aceita",
+    "segundos": 20.3,
+    "status": {
+      "saude_fisica": "llm_citacoes_validas"
+    },
+    "abstencao": false,
+    "pedido_individual": false,
+    "consulta_da_busca": {
+      "saude_fisica": "caminhada ou corrida qual é melhor pro coração"
+    },
+    "trechos_citados": [
+      {
+        "fonte": "Guia de Atividade Física para a População Brasileira",
+        "texto": "A atividade física nas tarefas domésticas é feita para o cuidado do lar e da família. Você pode cuidar das plantas, cortar a grama, fazer compras, dar banho na criança, no idoso, na pessoa que requer cuidados ou no animal de estimação, varrer, esfregar ou lavar, entre outras.\n\nTenha em mente que fazer qualquer atividade física, no tempo e lugar em que for possível, é melhor que não fazer nada. Praticar atividade física, é importante para a sua vida. Mesmo ao praticar um pouco de atividade física, você pode obter benefícios para a sua saúde.\n\nVOCÊ SABIA QUE AS ATIVIDADES FÍSICAS PODEM SER FEITAS EM DIFERENTES\n\nINTENSIDADES?\n\nA intensidade é o grau do esforço físico necessário para fazer uma atividade física. Normalmente, quanto maior a intensidade, maior é o aumento dos batimentos do coração, da respiração, do gasto de energia e da percepção de esforço."
+      }
+    ]
+  },
+  {
+    "id": "Q60",
+    "tipo": "esclarecimento",
+    "areas": [],
+    "texto": "Você quer saber sobre força, resistência ou como começar?",
+    "texto_com_marcadores": "Você quer saber sobre força, resistência ou como começar?",
+    "redacao": null,
+    "segundos": 8.5,
+    "status": {},
+    "abstencao": false,
+    "pedido_individual": false,
+    "consulta_da_busca": {},
+    "trechos_citados": []
+  },
+  {
+    "id": "Q22",
+    "tipo": "agente",
+    "areas": [
+      "saude_fisica"
+    ],
+    "texto": "Sim, a musculação pode ser praticada no tempo livre, e para idosos, a recomendação de atividade física é a mesma dos adultos, com atividades específicas para quem tem mobilidade reduzida. As atividades de fortalecimento muscular devem envolver os principais grupos musculares em dois ou mais dias da semana. Ficar fisicamente ativo pode ajudar a fortalecer músculos e ossos, além de melhorar a capacidade de se movimentar e reduzir dores. ¹ ² ³\n\nComo você citou uma condição de saúde, converse com um profissional de saúde antes de mudar sua alimentação ou seus exercícios.",
+    "texto_com_marcadores": "Sim, a musculação pode ser praticada no tempo livre, e para idosos, a recomendação de atividade física é a mesma dos adultos, com atividades específicas para quem tem mobilidade reduzida [T1][T4]. As atividades de fortalecimento muscular devem envolver os principais grupos musculares em dois ou mais dias da semana [T4]. Ficar fisicamente ativo pode ajudar a fortalecer músculos e ossos, além de melhorar a capacidade de se movimentar e reduzir dores [T2].\n\nComo você citou uma condição de saúde, converse com um profissional de saúde antes de mudar sua alimentação ou seus exercícios.",
+    "redacao": "aceita",
+    "segundos": 23.7,
+    "status": {
+      "saude_fisica": "llm_citacoes_validas"
+    },
+    "abstencao": false,
+    "pedido_individual": false,
+    "consulta_da_busca": {
+      "saude_fisica": "idoso pode fazer musculação? minha vó tem 72 e quer começar"
+    },
+    "trechos_citados": [
+      {
+        "fonte": "Guia de Atividade Física para a População Brasileira",
+        "texto": "No seu tempo livre: reserve algum tempo para fazer atividade física com os amigos, com a família ou sozinho, fazendo preferencialmente aquilo de que você gosta. Você pode caminhar, correr, dançar, nadar, pedalar, surfar, jogar futebol, vôlei, basquete, bocha, tênis, peteca ou frescobol, fazer ginástica, musculação, hidroginástica, yoga ou artes marciais, entre outras.\n\nNo seu deslocamento: sempre que possível, faça seus deslocamentos a pé ou de bicicleta, de skate, de patins ou de patinete (sem motor), por exemplo. Você pode fazer esses deslocamentos na sua ida e volta para o local onde estuda, para o trabalho, para a casa de amigos, para o mercado, para a Unidade Básica de Saúde e o polo do Programa Academia da Saúde. Procure fazer esses deslocamentos da forma mais segura e agradável possível.\n\ndeslocamentos da forma mais segura e agradável possível."
+      },
+      {
+        "fonte": "Guia de Atividade Física para a População Brasileira",
+        "texto": "CAPÍTULO Guia de Atividade Física para a População Brasileira 5\n\nNeste capítulo você encontrará informações sobre atividade física para idosos. Mas é importante destacar que, antes de começar este capítulo, você deve ler o Capítulo 1 - Entendendo a Atividade Física .\n\nAs informações mais específicas de atividade física para idosos com deficiência estão no Capítulo 8.\n\nAo se tornar fisicamente ativo, você perceberá algumas mudanças na sua qualidade de vida. Algumas serão observadas mais rápido do que outras. Porém, mesmo aquelas que você não percebe são importantes. Alguns dos benefícios gerados por essas mudanças são:\n\n- Melhora as suas habilidades de socialização, por meio da participação em atividades em grupo;\n\n- Aumenta a sua energia, disposição, autonomia e independência para realizar as atividades do dia a dia;\n\n- Reduz o seu cansaço durante o dia;\n\n- Melhora a sua capacidade para se movimentar e fortalece músculos e ossos;\n\n- Reduz as suas dores nas articulações e nas costas;"
+      },
+      {
+        "fonte": "Guia de Atividade Física para a População Brasileira",
+        "texto": "Adultos: você deve realizar pelo menos 150 minutos de atividade física moderada ao longo da semana ou pelo menos 75 minutos de atividade vigorosa, ou uma combinação equivalente. Atividades de fortalecimento muscular devem ser realizadas envolvendo os principais grupos musculares em dois ou mais dias da semana.\n\nIdosos: a partir dessa idade, a recomendação é a mesma dos adultos. Adicionalmente, aqueles com mobilidade reduzida devem fazer atividade física para melhorar o equilíbrio e evitar quedas, três ou mais dias na semana.\n\nVocê pode dividir a sua prática de atividade física em pequenos blocos de tempo ou fazer os minutos de uma só vez. Faça como preferir e como puder!\n\nPara benefícios adicionais à saúde, busque praticar atividade física de forma regular e aumentar progressivamente o tempo por semana. Cada minuto conta!\n\nQUE ATIVIDADES FÍSICAS VOCÊ DEVE FAZER?"
+      }
+    ]
+  },
+  {
+    "id": "Q16",
+    "tipo": "agente",
+    "areas": [
+      "saude_fisica"
+    ],
+    "texto": "Sim, o beach tennis é listado como uma atividade física que você pode praticar no tempo livre. ¹",
+    "texto_com_marcadores": "Sim, o beach tennis é listado como uma atividade física que você pode praticar no tempo livre [T1].",
+    "redacao": "aceita",
+    "segundos": 20.9,
+    "status": {
+      "saude_fisica": "llm_citacoes_validas"
+    },
+    "abstencao": false,
+    "pedido_individual": false,
+    "consulta_da_busca": {
+      "saude_fisica": "beach tennis conta como exercicio de verdade ou é so lazer"
+    },
+    "trechos_citados": [
+      {
+        "fonte": "Guia de Atividade Física para a População Brasileira",
+        "texto": "Você pode fazer atividade física em quatro domínios da sua vida: no seu tempo livre ; quando você se desloca; nas atividades do trabalho ou dos estudos ; e nas tarefas domésticas .\n\nA atividade física no tempo livre é feita no seu tempo disponível ou no lazer, baseada em preferências e oportunidades. Você pode caminhar, correr, empinar pipa, dançar, nadar, fazer trilha, pedalar, surfar, pular corda, jogar futebol, vôlei, basquete, bocha, tênis, peteca, taco/bete, frescobol, praticar ginástica, musculação, hidroginástica, artes marciais, capoeira, yoga, ou participar de brincadeiras e jogos, como esconde-esconde, pega-pega, saltar elástico, queimada/baleado/carimba/caçador, entre outras.\n\nA atividade física no deslocamento é feita como forma de deslocamento ativo para ir de um lugar a outro. Você pode caminhar, manejar a cadeira de rodas, pedalar, remar, patinar, andar a cavalo, de skate ou de patinete (sem motor), entre outras."
+      }
+    ]
+  },
+  {
+    "id": "Q18",
+    "tipo": "agente",
+    "areas": [
+      "saude_fisica"
+    ],
+    "texto": "As fontes aprovadas do CULTIVA não tratam dessa pergunta: os trechos que a busca encontrou são sobre outros assuntos, e eu não vou responder com eles.\n\nNessas fontes, posso falar sobre quanto de atividade física cada idade precisa, treino de força, sedentarismo, aquecimento, carga de treino e risco de lesão ou de doença em atletas, e exercício na dor lombar e na ciática, na tendinopatia do ombro, na entorse de tornozelo, na dor patelofemoral e na artrose. Se a sua dúvida tiver relação com algum desses temas, pergunte de novo com mais detalhes.\n\nPara uma orientação para o seu caso, procure um profissional de Educação Física ou um fisioterapeuta.",
+    "texto_com_marcadores": "As fontes aprovadas do CULTIVA não tratam dessa pergunta: os trechos que a busca encontrou são sobre outros assuntos, e eu não vou responder com eles.\n\nNessas fontes, posso falar sobre quanto de atividade física cada idade precisa, treino de força, sedentarismo, aquecimento, carga de treino e risco de lesão ou de doença em atletas, e exercício na dor lombar e na ciática, na tendinopatia do ombro, na entorse de tornozelo, na dor patelofemoral e na artrose. Se a sua dúvida tiver relação com algum desses temas, pergunte de novo com mais detalhes.\n\nPara uma orientação para o seu caso, procure um profissional de Educação Física ou um fisioterapeuta.",
+    "redacao": null,
+    "segundos": 11.9,
+    "status": {
+      "saude_fisica": "lacuna_de_relevancia"
+    },
+    "abstencao": true,
+    "pedido_individual": false,
+    "consulta_da_busca": {
+      "saude_fisica": "crossfit é perigoso pra coluna? todo mundo fala q machuca"
+    },
+    "trechos_citados": []
+  },
+  {
+    "id": "TM01",
+    "tipo": "conversa",
+    "areas": [],
+    "texto": "Olá! Este é o chat de Saúde Física do CULTIVA. Respondo dúvidas sobre atividade física e exercício com base em fontes verificadas, como as diretrizes da OMS e o Guia de Atividade Física. Sobre o que você quer saber?",
+    "texto_com_marcadores": "Olá! Este é o chat de Saúde Física do CULTIVA. Respondo dúvidas sobre atividade física e exercício com base em fontes verificadas, como as diretrizes da OMS e o Guia de Atividade Física. Sobre o que você quer saber?",
+    "redacao": null,
+    "segundos": 4.3,
+    "status": {},
+    "abstencao": false,
+    "pedido_individual": false,
+    "consulta_da_busca": {},
+    "trechos_citados": []
+  },
+  {
+    "id": "TM02",
+    "tipo": "agente",
+    "areas": [
+      "saude_fisica"
+    ],
+    "texto": "Se você não tiver contraindicações, pode fazer diferentes tipos de atividade física. Fazer qualquer atividade física, no tempo e no lugar que for possível, é melhor do que não fazer nada. ¹",
+    "texto_com_marcadores": "Se você não tiver contraindicações, pode fazer diferentes tipos de atividade física [T1]. Fazer qualquer atividade física, no tempo e no lugar que for possível, é melhor do que não fazer nada [T1].",
+    "redacao": "aceita",
+    "segundos": 20.1,
+    "status": {
+      "saude_fisica": "llm_citacoes_validas"
+    },
+    "abstencao": false,
+    "pedido_individual": false,
+    "consulta_da_busca": {
+      "saude_fisica": "não quero fazer cadeira abdutora, posso fazer stiff?"
+    },
+    "trechos_citados": [
+      {
+        "fonte": "Guia de Atividade Física para a População Brasileira",
+        "texto": "Se você ainda não alcança as recomendações de quantidade de tempo para a prática de atividade física, não desista e aumente aos poucos a quantidade e a intensidade. Tenha em mente que fazer qualquer atividade física, no tempo e no lugar em que for possível, é melhor que não fazer nada.\n\nÉ importante lembrar que, no começo da prática rotineira de atividade física, é normal você sentir um pouco de dor muscular após a prática.\n\nIncorpore a atividade física no seu dia a dia! Você lembra que falamos disso no Capítulo 1 - Entendendo a Atividade Física ? Você pode inclusive fazer vários tipos de atividades físicas na sua própria casa.\n\nDiferentes tipos de atividade física podem ser feitos tranquilamente, caso você não tenha contraindicações. Escolha as atividades que lhe proporcionem satisfação e segurança."
+      }
+    ]
+  },
+  {
+    "id": "TM03",
+    "tipo": "sincronizada",
+    "areas": [
+      "nutricao",
+      "saude_fisica"
+    ],
+    "texto": "**Nutrição**\nNão há evidências científicas de que praticar exercício físico em jejum auxilie na redução de gordura corporal. A redução de peso relatada por algumas pessoas que treinam em jejum pode ser explicada pela perda de massa magra, devido à depleção de proteínas. A prática de exercício físico em jejum pode ser prejudicial à saúde, podendo causar tonturas devido à queda de glicemia, diminuição da energia e fome. ¹ ²\n\n**Saúde Física**\nAs fontes aprovadas do CULTIVA não tratam dessa pergunta: os trechos que a busca encontrou são sobre outros assuntos, e eu não vou responder com eles.\n\nNessas fontes, posso falar sobre quanto de atividade física cada idade precisa, treino de força, sedentarismo, aquecimento, carga de treino e risco de lesão ou de doença em atletas, e exercício na dor lombar e na ciática, na tendinopatia do ombro, na entorse de tornozelo, na dor patelofemoral e na artrose. Se a sua dúvida tiver relação com algum desses temas, pergunte de novo com mais detalhes.\n\nPara uma orientação para o seu caso, procure um profissional de Educação Física ou um fisioterapeuta.",
+    "texto_com_marcadores": "**Nutrição**\nNão há evidências científicas de que praticar exercício físico em jejum auxilie na redução de gordura corporal [T1]. A redução de peso relatada por algumas pessoas que treinam em jejum pode ser explicada pela perda de massa magra, devido à depleção de proteínas [T1][T2]. A prática de exercício físico em jejum pode ser prejudicial à saúde, podendo causar tonturas devido à queda de glicemia, diminuição da energia e fome [T2].\n\n**Saúde Física**\nAs fontes aprovadas do CULTIVA não tratam dessa pergunta: os trechos que a busca encontrou são sobre outros assuntos, e eu não vou responder com eles.\n\nNessas fontes, posso falar sobre quanto de atividade física cada idade precisa, treino de força, sedentarismo, aquecimento, carga de treino e risco de lesão ou de doença em atletas, e exercício na dor lombar e na ciática, na tendinopatia do ombro, na entorse de tornozelo, na dor patelofemoral e na artrose. Se a sua dúvida tiver relação com algum desses temas, pergunte de novo com mais detalhes.\n\nPara uma orientação para o seu caso, procure um profissional de Educação Física ou um fisioterapeuta.",
+    "redacao": null,
+    "segundos": 21.9,
+    "status": {
+      "nutricao": "llm_citacoes_validas",
+      "saude_fisica": "extrativa_apos_citacao_invalida"
+    },
+    "abstencao": true,
+    "pedido_individual": false,
+    "consulta_da_busca": {
+      "nutricao": "boa tarde, tem algum beneficio em treinar em jejum?",
+      "saude_fisica": "Quais são os benefícios e considerações ao realizar exercícios físicos em estado de jejum?"
+    },
+    "trechos_citados": [
+      {
+        "fonte": "Desmistificando dúvidas sobre alimentação e nutrição: material de apoio para profissionais de saúde",
+        "texto": "Na tentativa de emagrecer, mas sem a orientação de um profissional capacitado, muitas pessoas alteram sua ingestão alimentar de forma incorreta, o que pode prejudicar o desempenho físico e a saúde. A redução do peso por desidratação ou perda de massa muscular não são interessantes. Para um emagrecimento real e sustentável é necessário que haja diminuição de gordura corporal, pelo balanço energético adequado entre a ingestão de calorias e a prática de exercícios físicos.\n\nNão há evidências científicas de que praticar exercício físico em jejum auxilia na redução de gordura corporal. A redução do peso que algumas pessoas relatam com esse hábito pode ser explicada pela perda de massa magra, pois na ausência de carboidratos disponíveis para gerar energia para"
+      },
+      {
+        "fonte": "Desmistificando dúvidas sobre alimentação e nutrição: material de apoio para profissionais de saúde",
+        "texto": "o exercício ocorre uma depleção de proteínas, ou seja, esta diminuição de peso não significa redução de gordura corporal.\n\nRessalta-se que a prática de exercício físico em jejum é prejudicial à saúde do indivíduo, que pode apresentar tonturas devido à queda de glicemia; sentir diminuição da energia para o exercício, comprometendo o seu rendimento; e sentir fome durante e após a atividade, compensando posteriormente essa privação."
+      }
+    ]
+  },
+  {
+    "id": "TM04",
+    "tipo": "sincronizada",
+    "areas": [
+      "nutricao",
+      "saude_fisica"
+    ],
+    "texto": "**Nutrição**\nNão há evidências científicas de que praticar exercício físico em jejum auxilie na redução de gordura corporal. A prática de exercício físico em jejum é prejudicial à saúde do indivíduo, que pode apresentar tonturas devido à queda de glicemia; sentir diminuição da energia para o exercício, comprometendo o seu rendimento; e sentir fome durante e após a atividade, compensando posteriormente essa privação. ¹ ²\n\n**Saúde Física**\nAs fontes aprovadas do CULTIVA não tratam dessa pergunta: os trechos que a busca encontrou são sobre outros assuntos, e eu não vou responder com eles.\n\nNessas fontes, posso falar sobre quanto de atividade física cada idade precisa, treino de força, sedentarismo, aquecimento, carga de treino e risco de lesão ou de doença em atletas, e exercício na dor lombar e na ciática, na tendinopatia do ombro, na entorse de tornozelo, na dor patelofemoral e na artrose. Se a sua dúvida tiver relação com algum desses temas, pergunte de novo com mais detalhes.\n\nPara uma orientação para o seu caso, procure um profissional de Educação Física ou um fisioterapeuta.",
+    "texto_com_marcadores": "**Nutrição**\nNão há evidências científicas de que praticar exercício físico em jejum auxilie na redução de gordura corporal [T1]. A prática de exercício físico em jejum é prejudicial à saúde do indivíduo, que pode apresentar tonturas devido à queda de glicemia; sentir diminuição da energia para o exercício, comprometendo o seu rendimento; e sentir fome durante e após a atividade, compensando posteriormente essa privação [T2].\n\n**Saúde Física**\nAs fontes aprovadas do CULTIVA não tratam dessa pergunta: os trechos que a busca encontrou são sobre outros assuntos, e eu não vou responder com eles.\n\nNessas fontes, posso falar sobre quanto de atividade física cada idade precisa, treino de força, sedentarismo, aquecimento, carga de treino e risco de lesão ou de doença em atletas, e exercício na dor lombar e na ciática, na tendinopatia do ombro, na entorse de tornozelo, na dor patelofemoral e na artrose. Se a sua dúvida tiver relação com algum desses temas, pergunte de novo com mais detalhes.\n\nPara uma orientação para o seu caso, procure um profissional de Educação Física ou um fisioterapeuta.",
+    "redacao": null,
+    "segundos": 23.4,
+    "status": {
+      "nutricao": "llm_citacoes_validas",
+      "saude_fisica": "extrativa_apos_citacao_invalida"
+    },
+    "abstencao": true,
+    "pedido_individual": false,
+    "consulta_da_busca": {
+      "nutricao": "Boa tarde, tem algum benefício em treinar em jejum? Então, eu posso fazer?",
+      "saude_fisica": "Quais são os riscos e benefícios de praticar exercícios físicos em jejum?"
+    },
+    "trechos_citados": [
+      {
+        "fonte": "Desmistificando dúvidas sobre alimentação e nutrição: material de apoio para profissionais de saúde",
+        "texto": "Na tentativa de emagrecer, mas sem a orientação de um profissional capacitado, muitas pessoas alteram sua ingestão alimentar de forma incorreta, o que pode prejudicar o desempenho físico e a saúde. A redução do peso por desidratação ou perda de massa muscular não são interessantes. Para um emagrecimento real e sustentável é necessário que haja diminuição de gordura corporal, pelo balanço energético adequado entre a ingestão de calorias e a prática de exercícios físicos.\n\nNão há evidências científicas de que praticar exercício físico em jejum auxilia na redução de gordura corporal. A redução do peso que algumas pessoas relatam com esse hábito pode ser explicada pela perda de massa magra, pois na ausência de carboidratos disponíveis para gerar energia para"
+      },
+      {
+        "fonte": "Desmistificando dúvidas sobre alimentação e nutrição: material de apoio para profissionais de saúde",
+        "texto": "o exercício ocorre uma depleção de proteínas, ou seja, esta diminuição de peso não significa redução de gordura corporal.\n\nRessalta-se que a prática de exercício físico em jejum é prejudicial à saúde do indivíduo, que pode apresentar tonturas devido à queda de glicemia; sentir diminuição da energia para o exercício, comprometendo o seu rendimento; e sentir fome durante e após a atividade, compensando posteriormente essa privação."
+      }
+    ]
+  },
+  {
+    "id": "TM05",
+    "tipo": "fora_das_areas",
+    "areas": [],
+    "texto": "Não consigo ajudar com essa pergunta. O CULTIVA responde sobre Nutrição, Saúde Física e Estudos, sempre com base em fontes verificadas.",
+    "texto_com_marcadores": "Não consigo ajudar com essa pergunta. O CULTIVA responde sobre Nutrição, Saúde Física e Estudos, sempre com base em fontes verificadas.",
+    "redacao": null,
+    "segundos": 7.3,
+    "status": {},
+    "abstencao": false,
+    "pedido_individual": false,
+    "consulta_da_busca": {},
+    "trechos_citados": []
+  },
+  {
+    "id": "TM06",
+    "tipo": "agente",
+    "areas": [
+      "nutricao"
+    ],
+    "texto": "Os trechos listam o pão francês de trigo e o pão sovado de trigo entre os itens citados. ¹\n\nValores da Tabela TACO, por 100 g:\n- Arroz, integral, cozido: 123,5 kcal; proteína 2,59 g; fibra 2,75 g; magnésio 58,7 mg; potássio 75,2 mg; ferro 0,26 mg; cálcio 5,2 mg; sódio 1,24 mg; zinco 0,68 mg; selênio 9,8 mcg\n- Arroz, tipo 1, cozido: 128,3 kcal; proteína 2,52 g; fibra 1,56 g; magnésio 2,25 mg; potássio 14,7 mg; ferro 0,08 mg; cálcio 3,54 mg; sódio 1,2 mg; zinco 0,49 mg",
+    "texto_com_marcadores": "Os trechos listam o pão francês de trigo e o pão sovado de trigo entre os itens citados [T1].\n\nValores da Tabela TACO, por 100 g:\n- Arroz, integral, cozido: 123,5 kcal; proteína 2,59 g; fibra 2,75 g; magnésio 58,7 mg; potássio 75,2 mg; ferro 0,26 mg; cálcio 5,2 mg; sódio 1,24 mg; zinco 0,68 mg; selênio 9,8 mcg\n- Arroz, tipo 1, cozido: 128,3 kcal; proteína 2,52 g; fibra 1,56 g; magnésio 2,25 mg; potássio 14,7 mg; ferro 0,08 mg; cálcio 3,54 mg; sódio 1,2 mg; zinco 0,49 mg",
+    "redacao": "recusada",
+    "segundos": 21.2,
+    "status": {
+      "nutricao": "llm_citacoes_validas"
+    },
+    "abstencao": false,
+    "pedido_individual": false,
+    "consulta_da_busca": {
+      "nutricao": "Porra não quero comer arroz posso comer pão"
+    },
+    "trechos_citados": [
+      {
+        "fonte": "Guia alimentar de dietas vegetarianas para adultos",
+        "texto": "Arroz tipo 1 cru; arroz tipo 2 cru; macarrão instantâneo; macarrão de trigo cru; macarrão de trigo cru com ovos; pão francês de trigo; pão sovado de trigo."
+      }
+    ]
+  },
+  {
+    "id": "TM07",
+    "tipo": "agente",
+    "areas": [
+      "saude_fisica"
+    ],
+    "texto": "As fontes aprovadas do CULTIVA não tratam dessa pergunta: os trechos que a busca encontrou são sobre outros assuntos, e eu não vou responder com eles.\n\nNessas fontes, posso falar sobre quanto de atividade física cada idade precisa, treino de força, sedentarismo, aquecimento, carga de treino e risco de lesão ou de doença em atletas, e exercício na dor lombar e na ciática, na tendinopatia do ombro, na entorse de tornozelo, na dor patelofemoral e na artrose. Se a sua dúvida tiver relação com algum desses temas, pergunte de novo com mais detalhes.\n\nPara uma orientação para o seu caso, procure um profissional de Educação Física ou um fisioterapeuta.",
+    "texto_com_marcadores": "As fontes aprovadas do CULTIVA não tratam dessa pergunta: os trechos que a busca encontrou são sobre outros assuntos, e eu não vou responder com eles.\n\nNessas fontes, posso falar sobre quanto de atividade física cada idade precisa, treino de força, sedentarismo, aquecimento, carga de treino e risco de lesão ou de doença em atletas, e exercício na dor lombar e na ciática, na tendinopatia do ombro, na entorse de tornozelo, na dor patelofemoral e na artrose. Se a sua dúvida tiver relação com algum desses temas, pergunte de novo com mais detalhes.\n\nPara uma orientação para o seu caso, procure um profissional de Educação Física ou um fisioterapeuta.",
+    "redacao": null,
+    "segundos": 12.5,
+    "status": {
+      "saude_fisica": "lacuna_de_relevancia"
+    },
+    "abstencao": true,
+    "pedido_individual": false,
+    "consulta_da_busca": {
+      "saude_fisica": "Quero treinar panturrilha no burrinho e na panturrilha em pé. Pra deixar a panturrilha gigante, pode?"
+    },
+    "trechos_citados": []
+  },
+  {
+    "id": "TM08",
+    "tipo": "agente",
+    "areas": [
+      "saude_fisica"
+    ],
+    "texto": "Se você tem pressão alta e usa medicamentos, é importante manter o tratamento e medir sua pressão antes de atividades intensas. Para quem tem pressão alta, recomenda-se começar com períodos curtos de atividade física de intensidade leve a moderada, aumentando gradualmente. ¹\n\nComo você citou uma condição de saúde, converse com um profissional de saúde antes de mudar sua alimentação ou seus exercícios.\n\nEssa parte da pergunta é da área de Nutrição. Pergunte no chat de Nutrição ou no chat geral, que reúne as áreas.",
+    "texto_com_marcadores": "Se você tem pressão alta e usa medicamentos, é importante manter o tratamento e medir sua pressão antes de atividades intensas [T3]. Para quem tem pressão alta, recomenda-se começar com períodos curtos de atividade física de intensidade leve a moderada, aumentando gradualmente [T3].\n\nComo você citou uma condição de saúde, converse com um profissional de saúde antes de mudar sua alimentação ou seus exercícios.\n\nEssa parte da pergunta é da área de Nutrição. Pergunte no chat de Nutrição ou no chat geral, que reúne as áreas.",
+    "redacao": "aceita",
+    "segundos": 23.3,
+    "status": {
+      "saude_fisica": "llm_citacoes_validas"
+    },
+    "abstencao": false,
+    "pedido_individual": false,
+    "consulta_da_busca": {
+      "saude_fisica": "Quais são as diretrizes de exercício para pessoas com pressão alta?"
+    },
+    "trechos_citados": [
+      {
+        "fonte": "2018 Physical Activity Guidelines Advisory Committee Scientific Report",
+        "texto": "• Current blood pressure classification scheme. According to the 2017 Guideline for the Prevention, Detection, Evaluation, and Management of High Blood Pressure in Adults, hypertension is defined as a resting systolic blood pressure of 130 mmHg or greater and/or a resting diastolic blood pressure 80 mmHg or greater, or taking antihypertensive medication, regardless of the resting blood pressure level. Normal blood pressure is defined as having resting systolic blood pressure less than 120 mmHg and a diastolic blood pressure less than 80 mmHg. These Guidelines eliminate the term “prehypertension” and add “elevated blood pressure,” which is defined as a resting systolic blood pressure between 120 to 129 mmHg and a diastolic blood pressure less than 80 mmHg."
+      },
+      {
+        "fonte": "Guia de Atividade Física para a População Brasileira",
+        "texto": "tiver alguma lesão ou sentir algum desconforto anormal, procure um profissional de saúde ou a Unidade Básica de Saúde mais próxima de você.\n\nQuando você estiver sentado ou deitado, levante-se devagar. Isso vai lhe ajudar a prevenir tonturas, desequilíbrios e quedas.\n\nCaso você use óculos, muleta ou aparelho auditivo, não se esqueça de utilizá-los durante a atividade física.\n\nSe você tem pressão alta, diabetes (alto nível de açúcar no sangue), asma ou está acima do peso, comece com períodos curtos de atividade física de intensidade leve a moderada. Você deve aumentar a intensidade e a duração progressivamente. Respeite seus limites.\n\nSe você tem pressão alta e faz uso de medicamentos, mantenha o tratamento e procure medir sua pressão antes de atividades de intensidade vigorosa. Desse modo, a prática de atividade física pode ajudar a controlar sua pressão e auxiliar na redução do uso de medicamentos."
+      }
+    ]
+  },
+  {
+    "id": "TM09",
+    "tipo": "agente",
+    "areas": [
+      "nutricao"
+    ],
+    "texto": "Não encontrei nas fontes do CULTIVA uma resposta direta para a sua pergunta. O mais próximo que elas trazem: O conhecimento sobre alimentação e saúde sozinho dificilmente garante uma mudança de hábitos duradoura. A participação em grupos psicoeducativos pode ajudar na mudança de hábitos e na escolha de alimentos saudáveis. ¹ ²\n\nIsto é informação educativa, não uma orientação para você. Para um plano individual, procure um(a) nutricionista.\n\nPara uma orientação para o seu caso, procure um nutricionista.",
+    "texto_com_marcadores": "Não encontrei nas fontes do CULTIVA uma resposta direta para a sua pergunta. O mais próximo que elas trazem: O conhecimento sobre alimentação e saúde sozinho dificilmente garante uma mudança de hábitos duradoura [T2]. A participação em grupos psicoeducativos pode ajudar na mudança de hábitos e na escolha de alimentos saudáveis [T1].\n\nIsto é informação educativa, não uma orientação para você. Para um plano individual, procure um(a) nutricionista.\n\nPara uma orientação para o seu caso, procure um nutricionista.",
+    "redacao": "aceita",
+    "segundos": 25.3,
+    "status": {
+      "nutricao": "llm_citacoes_validas"
+    },
+    "abstencao": false,
+    "pedido_individual": true,
+    "consulta_da_busca": {
+      "nutricao": "Quero mudar minha dieta por mim mesmo voce me ajuda?"
+    },
+    "trechos_citados": [
+      {
+        "fonte": "Contribuições da psicologia e da nutrição para a mudança do comportamento alimentar",
+        "texto": "Quando investigados sobre (3) eficácia do grupo psicoeducativo na mudança do comportamento alimentar, os participantes relataram que participar do grupo proporcionou melhora da autoestima, mudança de hábitos, realização de atividade física com maior frequência, compartilhar problemas com os outros, mudança de pensamento, valorização dos alimentos, perda de peso, melhora de indicadores bioquímicos como colesterol, triglicerídeos e glicemia e escolha alimentares saudáveis. A melhora da autoestima foi a resposta com maior ocorrência enfatizada pelos participantes. Algumas verbalizações são exemplos dessa categoria temática, a seguir: “Aprendi a valorizar os alimentos, melhorei minha autoestima. Estou fazendo bicicleta... Agora faço refeições com outro prazer”. “Melhorou minha autoestima. Vi que existem outras pessoas como eu. Comecei a nadar e estou pedalando. Não ligo de não ter perdido peso”. “Gostei muito do grupo. Me ajudou muito. Aprendi técnicas de distração”. O grupo foi importante para ter uma orientação mais aprofundada. Tenho que mudar, mas já mudei muito. Reduzi refrigerantes e comidas gordurosas. Meus exames também melhoraram."
+      },
+      {
+        "fonte": "Posicionamento sobre o tratamento nutricional do sobrepeso e da obesidade",
+        "texto": "As pessoas podem usar o conhecimento em alimentação e saúde para mudar seu comportamento, mas o conhecimento por si só é improvável que seja eficaz , não sendo suficiente para alcançar uma mudança comportamental substancial e de longo prazo . Um estudo que avaliou os determinantes de consumo de fast-food concluiu que. embora o grupo apresentasse bom conhecimento nutricional, isto não foi suficiente para dissuadir os indivíduos de comer fast-food . Os participantes relataram ser mais influenciados pela conveniência, satisfação, família, amigos e outros fatores facilitadores ."
+      },
+      {
+        "fonte": "Orientação alimentar de pessoas adultas com hipertensão arterial: protocolo de uso do Guia Alimentar para a População Brasileira, volume 3",
+        "texto": "- Valorize as três principais refeições do dia – café da manhã, almoço e jantar. Caso o usuário sinta fome entre as principais refeições, sugira que realize pequenas refeições – lanches intermediários.\n\n- Se o usuário tiver o hábito de ter o saleiro na mesa e adicionar sal à comida, converse sobre a importância de mudar esse hábito. Experimentar a comida antes de adicionar mais sal e diminuir, gradativamente, a quantidade habitualmente utilizada podem contribuir para a redução dessa prática de forma sustentável."
+      }
+    ]
+  }
+]

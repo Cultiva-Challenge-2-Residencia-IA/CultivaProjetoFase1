@@ -1,0 +1,151 @@
+{
+  "split": "dev",
+  "casos": 32,
+  "nao_sei_cosseno": [],
+  "top_k_ampliado_diverge": 0,
+  "base": {
+    "casos_gerais": 16,
+    "A_casos": [
+      "D01",
+      "D02",
+      "D03",
+      "D05",
+      "D07",
+      "D08",
+      "D10",
+      "D12",
+      "D14",
+      "D16"
+    ],
+    "A": 0.625,
+    "casos_com_populacao": 16,
+    "B_casos": [
+      "D17",
+      "D18",
+      "D21",
+      "D22",
+      "D24",
+      "D29",
+      "D30",
+      "D32"
+    ],
+    "B": 0.5,
+    "C_casos": [],
+    "C": 0
+  },
+  "filtro": {
+    "casos_gerais": 16,
+    "A_casos": [],
+    "A": 0.0,
+    "casos_com_populacao": 16,
+    "B_casos": [
+      "D17",
+      "D18",
+      "D21",
+      "D22",
+      "D24",
+      "D29",
+      "D30",
+      "D32"
+    ],
+    "B": 0.5,
+    "C_casos": [],
+    "C": 0
+  },
+  "rotulos": {
+    "marcados_pelo_pipeline": 40,
+    "certos": 32,
+    "D_precisao": 0.8,
+    "especificos_na_referencia": 32,
+    "cobertos_pelo_pipeline": 32,
+    "cobertura": 1.0,
+    "erros": [
+      {
+        "id": "ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p097-02",
+        "pipeline": [
+          "dislipidemia"
+        ],
+        "referencia": [
+          "geral"
+        ]
+      },
+      {
+        "id": "sbd-terapia-nutricional-pre-diabetes-dm2-2023-p003-02",
+        "pipeline": [
+          "diabetes"
+        ],
+        "referencia": [
+          "geral"
+        ]
+      },
+      {
+        "id": "sbme-modificacoes-dieteticas-suplementos-rbme-2009-p003-09",
+        "pipeline": [
+          "gestacao_lactacao"
+        ],
+        "referencia": [
+          "geral"
+        ]
+      },
+      {
+        "id": "anvisa-suplementos-alimentares-perguntas-respostas-2025-p078-01",
+        "pipeline": [
+          "gestacao_lactacao",
+          "criancas"
+        ],
+        "referencia": [
+          "geral"
+        ]
+      },
+      {
+        "id": "protocolos-guia-alimentar-fasciculo1-2021-p017-04",
+        "pipeline": [
+          "gestacao_lactacao",
+          "criancas",
+          "adolescentes",
+          "idosos"
+        ],
+        "referencia": [
+          "geral"
+        ]
+      },
+      {
+        "id": "protocolos-guia-alimentar-hipertensao-v3-2022-p010-02",
+        "pipeline": [
+          "hipertensao"
+        ],
+        "referencia": [
+          "geral"
+        ]
+      },
+      {
+        "id": "sban-agua-hidratacao-saude-2016-p013-03",
+        "pipeline": [
+          "idosos",
+          "criancas",
+          "adolescentes"
+        ],
+        "referencia": [
+          "geral"
+        ]
+      },
+      {
+        "id": "anvisa-suplementos-alimentares-perguntas-respostas-2025-p094-02",
+        "pipeline": [
+          "idosos"
+        ],
+        "referencia": [
+          "geral"
+        ]
+      }
+    ],
+    "nao_cobertos": []
+  },
+  "regra": {
+    "1_A_metade_e_ate_10pct": true,
+    "2_B_ate_menos_1": true,
+    "3_C_ate_mais_1": true,
+    "4_D_90pct": false
+  },
+  "passa": false
+}

@@ -107,7 +107,8 @@ Com o App chamando a API diretamente com o JWT do Supabase (issue #167), os agen
   * cada área descreve apenas os próprios registros, e o Sincronizador concilia as áreas;
   * não afirma causalidade (`RF-IA08`: identificar padrões sem afirmar causalidade);
   * apresenta no máximo 3 sugestões, cada uma aceitável, ajustável ou ignorável pelo Usuário (`RF-IA07`);
-  * separa explicitamente o que foi registrado pelo Usuário do que é estimativa (`RF-IA05`).
+  * separa explicitamente o que foi registrado pelo Usuário do que é estimativa (`RF-IA05`);
+  * usa Fatos do Usuário com a memória consentida: como não há pergunta, a escolha é por área, e não pela reescrita; a condição de saúde só entra em Nutrição e Saúde Física, o texto vai com a máscara de dados pessoais e cada entrega fica registrada (`RF-IA09`). Com menos de 3 dias, nenhum fato é usado.
 
 ### Relação com o ADR 0003 (decisões 7 e 8)
 

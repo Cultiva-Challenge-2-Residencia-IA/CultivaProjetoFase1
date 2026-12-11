@@ -1,0 +1,145 @@
+{
+  "source_id": "procrastinacao-academica-estudantes-universitarios-revisao-2018",
+  "source_sha256": "4df7676f2b27a562e809b487a9ea1dfa51c7241f2ce12a372dd15b3ab7a1cf8e",
+  "pdf_pages": 7,
+  "conversion_status": "concluida_com_ressalvas",
+  "script_sha256": "24bf426a3bd7927fc21ad34252418d0d1b024ec5bc46da082ab4a3960caca55c",
+  "config_sha256": null,
+  "versions": {
+    "PyMuPDF": "2.1",
+    "pymupdf4llm": "2.1",
+    "PyYAML": "6.0.3",
+    "Pillow": "13.0.0",
+    "onnxruntime": "1.31.1",
+    "numpy": "2.4.6"
+  },
+  "method": "PyMuPDF Layout local; texto nativo, OCR pontual e ajustes explícitos; imagens consultadas no PDF",
+  "sparse_threshold_characters": 150,
+  "ocr_model": null,
+  "limitations": [
+    "Cobertura lexical não prova fidelidade, ordem, semântica ou ausência de erros.",
+    "Hierarquia de títulos, capitalização, colunas e composição gráfica são aproximadas.",
+    "Fotos e diagramas permanecem no PDF original, acessível pelos links de página; nenhum PNG é exportado.",
+    "A detecção de pouco texto é heurística; documentos mistos também exigem inspeção visual.",
+    "Conversão e conferência amostral não aprovam a fonte nem substituem revisão integral."
+  ],
+  "pages": [
+    {
+      "pdf_page": 1,
+      "native_characters": 4240,
+      "method": "native",
+      "tables_detected": 0,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 1.0,
+      "missing_native_tokens": {},
+      "markdown_characters": 4328
+    },
+    {
+      "pdf_page": 2,
+      "native_characters": 5633,
+      "method": "native",
+      "tables_detected": 0,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 1.0,
+      "missing_native_tokens": {},
+      "markdown_characters": 5543
+    },
+    {
+      "pdf_page": 3,
+      "native_characters": 5449,
+      "method": "native",
+      "tables_detected": 0,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 1.0,
+      "missing_native_tokens": {},
+      "markdown_characters": 5381
+    },
+    {
+      "pdf_page": 4,
+      "native_characters": 3897,
+      "method": "native",
+      "tables_detected": 2,
+      "warnings": [
+        "Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa."
+      ],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 0.97086,
+      "missing_native_tokens": {
+        "da": 2,
+        "de": 1,
+        "e": 1,
+        "elvirapaniagua": 1,
+        "foi": 1,
+        "gênero": 1,
+        "jovens": 1,
+        "mais": 1,
+        "paredesnuñez": 1,
+        "possíveis": 1,
+        "preditora": 1,
+        "preditores": 1,
+        "procrastinação": 2,
+        "publicação": 1
+      },
+      "markdown_characters": 3993
+    },
+    {
+      "pdf_page": 5,
+      "native_characters": 5467,
+      "method": "native",
+      "tables_detected": 0,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 1.0,
+      "missing_native_tokens": {},
+      "markdown_characters": 5422
+    },
+    {
+      "pdf_page": 6,
+      "native_characters": 5849,
+      "method": "native",
+      "tables_detected": 0,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 0.99772,
+      "missing_native_tokens": {
+        "reported": 1,
+        "self": 1
+      },
+      "markdown_characters": 5985
+    },
+    {
+      "pdf_page": 7,
+      "native_characters": 1755,
+      "method": "native",
+      "tables_detected": 0,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 1.0,
+      "missing_native_tokens": {},
+      "markdown_characters": 1781
+    }
+  ],
+  "markdown_sha256": "af1cb86be76a18693a13f8a10caf8a132b90053730956f201a4eccdc2e6ad305",
+  "summary": {
+    "pages_converted": 7,
+    "sparse_pages": [],
+    "ocr_pages": [],
+    "pages_with_tables_detected": [
+      4
+    ],
+    "pages_with_warnings": [
+      4
+    ],
+    "pages_with_adjustments": []
+  }
+}

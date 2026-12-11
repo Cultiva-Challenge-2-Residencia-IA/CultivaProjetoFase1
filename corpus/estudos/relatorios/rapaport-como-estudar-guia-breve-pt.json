@@ -1,0 +1,672 @@
+{
+  "source_id": "rapaport-como-estudar-guia-breve-pt",
+  "source_sha256": "cbdf8ba7f74b719b59bc52b5383e4040394fb83b4ec3973952a8a922ca54873d",
+  "pdf_pages": 39,
+  "conversion_status": "concluida_com_ressalvas",
+  "script_sha256": "24bf426a3bd7927fc21ad34252418d0d1b024ec5bc46da082ab4a3960caca55c",
+  "config_sha256": null,
+  "versions": {
+    "PyMuPDF": "2.1",
+    "pymupdf4llm": "2.1",
+    "PyYAML": "6.0.3",
+    "Pillow": "13.0.0",
+    "onnxruntime": "1.31.1",
+    "numpy": "2.4.6"
+  },
+  "method": "PyMuPDF Layout local; texto nativo, OCR pontual e ajustes explícitos; imagens consultadas no PDF",
+  "sparse_threshold_characters": 150,
+  "ocr_model": {
+    "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/main/por.traineddata",
+    "sha256": "c4932b937207a9514b7514d518b931a99938c02a28a5a5a553f8599ed58b7deb"
+  },
+  "limitations": [
+    "Cobertura lexical não prova fidelidade, ordem, semântica ou ausência de erros.",
+    "Hierarquia de títulos, capitalização, colunas e composição gráfica são aproximadas.",
+    "Fotos e diagramas permanecem no PDF original, acessível pelos links de página; nenhum PNG é exportado.",
+    "A detecção de pouco texto é heurística; documentos mistos também exigem inspeção visual.",
+    "Conversão e conferência amostral não aprovam a fonte nem substituem revisão integral."
+  ],
+  "pages": [
+    {
+      "pdf_page": 1,
+      "native_characters": 124,
+      "method": "ocr_full_page",
+      "tables_detected": 0,
+      "warnings": [
+        "OCR automático: conferir integralmente; pode haver fotografia ou página sem texto.",
+        "Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa."
+      ],
+      "adjustments": [],
+      "ocr": [
+        {
+          "label": "Página inteira",
+          "raw_text": "Como estudar:\nUm guia breve\nWilliam J. Rapaport\nState University of New York at Buffalo\nTradução:\nDaniel Ribeiro Rodrigues\n"
+        }
+      ],
+      "sparse_page_decision": "OCR automático por pouco texto nativo",
+      "native_word_coverage": 0.9,
+      "missing_native_tokens": {
+        "ao": 1,
+        "traduc": 1
+      },
+      "markdown_characters": 125
+    },
+    {
+      "pdf_page": 2,
+      "native_characters": 0,
+      "method": "ocr_full_page",
+      "tables_detected": 0,
+      "warnings": [
+        "OCR automático: conferir integralmente; pode haver fotografia ou página sem texto."
+      ],
+      "adjustments": [],
+      "ocr": [
+        {
+          "label": "Página inteira",
+          "raw_text": ""
+        }
+      ],
+      "sparse_page_decision": "OCR automático por pouco texto nativo",
+      "native_word_coverage": 1.0,
+      "missing_native_tokens": {},
+      "markdown_characters": 0
+    },
+    {
+      "pdf_page": 3,
+      "native_characters": 2387,
+      "method": "native",
+      "tables_detected": 1,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 0.98077,
+      "missing_native_tokens": {
+        "estude": 2,
+        "gerencie": 1,
+        "introduc": 1,
+        "tome": 1
+      },
+      "markdown_characters": 2715
+    },
+    {
+      "pdf_page": 4,
+      "native_characters": 798,
+      "method": "native",
+      "tables_detected": 1,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 0.9878,
+      "missing_native_tokens": {
+        "existem": 1
+      },
+      "markdown_characters": 927
+    },
+    {
+      "pdf_page": 5,
+      "native_characters": 1919,
+      "method": "native",
+      "tables_detected": 0,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 1.0,
+      "missing_native_tokens": {},
+      "markdown_characters": 2010
+    },
+    {
+      "pdf_page": 6,
+      "native_characters": 300,
+      "method": "native",
+      "tables_detected": 0,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 1.0,
+      "missing_native_tokens": {},
+      "markdown_characters": 305
+    },
+    {
+      "pdf_page": 7,
+      "native_characters": 2684,
+      "method": "native",
+      "tables_detected": 0,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 1.0,
+      "missing_native_tokens": {},
+      "markdown_characters": 2709
+    },
+    {
+      "pdf_page": 8,
+      "native_characters": 1361,
+      "method": "native",
+      "tables_detected": 0,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 1.0,
+      "missing_native_tokens": {},
+      "markdown_characters": 1378
+    },
+    {
+      "pdf_page": 9,
+      "native_characters": 1761,
+      "method": "native",
+      "tables_detected": 0,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 1.0,
+      "missing_native_tokens": {},
+      "markdown_characters": 1803
+    },
+    {
+      "pdf_page": 10,
+      "native_characters": 844,
+      "method": "native",
+      "tables_detected": 0,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 1.0,
+      "missing_native_tokens": {},
+      "markdown_characters": 885
+    },
+    {
+      "pdf_page": 11,
+      "native_characters": 2751,
+      "method": "native",
+      "tables_detected": 0,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 1.0,
+      "missing_native_tokens": {},
+      "markdown_characters": 2834
+    },
+    {
+      "pdf_page": 12,
+      "native_characters": 2170,
+      "method": "native",
+      "tables_detected": 0,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 1.0,
+      "missing_native_tokens": {},
+      "markdown_characters": 2214
+    },
+    {
+      "pdf_page": 13,
+      "native_characters": 2893,
+      "method": "native",
+      "tables_detected": 0,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 1.0,
+      "missing_native_tokens": {},
+      "markdown_characters": 2956
+    },
+    {
+      "pdf_page": 14,
+      "native_characters": 1399,
+      "method": "native",
+      "tables_detected": 0,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 1.0,
+      "missing_native_tokens": {},
+      "markdown_characters": 1449
+    },
+    {
+      "pdf_page": 15,
+      "native_characters": 1802,
+      "method": "native",
+      "tables_detected": 0,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 1.0,
+      "missing_native_tokens": {},
+      "markdown_characters": 1866
+    },
+    {
+      "pdf_page": 16,
+      "native_characters": 0,
+      "method": "ocr_full_page",
+      "tables_detected": 0,
+      "warnings": [
+        "OCR automático: conferir integralmente; pode haver fotografia ou página sem texto."
+      ],
+      "adjustments": [],
+      "ocr": [
+        {
+          "label": "Página inteira",
+          "raw_text": ""
+        }
+      ],
+      "sparse_page_decision": "OCR automático por pouco texto nativo",
+      "native_word_coverage": 1.0,
+      "missing_native_tokens": {},
+      "markdown_characters": 0
+    },
+    {
+      "pdf_page": 17,
+      "native_characters": 1797,
+      "method": "native",
+      "tables_detected": 0,
+      "warnings": [
+        "Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa."
+      ],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 0.79762,
+      "missing_native_tokens": {
+        "a": 6,
+        "ainda": 3,
+        "amigo": 1,
+        "ao": 6,
+        "ca": 3,
+        "caso": 1,
+        "da": 1,
+        "disciplina": 1,
+        "e": 4,
+        "entenda": 1,
+        "entende": 3,
+        "explicar": 3,
+        "frase": 3,
+        "if": 3,
+        "incompreens": 1,
+        "ler": 1,
+        "lhe": 3,
+        "material": 1,
+        "monitor": 1,
+        "n": 4,
+        "o": 1,
+        "para": 4,
+        "precede": 1,
+        "professor": 1,
+        "que": 1,
+        "releia": 2,
+        "restar": 1,
+        "um": 1,
+        "uma": 1,
+        "voc": 4,
+        "while": 1
+      },
+      "markdown_characters": 1876
+    },
+    {
+      "pdf_page": 18,
+      "native_characters": 2720,
+      "method": "native",
+      "tables_detected": 0,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 1.0,
+      "missing_native_tokens": {},
+      "markdown_characters": 2767
+    },
+    {
+      "pdf_page": 19,
+      "native_characters": 2796,
+      "method": "native",
+      "tables_detected": 0,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 1.0,
+      "missing_native_tokens": {},
+      "markdown_characters": 2892
+    },
+    {
+      "pdf_page": 20,
+      "native_characters": 2747,
+      "method": "native",
+      "tables_detected": 0,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 1.0,
+      "missing_native_tokens": {},
+      "markdown_characters": 2798
+    },
+    {
+      "pdf_page": 21,
+      "native_characters": 1852,
+      "method": "native",
+      "tables_detected": 0,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 0.99432,
+      "missing_native_tokens": {
+        "etodo": 1,
+        "m": 1
+      },
+      "markdown_characters": 1888
+    },
+    {
+      "pdf_page": 22,
+      "native_characters": 0,
+      "method": "ocr_full_page",
+      "tables_detected": 0,
+      "warnings": [
+        "OCR automático: conferir integralmente; pode haver fotografia ou página sem texto."
+      ],
+      "adjustments": [],
+      "ocr": [
+        {
+          "label": "Página inteira",
+          "raw_text": ""
+        }
+      ],
+      "sparse_page_decision": "OCR automático por pouco texto nativo",
+      "native_word_coverage": 1.0,
+      "missing_native_tokens": {},
+      "markdown_characters": 0
+    },
+    {
+      "pdf_page": 23,
+      "native_characters": 1006,
+      "method": "native",
+      "tables_detected": 0,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 1.0,
+      "missing_native_tokens": {},
+      "markdown_characters": 1025
+    },
+    {
+      "pdf_page": 24,
+      "native_characters": 0,
+      "method": "ocr_full_page",
+      "tables_detected": 0,
+      "warnings": [
+        "OCR automático: conferir integralmente; pode haver fotografia ou página sem texto."
+      ],
+      "adjustments": [],
+      "ocr": [
+        {
+          "label": "Página inteira",
+          "raw_text": ""
+        }
+      ],
+      "sparse_page_decision": "OCR automático por pouco texto nativo",
+      "native_word_coverage": 1.0,
+      "missing_native_tokens": {},
+      "markdown_characters": 0
+    },
+    {
+      "pdf_page": 25,
+      "native_characters": 2128,
+      "method": "native",
+      "tables_detected": 0,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 1.0,
+      "missing_native_tokens": {},
+      "markdown_characters": 2193
+    },
+    {
+      "pdf_page": 26,
+      "native_characters": 2237,
+      "method": "native",
+      "tables_detected": 1,
+      "warnings": [
+        "Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa."
+      ],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 0.94787,
+      "missing_native_tokens": {
+        "1a": 1,
+        "2a": 1,
+        "3a": 3,
+        "estudar": 5,
+        "o": 1,
+        "para": 5,
+        "prova": 5,
+        "que": 1
+      },
+      "markdown_characters": 2364
+    },
+    {
+      "pdf_page": 27,
+      "native_characters": 2964,
+      "method": "native",
+      "tables_detected": 0,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 0.99623,
+      "missing_native_tokens": {
+        "1n": 1,
+        "comum1": 1
+      },
+      "markdown_characters": 3056
+    },
+    {
+      "pdf_page": 28,
+      "native_characters": 2126,
+      "method": "native",
+      "tables_detected": 0,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 1.0,
+      "missing_native_tokens": {},
+      "markdown_characters": 2188
+    },
+    {
+      "pdf_page": 29,
+      "native_characters": 624,
+      "method": "native",
+      "tables_detected": 0,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 1.0,
+      "missing_native_tokens": {},
+      "markdown_characters": 634
+    },
+    {
+      "pdf_page": 30,
+      "native_characters": 0,
+      "method": "ocr_full_page",
+      "tables_detected": 0,
+      "warnings": [
+        "OCR automático: conferir integralmente; pode haver fotografia ou página sem texto."
+      ],
+      "adjustments": [],
+      "ocr": [
+        {
+          "label": "Página inteira",
+          "raw_text": ""
+        }
+      ],
+      "sparse_page_decision": "OCR automático por pouco texto nativo",
+      "native_word_coverage": 1.0,
+      "missing_native_tokens": {},
+      "markdown_characters": 0
+    },
+    {
+      "pdf_page": 31,
+      "native_characters": 1992,
+      "method": "native",
+      "tables_detected": 0,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 1.0,
+      "missing_native_tokens": {},
+      "markdown_characters": 2032
+    },
+    {
+      "pdf_page": 32,
+      "native_characters": 2291,
+      "method": "native",
+      "tables_detected": 0,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 0.99054,
+      "missing_native_tokens": {
+        "ao": 1,
+        "conclus": 1,
+        "etodo": 1,
+        "m": 1
+      },
+      "markdown_characters": 2356
+    },
+    {
+      "pdf_page": 33,
+      "native_characters": 521,
+      "method": "native",
+      "tables_detected": 0,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 1.0,
+      "missing_native_tokens": {},
+      "markdown_characters": 565
+    },
+    {
+      "pdf_page": 34,
+      "native_characters": 0,
+      "method": "ocr_full_page",
+      "tables_detected": 0,
+      "warnings": [
+        "OCR automático: conferir integralmente; pode haver fotografia ou página sem texto."
+      ],
+      "adjustments": [],
+      "ocr": [
+        {
+          "label": "Página inteira",
+          "raw_text": ""
+        }
+      ],
+      "sparse_page_decision": "OCR automático por pouco texto nativo",
+      "native_word_coverage": 1.0,
+      "missing_native_tokens": {},
+      "markdown_characters": 0
+    },
+    {
+      "pdf_page": 35,
+      "native_characters": 2462,
+      "method": "native",
+      "tables_detected": 0,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 1.0,
+      "missing_native_tokens": {},
+      "markdown_characters": 2483
+    },
+    {
+      "pdf_page": 36,
+      "native_characters": 2547,
+      "method": "native",
+      "tables_detected": 0,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 1.0,
+      "missing_native_tokens": {},
+      "markdown_characters": 2551
+    },
+    {
+      "pdf_page": 37,
+      "native_characters": 808,
+      "method": "native",
+      "tables_detected": 0,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 1.0,
+      "missing_native_tokens": {},
+      "markdown_characters": 850
+    },
+    {
+      "pdf_page": 38,
+      "native_characters": 0,
+      "method": "ocr_full_page",
+      "tables_detected": 0,
+      "warnings": [
+        "OCR automático: conferir integralmente; pode haver fotografia ou página sem texto."
+      ],
+      "adjustments": [],
+      "ocr": [
+        {
+          "label": "Página inteira",
+          "raw_text": ""
+        }
+      ],
+      "sparse_page_decision": "OCR automático por pouco texto nativo",
+      "native_word_coverage": 1.0,
+      "missing_native_tokens": {},
+      "markdown_characters": 0
+    },
+    {
+      "pdf_page": 39,
+      "native_characters": 2233,
+      "method": "native",
+      "tables_detected": 0,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 1.0,
+      "missing_native_tokens": {},
+      "markdown_characters": 2305
+    }
+  ],
+  "markdown_sha256": "9a81bedb265cde2ea99c8608b9c7a5d027551378f066a7a6bdc8f58ba4f9a16e",
+  "summary": {
+    "pages_converted": 39,
+    "sparse_pages": [
+      1,
+      2,
+      16,
+      22,
+      24,
+      30,
+      34,
+      38
+    ],
+    "ocr_pages": [
+      1,
+      2,
+      16,
+      22,
+      24,
+      30,
+      34,
+      38
+    ],
+    "pages_with_tables_detected": [
+      3,
+      4,
+      26
+    ],
+    "pages_with_warnings": [
+      1,
+      2,
+      16,
+      17,
+      22,
+      24,
+      26,
+      30,
+      34,
+      38
+    ],
+    "pages_with_adjustments": []
+  }
+}

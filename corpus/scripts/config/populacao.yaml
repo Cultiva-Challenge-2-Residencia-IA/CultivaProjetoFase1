@@ -1,0 +1,232 @@
+# População a que cada Trecho se refere (issue #202; critérios em eval/populacao/criterios.md).
+#
+# O prepare_rag.py junta este arquivo à seção da fonte no rag.yaml (chave "populacao"), então mudar a
+# população de uma fonte invalida só os Trechos dela. Ordem de decisão por Trecho:
+#   1. trechos: rótulo do Trecho pelo id (o lote do LLM local, revisado);
+#   2. secoes: a união das categorias de todo padrão (expressão regular, sem diferenciar maiúsculas)
+#      que casar com a seção do Trecho;
+#   3. fonte: a fonte inteira é de um público;
+#   4. sem nada disso, ["geral"].
+#
+# Categorias (provisórias, a confirmar pelo mantenedor): gestacao_lactacao, criancas, adolescentes,
+# idosos, diabetes, hipertensao, dislipidemia. Obesidade, vegetarianos e praticantes de exercício são
+# "geral": são públicos amplos das próprias perguntas do app.
+
+sbd-terapia-nutricional-pre-diabetes-dm2-2023:
+  fonte: [diabetes]
+sbc-diretriz-dislipidemias-aterosclerose-2025:
+  fonte: [dislipidemia]
+sbc-sbh-sbn-diretriz-hipertensao-arterial-2025:
+  fonte: [hipertensao]
+protocolos-guia-alimentar-hipertensao-v3-2022:
+  fonte: [hipertensao]
+ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016:
+  secoes:
+  - padrao: gesta
+    populacao: [gestacao_lactacao]
+  - padrao: leite materno
+    populacao: [gestacao_lactacao]
+  - padrao: diab[eé]tic
+    populacao: [diabetes]
+  trechos:
+    ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p025-02: [criancas]
+    ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p028-03: [diabetes]
+    ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p061-01: [gestacao_lactacao]
+    ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p064-02: [diabetes, dislipidemia]
+    ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p067-02: [diabetes, dislipidemia]
+    ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p077-01: [diabetes]
+    ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p077-02: [diabetes]
+    ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p081-02: [idosos, diabetes]
+    ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p086-01: [diabetes, dislipidemia]
+    ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p091-01: [hipertensao]
+    ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p097-02: [dislipidemia]
+    ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p101-03: [gestacao_lactacao]
+    ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p109-01: [diabetes]
+    ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p109-03: [diabetes]
+    ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p113-02: [gestacao_lactacao, criancas]
+    ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p117-02: [criancas]
+    ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p121-01: [diabetes]
+    ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p121-02: [diabetes]
+    ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p122-01: [diabetes]
+    ms-ufmg-desmistificando-duvidas-alimentacao-nutricao-2016-p147-02: [dislipidemia]
+sbme-modificacoes-dieteticas-suplementos-rbme-2009:
+  secoes:
+  - padrao: ^crian[cç]as e adolescentes$
+    populacao: [criancas, adolescentes]
+  - padrao: ^idosos$
+    populacao: [idosos]
+  trechos:
+    sbme-modificacoes-dieteticas-suplementos-rbme-2009-p001-04: [adolescentes]
+    sbme-modificacoes-dieteticas-suplementos-rbme-2009-p002-02: [gestacao_lactacao]
+    sbme-modificacoes-dieteticas-suplementos-rbme-2009-p003-09: [gestacao_lactacao]
+    sbme-modificacoes-dieteticas-suplementos-rbme-2009-p006-09: [idosos]
+    sbme-modificacoes-dieteticas-suplementos-rbme-2009-p007-02: [idosos]
+    sbme-modificacoes-dieteticas-suplementos-rbme-2009-p007-04: [hipertensao, diabetes]
+    sbme-modificacoes-dieteticas-suplementos-rbme-2009-p010-10: [criancas, adolescentes]
+guia-dietas-vegetarianas-svb-2012:
+  secoes:
+  - padrao: ^3\.5 hipertens
+    populacao: [hipertensao]
+  - padrao: ^3\.6 diabet
+    populacao: [diabetes]
+  trechos:
+    guia-dietas-vegetarianas-svb-2012-p011-02: [diabetes, hipertensao, dislipidemia]
+    guia-dietas-vegetarianas-svb-2012-p012-04: [idosos, hipertensao]
+    guia-dietas-vegetarianas-svb-2012-p019-01: [diabetes, dislipidemia]
+    guia-dietas-vegetarianas-svb-2012-p032-02: [gestacao_lactacao]
+    guia-dietas-vegetarianas-svb-2012-p039-04: [idosos, gestacao_lactacao]
+    guia-dietas-vegetarianas-svb-2012-p040-04: [criancas]
+    guia-dietas-vegetarianas-svb-2012-p040-05: [gestacao_lactacao]
+    guia-dietas-vegetarianas-svb-2012-p041-02: [gestacao_lactacao, criancas]
+abeso-posicionamento-tratamento-nutricional-obesidade-2022:
+  trechos:
+    abeso-posicionamento-tratamento-nutricional-obesidade-2022-p034-04: [criancas]
+    abeso-posicionamento-tratamento-nutricional-obesidade-2022-p036-03: [gestacao_lactacao, criancas]
+    abeso-posicionamento-tratamento-nutricional-obesidade-2022-p037-01: [gestacao_lactacao, adolescentes]
+    abeso-posicionamento-tratamento-nutricional-obesidade-2022-p045-03: [diabetes]
+    abeso-posicionamento-tratamento-nutricional-obesidade-2022-p074-02: [idosos]
+    abeso-posicionamento-tratamento-nutricional-obesidade-2022-p082-02: [criancas]
+    abeso-posicionamento-tratamento-nutricional-obesidade-2022-p086-02: [adolescentes]
+    abeso-posicionamento-tratamento-nutricional-obesidade-2022-p087-02: [adolescentes]
+    abeso-posicionamento-tratamento-nutricional-obesidade-2022-p087-03: [adolescentes]
+    abeso-posicionamento-tratamento-nutricional-obesidade-2022-p087-04: [criancas]
+    abeso-posicionamento-tratamento-nutricional-obesidade-2022-p088-03: [criancas, adolescentes]
+    abeso-posicionamento-tratamento-nutricional-obesidade-2022-p101-03: [criancas, adolescentes]
+    abeso-posicionamento-tratamento-nutricional-obesidade-2022-p101-04: [criancas, adolescentes]
+    abeso-posicionamento-tratamento-nutricional-obesidade-2022-p102-02: [criancas, adolescentes]
+    abeso-posicionamento-tratamento-nutricional-obesidade-2022-p107-01: [diabetes, dislipidemia]
+    abeso-posicionamento-tratamento-nutricional-obesidade-2022-p113-02: [criancas]
+    abeso-posicionamento-tratamento-nutricional-obesidade-2022-p120-04: [diabetes]
+    abeso-posicionamento-tratamento-nutricional-obesidade-2022-p121-01: [diabetes]
+    abeso-posicionamento-tratamento-nutricional-obesidade-2022-p129-02: [hipertensao]
+    abeso-posicionamento-tratamento-nutricional-obesidade-2022-p129-04: [adolescentes]
+    abeso-posicionamento-tratamento-nutricional-obesidade-2022-p129-05: [adolescentes, criancas]
+    abeso-posicionamento-tratamento-nutricional-obesidade-2022-p130-01: [idosos]
+    abeso-posicionamento-tratamento-nutricional-obesidade-2022-p130-02: [diabetes]
+    abeso-posicionamento-tratamento-nutricional-obesidade-2022-p138-01: [idosos, diabetes, hipertensao, dislipidemia]
+    abeso-posicionamento-tratamento-nutricional-obesidade-2022-p138-03: [gestacao_lactacao, criancas]
+    abeso-posicionamento-tratamento-nutricional-obesidade-2022-p151-01: [diabetes]
+    abeso-posicionamento-tratamento-nutricional-obesidade-2022-p154-01: [diabetes, hipertensao]
+    abeso-posicionamento-tratamento-nutricional-obesidade-2022-p160-02: [diabetes]
+    abeso-posicionamento-tratamento-nutricional-obesidade-2022-p161-04: [criancas, adolescentes]
+    abeso-posicionamento-tratamento-nutricional-obesidade-2022-p166-02: [diabetes]
+    abeso-posicionamento-tratamento-nutricional-obesidade-2022-p166-04: [diabetes, dislipidemia]
+    abeso-posicionamento-tratamento-nutricional-obesidade-2022-p183-01: [gestacao_lactacao, criancas, adolescentes]
+    abeso-posicionamento-tratamento-nutricional-obesidade-2022-p206-05: [adolescentes]
+    abeso-posicionamento-tratamento-nutricional-obesidade-2022-p207-01: [adolescentes]
+    abeso-posicionamento-tratamento-nutricional-obesidade-2022-p212-04: [diabetes]
+    abeso-posicionamento-tratamento-nutricional-obesidade-2022-p222-01: [gestacao_lactacao]
+    abeso-posicionamento-tratamento-nutricional-obesidade-2022-p240-01: [criancas, adolescentes]
+    abeso-posicionamento-tratamento-nutricional-obesidade-2022-p240-03: [gestacao_lactacao, criancas]
+    abeso-posicionamento-tratamento-nutricional-obesidade-2022-p241-01: [criancas]
+    abeso-posicionamento-tratamento-nutricional-obesidade-2022-p241-02: [criancas]
+    abeso-posicionamento-tratamento-nutricional-obesidade-2022-p241-04: [criancas, adolescentes]
+    abeso-posicionamento-tratamento-nutricional-obesidade-2022-p241-05: [criancas, adolescentes]
+    abeso-posicionamento-tratamento-nutricional-obesidade-2022-p242-03: [criancas, adolescentes]
+    abeso-posicionamento-tratamento-nutricional-obesidade-2022-p243-01: [criancas, adolescentes]
+    abeso-posicionamento-tratamento-nutricional-obesidade-2022-p243-03: [criancas]
+    abeso-posicionamento-tratamento-nutricional-obesidade-2022-p243-04: [criancas, adolescentes]
+    abeso-posicionamento-tratamento-nutricional-obesidade-2022-p244-01: [criancas, adolescentes]
+    abeso-posicionamento-tratamento-nutricional-obesidade-2022-p244-02: [criancas, adolescentes]
+anvisa-rotulagem-nutricional-perguntas-respostas-2024:
+  trechos:
+    anvisa-rotulagem-nutricional-perguntas-respostas-2024-p038-02: [diabetes]
+    anvisa-rotulagem-nutricional-perguntas-respostas-2024-p039-01: [diabetes]
+anvisa-suplementos-alimentares-perguntas-respostas-2025:
+  trechos:
+    anvisa-suplementos-alimentares-perguntas-respostas-2025-p023-02: [gestacao_lactacao]
+    anvisa-suplementos-alimentares-perguntas-respostas-2025-p042-01: [criancas]
+    anvisa-suplementos-alimentares-perguntas-respostas-2025-p049-01: [criancas]
+    anvisa-suplementos-alimentares-perguntas-respostas-2025-p054-02: [criancas]
+    anvisa-suplementos-alimentares-perguntas-respostas-2025-p062-02: [gestacao_lactacao, criancas]
+    anvisa-suplementos-alimentares-perguntas-respostas-2025-p063-01: [gestacao_lactacao, criancas]
+    anvisa-suplementos-alimentares-perguntas-respostas-2025-p072-01: [criancas]
+    anvisa-suplementos-alimentares-perguntas-respostas-2025-p076-01: [gestacao_lactacao]
+    anvisa-suplementos-alimentares-perguntas-respostas-2025-p076-02: [gestacao_lactacao]
+    anvisa-suplementos-alimentares-perguntas-respostas-2025-p077-01: [gestacao_lactacao]
+    anvisa-suplementos-alimentares-perguntas-respostas-2025-p078-01: [gestacao_lactacao, criancas]
+    anvisa-suplementos-alimentares-perguntas-respostas-2025-p094-02: [idosos]
+    anvisa-suplementos-alimentares-perguntas-respostas-2025-p100-02: [gestacao_lactacao, criancas]
+    anvisa-suplementos-alimentares-perguntas-respostas-2025-p101-01: [gestacao_lactacao, criancas]
+    anvisa-suplementos-alimentares-perguntas-respostas-2025-p108-02: [criancas]
+azevedo-jejum-intermitente-ramb-2013:
+  trechos:
+    azevedo-jejum-intermitente-ramb-2013-p001-01: [diabetes, dislipidemia]
+    azevedo-jejum-intermitente-ramb-2013-p001-03: [dislipidemia, diabetes]
+    azevedo-jejum-intermitente-ramb-2013-p003-09: [diabetes]
+cfn-codigo-etica-conduta-nutricionista-2018:
+  trechos:
+    cfn-codigo-etica-conduta-nutricionista-2018-p008-04: [criancas, adolescentes]
+crispim-sono-obesidade-abem-2007:
+  trechos:
+    crispim-sono-obesidade-abem-2007-p002-06: [adolescentes, criancas]
+    crispim-sono-obesidade-abem-2007-p002-07: [criancas]
+    crispim-sono-obesidade-abem-2007-p003-03: [adolescentes, criancas]
+    crispim-sono-obesidade-abem-2007-p006-07: [adolescentes]
+fraiz-kombucha-revisao-sistematica-fermentation-2025:
+  trechos:
+    fraiz-kombucha-revisao-sistematica-fermentation-2025-p002-02: [diabetes, dislipidemia]
+    fraiz-kombucha-revisao-sistematica-fermentation-2025-p004-04: [diabetes, dislipidemia, hipertensao]
+    fraiz-kombucha-revisao-sistematica-fermentation-2025-p006-02: [diabetes]
+    fraiz-kombucha-revisao-sistematica-fermentation-2025-p013-01: [diabetes]
+    fraiz-kombucha-revisao-sistematica-fermentation-2025-p014-02: [diabetes]
+    fraiz-kombucha-revisao-sistematica-fermentation-2025-p019-04: [diabetes]
+    fraiz-kombucha-revisao-sistematica-fermentation-2025-p020-06: [diabetes]
+    fraiz-kombucha-revisao-sistematica-fermentation-2025-p021-02: [diabetes]
+franca-psicologia-nutricao-comportamento-alimentar-epsic-2012:
+  trechos:
+    franca-psicologia-nutricao-comportamento-alimentar-epsic-2012-p003-02: [hipertensao, diabetes, dislipidemia]
+fusco-ansiedade-sono-compulsao-reeusp-2020:
+  trechos:
+    fusco-ansiedade-sono-compulsao-reeusp-2020-p006-05: [adolescentes]
+guia-alimentar-populacao-brasileira-2014:
+  trechos:
+    guia-alimentar-populacao-brasileira-2014-p099-01: [adolescentes, criancas]
+    guia-alimentar-populacao-brasileira-2014-p114-03: [criancas]
+    guia-alimentar-populacao-brasileira-2014-p118-02: [criancas, adolescentes]
+    guia-alimentar-populacao-brasileira-2014-p119-02: [criancas, adolescentes]
+    guia-alimentar-populacao-brasileira-2014-p119-03: [criancas]
+    guia-alimentar-populacao-brasileira-2014-p121-02: [criancas]
+    guia-alimentar-populacao-brasileira-2014-p124-04: [criancas]
+    guia-alimentar-populacao-brasileira-2014-p129-02: [criancas, adolescentes]
+    guia-alimentar-populacao-brasileira-2014-p141-03: [criancas]
+    guia-alimentar-populacao-brasileira-2014-p142-03: [gestacao_lactacao, criancas, idosos]
+    guia-alimentar-populacao-brasileira-2014-p144-01: [criancas, adolescentes]
+louzada-ultraprocessados-micronutrientes-rsp-2015:
+  trechos:
+    louzada-ultraprocessados-micronutrientes-rsp-2015-p002-02: [criancas]
+    louzada-ultraprocessados-micronutrientes-rsp-2015-p002-03: [adolescentes, idosos, criancas]
+    louzada-ultraprocessados-micronutrientes-rsp-2015-p006-03: [gestacao_lactacao, criancas]
+    louzada-ultraprocessados-micronutrientes-rsp-2015-p007-01: [criancas]
+monteiro-nova-classificacao-alimentos-csp-2010:
+  trechos:
+    monteiro-nova-classificacao-alimentos-csp-2010-p009-05: [adolescentes, criancas]
+protocolos-guia-alimentar-fasciculo1-2021:
+  trechos:
+    protocolos-guia-alimentar-fasciculo1-2021-p012-04: [criancas, adolescentes, idosos, gestacao_lactacao]
+    protocolos-guia-alimentar-fasciculo1-2021-p015-04: [idosos, gestacao_lactacao, criancas, adolescentes]
+    protocolos-guia-alimentar-fasciculo1-2021-p017-04: [gestacao_lactacao, criancas, adolescentes, idosos]
+    protocolos-guia-alimentar-fasciculo1-2021-p025-01: [criancas, adolescentes]
+rossetti-universitarios-consumo-alimentar-san-2015:
+  trechos:
+    rossetti-universitarios-consumo-alimentar-san-2015-p002-03: [adolescentes]
+salvi-estudantes-enfermagem-sono-reben-2020:
+  trechos:
+    salvi-estudantes-enfermagem-sono-reben-2020-p005-08: [adolescentes]
+santos-barreiras-frutas-verduras-csc-2019:
+  trechos:
+    santos-barreiras-frutas-verduras-csc-2019-p002-02: [diabetes, hipertensao]
+    santos-barreiras-frutas-verduras-csc-2019-p009-03: [idosos]
+sban-agua-hidratacao-saude-2016:
+  trechos:
+    sban-agua-hidratacao-saude-2016-p008-02: [criancas, adolescentes, gestacao_lactacao]
+    sban-agua-hidratacao-saude-2016-p008-05: [idosos, criancas]
+    sban-agua-hidratacao-saude-2016-p008-07: [gestacao_lactacao]
+    sban-agua-hidratacao-saude-2016-p009-04: [idosos, criancas, adolescentes, gestacao_lactacao]
+    sban-agua-hidratacao-saude-2016-p009-05: [criancas, idosos, gestacao_lactacao]
+    sban-agua-hidratacao-saude-2016-p009-06: [gestacao_lactacao, criancas, idosos]
+    sban-agua-hidratacao-saude-2016-p010-01: [gestacao_lactacao, criancas]
+    sban-agua-hidratacao-saude-2016-p011-01: [criancas, adolescentes]
+    sban-agua-hidratacao-saude-2016-p011-03: [criancas]
+    sban-agua-hidratacao-saude-2016-p012-06: [hipertensao, dislipidemia]
+    sban-agua-hidratacao-saude-2016-p013-03: [idosos, criancas, adolescentes]

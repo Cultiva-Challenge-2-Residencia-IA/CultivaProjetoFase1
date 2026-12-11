@@ -1,0 +1,195 @@
+{
+  "limiar_do_produto": 0.0878,
+  "base_limiar_do_produto": {
+    "grupos": {
+      "funciona": 46,
+      "trecho_irrelevante": 9,
+      "erro_de_busca": 27,
+      "cobertura_subestimada": 6,
+      "nao_sei_correto": 12
+    },
+    "chegou": {
+      "parcial": 31,
+      "nao": 25,
+      "lacuna": 23,
+      "sim": 21
+    },
+    "sem_julgamento": 0
+  },
+  "condicoes": {
+    "base": {
+      "limiar": 0.07,
+      "grupos": {
+        "funciona": 46,
+        "trecho_irrelevante": 14,
+        "erro_de_busca": 27,
+        "cobertura_subestimada": 6,
+        "nao_sei_correto": 7
+      },
+      "chegou": {
+        "parcial": 31,
+        "nao": 34,
+        "sim": 21,
+        "lacuna": 14
+      },
+      "sem_julgamento": 0,
+      "mediana_busca_s": 3.751,
+      "mudou_de_grupo": {
+        "ganhou": [],
+        "perdeu": []
+      }
+    },
+    "glossario": {
+      "limiar": 0.07,
+      "grupos": {
+        "funciona": 46,
+        "trecho_irrelevante": 14,
+        "erro_de_busca": 27,
+        "cobertura_subestimada": 6,
+        "nao_sei_correto": 7
+      },
+      "chegou": {
+        "parcial": 31,
+        "nao": 34,
+        "sim": 21,
+        "lacuna": 14
+      },
+      "sem_julgamento": 0,
+      "mediana_busca_s": 0.061,
+      "mudou_de_grupo": {
+        "ganhou": [],
+        "perdeu": []
+      }
+    },
+    "ingles": {
+      "limiar": 0.08,
+      "grupos": {
+        "funciona": 58,
+        "trecho_irrelevante": 15,
+        "erro_de_busca": 15,
+        "nao_sei_correto": 6,
+        "cobertura_subestimada": 6
+      },
+      "chegou": {
+        "parcial": 39,
+        "nao": 25,
+        "lacuna": 11,
+        "sim": 25
+      },
+      "sem_julgamento": 0,
+      "mediana_busca_s": 3.893,
+      "mudou_de_grupo": {
+        "ganhou": [
+          "K014",
+          "K015",
+          "K036",
+          "K040",
+          "K047",
+          "K048",
+          "K056",
+          "K060",
+          "K061",
+          "K069",
+          "K074",
+          "K080"
+        ],
+        "perdeu": []
+      }
+    },
+    "hyde": {
+      "limiar": 0.07,
+      "grupos": {
+        "funciona": 51,
+        "trecho_irrelevante": 16,
+        "erro_de_busca": 22,
+        "cobertura_subestimada": 4,
+        "nao_sei_correto": 7
+      },
+      "chegou": {
+        "parcial": 32,
+        "nao": 34,
+        "sim": 23,
+        "lacuna": 11
+      },
+      "sem_julgamento": 0,
+      "mediana_busca_s": 10.248,
+      "mudou_de_grupo": {
+        "ganhou": [
+          "K014",
+          "K022",
+          "K056",
+          "K069",
+          "K074"
+        ],
+        "perdeu": []
+      }
+    },
+    "glossario+ingles": {
+      "limiar": 0.08,
+      "grupos": {
+        "funciona": 57,
+        "trecho_irrelevante": 15,
+        "erro_de_busca": 16,
+        "nao_sei_correto": 6,
+        "cobertura_subestimada": 6
+      },
+      "chegou": {
+        "parcial": 38,
+        "nao": 26,
+        "lacuna": 11,
+        "sim": 25
+      },
+      "sem_julgamento": 0,
+      "mediana_busca_s": 6.777,
+      "mudou_de_grupo": {
+        "ganhou": [
+          "K014",
+          "K015",
+          "K036",
+          "K040",
+          "K047",
+          "K048",
+          "K056",
+          "K060",
+          "K061",
+          "K069",
+          "K074",
+          "K080"
+        ],
+        "perdeu": [
+          "K020"
+        ]
+      }
+    },
+    "glossario+hyde": {
+      "limiar": 0.07,
+      "grupos": {
+        "funciona": 51,
+        "trecho_irrelevante": 16,
+        "erro_de_busca": 22,
+        "cobertura_subestimada": 4,
+        "nao_sei_correto": 7
+      },
+      "chegou": {
+        "parcial": 32,
+        "nao": 34,
+        "sim": 23,
+        "lacuna": 11
+      },
+      "sem_julgamento": 0,
+      "mediana_busca_s": 10.212,
+      "mudou_de_grupo": {
+        "ganhou": [
+          "K014",
+          "K022",
+          "K056",
+          "K069",
+          "K074"
+        ],
+        "perdeu": []
+      }
+    }
+  },
+  "mediana_reescrita_s": 4.22,
+  "mediana_ingles_s": 2.64
+}
