@@ -30,7 +30,7 @@ Detalhe de cada módulo, decisões e números: [`docs/agentes/estado-do-codigo.m
 | `src/multimodal/` | PDF e foto enviados pelo usuário. |
 | `src/interface/` | Interface Gradio de teste dos chats. |
 | `src/evaluation/`, `eval/` | Benchmarks, régua de perguntas reais, golden sets e resultados. `eval/holdouts.sha256.json` protege os conjuntos `test`. |
-| `docs/` | ADRs (0001 a 0006), documentos de entrega, agentes e RIPD. |
+| `docs/` | ADRs (0001 a 0007), documentos de entrega, agentes e RIPD. |
 | `entrega_semanal/`, `entrega_multimodal/` | Artefatos regravados pelas demonstrações. |
 
 Vocabulário em [`GLOSSARY.md`](GLOSSARY.md), fluxo de contribuição em [`CONTRIBUTING.md`](CONTRIBUTING.md), padrões de revisão em [`CODING_STANDARDS.md`](CODING_STANDARDS.md) e regras de trabalho em [`AGENTS.md`](AGENTS.md).
