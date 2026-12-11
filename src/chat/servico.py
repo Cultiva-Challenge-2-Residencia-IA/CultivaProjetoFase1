@@ -71,7 +71,8 @@ from src.orquestrador.roteamento import AREA_ESTUDOS, AREA_NUTRICAO, AREA_SAUDE_
 from src.orquestrador.sincronizador import MARCADOR_T, NOMES_DAS_AREAS, RespostaDeArea, sincronizar
 from src.rag.abstencao import MENSAGEM_NAO_SEI
 from src.rag.relevancia import INDICACAO_DO_PROFISSIONAL, PROFISSIONAL_POR_AREA
-from src.retrieval.busca_saude_fisica import BuscaSaudeFisica, pergunta_da_busca
+from src.retrieval.busca_saude_fisica import (BuscaSaudeFisica, SO_CONSULTAS_EXTRAS, consulta_de_recomendacao,
+                                              pergunta_da_busca)
 from src.rag.verificador.citacoes import FRASE_SEM_BASE, MARCADOR, dividir_frases
 from src.retrieval.hybrid_retriever import normalize_text
 from src.retrieval.taco_tool import CABECALHO_DADOS_TACO
@@ -1068,6 +1069,13 @@ class ServicoDeChat:
                 # Condição de saúde só orienta a busca para a evidência da população certa.
                 de_outras_origens=[f"{sub.texto} {f.texto}" for f in fatos if f.condicao_de_saude],
                 primeira=primeira)
+            # Pergunta de tratamento (Saúde Física, com a consulta em inglês ligada): busca na linguagem de
+            # recomendação das diretrizes, junto das extras, e sem a pergunta em português.
+            recomendacao = (consulta_de_recomendacao(pergunta, self.llm)
+                            if busca.ingles and sub.area == AREA_SAUDE_FISICA else [])
+            if recomendacao:
+                extras = recomendacao + [c for c in extras if c not in recomendacao]
+            so_extras = SO_CONSULTAS_EXTRAS.set(bool(recomendacao))
             historico_da_area = [m for m in historico if m.e_da_area(sub.area)]
             contexto_area, campos_entregues = projetar_para_area(contexto, sub.area)
             agente = self.agentes[sub.area]
@@ -1076,6 +1084,7 @@ class ServicoDeChat:
             with ocultar_contexto_app(contexto_area if aceita_contexto else {}):
                 com_contexto = {"contexto_app": contexto_area} if contexto_area and aceita_contexto else {}
                 resposta = agente.responder(pergunta, top_k, extras, historico_da_area, fatos=fatos, **com_contexto)
+                SO_CONSULTAS_EXTRAS.reset(so_extras)
                 # A reescrita pode misturar a pergunta anterior com a nova, e a busca da mistura não achar
                 # nada: antes do "não sei", tenta uma vez com a frase da pessoa.
                 if (e_nao_sei(resposta) and not varias_areas
