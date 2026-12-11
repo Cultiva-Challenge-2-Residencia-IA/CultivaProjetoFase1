@@ -19,7 +19,7 @@ import shutil
 import sys
 import time
 from pathlib import Path
-from typing import Dict, List, Optional
+from typing import Dict, List, Optional, Tuple
 
 import httpx
 
@@ -63,57 +63,81 @@ def verificar_api(http: httpx.Client, api: str) -> Dict[str, Optional[str]]:
                        if ollama is False else None)}
 
 
-def verificar_saldo(http: httpx.Client, chave: str, base: str, minimo: float) -> Optional[str]:
+SALDO_CONSULTA_OK = "A consulta do saldo do DeepSeek voltou a funcionar"
+
+
+def verificar_saldo(http: httpx.Client, chave: str, base: str, minimo: float) -> Tuple[Optional[str], Optional[str]]:
+    """(problema, texto de normalidade), os dois com o saldo e o limite de aviso **de agora**. Sem chave, nenhum."""
     if not chave:
-        return None
+        return None, None
     try:
         resposta = http.get(f"{base.rstrip('/')}/user/balance", headers={"Authorization": f"Bearer {chave}"},
                             timeout=20)
         if resposta.status_code != 200:
-            return f"Não consegui consultar o saldo do DeepSeek (HTTP {resposta.status_code})"
+            return f"Não consegui consultar o saldo do DeepSeek (HTTP {resposta.status_code})", SALDO_CONSULTA_OK
         dados = resposta.json()
     except (httpx.HTTPError, ValueError):
-        return "Não consegui consultar o saldo do DeepSeek"
+        return "Não consegui consultar o saldo do DeepSeek", SALDO_CONSULTA_OK
     if dados.get("is_available") is False:
-        return "O saldo do DeepSeek acabou: a IA externa vai falhar"
+        return "O saldo do DeepSeek acabou: a IA externa vai falhar", "O DeepSeek voltou a ter saldo"
+    normal = "Saldo do DeepSeek disponível"
     for linha in dados.get("balance_infos", []):
         try:
             total = float(linha.get("total_balance"))
         except (TypeError, ValueError):
             continue
+        moeda = linha.get("currency", "")
         if total < minimo:
-            return f"Saldo baixo no DeepSeek: {total:.2f} {linha.get('currency', '')} (mínimo {minimo:.2f})"
-    return None
+            return (f"Saldo do DeepSeek abaixo do limite de aviso: {total:.2f} {moeda} (avisa abaixo de "
+                    f"{minimo:.2f} {moeda}; o limite é a variável DEEPSEEK_SALDO_MINIMO)"), normal
+        normal = f"Saldo do DeepSeek: {total:.2f} {moeda}, acima do limite de aviso de {minimo:.2f} {moeda}"
+    return None, normal
 
 
-def verificar_maquina(disco: str) -> Dict[str, Optional[str]]:
-    resultado: Dict[str, Optional[str]] = {"disco": None, "memoria": None}
+def verificar_maquina(disco: str) -> Tuple[Dict[str, Optional[str]], Dict[str, str]]:
+    """(problemas, textos de normalidade) do disco e da memória, com os valores de agora."""
+    problemas: Dict[str, Optional[str]] = {"disco": None, "memoria": None}
+    normais: Dict[str, str] = {}
     try:
         uso = shutil.disk_usage(disco)
-        if uso.used / uso.total > DISCO_MAXIMO:
-            resultado["disco"] = (f"Disco da VPS com {uso.used / uso.total:.0%} de uso "
-                                  f"({uso.free / 1e9:.1f} GB livres)")
+        usado = uso.used / uso.total
+        if usado > DISCO_MAXIMO:
+            problemas["disco"] = (f"Disco da VPS com {usado:.0%} de uso ({uso.free / 1e9:.1f} GB livres; "
+                                  f"avisa acima de {DISCO_MAXIMO:.0%})")
+        normais["disco"] = f"Disco da VPS com {usado:.0%} de uso, abaixo do limite de aviso de {DISCO_MAXIMO:.0%}"
     except OSError:
         pass
     livre = memoria_disponivel_mb()
-    if livre is not None and livre < MEMORIA_MINIMA_MB:
-        resultado["memoria"] = f"Pouca memória livre na VPS: {livre:.0f} MB disponíveis"
-    return resultado
+    if livre is not None:
+        if livre < MEMORIA_MINIMA_MB:
+            problemas["memoria"] = (f"Pouca memória livre na VPS: {livre:.0f} MB disponíveis "
+                                    f"(avisa abaixo de {MEMORIA_MINIMA_MB} MB)")
+        normais["memoria"] = (f"Memória livre da VPS em {livre:.0f} MB, acima do limite de aviso de "
+                              f"{MEMORIA_MINIMA_MB} MB")
+    return problemas, normais
 
 
-def verificar(http: httpx.Client) -> Dict[str, Optional[str]]:
+def verificar(http: httpx.Client) -> Tuple[Dict[str, Optional[str]], Dict[str, str]]:
+    """(problemas por chave, textos de normalidade por chave); o limite do saldo é lido do ambiente a cada ciclo."""
     resultado = verificar_api(http, os.getenv("VIGIA_API", "http://127.0.0.1:8000").rstrip("/"))
-    resultado["saldo_deepseek"] = verificar_saldo(
+    normais: Dict[str, str] = {"api": "A API voltou a responder em /health", "ollama": "O Ollama voltou a responder"}
+    problema, normal = verificar_saldo(
         http, os.getenv("DEEPSEEK_API_KEY", "").strip(),
         os.getenv("DEEPSEEK_BASE_URL", "https://api.deepseek.com"), _env_float("DEEPSEEK_SALDO_MINIMO", 2.0))
+    resultado["saldo_deepseek"] = problema
+    if normal:
+        normais["saldo_deepseek"] = normal
     disco = os.getenv("VIGIA_DISCO") or ("/app/data/vector_store" if Path("/app/data/vector_store").exists() else "/")
-    resultado.update(verificar_maquina(disco))
-    return resultado
+    problemas_maquina, normais_maquina = verificar_maquina(disco)
+    resultado.update(problemas_maquina)
+    normais.update(normais_maquina)
+    return resultado, normais
 
 
 def ciclo(http: httpx.Client, caminho_estado: Optional[Path], falhas: int) -> List[str]:
     estado = EstadoDosAlertas.carregar(caminho_estado)
-    novos, resolvidos = estado.atualizar(verificar(http), falhas_para_alertar=falhas)
+    resultados, normais = verificar(http)
+    novos, resolvidos = estado.atualizar(resultados, falhas_para_alertar=falhas, normais=normais)
     estado.salvar(caminho_estado)
     mensagens = novos + resolvidos
     for mensagem in mensagens:

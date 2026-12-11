@@ -65,6 +65,33 @@ def avaliar(janela: Janela, limites: Dict[str, Any]) -> Dict[str, Optional[str]]
     return resultado
 
 
+def normais(janela: Janela, limites: Dict[str, Any]) -> Dict[str, str]:
+    """Texto de "está tudo bem" de cada verificação, com os valores e os limites de agora (aviso de normalização)."""
+    minima = int(limites["amostra_minima"])
+    horas = int(limites["janela_horas"])
+    pouca = f"{janela.chats} chats nas últimas {horas} h, pouco para julgar (mínimo {minima})"
+    p95 = janela.p95_chat_s
+    sintese = janela.media("sintese_extrativa")
+    taxa_erros = janela.erros_llm / janela.total_geracoes if janela.total_geracoes else 0.0
+    incorretas = round(janela.medias["resposta_incorreta"][0] * janela.medias["resposta_incorreta"][1]) \
+        if "resposta_incorreta" in janela.medias else 0
+    return {
+        "p95_chat": (pouca if janela.chats < minima or p95 is None else
+                     f"p95 do chat em {p95:.0f} s, dentro do limite de {limites['p95_chat_segundos']} s"),
+        "sintese_extrativa": (pouca if janela.chats < minima or sintese is None else
+                              f"Síntese extrativa em {sintese:.0%}, dentro do limite de "
+                              f"{limites['taxa_sintese_extrativa']:.0%}"),
+        "erros_llm": (f"{janela.total_geracoes} chamadas ao LLM nas últimas {horas} h, pouco para julgar "
+                      f"(mínimo {minima})" if janela.total_geracoes < minima else
+                      f"Erros do LLM em {taxa_erros:.0%}, dentro do limite de {limites['taxa_erros_llm']:.0%}"),
+        "tokens_deepseek": (f"Tokens do DeepSeek em {janela.tokens_externos():,}, dentro do limite de "
+                            f"{int(limites['tokens_deepseek_por_janela']):,}").replace(",", "."),
+        "resposta_incorreta": (f"{incorretas} resposta(s) incorreta(s) nas últimas {horas} h, dentro do limite de "
+                               f"{limites['respostas_incorretas_maximo']}"),
+        CHAVE_LANGFUSE: "As métricas do Langfuse voltaram a ser lidas",
+    }
+
+
 def resumo(janela: Janela, resultado: Dict[str, Optional[str]]) -> str:
     def pct(valor: Optional[float]) -> str:
         return "sem dados" if valor is None else f"{valor:.1%}"
@@ -108,9 +135,10 @@ def main(argv: Optional[List[str]] = None) -> int:
         print(f"Erro ao ler o Langfuse: {erro}", file=sys.stderr)
         return 1
 
-    resultado = avaliar(janela, {**config, "janela_horas": horas})
+    limites_de_agora = {**config, "janela_horas": horas}
+    resultado = avaliar(janela, limites_de_agora)
     resultado[CHAVE_LANGFUSE] = None
-    novos, resolvidos = estado.atualizar(resultado)
+    novos, resolvidos = estado.atualizar(resultado, normais=normais(janela, limites_de_agora))
     estado.salvar(args.estado)
 
     texto = resumo(janela, resultado)

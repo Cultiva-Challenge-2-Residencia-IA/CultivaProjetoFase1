@@ -31,12 +31,19 @@ def test_falha_isolada_zera_a_contagem():
     assert estado.atualizar({"api": "fora"}, falhas_para_alertar=2) == ([], [])
 
 
-def test_normalizacao_avisa_uma_vez():
+def test_normalizacao_avisa_uma_vez_com_o_texto_de_agora():
     estado = EstadoDosAlertas()
     estado.atualizar({"api": "fora"})
-    _, resolvidos = estado.atualizar({"api": None})
-    assert resolvidos == ["Normalizado: fora"]
+    _, resolvidos = estado.atualizar({"api": None}, normais={"api": "A API voltou a responder"})
+    assert resolvidos == ["Normalizado: A API voltou a responder"]
     assert estado.atualizar({"api": None}) == ([], [])
+
+
+def test_normalizacao_sem_texto_novo_nao_repete_o_numero_do_alerta():
+    estado = EstadoDosAlertas()
+    estado.atualizar({"saldo_deepseek": "Saldo baixo: 0.94 USD (mínimo 2.00)"})
+    _, resolvidos = estado.atualizar({"saldo_deepseek": None})
+    assert resolvidos == ["Normalizado: saldo deepseek"]
 
 
 def test_estado_persiste_entre_execucoes(tmp_path):
@@ -87,6 +94,16 @@ def test_cada_limite_estourado_gera_seu_alerta(cfg):
 def test_amostra_pequena_nao_dispara_taxa_nem_percentil(cfg):
     janela = _janela(chats=3, p95_chat_s=500.0, medias={"sintese_extrativa": (1.0, 3)}, total_geracoes=3, erros_llm=3)
     assert not any(limites.avaliar(janela, cfg).values())
+
+
+def test_textos_de_normalidade_trazem_os_limites_de_agora(cfg):
+    janela = _janela(p95_chat_s=20.0, medias={"sintese_extrativa": (0.05, 100)}, total_geracoes=200, erros_llm=2)
+    textos = limites.normais(janela, {**cfg, "p95_chat_segundos": 45})
+    assert textos["p95_chat"] == "p95 do chat em 20 s, dentro do limite de 45 s"
+    assert "5%" in textos["sintese_extrativa"] and "30%" in textos["sintese_extrativa"]
+    assert "1%" in textos["erros_llm"]
+    pequena = limites.normais(_janela(chats=3), cfg)
+    assert "pouco para julgar" in pequena["p95_chat"]
 
 
 def test_resumo_lista_os_alertas_abertos(cfg):
@@ -153,12 +170,41 @@ def test_saldo_do_deepseek():
         return _http(lambda r: httpx.Response(200, json={
             "is_available": disponivel, "balance_infos": [{"currency": "USD", "total_balance": total}]}))
 
-    assert vigia.verificar_saldo(saldo("10.00"), "k", "https://d", 2.0) is None
-    assert "baixo" in vigia.verificar_saldo(saldo("1.50"), "k", "https://d", 2.0)
-    assert "acabou" in vigia.verificar_saldo(saldo("0.00", disponivel=False), "k", "https://d", 2.0)
-    assert vigia.verificar_saldo(saldo("0.00"), "", "https://d", 2.0) is None
-    erro = vigia.verificar_saldo(_http(lambda r: httpx.Response(401)), "k", "https://d", 2.0)
+    problema, normal = vigia.verificar_saldo(saldo("10.00"), "k", "https://d", 2.0)
+    assert problema is None and "10.00 USD" in normal and "2.00 USD" in normal
+    problema, _ = vigia.verificar_saldo(saldo("1.50"), "k", "https://d", 2.0)
+    assert "abaixo do limite de aviso" in problema and "1.50 USD" in problema and "2.00 USD" in problema
+    assert "DEEPSEEK_SALDO_MINIMO" in problema
+    assert "acabou" in vigia.verificar_saldo(saldo("0.00", disponivel=False), "k", "https://d", 2.0)[0]
+    assert vigia.verificar_saldo(saldo("0.00"), "", "https://d", 2.0) == (None, None)
+    erro, _ = vigia.verificar_saldo(_http(lambda r: httpx.Response(401)), "k", "https://d", 2.0)
     assert "HTTP 401" in erro
+
+
+def test_normalizacao_do_saldo_usa_o_limite_novo_e_nao_o_do_alerta(tmp_path, monkeypatch):
+    enviadas = []
+    monkeypatch.setattr(vigia, "enviar", lambda texto, **kw: enviadas.append(texto) or True)
+    monkeypatch.delenv("HEALTHCHECKS_URL", raising=False)
+    monkeypatch.setenv("DEEPSEEK_API_KEY", "k")
+    monkeypatch.setenv("DEEPSEEK_BASE_URL", "https://d")
+    monkeypatch.setenv("VIGIA_DISCO", str(tmp_path))
+    monkeypatch.setattr(vigia, "memoria_disponivel_mb", lambda *a, **k: 4000.0)
+
+    def roteador(requisicao):
+        if requisicao.url.host == "d":
+            return httpx.Response(200, json={"is_available": True,
+                                             "balance_infos": [{"currency": "USD", "total_balance": "0.94"}]})
+        return httpx.Response(200, json={"ollama_available": True})
+
+    estado = tmp_path / "vigia.json"
+    with _http(roteador) as http:
+        monkeypatch.setenv("DEEPSEEK_SALDO_MINIMO", "2.0")
+        vigia.ciclo(http, estado, falhas=1)
+        monkeypatch.setenv("DEEPSEEK_SALDO_MINIMO", "0.5")
+        vigia.ciclo(http, estado, falhas=1)
+    assert "avisa abaixo de 2.00 USD" in enviadas[0]
+    assert enviadas[1].startswith("CULTIVA VPS\nNormalizado: Saldo do DeepSeek: 0.94 USD")
+    assert "0.50 USD" in enviadas[1] and "2.00" not in enviadas[1]
 
 
 def test_saldo_envia_a_chave_so_no_cabecalho():
@@ -194,5 +240,6 @@ def test_ciclo_alerta_so_na_segunda_falha_e_avisa_o_healthchecks(tmp_path, monke
 def test_maquina_alerta_disco_cheio_e_pouca_memoria(monkeypatch, tmp_path):
     monkeypatch.setattr(vigia.shutil, "disk_usage", lambda caminho: SimpleNamespace(total=100, used=90, free=10))
     monkeypatch.setattr(vigia, "memoria_disponivel_mb", lambda *a, **k: 100.0)
-    resultado = vigia.verificar_maquina(str(tmp_path))
-    assert "90%" in resultado["disco"] and "100 MB" in resultado["memoria"]
+    problemas, normais = vigia.verificar_maquina(str(tmp_path))
+    assert "90%" in problemas["disco"] and "100 MB" in problemas["memoria"]
+    assert "90%" in normais["disco"] and "100 MB" in normais["memoria"]
