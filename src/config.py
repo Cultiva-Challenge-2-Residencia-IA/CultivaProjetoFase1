@@ -81,6 +81,17 @@ ORCAMENTO_HISTORICO_TOKENS = int(os.getenv("CULTIVA_HISTORICO_TOKENS", "2500"))
 MEMORIA_PADRAO = os.getenv("CULTIVA_MEMORIA_PADRAO", "desligada").strip().lower()
 # Fato sem atualização deixa de valer depois deste prazo (proposta).
 FATOS_PRAZO_DIAS = int(os.getenv("CULTIVA_FATOS_PRAZO_DIAS", "90"))
+# Salvaguarda da issue #214: todo fato de restrição, intolerância ou alergia alimentar vai à Subpergunta
+# de Nutrição, sem depender da escolha do LLM. Desligada: muda a regra do ADR 0005 (o LLM escolhe por
+# Subpergunta, RF-IA09), e ligá-la é decisão do grupo (eval/projetor/criterios.md, nota de 09/12/2026).
+FATOS_RESTRICAO_SEMPRE_NUTRICAO = os.getenv(
+    "CULTIVA_FATOS_RESTRICAO_SEMPRE_NUTRICAO", "false").strip().lower() in {"1", "true", "sim", "yes"}
+# Quem escolhe os Fatos do Usuário de cada Subpergunta (issue #225; eval/projetor/criterios.md): "reescrita"
+# (padrão, a chamada da reescrita com a instrução da #214), "reescrita_v2" (a mesma chamada, com o critério
+# do fato que mudaria a resposta) ou "chamada" (uma chamada curta por Subpergunta, só para os fatos).
+FATOS_ESCOLHA = os.getenv("CULTIVA_FATOS_ESCOLHA", "reescrita").strip().lower()
+if FATOS_ESCOLHA not in ("reescrita", "reescrita_v2", "chamada"):
+    raise ValueError(f"CULTIVA_FATOS_ESCOLHA deve ser reescrita, reescrita_v2 ou chamada, e veio {FATOS_ESCOLHA!r}")
 # Limites do Contexto do App recebido no /chat (issue #179, adendo ao ADR 0005).
 CONTEXTO_MAX_TEXTO = int(os.getenv("CULTIVA_CONTEXTO_MAX_TEXTO", "200"))
 CONTEXTO_MAX_ITENS = int(os.getenv("CULTIVA_CONTEXTO_MAX_ITENS", "20"))

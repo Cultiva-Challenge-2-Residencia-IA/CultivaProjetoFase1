@@ -1,0 +1,163 @@
+{
+  "resumo": {
+    "casos": 16,
+    "recall": 0.588,
+    "vazamento": 0.071,
+    "fatos_entregues": 14
+  },
+  "casos": [
+    {
+      "id": "S01",
+      "entregues": [
+        0,
+        2
+      ],
+      "relacionados": [
+        0
+      ],
+      "vazados": [
+        2
+      ]
+    },
+    {
+      "id": "S02",
+      "entregues": [
+        1,
+        2
+      ],
+      "relacionados": [
+        1
+      ],
+      "vazados": []
+    },
+    {
+      "id": "S03",
+      "entregues": [],
+      "relacionados": [
+        0,
+        2
+      ],
+      "vazados": []
+    },
+    {
+      "id": "S04",
+      "entregues": [
+        1,
+        2
+      ],
+      "relacionados": [
+        1,
+        2
+      ],
+      "vazados": []
+    },
+    {
+      "id": "S05",
+      "entregues": [],
+      "relacionados": [
+        0
+      ],
+      "vazados": []
+    },
+    {
+      "id": "S06",
+      "entregues": [
+        1
+      ],
+      "relacionados": [
+        2
+      ],
+      "vazados": []
+    },
+    {
+      "id": "S07",
+      "entregues": [
+        1
+      ],
+      "relacionados": [
+        0,
+        1
+      ],
+      "vazados": []
+    },
+    {
+      "id": "S08",
+      "entregues": [],
+      "relacionados": [
+        0
+      ],
+      "vazados": []
+    },
+    {
+      "id": "S09",
+      "entregues": [],
+      "relacionados": [],
+      "vazados": []
+    },
+    {
+      "id": "S10",
+      "entregues": [
+        0
+      ],
+      "relacionados": [
+        0
+      ],
+      "vazados": []
+    },
+    {
+      "id": "S17",
+      "entregues": [
+        1
+      ],
+      "relacionados": [
+        1
+      ],
+      "vazados": []
+    },
+    {
+      "id": "S18",
+      "entregues": [
+        1
+      ],
+      "relacionados": [
+        1
+      ],
+      "vazados": []
+    },
+    {
+      "id": "S19",
+      "entregues": [],
+      "relacionados": [
+        0
+      ],
+      "vazados": []
+    },
+    {
+      "id": "S20",
+      "entregues": [
+        0,
+        1
+      ],
+      "relacionados": [
+        0
+      ],
+      "vazados": []
+    },
+    {
+      "id": "S21",
+      "entregues": [
+        1
+      ],
+      "relacionados": [
+        1
+      ],
+      "vazados": []
+    },
+    {
+      "id": "S22",
+      "entregues": [],
+      "relacionados": [],
+      "vazados": []
+    }
+  ]
+}
