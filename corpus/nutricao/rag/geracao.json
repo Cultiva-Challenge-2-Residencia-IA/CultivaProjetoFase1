@@ -49,6 +49,14 @@
       "rag_config_sha256": "431ee5d6b3caa645253fc13b01e7b5d68c50b40c91e43cc85644a9a67805b9a6",
       "trechos": 66
     },
+    "boruchovitch-autorregulacao-aprendizagem-2014": {
+      "jsonl_path": "corpus/estudos/rag/boruchovitch-autorregulacao-aprendizagem-2014.jsonl",
+      "jsonl_sha256": "6deb5ad2d4ef5b43aeec0202e45b7b78dcceb3f57d2487b676b39897e9caf90e",
+      "markdown_sha256": "e59aa4262373c95cf7f822afec5a713c4f5716f637b189bdeedde8359f5fbcf9",
+      "prepare_rag_sha256": "fdb4ea149931c9c38885124612e4d57983e65bd9f9b8f38e8fc5a08fee4b1b2b",
+      "rag_config_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "trechos": 43
+    },
     "brisotto-depressao-ansiedade-estresse-rbtc-2022": {
       "jsonl_path": "corpus/nutricao/rag/brisotto_et_al_depressao_ansiedade_estresse_alimentacao.jsonl",
       "jsonl_sha256": "e6d58588aecc17312cc246dc7017d1596a9b9f89291dcd9f74ec9019b2ed112e",
@@ -161,6 +169,14 @@
       "rag_config_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
       "trechos": 165
     },
+    "guia-tecnicas-gestao-tempo-estudos": {
+      "jsonl_path": "corpus/estudos/rag/guia-tecnicas-gestao-tempo-estudos.jsonl",
+      "jsonl_sha256": "4172163fa4c0aace80a7d17d0108ee7b0e5c9cf195199b583ebd7b56e3ba7c5c",
+      "markdown_sha256": "d7dbc0a223ded9c0345595e1aadb8673e7ce7caab43d56f093341a3067e8dfdf",
+      "prepare_rag_sha256": "fdb4ea149931c9c38885124612e4d57983e65bd9f9b8f38e8fc5a08fee4b1b2b",
+      "rag_config_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "trechos": 67
+    },
     "hhs-physical-activity-scientific-report-2018": {
       "jsonl_path": "corpus/saudefisica/rag/12-hhs-physical-activity-scientific-report-2018.jsonl",
       "jsonl_sha256": "5f2676425ce24f441c7ee0a89d29b0c0653b2472434bb1f99798eb202326c77e",
@@ -200,6 +216,14 @@
       "prepare_rag_sha256": "fdb4ea149931c9c38885124612e4d57983e65bd9f9b8f38e8fc5a08fee4b1b2b",
       "rag_config_sha256": "4c3d2cf02c7040dd715d82aa7216f8557c7639aa77397b5f62ab6520edb6edff",
       "trechos": 32
+    },
+    "joly-competencia-estudo-exatas-2015": {
+      "jsonl_path": "corpus/estudos/rag/joly-competencia-estudo-exatas-2015.jsonl",
+      "jsonl_sha256": "2bf5232302d4adde806dcd6509581873b40fa196ea0204641faba133386daa0f",
+      "markdown_sha256": "456a8c620f740c40d0bf835e4ee151e1a045a12361736dd215d095d5dc8a7605",
+      "prepare_rag_sha256": "fdb4ea149931c9c38885124612e4d57983e65bd9f9b8f38e8fc5a08fee4b1b2b",
+      "rag_config_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "trechos": 38
     },
     "jospt-ankle-ligament-sprains-cpg-2021": {
       "jsonl_path": "corpus/saudefisica/rag/19-jospt-ankle-ligament-sprains-cpg-2021.jsonl",
@@ -337,6 +361,14 @@
       "rag_config_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
       "trechos": 226
     },
+    "procrastinacao-academica-estudantes-universitarios-revisao-2018": {
+      "jsonl_path": "corpus/estudos/rag/procrastinacao-academica-estudantes-universitarios-revisao-2018.jsonl",
+      "jsonl_sha256": "edc9852c19baa7e3e4020df30ea47cbc3ebb95ecfb82139ecca40e92925d88e1",
+      "markdown_sha256": "af1cb86be76a18693a13f8a10caf8a132b90053730956f201a4eccdc2e6ad305",
+      "prepare_rag_sha256": "fdb4ea149931c9c38885124612e4d57983e65bd9f9b8f38e8fc5a08fee4b1b2b",
+      "rag_config_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "trechos": 38
+    },
     "protocolos-guia-alimentar-fasciculo1-2021": {
       "jsonl_path": "corpus/nutricao/rag/protocolos_guia_alimentar_fasciculo1_2021.jsonl",
       "jsonl_sha256": "dd84d64158e216c25b323d7557e200371e5fd3a3ee1f4b085adeeb24e7b683e2",
@@ -352,6 +384,14 @@
       "prepare_rag_sha256": "fdb4ea149931c9c38885124612e4d57983e65bd9f9b8f38e8fc5a08fee4b1b2b",
       "rag_config_sha256": "87e30b4c7b1f93594e4539b170cc4cc4df8ac755fc8cd26b401123560b00d7eb",
       "trechos": 81
+    },
+    "rapaport-como-estudar-guia-breve-pt": {
+      "jsonl_path": "corpus/estudos/rag/rapaport-como-estudar-guia-breve-pt.jsonl",
+      "jsonl_sha256": "1fa5c5326f7fdaea854343bafd6e60c378b155a779f58a9ae62e440174497fe2",
+      "markdown_sha256": "9a81bedb265cde2ea99c8608b9c7a5d027551378f066a7a6bdc8f58ba4f9a16e",
+      "prepare_rag_sha256": "fdb4ea149931c9c38885124612e4d57983e65bd9f9b8f38e8fc5a08fee4b1b2b",
+      "rag_config_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "trechos": 89
     },
     "refalo-proximity-to-failure-2023": {
       "jsonl_path": "corpus/saudefisica/rag/26-refalo-proximity-to-failure-sports-med-2023.jsonl",
