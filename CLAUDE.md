@@ -104,6 +104,8 @@ uv run python -m src.evaluation.oraculo lotes|importar|decompor
 
 # Relevância da busca (issue #105; eval/relevancia/; reformulacao e hyde exigem o Ollama)
 uv run python -m src.evaluation.relevancia busca|filtro|reformulacao|hyde|roteamento|latencia --split dev
+# Filtro de Saúde Física com casos novos (issue #195; eval/relevancia/criterios_195.md; candidatos exige o Ollama)
+uv run python -m src.evaluation.filtro_195 dividir|candidatos|lote|desempate|importar|medir [--split dev]
 
 # Exploração com 200 perguntas da internet (eval/exploracao/criterios.md; sem LLM; juízes de relevância às cegas
 # por eval/exploracao/prompt_juiz.md): onde faltam fontes e onde a busca erra

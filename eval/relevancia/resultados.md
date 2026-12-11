@@ -221,6 +221,56 @@ Critérios na seção 8 de [`criterios.md`](criterios.md), com a nota de 10/12. 
 
 **Decisão do mantenedor (10/12/2026):** o glossário liga por padrão (`CULTIVA_GLOSSARIO_ACADEMIA=true`), porque não pesa (cerca de 0,1 ms por pergunta, sem LLM) e pode ajudar nos nomes de aparelho. A variante do filtro (`CULTIVA_GLOSSARIO_NO_FILTRO`) continua desligada.
 
+## 10. Filtro de Saúde Física com casos novos (issue #195, 10/12/2026)
+
+O oráculo da #131 mostrou o filtro descartando Trechos do gabarito em 7 de 8 casos de Saúde Física. A #195
+testou as três hipóteses da issue com critérios registrados antes ([`criterios_195.md`](criterios_195.md))
+e casos novos: 80 perguntas escritas por um subagente que leu o corpus, sem ver o filtro (60 pensadas como
+cobertas e 20 sem base; `casos_195_{dev,test}.json`, divisão estratificada com semente 195). Os candidatos
+são os 4 Trechos da busca como no produto (`candidatos_195_*.json`), e cada par (pergunta, Trecho) foi
+julgado às cegas por dois subagentes, com 96,6% de concordância e 11 desempates por um terceiro
+(`juiz_195/`, `gabarito_195.json`). A reescrita veio do `gemma4:e4b` com temperatura 0 e semente 136.
+Código: `src/evaluation/filtro_195.py`.
+
+| `dev` (39 casos no filtro) | τ | Relevantes mantidos | Lacuna indevida | Lacuna nos sem base | Precisão |
+|---|---:|---:|---:|---:|---:|
+| **Linha de base** (frase + cabeçalho, produto) | 0,0878 | 25/26 (96%) | 1/17 | 8/22 | 0,31 |
+| Frase + cabeçalho (vencedora pela regra) | 0,0708 | 26/26 | 0/17 | 7/22 | 0,28 |
+| Frase + texto sem cabeçalho | 0,0789 | 25/26 | 0/17 | 7/22 | 0,28 |
+| Maior nota (frase ou Subpergunta) + cabeçalho | 0,1103 | 25/26 | 1/17 | 7/22 | 0,31 |
+| Subpergunta + cabeçalho | 0,1070 | 24/26 | 1/17 | 7/22 | 0,32 |
+| Maior nota + texto sem cabeçalho | 0,1604 | 22/26 | 2/17 | 7/22 | 0,34 |
+| Subpergunta + texto sem cabeçalho | 0,1311 | 20/26 | 2/17 | 7/22 | 0,32 |
+
+O τ de cada linha é o menor que preserva pelo menos 7 lacunas nos sem base (a da base menos 1). Só as duas
+primeiras variantes cumprem a lacuna indevida de no máximo 5%; a vencedora é a configuração atual com τ
+menor.
+
+**`test` (uma vez, 39 casos no filtro):** a linha de base manteve 34 de 36 relevantes, sem lacuna indevida
+e com 7 de 19 lacunas nos sem base. A vencedora, com τ = 0,0708, manteve os **mesmos 34** e deixou só 5
+lacunas nos sem base (o mínimo era 6). **Não foi aprovada, e o produto não muda:** o filtro segue com a
+frase da pessoa, o texto com cabeçalho e τ = 0,0878.
+
+**Leitura:**
+
+- **Com os Trechos que a busca entrega, o filtro quase não descarta o que responde:** 96% no `dev` e 94% no
+  `test`. Os descartes foram de um caso por conjunto: o D20 (artrose no joelho, nota 0,0875, 0,0003 abaixo
+  do limiar) e o T26 (treino cedo e hipertrofia, dois Trechos com 0,059). A queda vista no oráculo não se
+  repetiu. Hipótese para a diferença, não medida: no oráculo, os Trechos do gabarito entraram direto no
+  contexto, e muitos não estariam entre os 4 que o reranker escolhe pela mesma nota do jina que o filtro usa.
+- **Hipótese 1 (limiar):** baixar τ não trouxe ganho no `test` e custou lacunas nos sem base. As notas
+  continuam comprimidas: a margem entre manter e descartar é de milésimos.
+- **Hipótese 2 (Subpergunta):** pior que a frase. A Subpergunta sai ora em português, ora em inglês (o prompt
+  da reescrita pede inglês só no trecho hipotético), e 2 casos do `dev` ficaram sem Subpergunta de Saúde
+  Física.
+- **Hipótese 3 (texto sem cabeçalho):** igual ou pior.
+- **O que mais pesa é a busca:** em 13 das 30 perguntas pensadas como cobertas no `dev` (10 de 30 no `test`),
+  nenhum dos 4 Trechos entregues responde; elas viram "sem base" no gabarito. A precisão dos mantidos fica
+  entre 0,28 e 0,42. Isso é cobertura da busca, não do filtro, e fica para outra issue.
+- O "não sei" por cosseno disparou antes do filtro em 1 caso por conjunto (D35 e T38), fora das métricas.
+- **Limitações:** o autor dos casos e os juízes são subagentes do mesmo modelo, sem revisão humana. O
+  conjunto tem 17 e 20 casos cobertos, e cada caso a mais ou a menos muda as taxas em 5 p.p.
+
 ## Exemplo da issue
 
 "Gostaria de treinar perna, pode me ajudar" **continua sem resposta boa**. Sem HyDE, a diretriz do ACSM não está nos 20 candidatos da busca híbrida, e o reranker só reordena o que a busca trouxe. Com o HyDE ("A well-rounded leg workout should incorporate compound movements like squats..."), entra um Trecho da Discussão do ACSM, mas o jina dá a ele nota 0,05, e passam no filtro o aquecimento do NHS (0,168), o treino de equilíbrio do HHS (0,187) e o treino de marcha da OMS (0,155). O problema de fundo é a busca densa: o MiniLM não aproxima "perna" de "lower body resistance training". A troca para o e5-large da #15 deve ser medida com estes casos depois da mesclagem.

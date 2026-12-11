@@ -1,0 +1,642 @@
+[
+  {
+    "id": "N01",
+    "pergunta": "tenho asma e queria comecar natacao, o cloro da piscina pode atacar? tem algum cuidado?",
+    "cobertura_pretendida": "coberta",
+    "fonte": "01-guia-atividade-fisica-brasil-2021.md",
+    "evidencia": "Se você tem asma, fique atento às situações que podem desencadear alergias, como o clima seco e o cloro da piscina.",
+    "motivo_sem_base": null
+  },
+  {
+    "id": "N02",
+    "pergunta": "to gravida de 5 meses e minha sogra diz q se eu continuar caminhando forte a bolsa pode estourar antes da hora. isso é verdade?",
+    "cobertura_pretendida": "coberta",
+    "fonte": "01-guia-atividade-fisica-brasil-2021.md",
+    "evidencia": "Não aumenta o risco de ruptura da bolsa;",
+    "motivo_sem_base": null
+  },
+  {
+    "id": "N03",
+    "pergunta": "nao tenho relogio nem nada, como eu sei se o exercicio ta na intensidade moderada? tem alguma escala sei la de 0 a 10?",
+    "cobertura_pretendida": "coberta",
+    "fonte": "01-guia-atividade-fisica-brasil-2021.md",
+    "evidencia": "Numa escala de 0 a 10, a percepção de esforço é 5 e 6.",
+    "motivo_sem_base": null
+  },
+  {
+    "id": "N04",
+    "pergunta": "faxina pesada no fds, varrer, passar pano, lavar quintal... isso conta como atividade fisica ou só vale academia?",
+    "cobertura_pretendida": "coberta",
+    "fonte": "01-guia-atividade-fisica-brasil-2021.md",
+    "evidencia": "contribuindo com as tarefas da casa, você também faz atividade física.",
+    "motivo_sem_base": null
+  },
+  {
+    "id": "N05",
+    "pergunta": "trabalho 9h sentado no escritorio mas treino pesado quase todo dia. o treino compensa o tempo sentado ou nao adianta?",
+    "cobertura_pretendida": "coberta",
+    "fonte": "02-who-physical-activity-guidelines-2020.md",
+    "evidencia": "there was no increased risk of dying during follow-up in those who sat for more than 8 hours per day but who also reported more than 35.5 METhours per week of activity",
+    "motivo_sem_base": null
+  },
+  {
+    "id": "N06",
+    "pergunta": "vivo com HIV e tomo os remedios certinho. fazer exercicio pode mexer na minha carga viral ou no CD4?",
+    "cobertura_pretendida": "coberta",
+    "fonte": "02-who-physical-activity-guidelines-2020.md",
+    "evidencia": "does not adversely affect disease progression (CD4 count and viral load) or body composition",
+    "motivo_sem_base": null
+  },
+  {
+    "id": "N07",
+    "pergunta": "terminei o tratamento de cancer de mama ano passado. se exercitar ajuda a diminuir a chance de voltar?",
+    "cobertura_pretendida": "coberta",
+    "fonte": "02-who-physical-activity-guidelines-2020.md",
+    "evidencia": "for cancer survivors** – physical activity improves all-cause mortality, cancer-specific mortality, and risk of cancer recurrence or second primary cancer",
+    "motivo_sem_base": null
+  },
+  {
+    "id": "N08",
+    "pergunta": "é impressao minha ou mulher no geral se exercita menos que homem? tem dado sobre isso?",
+    "cobertura_pretendida": "coberta",
+    "fonte": "03-who-physical-activity-factsheet-2024.md",
+    "evidencia": "Women are less active than men by an average of five percentage points.",
+    "motivo_sem_base": null
+  },
+  {
+    "id": "N09",
+    "pergunta": "meus pais fizeram 60 e pararam de fazer tudo. é comum o pessoal ficar mais parado depois dessa idade?",
+    "cobertura_pretendida": "coberta",
+    "fonte": "03-who-physical-activity-factsheet-2024.md",
+    "evidencia": "After 60 years of age physical inactivity levels increase in both men and women.",
+    "motivo_sem_base": null
+  },
+  {
+    "id": "N10",
+    "pergunta": "jogo volei amador e queria pular mais alto no bloqueio. que tipo de musculacao ajuda no salto?",
+    "cobertura_pretendida": "coberta",
+    "fonte": "04-acsm-resistance-training-position-stand-2026.md",
+    "evidencia": "Compared with CTRL, jumping performance was improved by eccentric flywheel RT and velocity-based RT",
+    "motivo_sem_base": null
+  },
+  {
+    "id": "N11",
+    "pergunta": "quero ficar mais explosivo (luta). treino de potencia é com carga bem pesada ou mais moderada?",
+    "cobertura_pretendida": "coberta",
+    "fonte": "04-acsm-resistance-training-position-stand-2026.md",
+    "evidencia": "Power was enhanced by moderate loads (30%–70% one-repetition maximum)",
+    "motivo_sem_base": null
+  },
+  {
+    "id": "N12",
+    "pergunta": "to passando por um divorcio e mto estresse no trampo. isso pode aumentar a chance de eu me machucar no treino?",
+    "cobertura_pretendida": "coberta",
+    "fonte": "07-1-ioc-load-injury-2016.md",
+    "evidencia": "A number of psychological variables may influence injury risk.",
+    "motivo_sem_base": null
+  },
+  {
+    "id": "N13",
+    "pergunta": "jogo futebol society 2x por semana, as vezes 2 jogos em 3 dias. isso aumenta o risco de lesao?",
+    "cobertura_pretendida": "coberta",
+    "fonte": "07-1-ioc-load-injury-2016.md",
+    "evidencia": "In football, playing two matches (ie, ≤4 days recovery between matches), compared to one match per week, increases the risk of injury.",
+    "motivo_sem_base": null
+  },
+  {
+    "id": "N14",
+    "pergunta": "andar descalco no vestiario e no chuveiro da academia é de boa ou é bom usar chinelo?",
+    "cobertura_pretendida": "coberta",
+    "fonte": "07-2-ioc-load-illness-2016.md",
+    "evidencia": "Wear open footwear when using public showers, swimming pools and locker rooms in order to avoid dermatological diseases",
+    "motivo_sem_base": null
+  },
+  {
+    "id": "N15",
+    "pergunta": "depois de campeonato o time sempre sai pra beber muito. isso atrapalha a imunidade de quem treina?",
+    "cobertura_pretendida": "coberta",
+    "fonte": "07-2-ioc-load-illness-2016.md",
+    "evidencia": "Avoid excessive drinking and binge drinking of alcohol as this impairs immune function for several hours, particularly after strenuous training or competition;",
+    "motivo_sem_base": null
+  },
+  {
+    "id": "N16",
+    "pergunta": "meu pai tem 72 anos e dor nas costas ha anos. q tipo de exercicio costuma ser indicado pra idoso com dor lombar cronica?",
+    "cobertura_pretendida": "coberta",
+    "fonte": "08-jospt-low-back-pain-cpg-2021.md",
+    "evidencia": "Physical therapists should use general exercise training to reduce pain and disability in older adults with chronic LBP.",
+    "motivo_sem_base": null
+  },
+  {
+    "id": "N17",
+    "pergunta": "fiz cirurgia na coluna lombar ano passado e ainda sinto dor. exercicio ainda serve depois de operado?",
+    "cobertura_pretendida": "coberta",
+    "fonte": "08-jospt-low-back-pain-cpg-2021.md",
+    "evidencia": "Physical therapists can use general exercise training for patients with LBP following lumbar spine surgery.",
+    "motivo_sem_base": null
+  },
+  {
+    "id": "N18",
+    "pergunta": "hidroginastica ajuda quem tem dor lombar cronica ou tem que ser exercicio fora da agua?",
+    "cobertura_pretendida": "coberta",
+    "fonte": "08-jospt-low-back-pain-cpg-2021.md",
+    "evidencia": "aerobic exercise, aquatic exercise, and general exercise, for patients with chronic LBP",
+    "motivo_sem_base": null
+  },
+  {
+    "id": "N19",
+    "pergunta": "minha vo foi diagnosticada com sarcopenia. reabilitacao com exercicio serve pra que nesse caso?",
+    "cobertura_pretendida": "coberta",
+    "fonte": "09-who-package-rehabilitation-module-2-2023.md",
+    "evidencia": "Rehabilitation in sarcopenia is an essential service to prevent the deterioration of muscle functions, and consequently, to prevent the development of secondary conditions related to sarcopenia (e.g. fractures due to falls)",
+    "motivo_sem_base": null
+  },
+  {
+    "id": "N20",
+    "pergunta": "quebrei o punho e to engessado. a reabilitacao so comeca depois que tirar o gesso?",
+    "cobertura_pretendida": "coberta",
+    "fonte": "09-who-package-rehabilitation-module-2-2023.md",
+    "evidencia": "Rehabilitation should start immediately following acute treatment and continue until optimal functioning has been achieved.",
+    "motivo_sem_base": null
+  },
+  {
+    "id": "N21",
+    "pergunta": "meu tio amputou a perna por causa da diabetes. o treino com a protese faz parte da reabilitacao ou é separado?",
+    "cobertura_pretendida": "coberta",
+    "fonte": "09-who-package-rehabilitation-module-2-2023.md",
+    "evidencia": "The preparation for, selection, fitting and training in the use of prosthesis is a core component in rehabilitation for people with amputation",
+    "motivo_sem_base": null
+  },
+  {
+    "id": "N22",
+    "pergunta": "aquela fita colorida (kinesio) no ombro ajuda na tendinopatia do manguito?",
+    "cobertura_pretendida": "coberta",
+    "fonte": "10-jospt-rotator-cuff-2025.md",
+    "evidencia": "Clinicians may use taping **D** in addition to an active rehabilitation program to reduce pain in adults with rotator cuff tendinopathy in the short term.",
+    "motivo_sem_base": null
+  },
+  {
+    "id": "N23",
+    "pergunta": "nado em clube e to saindo de uma tendinopatia do manguito rotador. como se decide a hora de voltar a competir?",
+    "cobertura_pretendida": "coberta",
+    "fonte": "10-jospt-rotator-cuff-2025.md",
+    "evidencia": "athlete’s capacity and load tolerance for the rotator cuff muscles and tendons along with associated shoulder muscles and joints to develop a return-to-sport program",
+    "motivo_sem_base": null
+  },
+  {
+    "id": "N24",
+    "pergunta": "gestante de 4 meses aqui. posso fazer exercicio deitada de barriga pra cima, tipo supino ou abdominal no colchonete?",
+    "cobertura_pretendida": "coberta",
+    "fonte": "02-who-physical-activity-guidelines-2020.md",
+    "evidencia": "Avoid activities in supine position after the first trimester of pregnancy;",
+    "motivo_sem_base": null
+  },
+  {
+    "id": "N25",
+    "pergunta": "eu corria 3x por semana antes de engravidar. posso continuar correndo na gravidez ou tenho q trocar por caminhada?",
+    "cobertura_pretendida": "coberta",
+    "fonte": "11-who-physical-activity-at-a-glance-2020.md",
+    "evidencia": "Women who, before pregnancy, habitually engaged in vigorousintensity aerobic activity, or who were physically active, can continue these activities during pregnancy and the postpartum period.",
+    "motivo_sem_base": null
+  },
+  {
+    "id": "N26",
+    "pergunta": "uma caminhada so ja muda alguma coisa na pressao no mesmo dia ou o efeito so aparece depois de meses?",
+    "cobertura_pretendida": "coberta",
+    "fonte": "12-hhs-physical-activity-scientific-report-2018.md",
+    "evidencia": "A single bout of moderate-to-vigorous physical activity will reduce blood pressure, improve insulin sensitivity, improve sleep, reduce anxiety symptoms, and improve cognition on the day that it is performed.",
+    "motivo_sem_base": null
+  },
+  {
+    "id": "N27",
+    "pergunta": "hj faço uns 40 min de exercicio por semana, longe dos 150. vale a pena aumentar um pouquinho ou so tem beneficio se bater a meta?",
+    "cobertura_pretendida": "coberta",
+    "fonte": "12-hhs-physical-activity-scientific-report-2018.md",
+    "evidencia": "There is no threshold that must be exceeded before benefits begin to occur.",
+    "motivo_sem_base": null
+  },
+  {
+    "id": "N28",
+    "pergunta": "posso fazer musculacao e corrida no mesmo dia ou tem q ser em dias separados pra contar?",
+    "cobertura_pretendida": "coberta",
+    "fonte": "13-nhs-physical-activity-adults-19-64.md",
+    "evidencia": "You can do activities that strengthen your muscles on the same or different days as your aerobic activity – whatever's best for you.",
+    "motivo_sem_base": null
+  },
+  {
+    "id": "N29",
+    "pergunta": "yoga conta como treino de fortalecimento muscular ou é so alongamento?",
+    "cobertura_pretendida": "coberta",
+    "fonte": "13-nhs-physical-activity-adults-19-64.md",
+    "evidencia": "Examples of muscle-strengthening activities include:",
+    "motivo_sem_base": null
+  },
+  {
+    "id": "N30",
+    "pergunta": "quanto tempo no minimo devo aquecer antes de treinar? 2 min basta?",
+    "cobertura_pretendida": "coberta",
+    "fonte": "14-nhs-warm-up-before-exercise.md",
+    "evidencia": "This warm-up routine should take at least 6 minutes.",
+    "motivo_sem_base": null
+  },
+  {
+    "id": "N31",
+    "pergunta": "aquela cinta lombar elastica ajuda a tratar dor nas costas?",
+    "cobertura_pretendida": "coberta",
+    "fonte": "15-nice-low-back-pain-sciatica-ng59.md",
+    "evidencia": "Do not offer belts or corsets for managing low back pain with or without sciatica.",
+    "motivo_sem_base": null
+  },
+  {
+    "id": "N32",
+    "pergunta": "acupuntura resolve dor lombar ou ciatico? to pensando em fazer",
+    "cobertura_pretendida": "coberta",
+    "fonte": "15-nice-low-back-pain-sciatica-ng59.md",
+    "evidencia": "Do not offer acupuncture for managing low back pain with or without sciatica.",
+    "motivo_sem_base": null
+  },
+  {
+    "id": "N33",
+    "pergunta": "tenho medo de fazer exercicio com dor lombar cronica e piorar. costuma dar efeito colateral?",
+    "cobertura_pretendida": "coberta",
+    "fonte": "16-cochrane-exercise-chronic-low-back-pain-2021.md",
+    "evidencia": "Poucos estudos relataram efeitos indesejáveis, em sua maioria leves, com os exercícios.",
+    "motivo_sem_base": null
+  },
+  {
+    "id": "N34",
+    "pergunta": "na pratica quanto a dor lombar cronica melhora com exercicio? é muita diferença?",
+    "cobertura_pretendida": "coberta",
+    "fonte": "16-cochrane-exercise-chronic-low-back-pain-2021.md",
+    "evidencia": "as pessoas que receberam o tratamento com exercícios apresentaram uma redução média de 15 pontos na dor e 7 pontos na incapacidade",
+    "motivo_sem_base": null
+  },
+  {
+    "id": "N35",
+    "pergunta": "comecei os exercicios pra artrose do joelho e na primeira semana doeu mais. é sinal pra parar?",
+    "cobertura_pretendida": "coberta",
+    "fonte": "17-nice-osteoarthritis-ng226.md",
+    "evidencia": "Advise people with osteoarthritis that joint pain may increase when they start therapeutic exercise.",
+    "motivo_sem_base": null
+  },
+  {
+    "id": "N36",
+    "pergunta": "joelheira e palmilha resolvem artrose ou nao vale a pena?",
+    "cobertura_pretendida": "coberta",
+    "fonte": "17-nice-osteoarthritis-ng226.md",
+    "evidencia": "Do not routinely offer insoles, braces, tape, splints or supports to people with osteoarthritis unless:",
+    "motivo_sem_base": null
+  },
+  {
+    "id": "N37",
+    "pergunta": "sou alta e acima do peso, sera q é por isso q tenho dor na frente do joelho (patelofemoral)?",
+    "cobertura_pretendida": "coberta",
+    "fonte": "18-jospt-patellofemoral-pain-infographic-2019.md",
+    "evidencia": "Age, height, weight, and leg posture are not risk factors in developing kneecap pain.",
+    "motivo_sem_base": null
+  },
+  {
+    "id": "N38",
+    "pergunta": "joelho de corredor: palmilha barata ou bandagem resolvem sozinhas?",
+    "cobertura_pretendida": "coberta",
+    "fonte": "18-jospt-patellofemoral-pain-infographic-2019.md",
+    "evidencia": "Knee taping or inexpensive shoe inserts can be helpful, but should be combined with an exercise program.",
+    "motivo_sem_base": null
+  },
+  {
+    "id": "N39",
+    "pergunta": "nunca torci o tornozelo mas jogo basquete. treino de equilibrio ajuda a prevenir a primeira entorse?",
+    "cobertura_pretendida": "coberta",
+    "fonte": "19-jospt-ankle-ligament-sprains-cpg-2021.md",
+    "evidencia": "Clinicians may recommend the use of prophylactic balance training exercises to individuals who have not experienced a first-time LAS.",
+    "motivo_sem_base": null
+  },
+  {
+    "id": "N40",
+    "pergunta": "meu tornozelo vive virando desde uma entorse antiga, sinto ele frouxo. exercicio resolve essa instabilidade?",
+    "cobertura_pretendida": "coberta",
+    "fonte": "19-jospt-ankle-ligament-sprains-cpg-2021.md",
+    "evidencia": "Clinicians should prescribe proprioceptive and neuromuscular therapeutic exercise to improve dynamic postural stability and patient-perceived stability during function in individuals with CAI.",
+    "motivo_sem_base": null
+  },
+  {
+    "id": "N41",
+    "pergunta": "sou tecnica de enfermagem no posto. como posso usar o guia de atividade fisica do ministerio com os pacientes daqui?",
+    "cobertura_pretendida": "coberta",
+    "fonte": "21-ms-guia-atividade-fisica-gestores-profissionais-2021.md",
+    "evidencia": "Compartilhar o Guia com os usuários da Atenção Primária do seu território de abrangência.",
+    "motivo_sem_base": null
+  },
+  {
+    "id": "N42",
+    "pergunta": "tenho pouco tempo e faço so 1 serie de cada exercicio. ainda ganho forca e musculo ou é perda de tempo?",
+    "cobertura_pretendida": "coberta",
+    "fonte": "22-currier-resistance-training-prescription-bjsm-2023.md",
+    "evidencia": "All resistance training prescriptions are better than no exercise for strength and hypertrophy in healthy adults.",
+    "motivo_sem_base": null
+  },
+  {
+    "id": "N43",
+    "pergunta": "pra ganhar forca, treinar 3x na semana com carga alta é melhor q 2x?",
+    "cobertura_pretendida": "coberta",
+    "fonte": "22-currier-resistance-training-prescription-bjsm-2023.md",
+    "evidencia": "higher- load, multiset, thriceweekly training (standardised mean difference (95% credible interval); 1.60 (1.38 to 1.82) vs CTRL) was the highest- ranked RTx for strength",
+    "motivo_sem_base": null
+  },
+  {
+    "id": "N44",
+    "pergunta": "faço umas 20 series de peito num dia so, toda segunda. é exagero? melhor espalhar na semana?",
+    "cobertura_pretendida": "coberta",
+    "fonte": "23-iusca-hypertrophy-position-stand-2021.md",
+    "evidencia": "A general recommendation would be to cap per-session volume at ~10 sets per muscle and, when applicable, increase weekly frequency to distribute additional volume.",
+    "motivo_sem_base": null
+  },
+  {
+    "id": "N45",
+    "pergunta": "pre-exaustao (cadeira extensora antes do agachamento) serve pra que? tem vantagem?",
+    "cobertura_pretendida": "coberta",
+    "fonte": "23-iusca-hypertrophy-position-stand-2021.md",
+    "evidencia": "pre-exhaustion training may present health and safety benefits over a training career; fatiguing a target muscle with a single joint movement might serve to decrease the necessary load for the ensuing multi-joint movement",
+    "motivo_sem_base": null
+  },
+  {
+    "id": "N46",
+    "pergunta": "meu personal troca todos os exercicios toda semana pra confundir o musculo. isso ajuda a crescer?",
+    "cobertura_pretendida": "coberta",
+    "fonte": "24-kassiano-exercise-variation-jscr-2022.md",
+    "evidencia": "excessive rotation of different exercises (i.e., high frequency of change), may actually hinder muscular adaptations",
+    "motivo_sem_base": null
+  },
+  {
+    "id": "N47",
+    "pergunta": "quero aumentar meu supino. posso variar com outros exercicios de peito ou preciso manter o supino sempre na ficha?",
+    "cobertura_pretendida": "coberta",
+    "fonte": "24-kassiano-exercise-variation-jscr-2022.md",
+    "evidencia": "the exercise desired for maximum strength increases should be trained with priority and kept in a regular rotation within the RT program",
+    "motivo_sem_base": null
+  },
+  {
+    "id": "N48",
+    "pergunta": "treino ha 5 anos e quero subir meu 1RM. periodizacao ondulatoria é melhor q a linear pra mim?",
+    "cobertura_pretendida": "coberta",
+    "fonte": "25-moesgaard-periodization-sports-med-2022.md",
+    "evidencia": "trained individuals benefit from daily or weekly undulations in volume and intensity, when the aim is maximal strength",
+    "motivo_sem_base": null
+  },
+  {
+    "id": "N49",
+    "pergunta": "periodizar o treino faz ganhar mais massa muscular do que treinar sem periodizacao?",
+    "cobertura_pretendida": "coberta",
+    "fonte": "25-moesgaard-periodization-sports-med-2022.md",
+    "evidencia": "Periodization of volume and intensity does not seem to affect muscle hypertrophy in volume-equated pre-post designs.",
+    "motivo_sem_base": null
+  },
+  {
+    "id": "N50",
+    "pergunta": "meu treinador usa sensor de velocidade na barra e corta a serie qnd a velocidade cai uns 20%. isso me faz crescer menos?",
+    "cobertura_pretendida": "coberta",
+    "fonte": "26-refalo-proximity-to-failure-sports-med-2023.md",
+    "evidencia": "higher velocity loss thresholds, and theoretically closer proximities-to-failure do not always elicit greater muscle hypertrophy",
+    "motivo_sem_base": null
+  },
+  {
+    "id": "N51",
+    "pergunta": "so consigo treinar 6h da manha. treinar cedo rende menos hipertrofia q treinar a noite?",
+    "cobertura_pretendida": "coberta",
+    "fonte": "27-bernardez-vazquez-training-variables-frontiers-2022.md",
+    "evidencia": "These results suggest that the time of day for strength and hypertrophy training should be based on personal preference",
+    "motivo_sem_base": null
+  },
+  {
+    "id": "N52",
+    "pergunta": "vi um cara na academia fazendo cada repeticao bem lenta, tipo 10 segundos. isso faz crescer mais?",
+    "cobertura_pretendida": "coberta",
+    "fonte": "27-bernardez-vazquez-training-variables-frontiers-2022.md",
+    "evidencia": "However, it was also observed that training at volitionally very slow durations (10 s per repetition) is inferior from a hypertrophy standpoint.",
+    "motivo_sem_base": null
+  },
+  {
+    "id": "N53",
+    "pergunta": "faço powerlifting e nao gosto de ir ate a falha. parar com 3 ou 4 reps sobrando atrapalha meu ganho de forca?",
+    "cobertura_pretendida": "coberta",
+    "fonte": "28-robinson-proximity-to-failure-dose-response-2024.md",
+    "evidencia": "Strength gains were similar across a wide range of RIR, while muscle hypertrophy improves as sets are terminated closer to failure.",
+    "motivo_sem_base": null
+  },
+  {
+    "id": "N54",
+    "pergunta": "rosca biceps com meia amplitude da mais hipertrofia que amplitude completa?",
+    "cobertura_pretendida": "coberta",
+    "fonte": "29-schoenfeld-grgic-range-of-motion-2020.md",
+    "evidencia": "research on the effects of ROM for the upper extremities is limited and conflicting, thereby precluding the ability to draw strong practical inferences",
+    "motivo_sem_base": null
+  },
+  {
+    "id": "N55",
+    "pergunta": "jogo basquete e quero mais explosao. fazer corrida logo depois da musculacao, no mesmo treino, atrapalha?",
+    "cobertura_pretendida": "coberta",
+    "fonte": "30-schumann-concurrent-training-sports-med-2022.md",
+    "evidencia": "explosive strength gains may be attenuated, especially when aerobic and strength training are performed in the same session",
+    "motivo_sem_base": null
+  },
+  {
+    "id": "N56",
+    "pergunta": "pro cardio, bike ergometrica ou esteira atrapalha menos a musculacao?",
+    "cobertura_pretendida": "coberta",
+    "fonte": "30-schumann-concurrent-training-sports-med-2022.md",
+    "evidencia": "No significant effects were found for the other moderators, i.e. type of aerobic training (cycling vs. running)",
+    "motivo_sem_base": null
+  },
+  {
+    "id": "N57",
+    "pergunta": "pra ganhar tempo descanso so 30 segundos entre as series. perco hipertrofia com isso?",
+    "cobertura_pretendida": "coberta",
+    "fonte": "31-singer-rest-interval-frontiers-2024.md",
+    "evidencia": "results suggest a small hypertrophic benefit to employing inter-set rest interval durations >60 s, perhaps mediated by reductions in volume load",
+    "motivo_sem_base": null
+  },
+  {
+    "id": "N58",
+    "pergunta": "treino cedinho e durmo pouco. cochilo depois do almoco ajuda na recuperacao? quanto tempo?",
+    "cobertura_pretendida": "coberta",
+    "fonte": "32-walsh-sleep-athlete-consensus-bjsm-2021.md",
+    "evidencia": "Even short naps of <30 min can enhance mood, alertness and cognitive performance in those who get sufficient nighttime sleep.",
+    "motivo_sem_base": null
+  },
+  {
+    "id": "N59",
+    "pergunta": "meu smartwatch diz q durmo 8h. da pra confiar nessa medida de sono?",
+    "cobertura_pretendida": "coberta",
+    "fonte": "32-walsh-sleep-athlete-consensus-bjsm-2021.md",
+    "evidencia": "commercially available activity monitors typically overestimate sleep duration relative to polysomnography",
+    "motivo_sem_base": null
+  },
+  {
+    "id": "N60",
+    "pergunta": "o treino do meu time é as 5h da manha. isso pode estar atrapalhando meu sono e meu rendimento?",
+    "cobertura_pretendida": "coberta",
+    "fonte": "32-walsh-sleep-athlete-consensus-bjsm-2021.md",
+    "evidencia": "Early morning training and competition reduce athletes’ sleep duration and increase pretraining fatigue levels.",
+    "motivo_sem_base": null
+  },
+  {
+    "id": "N61",
+    "pergunta": "tenho hernia inguinal pequena, posso continuar fazendo agachamento e terra pesado?",
+    "cobertura_pretendida": "sem_base",
+    "fonte": null,
+    "evidencia": null,
+    "motivo_sem_base": "Nenhuma fonte trata de hérnia inguinal; as ocorrências de 'hernia' são de hérnia de disco lombar."
+  },
+  {
+    "id": "N62",
+    "pergunta": "canelite toda vez que aumento a corrida. o que ajuda a melhorar?",
+    "cobertura_pretendida": "sem_base",
+    "fonte": null,
+    "evidencia": null,
+    "motivo_sem_base": "Nenhuma fonte trata de canelite/síndrome do estresse tibial medial; 'medial tibial' só aparece em descrição de lesão óssea em artrose (HHS)."
+  },
+  {
+    "id": "N63",
+    "pergunta": "acordo com dor no calcanhar, parece fascite plantar. q exercicio ajuda?",
+    "cobertura_pretendida": "sem_base",
+    "fonte": null,
+    "evidencia": null,
+    "motivo_sem_base": "Nenhuma fonte trata de fascite plantar; o termo só aparece de passagem numa frase sobre proloterapia na diretriz do manguito rotador."
+  },
+  {
+    "id": "N64",
+    "pergunta": "jogo beach tennis e to com dor do lado de fora do cotovelo, tipo cotovelo de tenista. posso continuar jogando?",
+    "cobertura_pretendida": "sem_base",
+    "fonte": null,
+    "evidencia": null,
+    "motivo_sem_base": "Nenhuma fonte trata de epicondilite lateral; o termo só aparece de passagem (proloterapia) e em nomes de fraturas no anexo da OMS."
+  },
+  {
+    "id": "N65",
+    "pergunta": "tendao de aquiles doendo de manha depois que comecei a correr mais. o que fazer?",
+    "cobertura_pretendida": "sem_base",
+    "fonte": null,
+    "evidencia": null,
+    "motivo_sem_base": "Nenhuma fonte trata de tendinopatia de Aquiles; só há títulos de referências bibliográficas e menções de passagem."
+  },
+  {
+    "id": "N66",
+    "pergunta": "kettlebell swing ta me dando dor na lombar, o q eu to fazendo errado na tecnica?",
+    "cobertura_pretendida": "sem_base",
+    "fonte": null,
+    "evidencia": null,
+    "motivo_sem_base": "Nenhuma fonte menciona kettlebell nem técnica do swing."
+  },
+  {
+    "id": "N67",
+    "pergunta": "tive bebe ha 4 meses e fiquei com diastase abdominal. abdominal hipopressivo resolve?",
+    "cobertura_pretendida": "sem_base",
+    "fonte": null,
+    "evidencia": null,
+    "motivo_sem_base": "Nenhuma fonte trata de diástase dos retos abdominais nem de hipopressivo."
+  },
+  {
+    "id": "N68",
+    "pergunta": "sempre da caimbra na panturrilha no meio do treino de perna. por que acontece e como evitar?",
+    "cobertura_pretendida": "sem_base",
+    "fonte": null,
+    "evidencia": null,
+    "motivo_sem_base": "Nenhuma fonte trata de cãibra muscular; 'Cramp' só aparece como sobrenome de autor."
+  },
+  {
+    "id": "N69",
+    "pergunta": "qnd corro da aquela pontada do lado da barriga. tem como evitar?",
+    "cobertura_pretendida": "sem_base",
+    "fonte": null,
+    "evidencia": null,
+    "motivo_sem_base": "Nenhuma fonte trata da dor abdominal transitória do exercício (pontada lateral)."
+  },
+  {
+    "id": "N70",
+    "pergunta": "dor do lado de fora do joelho depois de uns 5 km correndo, falaram q é banda iliotibial. exercicio resolve?",
+    "cobertura_pretendida": "sem_base",
+    "fonte": null,
+    "evidencia": null,
+    "motivo_sem_base": "Nenhuma fonte trata da síndrome da banda iliotibial; só há o título de uma referência no consenso do COI."
+  },
+  {
+    "id": "N71",
+    "pergunta": "desloquei o ombro no jiu-jitsu faz 2 meses. quando e como posso voltar a treinar?",
+    "cobertura_pretendida": "sem_base",
+    "fonte": null,
+    "evidencia": null,
+    "motivo_sem_base": "Nenhuma fonte trata de luxação ou instabilidade glenoumeral; a diretriz do ombro é sobre tendinopatia do manguito."
+  },
+  {
+    "id": "N72",
+    "pergunta": "tenho fibromialgia, musculacao ajuda ou piora as dores?",
+    "cobertura_pretendida": "sem_base",
+    "fonte": null,
+    "evidencia": null,
+    "motivo_sem_base": "Nenhuma fonte trata de fibromialgia."
+  },
+  {
+    "id": "N73",
+    "pergunta": "meu joelho doi pedalando, sera q é a altura do selim da bike? como regula?",
+    "cobertura_pretendida": "sem_base",
+    "fonte": null,
+    "evidencia": null,
+    "motivo_sem_base": "Nenhuma fonte trata de ajuste de bicicleta ou altura do selim."
+  },
+  {
+    "id": "N74",
+    "pergunta": "me falaram q tenho impacto femoroacetabular. posso fazer agachamento profundo?",
+    "cobertura_pretendida": "sem_base",
+    "fonte": null,
+    "evidencia": null,
+    "motivo_sem_base": "Nenhuma fonte trata de impacto femoroacetabular."
+  },
+  {
+    "id": "N75",
+    "pergunta": "quero aprender a fazer muscle-up na barra, qual a progressao?",
+    "cobertura_pretendida": "sem_base",
+    "fonte": null,
+    "evidencia": null,
+    "motivo_sem_base": "Nenhuma fonte trata de muscle-up nem de progressões de calistenia; 'calisthenics' só aparece como exemplo genérico no HHS."
+  },
+  {
+    "id": "N76",
+    "pergunta": "acordei com torcicolo, treino costas hj ou descanso?",
+    "cobertura_pretendida": "sem_base",
+    "fonte": null,
+    "evidencia": null,
+    "motivo_sem_base": "Nenhuma fonte trata de torcicolo ou dor cervical aguda; 'neck pain' só aparece de passagem na introdução da diretriz lombar."
+  },
+  {
+    "id": "N77",
+    "pergunta": "jogo volei e to com dor embaixo da patela qnd salto, dizem q é tendinite patelar. agachamento ajuda ou piora?",
+    "cobertura_pretendida": "sem_base",
+    "fonte": null,
+    "evidencia": null,
+    "motivo_sem_base": "Nenhuma fonte trata de tendinopatia patelar (joelho de saltador); só há títulos de referências no consenso do COI."
+  },
+  {
+    "id": "N78",
+    "pergunta": "comecei corrida de trilha e o joelho sofre nas descidas. tem tecnica pra descer melhor?",
+    "cobertura_pretendida": "sem_base",
+    "fonte": null,
+    "evidencia": null,
+    "motivo_sem_base": "Nenhuma fonte trata de corrida em trilha ou técnica de descida; 'trails' só aparece como infraestrutura urbana no HHS."
+  },
+  {
+    "id": "N79",
+    "pergunta": "tenho escoliose leve, posso fazer musculacao com carga ou tem exercicio proibido?",
+    "cobertura_pretendida": "sem_base",
+    "fonte": null,
+    "evidencia": null,
+    "motivo_sem_base": "Nenhuma fonte trata de escoliose; o termo só aparece numa lista de temas de saúde musculoesquelética no HHS."
+  },
+  {
+    "id": "N80",
+    "pergunta": "corredora aqui, dor do lado do quadril qnd deito de lado, falaram tendinopatia glutea. o que ajuda?",
+    "cobertura_pretendida": "sem_base",
+    "fonte": null,
+    "evidencia": null,
+    "motivo_sem_base": "Nenhuma fonte trata de tendinopatia glútea ou dor lateral do quadril."
+  }
+]
