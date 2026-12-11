@@ -29,7 +29,7 @@ body:
     id: versao
     attributes:
       label: Versão
-      description: Branch ou commit, e se a resposta veio com LLM (Groq ou Ollama) ou da síntese extrativa local.
+      description: Branch ou commit, e se a resposta veio com LLM (DeepSeek ou Ollama) ou da síntese extrativa local.
       placeholder: main @ 7eb677d, síntese extrativa
   - type: dropdown
     id: gravidade

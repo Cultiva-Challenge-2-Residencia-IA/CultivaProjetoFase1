@@ -9,7 +9,6 @@ import httpx
 from src.agent.contexto_externo import (  # noqa: F401
     ESCOLHEU_EXTERNO,
     EXIGE_LLM,
-    EXTERNO_PERMITIDO,
     limite_externo_atingido,
     marcar_limite_externo,
 )
@@ -21,12 +20,6 @@ from src.config import (
     DEEPSEEK_BASE_URL,
     DEEPSEEK_MODEL,
     DEEPSEEK_TIMEOUT,
-    GROQ_API_KEY,
-    GROQ_BASE_URL,
-    GROQ_FALLBACK_MODEL,
-    GROQ_MODEL,
-    GROQ_TIMEOUT,
-    LLM_PROVIDER,
     OLLAMA_BASE_URL,
     OLLAMA_FALLBACK_MODEL,
     OLLAMA_MODEL,
@@ -37,7 +30,7 @@ from src.config import (
     PROMPT_SINTESE,
     amostragem_llm,
 )
-from src.agent.groq_json import sem_raciocinio
+from src.agent.deepseek import SEM_RACIOCINIO
 from src.guardrails.injection import delimitar_como_dado, delimitar_fatos, fora_do_portugues
 from src.rag.verificador.citacoes import (
     CAMPOS_DO_LLM,
@@ -206,22 +199,20 @@ def juntar_resposta_direta(resposta: Dict[str, Any]) -> Dict[str, Any]:
 
 
 class IaIndisponivel(Exception):
-    """Nenhum LLM respondeu. `externo_disponivel`: o Groq está configurado e ainda não foi consentido,
-    então o app pode pedir o consentimento e repetir o pedido."""
+    """Nenhum LLM respondeu. O chat não tem reserva: com o Ollama fora, só a escolha do modelo externo responde."""
 
-    # Esperada: o 503 do chat, com o app pedindo o consentimento ao Groq. O trace a guarda como WARNING (issue #207).
+    # Esperada: o 503 do chat. O trace a guarda como WARNING (issue #207).
     nivel_no_trace = "WARNING"
     marca_no_trace = "ia_indisponivel"
 
-    def __init__(self, externo_disponivel: bool, limite_externo: bool = False) -> None:
+    def __init__(self, limite_externo: bool = False) -> None:
         super().__init__("A IA não está disponível agora.")
-        self.externo_disponivel = externo_disponivel
-        # O Groq respondeu 429 (limite de uso do provedor): a mensagem ao Usuário é outra.
+        # O DeepSeek respondeu 429 (limite de uso do provedor): a mensagem ao Usuário é outra.
         self.limite_externo = limite_externo
 
 
 class LocalLLMClient:
-    """Cliente Ollama local, com Groq externa opcional e fallback extrativo."""
+    """Cliente Ollama local, com o DeepSeek quando a pessoa o escolhe, e fallback extrativo."""
 
     def __init__(
         self,
@@ -230,13 +221,6 @@ class LocalLLMClient:
         fallback_model: str = OLLAMA_FALLBACK_MODEL,
         inatividade: Optional[float] = None,
         enable_ollama: bool = True,
-        provider: str = LLM_PROVIDER,
-        groq_api_key: str = GROQ_API_KEY,
-        groq_base_url: str = GROQ_BASE_URL,
-        groq_model: str = GROQ_MODEL,
-        groq_fallback_model: str = GROQ_FALLBACK_MODEL,
-        groq_timeout: float = GROQ_TIMEOUT,
-        enable_groq: Optional[bool] = None,
         allow_external_llm: bool = ALLOW_EXTERNAL_LLM,
         system_prompt: str = SYSTEM_PROMPT_CONSULTANT,
         rotulo_pergunta: str = "PERGUNTA DE CONSULTA NUTRICIONAL",
@@ -251,13 +235,7 @@ class LocalLLMClient:
         self.inatividade = inatividade
         self.enable_ollama = enable_ollama
 
-        self.provider = provider.lower()
-        self.groq_api_key = groq_api_key.strip()
-        self.groq_base_url = groq_base_url.rstrip("/")
-        self.groq_model = groq_model
-        self.groq_fallback_model = groq_fallback_model
-        self.groq_timeout = groq_timeout
-        self.enable_groq = enable_ollama if enable_groq is None else enable_groq
+
         self.allow_external_llm = allow_external_llm
         self.ultima_sintese_llm = None
         self.ultima_verificacao = None
@@ -321,19 +299,9 @@ class LocalLLMClient:
     def ultimos_rotulos_corrigidos(self, valor: List[Dict[str, Any]]) -> None:
         self._estado_da_thread().rotulos_corrigidos = valor
 
-    def _provedor_externo(self) -> Tuple[str, str, List[str], float]:
-        """(chave, endereço, modelos, tempo limite) do provedor deste pedido: o escolhido pela pessoa ou o Groq."""
-        if ESCOLHEU_EXTERNO.get():
-            return DEEPSEEK_API_KEY, DEEPSEEK_BASE_URL.rstrip("/"), [DEEPSEEK_MODEL], DEEPSEEK_TIMEOUT
-        return (self.groq_api_key, self.groq_base_url, [self.groq_model, self.groq_fallback_model],
-                self.groq_timeout)
-
-    def is_groq_available(self) -> bool:
-        return bool(self.allow_external_llm and self.enable_groq and self.groq_api_key)
-
-    def externo_configurado(self) -> bool:
-        """Provedor externo do pedido liberado no ambiente, mesmo com `LLM_PROVIDER=ollama`."""
-        return bool(self.allow_external_llm and self._provedor_externo()[0])
+    def externo_pronto(self) -> bool:
+        """A pessoa escolheu o modelo externo neste pedido e o ambiente o liberou."""
+        return bool(ESCOLHEU_EXTERNO.get() and self.allow_external_llm and DEEPSEEK_API_KEY)
 
     def is_ollama_available(self) -> bool:
         if not self.enable_ollama:
@@ -407,14 +375,12 @@ class LocalLLMClient:
             "Em cada frase, informe em \"trechos\" os números dos trechos que a sustentam (ou \"TACO\"/\"GRAFO\") e, em \"citacao\", um pedaço copiado sem alterar desse trecho."
         )
 
-    def _call_groq_model(
+    def _call_deepseek_model(
         self, model_name: str, user_prompt: str, system_prompt: str = SYSTEM_PROMPT_CONSULTANT
     ) -> Optional[Dict[str, Any]]:
-        chave, endereco, _, tempo_limite = self._provedor_externo()
-        if not chave:
-            return None
+        endereco = DEEPSEEK_BASE_URL.rstrip("/")
         headers = {
-            "Authorization": f"Bearer {chave}",
+            "Authorization": f"Bearer {DEEPSEEK_API_KEY}",
             "Content-Type": "application/json",
         }
         payload = {
@@ -425,17 +391,17 @@ class LocalLLMClient:
             ],
             "response_format": {"type": "json_object"},
             **amostragem_llm(),
-            **sem_raciocinio(endereco),
+            **SEM_RACIOCINIO,
         }
         with observacao(
-            "groq",
+            "deepseek",
             tipo="generation",
             model=model_name,
             input=payload["messages"],
             model_parameters={**amostragem_llm(), "response_format": "json_object"},
         ) as obs:
             try:
-                with httpx.Client(timeout=tempo_limite) as client:
+                with httpx.Client(timeout=DEEPSEEK_TIMEOUT) as client:
                     response = client.post(
                         f"{endereco}/chat/completions",
                         headers=headers,
@@ -513,9 +479,9 @@ class LocalLLMClient:
             except Exception as exc:
                 if isinstance(exc, httpx.TransportError):
                     marcar_fora()  # o resto desta mensagem não tenta o Ollama de novo
-                if EXTERNO_PERMITIDO.get() and self.externo_configurado():
-                    # O Groq assume em seguida: a falha do Ollama é esperada, e não um erro do pedido (issue #207).
-                    obs.update(level="WARNING", status_message="Ollama indisponível, segue para o Groq")
+                if self.externo_pronto():
+                    # O DeepSeek assume em seguida: a falha do Ollama é esperada, e não um erro do pedido.
+                    obs.update(level="WARNING", status_message="Ollama indisponível, segue para o DeepSeek")
                 else:
                     obs.update(level="ERROR", status_message=f"{type(exc).__name__}: {exc}")
                 # Sem o texto da pergunta no log (dados pessoais).
@@ -726,7 +692,7 @@ class LocalLLMClient:
         contexto_app: str = "",
     ) -> Tuple[Dict[str, Any], str]:
         """
-        Gera a síntese localmente por padrão; Groq exige opt-in explícito e
+        Gera a síntese localmente por padrão; o DeepSeek exige a escolha da pessoa e
         a síntese extrativa determinística permanece como fallback final.
 
         `sem_contexto=True` é a linha de base "LLM puro" dos experimentos de ablação: o LLM responde
@@ -741,19 +707,16 @@ class LocalLLMClient:
             graph_context_str=graph_context_str,
         )
 
-        groq_ready = self.provider in ("groq", "auto") and self.is_groq_available()
-        ollama_ready = self.provider in ("ollama", "auto", "groq") and self.is_ollama_available()
+        ollama_ready = self.is_ollama_available()
 
         self.ultima_verificacao, self.ultima_resposta_aceita = None, None
         self.ultimas_frases_removidas, self.ultimos_rotulos_corrigidos = [], []
-        # Reserva externa do chat: depois do Ollama, só com o consentimento do pedido e o Groq liberado.
-        reserva_externa = EXTERNO_PERMITIDO.get() and self.externo_configurado() and not groq_ready
+        externo = self.externo_pronto()
 
         def _sem_llm() -> IaIndisponivel:
-            return IaIndisponivel(self.externo_configurado() and not EXTERNO_PERMITIDO.get(),
-                                  limite_externo=limite_externo_atingido())
+            return IaIndisponivel(limite_externo=limite_externo_atingido())
 
-        if not groq_ready and not ollama_ready and not reserva_externa:
+        if not ollama_ready and not externo:
             if EXIGE_LLM.get():
                 raise _sem_llm()
             extractive["_fundamentacao"] = {"status": "extrativa", "problemas": []}
@@ -837,20 +800,8 @@ class LocalLLMClient:
             }
             return merged, modelo
 
-        # 1. Tenta Groq somente quando o envio externo foi explicitamente habilitado.
-        if groq_ready:
-            for model_name in self._provedor_externo()[2]:
-                if not model_name:
-                    continue
-                llm_result = self._call_groq_model(model_name, user_prompt, **extra)
-                if llm_result:
-                    resultado = _processar(llm_result, f"groq:{model_name}")
-                    if resultado is None:
-                        break
-                    return resultado
-
-        # 2. Ollama local. Resposta rejeitada vai direto para a síntese extrativa, sem outro provedor.
-        if ollama_ready and not rejeitadas:
+        # 1. Ollama local. Resposta rejeitada vai direto para a síntese extrativa, sem outro provedor.
+        if ollama_ready:
             for model_name in [self.primary_model, self.fallback_model]:
                 if not model_name:
                     continue
@@ -861,16 +812,12 @@ class LocalLLMClient:
                         break
                     return resultado
 
-        # 3. Reserva externa: Ollama fora ou sem resposta (não rejeitada), com consentimento no pedido.
-        if reserva_externa and not rejeitadas:
-            for model_name in self._provedor_externo()[2]:
-                if not model_name:
-                    continue
-                llm_result = self._call_groq_model(model_name, user_prompt, **extra)
-                if llm_result:
-                    resultado = _processar(llm_result, f"groq:{model_name}")
-                    if resultado is None:
-                        break
+        # 2. DeepSeek, quando a pessoa o escolheu: o Ollama é marcado como fora e não chega a ser tentado.
+        if externo and not rejeitadas:
+            llm_result = self._call_deepseek_model(DEEPSEEK_MODEL, user_prompt, **extra)
+            if llm_result:
+                resultado = _processar(llm_result, f"deepseek:{DEEPSEEK_MODEL}")
+                if resultado is not None:
                     return resultado
 
         if rejeitadas:

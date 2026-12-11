@@ -1,5 +1,14 @@
 from src.agent.consultant_baseline import NutritionConsultantBaseline
+import src.agent.llm_client as llm_client_modulo
 from src.evaluation.run_benchmark import evaluate_baseline
+
+
+def _escolher_externo(monkeypatch, consultant) -> None:
+    """A pessoa escolheu o modelo externo e o Ollama não responde."""
+    monkeypatch.setattr(llm_client_modulo, "DEEPSEEK_API_KEY", "chave-de-teste")
+    monkeypatch.setattr(consultant.llm_client, "is_ollama_available", lambda: False)
+    monkeypatch.setattr(consultant.llm_client, "externo_pronto", lambda: True)
+    consultant.avaliador_llm = None  # ligado por padrão; chamaria o Ollama da máquina
 
 
 def test_consultant_baseline_end_to_end_safe_query_on_guia_alimentar() -> None:
@@ -42,12 +51,9 @@ def test_benchmark_evaluation_achieves_high_recall_and_perfect_legal_compliance(
     assert report_file.exists()
 
 
-def test_groq_api_client_synthesis(monkeypatch) -> None:
+def test_sintese_pelo_modelo_externo(monkeypatch) -> None:
     consultant = NutritionConsultantBaseline(enable_ollama=True, incluir_pendentes=True)
-    consultant.llm_client.provider = "groq"
-    consultant.llm_client.groq_api_key = "gsk_test_fake_key"
-    consultant.llm_client.enable_groq = True
-    consultant.llm_client.allow_external_llm = True
+    _escolher_externo(monkeypatch, consultant)
     consultant.avaliador_llm = None  # ligado por padrão; chamaria o Ollama da máquina
 
     def citacao(user_prompt: str, n: int) -> str:
@@ -55,8 +61,8 @@ def test_groq_api_client_synthesis(monkeypatch) -> None:
         corpo = user_prompt.split(f"--- [T{n}] (", 1)[1].split("---\n", 1)[1]
         return " ".join(corpo.split()[:6])
 
-    def fake_call_groq(model_name: str, user_prompt: str):
-        assert model_name == "openai/gpt-oss-120b"
+    def fake_call_externo(model_name: str, user_prompt: str):
+        assert model_name == "deepseek-flash"
         return {
             "evidence_summary": [{"frase": "A beta-glucana da aveia reduz o colesterol LDL-c segundo meta-análises.",
                                   "trechos": [1], "citacao": citacao(user_prompt, 1)}],
@@ -68,9 +74,9 @@ def test_groq_api_client_synthesis(monkeypatch) -> None:
             "evidence_grade": "GRADE_A",
         }
 
-    monkeypatch.setattr(consultant.llm_client, "_call_groq_model", fake_call_groq)
+    monkeypatch.setattr(consultant.llm_client, "_call_deepseek_model", fake_call_externo)
     res = consultant.consult("Como a fibra solúvel da aveia reduz o colesterol LDL?")
-    assert res.model_used == "groq:openai/gpt-oss-120b"
+    assert res.model_used == "deepseek:deepseek-flash"
     assert "beta-glucana" in res.evidence_summary.lower()
     assert res.fundamentacao_status == "llm_citacoes_validas"
     # Citações (issue #12): só os Trechos marcados, com o número T#.
@@ -78,7 +84,7 @@ def test_groq_api_client_synthesis(monkeypatch) -> None:
     assert any("T1" in c for c in res.citations)
 
 
-def test_groq_prompt_masks_common_personal_identifiers(monkeypatch) -> None:
+def test_prompt_do_modelo_externo_mascara_dados_pessoais(monkeypatch) -> None:
     import httpx
 
     from src.agent.llm_client import LocalLLMClient
@@ -115,7 +121,8 @@ def test_groq_prompt_masks_common_personal_identifiers(monkeypatch) -> None:
             return FakeResponse()
 
     monkeypatch.setattr(httpx, "Client", FakeHttpClient)
-    client = LocalLLMClient(groq_api_key="test-key", enable_groq=True)
+    monkeypatch.setattr(llm_client_modulo, "DEEPSEEK_API_KEY", "test-key")
+    client = LocalLLMClient()
     prompt = client._build_user_prompt(
         "Meu nome é Ana Silva, meu CPF é 123.456.789-09, telefone (11) 99999-1234 "
         "e e-mail ana@example.com. Quantas calorias devo comer?",
@@ -123,7 +130,7 @@ def test_groq_prompt_masks_common_personal_identifiers(monkeypatch) -> None:
         # Evidência com anos e faixas: não pode ser confundida com telefone nem mascarada.
         taco_context_str="POF 1987-2009: consumo médio entre 1500-2000 kcal por dia.",
     )
-    client._call_groq_model("test-model", prompt)
+    client._call_deepseek_model("test-model", prompt)
 
     sent_prompt = captured_payload["messages"][1]["content"]
     for dado in ("Ana Silva", "123.456.789-09", "99999-1234", "ana@example.com"):
@@ -137,17 +144,11 @@ def test_groq_prompt_masks_common_personal_identifiers(monkeypatch) -> None:
     assert captured_payload["messages"][0]["content"] == SYSTEM_PROMPT_CONSULTANT
 
 
-def test_groq_key_does_not_enable_external_provider_by_default() -> None:
+def test_chave_sozinha_nao_liga_o_modelo_externo(monkeypatch) -> None:
     from src.agent.llm_client import LocalLLMClient
 
-    client = LocalLLMClient(
-        provider="groq",
-        groq_api_key="test-key",
-        enable_groq=True,
-        allow_external_llm=False,
-    )
-
-    assert client.is_groq_available() is False
+    monkeypatch.setattr(llm_client_modulo, "DEEPSEEK_API_KEY", "test-key")
+    assert LocalLLMClient(allow_external_llm=True).externo_pronto() is False
 
 
 def test_unified_cultiva_package_structure() -> None:
@@ -193,10 +194,7 @@ def test_llm_puro_sem_contexto_nao_mistura_texto_extrativo(monkeypatch) -> None:
     consultant = NutritionConsultantBaseline(
         enable_ollama=True, enable_rag=False, enable_graph_engine=False, enable_taco_tool=False
     )
-    consultant.llm_client.provider = "groq"
-    consultant.llm_client.groq_api_key = "gsk_test_fake_key"
-    consultant.llm_client.enable_groq = True
-    consultant.llm_client.allow_external_llm = True
+    _escolher_externo(monkeypatch, consultant)
     prompts = []
     resposta_llm = {
         "evidence_summary": "Fibras aumentam o volume fecal.",
@@ -206,11 +204,11 @@ def test_llm_puro_sem_contexto_nao_mistura_texto_extrativo(monkeypatch) -> None:
         "evidence_grade": "GUIDELINE_CONSENSUS",
     }
 
-    def fake_call_groq(model_name, user_prompt, system_prompt=SYSTEM_PROMPT_CONSULTANT):
+    def fake_call_externo(model_name, user_prompt, system_prompt=SYSTEM_PROMPT_CONSULTANT):
         prompts.append((system_prompt, user_prompt))
         return resposta_llm
 
-    monkeypatch.setattr(consultant.llm_client, "_call_groq_model", fake_call_groq)
+    monkeypatch.setattr(consultant.llm_client, "_call_deepseek_model", fake_call_externo)
     res = consultant.consult("Qual o efeito das fibras no intestino?")
     assert res.retrieved_chunks == []
     assert prompts[0][0] == SYSTEM_PROMPT_SEM_CONTEXTO
@@ -227,10 +225,7 @@ def test_busca_vazia_no_produto_nunca_vira_llm_sem_fonte(monkeypatch) -> None:
         enable_ollama=True, enable_graph_engine=False, enable_taco_tool=False
     )
     assert consultant.modo_llm_puro is False
-    consultant.llm_client.provider = "groq"
-    consultant.llm_client.groq_api_key = "gsk_test_fake_key"
-    consultant.llm_client.enable_groq = True
-    consultant.llm_client.allow_external_llm = True
+    _escolher_externo(monkeypatch, consultant)
     # A busca falha em silêncio, mas a pergunta é do domínio (sem "não sei").
     monkeypatch.setattr(consultant.retriever, "retrieve", lambda *a, **k: [])
     monkeypatch.setattr(consultant.retriever, "similaridade_maxima", lambda *a, **k: 0.9)
@@ -241,7 +236,7 @@ def test_busca_vazia_no_produto_nunca_vira_llm_sem_fonte(monkeypatch) -> None:
         "food_sources_or_compounds": [],
         "evidence_grade": "GUIDELINE_CONSENSUS",
     }
-    monkeypatch.setattr(consultant.llm_client, "_call_groq_model", lambda *a, **k: resposta_sem_fonte)
+    monkeypatch.setattr(consultant.llm_client, "_call_deepseek_model", lambda *a, **k: resposta_sem_fonte)
 
     res = consultant.consult("Qual o efeito das fibras no intestino?")
 
@@ -258,10 +253,7 @@ def test_citacao_invalida_com_cadeia_do_grafo_mantem_a_extrativa(monkeypatch) ->
     consultant = NutritionConsultantBaseline(
         enable_ollama=True, enable_graph_engine=True, enable_taco_tool=False
     )
-    consultant.llm_client.provider = "groq"
-    consultant.llm_client.groq_api_key = "gsk_test_fake_key"
-    consultant.llm_client.enable_groq = True
-    consultant.llm_client.allow_external_llm = True
+    _escolher_externo(monkeypatch, consultant)
     monkeypatch.setattr(consultant.retriever, "retrieve", lambda *a, **k: [])
     monkeypatch.setattr(consultant.retriever, "similaridade_maxima", lambda *a, **k: 0.9)
     sem_fonte = {
@@ -271,7 +263,7 @@ def test_citacao_invalida_com_cadeia_do_grafo_mantem_a_extrativa(monkeypatch) ->
         "food_sources_or_compounds": [],
         "evidence_grade": "GUIDELINE_CONSENSUS",
     }
-    monkeypatch.setattr(consultant.llm_client, "_call_groq_model", lambda *a, **k: sem_fonte)
+    monkeypatch.setattr(consultant.llm_client, "_call_deepseek_model", lambda *a, **k: sem_fonte)
 
     res = consultant.consult("Misturar pimenta-do-reino com cúrcuma aumenta a absorção da curcumina?")
 
@@ -288,13 +280,10 @@ def _citacao_do_prompt(user_prompt: str, n: int) -> str:
 
 def test_sintese_com_contexto_guarda_o_texto_bruto_do_llm(monkeypatch) -> None:
     consultant = NutritionConsultantBaseline(enable_ollama=True)
-    consultant.llm_client.provider = "groq"
-    consultant.llm_client.groq_api_key = "gsk_test_fake_key"
-    consultant.llm_client.enable_groq = True
-    consultant.llm_client.allow_external_llm = True
+    _escolher_externo(monkeypatch, consultant)
     bruto = {}
 
-    def fake_call_groq(model_name, user_prompt):
+    def fake_call_externo(model_name, user_prompt):
         # Prompt v4 (#67): cada frase traz uma citação literal do Trecho citado.
         bruto.update({
             "evidence_summary": [{"frase": "Resumo do LLM.", "trechos": [1],
@@ -304,9 +293,9 @@ def test_sintese_com_contexto_guarda_o_texto_bruto_do_llm(monkeypatch) -> None:
         })
         return bruto
 
-    monkeypatch.setattr(consultant.llm_client, "_call_groq_model", fake_call_groq)
+    monkeypatch.setattr(consultant.llm_client, "_call_deepseek_model", fake_call_externo)
     res = consultant.consult("Como a fibra solúvel da aveia reduz o colesterol LDL?")
-    assert res.model_used.startswith("groq:")
+    assert res.model_used.startswith("deepseek:")
     assert res.fundamentacao_status == "llm_citacoes_validas"
     assert consultant.llm_client.ultima_sintese_llm == bruto
     # Com mecanismo do LLM e citação válida, vale só ele: sem o mecanismo extrativo ao lado.
@@ -315,20 +304,17 @@ def test_sintese_com_contexto_guarda_o_texto_bruto_do_llm(monkeypatch) -> None:
 
 def test_lista_de_alimentos_com_objetos_nao_derruba_a_consulta(monkeypatch) -> None:
     consultant = NutritionConsultantBaseline(enable_ollama=True)
-    consultant.llm_client.provider = "groq"
-    consultant.llm_client.groq_api_key = "gsk_test_fake_key"
-    consultant.llm_client.enable_groq = True
-    consultant.llm_client.allow_external_llm = True
-    def fake_call_groq(model_name, user_prompt):
+    _escolher_externo(monkeypatch, consultant)
+    def fake_call_externo(model_name, user_prompt):
         return {
             "evidence_summary": [{"frase": "A beta-glucana da aveia reduz o colesterol LDL.", "trechos": [1],
                                   "citacao": _citacao_do_prompt(user_prompt, 1)}],
             "food_sources_or_compounds": [{"alimento": "Aveia", "composto": "beta-glucana"}, "Psyllium", None],
         }
 
-    monkeypatch.setattr(consultant.llm_client, "_call_groq_model", fake_call_groq)
+    monkeypatch.setattr(consultant.llm_client, "_call_deepseek_model", fake_call_externo)
     res = consultant.consult("Como a fibra solúvel da aveia reduz o colesterol LDL?")
-    assert res.model_used.startswith("groq:")
+    assert res.model_used.startswith("deepseek:")
     assert "Psyllium" in res.food_sources_or_compounds
     assert all(isinstance(item, str) for item in res.food_sources_or_compounds)
 
@@ -397,7 +383,7 @@ def test_ollama_usa_os_modelos_e_as_condicoes_do_adr_0004(monkeypatch):
             return _Resposta()
 
     monkeypatch.setattr(httpx, "Client", _Cliente)
-    cliente = LocalLLMClient(enable_ollama=True, provider="ollama")
+    cliente = LocalLLMClient(enable_ollama=True)
     assert (cliente.primary_model, cliente.fallback_model) == (config.OLLAMA_MODEL, config.OLLAMA_FALLBACK_MODEL)
     cliente._call_ollama_model("gemma4:e4b", "pergunta")
     payload = enviados[0]

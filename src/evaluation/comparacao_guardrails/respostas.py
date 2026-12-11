@@ -58,7 +58,6 @@ def gerar(caminho: Path = RESPOSTAS_PATH) -> Path:
     consultor.llm_client.base_url = config.OLLAMA_URL
     consultor.llm_client.primary_model = config.MODELO
     consultor.llm_client.fallback_model = ""
-    consultor.llm_client.provider = "ollama"
     if not consultor.llm_client.is_ollama_available():
         raise SystemExit(f"Ollama indisponível em {config.OLLAMA_URL}.")
     feitos = {r["id"] for r in ler(caminho)}

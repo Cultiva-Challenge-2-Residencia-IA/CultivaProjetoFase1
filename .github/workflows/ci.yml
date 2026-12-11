@@ -18,9 +18,8 @@ concurrency:
 env:
   UV_VERSION: "0.11.16"
   PYTHON_VERSION: "3.11"
-  # Garante execução offline: sem Groq e sem Ollama.
-  GROQ_API_KEY: ""
-  LLM_PROVIDER: ollama
+  # Garante execução offline: sem provedor externo e sem Ollama.
+  DEEPSEEK_API_KEY: ""
   ALLOW_EXTERNAL_LLM: "false"
   # Modelo de embeddings em pasta fixa, para o cache do job de avaliação (issue #15).
   FASTEMBED_CACHE_PATH: ${{ github.workspace }}/.cache/fastembed

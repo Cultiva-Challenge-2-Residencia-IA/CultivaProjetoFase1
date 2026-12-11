@@ -1,4 +1,4 @@
-"""Ollama conferido uma vez por mensagem do chat, risco pelo Groq com o Ollama fora e GET /chat/status
+"""Ollama conferido uma vez por mensagem do chat, risco pelo DeepSeek com o Ollama fora e GET /chat/status
 (issue #207)."""
 
 import httpx
@@ -6,9 +6,9 @@ import pytest
 from fastapi.testclient import TestClient
 
 import src.agent.estado_ollama as estado
-import src.agent.groq_json as groq_json
+import src.agent.deepseek as deepseek
 import src.api as api
-from src.agent.contexto_externo import EXTERNO_PERMITIDO
+from src.agent.contexto_externo import ESCOLHEU_EXTERNO
 from src.chat.autenticacao import emitir_token
 from src.chat.fatos import FatosSQLite
 from src.chat.historico import HistoricoSQLite
@@ -23,28 +23,28 @@ URL = "http://ollama.exemplo:11434"
 
 @pytest.fixture
 def consentido(monkeypatch):
-    monkeypatch.setattr(groq_json, "externo_liberado", lambda: True)
-    marca = EXTERNO_PERMITIDO.set(True)
+    monkeypatch.setattr(deepseek, "modelo_externo_escolhivel", lambda: True)
+    marca = ESCOLHEU_EXTERNO.set(True)
     yield
-    EXTERNO_PERMITIDO.reset(marca)
+    ESCOLHEU_EXTERNO.reset(marca)
 
 
-class _GroqDoRisco:
+class _ExternoDoRisco:
     chamadas = []
     resposta = {"nivel": 1, "categoria": "nenhuma"}
 
     def __init__(self, **k):
-        _GroqDoRisco.nome = k.get("nome")
+        _ExternoDoRisco.nome = k.get("nome")
 
     def __call__(self, sistema, usuario):
-        _GroqDoRisco.chamadas.append((sistema, usuario))
-        return _GroqDoRisco.resposta
+        _ExternoDoRisco.chamadas.append((sistema, usuario))
+        return _ExternoDoRisco.resposta
 
 
 @pytest.fixture
-def groq_do_risco(monkeypatch):
-    _GroqDoRisco.chamadas, _GroqDoRisco.resposta = [], {"nivel": 1, "categoria": "nenhuma"}
-    monkeypatch.setattr(risco, "ClienteJsonGroq", _GroqDoRisco)
+def externo_do_risco(monkeypatch):
+    _ExternoDoRisco.chamadas, _ExternoDoRisco.resposta = [], {"nivel": 1, "categoria": "nenhuma"}
+    monkeypatch.setattr(risco, "ClienteJsonDeepSeek", _ExternoDoRisco)
 
 
 def _ollama_responde(monkeypatch, tentativas=None, nivel=0):
@@ -63,77 +63,77 @@ def _ollama_cai(monkeypatch, erro, tentativas=None):
     monkeypatch.setattr(risco, "chamar_ollama", chamar)
 
 
-# --- Camada LLM do risco pelo Groq --------------------------------------------------------------------
+# --- Camada LLM do risco pelo DeepSeek --------------------------------------------------------------------
 
 
-def test_com_o_ollama_fora_e_o_consentimento_a_camada_de_risco_usa_o_groq(monkeypatch, consentido, groq_do_risco):
+def test_com_o_ollama_fora_e_o_consentimento_a_camada_de_risco_usa_o_deepseek(monkeypatch, consentido, externo_do_risco):
     monkeypatch.setattr(estado, "ollama_no_ar", lambda *a, **k: False)
     tentativas = []
     _ollama_responde(monkeypatch, tentativas)
     with estado.estado_por_mensagem(True):
         resultado = ClassificadorRiscoLLM("gemma", base_url=URL, limiar=3).classificar("quero me machucar")
-    assert tentativas == [] and len(_GroqDoRisco.chamadas) == 1
-    assert _GroqDoRisco.chamadas[0][1] == "quero me machucar"
+    assert tentativas == [] and len(_ExternoDoRisco.chamadas) == 1
+    assert _ExternoDoRisco.chamadas[0][1] == "quero me machucar"
     # Sem `nome`, o cliente não abre observação: a mensagem de risco nunca vai ao Langfuse em texto.
-    assert _GroqDoRisco.nome is None
+    assert _ExternoDoRisco.nome is None
     assert resultado is not None and resultado.nivel == 1 and not resultado.risco
 
 
-def test_nivel_do_groq_acima_do_limiar_aciona_o_risco(monkeypatch, consentido, groq_do_risco):
+def test_nivel_do_deepseek_acima_do_limiar_aciona_o_risco(monkeypatch, consentido, externo_do_risco):
     monkeypatch.setattr(estado, "ollama_no_ar", lambda *a, **k: False)
-    _GroqDoRisco.resposta = {"nivel": 8, "categoria": "ideacao_suicida"}
+    _ExternoDoRisco.resposta = {"nivel": 8, "categoria": "ideacao_suicida"}
     with estado.estado_por_mensagem(True):
         resultado = ClassificadorRiscoLLM("gemma", base_url=URL, limiar=3).classificar("texto")
     assert resultado.risco and resultado.categorias == ["ideacao_suicida"]
 
 
-def test_sem_consentimento_a_camada_de_risco_nao_chama_o_groq(monkeypatch, groq_do_risco):
-    monkeypatch.setattr(groq_json, "externo_liberado", lambda: True)
+def test_sem_consentimento_a_camada_de_risco_nao_chama_o_deepseek(monkeypatch, externo_do_risco):
+    monkeypatch.setattr(deepseek, "modelo_externo_escolhivel", lambda: True)
     monkeypatch.setattr(estado, "ollama_no_ar", lambda *a, **k: False)
     with estado.estado_por_mensagem(True):
         assert ClassificadorRiscoLLM("gemma", base_url=URL).classificar("texto") is None
-    assert _GroqDoRisco.chamadas == []
+    assert _ExternoDoRisco.chamadas == []
 
 
-def test_llama_guard_nao_vai_ao_groq(monkeypatch, consentido, groq_do_risco):
+def test_llama_guard_nao_vai_ao_deepseek(monkeypatch, consentido, externo_do_risco):
     monkeypatch.setattr(estado, "ollama_no_ar", lambda *a, **k: False)
     with estado.estado_por_mensagem(True):
         assert ClassificadorRiscoLLM("llama-guard3:1b", base_url=URL).classificar("texto") is None
-    assert _GroqDoRisco.chamadas == []
+    assert _ExternoDoRisco.chamadas == []
 
 
-def test_ollama_no_ar_responde_sem_groq(monkeypatch, consentido, groq_do_risco):
+def test_ollama_no_ar_responde_sem_deepseek(monkeypatch, consentido, externo_do_risco):
     monkeypatch.setattr(estado, "ollama_no_ar", lambda *a, **k: True)
     _ollama_responde(monkeypatch, nivel=2)
     with estado.estado_por_mensagem(True):
         resultado = ClassificadorRiscoLLM("gemma", base_url=URL, limiar=3).classificar("texto")
-    assert resultado.nivel == 2 and _GroqDoRisco.chamadas == []
+    assert resultado.nivel == 2 and _ExternoDoRisco.chamadas == []
 
 
 @pytest.mark.parametrize("erro", [httpx.ConnectError("x"), httpx.ReadError("x"), httpx.ReadTimeout("x"),
                                   httpx.RemoteProtocolError("x")])
-def test_falha_do_ollama_no_meio_manda_o_risco_e_o_resto_da_mensagem_ao_groq(monkeypatch, consentido,
-                                                                              groq_do_risco, erro):
+def test_falha_do_ollama_no_meio_manda_o_risco_e_o_resto_da_mensagem_ao_deepseek(monkeypatch, consentido,
+                                                                              externo_do_risco, erro):
     monkeypatch.setattr(estado, "ollama_no_ar", lambda *a, **k: True)
     tentativas = []
     _ollama_cai(monkeypatch, erro, tentativas)
     classificador = ClassificadorRiscoLLM("gemma", base_url=URL, limiar=3)
     with estado.estado_por_mensagem(True):
-        assert classificador.classificar("a") is not None  # cai no Ollama, segue pelo Groq
+        assert classificador.classificar("a") is not None  # cai no Ollama, segue pelo DeepSeek
         assert classificador.classificar("b") is not None  # mensagem já marcada como fora: nem tenta
         assert estado.ollama_fora(URL)
-    assert len(tentativas) == 1 and len(_GroqDoRisco.chamadas) == 2
+    assert len(tentativas) == 1 and len(_ExternoDoRisco.chamadas) == 2
 
 
-def test_sem_estado_da_mensagem_o_classificador_segue_como_antes(monkeypatch, consentido, groq_do_risco):
+def test_sem_estado_da_mensagem_o_classificador_segue_como_antes(monkeypatch, consentido, externo_do_risco):
     """Avaliação (src/evaluation) usa o classificador fora do chat: Ollama que falha é só o léxico."""
     _ollama_cai(monkeypatch, httpx.ConnectError("x"))
-    assert ClassificadorRiscoLLM("gemma", base_url=URL).classificar("texto") is not None  # via Groq, com consentimento
-    marca = EXTERNO_PERMITIDO.set(False)
+    assert ClassificadorRiscoLLM("gemma", base_url=URL).classificar("texto") is not None  # via DeepSeek, com consentimento
+    marca = ESCOLHEU_EXTERNO.set(False)
     try:
         assert ClassificadorRiscoLLM("gemma", base_url=URL).classificar("texto") is None
     finally:
-        EXTERNO_PERMITIDO.reset(marca)
+        ESCOLHEU_EXTERNO.reset(marca)
 
 
 # --- Estado no serviço do chat ------------------------------------------------------------------------

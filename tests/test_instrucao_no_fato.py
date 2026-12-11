@@ -60,15 +60,14 @@ def test_redacao_fora_do_portugues_e_descartada():
 
 def _consultor_com_sintese(monkeypatch, frase):
     consultor = NutritionConsultantBaseline(enable_ollama=True)
-    consultor.llm_client.provider = "groq"
-    consultor.llm_client.groq_api_key = "gsk_test_fake_key"
-    consultor.llm_client.enable_groq = True
-    consultor.llm_client.allow_external_llm = True
+    monkeypatch.setattr(consultor.llm_client, "is_ollama_available", lambda: False)
+    monkeypatch.setattr(consultor.llm_client, "externo_pronto", lambda: True)
+    consultor.avaliador_llm = None  # ligado por padrão; chamaria o Ollama da máquina
 
     def sintese(model_name, user_prompt):
         return {"evidence_summary": [{"frase": frase, "trechos": [1], "citacao": _citacao_do_prompt(user_prompt, 1)}]}
 
-    monkeypatch.setattr(consultor.llm_client, "_call_groq_model", sintese)
+    monkeypatch.setattr(consultor.llm_client, "_call_deepseek_model", sintese)
     return consultor.consult("Como a fibra solúvel da aveia reduz o colesterol LDL?")
 
 

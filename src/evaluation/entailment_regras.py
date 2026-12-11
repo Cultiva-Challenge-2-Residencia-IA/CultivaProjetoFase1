@@ -9,7 +9,7 @@ e só fica como indicação.
 
 Resultado (`eval/fundamentacao/resultado_entailment.md`): a v2 achou 5 de 14 parciais no `dev` (36%),
 abaixo da triagem de 50%; **não está ligada no produto**. Os verificadores com LLM da mesma issue
-(Groq e `gemma4:e4b` com outro prompt) estão em `exagero.py` e também foram reprovados no `dev`.
+(`exagero.py`, e um pelo Groq, já removido) também foram reprovados no `dev`.
 
     uv run python -m src.evaluation.entailment_regras --split dev [--versao regras-v1|regras-v2]
     uv run python -m src.evaluation.entailment_regras --split test

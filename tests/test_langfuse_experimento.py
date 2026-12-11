@@ -109,7 +109,7 @@ class _ConsultorFalso:
     def consult(self, pergunta, top_k):
         modelo = self.modelos[min(self.chamadas, len(self.modelos) - 1)]
         self.chamadas += 1
-        self.llm_client.ultima_sintese_llm = {"evidence_summary": "fibra"} if modelo.startswith("groq") else None
+        self.llm_client.ultima_sintese_llm = {"evidence_summary": "fibra"} if modelo.startswith("ollama") else None
         return SimpleNamespace(
             model_used=modelo, guardrail_triggered=False, evidence_summary="fibra",
             physiological_mechanism="", protocol_findings="", citations=[], retrieved_chunks=[],
@@ -125,8 +125,8 @@ def _item():
 
 
 def test_tarefa_tenta_de_novo_ate_o_modelo_fixado_responder():
-    consultor = _ConsultorFalso(["local_extractive_synthesis", "groq:principal"])
-    tarefa = exp.criar_tarefa(consultor, 4, exp.CONFIGURACOES["llm-puro"], "groq:principal", esperas=(0, 0))
+    consultor = _ConsultorFalso(["local_extractive_synthesis", "ollama:principal"])
+    tarefa = exp.criar_tarefa(consultor, 4, exp.CONFIGURACOES["llm-puro"], "ollama:principal", esperas=(0, 0))
     saida = tarefa(item=_item())
     assert consultor.chamadas == 2
     assert saida["avaliacao"]["llm_respondeu"] == 1.0
@@ -134,8 +134,8 @@ def test_tarefa_tenta_de_novo_ate_o_modelo_fixado_responder():
 
 
 def test_tarefa_tira_metricas_de_texto_quando_o_modelo_fixado_nao_responde():
-    consultor = _ConsultorFalso(["groq:reserva"])
-    tarefa = exp.criar_tarefa(consultor, 4, exp.CONFIGURACOES["llm-puro"], "groq:principal", esperas=(0, 0))
+    consultor = _ConsultorFalso(["ollama:reserva"])
+    tarefa = exp.criar_tarefa(consultor, 4, exp.CONFIGURACOES["llm-puro"], "ollama:principal", esperas=(0, 0))
     avaliacao = tarefa(item=_item())["avaliacao"]
     assert consultor.chamadas == 3
     assert avaliacao["llm_respondeu"] == 0.0
@@ -144,10 +144,9 @@ def test_tarefa_tira_metricas_de_texto_quando_o_modelo_fixado_nao_responde():
 
 
 def test_fixar_modelo_desliga_os_reservas():
-    cliente = SimpleNamespace(provider="groq", groq_model="principal", groq_fallback_model="reserva",
-                              enable_ollama=True)
-    assert exp.fixar_modelo(cliente) == "groq:principal"
-    assert cliente.groq_fallback_model == "" and cliente.enable_ollama is False
+    cliente = SimpleNamespace(primary_model="principal", fallback_model="reserva")
+    assert exp.fixar_modelo(cliente) == "ollama:principal"
+    assert cliente.fallback_model == ""
 
 
 def test_taco_valor_no_texto_exige_alimento_e_valor_dentro_da_tolerancia():

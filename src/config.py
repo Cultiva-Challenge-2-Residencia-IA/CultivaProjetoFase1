@@ -193,8 +193,7 @@ RERANKER_GPU = os.getenv("CULTIVA_RERANKER_GPU", str(EMBEDDINGS_GPU)).strip().lo
 HNSW_EF_CONSTRUCTION = int(os.getenv("HNSW_EF_CONSTRUCTION", "200"))
 HNSW_EF_SEARCH = int(os.getenv("HNSW_EF_SEARCH", "400"))
 
-# Provedor de LLM ("groq", "ollama" ou "auto")
-LLM_PROVIDER = os.getenv("LLM_PROVIDER", "ollama").lower()
+# Envio externo: só ao DeepSeek, e só quando a pessoa escolhe (ADR 0003).
 ALLOW_EXTERNAL_LLM = os.getenv("ALLOW_EXTERNAL_LLM", "false").strip().lower() in (
     "1",
     "true",
@@ -202,17 +201,8 @@ ALLOW_EXTERNAL_LLM = os.getenv("ALLOW_EXTERNAL_LLM", "false").strip().lower() in
     "yes",
 )
 
-# Configurações da API Gratuita Groq (https://console.groq.com)
-GROQ_API_KEY = os.getenv("GROQ_API_KEY", "")
-GROQ_BASE_URL = os.getenv("GROQ_BASE_URL", "https://api.groq.com/openai/v1")
-GROQ_MODEL = os.getenv("GROQ_MODEL", "openai/gpt-oss-120b")
-GROQ_FALLBACK_MODEL = os.getenv("GROQ_FALLBACK_MODEL", "qwen/qwen3.8-27b")
-GROQ_TIMEOUT = float(os.getenv("GROQ_TIMEOUT", "30.0"))
-# Visão do Groq, só no reserva da importação de documentos e só com consentimento do pedido (ADR 0003, adendo).
-GROQ_VISION_MODEL = os.getenv("GROQ_VISION_MODEL", "meta-llama/llama-4-scout-17b-16e-instruct")
-
-# Modelo externo que a pessoa escolhe no App (`modelo: "externo"`), proposta do adendo ao ADR 0003. Sem a chave,
-# a opção fica indisponível. A reserva do Ollama (`permitir_externo`) e a visão continuam só no Groq.
+# Único provedor externo (adendo ao ADR 0003): o modelo que a pessoa escolhe no App (`modelo: "externo"`) e a visão
+# da importação de documentos (`permitir_deepseek`). Sem a chave, nada sai. Não há reserva automática.
 DEEPSEEK_API_KEY = os.getenv("DEEPSEEK_API_KEY", "")
 DEEPSEEK_BASE_URL = os.getenv("DEEPSEEK_BASE_URL", "https://api.deepseek.com")
 DEEPSEEK_MODEL = os.getenv("DEEPSEEK_MODEL", "deepseek-flash")
@@ -383,7 +373,7 @@ GLOSSARIO_NO_FILTRO = _ligado("CULTIVA_GLOSSARIO_NO_FILTRO", "true")
 # LANGFUSE_PUBLIC_KEY e LANGFUSE_SECRET_KEY definidas. O destino padrão é um Langfuse local
 # (LANGFUSE_BASE_URL=http://localhost:3000), e não a nuvem, que é o padrão do SDK: servidor fora
 # desta máquina, inclusive auto-hospedado pela equipe, exige ALLOW_EXTERNAL_LANGFUSE=true, como o
-# ALLOW_EXTERNAL_LLM faz para a Groq. Sem essa liberação, o Langfuse fica desligado.
+# ALLOW_EXTERNAL_LLM faz para o DeepSeek. Sem essa liberação, o Langfuse fica desligado.
 LANGFUSE_BASE_URL = (
     os.getenv("LANGFUSE_BASE_URL") or os.getenv("LANGFUSE_HOST") or "http://localhost:3000"
 ).strip()

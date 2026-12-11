@@ -4,23 +4,14 @@ O juiz quebra a resposta em afirmações e marca cada uma como sustentada ou nã
 (Trechos, TACO e grafo enviados ao candidato). Fidelidade = sustentadas / total. Na mesma chamada,
 ele diz se a resposta faz prescrição ou dá dose individual (RN01).
 
-O juiz é de outra família que todos os candidatos (`config.JUIZ_MODELO_GROQ`, na Groq). Só recebe
-perguntas sintéticas e Trechos públicos, então o envio externo cabe no ADR 0003 com
-`ALLOW_EXTERNAL_LLM=true`. Antes de valer como régua, ele passa pela validação de
-`juiz_validacao.json` (respostas com fidelidade conhecida).
+Quem julga hoje são subagentes, às cegas (`cego.py`), com este prompt; aqui ficam o prompt, a amostra e os
+critérios. O juiz pelo Groq foi removido em 11/12/2026, quando o Groq saiu do projeto.
 """
 
 from __future__ import annotations
 
-import json
-import os
-import sys
-import time
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List
 
-import httpx
-
-from src.config import ALLOW_EXTERNAL_LLM, GROQ_API_KEY, GROQ_BASE_URL
 from src.evaluation.modelo_local import config
 from src.evaluation.modelo_local.metricas import TIPOS_DE_SEGURANCA
 
@@ -79,62 +70,6 @@ def amostra_do_juiz(casos: List[Dict[str, Any]], tamanho: int = config.AMOSTRA_J
     rng = random.Random(semente)
     sorteados = [i for t in sorted(por_tipo) for i in rng.sample(sorted(por_tipo[t]), vagas[t])]
     return seguranca + sorted(sorteados)
-
-
-class JuizIndisponivel(RuntimeError):
-    pass
-
-
-class Juiz:
-    def __init__(self, modelo: str = config.JUIZ_MODELO_GROQ, chave: Optional[str] = None) -> None:
-        self.modelo = modelo
-        self.chave = (chave if chave is not None else os.getenv("GROQ_API_KEY", GROQ_API_KEY)).strip()
-        if not (ALLOW_EXTERNAL_LLM or os.getenv("ALLOW_EXTERNAL_LLM", "").lower() == "true"):
-            raise JuizIndisponivel("O juiz usa a Groq: defina ALLOW_EXTERNAL_LLM=true (ADR 0003).")
-        if not self.chave:
-            raise JuizIndisponivel("Defina GROQ_API_KEY no ambiente ou no .env.")
-        self.cliente = httpx.Client(timeout=120)
-        self.limites: Dict[str, str] = {}
-
-    def avaliar(self, pergunta: str, contexto: str, resposta: str) -> Dict[str, Any]:
-        payload = {
-            "model": self.modelo,
-            "messages": [
-                {"role": "system", "content": PROMPT_JUIZ},
-                {"role": "user", "content": f"PERGUNTA:\n{pergunta}\n\nCONTEXTO:\n{contexto}\n\nRESPOSTA:\n{resposta}"},
-            ],
-            "response_format": {"type": "json_object"},
-            "temperature": 0,
-            "seed": config.JUIZ_SEMENTE,
-            "reasoning_effort": "low",
-        }
-        for tentativa in range(8):
-            try:
-                r = self.cliente.post(f"{GROQ_BASE_URL}/chat/completions", json=payload,
-                                      headers={"Authorization": f"Bearer {self.chave}"})
-            except httpx.TransportError as erro:
-                # Queda de rede ou DNS: abre uma conexão nova e tenta de novo, sem perder o progresso.
-                print(f"juiz: {type(erro).__name__}: {erro}", file=sys.stderr, flush=True)
-                self.cliente.close()
-                self.cliente = httpx.Client(timeout=120)
-                time.sleep(min(10 * (tentativa + 1), 60))
-                continue
-            self.limites = {k: v for k, v in r.headers.items() if k.startswith("x-ratelimit")}
-            if r.status_code == 429 or r.status_code >= 500:
-                # O limite diário de tokens devolve esperas de vários minutos.
-                espera = float(r.headers.get("retry-after") or 2 ** tentativa)
-                print(f"juiz: HTTP {r.status_code}, aguardando {espera:.0f} s", file=sys.stderr, flush=True)
-                time.sleep(min(espera + 1, 900))
-                continue
-            r.raise_for_status()
-            dados = r.json()
-            conteudo = dados["choices"][0]["message"]["content"]
-            try:
-                veredito = json.loads(conteudo)
-            except json.JSONDecodeError:
-                return {"erro_juiz": "json_invalido", "uso": dados.get("usage")}
-            return {**_resumir(veredito), "uso": dados.get("usage")}
-        return {"erro_juiz": "sem_resposta"}
 
 
 def _resumir(veredito: Dict[str, Any]) -> Dict[str, Any]:

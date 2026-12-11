@@ -612,7 +612,7 @@ def _resposta_em_tres_campos(resumo: str, mecanismo: str, protocolo: str) -> Con
 
 
 def test_frase_que_repete_outra_com_quase_as_mesmas_palavras_aparece_uma_vez_so():
-    """O modelo repetia a mesma informação nos três campos, com variações (resposta real do Groq)."""
+    """O modelo repetia a mesma informação nos três campos, com variações (resposta real de LLM)."""
     from src.chat.servico import texto_da_resposta
     texto = texto_da_resposta(_resposta_em_tres_campos(
         "A água consumida deve ser potável; se houver dúvidas sobre a qualidade, deve-se filtrá-la e fervê-la "

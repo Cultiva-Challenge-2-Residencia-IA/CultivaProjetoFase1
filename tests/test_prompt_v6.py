@@ -32,7 +32,7 @@ def _trechos():
 
 
 def _cliente(resposta):
-    cliente = LocalLLMClient(enable_ollama=True, provider="ollama")
+    cliente = LocalLLMClient(enable_ollama=True)
     cliente.is_ollama_available = lambda: True
     cliente._call_ollama_model = lambda modelo, prompt, **_: resposta
     return cliente

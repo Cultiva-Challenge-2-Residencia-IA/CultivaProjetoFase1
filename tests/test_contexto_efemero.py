@@ -260,7 +260,7 @@ def test_contexto_descarta_prompt_injection_e_abstencao_nao_registra_entrega(tmp
 def test_prompt_sem_contexto_app_nao_muda_para_quem_tem_fatos():
     from src.agent.llm_client import LocalLLMClient
 
-    cliente = LocalLLMClient(provider="ollama")
+    cliente = LocalLLMClient()
     prompt = cliente._build_user_prompt("Qual a recomendação de fibras?", [], fatos="- vegetariano")
     assert "FATOS DO USUÁRIO (o que a própria pessoa contou; contexto da pessoa, nunca fonte):" in prompt
     assert "CONTEXTO DO APP" not in prompt
