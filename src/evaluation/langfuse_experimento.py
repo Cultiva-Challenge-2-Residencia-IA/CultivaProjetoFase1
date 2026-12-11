@@ -263,19 +263,13 @@ def filtrar_por_componentes(avaliacao: Dict[str, Any], componentes: Dict[str, bo
 
 
 def fixar_modelo(llm_client: Any) -> str:
-    """Desliga os modelos reserva para a execução inteira usar um só modelo.
+    """Desliga o modelo reserva para a execução inteira usar um só modelo.
 
-    Sem isso, quando o Groq recusa uma chamada (limite de requisições), o caso cai no modelo
-    reserva ou no Ollama local, e a comparação entre configurações passa a misturar modelos.
-    Devolve o `model_used` esperado.
+    Sem isso, uma chamada que falha cai no modelo reserva, e a comparação entre configurações passa a
+    misturar modelos. Devolve o `model_used` esperado.
     """
-    if llm_client.provider == "ollama":
-        llm_client.enable_groq = False
-        llm_client.fallback_model = ""
-        return f"ollama:{llm_client.primary_model}"
-    llm_client.groq_fallback_model = ""
-    llm_client.enable_ollama = False
-    return f"groq:{llm_client.groq_model}"
+    llm_client.fallback_model = ""
+    return f"ollama:{llm_client.primary_model}"
 
 
 def criar_tarefa(
@@ -332,8 +326,8 @@ def configuracao_da_execucao(enable_llm: bool, top_k: int, nome_config: str = "c
         "rag": str(componentes["rag"]),
         "grafo": str(componentes["grafo"]),
         "taco": str(componentes["taco"]),
-        "sintese": f"llm ({config.LLM_PROVIDER})" if enable_llm else "extrativa",
-        "groq_model": config.GROQ_MODEL,
+        "sintese": "llm (ollama)" if enable_llm else "extrativa",
+        "deepseek_model": config.DEEPSEEK_MODEL,
         "top_k": str(top_k),
         "modo_denso": config.MODO_DENSO,
         "rrf_k": str(config.RRF_K),

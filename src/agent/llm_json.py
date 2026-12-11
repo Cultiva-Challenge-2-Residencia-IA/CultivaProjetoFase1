@@ -10,7 +10,7 @@ from typing import Any, Dict, Optional
 
 import httpx
 
-from src.agent.groq_json import ClienteJsonGroq, reserva_do_groq_pronta
+from src.agent.deepseek import ClienteJsonDeepSeek, usar_deepseek
 from src.agent.estado_ollama import marcar_fora, ollama_fora
 from src.agent.ollama_stream import chamar_ollama
 from src.config import OLLAMA_BASE_URL, OLLAMA_MODEL, OLLAMA_NUM_CTX, OLLAMA_THINK, amostragem_llm
@@ -36,10 +36,9 @@ class ClienteJsonOllama:
 
     def __call__(self, sistema: str, usuario: str) -> Optional[Dict[str, Any]]:
         resultado = self._chamar_ollama(sistema, usuario)
-        if resultado is None and reserva_do_groq_pronta():
-            # Reserva do chat (ADR 0003, adendo de 2026-12-06): o Usuário consentiu o envio ao Groq neste pedido.
-            # A generation `<nome>_groq` entra no trace (issue #207).
-            return ClienteJsonGroq(max_tokens=max(self.num_predict, 1024), nome=self.nome)(sistema, usuario)
+        if resultado is None and usar_deepseek():
+            # A pessoa escolheu o modelo externo (ADR 0003). A generation `<nome>_deepseek` entra no trace.
+            return ClienteJsonDeepSeek(max_tokens=max(self.num_predict, 1024), nome=self.nome)(sistema, usuario)
         return resultado
 
     def _chamar_ollama(self, sistema: str, usuario: str) -> Optional[Dict[str, Any]]:
@@ -67,9 +66,9 @@ class ClienteJsonOllama:
                 if isinstance(exc, httpx.TransportError):
                     marcar_fora()  # o resto desta mensagem não tenta o Ollama de novo
                 self.ultimo_erro = self.ultimo_erro or type(exc).__name__
-                if reserva_do_groq_pronta():
-                    # O Groq assume em seguida: a falha do Ollama é esperada, e não um erro do pedido (issue #207).
-                    obs.update(level="WARNING", status_message="Ollama indisponível, segue para o Groq")
+                if usar_deepseek():
+                    # O DeepSeek assume em seguida: a falha do Ollama é esperada, e não um erro do pedido.
+                    obs.update(level="WARNING", status_message="Ollama indisponível, segue para o DeepSeek")
                 else:
                     obs.update(level="ERROR", status_message=f"{type(exc).__name__}: {exc}")
                 return None

@@ -61,8 +61,7 @@ No `.env`:
 - `CULTIVA_AUTH_DESLIGADA=false`.
 - `CULTIVA_SUPABASE_URL`: URL do projeto Supabase. A API valida o JWT da sessão do app pelo JWKS (issue #167), e o app chama a API direto, sem Edge Function. `CULTIVA_LIMITE_POR_MINUTO` (padrão 6, por Usuário) e `CULTIVA_CORS_ORIGENS` (vazio por padrão) completam a configuração. Os `POST /multimodal/...` exigem o mesmo token.
 - `OLLAMA_BASE_URL=http://<ip-da-tailnet-do-computador-com-gpu>:11434`.
-- `LLM_PROVIDER=ollama` e `ALLOW_EXTERNAL_LLM=false` (ADR 0003).
-  Para o reserva da importação de documentos (ADR 0003, adendo de 05/12/2026), `ALLOW_EXTERNAL_LLM=true` com `GROQ_API_KEY`, `GROQ_MODEL` e `GROQ_VISION_MODEL`; mesmo assim, o Groq só recebe um documento quando o pedido traz `permitir_externo=true`. No chat, o Groq só entra como reserva do Ollama (ADR 0003, adendo de 06/12/2026), com `permitir_externo=true` no pedido (aviso e aceite no app, uma vez por sessão); sem LLM e sem consentimento, o chat responde 503 em vez da síntese extrativa.
+- `ALLOW_EXTERNAL_LLM=false` (ADR 0003). Para oferecer o DeepSeek (escolha no chat e leitura de documentos), `ALLOW_EXTERNAL_LLM=true` com `DEEPSEEK_API_KEY`, só depois de o adendo ser aprovado. Não há reserva automática: com o computador do Ollama fora e sem a escolha, o chat responde 503.
 - Langfuse: desligado, ou, para observar a produção (ADR 0003, decisão 8), `CULTIVA_LANGFUSE=true`, `LANGFUSE_PUBLIC_KEY` e `LANGFUSE_SECRET_KEY` de um projeto próprio de produção, `LANGFUSE_BASE_URL` e `ALLOW_EXTERNAL_LANGFUSE=true`. Em produção os traces levam só metadados; o texto mascarado só vem dos usuários que aceitarem compartilhar no app. Deixe `LANGFUSE_TEXTO_DO_CHAT` no padrão (`consentimento`). O deploy grava o commit no arquivo `RELEASE`, que vira a versão dos traces.
 
 ### 4. Subir a API

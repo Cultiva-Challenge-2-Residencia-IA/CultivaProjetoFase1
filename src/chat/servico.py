@@ -35,7 +35,7 @@ from pydantic import BaseModel, Field
 from src.chat.fatos import FatosSQLite
 from src.chat.lacunas import LacunasSQLite
 from src.agent.contexto_externo import ESCOLHEU_EXTERNO, LIMITE_EXTERNO
-from src.agent.llm_client import EXIGE_LLM, EXTERNO_PERMITIDO
+from src.agent.llm_client import EXIGE_LLM
 from src.config import (ACOES_PROPOSTAS, AGENTES_EM_PARALELO, CONSULTA_INGLES_SAUDE_FISICA, FATOS_ESCOLHA, FATOS_PRAZO_DIAS, FATOS_RESTRICAO_SEMPRE_NUTRICAO,
                         HYDE_NA_BUSCA, HYDE_NA_BUSCA_SAUDE_FISICA,
                         INTENCAO_LLM, JANELA_HISTORICO, JANELA_HISTORICO_EXTERNO, ORCAMENTO_HISTORICO_TOKENS_EXTERNO, MEMORIA_PADRAO, ORCAMENTO_HISTORICO_TOKENS, REDACAO_LLM, REGISTRO_LACUNAS,
@@ -706,18 +706,16 @@ class ServicoDeChat:
         return self.historico.apagar_usuario(usuario_id)
 
     def enviar(self, chat: str, usuario_id: str, conversa_id: str, mensagem: str,
-               top_k: int = TOP_K_FINAL, permitir_externo: bool = False,
+               top_k: int = TOP_K_FINAL,
                compartilhar_texto: bool = False,
                contexto: Optional[ContextoDoApp] = None, modelo: Optional[str] = None) -> RespostaDoChat:
-        """`modelo`: escolha feita no App, que manda no envio externo ("externo" nunca tenta o Ollama; "cultiva"
-        nunca envia para fora). `permitir_externo`: o Usuário consentiu o envio da mensagem ao Groq se o Ollama estiver fora (ADR 0003).
+        """`modelo`: escolha feita no App. "externo" vai ao DeepSeek e não tenta o Ollama; sem o campo ou com
+        "cultiva", nada sai, e com o Ollama fora o chat responde 503.
         Os portões de risco e de alerta respondem antes e nunca dependem do LLM."""
         # `compartilhar_texto`: o Usuário aceitou que o texto mascarado da conversa vá aos traces do Langfuse
         # (ADR 0003, decisão 8). Sem o aceite, os traces levam só metadados.
-        if modelo is not None:
-            permitir_externo = modelo == "externo"
         escolha = ESCOLHEU_EXTERNO.set(modelo == "externo")
-        marcas = (EXIGE_LLM.set(self.exigir_llm), EXTERNO_PERMITIDO.set(permitir_externo),
+        marcas = (EXIGE_LLM.set(self.exigir_llm),
                   LIMITE_EXTERNO.set({"atingido": False}),
                   definir_texto_permitido(texto_do_chat_permitido(compartilhar_texto)))
         try:
@@ -727,9 +725,8 @@ class ServicoDeChat:
                     marcar_fora()  # o Ollama não é tentado: tudo segue pelo provedor escolhido
                 return self._enviar(chat, usuario_id, conversa_id, mensagem, top_k, contexto=contexto)
         finally:
-            restaurar_texto_permitido(marcas[3])
-            LIMITE_EXTERNO.reset(marcas[2])
-            EXTERNO_PERMITIDO.reset(marcas[1])
+            restaurar_texto_permitido(marcas[2])
+            LIMITE_EXTERNO.reset(marcas[1])
             EXIGE_LLM.reset(marcas[0])
             ESCOLHEU_EXTERNO.reset(escolha)
 

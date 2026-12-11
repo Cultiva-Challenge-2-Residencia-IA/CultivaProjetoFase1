@@ -272,7 +272,7 @@ def propor_acoes(mensagem: str, contexto: Any, llm: Optional[LLMJson],
         "calendario": calendario(hoje),
         "refeicoes_do_plano": [{"id": i, "nome": n} for i, n in refeicoes.items()],
     }
-    # Só os tipos das ações vão ao Langfuse: a generation desta chamada (Ollama ou reserva do Groq) sai sem
+    # Só os tipos das ações vão ao Langfuse: a generation desta chamada (Ollama ou DeepSeek) sai sem
     # entrada nem saída, mesmo com o consentimento do texto (revisão do #235).
     marca = definir_texto_permitido(False)
     try:

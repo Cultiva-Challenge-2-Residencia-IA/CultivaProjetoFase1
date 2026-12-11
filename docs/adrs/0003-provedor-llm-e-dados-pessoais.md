@@ -87,3 +87,20 @@ Decisão do mantenedor, depois das medições da #229 e da comparação em `eval
   consulta em inglês, glossário no filtro e prompt v6. Os critérios registrados antes da medição foram julgados
   rígidos demais e, por eles, a troca não passaria. As chaves valem para o servidor inteiro, então afetam também o
   gemma; as cinco juntas não foram medidas no DeepSeek em conjunto grande.
+
+## Adendo (2026-12-11): o Groq sai do produto (proposta técnica, aprovação pendente)
+
+Decisão do mantenedor: com o DeepSeek disponível, o Groq deixa de fazer sentido. Substitui a decisão 7 e os
+adendos de 05/12 e 06/12 no que tratam do Groq.
+
+* **Chat e resumo semanal:** não há reserva automática. Com o Ollama fora, quem escolheu a IA do Cultiva recebe
+  503; só a escolha `modelo: "externo"` vai ao DeepSeek.
+* **Importação de documentos:** quando o Ollama não responde, a visão e a estruturação do plano podem ir ao
+  DeepSeek, só com `permitir_deepseek=true`. Fotos e documentos de saúde passam a poder sair para a China, o que
+  pede consentimento próprio no App, RIPD e conferência dos termos (LGPD, arts. 11 e 33).
+* **App antigo:** `permitir_externo` é aceito e ignorado. O aceite dado a ele fala em Groq, nos Estados Unidos, e
+  não vale para outro provedor.
+* **Risco aceito:** com o computador do Ollama desligado, o chat fica indisponível para quem não escolheu a IA
+  externa, e o App antigo fica sem resposta.
+* **Antes de publicar:** só junto com o DeepSeek ligado; sem a chave, não resta nenhum caminho quando o Ollama
+  cai. A visão do DeepSeek ainda precisa ser testada com a API real.

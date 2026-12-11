@@ -6,9 +6,9 @@ import pytest
 from fastapi.testclient import TestClient
 
 import src.agent.estado_ollama as estado
-import src.agent.groq_json as groq_json
+import src.agent.deepseek as deepseek
 import src.api as api
-from src.agent.contexto_externo import EXTERNO_PERMITIDO
+from src.agent.contexto_externo import ESCOLHEU_EXTERNO
 from src.chat.autenticacao import emitir_token
 from src.chat.fatos import FatosSQLite
 from src.chat.historico import HistoricoSQLite
@@ -23,10 +23,10 @@ URL = "http://ollama.exemplo:11434"
 
 @pytest.fixture
 def consentido(monkeypatch):
-    monkeypatch.setattr(groq_json, "externo_liberado", lambda: True)
-    marca = EXTERNO_PERMITIDO.set(True)
+    monkeypatch.setattr(deepseek, "modelo_externo_escolhivel", lambda: True)
+    marca = ESCOLHEU_EXTERNO.set(True)
     yield
-    EXTERNO_PERMITIDO.reset(marca)
+    ESCOLHEU_EXTERNO.reset(marca)
 
 
 class _GroqDoRisco:
@@ -44,7 +44,7 @@ class _GroqDoRisco:
 @pytest.fixture
 def groq_do_risco(monkeypatch):
     _GroqDoRisco.chamadas, _GroqDoRisco.resposta = [], {"nivel": 1, "categoria": "nenhuma"}
-    monkeypatch.setattr(risco, "ClienteJsonGroq", _GroqDoRisco)
+    monkeypatch.setattr(risco, "ClienteJsonDeepSeek", _GroqDoRisco)
 
 
 def _ollama_responde(monkeypatch, tentativas=None, nivel=0):
@@ -88,7 +88,7 @@ def test_nivel_do_groq_acima_do_limiar_aciona_o_risco(monkeypatch, consentido, g
 
 
 def test_sem_consentimento_a_camada_de_risco_nao_chama_o_groq(monkeypatch, groq_do_risco):
-    monkeypatch.setattr(groq_json, "externo_liberado", lambda: True)
+    monkeypatch.setattr(deepseek, "modelo_externo_escolhivel", lambda: True)
     monkeypatch.setattr(estado, "ollama_no_ar", lambda *a, **k: False)
     with estado.estado_por_mensagem(True):
         assert ClassificadorRiscoLLM("gemma", base_url=URL).classificar("texto") is None
@@ -129,11 +129,11 @@ def test_sem_estado_da_mensagem_o_classificador_segue_como_antes(monkeypatch, co
     """Avaliação (src/evaluation) usa o classificador fora do chat: Ollama que falha é só o léxico."""
     _ollama_cai(monkeypatch, httpx.ConnectError("x"))
     assert ClassificadorRiscoLLM("gemma", base_url=URL).classificar("texto") is not None  # via Groq, com consentimento
-    marca = EXTERNO_PERMITIDO.set(False)
+    marca = ESCOLHEU_EXTERNO.set(False)
     try:
         assert ClassificadorRiscoLLM("gemma", base_url=URL).classificar("texto") is None
     finally:
-        EXTERNO_PERMITIDO.reset(marca)
+        ESCOLHEU_EXTERNO.reset(marca)
 
 
 # --- Estado no serviço do chat ------------------------------------------------------------------------

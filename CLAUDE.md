@@ -27,7 +27,7 @@ Detalhe de cada módulo, decisões e números: [`docs/agentes/estado-do-codigo.m
 - `src/chat/`: serviço dos chats, Histórico, autenticação, Fatos do Usuário e lacunas; `src/api.py` expõe os endpoints.
 - `src/multimodal/`: PDF e foto enviados pelo usuário, só em memória (RNF26).
 - `src/evaluation/` e `eval/`: benchmarks, régua de perguntas reais, golden sets e resultados; `eval/holdouts.sha256.json` protege os `test`.
-- `src/observabilidade.py`: Langfuse opcional (ADR 0003); o Contexto do App é ocultado do início ao fim de cada pedido (inclusive valores curtos e a forma com a máscara de dados pessoais), sem armazenamento global. O span raiz `chat` abre antes dos portões; a reserva do Groq e o 503 saem como WARNING (issue #207).
+- `src/observabilidade.py`: Langfuse opcional (ADR 0003); o Contexto do App é ocultado do início ao fim de cada pedido (inclusive valores curtos e a forma com a máscara de dados pessoais), sem armazenamento global. O span raiz `chat` abre antes dos portões; a falha do Ollama coberta pelo modelo externo e o 503 saem como WARNING (issue #207).
 - ADRs em `docs/adrs/`; vocabulário em `GLOSSARY.md`; padrões de revisão em `CODING_STANDARDS.md`.
 
 ## Comandos (na raiz do repositório)
@@ -157,7 +157,7 @@ docker compose -f infra/docker-compose.yml up -d --build
 
 # Checagem por regras de que a frase decorre da citação (issue #135; fora do produto, sem LLM; eval/fundamentacao/entailment_criterios.md)
 uv run python -m src.evaluation.entailment_regras --split dev [--versao regras-v1|regras-v2]
-# Verificadores com LLM da mesma issue (fora do produto; reprovados no dev). O Groq só com dados sintéticos (ADR 0003)
+# Verificadores com LLM da mesma issue (fora do produto; reprovados no dev). Ainda usam o Groq, só com dados sintéticos
 uv run python -m src.evaluation.exagero --split todos [--prompt exagero-v4 | --verificador groq --versao-groq groq-v1|groq-v2]
 
 # Lacunas do corpus registradas pelos chats (issue #106; material interno, não cole em issues)

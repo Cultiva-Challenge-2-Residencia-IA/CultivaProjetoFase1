@@ -12,7 +12,7 @@ import sys
 
 import httpx
 
-from src.agent.contexto_externo import ESCOLHEU_EXTERNO, EXTERNO_PERMITIDO
+from src.agent.contexto_externo import ESCOLHEU_EXTERNO
 from src.agent.llm_json import ClienteJsonOllama
 from src.config import DEEPSEEK_API_KEY, DEEPSEEK_BASE_URL
 from src.evaluation.regua import conferir_deepseek
@@ -38,7 +38,6 @@ def main() -> int:
         print(f"Recusado: {motivo}.", file=sys.stderr)
         return 1
     ESCOLHEU_EXTERNO.set(True)
-    EXTERNO_PERMITIDO.set(True)
     # Os scripts conferem se o Ollama responde antes de começar; aqui quem responde é o DeepSeek.
     ClienteJsonOllama.disponivel = lambda self: True
     sys.argv = [f"src.evaluation.{modulo}", *argumentos]

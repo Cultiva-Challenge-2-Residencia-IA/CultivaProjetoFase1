@@ -23,12 +23,10 @@ from pydantic import BaseModel, Field, field_validator, model_validator
 
 from src.agent.contexto_externo import (
     EXIGE_LLM,
-    EXTERNO_PERMITIDO,
     LIMITE_EXTERNO,
     limite_externo_atingido,
 )
 from src.agent.estado_ollama import estado_por_mensagem
-from src.agent.groq_json import externo_liberado
 from src.agent.llm_client import IaIndisponivel
 from src.config import (
     AGENTES_EM_PARALELO,
@@ -389,18 +387,12 @@ def _chamar_llm_ou_503(
     if llm is None:
         if not exigir_llm:
             return None
-        raise IaIndisponivel(
-            externo_disponivel=externo_liberado() and not permitir_externo,
-            limite_externo=limite_externo_atingido(),
-        )
+        raise IaIndisponivel(limite_externo=limite_externo_atingido())
     bruto = llm(sistema, usuario)
     if bruto is None:
         if not exigir_llm:
             return None
-        raise IaIndisponivel(
-            externo_disponivel=externo_liberado() and not permitir_externo,
-            limite_externo=limite_externo_atingido(),
-        )
+        raise IaIndisponivel(limite_externo=limite_externo_atingido())
     return bruto if isinstance(bruto, dict) else {}
 
 
@@ -565,7 +557,6 @@ def gerar_resumo_semanal(
     inicio_total = time.perf_counter()
     marcas = (
         EXIGE_LLM.set(exigir_llm),
-        EXTERNO_PERMITIDO.set(pedido.permitir_externo),
         LIMITE_EXTERNO.set({"atingido": False}),
         # RNF05 + issue #181: dados semanais do App nunca vão ao Langfuse, mesmo com compartilhar_texto=True.
         definir_texto_permitido(False),
@@ -597,9 +588,8 @@ def gerar_resumo_semanal(
             )
             return resp
     finally:
-        restaurar_texto_permitido(marcas[3])
-        LIMITE_EXTERNO.reset(marcas[2])
-        EXTERNO_PERMITIDO.reset(marcas[1])
+        restaurar_texto_permitido(marcas[2])
+        LIMITE_EXTERNO.reset(marcas[1])
         EXIGE_LLM.reset(marcas[0])
 
 

@@ -207,7 +207,7 @@ def responder(split: str, rotulo: str, permitir_cpu: bool = False,
                   f"{amostragem}. Use os mesmos --temperatura e --semente ou outro --rotulo.", file=sys.stderr)
             return 1
     if modelo == "externo":
-        from src.agent.groq_json import modelo_externo_escolhivel
+        from src.agent.deepseek import modelo_externo_escolhivel
         from src.config import DEEPSEEK_MODEL
 
         if not modelo_externo_escolhivel():

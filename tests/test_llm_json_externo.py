@@ -1,13 +1,13 @@
-"""ClienteJsonOllama com o Groq como reserva (reescrita, Sincronizador, avaliador etc. do chat): só com o
-consentimento do pedido e o Groq liberado, e só depois de o Ollama falhar."""
+"""ClienteJsonOllama (reescrita, Sincronizador, avaliador etc. do chat): vai ao DeepSeek só quando a pessoa escolheu
+o modelo externo, e só depois de o Ollama falhar."""
 
 import httpx
 import pytest
 
 import src.agent.estado_ollama as estado
-import src.agent.groq_json as groq_json
+import src.agent.deepseek as deepseek
 import src.agent.llm_json as modulo
-from src.agent.contexto_externo import EXTERNO_PERMITIDO
+from src.agent.contexto_externo import ESCOLHEU_EXTERNO
 from src.agent.llm_json import ClienteJsonOllama
 
 
@@ -25,15 +25,15 @@ class GroqFalso:
 @pytest.fixture(autouse=True)
 def _ambiente(monkeypatch):
     GroqFalso.chamadas = []
-    monkeypatch.setattr(modulo, "ClienteJsonGroq", GroqFalso)
-    monkeypatch.setattr(groq_json, "externo_liberado", lambda: True)
+    monkeypatch.setattr(modulo, "ClienteJsonDeepSeek", GroqFalso)
+    monkeypatch.setattr(deepseek, "modelo_externo_escolhivel", lambda: True)
 
 
 @pytest.fixture
 def consentido():
-    marca = EXTERNO_PERMITIDO.set(True)
+    marca = ESCOLHEU_EXTERNO.set(True)
     yield
-    EXTERNO_PERMITIDO.reset(marca)
+    ESCOLHEU_EXTERNO.reset(marca)
 
 
 def _ollama_fora(monkeypatch, chamadas=None):
@@ -63,7 +63,7 @@ def test_ollama_que_responde_vem_antes_do_groq(monkeypatch, consentido):
 
 
 def test_groq_nao_liberado_no_ambiente_nao_e_usado(monkeypatch, consentido):
-    monkeypatch.setattr(groq_json, "externo_liberado", lambda: False)
+    monkeypatch.setattr(deepseek, "modelo_externo_escolhivel", lambda: False)
     _ollama_fora(monkeypatch)
     assert ClienteJsonOllama("t")("sistema", "oi") is None and GroqFalso.chamadas == []
 

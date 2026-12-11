@@ -40,7 +40,7 @@ from typing import Dict, List, Optional
 
 import httpx
 
-from src.config import GROQ_API_KEY, GROQ_BASE_URL, GROQ_MODEL, OLLAMA_BASE_URL, OLLAMA_MODEL
+from src.config import OLLAMA_BASE_URL, OLLAMA_MODEL
 
 EXAGERO_TIMEOUT = float(os.getenv("EXAGERO_TIMEOUT", "20.0"))
 KEEP_ALIVE = "30m"
@@ -48,6 +48,11 @@ SEMENTE = 42
 
 # v2 é a versão final: a v3 (o mesmo prompt com `think`) levou mais de 45 s por frase e foi abandonada.
 PROMPT_VERSAO = "exagero-v2"
+# Esta ferramenta de avaliação é anterior à saída do Groq do produto e continua medindo com ele.
+GROQ_API_KEY = os.getenv("GROQ_API_KEY", "")
+GROQ_BASE_URL = os.getenv("GROQ_BASE_URL", "https://api.groq.com/openai/v1")
+GROQ_MODEL = os.getenv("GROQ_MODEL", "openai/gpt-oss-120b")
+
 PROMPT = """Você confere se uma FRASE de uma resposta de Nutrição é sustentada pelos TRECHOS que ela cita.
 A FRASE é sustentada só se os TRECHOS afirmam tudo o que ela afirma, com as mesmas condições.
 

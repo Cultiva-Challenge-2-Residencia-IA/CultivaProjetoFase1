@@ -294,7 +294,7 @@ def construir_subgrafo(consultor: Any) -> CompiledStateGraph:
         return atualizacao
 
     def sintese(estado: EstadoNutricao) -> dict:
-        # Ollama local, Groq com liberação explícita ou síntese extrativa (ADR 0003).
+        # Ollama local, DeepSeek quando escolhido ou síntese extrativa (ADR 0003).
         consulta = estado["pergunta_efetiva"]
         if estado["avaliacao"].is_restricted_by_law_8234:
             consulta = f"{consulta}\n\n{INSTRUCAO_PEDIDO_INDIVIDUAL}"

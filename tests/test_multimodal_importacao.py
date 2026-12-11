@@ -60,17 +60,17 @@ def test_plano_cai_para_o_qwen():
     assert r.modelo == "qwen"
 
 
-def test_plano_so_vai_ao_groq_com_consentimento():
-    groq = []
-    externo = ("groq", _modelo(BOM, groq))
+def test_plano_so_vai_ao_deepseek_com_consentimento():
+    chamadas = []
+    externo = ("deepseek", _modelo(BOM, chamadas))
     with pytest.raises(plano.IaLocalIndisponivel) as erro:
         plano.estruturar(PLANO_TEXTO, [("gemma", _modelo(None))], externo, permitir_externo=False)
-    assert erro.value.externo_disponivel is True and groq == []
+    assert erro.value.externo_disponivel is True and chamadas == []
     r = plano.estruturar(PLANO_TEXTO, [("gemma", _modelo(None))], externo, permitir_externo=True)
-    assert r.provedor == "groq" and len(groq) == 1
+    assert r.provedor == "deepseek" and len(chamadas) == 1
 
 
-def test_plano_sem_groq_configurado_nao_oferece_externo():
+def test_plano_sem_deepseek_configurado_nao_oferece_externo():
     with pytest.raises(plano.IaLocalIndisponivel) as erro:
         plano.estruturar(PLANO_TEXTO, [("gemma", _modelo(None))], None, permitir_externo=True)
     assert erro.value.externo_disponivel is False
@@ -119,12 +119,13 @@ def test_pdf_texto(http):
 
 def test_plano_endpoint_503_informa_se_o_externo_esta_disponivel(http, monkeypatch):
     monkeypatch.setattr(api, "ClienteJsonOllama", lambda *a, **k: _modelo(None))
-    monkeypatch.setattr(api, "externo_liberado", lambda: True)
-    r = http.post("/multimodal/plano-alimentar", data={"texto": PLANO_TEXTO})
-    assert r.status_code == 503
-    assert r.json()["codigo"] == "ia_local_indisponivel" and r.json()["externo_disponivel"] is True
-    monkeypatch.setattr(api, "externo_liberado", lambda: False)
-    assert http.post("/multimodal/plano-alimentar", data={"texto": PLANO_TEXTO}).json()["externo_disponivel"] is False
+    monkeypatch.setattr(api, "modelo_externo_escolhivel", lambda: True)
+    # O aceite do App antigo fala em Groq: não vale para o DeepSeek.
+    r = http.post("/multimodal/plano-alimentar", data={"texto": PLANO_TEXTO, "permitir_externo": "true"})
+    assert r.status_code == 503 and r.json()["codigo"] == "ia_local_indisponivel"
+    assert r.json()["externo_disponivel"] is False and r.json()["deepseek_disponivel"] is True
+    monkeypatch.setattr(api, "modelo_externo_escolhivel", lambda: False)
+    assert http.post("/multimodal/plano-alimentar", data={"texto": PLANO_TEXTO}).json()["deepseek_disponivel"] is False
 
 
 def test_plano_endpoint_com_texto_e_com_pdf(http, monkeypatch):
@@ -179,15 +180,15 @@ def test_transcricao_endpoint(http, monkeypatch):
                      files={"arquivo": ("d.pdf", b"x", "application/pdf")}).status_code == 415
 
 
-def test_chat_nao_usa_groq_com_allow_external_llm(monkeypatch):
-    """Ligar ALLOW_EXTERNAL_LLM e ter chave não faz o chat (LLM_PROVIDER=ollama) chamar o Groq."""
-    from src.agent.llm_client import LocalLLMClient
-    cliente = LocalLLMClient(provider="ollama", allow_external_llm=True, groq_api_key="chave", enable_ollama=False,
-                             enable_groq=True)
-    assert cliente.is_groq_available() is True
+def test_chat_nao_usa_o_externo_sem_a_escolha(monkeypatch):
+    """Ligar ALLOW_EXTERNAL_LLM e ter chave não faz o chat chamar o DeepSeek."""
+    import src.agent.llm_client as modulo
+
+    monkeypatch.setattr(modulo, "DEEPSEEK_API_KEY", "chave")
+    cliente = modulo.LocalLLMClient(allow_external_llm=True, enable_ollama=False)
 
     def proibido(*a, **k):
-        raise AssertionError("o chat chamou o Groq")
-    monkeypatch.setattr(cliente, "_call_groq_model", proibido)
+        raise AssertionError("o chat chamou o DeepSeek")
+    monkeypatch.setattr(cliente, "_call_deepseek_model", proibido)
     _, origem = cliente.generate_structured_synthesis("o que é fibra?", [])
     assert origem == "local_extractive_synthesis"

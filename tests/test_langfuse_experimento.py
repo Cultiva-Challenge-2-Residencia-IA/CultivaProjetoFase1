@@ -144,10 +144,9 @@ def test_tarefa_tira_metricas_de_texto_quando_o_modelo_fixado_nao_responde():
 
 
 def test_fixar_modelo_desliga_os_reservas():
-    cliente = SimpleNamespace(provider="groq", groq_model="principal", groq_fallback_model="reserva",
-                              enable_ollama=True)
-    assert exp.fixar_modelo(cliente) == "groq:principal"
-    assert cliente.groq_fallback_model == "" and cliente.enable_ollama is False
+    cliente = SimpleNamespace(primary_model="principal", fallback_model="reserva")
+    assert exp.fixar_modelo(cliente) == "ollama:principal"
+    assert cliente.fallback_model == ""
 
 
 def test_taco_valor_no_texto_exige_alimento_e_valor_dentro_da_tolerancia():

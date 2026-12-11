@@ -74,7 +74,7 @@ def test_sintese_extrativa_so_produz_citacoes_validas():
 
 
 def _cliente_com_llm(resposta):
-    cliente = LocalLLMClient(enable_ollama=True, provider="ollama")
+    cliente = LocalLLMClient(enable_ollama=True)
     cliente.is_ollama_available = lambda: True
     cliente._call_ollama_model = lambda modelo, prompt: resposta
     return cliente

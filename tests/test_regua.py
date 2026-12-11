@@ -209,21 +209,21 @@ def test_resultado_separa_as_medidas_por_chat(pasta):
 
 
 def test_modelo_externo_sem_liberacao_e_recusado_sem_gravar(monkeypatch, tmp_path):
-    from src.agent import groq_json
+    from src.agent import deepseek
 
     monkeypatch.setattr(regua, "PASTA", tmp_path)
-    monkeypatch.setattr(groq_json, "ALLOW_EXTERNAL_LLM", False)
+    monkeypatch.setattr(deepseek, "ALLOW_EXTERNAL_LLM", False)
     assert regua.responder("dev", "externo_e1", modelo="externo") == 1
     assert not list(tmp_path.iterdir())
 
 
 def test_modelo_escolhido_vai_em_cada_mensagem_do_caso(monkeypatch, tmp_path):
     import src.chat.fabrica as fabrica
-    from src.agent import groq_json
+    from src.agent import deepseek
 
     monkeypatch.setattr(regua, "PASTA", tmp_path)
-    monkeypatch.setattr(groq_json, "ALLOW_EXTERNAL_LLM", True)
-    monkeypatch.setattr(groq_json, "DEEPSEEK_API_KEY", "chave-de-teste")
+    monkeypatch.setattr(deepseek, "ALLOW_EXTERNAL_LLM", True)
+    monkeypatch.setattr(deepseek, "DEEPSEEK_API_KEY", "chave-de-teste")
     monkeypatch.setattr(regua, "estado_do_git", lambda: {"commit": "x", "alterado": False})
     casos = {"dev": [{"id": "Q1", "chat": "nutricao", "pergunta": "e de noite?", "historico": ["ovo faz mal?"]}]}
     (tmp_path / "casos.json").write_text(json.dumps(casos), encoding="utf-8")

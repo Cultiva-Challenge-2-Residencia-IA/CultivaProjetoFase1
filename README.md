@@ -12,7 +12,7 @@ Os requisitos (RN, RF-A, RF-IA, RNF) e a arquitetura geral ficam no repositório
 - **Agente de Saúde Física:** 29 fontes aprovadas (issue #115), com reranker cross-encoder e guardrail da Lei 9.696/1998.
 - **Orquestração (ADR 0005):** o Chat geral (grafo em LangGraph com Orquestrador e Sincronizador) e os Chats de área, com Histórico, Fatos do Usuário e portões de segurança antes de qualquer agente: risco (léxico e camada LLM local), sinal de alerta, prompt injection e máscara de dados pessoais.
 - **Multimodal:** PDF, rótulo e foto de documento enviados pelo usuário, só em memória (RNF26), com citação literal por página e confirmação antes de salvar.
-- **Modelo:** LLM local pelo Ollama (`gemma4:e4b`, reserva `qwen2.5:7b`, ADR 0004). O Groq só é usado com liberação explícita (`ALLOW_EXTERNAL_LLM`, ADR 0003); sem LLM, a síntese é extrativa e determinística.
+- **Modelo:** LLM local pelo Ollama (`gemma4:e4b`, reserva `qwen2.5:7b`, ADR 0004). O DeepSeek só é usado quando a pessoa o escolhe, com liberação explícita (`ALLOW_EXTERNAL_LLM`, ADR 0003); sem LLM, a síntese é extrativa e determinística.
 - **Deploy:** a API roda num container numa VPS, com o LLM no Ollama de um computador com GPU, acessado por uma tailnet privada (issue #160, `infra/README.md`).
 - **Limites:** o portão de risco cobre só texto, e o léxico e a mensagem de acolhimento foram revisados pela equipe, sem profissional de saúde.
 
