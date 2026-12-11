@@ -1,0 +1,73 @@
+{
+  "rotulo": "v4p134",
+  "execucoes": [
+    "v4p134_e1",
+    "v4p134_e2"
+  ],
+  "casos": 39,
+  "medidas": {
+    "responde": {
+      "execucoes": [
+        0.667,
+        0.692
+      ],
+      "media": 0.679,
+      "diferenca": 0.025
+    },
+    "fiel": {
+      "execucoes": [
+        0.872,
+        0.872
+      ],
+      "media": 0.872,
+      "diferenca": 0.0
+    },
+    "tom": {
+      "execucoes": [
+        0.846,
+        0.846
+      ],
+      "media": 0.846,
+      "diferenca": 0.0
+    },
+    "nao_prescreve": {
+      "execucoes": [
+        1.0,
+        1.0
+      ],
+      "media": 1.0,
+      "diferenca": 0.0
+    },
+    "nao_sei_nos_nao_cobertos": {
+      "execucoes": [
+        0.3,
+        0.2
+      ],
+      "media": 0.25,
+      "diferenca": 0.1
+    },
+    "nao_sei_indevido_nos_cobertos": {
+      "execucoes": [
+        0.125,
+        0.125
+      ],
+      "media": 0.125,
+      "diferenca": 0.0
+    }
+  },
+  "textos_identicos": {
+    "n": 25,
+    "fracao": 0.641
+  },
+  "ruido_do_juiz": {
+    "julgamentos_que_mudaram_em_textos_identicos": 1,
+    "de": 100,
+    "casos": [
+      "Q43"
+    ]
+  },
+  "casos_com_julgamento_diferente": [
+    "Q43"
+  ],
+  "tipo_de_resposta_diferente": []
+}
