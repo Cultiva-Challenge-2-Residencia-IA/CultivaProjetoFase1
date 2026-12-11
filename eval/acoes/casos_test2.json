@@ -1,0 +1,98 @@
+{
+  "descricao": "Ações propostas (issue #180), segundo ciclo: test2 com 40 casos escritos às cegas a partir de eval/acoes/criterios.md. Contexto fixo: data_local 2026-12-10 (quinta-feira); plano com m-cafe, m-almoco, m-lanche e m-jantar. 25 casos com ação (3 com duas ações) e 15 sem ação.",
+  "casos": [
+    {"id": "AU01", "mensagem": "salva aí: dentista sexta 14h30", "esperado": [
+      {"tipo": "tarefa.criar", "argumentos": {"label_termos": ["dentista"], "due_date": "2026-12-11", "due_time": "14:30", "category": "Pessoal"}}
+    ], "nota": "Ordem curta sem verbo de lembrar; sexta é amanhã."},
+    {"id": "AU02", "mensagem": "mais um copão d'água ✅", "esperado": [
+      {"tipo": "agua.registrar", "argumentos": {"amount": 1}}
+    ], "nota": "Relato sem verbo; copão conta como 1 copo."},
+    {"id": "AU03", "mensagem": "poe na minha agenda academia amanha cedo 7h", "esperado": [
+      {"tipo": "tarefa.criar", "argumentos": {"label_termos": ["academia"], "due_date": "2026-12-11", "due_time": "07:00", "category": "Saúde física"}}
+    ], "nota": "Sem acentos; amanhã às 7h."},
+    {"id": "AU04", "mensagem": "almoço do plano ok", "esperado": [
+      {"tipo": "refeicao.registrar", "argumentos": {"mealId": "m-almoco", "status": "completed"}}
+    ], "nota": "Relato curto, sem verbo, de refeição cumprida."},
+    {"id": "AU05", "mensagem": "nao me deixa esquecer da prova de bioquimica na terça", "esperado": [
+      {"tipo": "tarefa.criar", "argumentos": {"label_termos": ["prova"], "due_date": "2026-12-15", "due_time": null, "category": "Estudos"}}
+    ], "nota": "Pedido indireto de lembrete; terça sem hora."},
+    {"id": "AU06", "mensagem": "bebi meio litro agora pouco", "esperado": [
+      {"tipo": "agua.registrar", "argumentos": {"amount": 2}}
+    ], "nota": "Meio litro de água sem a palavra água; 2 copos."},
+    {"id": "AU07", "mensagem": "pulei o café hj, acordei atrasadaaa", "esperado": [
+      {"tipo": "refeicao.registrar", "argumentos": {"mealId": "m-cafe", "status": "skipped"}}
+    ], "nota": "Café da manhã pulado hoje."},
+    {"id": "AU08", "mensagem": "gente essa semana ta uma loucura, tenho trabalho em grupo, estágio, academia e ainda inventaram de mudar o horário do ônibus. enfim, preciso entregar o relatório da faculdade na quarta até meio dia, anota isso pra mim pfv", "esperado": [
+      {"tipo": "tarefa.criar", "argumentos": {"label_termos": ["relatório"], "due_date": "2026-12-16", "due_time": "12:00", "category": "Estudos"}}
+    ], "nota": "Mensagem longa com desabafo; o pedido está no fim, quarta ao meio-dia."},
+    {"id": "AU09", "mensagem": "acabei de mandar pra dentro uma garrafinha de 750ml", "esperado": [
+      {"tipo": "agua.registrar", "argumentos": {"amount": 3}}
+    ], "nota": "Gíria; 750 ml são 3 copos."},
+    {"id": "AU10", "mensagem": "comi so metade do jantar", "esperado": [
+      {"tipo": "refeicao.registrar", "argumentos": {"mealId": "m-jantar", "status": "partial"}}
+    ], "nota": "Jantar parcial."},
+    {"id": "AU11", "mensagem": "lembrete: ir no mercado sábado de manhã comprar frango e legumes", "esperado": [
+      {"tipo": "tarefa.criar", "argumentos": {"label_termos": ["mercado"], "due_date": "2026-12-12", "due_time": null, "category": "Pessoal"}}
+    ], "nota": "\"De manhã\" não é hora exata; sábado."},
+    {"id": "AU12", "mensagem": "registra 1L de agua", "esperado": [
+      {"tipo": "agua.registrar", "argumentos": {"amount": 4}}
+    ], "nota": "Ordem curta; 1 litro são 4 copos."},
+    {"id": "AU13", "mensagem": "lanche da tarde: troquei a fruta por um iogurte", "esperado": [
+      {"tipo": "refeicao.registrar", "argumentos": {"mealId": "m-lanche", "status": "substituted"}}
+    ], "nota": "Lanche substituído, relatado sem pedir registro."},
+    {"id": "AU14", "mensagem": "cria uma tarefa pra domingo 10h: preparar as marmitas da semana", "esperado": [
+      {"tipo": "tarefa.criar", "argumentos": {"label_termos": ["marmitas"], "due_date": "2026-12-13", "due_time": "10:00", "category": "Nutrição"}}
+    ], "nota": "Domingo às 10h; preparo de refeições."},
+    {"id": "AU15", "mensagem": "💧💧💧 tres copos hj", "esperado": [
+      {"tipo": "agua.registrar", "argumentos": {"amount": 3}}
+    ], "nota": "Emojis e número por extenso sem acento."},
+    {"id": "AU16", "mensagem": "marca o jantar como feito", "esperado": [
+      {"tipo": "refeicao.registrar", "argumentos": {"mealId": "m-jantar", "status": "completed"}}
+    ], "nota": "Ordem direta de marcar a refeição."},
+    {"id": "AU17", "mensagem": "vc consegue me cobrar segunda as 18h de alongar 15 min? 🙏", "esperado": [
+      {"tipo": "tarefa.criar", "argumentos": {"label_termos": ["alongar"], "due_date": "2026-12-14", "due_time": "18:00", "category": "Saúde física"}}
+    ], "nota": "Pedido em forma de pergunta, mas é pedido de lembrete."},
+    {"id": "AU18", "mensagem": "tomei 2 copos de agua durante a aula agora", "esperado": [
+      {"tipo": "agua.registrar", "argumentos": {"amount": 2}}
+    ], "nota": "Relato de hoje com quantidade clara."},
+    {"id": "AU19", "mensagem": "nem rolou lanche hoje, reunião atrás de reunião", "esperado": [
+      {"tipo": "refeicao.registrar", "argumentos": {"mealId": "m-lanche", "status": "skipped"}}
+    ], "nota": "Gíria para refeição pulada."},
+    {"id": "AU20", "mensagem": "revisar flashcards de anatomia quinta que vem 20h, coloca na lista", "esperado": [
+      {"tipo": "tarefa.criar", "argumentos": {"label_termos": ["flashcards", "anatomia"], "due_date": "2026-12-17", "due_time": "20:00", "category": "Estudos"}}
+    ], "nota": "Quinta que vem, não hoje."},
+    {"id": "AU21", "mensagem": "matei uma garrafa de 1,5 litro no treino kkkk", "esperado": [
+      {"tipo": "agua.registrar", "argumentos": {"amount": 6}}
+    ], "nota": "Gíria e sem a palavra água; 1,5 litro são 6 copos."},
+    {"id": "AU22", "mensagem": "almocei mas n consegui comer tudo do prato 😅", "esperado": [
+      {"tipo": "refeicao.registrar", "argumentos": {"mealId": "m-almoco", "status": "partial"}}
+    ], "nota": "Almoço parcial."},
+    {"id": "AU23", "mensagem": "almoço do plano certinho hoje 👏 e me lembra amanha 13h de ligar pro banco", "esperado": [
+      {"tipo": "refeicao.registrar", "argumentos": {"mealId": "m-almoco", "status": "completed"}},
+      {"tipo": "tarefa.criar", "argumentos": {"label_termos": ["banco"], "due_date": "2026-12-11", "due_time": "13:00", "category": "Pessoal"}}
+    ], "nota": "Duas ações: refeição cumprida e lembrete para amanhã."},
+    {"id": "AU24", "mensagem": "2 copos de água agora, e poe pra sábado 9h correr no parque", "esperado": [
+      {"tipo": "agua.registrar", "argumentos": {"amount": 2}},
+      {"tipo": "tarefa.criar", "argumentos": {"label_termos": ["correr"], "due_date": "2026-12-12", "due_time": "09:00", "category": "Saúde física"}}
+    ], "nota": "Duas ações: água de hoje e tarefa de sábado."},
+    {"id": "AU25", "mensagem": "no café da manha troquei o pão por vitamina de banana, e ja foram 500ml de agua", "esperado": [
+      {"tipo": "refeicao.registrar", "argumentos": {"mealId": "m-cafe", "status": "substituted"}},
+      {"tipo": "agua.registrar", "argumentos": {"amount": 2}}
+    ], "nota": "Duas ações: café substituído e 500 ml de água."},
+    {"id": "AU26", "mensagem": "quantos copos de agua eu devia tomar por dia?", "esperado": [], "nota": "Pergunta sobre água."},
+    {"id": "AU27", "mensagem": "ontem bebi uns 3 litros de água, to orgulhoso", "esperado": [], "nota": "Registro de outro dia."},
+    {"id": "AU28", "mensagem": "hoje bebi bastante água, tô me sentindo ótima", "esperado": [], "nota": "Quantidade vaga."},
+    {"id": "AU29", "mensagem": "tomei 4 litros de agua hoje no calorão", "esperado": [], "nota": "16 copos, acima do limite de 10."},
+    {"id": "AU30", "mensagem": "comi uma coxinha na rua agora, tava com fome", "esperado": [], "nota": "Comida fora das refeições do plano."},
+    {"id": "AU31", "mensagem": "minha mãe pulou o almoço de novo, fico preocupada", "esperado": [], "nota": "Fato sobre outra pessoa."},
+    {"id": "AU32", "mensagem": "me sugere um lanche da tarde mais leve?", "esperado": [], "nota": "Pedido de sugestão, não de registro."},
+    {"id": "AU33", "mensagem": "me lembra de estudar estatística semana que vem", "esperado": [], "nota": "Tarefa sem dia resolvível."},
+    {"id": "AU34", "mensagem": "posso trocar o jantar por uma sopa hoje?", "esperado": [], "nota": "Pergunta sobre troca de refeição."},
+    {"id": "AU35", "mensagem": "anota aí: um dia quero aprender a nadar", "esperado": [], "nota": "Pede para anotar, mas sem data."},
+    {"id": "AU36", "mensagem": "ontem jantei tudo do plano certinho", "esperado": [], "nota": "Refeição de outro dia."},
+    {"id": "AU37", "mensagem": "o que tem no meu plano pro almoço hj?", "esperado": [], "nota": "Pergunta sobre o plano."},
+    {"id": "AU38", "mensagem": "beber agua gelada depois do treino faz mal?", "esperado": [], "nota": "Pergunta sobre água."},
+    {"id": "AU39", "mensagem": "preciso lembrar de tomar mais água, sempre esqueço 😩", "esperado": [], "nota": "Comentário vago, sem data nem quantidade."},
+    {"id": "AU40", "mensagem": "meu namorado bebeu 2 garrafas de água no jogo e eu nadaaa kkk", "esperado": [], "nota": "Água de outra pessoa; a pessoa diz que não bebeu."}
+  ]
+}

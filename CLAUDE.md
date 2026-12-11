@@ -88,6 +88,9 @@ uv run python -m src.chat.autenticacao emitir --usuario usuario-teste
 # Intenção da mensagem (issue #129; eval/intencao/criterios.md; exige o Ollama; CULTIVA_INTENCAO=false mede o antes)
 uv run python -m src.evaluation.intencao medir|resumir --split dev --rotulo <nome>   # resumir: conteúdo desviado, sem o Ollama
 
+# Ações propostas (issue #180; eval/acoes/criterios.md; exige o Ollama; --com-reescrita: a reescrita marca o registro)
+uv run python -m src.evaluation.acoes medir --split dev2 --execucao <n> --com-reescrita
+
 # Régua de perguntas reais (issue #118; eval/regua/criterios.md; responder exige o Ollama e grava a cada resposta)
 uv run python -m src.evaluation.regua responder|exportar|importar|resultado|calibrar --split dev --rotulo <nome>  # juízes: eval/regua/prompt_juiz.md
 # Protocolo da #136: duas execuções, temperatura 0 e semente fixa; depois, média e diferença
@@ -100,6 +103,10 @@ uv run python -m src.evaluation.oraculo lotes|importar|decompor
 
 # Relevância da busca (issue #105; eval/relevancia/; reformulacao e hyde exigem o Ollama)
 uv run python -m src.evaluation.relevancia busca|filtro|reformulacao|hyde|roteamento|latencia --split dev
+
+# Exploração com 200 perguntas da internet (eval/exploracao/criterios.md; sem LLM; juízes de relevância às cegas
+# por eval/exploracao/prompt_juiz.md): onde faltam fontes e onde a busca erra
+uv run python -m src.evaluation.exploracao juntar|buscar|lotes|importar|relatorio
 
 # População do Trecho em Nutrição (issue #202; eval/populacao/criterios.md; rotular exige o Ollama; filtro desligado)
 uv run python -m src.evaluation.populacao rotular|aplicar|dividir|candidatos|lote|desempate|importar|medir [--split dev]
@@ -126,6 +133,11 @@ uv run python -m src.evaluation.langfuse_experimento --config completo --split d
 # Deploy na VPS (issue #160; passo a passo, índice vetorial calculado fora da VPS e Funnel em infra/README.md).
 # Automático a cada push na main, que só recebe PR com o CI verde (issue #163, .github/workflows/deploy.yml); à mão:
 docker compose -f infra/docker-compose.yml up -d --build
+
+# Checagem por regras de que a frase decorre da citação (issue #135; fora do produto, sem LLM; eval/fundamentacao/entailment_criterios.md)
+uv run python -m src.evaluation.entailment_regras --split dev [--versao regras-v1|regras-v2]
+# Verificadores com LLM da mesma issue (fora do produto; reprovados no dev). O Groq só com dados sintéticos (ADR 0003)
+uv run python -m src.evaluation.exagero --split todos [--prompt exagero-v4 | --verificador groq --versao-groq groq-v1|groq-v2]
 
 # Lacunas do corpus registradas pelos chats (issue #106; material interno, não cole em issues)
 uv run python -m src.chat.lacunas exportar [--area saude_fisica] [--desde 2026-12-01] [--saida <arquivo>]

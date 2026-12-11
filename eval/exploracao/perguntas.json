@@ -1,0 +1,1802 @@
+[
+  {
+    "id": "E001",
+    "pergunta": "comer um ovo todo dia sobe o colesterol ou isso é mito?",
+    "area_provavel": "nutricao",
+    "tema": "ovo e colesterol",
+    "tipo": "geral",
+    "origem": "tuasaude.com",
+    "coleta": "coleta_nutricao.json"
+  },
+  {
+    "id": "E002",
+    "pergunta": "dá pra comer uma dúzia de ovos num dia só? posso?",
+    "area_provavel": "nutricao",
+    "tema": "quantidade de ovos",
+    "tipo": "individual",
+    "origem": "pt.quora.com",
+    "coleta": "coleta_nutricao.json"
+  },
+  {
+    "id": "E003",
+    "pergunta": "por que aqui no Brasil não recomendam comer ovo cru se em outros países o pessoal come?",
+    "area_provavel": "nutricao",
+    "tema": "ovo cru",
+    "tipo": "geral",
+    "origem": "pt.quora.com",
+    "coleta": "coleta_nutricao.json"
+  },
+  {
+    "id": "E004",
+    "pergunta": "precisa mesmo fazer aqueles lanchinhos entre as refeições?",
+    "area_provavel": "nutricao",
+    "tema": "lanches intermediários",
+    "tipo": "geral",
+    "origem": "vitat.com.br",
+    "coleta": "coleta_nutricao.json"
+  },
+  {
+    "id": "E005",
+    "pergunta": "pra emagrecer eu tenho que cortar carboidrato?",
+    "area_provavel": "nutricao",
+    "tema": "carboidrato e emagrecimento",
+    "tipo": "geral",
+    "origem": "vitat.com.br",
+    "coleta": "coleta_nutricao.json"
+  },
+  {
+    "id": "E006",
+    "pergunta": "produto diet ou light é sempre a melhor escolha?",
+    "area_provavel": "nutricao",
+    "tema": "diet e light",
+    "tipo": "geral",
+    "origem": "vitat.com.br",
+    "coleta": "coleta_nutricao.json"
+  },
+  {
+    "id": "E007",
+    "pergunta": "whey é obrigatório ou dá pra viver sem suplemento?",
+    "area_provavel": "as_duas",
+    "tema": "necessidade de whey",
+    "tipo": "geral",
+    "origem": "vitat.com.br",
+    "coleta": "coleta_nutricao.json"
+  },
+  {
+    "id": "E008",
+    "pergunta": "quantos gramas de proteína por dose um whey bom tem que ter?",
+    "area_provavel": "nutricao",
+    "tema": "qualidade do whey",
+    "tipo": "geral",
+    "origem": "pelando.com.br",
+    "coleta": "coleta_nutricao.json"
+  },
+  {
+    "id": "E009",
+    "pergunta": "comecei a malhar agora, qual creatina compro sem gastar muito?",
+    "area_provavel": "as_duas",
+    "tema": "escolha de creatina",
+    "tipo": "individual",
+    "origem": "pelando.com.br",
+    "coleta": "coleta_nutricao.json"
+  },
+  {
+    "id": "E010",
+    "pergunta": "quero perder peso e ganhar um pouco de massa, como compro suplemento barato pra isso?",
+    "area_provavel": "as_duas",
+    "tema": "suplementos baratos",
+    "tipo": "individual",
+    "origem": "pelando.com.br",
+    "coleta": "coleta_nutricao.json"
+  },
+  {
+    "id": "E011",
+    "pergunta": "tem algum app ou site confiável pra montar minha dieta?",
+    "area_provavel": "nutricao",
+    "tema": "app de dieta",
+    "tipo": "individual",
+    "origem": "pelando.com.br",
+    "coleta": "coleta_nutricao.json"
+  },
+  {
+    "id": "E012",
+    "pergunta": "whey e creatina podem fazer mal pra saúde?",
+    "area_provavel": "nutricao",
+    "tema": "segurança de suplementos",
+    "tipo": "geral",
+    "origem": "cnnbrasil.com.br",
+    "coleta": "coleta_nutricao.json"
+  },
+  {
+    "id": "E013",
+    "pergunta": "se é pra escolher um só, vale mais investir em whey ou em creatina?",
+    "area_provavel": "as_duas",
+    "tema": "whey ou creatina",
+    "tipo": "geral",
+    "origem": "metropoles.com",
+    "coleta": "coleta_nutricao.json"
+  },
+  {
+    "id": "E014",
+    "pergunta": "creatina dá músculo de verdade ou é só água retida?",
+    "area_provavel": "as_duas",
+    "tema": "efeito da creatina",
+    "tipo": "geral",
+    "origem": "pt.quora.com",
+    "coleta": "coleta_nutricao.json"
+  },
+  {
+    "id": "E015",
+    "pergunta": "sou magrelo e não ganho massa, tomo hipercalórico, creatina ou whey?",
+    "area_provavel": "as_duas",
+    "tema": "suplemento para ganhar massa",
+    "tipo": "individual",
+    "origem": "pt.quora.com",
+    "coleta": "coleta_nutricao.json"
+  },
+  {
+    "id": "E016",
+    "pergunta": "esqueci a creatina no horário de sempre e só tomei de tarde, perco resultado?",
+    "area_provavel": "nutricao",
+    "tema": "horário da creatina",
+    "tipo": "individual",
+    "origem": "pt.quora.com",
+    "coleta": "coleta_nutricao.json"
+  },
+  {
+    "id": "E017",
+    "pergunta": "qual o melhor suplemento pra emagrecer?",
+    "area_provavel": "nutricao",
+    "tema": "suplemento para emagrecer",
+    "tipo": "geral",
+    "origem": "pt.quora.com",
+    "coleta": "coleta_nutricao.json"
+  },
+  {
+    "id": "E018",
+    "pergunta": "como faço pra perder barriga?",
+    "area_provavel": "as_duas",
+    "tema": "perder barriga",
+    "tipo": "individual",
+    "origem": "pt.quora.com",
+    "coleta": "coleta_nutricao.json"
+  },
+  {
+    "id": "E019",
+    "pergunta": "quais as dicas e truques pra emagrecer rápido?",
+    "area_provavel": "nutricao",
+    "tema": "emagrecer rápido",
+    "tipo": "geral",
+    "origem": "pt.quora.com",
+    "coleta": "coleta_nutricao.json"
+  },
+  {
+    "id": "E020",
+    "pergunta": "sou adolescente e quero emagrecer, o que eu faço?",
+    "area_provavel": "as_duas",
+    "tema": "emagrecimento adolescente",
+    "tipo": "individual",
+    "origem": "pt.quora.com",
+    "coleta": "coleta_nutricao.json"
+  },
+  {
+    "id": "E021",
+    "pergunta": "comer de 3 em 3 horas ou jejum intermitente, o que emagrece melhor?",
+    "area_provavel": "nutricao",
+    "tema": "fracionamento vs jejum",
+    "tipo": "geral",
+    "origem": "pt.quora.com",
+    "coleta": "coleta_nutricao.json"
+  },
+  {
+    "id": "E022",
+    "pergunta": "se eu fizer jejum intermitente mas comer a mesma quantidade, emagreço?",
+    "area_provavel": "nutricao",
+    "tema": "jejum e calorias",
+    "tipo": "individual",
+    "origem": "pt.quora.com",
+    "coleta": "coleta_nutricao.json"
+  },
+  {
+    "id": "E023",
+    "pergunta": "dá pra ganhar músculo fazendo jejum ou comendo uma vez por dia?",
+    "area_provavel": "as_duas",
+    "tema": "jejum e hipertrofia",
+    "tipo": "geral",
+    "origem": "pt.quora.com",
+    "coleta": "coleta_nutricao.json"
+  },
+  {
+    "id": "E024",
+    "pergunta": "é saudável fazer jejum todo dia, tipo só uma refeição?",
+    "area_provavel": "nutricao",
+    "tema": "uma refeição diária",
+    "tipo": "geral",
+    "origem": "pt.quora.com",
+    "coleta": "coleta_nutricao.json"
+  },
+  {
+    "id": "E025",
+    "pergunta": "fico muitas horas em jejum e depois como sem controle, que problema é esse?",
+    "area_provavel": "fora",
+    "tema": "jejum e compulsão",
+    "tipo": "individual",
+    "origem": "pt.quora.com",
+    "coleta": "coleta_nutricao.json"
+  },
+  {
+    "id": "E026",
+    "pergunta": "quem é alérgico ao leite pode comer coisa escrita sem lactose?",
+    "area_provavel": "nutricao",
+    "tema": "alergia vs intolerância",
+    "tipo": "geral",
+    "origem": "pt.quora.com",
+    "coleta": "coleta_nutricao.json"
+  },
+  {
+    "id": "E027",
+    "pergunta": "sou intolerante à lactose, posso tomar hipercalórico com proteína do soro?",
+    "area_provavel": "nutricao",
+    "tema": "lactose e suplemento",
+    "tipo": "individual",
+    "origem": "pt.quora.com",
+    "coleta": "coleta_nutricao.json"
+  },
+  {
+    "id": "E028",
+    "pergunta": "tomo leite todo dia, isso é bom ou ruim? fortalece mesmo o osso?",
+    "area_provavel": "nutricao",
+    "tema": "leite diário",
+    "tipo": "individual",
+    "origem": "pt.quora.com",
+    "coleta": "coleta_nutricao.json"
+  },
+  {
+    "id": "E029",
+    "pergunta": "faz mal comer maçã e tomar leite junto?",
+    "area_provavel": "nutricao",
+    "tema": "combinação de alimentos",
+    "tipo": "geral",
+    "origem": "pt.quora.com",
+    "coleta": "coleta_nutricao.json"
+  },
+  {
+    "id": "E030",
+    "pergunta": "como a pessoa descobre que tem intolerância à lactose? quais os sintomas?",
+    "area_provavel": "nutricao",
+    "tema": "sintomas de intolerância",
+    "tipo": "geral",
+    "origem": "pt.quora.com",
+    "coleta": "coleta_nutricao.json"
+  },
+  {
+    "id": "E031",
+    "pergunta": "o que é pior pra saúde: doce, salgado ou massa?",
+    "area_provavel": "nutricao",
+    "tema": "doce, salgado ou massa",
+    "tipo": "geral",
+    "origem": "pt.quora.com",
+    "coleta": "coleta_nutricao.json"
+  },
+  {
+    "id": "E032",
+    "pergunta": "por que açúcar faz mal?",
+    "area_provavel": "nutricao",
+    "tema": "açúcar",
+    "tipo": "geral",
+    "origem": "pt.quora.com",
+    "coleta": "coleta_nutricao.json"
+  },
+  {
+    "id": "E033",
+    "pergunta": "comer muita fruta, que é açúcar natural, faz mal?",
+    "area_provavel": "nutricao",
+    "tema": "açúcar das frutas",
+    "tipo": "geral",
+    "origem": "pt.quora.com",
+    "coleta": "coleta_nutricao.json"
+  },
+  {
+    "id": "E034",
+    "pergunta": "é certo cortar totalmente sal e açúcar da comida?",
+    "area_provavel": "nutricao",
+    "tema": "cortar sal e açúcar",
+    "tipo": "geral",
+    "origem": "pt.quora.com",
+    "coleta": "coleta_nutricao.json"
+  },
+  {
+    "id": "E035",
+    "pergunta": "por que dizem que sal diminui a expectativa de vida?",
+    "area_provavel": "nutricao",
+    "tema": "sal",
+    "tipo": "geral",
+    "origem": "pt.quora.com",
+    "coleta": "coleta_nutricao.json"
+  },
+  {
+    "id": "E036",
+    "pergunta": "comer miojo uma vez por semana faz mal?",
+    "area_provavel": "nutricao",
+    "tema": "macarrão instantâneo",
+    "tipo": "geral",
+    "origem": "pt.quora.com",
+    "coleta": "coleta_nutricao.json"
+  },
+  {
+    "id": "E037",
+    "pergunta": "se eu tomar bastante proteína sem treinar, ganho músculo?",
+    "area_provavel": "as_duas",
+    "tema": "proteína sem treino",
+    "tipo": "individual",
+    "origem": "pt.quora.com",
+    "coleta": "coleta_nutricao.json"
+  },
+  {
+    "id": "E038",
+    "pergunta": "qual o jeito mais barato de bater uns 100 g de proteína por dia?",
+    "area_provavel": "nutricao",
+    "tema": "proteína barata",
+    "tipo": "geral",
+    "origem": "pt.quora.com",
+    "coleta": "coleta_nutricao.json"
+  },
+  {
+    "id": "E039",
+    "pergunta": "como eu calculo quanta proteína preciso comer por dia?",
+    "area_provavel": "nutricao",
+    "tema": "cálculo de proteína",
+    "tipo": "individual",
+    "origem": "pt.quora.com",
+    "coleta": "coleta_nutricao.json"
+  },
+  {
+    "id": "E040",
+    "pergunta": "sou muito magro e já tentei de tudo pra engordar, o que mais posso fazer?",
+    "area_provavel": "nutricao",
+    "tema": "ganhar peso",
+    "tipo": "individual",
+    "origem": "pt.quora.com",
+    "coleta": "coleta_nutricao.json"
+  },
+  {
+    "id": "E041",
+    "pergunta": "proteína é melhor antes, depois do treino ou no dia seguinte?",
+    "area_provavel": "as_duas",
+    "tema": "horário da proteína",
+    "tipo": "geral",
+    "origem": "pt.quora.com",
+    "coleta": "coleta_nutricao.json"
+  },
+  {
+    "id": "E042",
+    "pergunta": "vegano e vegetariano têm falta de proteína mesmo?",
+    "area_provavel": "nutricao",
+    "tema": "proteína vegetariana",
+    "tipo": "geral",
+    "origem": "pt.quora.com",
+    "coleta": "coleta_nutricao.json"
+  },
+  {
+    "id": "E043",
+    "pergunta": "como vegano consegue todos os nutrientes? precisa suplementar?",
+    "area_provavel": "nutricao",
+    "tema": "nutrientes no veganismo",
+    "tipo": "geral",
+    "origem": "pt.quora.com",
+    "coleta": "coleta_nutricao.json"
+  },
+  {
+    "id": "E044",
+    "pergunta": "dá pra ganhar massa muscular sendo vegetariano?",
+    "area_provavel": "as_duas",
+    "tema": "vegetariano e hipertrofia",
+    "tipo": "individual",
+    "origem": "pt.quora.com",
+    "coleta": "coleta_nutricao.json"
+  },
+  {
+    "id": "E045",
+    "pergunta": "a gente precisa mesmo comer carne pra ser saudável?",
+    "area_provavel": "nutricao",
+    "tema": "necessidade de carne",
+    "tipo": "geral",
+    "origem": "pt.quora.com",
+    "coleta": "coleta_nutricao.json"
+  },
+  {
+    "id": "E046",
+    "pergunta": "quem é diabético ou pré-diabético não pode comer pizza nunca? uma fatia no fim de semana pode?",
+    "area_provavel": "nutricao",
+    "tema": "diabetes e pizza",
+    "tipo": "geral",
+    "origem": "pt.quora.com",
+    "coleta": "coleta_nutricao.json"
+  },
+  {
+    "id": "E047",
+    "pergunta": "quem tem pré-diabetes pode comer arroz e feijão?",
+    "area_provavel": "nutricao",
+    "tema": "pré-diabetes",
+    "tipo": "geral",
+    "origem": "pt.quora.com",
+    "coleta": "coleta_nutricao.json"
+  },
+  {
+    "id": "E048",
+    "pergunta": "além de pão, massa e açúcar, o que mais diabético deve evitar?",
+    "area_provavel": "nutricao",
+    "tema": "alimentos e diabetes",
+    "tipo": "geral",
+    "origem": "pt.quora.com",
+    "coleta": "coleta_nutricao.json"
+  },
+  {
+    "id": "E049",
+    "pergunta": "quais alimentos são melhores pra quem tem pressão alta?",
+    "area_provavel": "nutricao",
+    "tema": "pressão alta",
+    "tipo": "geral",
+    "origem": "pt.quora.com",
+    "coleta": "coleta_nutricao.json"
+  },
+  {
+    "id": "E050",
+    "pergunta": "jantar depois das 22h faz mal mesmo?",
+    "area_provavel": "nutricao",
+    "tema": "jantar tarde",
+    "tipo": "geral",
+    "origem": "pt.quora.com",
+    "coleta": "coleta_nutricao.json"
+  },
+  {
+    "id": "E051",
+    "pergunta": "qual horário limite pra comer à noite sem prejudicar a saúde?",
+    "area_provavel": "nutricao",
+    "tema": "horário das refeições",
+    "tipo": "geral",
+    "origem": "pt.quora.com",
+    "coleta": "coleta_nutricao.json"
+  },
+  {
+    "id": "E052",
+    "pergunta": "só janto e quase nunca almoço, isso faz mal?",
+    "area_provavel": "nutricao",
+    "tema": "pular refeição",
+    "tipo": "individual",
+    "origem": "pt.quora.com",
+    "coleta": "coleta_nutricao.json"
+  },
+  {
+    "id": "E053",
+    "pergunta": "é melhor dormir com fome ou comer alguma coisa de noite?",
+    "area_provavel": "nutricao",
+    "tema": "comer antes de dormir",
+    "tipo": "geral",
+    "origem": "pt.quora.com",
+    "coleta": "coleta_nutricao.json"
+  },
+  {
+    "id": "E054",
+    "pergunta": "dormir mal faz engordar?",
+    "area_provavel": "nutricao",
+    "tema": "sono e peso",
+    "tipo": "geral",
+    "origem": "pt.quora.com",
+    "coleta": "coleta_nutricao.json"
+  },
+  {
+    "id": "E055",
+    "pergunta": "beber litros e litros de água por dia, tipo 8 litros, pode fazer mal pro rim?",
+    "area_provavel": "nutricao",
+    "tema": "excesso de água",
+    "tipo": "geral",
+    "origem": "pt.quora.com",
+    "coleta": "coleta_nutricao.json"
+  },
+  {
+    "id": "E056",
+    "pergunta": "qual o ultraprocessado que mais faz mal?",
+    "area_provavel": "nutricao",
+    "tema": "ultraprocessados",
+    "tipo": "geral",
+    "origem": "pt.quora.com",
+    "coleta": "coleta_nutricao.json"
+  },
+  {
+    "id": "E057",
+    "pergunta": "o que são esses aditivos com nome de código que aparecem na lista de ingredientes?",
+    "area_provavel": "nutricao",
+    "tema": "aditivos alimentares",
+    "tipo": "geral",
+    "origem": "pt.quora.com",
+    "coleta": "coleta_nutricao.json"
+  },
+  {
+    "id": "E058",
+    "pergunta": "o que significa aquela lupa de 'alto em' na frente da embalagem?",
+    "area_provavel": "nutricao",
+    "tema": "rotulagem frontal",
+    "tipo": "geral",
+    "origem": "tudogostoso.com.br",
+    "coleta": "coleta_nutricao.json"
+  },
+  {
+    "id": "E059",
+    "pergunta": "em qual refeição o pão engorda menos?",
+    "area_provavel": "nutricao",
+    "tema": "pão e horário",
+    "tipo": "geral",
+    "origem": "pt.quora.com",
+    "coleta": "coleta_nutricao.json"
+  },
+  {
+    "id": "E060",
+    "pergunta": "pão integral engorda mais que o branco? é verdade?",
+    "area_provavel": "nutricao",
+    "tema": "pão integral",
+    "tipo": "geral",
+    "origem": "pt.quora.com",
+    "coleta": "coleta_nutricao.json"
+  },
+  {
+    "id": "E061",
+    "pergunta": "qual a diferença entre low carb e cetogênica?",
+    "area_provavel": "nutricao",
+    "tema": "low carb vs cetogênica",
+    "tipo": "geral",
+    "origem": "pt.quora.com",
+    "coleta": "coleta_nutricao.json"
+  },
+  {
+    "id": "E062",
+    "pergunta": "low carb funciona mesmo?",
+    "area_provavel": "nutricao",
+    "tema": "dieta low carb",
+    "tipo": "geral",
+    "origem": "pt.quora.com",
+    "coleta": "coleta_nutricao.json"
+  },
+  {
+    "id": "E063",
+    "pergunta": "o que grávida deve evitar comer e o que é proibido de vez?",
+    "area_provavel": "nutricao",
+    "tema": "alimentação na gestação",
+    "tipo": "geral",
+    "origem": "pt.quora.com",
+    "coleta": "coleta_nutricao.json"
+  },
+  {
+    "id": "E064",
+    "pergunta": "queijo não pasteurizado na gravidez fica liberado se eu derreter?",
+    "area_provavel": "nutricao",
+    "tema": "queijo na gravidez",
+    "tipo": "individual",
+    "origem": "pt.quora.com",
+    "coleta": "coleta_nutricao.json"
+  },
+  {
+    "id": "E065",
+    "pergunta": "como parar com a compulsão por doce?",
+    "area_provavel": "nutricao",
+    "tema": "vontade de doce",
+    "tipo": "individual",
+    "origem": "pt.quora.com",
+    "coleta": "coleta_nutricao.json"
+  },
+  {
+    "id": "E066",
+    "pergunta": "ansiedade engorda mesmo?",
+    "area_provavel": "fora",
+    "tema": "ansiedade e peso",
+    "tipo": "geral",
+    "origem": "pt.quora.com",
+    "coleta": "coleta_nutricao.json"
+  },
+  {
+    "id": "E067",
+    "pergunta": "como saber se é fome de verdade, vontade ou compulsão?",
+    "area_provavel": "nutricao",
+    "tema": "fome e compulsão",
+    "tipo": "geral",
+    "origem": "pt.quora.com",
+    "coleta": "coleta_nutricao.json"
+  },
+  {
+    "id": "E068",
+    "pergunta": "como comer menos sem passar fome?",
+    "area_provavel": "nutricao",
+    "tema": "saciedade",
+    "tipo": "individual",
+    "origem": "pt.quora.com",
+    "coleta": "coleta_nutricao.json"
+  },
+  {
+    "id": "E069",
+    "pergunta": "como comer saudável gastando pouco?",
+    "area_provavel": "nutricao",
+    "tema": "orçamento e alimentação",
+    "tipo": "geral",
+    "origem": "pt.quora.com",
+    "coleta": "coleta_nutricao.json"
+  },
+  {
+    "id": "E070",
+    "pergunta": "dá pra fazer mercado com 100 reais e passar o mês bem?",
+    "area_provavel": "nutricao",
+    "tema": "compras com pouco dinheiro",
+    "tipo": "individual",
+    "origem": "pt.quora.com",
+    "coleta": "coleta_nutricao.json"
+  },
+  {
+    "id": "E071",
+    "pergunta": "comer banana todo dia é bom?",
+    "area_provavel": "nutricao",
+    "tema": "banana diária",
+    "tipo": "geral",
+    "origem": "pt.quora.com",
+    "coleta": "coleta_nutricao.json"
+  },
+  {
+    "id": "E072",
+    "pergunta": "acabei de descobrir colesterol alto, o que devo comer se já como direitinho?",
+    "area_provavel": "nutricao",
+    "tema": "colesterol alto",
+    "tipo": "individual",
+    "origem": "pt.quora.com",
+    "coleta": "coleta_nutricao.json"
+  },
+  {
+    "id": "E073",
+    "pergunta": "o que é mais saudável: manteiga, margarina ou requeijão?",
+    "area_provavel": "nutricao",
+    "tema": "manteiga ou margarina",
+    "tipo": "geral",
+    "origem": "pt.quora.com",
+    "coleta": "coleta_nutricao.json"
+  },
+  {
+    "id": "E074",
+    "pergunta": "óleo de coco é mais saudável que azeite?",
+    "area_provavel": "nutricao",
+    "tema": "óleo de coco",
+    "tipo": "geral",
+    "origem": "pt.quora.com",
+    "coleta": "coleta_nutricao.json"
+  },
+  {
+    "id": "E075",
+    "pergunta": "quais alimentos têm mais fibra?",
+    "area_provavel": "nutricao",
+    "tema": "alimentos com fibras",
+    "tipo": "geral",
+    "origem": "pt.quora.com",
+    "coleta": "coleta_nutricao.json"
+  },
+  {
+    "id": "E076",
+    "pergunta": "multivitamínico funciona ou é dinheiro jogado fora?",
+    "area_provavel": "nutricao",
+    "tema": "multivitamínicos",
+    "tipo": "geral",
+    "origem": "pt.quora.com",
+    "coleta": "coleta_nutricao.json"
+  },
+  {
+    "id": "E077",
+    "pergunta": "comecei um multivitamínico e o xixi ficou amarelo forte, paro de tomar?",
+    "area_provavel": "nutricao",
+    "tema": "efeito de vitaminas",
+    "tipo": "individual",
+    "origem": "pt.quora.com",
+    "coleta": "coleta_nutricao.json"
+  },
+  {
+    "id": "E078",
+    "pergunta": "como tratar anemia sem o sulfato ferroso que me faz mal ao estômago?",
+    "area_provavel": "fora",
+    "tema": "anemia sem remédio",
+    "tipo": "individual",
+    "origem": "pt.quora.com",
+    "coleta": "coleta_nutricao.json"
+  },
+  {
+    "id": "E079",
+    "pergunta": "quantas calorias tenho que comer pra perder 2 kg por semana?",
+    "area_provavel": "nutricao",
+    "tema": "calorias para emagrecer",
+    "tipo": "individual",
+    "origem": "pt.quora.com",
+    "coleta": "coleta_nutricao.json"
+  },
+  {
+    "id": "E080",
+    "pergunta": "como calculo a porcentagem de carbo, proteína e gordura na dieta flexível?",
+    "area_provavel": "nutricao",
+    "tema": "cálculo de macros",
+    "tipo": "individual",
+    "origem": "pt.quora.com",
+    "coleta": "coleta_nutricao.json"
+  },
+  {
+    "id": "E081",
+    "pergunta": "e se eu comer só umas 300 a 500 calorias por dia por alguns meses?",
+    "area_provavel": "nutricao",
+    "tema": "restrição extrema",
+    "tipo": "individual",
+    "origem": "pt.quora.com",
+    "coleta": "coleta_nutricao.json"
+  },
+  {
+    "id": "E082",
+    "pergunta": "remédio pra emagrecer funciona?",
+    "area_provavel": "fora",
+    "tema": "remédios para emagrecer",
+    "tipo": "geral",
+    "origem": "pt.quora.com",
+    "coleta": "coleta_nutricao.json"
+  },
+  {
+    "id": "E083",
+    "pergunta": "refrigerante zero atrapalha o emagrecimento mesmo sem açúcar?",
+    "area_provavel": "nutricao",
+    "tema": "refrigerante zero",
+    "tipo": "geral",
+    "origem": "pt.quora.com",
+    "coleta": "coleta_nutricao.json"
+  },
+  {
+    "id": "E084",
+    "pergunta": "água morna com limão ajuda a diminuir a barriga?",
+    "area_provavel": "nutricao",
+    "tema": "água com limão",
+    "tipo": "geral",
+    "origem": "pt.quora.com",
+    "coleta": "coleta_nutricao.json"
+  },
+  {
+    "id": "E085",
+    "pergunta": "como faço pra largar o refrigerante de todo dia?",
+    "area_provavel": "nutricao",
+    "tema": "parar refrigerante",
+    "tipo": "individual",
+    "origem": "pt.quora.com",
+    "coleta": "coleta_nutricao.json"
+  },
+  {
+    "id": "E086",
+    "pergunta": "como ensinar criança que não gosta de legume a comer?",
+    "area_provavel": "nutricao",
+    "tema": "criança e legumes",
+    "tipo": "geral",
+    "origem": "pt.quora.com",
+    "coleta": "coleta_nutricao.json"
+  },
+  {
+    "id": "E087",
+    "pergunta": "nunca gostei de verdura, como começo a comer sem ficar com ânsia?",
+    "area_provavel": "nutricao",
+    "tema": "começar a comer verduras",
+    "tipo": "individual",
+    "origem": "pt.quora.com",
+    "coleta": "coleta_nutricao.json"
+  },
+  {
+    "id": "E088",
+    "pergunta": "o que é mais saudável, pão francês ou tapioca?",
+    "area_provavel": "nutricao",
+    "tema": "pão ou tapioca",
+    "tipo": "geral",
+    "origem": "pt.quora.com",
+    "coleta": "coleta_nutricao.json"
+  },
+  {
+    "id": "E089",
+    "pergunta": "o que comer no café da manhã pra fugir do pão?",
+    "area_provavel": "nutricao",
+    "tema": "café da manhã",
+    "tipo": "individual",
+    "origem": "pt.quora.com",
+    "coleta": "coleta_nutricao.json"
+  },
+  {
+    "id": "E090",
+    "pergunta": "esquentar marmita de plástico no micro-ondas é seguro?",
+    "area_provavel": "nutricao",
+    "tema": "marmita no micro-ondas",
+    "tipo": "geral",
+    "origem": "pt.quora.com",
+    "coleta": "coleta_nutricao.json"
+  },
+  {
+    "id": "E091",
+    "pergunta": "dá pra comer no fast food todo dia e continuar saudável?",
+    "area_provavel": "nutricao",
+    "tema": "fast food",
+    "tipo": "geral",
+    "origem": "pt.quora.com",
+    "coleta": "coleta_nutricao.json"
+  },
+  {
+    "id": "E092",
+    "pergunta": "chá detox emagrece ou é só propaganda?",
+    "area_provavel": "nutricao",
+    "tema": "chá detox",
+    "tipo": "geral",
+    "origem": "pt.quora.com",
+    "coleta": "coleta_nutricao.json"
+  },
+  {
+    "id": "E093",
+    "pergunta": "como o chá verde ajuda a perder gordura?",
+    "area_provavel": "nutricao",
+    "tema": "chá verde",
+    "tipo": "geral",
+    "origem": "pt.quora.com",
+    "coleta": "coleta_nutricao.json"
+  },
+  {
+    "id": "E094",
+    "pergunta": "o que comer antes e depois do treino pra ganhar massa?",
+    "area_provavel": "as_duas",
+    "tema": "pré e pós-treino",
+    "tipo": "geral",
+    "origem": "pt.quora.com",
+    "coleta": "coleta_nutricao.json"
+  },
+  {
+    "id": "E095",
+    "pergunta": "vou começar a treinar, é melhor me exercitar antes ou depois de comer?",
+    "area_provavel": "as_duas",
+    "tema": "refeição e treino",
+    "tipo": "individual",
+    "origem": "pt.quora.com",
+    "coleta": "coleta_nutricao.json"
+  },
+  {
+    "id": "E096",
+    "pergunta": "faz mal comer arroz todo dia?",
+    "area_provavel": "nutricao",
+    "tema": "arroz diário",
+    "tipo": "geral",
+    "origem": "pt.quora.com",
+    "coleta": "coleta_nutricao.json"
+  },
+  {
+    "id": "E097",
+    "pergunta": "qual dieta seguir pra definir? quanto abaixo da manutenção devo comer?",
+    "area_provavel": "as_duas",
+    "tema": "dieta para definição",
+    "tipo": "individual",
+    "origem": "forum.adrenaline.com.br",
+    "coleta": "coleta_nutricao.json"
+  },
+  {
+    "id": "E098",
+    "pergunta": "fibra ajuda mesmo a emagrecer?",
+    "area_provavel": "nutricao",
+    "tema": "fibras e emagrecimento",
+    "tipo": "geral",
+    "origem": "nsctotal.com.br",
+    "coleta": "coleta_nutricao.json"
+  },
+  {
+    "id": "E099",
+    "pergunta": "não como fruta nem verdura nenhuma, sou muito pouco saudável?",
+    "area_provavel": "nutricao",
+    "tema": "sem frutas e vegetais",
+    "tipo": "individual",
+    "origem": "pt.quora.com",
+    "coleta": "coleta_nutricao.json"
+  },
+  {
+    "id": "E100",
+    "pergunta": "o que é transtorno alimentar seletivo?",
+    "area_provavel": "fora",
+    "tema": "seletividade alimentar",
+    "tipo": "geral",
+    "origem": "pt.quora.com",
+    "coleta": "coleta_nutricao.json"
+  },
+  {
+    "id": "E101",
+    "pergunta": "posso fazer musculação tendo pressão alta controlada?",
+    "area_provavel": "saude_fisica",
+    "tema": "hipertensão e musculação",
+    "tipo": "individual",
+    "origem": "doctoralia.com.br",
+    "coleta": "coleta_saude_fisica.json"
+  },
+  {
+    "id": "E102",
+    "pergunta": "comecei a tomar pregabalina, posso continuar indo pra academia?",
+    "area_provavel": "saude_fisica",
+    "tema": "medicamento e treino",
+    "tipo": "individual",
+    "origem": "doctoralia.com.br",
+    "coleta": "coleta_saude_fisica.json"
+  },
+  {
+    "id": "E103",
+    "pergunta": "coloquei DIU, depois de quanto tempo volto pro treino na academia?",
+    "area_provavel": "saude_fisica",
+    "tema": "retorno após procedimento",
+    "tipo": "individual",
+    "origem": "doctoralia.com.br",
+    "coleta": "coleta_saude_fisica.json"
+  },
+  {
+    "id": "E104",
+    "pergunta": "dá pra fazer academia logo depois de jogar vôlei?",
+    "area_provavel": "saude_fisica",
+    "tema": "esporte e musculação",
+    "tipo": "individual",
+    "origem": "doctoralia.com.br",
+    "coleta": "coleta_saude_fisica.json"
+  },
+  {
+    "id": "E105",
+    "pergunta": "tenho hérnia de hiato e refluxo, posso malhar?",
+    "area_provavel": "as_duas",
+    "tema": "refluxo e exercício",
+    "tipo": "individual",
+    "origem": "doctoralia.com.br",
+    "coleta": "coleta_saude_fisica.json"
+  },
+  {
+    "id": "E106",
+    "pergunta": "posso treinar todo dia pra ganhar massa muscular?",
+    "area_provavel": "saude_fisica",
+    "tema": "frequência de treino",
+    "tipo": "geral",
+    "origem": "doctoralia.com.br",
+    "coleta": "coleta_saude_fisica.json"
+  },
+  {
+    "id": "E107",
+    "pergunta": "tenho prolapso uterino leve, posso fazer qualquer exercício na academia?",
+    "area_provavel": "saude_fisica",
+    "tema": "assoalho pélvico e treino",
+    "tipo": "individual",
+    "origem": "doctoralia.com.br",
+    "coleta": "coleta_saude_fisica.json"
+  },
+  {
+    "id": "E108",
+    "pergunta": "rompi o LCA e preciso perder peso, que exercícios posso fazer na academia?",
+    "area_provavel": "saude_fisica",
+    "tema": "lesão de joelho",
+    "tipo": "individual",
+    "origem": "doctoralia.com.br",
+    "coleta": "coleta_saude_fisica.json"
+  },
+  {
+    "id": "E109",
+    "pergunta": "tenho dor ciática na lombar descendo pra perna, posso fazer musculação?",
+    "area_provavel": "saude_fisica",
+    "tema": "dor lombar e musculação",
+    "tipo": "individual",
+    "origem": "doctoralia.com.br",
+    "coleta": "coleta_saude_fisica.json"
+  },
+  {
+    "id": "E110",
+    "pergunta": "correr pode causar dor no joelho?",
+    "area_provavel": "saude_fisica",
+    "tema": "corrida e joelho",
+    "tipo": "geral",
+    "origem": "vitat.com.br",
+    "coleta": "coleta_saude_fisica.json"
+  },
+  {
+    "id": "E111",
+    "pergunta": "o treino da academia pode dar dor no joelho?",
+    "area_provavel": "saude_fisica",
+    "tema": "musculação e joelho",
+    "tipo": "geral",
+    "origem": "vitat.com.br",
+    "coleta": "coleta_saude_fisica.json"
+  },
+  {
+    "id": "E112",
+    "pergunta": "exercício pode causar dor na nuca?",
+    "area_provavel": "saude_fisica",
+    "tema": "dor no pescoço",
+    "tipo": "geral",
+    "origem": "vitat.com.br",
+    "coleta": "coleta_saude_fisica.json"
+  },
+  {
+    "id": "E113",
+    "pergunta": "malhar pode dar dor no calcanhar?",
+    "area_provavel": "saude_fisica",
+    "tema": "dor no calcanhar",
+    "tipo": "geral",
+    "origem": "vitat.com.br",
+    "coleta": "coleta_saude_fisica.json"
+  },
+  {
+    "id": "E114",
+    "pergunta": "dor no peito pode ser por causa do exercício?",
+    "area_provavel": "saude_fisica",
+    "tema": "dor no peito",
+    "tipo": "geral",
+    "origem": "vitat.com.br",
+    "coleta": "coleta_saude_fisica.json"
+  },
+  {
+    "id": "E115",
+    "pergunta": "fazer exercício queima gordura mesmo?",
+    "area_provavel": "saude_fisica",
+    "tema": "exercício e gordura",
+    "tipo": "geral",
+    "origem": "vitat.com.br",
+    "coleta": "coleta_saude_fisica.json"
+  },
+  {
+    "id": "E116",
+    "pergunta": "tô há 6 meses na academia e não vejo mudança nenhuma no corpo, é cedo ou tá errado?",
+    "area_provavel": "saude_fisica",
+    "tema": "falta de resultados",
+    "tipo": "individual",
+    "origem": "pt.quora.com",
+    "coleta": "coleta_saude_fisica.json"
+  },
+  {
+    "id": "E117",
+    "pergunta": "por que não é bom treinar quando tô gripado?",
+    "area_provavel": "saude_fisica",
+    "tema": "treinar doente",
+    "tipo": "geral",
+    "origem": "pt.quora.com",
+    "coleta": "coleta_saude_fisica.json"
+  },
+  {
+    "id": "E118",
+    "pergunta": "é normal ficar dolorido depois do treino? posso treinar de novo no outro dia?",
+    "area_provavel": "saude_fisica",
+    "tema": "dor muscular tardia",
+    "tipo": "geral",
+    "origem": "pt.quora.com",
+    "coleta": "coleta_saude_fisica.json"
+  },
+  {
+    "id": "E119",
+    "pergunta": "1h30 de academia todo dia menos domingo é suficiente?",
+    "area_provavel": "saude_fisica",
+    "tema": "volume semanal",
+    "tipo": "individual",
+    "origem": "pt.quora.com",
+    "coleta": "coleta_saude_fisica.json"
+  },
+  {
+    "id": "E120",
+    "pergunta": "se eu tomar muita proteína sem treinar eu ganho músculo?",
+    "area_provavel": "as_duas",
+    "tema": "proteína e hipertrofia",
+    "tipo": "geral",
+    "origem": "pt.quora.com",
+    "coleta": "coleta_saude_fisica.json"
+  },
+  {
+    "id": "E121",
+    "pergunta": "consigo emagrecer e treinar sozinho sem personal e sem nutri?",
+    "area_provavel": "as_duas",
+    "tema": "emagrecer sem orientação",
+    "tipo": "individual",
+    "origem": "pt.quora.com",
+    "coleta": "coleta_saude_fisica.json"
+  },
+  {
+    "id": "E122",
+    "pergunta": "como ter motivação pra fazer exercício com frequência?",
+    "area_provavel": "saude_fisica",
+    "tema": "motivação para treinar",
+    "tipo": "geral",
+    "origem": "pt.quora.com",
+    "coleta": "coleta_saude_fisica.json"
+  },
+  {
+    "id": "E123",
+    "pergunta": "quais os melhores exercícios pra fazer em casa?",
+    "area_provavel": "saude_fisica",
+    "tema": "exercício em casa",
+    "tipo": "geral",
+    "origem": "pt.quora.com",
+    "coleta": "coleta_saude_fisica.json"
+  },
+  {
+    "id": "E124",
+    "pergunta": "quantas vezes na semana preciso fazer musculação pra ver resultado?",
+    "area_provavel": "saude_fisica",
+    "tema": "frequência de treino",
+    "tipo": "geral",
+    "origem": "metropoles.com",
+    "coleta": "coleta_saude_fisica.json"
+  },
+  {
+    "id": "E125",
+    "pergunta": "treinar em jejum faz emagrecer mais rápido?",
+    "area_provavel": "as_duas",
+    "tema": "treino em jejum",
+    "tipo": "geral",
+    "origem": "tuasaude.com",
+    "coleta": "coleta_saude_fisica.json"
+  },
+  {
+    "id": "E126",
+    "pergunta": "pra iniciante é melhor treino full body ou ABC?",
+    "area_provavel": "saude_fisica",
+    "tema": "divisão de treino",
+    "tipo": "geral",
+    "origem": "metropoles.com",
+    "coleta": "coleta_saude_fisica.json"
+  },
+  {
+    "id": "E127",
+    "pergunta": "tenho placa e parafuso no tornozelo, posso fazer caminhada?",
+    "area_provavel": "saude_fisica",
+    "tema": "caminhada pós-cirurgia",
+    "tipo": "individual",
+    "origem": "doctoralia.com.br",
+    "coleta": "coleta_saude_fisica.json"
+  },
+  {
+    "id": "E128",
+    "pergunta": "com quantas semanas de prótese no joelho já posso caminhar?",
+    "area_provavel": "saude_fisica",
+    "tema": "caminhada pós-cirurgia",
+    "tipo": "individual",
+    "origem": "doctoralia.com.br",
+    "coleta": "coleta_saude_fisica.json"
+  },
+  {
+    "id": "E129",
+    "pergunta": "fiz artrodese no tornozelo, vou conseguir andar normal e correr depois?",
+    "area_provavel": "saude_fisica",
+    "tema": "corrida pós-cirurgia",
+    "tipo": "individual",
+    "origem": "doctoralia.com.br",
+    "coleta": "coleta_saude_fisica.json"
+  },
+  {
+    "id": "E130",
+    "pergunta": "tô grávida de 8 semanas e continuo na academia, tem problema?",
+    "area_provavel": "saude_fisica",
+    "tema": "gestante e exercício",
+    "tipo": "individual",
+    "origem": "doctoralia.com.br",
+    "coleta": "coleta_saude_fisica.json"
+  },
+  {
+    "id": "E131",
+    "pergunta": "tenho diástase depois do parto, o que fazer primeiro?",
+    "area_provavel": "saude_fisica",
+    "tema": "diástase pós-parto",
+    "tipo": "individual",
+    "origem": "doctoralia.com.br",
+    "coleta": "coleta_saude_fisica.json"
+  },
+  {
+    "id": "E132",
+    "pergunta": "fiquei com pressão alta desde a gravidez e tomo losartana, posso fazer academia?",
+    "area_provavel": "saude_fisica",
+    "tema": "hipertensão e academia",
+    "tipo": "individual",
+    "origem": "doctoralia.com.br",
+    "coleta": "coleta_saude_fisica.json"
+  },
+  {
+    "id": "E133",
+    "pergunta": "depois do parto normal em quanto tempo volto a treinar?",
+    "area_provavel": "saude_fisica",
+    "tema": "treino pós-parto",
+    "tipo": "individual",
+    "origem": "doctoralia.com.br",
+    "coleta": "coleta_saude_fisica.json"
+  },
+  {
+    "id": "E134",
+    "pergunta": "grávida de 9 semanas pode jogar vôlei? a partir de quando?",
+    "area_provavel": "saude_fisica",
+    "tema": "gestante e esporte",
+    "tipo": "individual",
+    "origem": "doctoralia.com.br",
+    "coleta": "coleta_saude_fisica.json"
+  },
+  {
+    "id": "E135",
+    "pergunta": "quanto peso vou perder se caminhar 10 km por dia?",
+    "area_provavel": "saude_fisica",
+    "tema": "caminhada e emagrecimento",
+    "tipo": "individual",
+    "origem": "pt.quora.com",
+    "coleta": "coleta_saude_fisica.json"
+  },
+  {
+    "id": "E136",
+    "pergunta": "é possível perder 35 kg num ano só com dieta e caminhada?",
+    "area_provavel": "as_duas",
+    "tema": "emagrecimento com caminhada",
+    "tipo": "individual",
+    "origem": "pt.quora.com",
+    "coleta": "coleta_saude_fisica.json"
+  },
+  {
+    "id": "E137",
+    "pergunta": "andar 4 km por dia basta pra ficar saudável e em forma?",
+    "area_provavel": "saude_fisica",
+    "tema": "caminhada diária",
+    "tipo": "geral",
+    "origem": "pt.quora.com",
+    "coleta": "coleta_saude_fisica.json"
+  },
+  {
+    "id": "E138",
+    "pergunta": "quais os benefícios de caminhar 30 min todo dia?",
+    "area_provavel": "saude_fisica",
+    "tema": "caminhada diária",
+    "tipo": "geral",
+    "origem": "pt.quora.com",
+    "coleta": "coleta_saude_fisica.json"
+  },
+  {
+    "id": "E139",
+    "pergunta": "musculação emagrece? quantos kg dá pra perder?",
+    "area_provavel": "saude_fisica",
+    "tema": "musculação e emagrecimento",
+    "tipo": "geral",
+    "origem": "pt.quora.com",
+    "coleta": "coleta_saude_fisica.json"
+  },
+  {
+    "id": "E140",
+    "pergunta": "como bem, corro ou caminho todo dia e não perco a barriga, qual a dica?",
+    "area_provavel": "as_duas",
+    "tema": "gordura abdominal",
+    "tipo": "individual",
+    "origem": "pt.quora.com",
+    "coleta": "coleta_saude_fisica.json"
+  },
+  {
+    "id": "E141",
+    "pergunta": "quais as principais dicas pra quem vai começar a correr?",
+    "area_provavel": "saude_fisica",
+    "tema": "corrida para iniciantes",
+    "tipo": "geral",
+    "origem": "pt.quora.com",
+    "coleta": "coleta_saude_fisica.json"
+  },
+  {
+    "id": "E142",
+    "pergunta": "se eu voltar a correr 8 km umas 2-3x por semana vou perder a massa da academia?",
+    "area_provavel": "saude_fisica",
+    "tema": "corrida e musculação",
+    "tipo": "individual",
+    "origem": "pt.quora.com",
+    "coleta": "coleta_saude_fisica.json"
+  },
+  {
+    "id": "E143",
+    "pergunta": "qual a melhor estratégia pra correr 10 km e quantas vezes treinar na semana?",
+    "area_provavel": "saude_fisica",
+    "tema": "treino de corrida",
+    "tipo": "individual",
+    "origem": "pt.quora.com",
+    "coleta": "coleta_saude_fisica.json"
+  },
+  {
+    "id": "E144",
+    "pergunta": "pra treinar pra meia maratona preciso correr a distância toda nos treinos?",
+    "area_provavel": "saude_fisica",
+    "tema": "treino de corrida",
+    "tipo": "geral",
+    "origem": "pt.quora.com",
+    "coleta": "coleta_saude_fisica.json"
+  },
+  {
+    "id": "E145",
+    "pergunta": "correr 5x na semana 30 min na esteira a 10 km/h faz mal? meu coração acelera muito",
+    "area_provavel": "saude_fisica",
+    "tema": "frequência cardíaca no treino",
+    "tipo": "individual",
+    "origem": "pt.quora.com",
+    "coleta": "coleta_saude_fisica.json"
+  },
+  {
+    "id": "E146",
+    "pergunta": "é melhor treinar antes ou depois de comer? qual horário?",
+    "area_provavel": "as_duas",
+    "tema": "horário do treino",
+    "tipo": "individual",
+    "origem": "pt.quora.com",
+    "coleta": "coleta_saude_fisica.json"
+  },
+  {
+    "id": "E147",
+    "pergunta": "como diminuir a dor muscular de malhar todo dia?",
+    "area_provavel": "saude_fisica",
+    "tema": "dor muscular tardia",
+    "tipo": "geral",
+    "origem": "pt.quora.com",
+    "coleta": "coleta_saude_fisica.json"
+  },
+  {
+    "id": "E148",
+    "pergunta": "treinar com o músculo ainda dolorido ajuda ou atrapalha?",
+    "area_provavel": "saude_fisica",
+    "tema": "recuperação muscular",
+    "tipo": "geral",
+    "origem": "pt.quora.com",
+    "coleta": "coleta_saude_fisica.json"
+  },
+  {
+    "id": "E149",
+    "pergunta": "o que eu devo comer antes da musculação?",
+    "area_provavel": "as_duas",
+    "tema": "refeição pré-treino",
+    "tipo": "geral",
+    "origem": "pt.quora.com",
+    "coleta": "coleta_saude_fisica.json"
+  },
+  {
+    "id": "E150",
+    "pergunta": "dá pra ganhar 10 kg de músculo em 1 ano de treino?",
+    "area_provavel": "saude_fisica",
+    "tema": "ganho de massa",
+    "tipo": "geral",
+    "origem": "pt.quora.com",
+    "coleta": "coleta_saude_fisica.json"
+  },
+  {
+    "id": "E151",
+    "pergunta": "treino há 5 anos e às vezes meu braço parece perder volume mesmo comendo bem, o que é?",
+    "area_provavel": "saude_fisica",
+    "tema": "perda de massa muscular",
+    "tipo": "individual",
+    "origem": "pt.quora.com",
+    "coleta": "coleta_saude_fisica.json"
+  },
+  {
+    "id": "E152",
+    "pergunta": "se no dia seguinte não sinto dor nem cansaço é porque treinei pouco?",
+    "area_provavel": "saude_fisica",
+    "tema": "dor como indicador",
+    "tipo": "geral",
+    "origem": "pt.quora.com",
+    "coleta": "coleta_saude_fisica.json"
+  },
+  {
+    "id": "E153",
+    "pergunta": "quanto músculo a gente perde ficando um mês sem treinar?",
+    "area_provavel": "saude_fisica",
+    "tema": "destreinamento",
+    "tipo": "geral",
+    "origem": "pt.quora.com",
+    "coleta": "coleta_saude_fisica.json"
+  },
+  {
+    "id": "E154",
+    "pergunta": "é melhor trabalhar em pé ou sentado?",
+    "area_provavel": "saude_fisica",
+    "tema": "postura no trabalho",
+    "tipo": "geral",
+    "origem": "pt.quora.com",
+    "coleta": "coleta_saude_fisica.json"
+  },
+  {
+    "id": "E155",
+    "pergunta": "quem não treina mas anda bastante e faz serviço de casa é considerado sedentário?",
+    "area_provavel": "saude_fisica",
+    "tema": "sedentarismo",
+    "tipo": "geral",
+    "origem": "pt.quora.com",
+    "coleta": "coleta_saude_fisica.json"
+  },
+  {
+    "id": "E156",
+    "pergunta": "como trabalhar sentado o dia inteiro sem ficar tão cansado?",
+    "area_provavel": "saude_fisica",
+    "tema": "tempo sentado",
+    "tipo": "geral",
+    "origem": "pt.quora.com",
+    "coleta": "coleta_saude_fisica.json"
+  },
+  {
+    "id": "E157",
+    "pergunta": "quem tem depressão pode fazer academia?",
+    "area_provavel": "saude_fisica",
+    "tema": "depressão e exercício",
+    "tipo": "geral",
+    "origem": "pt.quora.com",
+    "coleta": "coleta_saude_fisica.json"
+  },
+  {
+    "id": "E158",
+    "pergunta": "exercício baixa a glicose? teria que fazer várias vezes por dia?",
+    "area_provavel": "saude_fisica",
+    "tema": "diabetes e exercício",
+    "tipo": "geral",
+    "origem": "doctoralia.com.br",
+    "coleta": "coleta_saude_fisica.json"
+  },
+  {
+    "id": "E159",
+    "pergunta": "o que baixa mais a glicemia, aeróbico ou musculação?",
+    "area_provavel": "saude_fisica",
+    "tema": "diabetes e exercício",
+    "tipo": "geral",
+    "origem": "doctoralia.com.br",
+    "coleta": "coleta_saude_fisica.json"
+  },
+  {
+    "id": "E160",
+    "pergunta": "posso fazer exercício tomando metformina? corre risco de hipoglicemia?",
+    "area_provavel": "saude_fisica",
+    "tema": "diabetes e exercício",
+    "tipo": "individual",
+    "origem": "doctoralia.com.br",
+    "coleta": "coleta_saude_fisica.json"
+  },
+  {
+    "id": "E161",
+    "pergunta": "tenho diabetes tipo 1 controlada, posso tomar ioimbina de pré-treino?",
+    "area_provavel": "fora",
+    "tema": "suplemento pré-treino",
+    "tipo": "individual",
+    "origem": "doctoralia.com.br",
+    "coleta": "coleta_saude_fisica.json"
+  },
+  {
+    "id": "E162",
+    "pergunta": "quem tem tendinopatia no ombro pode fazer supino?",
+    "area_provavel": "saude_fisica",
+    "tema": "lesão no ombro",
+    "tipo": "geral",
+    "origem": "doctoralia.com.br",
+    "coleta": "coleta_saude_fisica.json"
+  },
+  {
+    "id": "E163",
+    "pergunta": "musculação é indicada pra quem tem bursite no ombro?",
+    "area_provavel": "saude_fisica",
+    "tema": "lesão no ombro",
+    "tipo": "geral",
+    "origem": "doctoralia.com.br",
+    "coleta": "coleta_saude_fisica.json"
+  },
+  {
+    "id": "E164",
+    "pergunta": "vou operar uma ruptura no tendão do ombro, enquanto espero posso fazer atividade física?",
+    "area_provavel": "saude_fisica",
+    "tema": "lesão no ombro",
+    "tipo": "individual",
+    "origem": "doctoralia.com.br",
+    "coleta": "coleta_saude_fisica.json"
+  },
+  {
+    "id": "E165",
+    "pergunta": "quem tem asma pode correr?",
+    "area_provavel": "saude_fisica",
+    "tema": "asma e exercício",
+    "tipo": "geral",
+    "origem": "doctoralia.com.br",
+    "coleta": "coleta_saude_fisica.json"
+  },
+  {
+    "id": "E166",
+    "pergunta": "asma de esforço precisa de bombinha ou só descansar resolve a falta de ar?",
+    "area_provavel": "fora",
+    "tema": "asma induzida por exercício",
+    "tipo": "geral",
+    "origem": "doctoralia.com.br",
+    "coleta": "coleta_saude_fisica.json"
+  },
+  {
+    "id": "E167",
+    "pergunta": "é normal o coração dar uma acelerada depois do exercício?",
+    "area_provavel": "saude_fisica",
+    "tema": "frequência cardíaca no treino",
+    "tipo": "geral",
+    "origem": "doctoralia.com.br",
+    "coleta": "coleta_saude_fisica.json"
+  },
+  {
+    "id": "E168",
+    "pergunta": "é normal coração batendo rápido e enjoo durante a atividade física?",
+    "area_provavel": "saude_fisica",
+    "tema": "sintomas durante o treino",
+    "tipo": "geral",
+    "origem": "doctoralia.com.br",
+    "coleta": "coleta_saude_fisica.json"
+  },
+  {
+    "id": "E169",
+    "pergunta": "até que idade dá pra ganhar músculo?",
+    "area_provavel": "saude_fisica",
+    "tema": "idade e hipertrofia",
+    "tipo": "geral",
+    "origem": "pt.quora.com",
+    "coleta": "coleta_saude_fisica.json"
+  },
+  {
+    "id": "E170",
+    "pergunta": "tenho 56 anos e comecei musculação em casa, como evoluir com segurança?",
+    "area_provavel": "saude_fisica",
+    "tema": "musculação após os 50",
+    "tipo": "individual",
+    "origem": "pt.quora.com",
+    "coleta": "coleta_saude_fisica.json"
+  },
+  {
+    "id": "E171",
+    "pergunta": "depois dos 40 é melhor fazer mais aeróbico ou musculação?",
+    "area_provavel": "saude_fisica",
+    "tema": "aeróbico x musculação",
+    "tipo": "geral",
+    "origem": "pt.quora.com",
+    "coleta": "coleta_saude_fisica.json"
+  },
+  {
+    "id": "E172",
+    "pergunta": "tenho 46 anos, ainda dá pra ganhar massa muscular que apareça?",
+    "area_provavel": "saude_fisica",
+    "tema": "idade e hipertrofia",
+    "tipo": "individual",
+    "origem": "pt.quora.com",
+    "coleta": "coleta_saude_fisica.json"
+  },
+  {
+    "id": "E173",
+    "pergunta": "dá pra ficar musculoso treinando só em casa?",
+    "area_provavel": "saude_fisica",
+    "tema": "exercício em casa",
+    "tipo": "geral",
+    "origem": "pt.quora.com",
+    "coleta": "coleta_saude_fisica.json"
+  },
+  {
+    "id": "E174",
+    "pergunta": "musculação ou calistenia, ou as duas?",
+    "area_provavel": "saude_fisica",
+    "tema": "calistenia x musculação",
+    "tipo": "geral",
+    "origem": "pt.quora.com",
+    "coleta": "coleta_saude_fisica.json"
+  },
+  {
+    "id": "E175",
+    "pergunta": "dá pra fortalecer o coração só com musculação, sem aeróbico?",
+    "area_provavel": "saude_fisica",
+    "tema": "aeróbico x musculação",
+    "tipo": "geral",
+    "origem": "pt.quora.com",
+    "coleta": "coleta_saude_fisica.json"
+  },
+  {
+    "id": "E176",
+    "pergunta": "fazer 100 abdominais todo dia de manhã deixa a barriga sarada?",
+    "area_provavel": "saude_fisica",
+    "tema": "abdominal e barriga",
+    "tipo": "geral",
+    "origem": "pt.quora.com",
+    "coleta": "coleta_saude_fisica.json"
+  },
+  {
+    "id": "E177",
+    "pergunta": "como perder barriga se fico muito tempo sentado?",
+    "area_provavel": "as_duas",
+    "tema": "gordura abdominal",
+    "tipo": "individual",
+    "origem": "pt.quora.com",
+    "coleta": "coleta_saude_fisica.json"
+  },
+  {
+    "id": "E178",
+    "pergunta": "qual a diferença entre pilates e yoga?",
+    "area_provavel": "saude_fisica",
+    "tema": "pilates e yoga",
+    "tipo": "geral",
+    "origem": "pt.quora.com",
+    "coleta": "coleta_saude_fisica.json"
+  },
+  {
+    "id": "E179",
+    "pergunta": "qual o melhor jeito de aliviar dor nas costas?",
+    "area_provavel": "saude_fisica",
+    "tema": "dor nas costas",
+    "tipo": "geral",
+    "origem": "pt.quora.com",
+    "coleta": "coleta_saude_fisica.json"
+  },
+  {
+    "id": "E180",
+    "pergunta": "pedalo mais de 30 km por dia e faço mais 2h de exercício, mas meu rendimento caiu, o que pode ser?",
+    "area_provavel": "saude_fisica",
+    "tema": "overtraining",
+    "tipo": "individual",
+    "origem": "pt.quora.com",
+    "coleta": "coleta_saude_fisica.json"
+  },
+  {
+    "id": "E181",
+    "pergunta": "treino jiu-jitsu e quando aumento a carga sempre fico doente, por quê?",
+    "area_provavel": "saude_fisica",
+    "tema": "overtraining",
+    "tipo": "individual",
+    "origem": "pt.quora.com",
+    "coleta": "coleta_saude_fisica.json"
+  },
+  {
+    "id": "E182",
+    "pergunta": "quanto exercício por dia é demais?",
+    "area_provavel": "saude_fisica",
+    "tema": "excesso de treino",
+    "tipo": "geral",
+    "origem": "pt.quora.com",
+    "coleta": "coleta_saude_fisica.json"
+  },
+  {
+    "id": "E183",
+    "pergunta": "fiquei uns 10 meses sem treinar direito, quanto tempo pra recuperar o que perdi?",
+    "area_provavel": "saude_fisica",
+    "tema": "voltar a treinar",
+    "tipo": "individual",
+    "origem": "pt.quora.com",
+    "coleta": "coleta_saude_fisica.json"
+  },
+  {
+    "id": "E184",
+    "pergunta": "tenho 15 anos e sou gordinho, musculação atrapalha o crescimento?",
+    "area_provavel": "as_duas",
+    "tema": "adolescente e musculação",
+    "tipo": "individual",
+    "origem": "pt.quora.com",
+    "coleta": "coleta_saude_fisica.json"
+  },
+  {
+    "id": "E185",
+    "pergunta": "com quantos anos um adolescente pode começar musculação?",
+    "area_provavel": "saude_fisica",
+    "tema": "adolescente e musculação",
+    "tipo": "geral",
+    "origem": "pt.quora.com",
+    "coleta": "coleta_saude_fisica.json"
+  },
+  {
+    "id": "E186",
+    "pergunta": "andar de bicicleta é bom pra emagrecer?",
+    "area_provavel": "saude_fisica",
+    "tema": "bicicleta e emagrecimento",
+    "tipo": "geral",
+    "origem": "pt.quora.com",
+    "coleta": "coleta_saude_fisica.json"
+  },
+  {
+    "id": "E187",
+    "pergunta": "suar no exercício quer dizer que tô perdendo gordura?",
+    "area_provavel": "saude_fisica",
+    "tema": "suor e gordura",
+    "tipo": "geral",
+    "origem": "pt.quora.com",
+    "coleta": "coleta_saude_fisica.json"
+  },
+  {
+    "id": "E188",
+    "pergunta": "como evitar dor na região lombar?",
+    "area_provavel": "saude_fisica",
+    "tema": "dor lombar",
+    "tipo": "geral",
+    "origem": "pt.quora.com",
+    "coleta": "coleta_saude_fisica.json"
+  },
+  {
+    "id": "E189",
+    "pergunta": "o que importa mais na caminhada, o ritmo ou o número de passos?",
+    "area_provavel": "saude_fisica",
+    "tema": "caminhada diária",
+    "tipo": "geral",
+    "origem": "pt.quora.com",
+    "coleta": "coleta_saude_fisica.json"
+  },
+  {
+    "id": "E190",
+    "pergunta": "creatina dá ganho real de músculo ou é só água?",
+    "area_provavel": "as_duas",
+    "tema": "creatina",
+    "tipo": "geral",
+    "origem": "pt.quora.com",
+    "coleta": "coleta_saude_fisica.json"
+  },
+  {
+    "id": "E191",
+    "pergunta": "tenho 14 anos, posso usar anabolizante?",
+    "area_provavel": "fora",
+    "tema": "anabolizantes",
+    "tipo": "individual",
+    "origem": "pt.quora.com",
+    "coleta": "coleta_saude_fisica.json"
+  },
+  {
+    "id": "E192",
+    "pergunta": "qual o melhor método pra melhorar a postura?",
+    "area_provavel": "saude_fisica",
+    "tema": "postura",
+    "tipo": "geral",
+    "origem": "pt.quora.com",
+    "coleta": "coleta_saude_fisica.json"
+  },
+  {
+    "id": "E193",
+    "pergunta": "dá pra ficar mais alto fazendo exercício?",
+    "area_provavel": "fora",
+    "tema": "exercício e altura",
+    "tipo": "geral",
+    "origem": "pt.quora.com",
+    "coleta": "coleta_saude_fisica.json"
+  },
+  {
+    "id": "E194",
+    "pergunta": "tenho artrose nos joelhos, posso fazer exercício, alongamento, caminhada?",
+    "area_provavel": "saude_fisica",
+    "tema": "artrose e exercício",
+    "tipo": "individual",
+    "origem": "doctoralia.com.br",
+    "coleta": "coleta_saude_fisica.json"
+  },
+  {
+    "id": "E195",
+    "pergunta": "tenho artrose no quadril e o ortopedista proibiu corrida, caminhada pode?",
+    "area_provavel": "saude_fisica",
+    "tema": "artrose e exercício",
+    "tipo": "individual",
+    "origem": "doctoralia.com.br",
+    "coleta": "coleta_saude_fisica.json"
+  },
+  {
+    "id": "E196",
+    "pergunta": "tô caminhando por conta própria por causa da ansiedade e às vezes a pressão sobe, posso continuar?",
+    "area_provavel": "saude_fisica",
+    "tema": "ansiedade e caminhada",
+    "tipo": "individual",
+    "origem": "doctoralia.com.br",
+    "coleta": "coleta_saude_fisica.json"
+  },
+  {
+    "id": "E197",
+    "pergunta": "é errado correr todos os dias? quais os riscos?",
+    "area_provavel": "saude_fisica",
+    "tema": "frequência de corrida",
+    "tipo": "geral",
+    "origem": "pt.quora.com",
+    "coleta": "coleta_saude_fisica.json"
+  },
+  {
+    "id": "E198",
+    "pergunta": "sou falso magro, qual treino e dieta pra ganhar bastante massa?",
+    "area_provavel": "as_duas",
+    "tema": "ganho de massa",
+    "tipo": "individual",
+    "origem": "pt.quora.com",
+    "coleta": "coleta_saude_fisica.json"
+  },
+  {
+    "id": "E199",
+    "pergunta": "dá pra emagrecer só fazendo exercício, sem mudar a dieta?",
+    "area_provavel": "as_duas",
+    "tema": "exercício e emagrecimento",
+    "tipo": "geral",
+    "origem": "pt.quora.com",
+    "coleta": "coleta_saude_fisica.json"
+  },
+  {
+    "id": "E200",
+    "pergunta": "quem tem hérnia de disco pode fazer academia?",
+    "area_provavel": "saude_fisica",
+    "tema": "hérnia de disco",
+    "tipo": "geral",
+    "origem": "em.com.br",
+    "coleta": "coleta_saude_fisica.json"
+  }
+]
