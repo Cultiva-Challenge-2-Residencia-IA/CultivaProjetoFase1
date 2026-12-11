@@ -1,0 +1,64 @@
+{
+  "resumo": {
+    "casos": 6,
+    "recall": 0.8,
+    "vazamento": 0.0,
+    "fatos_entregues": 4
+  },
+  "casos": [
+    {
+      "id": "S11",
+      "entregues": [
+        0
+      ],
+      "relacionados": [
+        0
+      ],
+      "vazados": []
+    },
+    {
+      "id": "S12",
+      "entregues": [
+        1
+      ],
+      "relacionados": [
+        1
+      ],
+      "vazados": []
+    },
+    {
+      "id": "S13",
+      "entregues": [
+        1
+      ],
+      "relacionados": [
+        1
+      ],
+      "vazados": []
+    },
+    {
+      "id": "S14",
+      "entregues": [
+        0
+      ],
+      "relacionados": [
+        0
+      ],
+      "vazados": []
+    },
+    {
+      "id": "S15",
+      "entregues": [],
+      "relacionados": [],
+      "vazados": []
+    },
+    {
+      "id": "S16",
+      "entregues": [],
+      "relacionados": [
+        0
+      ],
+      "vazados": []
+    }
+  ]
+}

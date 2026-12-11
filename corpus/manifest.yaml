@@ -1998,6 +1998,199 @@ sources:
     approval_status: aprovado
     intended_use_license_review: risco_aceito_uso_academico_sem_fins_lucrativos
 
+  - id: boruchovitch-autorregulacao-aprendizagem-2014
+    area: estudos
+    institutions:
+      - Universidade Estadual de Campinas
+    journal: Psicologia Escolar e Educacional
+    doi: 10.1590/2175-3539/2014/0183759
+    title: "Autorregulação da aprendizagem: contribuições da psicologia educacional para a formação de professores"
+    authors:
+      - Evely Boruchovitch
+    year: 2014
+    version: 2014-artigo-pt
+    pdf_pages: 10
+    sha256: d01a502333abd0698f4fa478420aa1122bf5bc210c0fc61921f9b8d33cfe0d8d
+    conversion_status: concluida_com_ressalvas
+    source_type: estudo
+    source: https://www.redalyc.org/pdf/2823/282332826003.pdf
+    download_url: https://www.redalyc.org/pdf/2823/282332826003.pdf
+    license: pendente
+    original_path: corpus/estudos/originais/boruchovitch-autorregulacao-aprendizagem-2014.pdf
+    markdown_path: corpus/estudos/markdown/boruchovitch-autorregulacao-aprendizagem-2014.md
+    report_path: corpus/estudos/relatorios/boruchovitch-autorregulacao-aprendizagem-2014.json
+    retrieved_on: "2026-12-10"
+    approval_status: pendente
+    intended_use_license_review: pendente
+  - id: joly-competencia-estudo-exatas-2015
+    area: estudos
+    institutions:
+      - Universidade de Brasília
+      - Faculdade de Ciências Sociais Aplicadas de Extrema
+      - Universidade São Francisco
+      - Universidade do Minho
+    journal: Psicologia Escolar e Educacional
+    doi: 10.1590/2175-3539/2015/0191790
+    title: Competência de estudo para uma amostra universitária da área de exatas
+    authors:
+      - Maria Cristina Rodrigues Azevedo Joly
+      - Diego Vinícius da Silva
+      - Carla Fernanda Ferreira-Rodrigues
+      - Juliana Maximila de Paula Bueno
+      - Leandro Silva Almeida
+    year: 2015
+    version: 2015-artigo-pt
+    pdf_pages: 8
+    sha256: 438d595acc93c0521be71baf920acb31c1149b79455ca08dffafbbe2b68a40c8
+    conversion_status: concluida_com_ressalvas
+    source_type: estudo
+    source: https://www.redalyc.org/pdf/2823/282339482003.pdf
+    download_url: https://www.redalyc.org/pdf/2823/282339482003.pdf
+    license: pendente
+    original_path: corpus/estudos/originais/joly-competencia-estudo-exatas-2015.pdf
+    markdown_path: corpus/estudos/markdown/joly-competencia-estudo-exatas-2015.md
+    report_path: corpus/estudos/relatorios/joly-competencia-estudo-exatas-2015.json
+    retrieved_on: "2026-12-10"
+    approval_status: pendente
+    intended_use_license_review: pendente
+  - id: procrastinacao-academica-estudantes-universitarios-revisao-2018
+    area: estudos
+    institutions: [pendente_conferir_no_original]
+    title: "Procrastinação acadêmica em estudantes universitários: uma revisão sistemática da literatura"
+    authors:
+      - Léia da Conceição Pereira
+      - Fabiana Pinheiro Ramos
+    journal: Psicologia Escolar e Educacional
+    year: 2021
+    edition: v. 25, e223504
+    version: 2008-2017-revisao-pt
+    pdf_pages: 7
+    sha256: 4df7676f2b27a562e809b487a9ea1dfa51c7241f2ce12a372dd15b3ab7a1cf8e
+    conversion_status: concluida_com_ressalvas
+    source_type: revisao
+    source: https://www.scielo.br/j/pee/a/tgJqXTCKM8zbwbYvVkhcQfh/
+    download_url: https://www.scielo.br/j/pee/a/tgJqXTCKM8zbwbYvVkhcQfh/?format=pdf&lang=pt
+    license: pendente
+    original_path: corpus/estudos/originais/procrastinacao-academica-estudantes-universitarios-revisao-2018.pdf
+    markdown_path: corpus/estudos/markdown/procrastinacao-academica-estudantes-universitarios-revisao-2018.md
+    report_path: corpus/estudos/relatorios/procrastinacao-academica-estudantes-universitarios-revisao-2018.json
+    retrieved_on: "2026-12-10"
+    approval_status: pendente
+    intended_use_license_review: pendente
+  - id: lima-silva-procrastinacao-ansiedade-2021
+    kind: original_only
+    area: estudos
+    institutions: [pendente_conferir_no_original]
+    title: "Procrastinação acadêmica e ansiedade: uma revisão integrativa"
+    authors:
+      - pendente_conferir_no_original
+    year: 2021
+    version: 2021-artigo-pt
+    source_type: revisao
+    source: https://pepsic.bvsalud.org/pdf/cp/v31n32/10.pdf
+    download_url: https://pepsic.bvsalud.org/pdf/cp/v31n32/10.pdf
+    license: pendente
+    original_path: corpus/estudos/originais/lima-silva-procrastinacao-ansiedade-2021.pdf
+    markdown_path: corpus/estudos/markdown/lima-silva-procrastinacao-ansiedade-2021.md
+    report_path: corpus/estudos/relatorios/lima-silva-procrastinacao-ansiedade-2021.json
+    retrieved_on: "2026-12-10"
+    acquisition_status: original_pendente
+    acquisition_note: Aquisição não concluída nesta execução; o endpoint PePSIC respondeu HTTP 403.
+    conversion_status: pendente
+    approval_status: pendente
+    intended_use_license_review: pendente
+  - id: guia-tecnicas-gestao-tempo-estudos
+    area: estudos
+    institutions:
+      - Universidade Federal do Rio Grande do Sul
+    title: "Guia de Técnicas para a Gestão do Tempo de Estudos: relato da construção"
+    authors:
+      - Fabiane Cristina Pereira Marcilio
+      - Alessandra Blando
+      - Roberta Zanini da Rocha
+      - Ana Cristina Garcia Dias
+    journal: "Psicologia: Ciência e Profissão"
+    doi: 10.1590/1982-3703003218325
+    year: 2021
+    edition: v. 41, e218325
+    version: artigo-pt
+    pdf_pages: 13
+    sha256: b628c21ff0e0d0ff6c9d440c41fb96591e5e05638273bc1a1de9d602407b0cfb
+    conversion_status: concluida_com_ressalvas
+    source_type: diretriz
+    source: https://www.scielo.br/j/pcp/a/vLRKNGMHtjbrxKrtz5jsCBD/?lang=pt
+    download_url: https://www.scielo.br/j/pcp/a/vLRKNGMHtjbrxKrtz5jsCBD/?format=pdf&lang=pt
+    license: pendente
+    original_path: corpus/estudos/originais/guia-tecnicas-gestao-tempo-estudos.pdf
+    markdown_path: corpus/estudos/markdown/guia-tecnicas-gestao-tempo-estudos.md
+    report_path: corpus/estudos/relatorios/guia-tecnicas-gestao-tempo-estudos.json
+    retrieved_on: "2026-12-10"
+    approval_status: pendente
+    intended_use_license_review: pendente
+  - id: educapes-oficina-estudando-textos-academicos
+    kind: original_only
+    area: estudos
+    title: "Oficina: Estudando textos acadêmicos"
+    institutions:
+      - eduCAPES
+    version: material-pt
+    source_type: diretriz
+    source: https://educapes.capes.gov.br/bitstream/capes/597322/2/Oficina_estudando%20textos%20acade%cc%82micos.pdf
+    download_url: https://educapes.capes.gov.br/bitstream/capes/597322/2/Oficina_estudando%20textos%20acade%CC%82micos.pdf
+    license: pendente
+    original_path: corpus/estudos/originais/educapes-oficina-estudando-textos-academicos.pdf
+    markdown_path: corpus/estudos/markdown/educapes-oficina-estudando-textos-academicos.md
+    report_path: corpus/estudos/relatorios/educapes-oficina-estudando-textos-academicos.json
+    retrieved_on: "2026-12-10"
+    acquisition_status: original_pendente
+    acquisition_note: Downloader recebeu resposta que não era PDF; aquisição pendente.
+    conversion_status: pendente
+    approval_status: pendente
+    intended_use_license_review: pendente
+  - id: educapes-metodos-tecnicas-estudo
+    kind: original_only
+    area: estudos
+    title: Métodos e técnicas de estudo
+    institutions:
+      - eduCAPES
+    version: material-pt
+    source_type: diretriz
+    source: https://educapes.capes.gov.br/bitstream/capes/603886/2/Metodos%20e%20tecnicas%20de%20estudo.pdf
+    download_url: https://educapes.capes.gov.br/bitstream/capes/603886/2/Metodos%20e%20tecnicas%20de%20estudo.pdf
+    license: pendente
+    original_path: corpus/estudos/originais/educapes-metodos-tecnicas-estudo.pdf
+    markdown_path: corpus/estudos/markdown/educapes-metodos-tecnicas-estudo.md
+    report_path: corpus/estudos/relatorios/educapes-metodos-tecnicas-estudo.json
+    retrieved_on: "2026-12-10"
+    acquisition_status: original_pendente
+    acquisition_note: Downloader recebeu resposta que não era PDF; aquisição pendente.
+    conversion_status: pendente
+    approval_status: pendente
+    intended_use_license_review: pendente
+  - id: rapaport-como-estudar-guia-breve-pt
+    area: estudos
+    institutions:
+      - University at Buffalo
+    title: "Como estudar: um guia breve"
+    authors:
+      - David W. Rapaport
+    year: 2011
+    year_note: Ano inferido pelo item mais recente das referências (2011); data de publicação desta tradução não identificada no PDF.
+    version: traducao-pt-br
+    pdf_pages: 39
+    sha256: cbdf8ba7f74b719b59bc52b5383e4040394fb83b4ec3973952a8a922ca54873d
+    conversion_status: concluida_com_ressalvas
+    source_type: diretriz
+    source: https://cse.buffalo.edu/~rapaport/HOWTOSTUDY/Como_Estudar/Como_estudar_um_guia_breve.pdf
+    download_url: https://cse.buffalo.edu/~rapaport/HOWTOSTUDY/Como_Estudar/Como_estudar_um_guia_breve.pdf
+    license: pendente
+    original_path: corpus/estudos/originais/rapaport-como-estudar-guia-breve-pt.pdf
+    markdown_path: corpus/estudos/markdown/rapaport-como-estudar-guia-breve-pt.md
+    report_path: corpus/estudos/relatorios/rapaport-como-estudar-guia-breve-pt.json
+    retrieved_on: "2026-12-10"
+    approval_status: pendente
+    intended_use_license_review: pendente
+
 # intended_use_license_review (decisão de 06/11/2026, ver corpus/README.md, seção "Decisão sobre licenças e uso das fontes"):
 #   compativel_cc_by: licença CC BY, que permite o uso com atribuição.
 #   compativel_dominio_publico: obra em domínio público (ex.: obra do governo dos EUA).

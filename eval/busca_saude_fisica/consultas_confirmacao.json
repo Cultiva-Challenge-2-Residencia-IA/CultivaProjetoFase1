@@ -1,0 +1,1009 @@
+{
+  "modelo": "gemma4:e4b",
+  "amostragem": {
+    "temperature": 0.0,
+    "seed": 136
+  },
+  "itens": {
+    "K001": {
+      "subpergunta": "Qual a diferença de intensidade e benefícios entre caminhar em ambiente interno (dentro de casa) versus caminhar em ambiente externo (rua ou esteira)?",
+      "pergunta_completa": "Ficar andando dentro de casa pra lá e pra cá por 1h vale o mesmo que caminhar na rua ou na esteira?",
+      "trecho_hipotetico": "The intensity of walking indoors versus outdoors can vary based on the surface and environment. Generally, walking on a treadmill or outdoors provides a more consistent measurement of effort, but the physiological benefits of walking for one hour are similar across different settings, provided the pace is maintained.",
+      "ingles": [
+        "indoor walking vs outdoor walking exercise intensity"
+      ],
+      "segundos_reescrita": 12.95,
+      "segundos_ingles": 2.69
+    },
+    "K002": {
+      "subpergunta": "Qual a diferença entre correr na esteira e correr na rua em termos de resultados de treino?",
+      "pergunta_completa": "Correr na esteira ou na rua, muda alguma coisa no resultado?",
+      "trecho_hipotetico": "Running on a treadmill versus running outdoors can affect the training stimulus. Treadmills offer controlled environments, allowing for precise speed and incline adjustments, which is useful for consistent interval training. Outdoor running exposes the runner to varied terrain, which can improve proprioception and strengthen stabilizing muscles.",
+      "ingles": [
+        "treadmill vs outdoor running biomechanics"
+      ],
+      "segundos_reescrita": 4.53,
+      "segundos_ingles": 2.83
+    },
+    "K003": {
+      "subpergunta": "Quais são os equipamentos essenciais para iniciar a prática de corrida?",
+      "pergunta_completa": "O que é indispensável ter para começar a correr? Só tênis basta?",
+      "trecho_hipotetico": "When starting running, proper footwear is crucial for injury prevention. Beyond shoes, supportive athletic apparel and sometimes a GPS watch can aid in tracking progress and monitoring performance.",
+      "ingles": [
+        "running gear essentials"
+      ],
+      "segundos_reescrita": 4.08,
+      "segundos_ingles": 2.57
+    },
+    "K004": {
+      "subpergunta": "O que é a adaptação muscular e como a frequência de treino afeta a resposta muscular?",
+      "pergunta_completa": "É verdade que repetir os mesmos exercícios todo dia faz o músculo parar de responder?",
+      "trecho_hipotetico": "O concept of 'muscle adaptation' refers to the body's response to repeated stress. If the stimulus remains constant, the body reaches a plateau, meaning further training with the same parameters yields diminishing returns. This is often referred to as overtraining or detraining if the stimulus is too low or too repetitive.",
+      "ingles": [
+        "muscle adaptation plateau"
+      ],
+      "segundos_reescrita": 4.55,
+      "segundos_ingles": 2.63
+    },
+    "K005": {
+      "subpergunta": "Como o exercício físico realizado após o trabalho afeta os níveis de energia para atividades cognitivas noturnas?",
+      "pergunta_completa": "Malhar depois do trabalho deixa a gente com mais energia para estudar de noite ou cansa mais?",
+      "trecho_hipotetico": "Regular physical activity, especially in the late afternoon, can boost mood and energy levels, which may positively impact subsequent cognitive tasks like studying. However, intense workouts too close to bedtime can interfere with sleep quality, leading to fatigue.",
+      "ingles": [
+        "exercise timing and cognitive performance"
+      ],
+      "segundos_reescrita": 5.3,
+      "segundos_ingles": 2.68
+    },
+    "K006": {
+      "subpergunta": "Quais são as formas mais simples de aumentar a atividade física em um dia com rotina agitada?",
+      "pergunta_completa": "Quais jeitos fáceis de colocar mais movimento num dia corrido?",
+      "trecho_hipotetico": "Incorporating short bursts of activity throughout the day, such as taking the stairs instead of the elevator, standing while taking phone calls, or doing quick stretching breaks, can significantly boost daily movement without requiring dedicated gym time.",
+      "ingles": [
+        "daily activity level increase strategies"
+      ],
+      "segundos_reescrita": 4.24,
+      "segundos_ingles": 2.74
+    },
+    "K007": {
+      "subpergunta": "Quais exercícios de treino em casa são eficazes para espaços pequenos?",
+      "pergunta_completa": "Como treinar em casa quando o espaço é bem pequeno?",
+      "trecho_hipotetico": "When space é a constraint, bodyweight exercises like squats, push-ups, and lunges can be highly effective. Focus on high-intensity interval training (HIIT) to maximize calorie burn in minimal space.",
+      "ingles": [
+        "bodyweight training small space"
+      ],
+      "segundos_reescrita": 4.02,
+      "segundos_ingles": 2.75
+    },
+    "K008": {
+      "subpergunta": "Quais são os riscos de treinamento de força intenso em crianças pequenas?",
+      "pergunta_completa": "É saudável uma criança com menos de 10 anos treinando pesado na academia para ter tanquinho?",
+      "trecho_hipotetico": "For children under the age of ten, heavy resistance training can pose significant risks to developing musculoskeletal systems. Experts generally advise against intense weightlifting to prevent growth plate injuries and ensure proper physical maturation.",
+      "ingles": [
+        "pediatric resistance training safety"
+      ],
+      "segundos_reescrita": 4.32,
+      "segundos_ingles": 2.78
+    },
+    "K009": {
+      "subpergunta": "Quais são os riscos e benefícios de praticar yoga em casa sem a supervisão de um professor?",
+      "pergunta_completa": "dá pra começar yoga sozinho em casa, sem professor, ou é arriscado?",
+      "trecho_hipotetico": "Starting yoga at home without an instructor can be beneficial for consistency and convenience. However, it carries risks related to improper form, which can lead to injury. It is recommended to start with beginner-friendly routines and focus on alignment.",
+      "ingles": [
+        "self-guided yoga home practice safety"
+      ],
+      "segundos_reescrita": 4.25,
+      "segundos_ingles": 2.7
+    },
+    "K010": {
+      "subpergunta": "Quais são os benefícios fisiológicos da prática de yoga além do alongamento?",
+      "pergunta_completa": "O que a yoga faz pelo corpo além de alongar?",
+      "trecho_hipotetico": "Yoga is known to improve flexibility, but it also significantly impacts cardiovascular health, balance, and stress reduction through controlled breathing and posture.",
+      "ingles": [
+        "yoga benefits musculoskeletal health"
+      ],
+      "segundos_reescrita": 3.87,
+      "segundos_ingles": 2.61
+    },
+    "K011": {
+      "subpergunta": "Qual a relação entre a temperatura da água da piscina e o nível de fadiga durante o treino?",
+      "pergunta_completa": "Nadar em piscina com água muito quente cansa mais? Qual temperatura é melhor para treinar?",
+      "trecho_hipotetico": "Water temperature significantly impacts thermoregulation during exercise. Extremely hot water can increase core body temperature faster, potentially leading to quicker fatigue and increased risk of heat-related illness. Optimal training temperatures are generally recommended to balance thermal comfort with physiological demands.",
+      "ingles": [
+        "water temperature effect on exercise performance"
+      ],
+      "segundos_reescrita": 4.39,
+      "segundos_ingles": 2.6
+    },
+    "K012": {
+      "subpergunta": "Qual é a frequência cardíaca esperada durante uma caminhada moderada?",
+      "pergunta_completa": "coração batendo uns 114 por minuto numa caminhada é normal?",
+      "trecho_hipotetico": "During moderate-intensity walking, the target heart rate zone is typically between 50% and 70% of your maximum heart rate. For most adults, this translates to a resting heart rate increase that keeps the pulse in a sustainable range.",
+      "ingles": [
+        "heart rate zone walking"
+      ],
+      "segundos_reescrita": 4.19,
+      "segundos_ingles": 2.66
+    },
+    "K013": {
+      "subpergunta": "Como um iniciante sedentário pode começar a se exercitar de forma sustentável?",
+      "pergunta_completa": "Que conselho vocês dão para alguém totalmente sedentário começar a se exercitar e não largar?",
+      "trecho_hipotetico": "For beginners, the key to consistency is starting small and focusing on building a habit rather than achieving immediate intensity. Low-impact activities like walking are excellent starting points.",
+      "ingles": [
+        "exercise prescription for sedentary individuals"
+      ],
+      "segundos_reescrita": 4.18,
+      "segundos_ingles": 2.64
+    },
+    "K014": {
+      "subpergunta": "Quais tipos de exercícios são mais eficazes para promover a perda de peso?",
+      "pergunta_completa": "Quais atividades físicas ajudam mais a emagrecer?",
+      "trecho_hipotetico": "Cardiovascular exercise, such as running, swimming, and cycling, is highly effective for burning calories and promoting weight loss. High-Intensity Interval Training (HIIT) is also recognized for its efficiency in fat loss.",
+      "ingles": [
+        "weight loss exercise recommendations"
+      ],
+      "segundos_reescrita": 4.12,
+      "segundos_ingles": 2.7
+    },
+    "K015": {
+      "subpergunta": "Qual a eficácia da natação para emagrecimento comparada a outros tipos de exercícios?",
+      "pergunta_completa": "Natação emagrece mais que os outros exercícios?",
+      "trecho_hipotetico": "Swimming is a full-body, low-impact exercise that burns a significant number of calories, making it highly effective for weight loss. The calorie expenditure can vary based on intensity and duration, but it is generally comparable to other high-intensity aerobic activities.",
+      "ingles": [
+        "swimming vs other exercises weight loss"
+      ],
+      "segundos_reescrita": 4.15,
+      "segundos_ingles": 2.56
+    },
+    "K016": {
+      "subpergunta": "Como o Pilates pode auxiliar na melhora da flacidez após perda de peso rápida?",
+      "pergunta_completa": "Pilates ajuda com a flacidez depois de perder peso rápido?",
+      "trecho_hipotetico": "Pilates focuses on core strength, posture, and muscle toning, which can help improve body shape and address loose skin, especially after rapid weight loss. Consistency is key for noticeable results.",
+      "ingles": [
+        "Pilates for skin laxity post-weight loss"
+      ],
+      "segundos_reescrita": 4.16,
+      "segundos_ingles": 2.73
+    },
+    "K017": {
+      "subpergunta": "Quais estratégias de treino são eficazes para otimizar o ganho de massa muscular e a queima de gordura?",
+      "pergunta_completa": "Ganhei bastante músculo, mas junto veio gordura; como continuo ganhando massa e perco a gordura?",
+      "trecho_hipotetico": "To simultaneously build muscle and lose fat, a combination of resistance training focusing on progressive overload and incorporating cardiovascular exercise is often recommended.",
+      "ingles": [
+        "body recomposition strategy"
+      ],
+      "segundos_reescrita": 5.05,
+      "segundos_ingles": 2.58
+    },
+    "K018": {
+      "subpergunta": "Qual o impacto do horário do treino (manhã vs. noite) na performance e recuperação?",
+      "pergunta_completa": "Treinar de manhã ou de noite, qual rende mais?",
+      "trecho_hipotetico": "The optimal time to train depends on individual chronotype and goals. Some people perform better in the morning due to higher alertness, while others find peak energy and strength in the late afternoon or evening.",
+      "ingles": [
+        "morning vs evening exercise timing"
+      ],
+      "segundos_reescrita": 4.23,
+      "segundos_ingles": 2.69
+    },
+    "K019": {
+      "subpergunta": "O que é Pilates e quais são seus benefícios?",
+      "pergunta_completa": "O que é Pilates afinal e para que ele serve?",
+      "trecho_hipotetico": "Pilates is a mind-body exercise method that focuses on core strength, flexibility, and posture. It aims to improve body awareness and functional movement patterns.",
+      "ingles": [
+        "Pilates benefits"
+      ],
+      "segundos_reescrita": 3.8,
+      "segundos_ingles": 2.51
+    },
+    "K020": {
+      "subpergunta": "Como estruturar um treino de 4 vezes por semana focado em perda de peso?",
+      "pergunta_completa": "Treinando 4x por semana, qual o melhor jeito de organizar para perder peso?",
+      "trecho_hipotetico": "For weight loss, a combination of resistance training and cardiovascular exercise is often recommended. A common split might involve full-body workouts or an upper/lower body split, ensuring adequate recovery between sessions.",
+      "ingles": [
+        "weight loss training split 4x/week"
+      ],
+      "segundos_reescrita": 5.24,
+      "segundos_ingles": 2.6
+    },
+    "K021": {
+      "subpergunta": "Como funciona o aquecimento em exercícios?",
+      "pergunta_completa": "Preciso fazer série de aquecimento em todos os exercícios ou só no primeiro?",
+      "trecho_hipotetico": "Warm-up routines are crucial before any workout to prepare the muscles and cardiovascular system for the physical demands of the exercise session. Generally, a dynamic warm-up should be performed before the main set of exercises.",
+      "ingles": [
+        "warm-up protocol for resistance training"
+      ],
+      "segundos_reescrita": 4.09,
+      "segundos_ingles": 2.64
+    },
+    "K022": {
+      "subpergunta": "Qual é a melhor forma de aquecimento pré-treino: cardio leve na esteira ou séries leves no equipamento específico?",
+      "pergunta_completa": "Aquecer 10 minutos na esteira ou fazer série leve no próprio aparelho, o que prepara melhor?",
+      "trecho_hipotetico": "Warm-up protocols should include a general warm-up phase, such as light cardio on a treadmill, followed by specific warm-up sets using the target equipment to prepare the muscles and nervous system for the main workout.",
+      "ingles": [
+        "warm-up treadmill vs light resistance training"
+      ],
+      "segundos_reescrita": 4.34,
+      "segundos_ingles": 2.63
+    },
+    "K023": {
+      "subpergunta": "Quais são os protocolos de aquecimento adequados para o treino de peitoral?",
+      "pergunta_completa": "Como aquecer direito antes do treino de peito?",
+      "trecho_hipotetico": "Proper warm-up before chest training should include general aerobic activity followed by dynamic stretching targeting the pectoral muscles and surrounding areas. This helps increase blood flow and prepare the joints for heavy lifting.",
+      "ingles": [
+        "chest warm-up protocol"
+      ],
+      "segundos_reescrita": 4.1,
+      "segundos_ingles": 2.55
+    },
+    "K024": {
+      "subpergunta": "Is it necessary to train to failure in every set to achieve muscle growth?",
+      "pergunta_completa": "Tem que ir até a falha em toda série para crescer?",
+      "trecho_hipotetico": "Training to failure is a method where the last repetition performed in a set is the point where no further repetitions can be completed with good form. While some studies suggest that training close to failure is effective for hypertrophy, others indicate that training in the RIR (Reps in Reserve) range, leaving a few reps in the tank, can also be highly effective and may reduce the risk of overtraining.",
+      "ingles": [
+        "training to failure hypertrophy"
+      ],
+      "segundos_reescrita": 4.75,
+      "segundos_ingles": 2.52
+    },
+    "K025": {
+      "subpergunta": "Qual o tempo de descanso ideal entre séries de treino?",
+      "pergunta_completa": "Quanto tempo devo descansar entre uma série e outra?",
+      "trecho_hipotetico": "Rest periods between sets can vary significantly depending on the training goal. For strength training, longer rest periods (2-5 minutes) are often recommended to allow for full ATP replenishment. For hypertrophy, shorter rest periods (60-90 seconds) are common.",
+      "ingles": [
+        "rest interval between sets"
+      ],
+      "segundos_reescrita": 4.17,
+      "segundos_ingles": 2.64
+    },
+    "K026": {
+      "subpergunta": "Qual a frequência ideal de treinos HIIT na esteira?",
+      "pergunta_completa": "Posso fazer HIIT na esteira todo dia ou é demais?",
+      "trecho_hipotetico": "High-Intensity Interval Training (HIIT) is um highly effective workout, but performing it daily can lead to overtraining and increased injury risk. Most fitness experts recommend allowing adequate recovery time between HIIT sessions to maximize benefits and prevent burnout.",
+      "ingles": [
+        "HIIT treadmill frequency guidelines"
+      ],
+      "segundos_reescrita": 4.23,
+      "segundos_ingles": 2.67
+    },
+    "K027": {
+      "subpergunta": "Quais são os benefícios e limitações de usar apenas a esteira para quem está começando e acima do peso?",
+      "pergunta_completa": "Sou iniciante e estou acima do peso, posso usar só a esteira como exercício?",
+      "trecho_hipotetico": "For beginners com excess body weight, using only the treadmill can be a good starting point for cardiovascular fitness. However, to achieve comprehensive fitness and prevent plateaus, incorporating other types of low-impact exercises is often recommended to work different muscle groups and improve overall body composition.",
+      "ingles": [
+        "cardiovascular exercise for overweight beginners"
+      ],
+      "segundos_reescrita": 4.46,
+      "segundos_ingles": 2.78
+    },
+    "K028": {
+      "subpergunta": "Como o vestuário adequado afeta a termorregulação e a eficácia do exercício?",
+      "pergunta_completa": "Treinar de agasalho para suar mais ajuda ou atrapalha?",
+      "trecho_hipotetico": "Wearing layers during exercise can help maintain core temperature, which is crucial for optimal performance. However, overly heavy or inappropriate clothing can impede sweat evaporation, potentially leading to overheating or discomfort.",
+      "ingles": [
+        "indoor exercise thermal regulation"
+      ],
+      "segundos_reescrita": 4.21,
+      "segundos_ingles": 2.68
+    },
+    "K029": {
+      "subpergunta": "Quais são as causas comuns de náusea durante exercícios de perna?",
+      "pergunta_completa": "É normal dar náusea no meio do treino de perna?",
+      "trecho_hipotetico": "Nausea during intense leg workouts can ser related to dehydration, electrolyte imbalance, or excessive exertion. It is important to monitor hydration status and pacing during high-intensity training sessions.",
+      "ingles": [
+        "leg workout nausea"
+      ],
+      "segundos_reescrita": 4.0,
+      "segundos_ingles": 2.48
+    },
+    "K030": {
+      "subpergunta": "Quais são as causas comuns de tontura e mal-estar durante o treino de pernas e quais medidas de segurança podem ser tomadas?",
+      "pergunta_completa": "Toda vez que treino perna fico tonto e meio mal, o que eu faço?",
+      "trecho_hipotetico": "Dizziness during intense exercise, especially lower body workouts, can be related to blood pressure fluctuations (orthostatic hypotension), dehydration, or insufficient oxygen supply. It is crucial to ensure proper hydration and gradual intensity increase.",
+      "ingles": [
+        "orthostatic hypotension during resistance training"
+      ],
+      "segundos_reescrita": 4.43,
+      "segundos_ingles": 2.71
+    },
+    "K031": {
+      "subpergunta": "Does stretching before training hinder muscle gain?",
+      "pergunta_completa": "Alongar antes do treino pode atrapalhar o ganho de músculo?",
+      "trecho_hipotetico": "Dynamic stretching is generally recommended before resistance training to increase blood flow and prepare muscles for activity, which supports performance and hypertrophy.",
+      "ingles": [
+        "dynamic stretching before resistance training"
+      ],
+      "segundos_reescrita": 3.85,
+      "segundos_ingles": 2.67
+    },
+    "K032": {
+      "subpergunta": "É possível conciliar o ganho de flexibilidade com o ganho de massa muscular?",
+      "pergunta_completa": "Tenho os músculos encurtados, dá para ganhar flexibilidade e massa ao mesmo tempo?",
+      "trecho_hipotetico": "Concurrent training, which involves simultaneously training for both strength/hypertrophy and flexibility/mobility, is a topic of ongoing research. While some studies suggest potential interference effects, proper programming can allow for both gains.",
+      "ingles": [
+        "flexibility and hypertrophy concurrent training"
+      ],
+      "segundos_reescrita": 4.37,
+      "segundos_ingles": 2.64
+    },
+    "K033": {
+      "subpergunta": "A importância do trabalho de mobilidade para iniciantes em musculação",
+      "pergunta_completa": "Quem está começando na musculação precisa fazer trabalho de mobilidade?",
+      "trecho_hipotetico": "Mobility work is crucial for beginners in weight training as it helps improve joint range of motion, reducing the risk of injury and allowing for better exercise execution.",
+      "ingles": [
+        "mobility training for beginners"
+      ],
+      "segundos_reescrita": 3.86,
+      "segundos_ingles": 2.49
+    },
+    "K034": {
+      "subpergunta": "Qual o impacto de realizar exercícios de mobilidade após um treino de força?",
+      "pergunta_completa": "Vale a pena treinar mobilidade depois do treino de força?",
+      "trecho_hipotetico": "Post-strength training mobility work can be beneficial for improving range of motion and aiding recovery. However, the timing and type of mobility exercises should be considered to avoid compromising strength gains.",
+      "ingles": [
+        "post-strength training mobility"
+      ],
+      "segundos_reescrita": 4.07,
+      "segundos_ingles": 2.57
+    },
+    "K035": {
+      "subpergunta": "Qual é o melhor momento para realizar cardio em relação ao treino de musculação durante um cutting?",
+      "pergunta_completa": "No cutting, o cardio fica melhor logo depois da musculação ou em outro horário?",
+      "trecho_hipotetico": "The optimal placement of cardio sessions—either immediately following weight training or at a separate time—depends on individual goals, recovery capacity, and the specific intensity of the cardio performed during a caloric deficit.",
+      "ingles": [
+        "cardio timing post-resistance training"
+      ],
+      "segundos_reescrita": 5.49,
+      "segundos_ingles": 2.72
+    },
+    "K036": {
+      "subpergunta": "Quais são as estratégias de segurança e performance para treinar intensamente em ambientes quentes e sem climatização?",
+      "pergunta_completa": "A academia não tem ar-condicionado, que cuidados tomar para treinar pesado no calor?",
+      "trecho_hipotetico": "When training in hot environments, it is crucial to prioritize hydration and pacing. Focus on shorter, more frequent rest periods, and ensure you are consuming electrolytes to prevent dehydration and heat-related illnesses.",
+      "ingles": [
+        "heat acclimatization exercise"
+      ],
+      "segundos_reescrita": 4.25,
+      "segundos_ingles": 2.87
+    },
+    "K037": {
+      "subpergunta": "Quais são os mecanismos fisiológicos que podem levar a um desmaio durante exercícios de alta intensidade como o levantamento terra?",
+      "pergunta_completa": "Por que tem gente que desmaia fazendo levantamento terra?",
+      "trecho_hipotetico": "Syncope during heavy lifting, such as deadlifts, is often related to cardiovascular or neurological responses. Common causes include vasovagal syncope, where a sudden drop in heart rate and blood pressure occurs, or orthostatic intolerance due to extreme exertion.",
+      "ingles": [
+        "orthostatic hypotension during heavy lifting"
+      ],
+      "segundos_reescrita": 4.4,
+      "segundos_ingles": 2.69
+    },
+    "K038": {
+      "subpergunta": "Qual é o impacto comparativo entre o exercício em elíptico e esteira para indivíduos com sensibilidade articular?",
+      "pergunta_completa": "Elíptico ou esteira, qual é melhor para quem sente as articulações?",
+      "trecho_hipotetico": "Elliptical trainers are often recommended for low-impact cardiovascular exercise, as they minimize the jarring forces associated with running on a treadmill. This makes them a favorable option for individuals concerned about joint stress.",
+      "ingles": [
+        "low impact cardio exercise comparison"
+      ],
+      "segundos_reescrita": 4.27,
+      "segundos_ingles": 2.82
+    },
+    "K039": {
+      "subpergunta": "Quais são os riscos de prender a respiração durante exercícios de força?",
+      "pergunta_completa": "Prender a respiração na hora de fazer força é perigoso?",
+      "trecho_hipotetico": "Valsalva maneuver, or manuever of breath-holding during exertion, can temporarily increase blood pressure. While often used in heavy lifting, prolonged or excessive breath-holding can pose risks, especially for individuals with pre-existing cardiovascular conditions.",
+      "ingles": [
+        "Valsalva maneuver safety"
+      ],
+      "segundos_reescrita": 4.33,
+      "segundos_ingles": 2.61
+    },
+    "K040": {
+      "subpergunta": "Qual a diferença entre aquecer e alongar antes de treinar? Precisa dos dois?",
+      "pergunta_completa": "Qual a diferença entre aquecer e alongar antes de treinar? Precisa dos dois?",
+      "trecho_hipotetico": "Warm-up is designed to increase body temperature and blood flow to the muscles, preparing the body for exercise. Static stretching before intense exercise can sometimes reduce power output, while dynamic stretching is often recommended as part of a proper warm-up.",
+      "ingles": [
+        "warm-up vs stretching before exercise"
+      ],
+      "segundos_reescrita": 4.27,
+      "segundos_ingles": 2.63
+    },
+    "K041": {
+      "subpergunta": "Qual a eficácia de um treino de curta duração para atingir resultados em fitness?",
+      "pergunta_completa": "Um treino de 30 minutos dá resultado ou é pouco?",
+      "trecho_hipotetico": "Short, high-intensity workouts can be very effective for improving cardiovascular health and building muscle mass, provided they are structured correctly. The key is intensity and consistency, not just duration.",
+      "ingles": [
+        "30-minute exercise effectiveness"
+      ],
+      "segundos_reescrita": 4.05,
+      "segundos_ingles": 2.63
+    },
+    "K042": {
+      "subpergunta": "Como estruturar uma divisão semanal de treino de musculação para quem pratica jiu-jitsu, visando otimizar a recuperação e evitar o esgotamento?",
+      "pergunta_completa": "Faço jiu-jitsu e quero voltar para a musculação, como divido a semana sem ficar esgotado?",
+      "trecho_hipotetico": "When integrating strength training with high-intensity martial arts like Jiu-Jitsu, a strategic split is crucial. Focus on lower frequency or lower volume for strength days, prioritizing recovery between sessions to prevent overtraining and maintain performance in both disciplines.",
+      "ingles": [
+        "concurrent training martial arts strength training programming"
+      ],
+      "segundos_reescrita": 4.66,
+      "segundos_ingles": 2.7
+    },
+    "K043": {
+      "subpergunta": "Quais são os cuidados e considerações de segurança para idosos iniciantes em musculação?",
+      "pergunta_completa": "Minha mãe tem 65 anos e quer começar musculação, é seguro? Que cuidados ela precisa ter?",
+      "trecho_hipotetico": "For older adults starting resistance training, safety is paramount. Initial sessions should focus on proper form, low intensity, and gradual progression. Consulting a physician before starting is highly recommended to rule out underlying conditions.",
+      "ingles": [
+        "resistance training older adults safety"
+      ],
+      "segundos_reescrita": 4.16,
+      "segundos_ingles": 2.67
+    },
+    "K044": {
+      "subpergunta": "Diferença entre dor muscular e dor articular após o exercício",
+      "pergunta_completa": "Como saber se a dor depois do treino é muscular ou da articulação?",
+      "trecho_hipotetico": "Muscle soreness (DOMS) geralmente presents as a dull, aching pain that develops 24 to 72 hours after exercise and is related to micro-tears in the muscle fibers. Joint pain, conversely, is often sharp, localized, and may be accompanied by swelling or instability, suggesting potential inflammation or structural issue.",
+      "ingles": [
+        "muscle soreness vs joint pain after exercise"
+      ],
+      "segundos_reescrita": 4.49,
+      "segundos_ingles": 2.74
+    },
+    "K045": {
+      "subpergunta": "Is aerobic exercise in a fasted state early in the morning dangerous?",
+      "pergunta_completa": "Aeróbico em jejum de manhã cedo é perigoso?",
+      "trecho_hipotetico": "Fasted cardio, especially high-intensity, can sometimes lead to low blood sugar or increased stress hormones. It's important to listen to your body and ensure proper hydration.",
+      "ingles": [
+        "fasted morning aerobic exercise safety"
+      ],
+      "segundos_reescrita": 3.91,
+      "segundos_ingles": 2.67
+    },
+    "K046": {
+      "subpergunta": "Pilates é seguro para pessoas com obesidade?",
+      "pergunta_completa": "Pessoa obesa pode fazer pilates?",
+      "trecho_hipotetico": "Pilates is a low-impact exercise that can be beneficial for weight management and improving core strength, but modifications are often necessary for individuals with obesity to ensure safety and effectiveness.",
+      "ingles": [
+        "pilates for obesity"
+      ],
+      "segundos_reescrita": 3.76,
+      "segundos_ingles": 2.53
+    },
+    "K047": {
+      "subpergunta": "Qual a eficácia do Pilates para melhorar a flexibilidade e o alongamento?",
+      "pergunta_completa": "Pilates é a melhor atividade para ganhar alongamento?",
+      "trecho_hipotetico": "Pilates is a form of exercise that emphasizes core strength, posture, and flexibility. While it is excellent for improving range of motion and muscle tone, whether it is the 'best' for pure stretching depends on the individual's goals and the specific exercises performed.",
+      "ingles": [
+        "Pilates flexibility benefits"
+      ],
+      "segundos_reescrita": 4.0,
+      "segundos_ingles": 2.55
+    },
+    "K048": {
+      "subpergunta": "Qual a recomendação de atividade física para pessoas com angina?",
+      "pergunta_completa": "Tenho angina, caminhada é liberada para mim?",
+      "trecho_hipotetico": "For individuals com angina, a gradual and supervised increase in low-intensity aerobic exercise, such as walking, is often recommended, but clearance from a cardiologist is mandatory to determine safe parameters.",
+      "ingles": [
+        "cardiac rehabilitation walking guidelines"
+      ],
+      "segundos_reescrita": 4.02,
+      "segundos_ingles": 2.6
+    },
+    "K049": {
+      "subpergunta": "É seguro correr quando se tem dor nas costas?",
+      "pergunta_completa": "Quem sente dor nas costas pode correr?",
+      "trecho_hipotetico": "When experiencing back pain, it is crucial to assess the nature and severity of the pain. Some low-impact activities might be tolerable, but high-impact activities like running can exacerbate certain spinal conditions. Consulting a physical therapist is recommended to determine safe exercise modifications.",
+      "ingles": [
+        "low back pain running guidelines"
+      ],
+      "segundos_reescrita": 4.21,
+      "segundos_ingles": 2.56
+    },
+    "K050": {
+      "subpergunta": "Quais atividades físicas devem ser evitadas por quem possui hiperlordose e desvio na lombar, e é seguro correr?",
+      "pergunta_completa": "Tenho hiperlordose e desvio na lombar, que atividade física devo evitar? Correr pode?",
+      "trecho_hipotetico": "For individuals com hyperlordosis and lumbar scoliosis, certain high-impact or high-flexion exercises should be avoided to prevent exacerbation of spinal curvature. Running, depending on the intensity and form, may require modification or professional clearance.",
+      "ingles": [
+        "lumbar lordosis exercise modifications"
+      ],
+      "segundos_reescrita": 4.56,
+      "segundos_ingles": 2.71
+    },
+    "K051": {
+      "subpergunta": "Quais são as considerações de segurança ao iniciar exercícios físicos enquanto se utiliza amitriptilina?",
+      "pergunta_completa": "Comecei a tomar amitriptilina há umas duas semanas, posso fazer academia?",
+      "trecho_hipotetico": "When starting physical activity while on certain medications, it is crucial to monitor for side effects like dizziness or changes in heart rate. Always consult a healthcare professional before beginning or changing an exercise routine.",
+      "ingles": [
+        "amitriptyline physical activity guidelines"
+      ],
+      "segundos_reescrita": 4.34,
+      "segundos_ingles": 2.64
+    },
+    "K052": {
+      "subpergunta": "Quais são os riscos de realizar exercícios diferentes de Pilates quando se está tratando hipertireoidismo?",
+      "pergunta_completa": "Estou tratando hipertireoidismo e a médica só liberou pilates, por que não posso fazer outros exercícios?",
+      "trecho_hipotetico": "When managing hyperthyroidism, certain high-intensity or high-impact exercises might be contraindicated due to potential cardiac strain or exacerbation of metabolic symptoms. Pilates is often recommended for its low-impact nature, focusing on core stability and controlled movements.",
+      "ingles": [
+        "hyperthyroidism exercise guidelines"
+      ],
+      "segundos_reescrita": 4.49,
+      "segundos_ingles": 2.79
+    },
+    "K053": {
+      "subpergunta": "Quando é seguro retomar caminhadas após cirurgia de hérnia umbilical?",
+      "pergunta_completa": "Operei hérnia umbilical faz um mês, quando posso voltar pras caminhadas?",
+      "trecho_hipotetico": "Post-operative recovery after umbilical hernia repair often requires gradual reintroduction of physical activity. Walking is generally considered a low-impact activity, but the timeline for resuming it depends on the specific surgical procedure and individual healing progress.",
+      "ingles": [
+        "post-umbilical hernia recovery walking"
+      ],
+      "segundos_reescrita": 4.13,
+      "segundos_ingles": 2.61
+    },
+    "K054": {
+      "subpergunta": "Como o treinamento físico intenso, como corrida e levantamento de peso diário, pode afetar a fertilidade feminina?",
+      "pergunta_completa": "Se eu quero engravidar e treino pesado todo dia (corrida e levantamento), isso pode atrapalhar?",
+      "trecho_hipotetico": "Excessively intense or prolonged exercise can sometimes disrupt hormonal balance, potentially impacting fertility in women.",
+      "ingles": [
+        "high-intensity exercise during preconception"
+      ],
+      "segundos_reescrita": 4.87,
+      "segundos_ingles": 2.76
+    },
+    "K055": {
+      "subpergunta": "Como a atividade física deve ser abordada quando há pinçamento e travamento na cervical?",
+      "pergunta_completa": "Tenho pinçamento na cervical e às vezes travo, a academia é indicada ou piora?",
+      "trecho_hipotetico": "When dealing with cervical pinching and locking, the type of exercise is crucial. Low-impact activities focusing on mobility and core stability are often recommended, while high-impact or heavy resistance training might need modification or avoidance until symptoms improve.",
+      "ingles": [
+        "cervical spine impingement exercise"
+      ],
+      "segundos_reescrita": 4.39,
+      "segundos_ingles": 2.57
+    },
+    "K056": {
+      "subpergunta": "Quais são as diretrizes de segurança para indivíduos com hipertensão e bloqueio de ramo esquerdo ao iniciar atividades físicas?",
+      "pergunta_completa": "Sou hipertensa há anos e tenho bloqueio de ramo esquerdo, posso fazer academia?",
+      "trecho_hipotetico": "For individuals com hypertension and left bundle branch block, a medical clearance from a cardiologist is paramount before starting any exercise program. The intensity and type of exercise must be carefully managed to avoid undue cardiac stress.",
+      "ingles": [
+        "cardiac rehabilitation guidelines hypertension left bundle branch block"
+      ],
+      "segundos_reescrita": 4.38,
+      "segundos_ingles": 2.86
+    },
+    "K057": {
+      "subpergunta": "Quais são as contraindicações ou restrições para realizar agachamento na academia?",
+      "pergunta_completa": "Quais as restrições para alguém fazer agachamento na academia?",
+      "trecho_hipotetico": "Squats are a compound exercise, but certain conditions can limit participation. Individuals with severe knee joint issues, lower back pain, or certain cardiovascular conditions should consult a healthcare professional before attempting squats. Proper form is crucial to mitigate risks.",
+      "ingles": [
+        "squatting limitations"
+      ],
+      "segundos_reescrita": 4.26,
+      "segundos_ingles": 2.59
+    },
+    "K058": {
+      "subpergunta": "Quais são as causas biomecânicas ou de esforço que levam a cãimbras durante o exercício?",
+      "pergunta_completa": "Por que dá câimbra no meio do exercício?",
+      "trecho_hipotetico": "Muscle cramps during exercise can be triggered by overexertion, fatigue, or improper muscle activation patterns, leading to involuntary, painful muscle contractions.",
+      "ingles": [
+        "muscle cramping during exercise"
+      ],
+      "segundos_reescrita": 5.03,
+      "segundos_ingles": 2.77
+    },
+    "K059": {
+      "subpergunta": "beber mais água durante o treino evita câimbra?",
+      "pergunta_completa": "Beber mais água durante o treino evita câimbra?",
+      "trecho_hipotetico": null,
+      "ingles": [
+        "hydration during exercise muscle cramps"
+      ],
+      "segundos_reescrita": 3.96,
+      "segundos_ingles": 2.66
+    },
+    "K060": {
+      "subpergunta": "É seguro praticar pilates de solo quando se tem inflamação no nervo ciático?",
+      "pergunta_completa": "Tô com o nervo ciático inflamado, dá pra fazer pilates de solo?",
+      "trecho_hipotetico": "When dealing with sciatic nerve inflammation, certain movements in Pilates can aggravate the condition. It is crucial to modify exercises or avoid those that put excessive strain on the lower back and hips.",
+      "ingles": [
+        "sciatica low back pain pilates"
+      ],
+      "segundos_reescrita": 4.2,
+      "segundos_ingles": 2.58
+    },
+    "K061": {
+      "subpergunta": "Quais são as diretrizes sobre a continuidade de atividades esportivas, como futebol, em crianças com dor no joelho diagnosticada como dor de crescimento?",
+      "pergunta_completa": "Meu filho de 11 anos tem dor no joelho que o médico disse ser de crescimento, ele pode continuar no futebol?",
+      "trecho_hipotetico": "Growth plate injuries in adolescents require careful management. Depending on the severity and type of pain, activity modification or temporary cessation might be recommended to allow for proper bone and cartilage development.",
+      "ingles": [
+        "adolescent knee pain growth spurt"
+      ],
+      "segundos_reescrita": 4.47,
+      "segundos_ingles": 2.77
+    },
+    "K062": {
+      "subpergunta": "O que pode causar dor intensa nas pernas em adolescentes após atividade física leve?",
+      "pergunta_completa": "Meu filho de 13 anos sente dor forte nas pernas até depois de caminhada simples, é normal?",
+      "trecho_hipotetico": "In children and adolescents, leg pain after simple walking can be related to various musculoskeletal issues, such as overuse injuries, muscle strain, or underlying conditions. Proper assessment is crucial to differentiate between normal fatigue and pathological pain.",
+      "ingles": [
+        "adolescent lower extremity pain after walking"
+      ],
+      "segundos_reescrita": 4.25,
+      "segundos_ingles": 2.65
+    },
+    "K063": {
+      "subpergunta": "Quais tipos de exercícios são benéficos para gerenciar a ansiedade?",
+      "pergunta_completa": "Quais esportes são indicados para quem tem ansiedade?",
+      "trecho_hipotetico": "Aerobic exercises, such as walking, swimming, and cycling, are often recommended as they can help reduce stress hormones and promote the release of endorphins, which have mood-boosting effects.",
+      "ingles": [
+        "exercise prescription for anxiety"
+      ],
+      "segundos_reescrita": 4.02,
+      "segundos_ingles": 2.66
+    },
+    "K064": {
+      "subpergunta": "Quais são as recomendações de segurança para atividades físicas após uma picada de escorpião?",
+      "pergunta_completa": "Um escorpião me picou no dedo, posso ir pra academia?",
+      "trecho_hipotetico": "After a scorpion sting, é recommended to monitor for signs of systemic reaction. Depending on the severity and local advice, physical activity might need to be postponed until the initial symptoms subside and medical clearance is obtained.",
+      "ingles": [
+        "snakebite injury physical activity guidelines"
+      ],
+      "segundos_reescrita": 4.25,
+      "segundos_ingles": 2.8
+    },
+    "K065": {
+      "subpergunta": "Quais são as recomendações de exercícios físicos durante a gravidez, especialmente após perdas gestacionais?",
+      "pergunta_completa": "Já perdi uma gestação por incompetência istmo-cervical, se engravidar de novo tenho que parar os treinos intensos?",
+      "trecho_hipotetico": "During a gravidity, the intensity of exercise should be carefully managed. High-impact or very strenuous activities might need modification or cessation, depending on the specific medical advice and the stage of pregnancy.",
+      "ingles": [
+        "cervical insufficiency pregnancy exercise guidelines"
+      ],
+      "segundos_reescrita": 4.48,
+      "segundos_ingles": 2.75
+    },
+    "K066": {
+      "subpergunta": "Quais são as recomendações de exercícios e atividades físicas para quem possui esporão no calcâneo?",
+      "pergunta_completa": "Tenho esporão no calcâneo, posso continuar na academia?",
+      "trecho_hipotetico": "When dealing with heel spurs, it is crucial to modify high-impact activities. Low-impact exercises, such as swimming or cycling, are often recommended to maintain fitness while minimizing stress on the heel. Proper footwear and gradual progression are key components of rehabilitation.",
+      "ingles": [
+        "heel spur exercise modification"
+      ],
+      "segundos_reescrita": 4.36,
+      "segundos_ingles": 2.83
+    },
+    "K067": {
+      "subpergunta": "Quais são as recomendações de atividade física para pessoas com labirintite?",
+      "pergunta_completa": "quem tem labirintite pode fazer caminhada?",
+      "trecho_hipotetico": "For individuals com labyrinthitis, the recommendation is often to start with low-impact activities, such as walking, but progression must be gradual and monitored by a healthcare professional to avoid triggering vertigo or dizziness.",
+      "ingles": [
+        "vestibular neuritis walking"
+      ],
+      "segundos_reescrita": 4.13,
+      "segundos_ingles": 2.51
+    },
+    "K068": {
+      "subpergunta": "Quais são as atividades de baixo impacto mais seguras para iniciar em indivíduos com obesidade mórbida e sedentarismo extremo?",
+      "pergunta_completa": "Qual atividade física é mais indicada para um obeso mórbido totalmente sedentário começar?",
+      "trecho_hipotetico": "For individuals with morbid obesity and extreme sedentary behavior, the initial focus should be on low-impact activities such as aquatic therapy or very short, gentle walking sessions to minimize joint stress and promote gradual adaptation.",
+      "ingles": [
+        "low impact exercise for morbidly obese sedentary individuals"
+      ],
+      "segundos_reescrita": 4.34,
+      "segundos_ingles": 2.89
+    },
+    "K069": {
+      "subpergunta": "Quais tipos de atividade física são recomendados para pessoas com artrite reumatoide?",
+      "pergunta_completa": "quem tem artrite reumatoide pode fazer que tipo de atividade física?",
+      "trecho_hipotetico": "For individuals com rheumatoid arthritis, low-impact exercises such as swimming, cycling, and gentle stretching are often recommended to maintain mobility and reduce joint stress. Physical therapy guidance is crucial for tailoring an appropriate exercise regimen.",
+      "ingles": [
+        "rheumatoid arthritis exercise guidelines"
+      ],
+      "segundos_reescrita": 4.12,
+      "segundos_ingles": 2.67
+    },
+    "K070": {
+      "subpergunta": "Quais tipos de atividade física são recomendados para sacroileíte inicial sem doença reumática?",
+      "pergunta_completa": "Com sacroileíte no começo, sem doença reumática, é possível fazer atividade física?",
+      "trecho_hipotetico": "For individuals com early sacroiliitis without rheumatic disease, low-impact exercises such as swimming, walking, and gentle stretching are often recommended to maintain mobility and reduce inflammation. Core strengthening exercises can also be beneficial.",
+      "ingles": [
+        "sacroiliitis exercise guidelines"
+      ],
+      "segundos_reescrita": 4.33,
+      "segundos_ingles": 2.7
+    },
+    "K071": {
+      "subpergunta": "What is the difference between physical activity and exercise?",
+      "pergunta_completa": "Qual a diferença entre atividade física e exercício físico?",
+      "trecho_hipotetico": "Physical activity is any bodily movement produced by skeletal muscles that requires energy expenditure. Exercise, on the other hand, is a more structured and planned form of physical activity aimed at improving or maintaining physical fitness.",
+      "ingles": [
+        "physical activity vs exercise definition"
+      ],
+      "segundos_reescrita": 4.0,
+      "segundos_ingles": 2.51
+    },
+    "K072": {
+      "subpergunta": "O que é aptidão física?",
+      "pergunta_completa": "O que é aptidão física?",
+      "trecho_hipotetico": "Physical fitness is a set of attributes that an individual possesses, such as cardiovascular endurance, muscular strength, flexibility, and body composition. It reflects the ability of the body to function efficiently.",
+      "ingles": [
+        "physical fitness components"
+      ],
+      "segundos_reescrita": 3.84,
+      "segundos_ingles": 2.44
+    },
+    "K073": {
+      "subpergunta": "Qual a importância do aquecimento antes do exercício?",
+      "pergunta_completa": "Por que é importante aquecer antes de praticar exercício?",
+      "trecho_hipotetico": "Warm-up is crucial before exercise because it increases blood flow to the muscles, raises body temperature, and prepares the nervous system for physical activity, thereby reducing the risk of injury.",
+      "ingles": [
+        "warm-up benefits before exercise"
+      ],
+      "segundos_reescrita": 3.84,
+      "segundos_ingles": 2.54
+    },
+    "K074": {
+      "subpergunta": "What is the cool-down period after a workout and what is its purpose?",
+      "pergunta_completa": "O que é a volta à calma no fim do treino e para que serve?",
+      "trecho_hipotetico": "The cool-down phase involves gradually decreasing the intensity of exercise after a workout. This helps to bring the heart rate and body temperature back to normal levels, reducing the risk of blood pooling and muscle soreness.",
+      "ingles": [
+        "cool-down protocol exercise"
+      ],
+      "segundos_reescrita": 4.0,
+      "segundos_ingles": 2.62
+    },
+    "K075": {
+      "subpergunta": "Quais são os malefícios do sedentarismo para o corpo?",
+      "pergunta_completa": "Quais são os malefícios do sedentarismo para o corpo?",
+      "trecho_hipotetico": "Sedentary lifestyle is associated with increased risk of chronic diseases, including cardiovascular issues, type 2 diabetes, and certain cancers. Lack of physical activity can also lead to muscle weakness and poor bone density.",
+      "ingles": [
+        "sedentary behavior health risks"
+      ],
+      "segundos_reescrita": 4.0,
+      "segundos_ingles": 2.65
+    },
+    "K076": {
+      "subpergunta": "Quais são os fatores que levam ao sedentarismo?",
+      "pergunta_completa": "O que favorece uma pessoa a ficar sedentária?",
+      "trecho_hipotetico": "Sedentary behavior is often influenced by environmental factors, lack of motivation, and time constraints. Factors such as long working hours, lack of safe outdoor spaces, and easy access to sedentary entertainment can contribute to a low level of physical activity.",
+      "ingles": [
+        "sedentary behavior risk factors"
+      ],
+      "segundos_reescrita": 4.18,
+      "segundos_ingles": 2.56
+    },
+    "K077": {
+      "subpergunta": "Como calcular a frequência cardíaca de treino?",
+      "pergunta_completa": "Como calcula a frequência cardíaca de treino?",
+      "trecho_hipotetico": "Heart rate zones are crucial for effective training. The maximum heart rate (MHR) can be estimated using formulas like 220 minus age, and then training zones are calculated as percentages of this MHR to guide intensity.",
+      "ingles": [
+        "target heart rate zone calculation"
+      ],
+      "segundos_reescrita": 4.01,
+      "segundos_ingles": 2.54
+    },
+    "K078": {
+      "subpergunta": "What are training zones and how are they defined?",
+      "pergunta_completa": "O que são as zonas de treino e como elas são definidas?",
+      "trecho_hipotetico": "Training zones are typically categorized based on heart rate or power output, corresponding to different physiological intensities. These zones help athletes target specific energy systems, such as aerobic or anaerobic capacity.",
+      "ingles": [
+        "training zones definition"
+      ],
+      "segundos_reescrita": 3.98,
+      "segundos_ingles": 2.55
+    },
+    "K079": {
+      "subpergunta": "Como a atividade física afeta a frequência cardíaca e a respiração?",
+      "pergunta_completa": "Qual a relação entre fazer atividade física, os batimentos e a respiração?",
+      "trecho_hipotetico": "During physical activity, the body's demand for oxygen increases, leading to an elevated heart rate and increased respiratory rate to meet metabolic needs.",
+      "ingles": [
+        "cardiorespiratory response to exercise"
+      ],
+      "segundos_reescrita": 3.88,
+      "segundos_ingles": 2.62
+    },
+    "K080": {
+      "subpergunta": "What is aerobic endurance?",
+      "pergunta_completa": "O que é resistência aeróbica?",
+      "trecho_hipotetico": "Aerobic endurance refers to the body's ability to use oxygen efficiently during sustained physical activity. It is crucial for improving cardiovascular health and stamina over long periods.",
+      "ingles": [
+        "aerobic endurance training"
+      ],
+      "segundos_reescrita": 3.84,
+      "segundos_ingles": 2.51
+    },
+    "K081": {
+      "subpergunta": "Qual a diferença entre exercício aeróbico e anaeróbico?",
+      "pergunta_completa": "Qual a diferença entre exercício aeróbico e anaeróbico?",
+      "trecho_hipotetico": "Aerobic exercise relies on oxygen to produce energy, typically involving sustained, lower-to-moderate intensity activities like running or cycling for extended periods. Anaerobic exercise, conversely, generates energy without sufficient oxygen, often involving short bursts of high-intensity effort, such as sprinting or heavy weightlifting.",
+      "ingles": [
+        "aerobic vs anaerobic exercise"
+      ],
+      "segundos_reescrita": 4.17,
+      "segundos_ingles": 2.55
+    },
+    "K082": {
+      "subpergunta": "Qual a recomendação de tempo de atividade física semanal para ser considerado ativo?",
+      "pergunta_completa": "Quantos minutos por semana uma pessoa precisa se mexer para ser considerada ativa?",
+      "trecho_hipotetico": "For general health, adults should aim for at least 150 minutes of moderate-intensity aerobic activity or 75 minutes of vigorous-intensity aerobic activity per week.",
+      "ingles": [
+        "minimum weekly physical activity guidelines"
+      ],
+      "segundos_reescrita": 3.83,
+      "segundos_ingles": 2.55
+    },
+    "K083": {
+      "subpergunta": "Quais são os critérios para classificar a intensidade de um exercício como leve, moderada ou vigorosa?",
+      "pergunta_completa": "Como saber se um exercício é de intensidade leve, moderada ou vigorosa?",
+      "trecho_hipotetico": "Intensity of exercise is often categorized using the Rate of Perceived Exertion (RPE) scale or by monitoring heart rate zones. Light intensity allows for conversation, moderate intensity requires some effort but still permits talking, and vigorous intensity makes conversation difficult.",
+      "ingles": [
+        "exercise intensity classification"
+      ],
+      "segundos_reescrita": 4.25,
+      "segundos_ingles": 2.58
+    },
+    "K084": {
+      "subpergunta": "O que fazer com dor na canela ao começar a correr?",
+      "pergunta_completa": "Comecei a correr e estou com aquela dorzinha na canela, o que faço?",
+      "trecho_hipotetico": "When starting a running routine, shin pain (shin splints) is common. It is often related to overuse or improper biomechanics. Initial management usually involves reducing impact, applying RICE protocol, and gradually increasing mileage.",
+      "ingles": [
+        "shin splints management"
+      ],
+      "segundos_reescrita": 4.27,
+      "segundos_ingles": 2.62
+    },
+    "K085": {
+      "subpergunta": "A corrida é suficiente para manter a força e prevenir lesões nas pernas, ou a musculação complementar é necessária?",
+      "pergunta_completa": "quem corre pode dispensar a musculação de perna?",
+      "trecho_hipotetico": "While running provides excellent cardiovascular fitness and endurance, strength training for the lower body is crucial for building muscle mass, improving bone density, and preventing common running injuries like shin splints or runner's knee.",
+      "ingles": [
+        "lower body resistance training for runners"
+      ],
+      "segundos_reescrita": 4.3,
+      "segundos_ingles": 2.65
+    },
+    "K086": {
+      "subpergunta": "Qual o risco de lesões ao usar o mesmo tênis de corrida continuamente?",
+      "pergunta_completa": "Correr sempre com o mesmo tênis pode dar lesão?",
+      "trecho_hipotetico": "Proper running shoes are designed to support specific biomechanical needs. Using the same pair for extended periods can lead to wear and tear, altering the shoe's cushioning and support, which may increase the risk of overuse injuries like shin splints or plantar fasciitis.",
+      "ingles": [
+        "running shoe wear and tear injury risk"
+      ],
+      "segundos_reescrita": 4.24,
+      "segundos_ingles": 2.66
+    },
+    "K087": {
+      "subpergunta": "precisa beber água durante a corrida ou só antes e depois?",
+      "pergunta_completa": "Precisa beber água durante a corrida ou só antes e depois?",
+      "trecho_hipotetico": null,
+      "ingles": [
+        "hydration during endurance exercise"
+      ],
+      "segundos_reescrita": 3.94,
+      "segundos_ingles": 2.5
+    },
+    "K088": {
+      "subpergunta": "é preciso beber muita água quando faz atividade física?",
+      "pergunta_completa": "É preciso beber muita água quando faz atividade física?",
+      "trecho_hipotetico": null,
+      "ingles": [
+        "hydration during exercise"
+      ],
+      "segundos_reescrita": 3.81,
+      "segundos_ingles": 2.52
+    },
+    "K089": {
+      "subpergunta": "Recomendações de hidratação durante exercícios de resistência em ambientes quentes.",
+      "pergunta_completa": "Num treino longo de corrida no calor, quanto de água tomar e de quanto em quanto tempo?",
+      "trecho_hipotetico": "During long-distance running in hot weather, a proper hydration strategy is crucial to prevent dehydration and heat-related illnesses. General guidelines suggest consuming fluids before, during, and after the activity, adjusting intake based on sweat rate and environmental conditions.",
+      "ingles": [
+        "hydration strategy during prolonged endurance exercise in heat"
+      ],
+      "segundos_reescrita": 4.48,
+      "segundos_ingles": 2.73
+    },
+    "K090": {
+      "subpergunta": "Quais são as possíveis causas de dor persistente ao correr mesmo com um raio-x normal?",
+      "pergunta_completa": "Fiz raio-x e não deu nada, mas a dor de correr continua, o que pode ser?",
+      "trecho_hipotetico": "When X-rays are negative, persistent running pain can stem from soft tissue injuries, such as tendinopathy, stress reactions, or biomechanical issues that are not visible on standard imaging.",
+      "ingles": [
+        "persistent running pain after negative X-ray"
+      ],
+      "segundos_reescrita": 4.27,
+      "segundos_ingles": 2.67
+    },
+    "K091": {
+      "subpergunta": "em corrida de rua com muito calor vale parar em todos os postos de água?",
+      "pergunta_completa": "Em corrida de rua com muito calor, vale parar em todos os postos de água?",
+      "trecho_hipotetico": null,
+      "ingles": [
+        "hydration strategy during heat exposure running"
+      ],
+      "segundos_reescrita": 4.11,
+      "segundos_ingles": 2.67
+    },
+    "K092": {
+      "subpergunta": "É seguro fazer exercícios abdominais durante a gravidez?",
+      "pergunta_completa": "Grávida pode fazer abdominal?",
+      "trecho_hipotetico": "During a gravidez, core exercises must be approached with extreme caution. Many standard abdominal movements can put undue strain on the abdomen and pelvic floor. It is crucial to consult with a healthcare provider specializing in prenatal fitness to ensure exercises are safe and appropriate for the current stage of pregnancy.",
+      "ingles": [
+        "pregnant abdominal exercises safety"
+      ],
+      "segundos_reescrita": 4.25,
+      "segundos_ingles": 2.56
+    },
+    "K093": {
+      "subpergunta": "É seguro para gestantes praticar musculação e quais são os riscos associados?",
+      "pergunta_completa": "Grávida pode fazer musculação? Quais os riscos?",
+      "trecho_hipotetico": "During a gestating period, certain types of physical activity, including strength training, can be beneficial for maintaining fitness, but specific modifications are necessary. Risks include preterm labor or musculoskeletal strain if exercises are not appropriately scaled for pregnancy.",
+      "ingles": [
+        "maternal exercise guidelines pregnancy"
+      ],
+      "segundos_reescrita": 4.39,
+      "segundos_ingles": 2.72
+    },
+    "K094": {
+      "subpergunta": "Quais são as recomendações de frequência e intensidade de exercícios físicos durante a gravidez?",
+      "pergunta_completa": "Quanto tempo de exercício por semana é suficiente na gravidez? Treino puxado está fora?",
+      "trecho_hipotetico": "During a gestating period, moderate physical activity is generally encouraged. The recommended duration and intensity should be discussed with a healthcare provider to ensure safety for both mother and fetus.",
+      "ingles": [
+        "exercise guidelines pregnancy"
+      ],
+      "segundos_reescrita": 4.15,
+      "segundos_ingles": 2.6
+    },
+    "K095": {
+      "subpergunta": "Quando é seguro iniciar a hidroginástica durante a gravidez?",
+      "pergunta_completa": "Hidroginástica para gestante, a partir de quantos meses pode começar?",
+      "trecho_hipotetico": "The initiation of aquatic exercise, such as hydrogymnastics, during pregnancy is generally recommended after the first trimester, provided there are no contraindications from the healthcare provider.",
+      "ingles": [
+        "aquatic exercise pregnancy start month"
+      ],
+      "segundos_reescrita": 5.0,
+      "segundos_ingles": 2.66
+    },
+    "K096": {
+      "subpergunta": "Quais são as recomendações de exercícios seguros para gestantes, especialmente em relação à posição deitada de barriga para cima?",
+      "pergunta_completa": "Na gravidez, é seguro fazer exercícios deitada de barriga para cima?",
+      "trecho_hipotetico": "During pregnancy, a supine position can sometimes put pressure on the vena cava, which is not always recommended. Low-impact exercises performed in modified positions are often suggested by healthcare professionals.",
+      "ingles": [
+        "supine exercise pregnancy safety"
+      ],
+      "segundos_reescrita": 4.41,
+      "segundos_ingles": 2.62
+    },
+    "K097": {
+      "subpergunta": "Quais são os sinais de alerta que indicam que uma gestante deve interromper imediatamente a atividade física?",
+      "pergunta_completa": "Quais sinais mostram que uma grávida tem que parar o exercício na hora?",
+      "trecho_hipotetico": "During pregnancy, certain signs necessitate immediate cessation of exercise. These include sudden onset of severe abdominal pain, vaginal bleeding, persistent dizziness, or signs of preeclampsia.",
+      "ingles": [
+        "signs to stop exercise during pregnancy"
+      ],
+      "segundos_reescrita": 4.13,
+      "segundos_ingles": 2.58
+    },
+    "K098": {
+      "subpergunta": "É seguro para uma gestante continuar correndo?",
+      "pergunta_completa": "Grávida pode continuar correndo?",
+      "trecho_hipotetico": "During a gravidity, a pregnant woman should consult her healthcare provider before resuming any strenuous exercise, including running, as the physical demands can vary based on the stage of pregnancy and individual health status.",
+      "ingles": [
+        "maternal exercise guidelines pregnancy"
+      ],
+      "segundos_reescrita": 4.07,
+      "segundos_ingles": 2.63
+    },
+    "K099": {
+      "subpergunta": "É seguro praticar Pilates durante a gravidez?",
+      "pergunta_completa": "dá pra fazer pilates durante a gravidez?",
+      "trecho_hipotetico": "Pilates can be beneficial during pregnancy, helping to improve core strength and flexibility. However, modifications are often necessary, and it is crucial to consult with a healthcare provider before starting any exercise program.",
+      "ingles": [
+        "prenatal Pilates guidelines"
+      ],
+      "segundos_reescrita": 3.99,
+      "segundos_ingles": 2.55
+    },
+    "K100": {
+      "subpergunta": "Quais exercícios são seguros para quem tem hipertensão intracraniana idiopática?",
+      "pergunta_completa": "Quais exercícios são seguros para quem tem hipertensão intracraniana idiopática?",
+      "trecho_hipotetico": "When considering exercise for individuals with Idiopathic Intracranial Hypertension (IIH), the focus is on low-impact activities that avoid sudden increases in intracranial pressure. Aerobic exercises like walking or swimming are often recommended, while high-intensity activities should be approached with caution.",
+      "ingles": [
+        "idiopathic intracranial hypertension exercise guidelines"
+      ],
+      "segundos_reescrita": 4.19,
+      "segundos_ingles": 2.59
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "resumo": {
+    "base": {
+      "grupos": {
+        "erro_de_busca": 25,
+        "trecho_irrelevante": 28,
+        "nao_sei_correto": 25,
+        "funciona": 20,
+        "cobertura_subestimada": 2
+      },
+      "chegou": {
+        "nao": 46,
+        "lacuna": 32,
+        "parcial": 19,
+        "sim": 3
+      },
+      "sem_julgamento": 0,
+      "mediana_busca_s": 4.024
+    },
+    "ingles1": {
+      "grupos": {
+        "funciona": 29,
+        "erro_de_busca": 16,
+        "trecho_irrelevante": 34,
+        "nao_sei_correto": 18,
+        "cobertura_subestimada": 3
+      },
+      "chegou": {
+        "parcial": 26,
+        "nao": 47,
+        "lacuna": 21,
+        "sim": 6
+      },
+      "sem_julgamento": 0,
+      "mediana_busca_s": 4.302
+    },
+    "mediana_reformulacao_s": 2.73
+  },
+  "mudancas": {
+    "ingles1": {
+      "ganhou": [
+        "C001",
+        "C010",
+        "C020",
+        "C029",
+        "C041",
+        "C054",
+        "C061",
+        "C094",
+        "C096",
+        "C098",
+        "C099"
+      ],
+      "perdeu": [
+        "C028",
+        "C052"
+      ]
+    }
+  }
+}

@@ -1,0 +1,208 @@
+{
+  "source_id": "guia-tecnicas-gestao-tempo-estudos",
+  "source_sha256": "b628c21ff0e0d0ff6c9d440c41fb96591e5e05638273bc1a1de9d602407b0cfb",
+  "pdf_pages": 13,
+  "conversion_status": "concluida_com_ressalvas",
+  "script_sha256": "24bf426a3bd7927fc21ad34252418d0d1b024ec5bc46da082ab4a3960caca55c",
+  "config_sha256": null,
+  "versions": {
+    "PyMuPDF": "2.1",
+    "pymupdf4llm": "2.1",
+    "PyYAML": "6.0.3",
+    "Pillow": "13.0.0",
+    "onnxruntime": "1.31.1",
+    "numpy": "2.4.6"
+  },
+  "method": "PyMuPDF Layout local; texto nativo, OCR pontual e ajustes explícitos; imagens consultadas no PDF",
+  "sparse_threshold_characters": 150,
+  "ocr_model": null,
+  "limitations": [
+    "Cobertura lexical não prova fidelidade, ordem, semântica ou ausência de erros.",
+    "Hierarquia de títulos, capitalização, colunas e composição gráfica são aproximadas.",
+    "Fotos e diagramas permanecem no PDF original, acessível pelos links de página; nenhum PNG é exportado.",
+    "A detecção de pouco texto é heurística; documentos mistos também exigem inspeção visual.",
+    "Conversão e conferência amostral não aprovam a fonte nem substituem revisão integral."
+  ],
+  "pages": [
+    {
+      "pdf_page": 1,
+      "native_characters": 3325,
+      "method": "native",
+      "tables_detected": 1,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 0.99228,
+      "missing_native_tokens": {
+        "blando1": 1,
+        "dias1": 1,
+        "marcilio1": 1,
+        "rocha1": 1
+      },
+      "markdown_characters": 3411
+    },
+    {
+      "pdf_page": 2,
+      "native_characters": 4411,
+      "method": "native",
+      "tables_detected": 0,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 1.0,
+      "missing_native_tokens": {},
+      "markdown_characters": 4358
+    },
+    {
+      "pdf_page": 3,
+      "native_characters": 5177,
+      "method": "native",
+      "tables_detected": 0,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 1.0,
+      "missing_native_tokens": {},
+      "markdown_characters": 5069
+    },
+    {
+      "pdf_page": 4,
+      "native_characters": 3998,
+      "method": "native",
+      "tables_detected": 1,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 1.0,
+      "missing_native_tokens": {},
+      "markdown_characters": 3999
+    },
+    {
+      "pdf_page": 5,
+      "native_characters": 4274,
+      "method": "native",
+      "tables_detected": 1,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 0.9954,
+      "missing_native_tokens": {
+        "estudo": 1,
+        "para": 1,
+        "provas": 1
+      },
+      "markdown_characters": 4287
+    },
+    {
+      "pdf_page": 6,
+      "native_characters": 5000,
+      "method": "native",
+      "tables_detected": 0,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 1.0,
+      "missing_native_tokens": {},
+      "markdown_characters": 4919
+    },
+    {
+      "pdf_page": 7,
+      "native_characters": 5067,
+      "method": "native",
+      "tables_detected": 0,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 1.0,
+      "missing_native_tokens": {},
+      "markdown_characters": 4990
+    },
+    {
+      "pdf_page": 8,
+      "native_characters": 5197,
+      "method": "native",
+      "tables_detected": 0,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 1.0,
+      "missing_native_tokens": {},
+      "markdown_characters": 5087
+    },
+    {
+      "pdf_page": 9,
+      "native_characters": 5222,
+      "method": "native",
+      "tables_detected": 0,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 0.99873,
+      "missing_native_tokens": {
+        "importante": 1
+      },
+      "markdown_characters": 5115
+    },
+    {
+      "pdf_page": 10,
+      "native_characters": 4795,
+      "method": "native",
+      "tables_detected": 0,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 1.0,
+      "missing_native_tokens": {},
+      "markdown_characters": 4700
+    },
+    {
+      "pdf_page": 11,
+      "native_characters": 4735,
+      "method": "native",
+      "tables_detected": 0,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 1.0,
+      "missing_native_tokens": {},
+      "markdown_characters": 4865
+    },
+    {
+      "pdf_page": 12,
+      "native_characters": 2558,
+      "method": "native",
+      "tables_detected": 0,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 1.0,
+      "missing_native_tokens": {},
+      "markdown_characters": 2632
+    },
+    {
+      "pdf_page": 13,
+      "native_characters": 867,
+      "method": "native",
+      "tables_detected": 0,
+      "warnings": [],
+      "adjustments": [],
+      "ocr": [],
+      "native_word_coverage": 1.0,
+      "missing_native_tokens": {},
+      "markdown_characters": 887
+    }
+  ],
+  "markdown_sha256": "d7dbc0a223ded9c0345595e1aadb8673e7ce7caab43d56f093341a3067e8dfdf",
+  "summary": {
+    "pages_converted": 13,
+    "sparse_pages": [],
+    "ocr_pages": [],
+    "pages_with_tables_detected": [
+      1,
+      4,
+      5
+    ],
+    "pages_with_warnings": [],
+    "pages_with_adjustments": []
+  }
+}

@@ -1,0 +1,1089 @@
+{
+  "modelo": "gemma4:e4b",
+  "amostragem": {
+    "temperature": 0.0,
+    "seed": 136
+  },
+  "itens": {
+    "E009": {
+      "subpergunta": "comecei a malhar agora, qual creatina compro sem gastar muito?",
+      "pergunta_completa": "Comecei a malhar agora, qual creatina compro sem gastar muito?",
+      "trecho_hipotetico": null,
+      "ingles": [
+        "creatine monohydrate dosage"
+      ],
+      "segundos_reescrita": 12.21,
+      "segundos_ingles": 2.57
+    },
+    "E014": {
+      "subpergunta": "creatina dá músculo de verdade ou é só água retida?",
+      "pergunta_completa": "creatina dá músculo de verdade ou é só água retida?",
+      "trecho_hipotetico": null,
+      "ingles": [
+        "creatine supplementation muscle gain vs water retention"
+      ],
+      "segundos_reescrita": 4.41,
+      "segundos_ingles": 2.68
+    },
+    "E018": {
+      "subpergunta": "Que tipos de exercícios são mais recomendados para a perda de gordura abdominal?",
+      "pergunta_completa": "Como faço para perder barriga?",
+      "trecho_hipotetico": "A combination of cardiovascular exercise and strength training is generally recommended for effective fat loss, including exercises that engage the core.",
+      "ingles": [
+        "visceral fat reduction strategies"
+      ],
+      "segundos_reescrita": 4.8,
+      "segundos_ingles": 2.65
+    },
+    "E020": {
+      "subpergunta": "Que tipo de atividade física é recomendada para adolescentes que buscam emagrecer?",
+      "pergunta_completa": "Sou adolescente e quero emagrecer, o que eu faço?",
+      "trecho_hipotetico": "For adolescents aiming for weight management, a combination of cardiovascular exercise and strength training is beneficial. Aim for regular physical activity that aligns with developmental needs, focusing on consistency over intensity.",
+      "ingles": [
+        "adolescent weight loss guidelines"
+      ],
+      "segundos_reescrita": 5.07,
+      "segundos_ingles": 2.72
+    },
+    "E023": {
+      "subpergunta": "dá pra ganhar músculo fazendo jejum ou comendo uma vez por dia?",
+      "pergunta_completa": "É possível ganhar músculo fazendo jejum ou comendo uma vez por dia?",
+      "trecho_hipotetico": null,
+      "ingles": [
+        "muscle hypertrophy intermittent fasting"
+      ],
+      "segundos_reescrita": 4.3,
+      "segundos_ingles": 2.6
+    },
+    "E037": {
+      "subpergunta": "É possível ganhar massa muscular apenas com dieta, sem exercícios de força?",
+      "pergunta_completa": "Se eu tomar bastante proteína sem treinar, ganho músculo?",
+      "trecho_hipotetico": "Muscle gain, or hypertrophy, is primarily driven by mechanical tension and progressive overload from resistance training. Diet supports this process, but the training stimulus is the key driver for significant muscle growth.",
+      "ingles": [
+        "protein intake muscle hypertrophy sedentary"
+      ],
+      "segundos_reescrita": 4.96,
+      "segundos_ingles": 2.66
+    },
+    "E041": {
+      "subpergunta": "proteína é melhor antes, depois do treino ou no dia seguinte?",
+      "pergunta_completa": "Proteína é melhor antes, depois do treino ou no dia seguinte?",
+      "trecho_hipotetico": null,
+      "ingles": [
+        "optimal protein timing post-exercise"
+      ],
+      "segundos_reescrita": 4.1,
+      "segundos_ingles": 2.61
+    },
+    "E044": {
+      "subpergunta": "dá pra ganhar massa muscular sendo vegetariano?",
+      "pergunta_completa": "É possível ganhar massa muscular sendo vegetariano?",
+      "trecho_hipotetico": null,
+      "ingles": [
+        "vegetarian muscle hypertrophy"
+      ],
+      "segundos_reescrita": 3.95,
+      "segundos_ingles": 2.57
+    },
+    "E094": {
+      "subpergunta": "o que comer antes e depois do treino pra ganhar massa?",
+      "pergunta_completa": "O que comer antes e depois do treino para ganhar massa?",
+      "trecho_hipotetico": null,
+      "ingles": [
+        "pre-exercise nutrition for muscle hypertrophy"
+      ],
+      "segundos_reescrita": 4.42,
+      "segundos_ingles": 2.69
+    },
+    "E095": {
+      "subpergunta": "Qual o melhor momento para se exercitar em relação à alimentação?",
+      "pergunta_completa": "Vou começar a treinar, é melhor me exercitar antes ou depois de comer?",
+      "trecho_hipotetico": "Timing of exercise relative to meals can significantly impact energy levels and performance. Some studies suggest a light snack before training can boost energy, while others recommend waiting until after a meal to prevent digestive discomfort during intense workouts.",
+      "ingles": [
+        "exercise before or after meal timing"
+      ],
+      "segundos_reescrita": 4.32,
+      "segundos_ingles": 2.59
+    },
+    "E101": {
+      "subpergunta": "Quais são as diretrizes de segurança para a prática de musculação em indivíduos com hipertensão controlada?",
+      "pergunta_completa": "Posso fazer musculação tendo pressão alta controlada?",
+      "trecho_hipotetico": "For individuals com controlled hypertension, the type and intensity of exercise need careful management. Low-to-moderate intensity resistance training is generally recommended, focusing on proper form and avoiding extreme exertion to prevent acute blood pressure spikes.",
+      "ingles": [
+        "resistance training hypertension controlled"
+      ],
+      "segundos_reescrita": 4.18,
+      "segundos_ingles": 2.61
+    },
+    "E102": {
+      "subpergunta": "Como a medicação pregabalina pode afetar a prática de exercícios físicos?",
+      "pergunta_completa": "Comecei a tomar pregabalina, posso continuar indo pra academia?",
+      "trecho_hipotetico": "When starting new medications like pregabalin, it is crucial to monitor how they might affect physical performance, balance, or coordination during exercise. Always consult a healthcare professional before resuming intense physical activity.",
+      "ingles": [
+        "pregabalin physical activity guidelines"
+      ],
+      "segundos_reescrita": 4.18,
+      "segundos_ingles": 2.75
+    },
+    "E103": {
+      "subpergunta": "Qual o tempo de recuperação recomendado para retornar aos treinos após a inserção de DIU?",
+      "pergunta_completa": "Depois de colocar DIU, quanto tempo devo esperar para voltar a treinar na academia?",
+      "trecho_hipotetico": "Post-insertion recovery guidelines for IUD users often suggest a period of reduced physical activity to allow the body to stabilize, though specific timelines vary based on the type of IUD and individual health status.",
+      "ingles": [
+        "post-IUD return to exercise guidelines"
+      ],
+      "segundos_reescrita": 4.44,
+      "segundos_ingles": 2.7
+    },
+    "E104": {
+      "subpergunta": "É seguro ou benéfico realizar um treino de academia imediatamente após praticar vôlei?",
+      "pergunta_completa": "Dá para fazer academia logo depois de jogar vôlei?",
+      "trecho_hipotetico": "When scheduling exercise, it is important to consider the type and intensity of the preceding activity. Performing strength training immediately after a high-intensity sport like volleyball can increase fatigue and risk of injury if proper recovery time is not allowed.",
+      "ingles": [
+        "post-volleyball exercise timing"
+      ],
+      "segundos_reescrita": 4.13,
+      "segundos_ingles": 2.69
+    },
+    "E105": {
+      "subpergunta": "Quais são as recomendações de exercícios para pessoas com hérnia de hiato e refluxo?",
+      "pergunta_completa": "Tenho hérnia de hiato e refluxo, posso malhar?",
+      "trecho_hipotetico": "When dealing with hiatal hernia and GERD, certain exercises might exacerbate symptoms. Low-impact activities are generally recommended, but specific movements that increase intra-abdominal pressure should be approached with caution or avoided.",
+      "ingles": [
+        "hiatal hernia exercise guidelines"
+      ],
+      "segundos_reescrita": 4.24,
+      "segundos_ingles": 2.63
+    },
+    "E106": {
+      "subpergunta": "Qual a frequência ideal de treino para hipertrofia?",
+      "pergunta_completa": "Posso treinar todo dia para ganhar massa muscular?",
+      "trecho_hipotetico": "For muscle gain, a consistent training stimulus is necessary, but overtraining can impede recovery. Most research suggests a frequency that allows for adequate recovery between sessions for the same muscle group.",
+      "ingles": [
+        "daily resistance training for hypertrophy"
+      ],
+      "segundos_reescrita": 4.03,
+      "segundos_ingles": 2.57
+    },
+    "E107": {
+      "subpergunta": "Quais tipos de exercícios são seguros para quem tem prolapso uterino leve?",
+      "pergunta_completa": "Tenho prolapso uterino leve, posso fazer qualquer exercício na academia?",
+      "trecho_hipotetico": "When dealing with mild uterine prolapse, it is crucial to select exercises that avoid excessive intra-abdominal pressure. Core stabilization exercises, such as pelvic floor exercises and specific low-impact movements, are generally recommended over high-impact activities.",
+      "ingles": [
+        "pelvic floor exercises for uterine prolapse"
+      ],
+      "segundos_reescrita": 4.35,
+      "segundos_ingles": 2.64
+    },
+    "E108": {
+      "subpergunta": "Quais exercícios de academia são seguros para quem rompeu o LCA e está em processo de perda de peso?",
+      "pergunta_completa": "Rompi o LCA e preciso perder peso, que exercícios posso fazer na academia?",
+      "trecho_hipotetico": "When recovering from an ACL tear, low-impact exercises are crucial. Activities like stationary cycling, swimming, and specific strength training for non-weight-bearing muscles are often recommended to maintain fitness without stressing the knee joint.",
+      "ingles": [
+        "ACL reconstruction post-operative weight loss exercises"
+      ],
+      "segundos_reescrita": 4.46,
+      "segundos_ingles": 2.88
+    },
+    "E109": {
+      "subpergunta": "Quais são as diretrizes de exercícios para dor ciática lombar?",
+      "pergunta_completa": "Tenho dor ciática na lombar descendo pra perna, posso fazer musculação?",
+      "trecho_hipotetico": "When experiencing sciatica originating from the lumbar spine radiating down the leg, the initial focus should be on low-impact activities and core stabilization exercises. High-impact movements or heavy axial loading should often be avoided until pain subsides, as per physical therapy guidelines.",
+      "ingles": [
+        "sciatica low back pain exercise"
+      ],
+      "segundos_reescrita": 4.36,
+      "segundos_ingles": 2.64
+    },
+    "E110": {
+      "subpergunta": "Quais são as causas comuns de dor no joelho em corredores e como prevenir lesões?",
+      "pergunta_completa": "Correr pode causar dor no joelho?",
+      "trecho_hipotetico": "Common causes of knee pain in runners include patellofemoral pain syndrome, runner's knee, and IT band syndrome. Prevention often involves proper footwear, gradual mileage increase, and strengthening the surrounding muscles.",
+      "ingles": [
+        "running knee pain"
+      ],
+      "segundos_reescrita": 4.17,
+      "segundos_ingles": 2.69
+    },
+    "E111": {
+      "subpergunta": "Quais são os riscos de dor no joelho relacionados a treinos de academia?",
+      "pergunta_completa": "O treino da academia pode dar dor no joelho?",
+      "trecho_hipotetico": "Knee pain during exercise pode be caused by various factors, including improper form, overuse, or underlying biomechanical issues. Proper warm-up and progressive overload are key to minimizing injury risk.",
+      "ingles": [
+        "knee pain during resistance training"
+      ],
+      "segundos_reescrita": 4.07,
+      "segundos_ingles": 2.54
+    },
+    "E112": {
+      "subpergunta": "Quais são as causas de dor na nuca relacionada ao exercício?",
+      "pergunta_completa": "Exercício pode causar dor na nuca?",
+      "trecho_hipotetico": "Neck pain durante exercise can stem from poor posture, excessive tension, or specific movements. Proper warm-up and form are crucial to prevent cervical strain.",
+      "ingles": [
+        "cervical strain exercise"
+      ],
+      "segundos_reescrita": 3.92,
+      "segundos_ingles": 2.62
+    },
+    "E113": {
+      "subpergunta": "Quais são as causas de dor no calcanhar relacionadas à atividade física?",
+      "pergunta_completa": "Malhar pode dar dor no calcanhar?",
+      "trecho_hipotetico": "Plantar fasciitis is a common cause of heel pain, often aggravated by high-impact activities or improper footwear. Proper warm-up and gradual progression of exercise are key to preventing overuse injuries.",
+      "ingles": [
+        "heel pain after exercise"
+      ],
+      "segundos_reescrita": 4.04,
+      "segundos_ingles": 2.57
+    },
+    "E114": {
+      "subpergunta": "O que pode causar dor no peito durante o exercício?",
+      "pergunta_completa": "Dor no peito pode ser por causa do exercício?",
+      "trecho_hipotetico": "Chest pain during exercise pode be related to musculoskeletal strain, cardiac issues, or pulmonary conditions. It is crucial to consult a healthcare professional for accurate diagnosis.",
+      "ingles": [
+        "chest pain exercise"
+      ],
+      "segundos_reescrita": 3.86,
+      "segundos_ingles": 2.55
+    },
+    "E115": {
+      "subpergunta": "Como o exercício físico contribui para a queima de gordura corporal?",
+      "pergunta_completa": "Fazer exercício queima gordura mesmo?",
+      "trecho_hipotetico": "Exercise is a key component of fat loss, as it increases energy expenditure. Different types of exercise, such as high-intensity interval training (HIIT) and steady-state cardio, engage different metabolic pathways to promote fat oxidation.",
+      "ingles": [
+        "fat loss exercise"
+      ],
+      "segundos_reescrita": 4.05,
+      "segundos_ingles": 2.75
+    },
+    "E116": {
+      "subpergunta": "Quais fatores podem estar impedindo a mudança corporal após seis meses de treino na academia?",
+      "pergunta_completa": "Estou há 6 meses na academia e não vejo mudança nenhuma no corpo, é cedo ou está errado?",
+      "trecho_hipotetico": "Progressive overload is a key principle in resistance training. If the stimulus is not increasing over time, the body will adapt and stop changing. Ensure you are consistently challenging your muscles with heavier weights, more reps, or reduced rest periods.",
+      "ingles": [
+        "plateau in strength training"
+      ],
+      "segundos_reescrita": 4.54,
+      "segundos_ingles": 2.72
+    },
+    "E117": {
+      "subpergunta": "Quais são os riscos de praticar exercícios físicos durante um quadro gripal?",
+      "pergunta_completa": "Por que não é bom treinar quando estou gripado?",
+      "trecho_hipotetico": "Exercising while sick, especially with a viral infection like the flu, can suppress the immune system, potentially worsening symptoms or prolonging the illness. It can also increase the risk of complications.",
+      "ingles": [
+        "exercise during viral illness guidelines"
+      ],
+      "segundos_reescrita": 4.19,
+      "segundos_ingles": 2.63
+    },
+    "E118": {
+      "subpergunta": "O que é dor muscular de início tardio (DOMS) e como ela se relaciona com a recuperação pós-exercício?",
+      "pergunta_completa": "É normal ficar dolorido depois do treino? Posso treinar de novo no outro dia?",
+      "trecho_hipotetico": "Delayed Onset Muscle Soreness (DOMS) is uma common experience after intense exercise. It typically appears 24 to 72 hours after the activity and is caused by microscopic tears in the muscle fibers. Rest and active recovery are key components of managing this soreness.",
+      "ingles": [
+        "delayed onset muscle soreness (DOMS) recovery"
+      ],
+      "segundos_reescrita": 4.61,
+      "segundos_ingles": 2.86
+    },
+    "E119": {
+      "subpergunta": "Qual a recomendação de frequência e duração de exercícios para atingir os benefícios de saúde física?",
+      "pergunta_completa": "1h30 de academia todo dia menos domingo é suficiente?",
+      "trecho_hipotetico": "For general fitness, guidelines often suggest a combination of aerobic and resistance training. For optimal results, consistency is key, and the duration should align with individual fitness goals and recovery needs.",
+      "ingles": [
+        "exercise frequency and duration recommendations"
+      ],
+      "segundos_reescrita": 4.06,
+      "segundos_ingles": 2.65
+    },
+    "E120": {
+      "subpergunta": "Como a ausência de treino afeta a síntese proteica muscular quando há alto consumo de proteína?",
+      "pergunta_completa": "Se eu tomar muita proteína sem treinar eu ganho músculo?",
+      "trecho_hipotetico": "Muscle protein synthesis (MPS) is highly sensitive to mechanical loading. While adequate protein intake supports the substrate availability, the anabolic signaling pathways required for net positive protein balance and hypertrophy are primarily driven by exercise.",
+      "ingles": [
+        "protein intake muscle gain sedentary"
+      ],
+      "segundos_reescrita": 5.62,
+      "segundos_ingles": 2.62
+    },
+    "E121": {
+      "subpergunta": "Quais tipos de treino são eficazes para emagrecimento quando realizado de forma independente?",
+      "pergunta_completa": "Consigo emagrecer e treinar sozinho sem personal e sem nutri?",
+      "trecho_hipotetico": "For effective weight loss training independently, a combination of cardiovascular exercise and strength training is recommended. High-Intensity Interval Training (HIIT) and compound movements are highly efficient for maximizing calorie burn and maintaining muscle mass.",
+      "ingles": [
+        "weight loss and exercise self-guided"
+      ],
+      "segundos_reescrita": 5.5,
+      "segundos_ingles": 2.66
+    },
+    "E122": {
+      "subpergunta": "Quais estratégias podem ajudar a manter a motivação para a prática regular de exercícios físicos?",
+      "pergunta_completa": "Como ter motivação para fazer exercício com frequência?",
+      "trecho_hipotetico": "Maintaining motivation for consistent exercise often involves setting achievable short-term goals, finding activities you genuinely enjoy, and building a supportive routine. Consistency is more important than intensity when starting out.",
+      "ingles": [
+        "exercise adherence strategies"
+      ],
+      "segundos_reescrita": 4.13,
+      "segundos_ingles": 2.57
+    },
+    "E123": {
+      "subpergunta": "Quais são os melhores exercícios para fazer em casa?",
+      "pergunta_completa": "Quais os melhores exercícios para fazer em casa?",
+      "trecho_hipotetico": "Bodyweight exercises are highly effective for home workouts. Examples include squats, push-ups, lunges, and planks, which can build strength and improve cardiovascular health without specialized equipment.",
+      "ingles": [
+        "home-based resistance training"
+      ],
+      "segundos_reescrita": 3.91,
+      "segundos_ingles": 2.64
+    },
+    "E124": {
+      "subpergunta": "Qual a frequência ideal de treino de musculação para obter resultados?",
+      "pergunta_completa": "Quantas vezes na semana preciso fazer musculação para ver resultado?",
+      "trecho_hipotetico": "The optimal frequency for resistance training depends on the individual's goals, recovery capacity, and training split. Generally, training each muscle group two to three times per week is recommended for optimal hypertrophy and strength gains.",
+      "ingles": [
+        "frequency of resistance training for hypertrophy"
+      ],
+      "segundos_reescrita": 4.06,
+      "segundos_ingles": 2.65
+    },
+    "E125": {
+      "subpergunta": "Quais são os efeitos do exercício em jejum sobre a queima de gordura?",
+      "pergunta_completa": "Treinar em jejum faz emagrecer mais rápido?",
+      "trecho_hipotetico": "When training in a fasted state, the body may rely more heavily on stored fat for energy during the exercise session. This is often discussed in the context of enhancing lipolysis.",
+      "ingles": [
+        "fasted training weight loss"
+      ],
+      "segundos_reescrita": 5.11,
+      "segundos_ingles": 2.58
+    },
+    "E126": {
+      "subpergunta": "Qual é a abordagem de treino mais recomendada para iniciantes: full body ou ABC?",
+      "pergunta_completa": "Para iniciante, é melhor treino full body ou ABC?",
+      "trecho_hipotetico": "For beginners, full-body workouts are often recommended because they allow for high frequency training of all major muscle groups, which is excellent for building a foundational strength base and motor patterns.",
+      "ingles": [
+        "full body vs split training for beginners"
+      ],
+      "segundos_reescrita": 4.14,
+      "segundos_ingles": 2.68
+    },
+    "E127": {
+      "subpergunta": "Quais são as diretrizes de reabilitação para caminhada após cirurgia de tornozelo com placa e parafuso?",
+      "pergunta_completa": "Tenho placa e parafuso no tornozelo, posso fazer caminhada?",
+      "trecho_hipotetico": "The progression of walking post-ankle surgery with hardware (plate and screws) is highly dependent on the surgeon's protocol and the stage of healing. Generally, initial weight-bearing status is determined by imaging and clinical assessment, often starting with protected weight-bearing exercises before progressing to normal gait.",
+      "ingles": [
+        "ankle hardware rehabilitation walking"
+      ],
+      "segundos_reescrita": 4.63,
+      "segundos_ingles": 2.61
+    },
+    "E128": {
+      "subpergunta": "Qual o tempo de recuperação para caminhar após cirurgia de prótese de joelho?",
+      "pergunta_completa": "Com quantas semanas de prótese no joelho já posso caminhar?",
+      "trecho_hipotetico": "Recovery time after knee replacement surgery varies greatly depending on the individual, the type of surgery, and the rehabilitation protocol. Generally, early walking is encouraged, but the timeline for full, unrestricted walking depends on physical therapy progress and surgeon clearance.",
+      "ingles": [
+        "knee replacement rehabilitation walking timeline"
+      ],
+      "segundos_reescrita": 4.29,
+      "segundos_ingles": 2.7
+    },
+    "E129": {
+      "subpergunta": "Qual é a perspectiva de recuperação de mobilidade e capacidade de corrida após uma artrodese do tornozelo?",
+      "pergunta_completa": "Fiz artrodese no tornozelo, vou conseguir andar normal e correr depois?",
+      "trecho_hipotetico": "Recovery after ankle arthrodesis typically envolve a gradual rehabilitation process. Initial phases focus on range of motion and weight-bearing progression, followed by strengthening and functional training to restore normal gait and eventually allow for low-impact activities like running, depending on the surgeon's protocol.",
+      "ingles": [
+        "ankle arthrodesis functional recovery"
+      ],
+      "segundos_reescrita": 4.72,
+      "segundos_ingles": 2.7
+    },
+    "E130": {
+      "subpergunta": "Quais são as recomendações de exercícios físicos para gestantes no primeiro trimestre?",
+      "pergunta_completa": "Estou grávida de 8 semanas e continuo na academia, tem problema?",
+      "trecho_hipotetico": "During the early stages of pregnancy, it is crucial to consult with a healthcare provider before starting or continuing any exercise program. Low-impact activities are generally recommended to ensure safety for both mother and fetus.",
+      "ingles": [
+        "exercise during early pregnancy guidelines"
+      ],
+      "segundos_reescrita": 4.14,
+      "segundos_ingles": 2.66
+    },
+    "E131": {
+      "subpergunta": "Quais são os exercícios iniciais recomendados para a recuperação da diástase abdominal após o parto?",
+      "pergunta_completa": "Tenho diástase depois do parto, o que fazer primeiro?",
+      "trecho_hipotetico": "For diastasis recti, the initial focus should be on deep core activation and gentle pelvic floor exercises, avoiding high-impact movements or heavy lifting until cleared by a physical therapist.",
+      "ingles": [
+        "diastasis recti postpartum management"
+      ],
+      "segundos_reescrita": 4.18,
+      "segundos_ingles": 2.74
+    },
+    "E132": {
+      "subpergunta": "Quais são as recomendações de exercícios para pessoas com hipertensão e que fazem uso de medicamentos como losartana?",
+      "pergunta_completa": "Fiquei com pressão alta desde a gravidez e tomo losartana, posso fazer academia?",
+      "trecho_hipotetico": "For individuals com hypertension managed by medication, such as losartan, moderate-intensity aerobic exercise is generally recommended, but specific guidelines must be tailored to the individual's blood pressure control and physician's advice.",
+      "ingles": [
+        "hypertension exercise guidelines"
+      ],
+      "segundos_reescrita": 4.49,
+      "segundos_ingles": 2.72
+    },
+    "E133": {
+      "subpergunta": "Qual o tempo recomendado para retornar aos exercícios físicos após um parto normal?",
+      "pergunta_completa": "Depois do parto normal, em quanto tempo posso voltar a treinar?",
+      "trecho_hipotetico": "Postpartum recovery guidelines often recomend waiting several weeks before resuming strenuous exercise. The timeline depends on the individual's recovery and the type of activity.",
+      "ingles": [
+        "postpartum exercise guidelines"
+      ],
+      "segundos_reescrita": 3.98,
+      "segundos_ingles": 2.75
+    },
+    "E134": {
+      "subpergunta": "Quais são os protocolos de segurança para a prática de esportes de impacto, como vôlei, durante a gestação?",
+      "pergunta_completa": "Grávida de 9 semanas pode jogar vôlei? A partir de quando?",
+      "trecho_hipotetico": "For pregnant individuals, high-impact activities should generally be approached with caution. Guidelines often recommend avoiding activities that pose a risk of falling or excessive abdominal strain, especially in early trimesters.",
+      "ingles": [
+        "pregnancy exercise guidelines volleyball"
+      ],
+      "segundos_reescrita": 5.28,
+      "segundos_ingles": 2.63
+    },
+    "E135": {
+      "subpergunta": "Qual é a estimativa de perda de peso ao caminhar uma distância diária específica?",
+      "pergunta_completa": "quanto peso vou perder se caminhar 10 km por dia?",
+      "trecho_hipotetico": "The weight loss achieved through walking is highly dependent on factors like body weight, walking pace, terrain, and diet. Generally, burning calories through walking contributes to a caloric deficit, which is necessary for weight loss.",
+      "ingles": [
+        "weight loss walking 10km daily"
+      ],
+      "segundos_reescrita": 4.04,
+      "segundos_ingles": 2.56
+    },
+    "E136": {
+      "subpergunta": "Qual a eficácia da caminhada como exercício para perda de peso?",
+      "pergunta_completa": "É possível perder 35 kg num ano só com dieta e caminhada?",
+      "trecho_hipotetico": "Walking is a low-impact aerobic exercise that contributes to calorie expenditure and cardiovascular health, making it a foundational component of weight management plans.",
+      "ingles": [
+        "weight loss rate 35kg per year diet walking"
+      ],
+      "segundos_reescrita": 4.8,
+      "segundos_ingles": 2.62
+    },
+    "E137": {
+      "subpergunta": "Qual a intensidade e frequência ideal de caminhada para atingir objetivos de saúde e forma física?",
+      "pergunta_completa": "Andar 4 km por dia basta para ficar saudável e em forma?",
+      "trecho_hipotetico": "For general health, guidelines often suggest a minimum of fifteen minutes of moderate-intensity aerobic activity most days of the week. For fitness goals, the duration and intensity need to be progressively increased to challenge the cardiovascular system and build endurance.",
+      "ingles": [
+        "daily walking benefits for cardiovascular health"
+      ],
+      "segundos_reescrita": 4.31,
+      "segundos_ingles": 2.73
+    },
+    "E138": {
+      "subpergunta": "What are the benefits of walking for 30 minutes daily?",
+      "pergunta_completa": "Quais os benefícios de caminhar 30 min todo dia?",
+      "trecho_hipotetico": "Regular walking is a low-impact aerobic exercise that can significantly improve cardiovascular health, aid in weight management, and boost mood by releasing endorphins.",
+      "ingles": [
+        "daily moderate-intensity walking benefits"
+      ],
+      "segundos_reescrita": 3.81,
+      "segundos_ingles": 2.56
+    },
+    "E139": {
+      "subpergunta": "Como a musculação contribui para a perda de peso e qual é a expectativa de perda de peso?",
+      "pergunta_completa": "Musculação emagrece? Quantos kg dá para perder?",
+      "trecho_hipotetico": "Weight training is effective for weight loss because it builds muscle mass, which increases resting metabolic rate. The amount of weight loss depends on diet, intensity, and consistency, but overall body composition changes are common.",
+      "ingles": [
+        "weight loss through resistance training"
+      ],
+      "segundos_reescrita": 4.23,
+      "segundos_ingles": 2.49
+    },
+    "E140": {
+      "subpergunta": "Além de correr ou caminhar diariamente, quais tipos de exercícios podem ser adicionados para otimizar a queima de gordura corporal e reduzir a gordura abdominal?",
+      "pergunta_completa": "Como bem, corro ou caminho todo dia e não perco a barriga, qual a dica?",
+      "trecho_hipotetico": "To effectively reduce abdominal fat, incorporating high-intensity interval training (HIIT) and strength training exercises, which build muscle mass, is often recommended alongside steady-state cardio.",
+      "ingles": [
+        "visceral fat reduction strategies"
+      ],
+      "segundos_reescrita": 5.6,
+      "segundos_ingles": 2.77
+    },
+    "E141": {
+      "subpergunta": "Quais são as dicas essenciais para iniciantes que desejam começar a correr?",
+      "pergunta_completa": "Quais as principais dicas para quem vai começar a correr?",
+      "trecho_hipotetico": "Beginners should start with a run/walk program to gradually build endurance and prevent injury. Focus on consistency over speed in the initial phases.",
+      "ingles": [
+        "beginner running program"
+      ],
+      "segundos_reescrita": 3.96,
+      "segundos_ingles": 2.7
+    },
+    "E142": {
+      "subpergunta": "Como a combinação de corrida de longa distância e treino de força afeta a manutenção da massa muscular?",
+      "pergunta_completa": "Se eu voltar a correr 8 km umas 2-3x por semana, vou perder a massa muscular que ganhei na academia?",
+      "trecho_hipotetico": "When integrating endurance training, such as running, with resistance training, the risk of muscle loss can be mitigated by ensuring adequate protein intake and maintaining a sufficient stimulus from strength exercises.",
+      "ingles": [
+        "muscle mass retention during endurance training"
+      ],
+      "segundos_reescrita": 4.32,
+      "segundos_ingles": 2.71
+    },
+    "E143": {
+      "subpergunta": "Qual a melhor estratégia para correr 10 km e quantas vezes treinar na semana?",
+      "pergunta_completa": "Qual a melhor estratégia para correr 10 km e quantas vezes treinar na semana?",
+      "trecho_hipotetico": "Effective training para 10k often involves a mix of long, slow distance runs, tempo runs, and interval training. The frequency depends on the current fitness level, but a common recommendation is three to four runs per week.",
+      "ingles": [
+        "10k running training plan"
+      ],
+      "segundos_reescrita": 4.21,
+      "segundos_ingles": 2.58
+    },
+    "E144": {
+      "subpergunta": "Qual a metodologia de treinamento de corrida para meia maratona?",
+      "pergunta_completa": "Para treinar para meia maratona, preciso correr a distância toda nos treinos?",
+      "trecho_hipotetico": "Long runs are crucial for endurance building, but incorporating varied intensity runs, such as tempo runs and interval training, is also essential for improving speed and stamina for a half marathon.",
+      "ingles": [
+        "half marathon training progression"
+      ],
+      "segundos_reescrita": 4.14,
+      "segundos_ingles": 2.56
+    },
+    "E145": {
+      "subpergunta": "É seguro correr 5 vezes por semana por 30 minutos na esteira a 10 km/h, considerando a aceleração cardíaca?",
+      "pergunta_completa": "Correr 5x na semana, 30 minutos na esteira a 10 km/h, faz mal, especialmente porque meu coração acelera muito?",
+      "trecho_hipotetico": "For individuals com cardiovascular concerns, a gradual increase in intensity and duration is recommended. Monitoring heart rate zones is crucial to ensure the exercise remains within a safe and effective training range.",
+      "ingles": [
+        "cardiovascular training intensity treadmill"
+      ],
+      "segundos_reescrita": 4.43,
+      "segundos_ingles": 2.92
+    },
+    "E146": {
+      "subpergunta": "Qual o impacto de treinar em jejum versus após a ingestão de alimentos?",
+      "pergunta_completa": "É melhor treinar antes ou depois de comer? Qual horário é o ideal?",
+      "trecho_hipotetico": "Training em a fasted state versus post-meal can affect energy levels and muscle glycogen availability. Timing depends on individual goals, such as maximizing fat burn or optimizing strength gains.",
+      "ingles": [
+        "exercise timing fasted vs fed"
+      ],
+      "segundos_reescrita": 4.23,
+      "segundos_ingles": 2.7
+    },
+    "E147": {
+      "subpergunta": "Quais são as estratégias para reduzir a dor muscular após treinos diários?",
+      "pergunta_completa": "Como diminuir a dor muscular de malhar todo dia?",
+      "trecho_hipotetico": "Recovery strategies are crucial for managing Delayed Onset Muscle Soreness (DOMS). Adequate rest, proper warm-up, and cool-down routines can significantly mitigate muscle soreness after intense daily workouts.",
+      "ingles": [
+        "muscle soreness recovery strategies"
+      ],
+      "segundos_reescrita": 4.22,
+      "segundos_ingles": 2.64
+    },
+    "E148": {
+      "subpergunta": "Is it beneficial or detrimental to train when a muscle is still sore?",
+      "pergunta_completa": "Treinar com o músculo ainda dolorido ajuda ou atrapalha?",
+      "trecho_hipotetico": "DOMS (Delayed Onset Muscle Soreness) is a common post-exercise phenomenon. While some light activity can promote blood flow and aid recovery, intense training on a significantly sore muscle can increase the risk of further injury and impede the repair process.",
+      "ingles": [
+        "DOMS training protocol"
+      ],
+      "segundos_reescrita": 4.17,
+      "segundos_ingles": 2.71
+    },
+    "E149": {
+      "subpergunta": "o que eu devo comer antes da musculação?",
+      "pergunta_completa": "O que devo comer antes da musculação?",
+      "trecho_hipotetico": null,
+      "ingles": [
+        "pre-exercise nutrition"
+      ],
+      "segundos_reescrita": 4.02,
+      "segundos_ingles": 2.69
+    },
+    "E150": {
+      "subpergunta": "Qual é a taxa de ganho de massa muscular realista em um ano com treino consistente?",
+      "pergunta_completa": "É possível ganhar 10 kg de músculo em um ano de treino?",
+      "trecho_hipotetico": "Muscle gain rates vari greatly depending on training experience, genetics, and nutrition. For natural trainees, a realistic rate is often cited as 0.5 to 1 kg of lean mass per month, though beginners can see faster initial gains.",
+      "ingles": [
+        "muscle hypertrophy rate per year"
+      ],
+      "segundos_reescrita": 4.29,
+      "segundos_ingles": 2.6
+    },
+    "E151": {
+      "subpergunta": "Quais podem ser as causas da perda aparente de volume muscular no braço em alguém com histórico de treino avançado, mesmo mantendo uma boa ingestão alimentar?",
+      "pergunta_completa": "Treino há 5 anos e às vezes meu braço parece perder volume mesmo comendo bem, o que é?",
+      "trecho_hipotetico": "Muscle atrophy can occur due to insufficient stimulus, poor recovery, or changes in training volume and intensity, even in experienced lifters. Factors like overtraining or inadequate protein synthesis can lead to perceived volume loss.",
+      "ingles": [
+        "muscle atrophy in trained individuals"
+      ],
+      "segundos_reescrita": 4.55,
+      "segundos_ingles": 2.67
+    },
+    "E152": {
+      "subpergunta": "O que indica a ausência de dor ou fadiga após um treino?",
+      "pergunta_completa": "Se no dia seguinte ao treino não sinto dor nem cansaço, isso significa que treinei pouco?",
+      "trecho_hipotetico": "The absence of delayed onset muscle soreness (DOMS) or fatigue after exercise can be a sign of adequate recovery or, conversely, insufficient stimulus for adaptation. Proper training progression is key to eliciting the necessary physiological response.",
+      "ingles": [
+        "DOMS recovery time"
+      ],
+      "segundos_reescrita": 4.27,
+      "segundos_ingles": 2.7
+    },
+    "E153": {
+      "subpergunta": "Qual é a taxa de perda de massa muscular após um mês de inatividade física?",
+      "pergunta_completa": "Quanto músculo a gente perde ficando um mês sem treinar?",
+      "trecho_hipotetico": "Muscle atrophy is a process where muscle tissue shrinks due to lack of use. The rate of loss can vary based on the individual, but significant strength and mass decline can occur within several weeks of detraining.",
+      "ingles": [
+        "muscle atrophy after one month of inactivity"
+      ],
+      "segundos_reescrita": 4.23,
+      "segundos_ingles": 2.71
+    },
+    "E154": {
+      "subpergunta": "Quais são os benefícios e riscos de trabalhar em pé versus sentado?",
+      "pergunta_completa": "É melhor trabalhar em pé ou sentado?",
+      "trecho_hipotetico": "Standing desks can promote better circulation and reduce the risks associated with prolonged sitting, such as sedentary behavior and increased risk of chronic diseases. However, prolonged standing can lead to foot and leg fatigue.",
+      "ingles": [
+        "standing vs sitting sedentary behavior"
+      ],
+      "segundos_reescrita": 4.06,
+      "segundos_ingles": 2.58
+    },
+    "E155": {
+      "subpergunta": "Como a atividade diária (andar e tarefas domésticas) é classificada em relação ao sedentarismo?",
+      "pergunta_completa": "Quem não treina, mas anda bastante e faz serviço de casa é considerado sedentário?",
+      "trecho_hipotetico": "Sedentary behavior is defined by prolonged periods of low energy expenditure, often contrasting with moderate-to-vigorous physical activity. Daily activities like walking and household chores contribute to overall energy expenditure, which is a key factor in determining activity level.",
+      "ingles": [
+        "sedentary behavior definition"
+      ],
+      "segundos_reescrita": 4.39,
+      "segundos_ingles": 2.72
+    },
+    "E156": {
+      "subpergunta": "Quais são as melhores práticas de ergonomia e pausas ativas para quem passa longos períodos sentado?",
+      "pergunta_completa": "Como trabalhar sentado o dia inteiro sem ficar tão cansado?",
+      "trecho_hipotetico": "Ergonomics and movement breaks are crucial for sedentary workers. Implementing the 20-20-20 rule for eye strain and incorporating short stretching routines every hour can significantly reduce fatigue and musculoskeletal discomfort.",
+      "ingles": [
+        "sedentary lifestyle fatigue management"
+      ],
+      "segundos_reescrita": 4.18,
+      "segundos_ingles": 2.73
+    },
+    "E157": {
+      "subpergunta": "Quais são as recomendações de atividade física para pessoas com depressão?",
+      "pergunta_completa": "quem tem depressão pode fazer academia?",
+      "trecho_hipotetico": "Exercise has been shown to have antidepressant effects, and physical activity is often recommended as a complementary treatment for depression. However, the intensity and type of exercise should be tailored to the individual's current state and severity of symptoms.",
+      "ingles": [
+        "exercise prescription for depression"
+      ],
+      "segundos_reescrita": 4.06,
+      "segundos_ingles": 2.56
+    },
+    "E158": {
+      "subpergunta": "Como o exercício físico influencia os níveis de glicose no sangue?",
+      "pergunta_completa": "O exercício físico ajuda a baixar a glicose e é necessário fazer várias vezes por dia?",
+      "trecho_hipotetico": "Physical activity increases insulin sensitivity, allowing cells to take up glucose more efficiently. Regular exercise is a key component of blood glucose management.",
+      "ingles": [
+        "exercise glycemic control frequency"
+      ],
+      "segundos_reescrita": 3.9,
+      "segundos_ingles": 2.56
+    },
+    "E159": {
+      "subpergunta": "Qual modalidade de treino, aeróbico ou musculação, é mais eficaz para a redução da glicemia?",
+      "pergunta_completa": "O que baixa mais a glicemia, aeróbico ou musculação?",
+      "trecho_hipotetico": "Both aerobic and resistance training contribute to improved glucose metabolism. Aerobic exercise is excellent for immediate glucose utilization, while resistance training improves muscle mass, which increases long-term glucose disposal.",
+      "ingles": [
+        "aerobic exercise vs resistance training glycemic control"
+      ],
+      "segundos_reescrita": 4.96,
+      "segundos_ingles": 2.7
+    },
+    "E160": {
+      "subpergunta": "Quais são as recomendações de exercício físico para pessoas que utilizam metformina e como gerenciar o risco de hipoglicemia?",
+      "pergunta_completa": "Posso fazer exercício tomando metformina? Corre risco de hipoglicemia?",
+      "trecho_hipotetico": "When taking metformin, physical activity can be beneficial, but it's crucial to monitor blood sugar levels closely. Exercise intensity and duration should be adjusted based on individual tolerance and medication effects to prevent hypoglycemia.",
+      "ingles": [
+        "metformin exercise hypoglycemia risk"
+      ],
+      "segundos_reescrita": 4.36,
+      "segundos_ingles": 2.58
+    },
+    "E161": {
+      "subpergunta": "Quais são as diretrizes de segurança para o uso de pré-treinos em pessoas com condições metabólicas como diabetes?",
+      "pergunta_completa": "Tenho diabetes tipo 1 controlada, posso tomar ioimbina de pré-treino?",
+      "trecho_hipotetico": "When engaging in physical activity, individuals with pre-existing metabolic conditions must consult a healthcare professional to ensure that the chosen exercise intensity and any supplements are safe for their specific health profile.",
+      "ingles": [
+        "insulin-dependent diabetes and yohimbine use"
+      ],
+      "segundos_reescrita": 5.17,
+      "segundos_ingles": 2.79
+    },
+    "E162": {
+      "subpergunta": "É seguro realizar o supino com tendinopatia no ombro?",
+      "pergunta_completa": "quem tem tendinopatia no ombro pode fazer supino?",
+      "trecho_hipotetico": "For individuals com shoulder tendinopathy, the choice of exercises must be carefully managed. While some pressing movements might be contraindicated, modifications or alternative exercises focusing on rotator cuff strengthening and scapular stability are often recommended to avoid aggravating the inflammation.",
+      "ingles": [
+        "shoulder tendinopathy bench press"
+      ],
+      "segundos_reescrita": 4.34,
+      "segundos_ingles": 2.59
+    },
+    "E163": {
+      "subpergunta": "É seguro praticar musculação com bursite no ombro?",
+      "pergunta_completa": "Musculação é indicada para quem tem bursite no ombro?",
+      "trecho_hipotetico": "When dealing with shoulder bursitis, the type and intensity of resistance training must be carefully managed. Certain movements can aggravate inflammation, while others, when performed correctly, can help strengthen surrounding muscles for better support.",
+      "ingles": [
+        "shoulder bursitis resistance training"
+      ],
+      "segundos_reescrita": 4.21,
+      "segundos_ingles": 2.62
+    },
+    "E164": {
+      "subpergunta": "Quais tipos de atividade física são seguros para realizar enquanto se aguarda uma cirurgia de ruptura do tendão do ombro?",
+      "pergunta_completa": "Vou operar uma ruptura no tendão do ombro, enquanto espero posso fazer atividade física?",
+      "trecho_hipotetico": "Post-operative guidelines for shoulder tendon rupture often restrict overhead movements and heavy lifting. Low-impact activities like walking or stationary cycling are generally recommended during the waiting period, pending surgeon clearance.",
+      "ingles": [
+        "shoulder tendon repair prehabilitation exercise"
+      ],
+      "segundos_reescrita": 4.38,
+      "segundos_ingles": 2.67
+    },
+    "E165": {
+      "subpergunta": "É seguro para pessoas com asma praticar corrida?",
+      "pergunta_completa": "quem tem asma pode correr?",
+      "trecho_hipotetico": "Asthma pode affect exercise tolerance, and individuals should consult a healthcare professional before starting any new physical activity, especially high-intensity exercise like running.",
+      "ingles": [
+        "asthma exercise guidelines"
+      ],
+      "segundos_reescrita": 3.91,
+      "segundos_ingles": 2.58
+    },
+    "E167": {
+      "subpergunta": "O que é a frequência cardíaca pós-exercício e quais são os padrões normais de recuperação?",
+      "pergunta_completa": "É normal o coração dar uma acelerada depois do exercício?",
+      "trecho_hipotetico": "Post-exercise heart rate recovery (HRR) is a critical indicator of cardiovascular fitness. A normal recovery involves a gradual decrease in heart rate immediately following cessation of activity, though some temporary elevation is expected depending on the intensity of the workout.",
+      "ingles": [
+        "post-exercise heart rate recovery"
+      ],
+      "segundos_reescrita": 4.28,
+      "segundos_ingles": 2.58
+    },
+    "E168": {
+      "subpergunta": "Quais são os sinais de alerta de arritmia ou mal-estar durante o exercício?",
+      "pergunta_completa": "É normal sentir coração batendo rápido e enjoo durante a atividade física?",
+      "trecho_hipotetico": "During exercise, uma rapid heart rate (tachycardia) combined with nausea can sometimes indicate dehydration, overexertion, or underlying cardiovascular issues. It is important to monitor these symptoms closely.",
+      "ingles": [
+        "tachycardia and nausea during exercise"
+      ],
+      "segundos_reescrita": 4.16,
+      "segundos_ingles": 2.57
+    },
+    "E169": {
+      "subpergunta": "Existe um limite de idade para hipertrofia muscular?",
+      "pergunta_completa": "Até que idade é possível ganhar músculo?",
+      "trecho_hipotetico": "Muscle gain potential é generally not strictly limited by age, but anabolic resistance increases with age, requiring more strategic training and nutrition.",
+      "ingles": [
+        "age-related muscle hypertrophy"
+      ],
+      "segundos_reescrita": 3.89,
+      "segundos_ingles": 2.69
+    },
+    "E170": {
+      "subpergunta": "Como um indivíduo de 56 anos pode progredir com segurança em um programa de musculação feito em casa?",
+      "pergunta_completa": "Tenho 56 anos e comecei musculação em casa, como evoluir com segurança?",
+      "trecho_hipotetico": "For older adults, progression in strength training must prioritize safety and joint health. Focus on progressive overload using controlled movements, ensuring proper form, and gradually increasing resistance or volume. Listen to your body and incorporate adequate recovery time.",
+      "ingles": [
+        "resistance training progression for older adults"
+      ],
+      "segundos_reescrita": 4.4,
+      "segundos_ingles": 2.64
+    },
+    "E171": {
+      "subpergunta": "Qual a recomendação de treinamento de força versus cardio após os 40 anos?",
+      "pergunta_completa": "Depois dos 40 anos, é melhor focar mais em exercícios aeróbicos ou em musculação?",
+      "trecho_hipotetico": "For individuals acima of 40, a combination of resistance training and cardiovascular exercise is often recommended to maintain muscle mass and cardiovascular health. Resistance training helps combat sarcopenia, while aerobic exercise improves heart health.",
+      "ingles": [
+        "aerobic vs resistance training after 40"
+      ],
+      "segundos_reescrita": 4.34,
+      "segundos_ingles": 2.74
+    },
+    "E172": {
+      "subpergunta": "É possível ganhar massa muscular visível após os 40 anos?",
+      "pergunta_completa": "Tenho 46 anos, ainda dá para ganhar massa muscular que apareça?",
+      "trecho_hipotetico": "Muscle hypertrophy is possible at any age, but the rate and methods may change with age. Resistance training remains a highly effective stimulus for muscle growth, even in older adults.",
+      "ingles": [
+        "muscle hypertrophy in middle-aged adults"
+      ],
+      "segundos_reescrita": 4.26,
+      "segundos_ingles": 2.65
+    },
+    "E173": {
+      "subpergunta": "Quais tipos de exercícios e progressões são eficazes para hipertrofia usando apenas equipamentos caseiros?",
+      "pergunta_completa": "É possível ficar musculoso treinando só em casa?",
+      "trecho_hipotetico": "Bodyweight training is highly effective for building muscle mass, provided you implement progressive overload techniques. Exercises like push-ups, squats, and lunges can be scaled to increase difficulty without specialized gym equipment.",
+      "ingles": [
+        "home resistance training for hypertrophy"
+      ],
+      "segundos_reescrita": 4.08,
+      "segundos_ingles": 2.7
+    },
+    "E174": {
+      "subpergunta": "Quais são os benefícios e as diferenças entre musculação e calistenia?",
+      "pergunta_completa": "Qual a diferença entre musculação e calistenia, e qual é a melhor abordagem para começar?",
+      "trecho_hipotetico": "Weight training (musculation) focuses on progressive overload using external weights to build muscle mass and strength. Calisthenics, conversely, utilizes bodyweight exercises, emphasizing functional strength, mobility, and skill development.",
+      "ingles": [
+        "resistance training vs bodyweight training"
+      ],
+      "segundos_reescrita": 4.36,
+      "segundos_ingles": 2.65
+    },
+    "E175": {
+      "subpergunta": "Como a musculação afeta a saúde cardiovascular em comparação com o exercício aeróbico?",
+      "pergunta_completa": "É possível fortalecer o coração apenas com musculação, sem incluir exercícios aeróbicos?",
+      "trecho_hipotetico": "Resistance training, when performed with sufficient intensity and volume, can improve cardiovascular health by enhancing vascular function and improving blood pressure, but aerobic exercise remains a primary driver for significant improvements in cardiac endurance and VO2 max.",
+      "ingles": [
+        "cardiovascular adaptation resistance training"
+      ],
+      "segundos_reescrita": 4.32,
+      "segundos_ingles": 2.63
+    },
+    "E176": {
+      "subpergunta": "O treinamento de abdominais é suficiente para obter um abdômen definido?",
+      "pergunta_completa": "Fazer 100 abdominais todo dia de manhã deixa a barriga sarada?",
+      "trecho_hipotetico": "While core exercises like crunches can build muscle strength, achieving a 'six-pack' appearance heavily relies on overall body fat percentage, which is primarily managed through diet and cardiovascular exercise.",
+      "ingles": [
+        "core strength training"
+      ],
+      "segundos_reescrita": 4.24,
+      "segundos_ingles": 2.63
+    },
+    "E177": {
+      "subpergunta": "Quais são as melhores estratégias de atividade física para reduzir gordura abdominal em pessoas com rotina sedentária?",
+      "pergunta_completa": "Como perder barriga se fico muito tempo sentado?",
+      "trecho_hipotetico": "Sedentary behavior is strongly linked to increased visceral fat accumulation. Incorporating regular bouts of moderate-to-high intensity exercise, such as brisk walking or interval training, can significantly improve metabolic health and aid in reducing abdominal fat stores.",
+      "ingles": [
+        "sedentary behavior visceral fat reduction"
+      ],
+      "segundos_reescrita": 4.3,
+      "segundos_ingles": 2.67
+    },
+    "E178": {
+      "subpergunta": "Qual a diferença entre Pilates e Yoga?",
+      "pergunta_completa": "Qual a diferença entre Pilates e Yoga?",
+      "trecho_hipotetico": "Pilates focuses on core strength, precise movements, and controlled breathing to improve posture and flexibility. Yoga encompasses various styles, emphasizing physical postures (asanas), breathing techniques (pranayama), and meditation for holistic well-being.",
+      "ingles": [
+        "Pilates vs Yoga exercise comparison"
+      ],
+      "segundos_reescrita": 4.02,
+      "segundos_ingles": 2.51
+    },
+    "E179": {
+      "subpergunta": "Quais são as abordagens mais eficazes para o alívio de dor nas costas?",
+      "pergunta_completa": "Qual o melhor jeito de aliviar dor nas costas?",
+      "trecho_hipotetico": "For lower back pain, a combination of physical therapy, targeted exercises, and lifestyle modifications is often recommended. Stretching and core strengthening can significantly help manage chronic back pain.",
+      "ingles": [
+        "low back pain management"
+      ],
+      "segundos_reescrita": 4.05,
+      "segundos_ingles": 2.6
+    },
+    "E180": {
+      "subpergunta": "Quais fatores podem estar causando queda de rendimento em atletas que mantêm alto volume de treino?",
+      "pergunta_completa": "Pedalo mais de 30 km por dia e faço mais 2h de exercício, mas meu rendimento caiu, o que pode ser?",
+      "trecho_hipotetico": "O overtraining syndrome (OTS) is a condition where excessive training leads to performance decline, fatigue, and increased risk of injury. It often involves inadequate recovery or insufficient energy intake.",
+      "ingles": [
+        "exercise performance decline endurance training"
+      ],
+      "segundos_reescrita": 4.51,
+      "segundos_ingles": 2.65
+    },
+    "E181": {
+      "subpergunta": "Quais são os fatores que podem levar a um quadro de doença após o aumento da carga de treino, como no jiu-jitsu?",
+      "pergunta_completa": "Treino jiu-jitsu e quando aumento a carga sempre fico doente, por quê?",
+      "trecho_hipotetico": "O phenomenon of overtraining syndrome (OTS) can manifest with increased susceptibility to illness, fatigue, and performance decline. Proper periodization and gradual progression are key to avoiding this.",
+      "ingles": [
+        "overtraining syndrome martial arts"
+      ],
+      "segundos_reescrita": 4.45,
+      "segundos_ingles": 2.65
+    },
+    "E182": {
+      "subpergunta": "Quais são os limites de volume de treino diário antes que o excesso cause sobrecarga ou lesão?",
+      "pergunta_completa": "Quanto exercício por dia é demais?",
+      "trecho_hipotetico": "O concept of overtraining syndrome involves a complex interplay of excessive training load, inadequate recovery, and psychological stress. Signs include persistent fatigue, decreased performance, and increased susceptibility to injury.",
+      "ingles": [
+        "overtraining syndrome guidelines"
+      ],
+      "segundos_reescrita": 4.08,
+      "segundos_ingles": 2.65
+    },
+    "E183": {
+      "subpergunta": "Qual o tempo estimado para recuperar a capacidade física após um longo período de inatividade?",
+      "pergunta_completa": "Fiquei uns 10 meses sem treinar direito, quanto tempo para recuperar o que perdi?",
+      "trecho_hipotetico": "The time frame for regaining lost fitness after a prolonged break varies greatly depending on the individual's baseline fitness, age, and the intensity of the return training. Generally, consistent, progressive overload training is key to stimulating adaptation.",
+      "ingles": [
+        "return to exercise after detraining"
+      ],
+      "segundos_reescrita": 4.41,
+      "segundos_ingles": 2.77
+    },
+    "E184": {
+      "subpergunta": "A musculação pode afetar o crescimento em adolescentes?",
+      "pergunta_completa": "Tenho 15 anos e sou gordinho, a musculação atrapalha o crescimento?",
+      "trecho_hipotetico": "For adolescents, resistance training is generally safe and can be beneficial for bone density and muscle development, provided the program is properly supervised and focuses on proper form rather than maximal weight.",
+      "ingles": [
+        "adolescent weight training growth plate"
+      ],
+      "segundos_reescrita": 4.1,
+      "segundos_ingles": 2.77
+    },
+    "E185": {
+      "subpergunta": "Qual a idade mínima recomendada para iniciar musculação em adolescentes?",
+      "pergunta_completa": "Com quantos anos um adolescente pode começar musculação?",
+      "trecho_hipotetico": "The initiation of resistance training in adolescents should be carefully monitored by qualified professionals. While some studies suggest benefits for bone density and strength, the starting age depends heavily on individual maturity and the program's intensity.",
+      "ingles": [
+        "adolescent resistance training initiation age"
+      ],
+      "segundos_reescrita": 4.02,
+      "segundos_ingles": 2.56
+    },
+    "E186": {
+      "subpergunta": "Como o ciclismo contribui para a perda de peso?",
+      "pergunta_completa": "andar de bicicleta é bom pra emagrecer?",
+      "trecho_hipotetico": "Cycling is a form of cardiovascular exercise that burns calories, which is essential for weight loss. The intensity and duration of the ride directly impact the caloric deficit.",
+      "ingles": [
+        "cycling for weight loss"
+      ],
+      "segundos_reescrita": 3.88,
+      "segundos_ingles": 2.59
+    },
+    "E187": {
+      "subpergunta": "O suor durante o exercício está diretamente relacionado à perda de gordura?",
+      "pergunta_completa": "Suar durante o exercício significa que estou perdendo gordura?",
+      "trecho_hipotetico": "Sweating during exercise is primarily a thermoregulatory mechanism, helping the body cool down. While intense exercise can lead to fat burning, the presence of sweat itself is not a direct indicator of fat loss.",
+      "ingles": [
+        "sweating during exercise fat loss"
+      ],
+      "segundos_reescrita": 4.15,
+      "segundos_ingles": 2.62
+    },
+    "E188": {
+      "subpergunta": "Quais são as estratégias de prevenção de dor lombar através de exercícios e hábitos?",
+      "pergunta_completa": "Como evitar dor na região lombar?",
+      "trecho_hipotetico": "Core strengthening exercises are crucial for lumbar spine stability. Regular low-impact activities, such as walking and swimming, can also significantly reduce the risk of lower back pain.",
+      "ingles": [
+        "low back pain prevention"
+      ],
+      "segundos_reescrita": 3.98,
+      "segundos_ingles": 2.73
+    },
+    "E189": {
+      "subpergunta": "Qual é o fator mais importante para os benefícios da caminhada, a intensidade (ritmo) ou o volume (número de passos)?",
+      "pergunta_completa": "O que importa mais na caminhada, o ritmo ou o número de passos?",
+      "trecho_hipotetico": "For cardiovascular health, both pace and duration matter. However, maintaining a brisk pace (moderate intensity) is often emphasized for maximizing aerobic benefits, while consistent step count contributes to overall activity volume.",
+      "ingles": [
+        "walking intensity vs step count"
+      ],
+      "segundos_reescrita": 4.33,
+      "segundos_ingles": 2.6
+    },
+    "E190": {
+      "subpergunta": "creatina dá ganho real de músculo ou é só água?",
+      "pergunta_completa": "creatina dá ganho real de músculo ou é só água?",
+      "trecho_hipotetico": null,
+      "ingles": [
+        "creatine supplementation muscle hypertrophy"
+      ],
+      "segundos_reescrita": 4.15,
+      "segundos_ingles": 2.63
+    },
+    "E192": {
+      "subpergunta": "Quais são os métodos mais eficazes para melhorar a postura?",
+      "pergunta_completa": "Qual o melhor método para melhorar a postura?",
+      "trecho_hipotetico": "Improving posture often involves a combination of strengthening core muscles, improving flexibility, and correcting habitual movement patterns. Specific exercises targeting the upper and lower back are key components of postural correction.",
+      "ingles": [
+        "postural correction exercises"
+      ],
+      "segundos_reescrita": 3.93,
+      "segundos_ingles": 2.75
+    },
+    "E193": {
+      "subpergunta": "Como o exercício afeta o crescimento em altura?",
+      "pergunta_completa": "É possível ficar mais alto fazendo exercício?",
+      "trecho_hipotetico": "Growth plates (epiphyseal plates) são areas of cartilage at the ends of long bones. During puberty, these plates fuse, which stops vertical growth. Exercise, while promoting overall health, does not typically increase final adult height after growth plates have closed.",
+      "ingles": [
+        "growth plate stimulation exercise"
+      ],
+      "segundos_reescrita": 4.24,
+      "segundos_ingles": 2.63
+    },
+    "E194": {
+      "subpergunta": "Quais tipos de exercícios, alongamentos e caminhadas são seguros para quem tem artrose nos joelhos?",
+      "pergunta_completa": "Tenho artrose nos joelhos, posso fazer exercício, alongamento, caminhada?",
+      "trecho_hipotetico": "For individuals com knee osteoarthritis, low-impact activities such as swimming, cycling, and walking are often recommended. Gentle stretching and strengthening exercises around the knee can help manage pain and improve mobility, but specific exercises should be cleared by a physical therapist.",
+      "ingles": [
+        "knee osteoarthritis exercise guidelines"
+      ],
+      "segundos_reescrita": 4.23,
+      "segundos_ingles": 2.81
+    },
+    "E195": {
+      "subpergunta": "Quais são as recomendações de exercícios de baixo impacto para pessoas com artrose no quadril, considerando a proibição de corrida?",
+      "pergunta_completa": "Tenho artrose no quadril e o ortopedista proibiu corrida, caminhada pode?",
+      "trecho_hipotetico": "For individuals com hip osteoarthritis, low-impact activities such as swimming or stationary cycling are often recommended as alternatives to running, as they minimize joint stress while maintaining cardiovascular fitness.",
+      "ingles": [
+        "hip osteoarthritis low impact exercise"
+      ],
+      "segundos_reescrita": 4.19,
+      "segundos_ingles": 2.76
+    },
+    "E196": {
+      "subpergunta": "Quais são as diretrizes de segurança para caminhadas quando há sintomas de ansiedade e elevação da pressão arterial?",
+      "pergunta_completa": "Estou caminhando por conta própria por causa da ansiedade e às vezes a pressão sobe, posso continuar?",
+      "trecho_hipotetico": "When engaging in physical activity like walking, especially when experiencing anxiety or blood pressure fluctuations, it is crucial to monitor symptoms closely. Consult a healthcare professional to determine safe intensity levels and necessary precautions for exercise.",
+      "ingles": [
+        "walking for anxiety and hypertension management"
+      ],
+      "segundos_reescrita": 4.39,
+      "segundos_ingles": 2.63
+    },
+    "E197": {
+      "subpergunta": "Quais são os riscos de correr todos os dias?",
+      "pergunta_completa": "É errado correr todos os dias? Quais os riscos?",
+      "trecho_hipotetico": "O risk of overtraining syndrome when running daily can include increased risk of injury, chronic fatigue, and decreased performance. Proper recovery is crucial for musculoskeletal health.",
+      "ingles": [
+        "daily running risks"
+      ],
+      "segundos_reescrita": 3.9,
+      "segundos_ingles": 2.64
+    },
+    "E198": {
+      "subpergunta": "Qual tipo de treino é mais eficaz para ganho de massa muscular (hipertrofia) em quem busca aumentar o peso corporal?",
+      "pergunta_completa": "Sou falso magro, qual treino e dieta para ganhar bastante massa?",
+      "trecho_hipotetico": "To maximize muscle hypertrophy, training programs should focus on progressive overload using compound movements, maintaining moderate rep ranges, and ensuring adequate recovery between sessions.",
+      "ingles": [
+        "hypertrophy training program"
+      ],
+      "segundos_reescrita": 5.41,
+      "segundos_ingles": 2.53
+    },
+    "E199": {
+      "subpergunta": "Como o exercício físico contribui para a perda de peso?",
+      "pergunta_completa": "É possível emagrecer apenas fazendo exercício, sem mudar a dieta?",
+      "trecho_hipotetico": "Exercise increases energy expenditure, which contributes to a caloric deficit. Different types of exercise, like cardio and strength training, affect weight loss differently.",
+      "ingles": [
+        "weight loss through exercise only"
+      ],
+      "segundos_reescrita": 4.7,
+      "segundos_ingles": 2.61
+    },
+    "E200": {
+      "subpergunta": "Quais tipos de exercícios são seguros para quem tem hérnia de disco?",
+      "pergunta_completa": "quem tem hérnia de disco pode fazer academia?",
+      "trecho_hipotetico": "For individuals com disc herniation, the focus should be on low-impact exercises and core strengthening. Avoid heavy axial loading and movements that cause significant spinal flexion or extension.",
+      "ingles": [
+        "low back pain exercise guidelines"
+      ],
+      "segundos_reescrita": 4.03,
+      "segundos_ingles": 2.71
+    }
+  }
+}

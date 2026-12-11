@@ -23,23 +23,25 @@ from concurrent.futures import ThreadPoolExecutor
 import contextvars
 from datetime import datetime, timezone
 import hashlib
+from dataclasses import replace
 import inspect
 import logging
 import re
 import time
-from typing import Any, Callable, Dict, Iterable, List, Mapping, Optional, Protocol, Sequence
+from typing import Any, Callable, Dict, Iterable, List, Mapping, Optional, Protocol, Sequence, Tuple
 
 from pydantic import BaseModel, Field
 
 from src.chat.fatos import FatosSQLite
 from src.chat.lacunas import LacunasSQLite
-from src.agent.contexto_externo import LIMITE_EXTERNO
+from src.agent.contexto_externo import ESCOLHEU_EXTERNO, LIMITE_EXTERNO
 from src.agent.llm_client import EXIGE_LLM, EXTERNO_PERMITIDO
-from src.config import (ACOES_PROPOSTAS, AGENTES_EM_PARALELO, FATOS_PRAZO_DIAS, HYDE_NA_BUSCA, HYDE_NA_BUSCA_SAUDE_FISICA,
-                        INTENCAO_LLM, JANELA_HISTORICO, MEMORIA_PADRAO, ORCAMENTO_HISTORICO_TOKENS, REDACAO_LLM, REGISTRO_LACUNAS,
+from src.config import (ACOES_PROPOSTAS, AGENTES_EM_PARALELO, CONSULTA_INGLES_SAUDE_FISICA, FATOS_ESCOLHA, FATOS_PRAZO_DIAS, FATOS_RESTRICAO_SEMPRE_NUTRICAO,
+                        HYDE_NA_BUSCA, HYDE_NA_BUSCA_SAUDE_FISICA,
+                        INTENCAO_LLM, JANELA_HISTORICO, JANELA_HISTORICO_EXTERNO, ORCAMENTO_HISTORICO_TOKENS_EXTERNO, MEMORIA_PADRAO, ORCAMENTO_HISTORICO_TOKENS, REDACAO_LLM, REGISTRO_LACUNAS,
                         SUBPERGUNTA_NA_BUSCA_ESTUDOS, SUBPERGUNTA_NA_BUSCA_NUTRICAO,
                         SUBPERGUNTA_NA_BUSCA_SAUDE_FISICA, TOP_K_FINAL)
-from src.agent.estado_ollama import estado_por_mensagem
+from src.agent.estado_ollama import estado_por_mensagem, marcar_fora
 from src.agent.guardrails import LAW_8234_COMPLIANCE_NOTICE
 from src.agents.fisica.guardrail import AVISO_LEI_9696
 from src.guardrails.injection import MENSAGEM_INJECAO, has_prompt_injection
@@ -59,16 +61,28 @@ from src.observabilidade import (
 from src.orquestrador.acoes import AcaoProposta, propor_acoes
 from src.orquestrador.contexto_app import ContextoDoApp, projetar_para_area
 from src.orquestrador.conversa import resposta_social, resposta_social_valida, tipo_social
-from src.orquestrador.fatos import (CATEGORIA_CONDICAO_SAUDE, FatoDoUsuario, candidatos_em_texto, escolhidos,
-                                    extrair_fatos, fato_seguro)
+from src.orquestrador.fatos import (CATEGORIA_CONDICAO_SAUDE, FatoDoUsuario, candidatos_em_texto, com_restricoes,
+                                    escolhidos, extrair_fatos, fato_seguro)
 from src.orquestrador.redator import AVISO_SEM_RESPOSTA_DIRETA, encaminhamento, esclarecimento_valido, redigir
-from src.orquestrador.reescrita import (INTENCOES_DE_CONTEUDO, MARCA_MENSAGEM_FIXA, LLMJson, Mensagem, Subpergunta,
-                                           reescrever)
+from src.orquestrador.reescrita import (INSTRUCAO_FATOS_V2, INTENCOES_DE_CONTEUDO, MARCA_MENSAGEM_FIXA, LLMJson,
+                                           Mensagem, Subpergunta, escolher_fatos, reescrever)
+from src.orquestrador.restricao import CATEGORIA_RESTRICAO, mensagem_fixa, revisar_restricao
 from src.orquestrador.roteamento import AREA_ESTUDOS, AREA_NUTRICAO, AREA_SAUDE_FISICA, AREAS, rotear_por_regras
-from src.orquestrador.sincronizador import MARCADOR_T, NOMES_DAS_AREAS, RespostaDeArea, sincronizar
+from src.orquestrador.sincronizador import NOMES_DAS_AREAS, RespostaDeArea, sincronizar
 from src.rag.abstencao import MENSAGEM_NAO_SEI
 from src.rag.relevancia import INDICACAO_DO_PROFISSIONAL, PROFISSIONAL_POR_AREA
-from src.rag.verificador.citacoes import FRASE_SEM_BASE, MARCADOR, dividir_frases
+from src.retrieval.busca_saude_fisica import (BuscaSaudeFisica, SO_CONSULTAS_EXTRAS, consulta_de_recomendacao,
+                                              pergunta_da_busca)
+from src.rag.verificador.citacoes import (
+    FRASE_SEM_BASE,
+    MARCADOR,
+    _SOBRESCRITOS,
+    citacoes_do_texto,
+    dividir_frases,
+    em_notas,
+    nota,
+    numeracao_das_notas,
+)
 from src.retrieval.hybrid_retriever import normalize_text
 from src.retrieval.taco_tool import CABECALHO_DADOS_TACO
 
@@ -84,6 +98,49 @@ MENSAGEM_FORA_DAS_AREAS = (
 # Pedido só de registro, fora das áreas ("me lembra de pagar a conta amanhã"): com ação proposta, a
 # recusa daria a entender que nada foi feito; o texto apresenta o cartão da ação (#180).
 TEXTO_SO_ACOES = "Posso anotar isso para você no app. Confira abaixo e confirme se estiver certo."
+# Mensagem que, além de pedir um registro, também pergunta algo: a resposta dos agentes continua.
+_PEDE_INFORMACAO = re.compile(
+    r"\?|\b(me (diga|diz|explica|explique|fala|fale|conta|conte)|quero saber|queria saber|qual|quais|quanto|quanta|"
+    r"como (eu )?(posso|devo|faco|fazer)|o que|posso|devo)\b")
+_CONTA_REFEICAO = re.compile(
+    r"\b(comi|almocei|jantei|lanchei|merendei|pulei|nao comi|deixei de comer|substitui|troquei)\b"
+    r".*\b(cafe|almoco|jantar|janta|lanche|ceia|refeicao)\b|\b(almocei|jantei|lanchei|merendei)\b")
+FALTA_O_PLANO = (
+    "Para registrar uma refeição, preciso do seu plano alimentar. Crie o plano no agente de Nutrição e ative "
+    '"Compartilhar plano e registros de Nutrição" em Perfil > Dados e privacidade.'
+)
+# Palavras que não dizem o assunto, para comparar a mensagem com a pergunta reescrita.
+_PALAVRAS_SEM_ASSUNTO = frozenset(
+    "agora ainda como com para pra pelo pela isso essa esse este esta aquilo mais menos muito muita pouco "
+    "posso pode poderia fazer faco quero queria seria sobre entao tambem porque quando onde qual quais quanto "
+    "quanta vezes devo deve meu minha seus suas voce estou esta tenho tem faz fica algum alguma".split())
+_CONTINUACAO = re.compile(r"\s*(e|mas|ou|entao)\b")
+
+
+def pede_informacao(mensagem: str) -> bool:
+    return bool(_PEDE_INFORMACAO.search(normalize_text(mensagem)) or "?" in mensagem)
+
+
+def conta_refeicao_sem_plano(mensagem: str, contexto: Optional[ContextoDoApp]) -> bool:
+    """A pessoa conta o que fez com uma refeição, e o pedido não traz o plano para registrar."""
+    plano = contexto.nutricao.refeicoes if contexto is not None and contexto.nutricao is not None else []
+    return not plano and bool(_CONTA_REFEICAO.search(normalize_text(mensagem)))
+
+
+def _radicais(texto: str) -> set:
+    return {p[:5] for p in re.findall(r"\w+", normalize_text(texto))
+            if len(p) >= 4 and p not in _PALAVRAS_SEM_ASSUNTO}
+
+
+def reescrita_trocou_a_pergunta(mensagem: str, reescrita: str) -> bool:
+    """A mensagem tem assunto próprio e nada dele aparece na pergunta reescrita: o LLM repetiu a anterior.
+    Continuação ("e quais evitar?") e mensagem com uma palavra só de assunto ficam com a reescrita."""
+    da_pessoa = _radicais(mensagem)
+    if len(da_pessoa) < 2 or _CONTINUACAO.match(normalize_text(mensagem)):
+        return False
+    return not da_pessoa & _radicais(reescrita)
+
+
 # Nota legal fixa de cada área (RN02): quando está no texto, o profissional já foi indicado (issue #219).
 NOTA_LEGAL_POR_AREA = {AREA_NUTRICAO: LAW_8234_COMPLIANCE_NOTICE, AREA_SAUDE_FISICA: AVISO_LEI_9696}
 # Pedido individual com condição de saúde (issue #129): o encaminhamento entra por código.
@@ -398,61 +455,12 @@ def texto_da_resposta(resposta: ConsultantResponse, com_nota_legal: bool = True,
     return texto
 
 
-_SOBRESCRITOS = str.maketrans("0123456789", "⁰¹²³⁴⁵⁶⁷⁸⁹")
-
-
-def nota(numero: int) -> str:
-    return str(numero).translate(_SOBRESCRITOS)
-
-
-def _chave_da_fonte(chunk) -> tuple:
-    return (chunk.title, chunk.pagina_pdf or chunk.section_path, chunk.fonte_url or chunk.doi or "")
-
-
-def numeracao_das_notas(texto: str, trechos: Sequence) -> Dict[int, int]:
-    """Número da nota de cada [T#]: pela ordem em que aparece no texto, a partir de 1, e o mesmo número
-    para Trechos da mesma fonte e página (issue #199; antes, [T2] virava ² e a mesma página se repetia)."""
-    numeracao: Dict[int, int] = {}
-    por_fonte: Dict[tuple, int] = {}
-    for marcador in MARCADOR_T.findall(texto):
-        n = int(marcador)
-        if n in numeracao or not 1 <= n <= len(trechos):
-            continue
-        numeracao[n] = por_fonte.setdefault(_chave_da_fonte(trechos[n - 1].chunk), len(por_fonte) + 1)
-    return numeracao
-
-
-def em_notas(texto: str, numeracao: Optional[Mapping[int, int]] = None) -> str:
-    """Tira os [T#] de dentro das frases e põe as notas no fim de cada parágrafo (¹ ²).
-
-    Com `numeracao` (`numeracao_das_notas`), as notas seguem a ordem do texto; sem ela, o número do [T#]."""
-    paragrafos = []
-    for paragrafo in texto.split("\n\n"):
-        numeros: List[int] = []
-        for n in MARCADOR_T.findall(paragrafo):
-            numero = int(n) if numeracao is None else numeracao.get(int(n))
-            if numero is not None and numero not in numeros:
-                numeros.append(numero)
-        # [GRAFO] e [TACO] também saem: são rótulos internos, e a TACO aparece nas fontes (issue #133).
-        limpo = re.sub(r"\s*\[(?:T\d+|CONTEXTO|GRAFO|TACO)\]", "", paragrafo).rstrip()
-        paragrafos.append(f"{limpo} {' '.join(nota(n) for n in numeros)}" if numeros else limpo)
-    return "\n\n".join(paragrafos)
-
-
-def citacoes_do_texto(texto: str, trechos: Sequence) -> List[str]:
-    """Uma citação por nota do texto, com fonte, seção e página (ou seção, no HTML), na numeração de
-    `numeracao_das_notas`: Trechos da mesma fonte e página dividem a nota (issue #199)."""
-    primeiro_trecho: Dict[int, int] = {}
-    for t, nota_n in numeracao_das_notas(texto, trechos).items():
-        primeiro_trecho.setdefault(nota_n, t)
-    citacoes = []
-    for n, t in sorted(primeiro_trecho.items()):
-        c = trechos[t - 1].chunk
-        onde = f"p. {c.pagina_pdf}" if c.pagina_pdf else f"seção '{c.section_path}'"
-        link = c.fonte_url or (f"https://doi.org/{c.doi}" if c.doi else "")
-        citacoes.append(f"{nota(n)} {c.title} — {c.source_organization} ({c.publication_year}), {onde}"
-                        + (f" | Link: {link}" if link else ""))
-    return citacoes
+# Reexportadas de src.rag.verificador.citacoes (mantidas aqui para compatibilidade com callers existentes).
+_SOBRESCRITOS = _SOBRESCRITOS
+nota = nota
+numeracao_das_notas = numeracao_das_notas
+em_notas = em_notas
+citacoes_do_texto = citacoes_do_texto
 
 
 class ConversaDeOutroUsuario(PermissionError):
@@ -524,11 +532,18 @@ class ServicoDeChat:
         lacunas: Optional[LacunasSQLite] = None,
         registro_de_lacunas: bool = REGISTRO_LACUNAS,
         subpergunta_na_busca: Optional[Dict[str, bool]] = None,
+        consulta_ingles_saude_fisica: bool = CONSULTA_INGLES_SAUDE_FISICA,
         intencao: bool = INTENCAO_LLM,
         exigir_llm: bool = False,
+        restricao_sempre_nutricao: bool = FATOS_RESTRICAO_SEMPRE_NUTRICAO,
+        fatos_escolha: str = FATOS_ESCOLHA,
         acoes_propostas: bool = ACOES_PROPOSTAS,
     ) -> None:
         self.agentes = dict(agentes)
+        # Salvaguarda da issue #214 (desligada): restrição alimentar sempre vai ao Agente de Nutrição.
+        self.restricao_sempre_nutricao = restricao_sempre_nutricao
+        # Quem escolhe os fatos de cada Subpergunta (issue #225; CULTIVA_FATOS_ESCOLHA).
+        self.fatos_escolha = fatos_escolha
         # Produto: sem LLM o chat não responde com a síntese extrativa, que quase nunca responde à pergunta
         # (levanta IaIndisponivel). Desligado nos testes e na avaliação, que medem a extrativa.
         self.exigir_llm = exigir_llm
@@ -543,15 +558,15 @@ class ServicoDeChat:
         # Trecho hipotético como consulta extra na busca das duas áreas: desligado por padrão (medição do
         # dev da #99, que piorou Nutrição).
         self.hyde_na_busca = hyde_na_busca
-        # Só no Agente de Saúde Física (issue #105), cujas fontes estão quase todas em inglês; desligado
-        # por padrão (CULTIVA_HYDE_NA_BUSCA_SAUDE_FISICA).
-        self.hyde_na_busca_saude_fisica = hyde_na_busca_saude_fisica
         # Subpergunta da reescrita como consulta extra, por área (issue #138; CULTIVA_SUBPERGUNTA_NA_BUSCA_*).
         self.subpergunta_na_busca = dict(subpergunta_na_busca) if subpergunta_na_busca is not None else {
             AREA_NUTRICAO: SUBPERGUNTA_NA_BUSCA_NUTRICAO,
             AREA_SAUDE_FISICA: SUBPERGUNTA_NA_BUSCA_SAUDE_FISICA,
             AREA_ESTUDOS: SUBPERGUNTA_NA_BUSCA_ESTUDOS,
         }
+        # Peças da busca de Saúde Física (issues #105, #222 e #228; src/retrieval/busca_saude_fisica.py).
+        self.busca_saude_fisica = BuscaSaudeFisica(hyde=hyde_na_busca_saude_fisica,
+                                                   ingles=consulta_ingles_saude_fisica)
         self.risco_llm = risco_llm
         self.janela = janela
         self.orcamento_historico = orcamento_historico
@@ -577,6 +592,23 @@ class ServicoDeChat:
             executor = ThreadPoolExecutor(max_workers=1, thread_name_prefix="fatos")
             executar_em_segundo_plano = executor.submit
         self.executar_em_segundo_plano = executar_em_segundo_plano
+
+    # Compatibilidade: as chaves antigas do serviço leem e trocam a configuração da busca de Saúde Física.
+    @property
+    def hyde_na_busca_saude_fisica(self) -> bool:
+        return self.busca_saude_fisica.hyde
+
+    @hyde_na_busca_saude_fisica.setter
+    def hyde_na_busca_saude_fisica(self, valor: bool) -> None:
+        self.busca_saude_fisica = replace(self.busca_saude_fisica, hyde=valor)
+
+    @property
+    def consulta_ingles_saude_fisica(self) -> bool:
+        return self.busca_saude_fisica.ingles
+
+    @consulta_ingles_saude_fisica.setter
+    def consulta_ingles_saude_fisica(self, valor: bool) -> None:
+        self.busca_saude_fisica = replace(self.busca_saude_fisica, ingles=valor)
 
     # Consentimento e Fatos do Usuário (issue #112, LGPD art. 11 e art. 18).
     def definir_consentimento(self, usuario_id: str, memoria: bool, saude: bool = False) -> None:
@@ -675,23 +707,30 @@ class ServicoDeChat:
     def enviar(self, chat: str, usuario_id: str, conversa_id: str, mensagem: str,
                top_k: int = TOP_K_FINAL, permitir_externo: bool = False,
                compartilhar_texto: bool = False,
-               contexto: Optional[ContextoDoApp] = None) -> RespostaDoChat:
-        """`permitir_externo`: o Usuário consentiu o envio da mensagem ao Groq se o Ollama estiver fora (ADR 0003).
+               contexto: Optional[ContextoDoApp] = None, modelo: Optional[str] = None) -> RespostaDoChat:
+        """`modelo`: escolha feita no App, que manda no envio externo ("externo" nunca tenta o Ollama; "cultiva"
+        nunca envia para fora). `permitir_externo`: o Usuário consentiu o envio da mensagem ao Groq se o Ollama estiver fora (ADR 0003).
         Os portões de risco e de alerta respondem antes e nunca dependem do LLM."""
         # `compartilhar_texto`: o Usuário aceitou que o texto mascarado da conversa vá aos traces do Langfuse
         # (ADR 0003, decisão 8). Sem o aceite, os traces levam só metadados.
+        if modelo is not None:
+            permitir_externo = modelo == "externo"
+        escolha = ESCOLHEU_EXTERNO.set(modelo == "externo")
         marcas = (EXIGE_LLM.set(self.exigir_llm), EXTERNO_PERMITIDO.set(permitir_externo),
                   LIMITE_EXTERNO.set({"atingido": False}),
                   definir_texto_permitido(texto_do_chat_permitido(compartilhar_texto)))
         try:
             # Estado do Ollama por mensagem (issue #207): só no produto, que exige o LLM.
             with estado_por_mensagem(self.exigir_llm):
+                if modelo == "externo":
+                    marcar_fora()  # o Ollama não é tentado: tudo segue pelo provedor escolhido
                 return self._enviar(chat, usuario_id, conversa_id, mensagem, top_k, contexto=contexto)
         finally:
             restaurar_texto_permitido(marcas[3])
             LIMITE_EXTERNO.reset(marcas[2])
             EXTERNO_PERMITIDO.reset(marcas[1])
             EXIGE_LLM.reset(marcas[0])
+            ESCOLHEU_EXTERNO.reset(escolha)
 
     def _enviar(self, chat: str, usuario_id: str, conversa_id: str, mensagem: str, top_k: int,
                 contexto: Optional[ContextoDoApp] = None) -> RespostaDoChat:
@@ -731,6 +770,14 @@ class ServicoDeChat:
                     inicio_acoes = time.perf_counter()
                     resposta.acoes = propor_acoes(mensagem, contexto, self.llm, sinais.get("registro"))
                     tempos["acoes"] = time.perf_counter() - inicio_acoes
+                if self.acoes_propostas and not pede_informacao(mensagem):
+                    # Só registro: o texto fala da ação, e não da busca nas fontes (#180).
+                    if resposta.acoes:
+                        resposta.texto = resposta.texto_com_marcadores = TEXTO_SO_ACOES
+                        resposta.citacoes = []
+                    elif conta_refeicao_sem_plano(mensagem, contexto):
+                        resposta.texto = resposta.texto_com_marcadores = FALTA_O_PLANO
+                        resposta.citacoes = []
                 tempos["total"] = time.perf_counter() - inicio
                 resposta.tempos = {etapa: round(segundos, 3) for etapa, segundos in tempos.items()}
                 raiz.update(output={"tipo": resposta.tipo, "areas": resposta.areas, "texto": resposta.texto},
@@ -773,14 +820,22 @@ class ServicoDeChat:
                               "[tentativa de prompt injection]", MENSAGEM_INJECAO)
         return None
 
+    def _limites_do_historico(self) -> Tuple[int, int]:
+        """(mensagens, tokens): maiores quando a pessoa escolheu o modelo externo."""
+        if ESCOLHEU_EXTERNO.get():
+            return (max(self.janela, JANELA_HISTORICO_EXTERNO),
+                    max(self.orcamento_historico, ORCAMENTO_HISTORICO_TOKENS_EXTERNO))
+        return self.janela, self.orcamento_historico
+
     def _historico(self, chat: str, usuario_id: str, conversa_id: str) -> List[Mensagem]:
         # A Conversa atual tem prioridade no orçamento; o que sobra vai aos Chats de área (Chat geral).
-        proprio = no_orcamento(self.historico.recentes(usuario_id, conversa_id, self.janela), self.orcamento_historico)
+        janela, orcamento = self._limites_do_historico()
+        proprio = no_orcamento(self.historico.recentes(usuario_id, conversa_id, janela), orcamento)
         if chat != CHAT_GERAL:
             return proprio
-        restante = self.orcamento_historico - sum(tokens_estimados(m.texto) for m in proprio)
+        restante = orcamento - sum(tokens_estimados(m.texto) for m in proprio)
         dos_chats_de_area = no_orcamento(
-            self.historico.recentes_de_chats(usuario_id, AREAS, self.janela, conversa_id), restante)
+            self.historico.recentes_de_chats(usuario_id, AREAS, janela, conversa_id), restante)
         return dos_chats_de_area + proprio
 
     def _rotear(self, chat: str, mensagem: str, historico: Sequence[Mensagem],
@@ -788,11 +843,19 @@ class ServicoDeChat:
         if self.llm is not None and self.reescrita_com_llm:
             mascarado = [Mensagem(m.papel, mascarar_dados_pessoais(m.texto), m.area, list(m.areas))
                          for m in historico]
+            # Com a escolha em chamada própria (issue #225), a reescrita não recebe os fatos.
             reescrita = reescrever(mascarar_dados_pessoais(mensagem), mascarado, self.llm,
-                                   fatos_candidatos=candidatos_em_texto(candidatos), com_intencao=self.intencao,
+                                   fatos_candidatos=() if self.fatos_escolha == "chamada" else candidatos_em_texto(candidatos),
+                                   instrucao_fatos=INSTRUCAO_FATOS_V2 if self.fatos_escolha == "reescrita_v2" else None,
+                                   com_intencao=self.intencao,
                                    com_registro=self.acoes_propostas)
         else:
             reescrita = reescrever(mensagem, historico, None)
+        if reescrita_trocou_a_pergunta(mensagem, reescrita.pergunta_completa):
+            logger.warning("A reescrita perdeu o assunto da mensagem; vale a frase da pessoa.")
+            reescrita.pergunta_completa = mensagem
+            for sub in reescrita.subperguntas:
+                sub.texto = mensagem
         # As regras olham a mensagem e a pergunta completa: a reescrita resolve a continuação, mas às
         # vezes tira o termo de uma das áreas (medição do dev, eval/multiagentes/).
         regras = rotear_por_regras(f"{mensagem}\n{reescrita.pergunta_completa}")
@@ -863,7 +926,7 @@ class ServicoDeChat:
             return self._fixa(chat, usuario_id, conversa_id, "conversa", mensagem,
                               resposta_social(chat, social_pelas_regras, primeira), pelas_regras)
         historico = self._historico(chat, usuario_id, conversa_id)
-        historico_proprio = self.historico.recentes(usuario_id, conversa_id, self.janela)
+        historico_proprio = self.historico.recentes(usuario_id, conversa_id, self._limites_do_historico()[0])
         # Projetor de contexto (issue #112): os candidatos vão à reescrita, que escolhe por Subpergunta.
         candidatos = self._candidatos(usuario_id) if (self.llm is not None and self.reescrita_com_llm) else []
         inicio = time.perf_counter()
@@ -951,35 +1014,61 @@ class ServicoDeChat:
             subperguntas = proprias
 
         def responder_area(sub: Subpergunta):
-            extras: List[str] = []
-            if self.hyde_na_busca or (self.hyde_na_busca_saude_fisica and sub.area == AREA_SAUDE_FISICA):
-                extras = [t for t in (sub.trecho_hipotetico,) if t]
-                if sub.texto.strip() != reescrita.pergunta_completa.strip():
-                    extras.append(reescrita.pergunta_completa)
-            fatos = escolhidos(sub.fatos_ids, candidatos)
-            # Condição de saúde só orienta a busca para a evidência da população certa.
-            extras += [f"{sub.texto} {f.texto}" for f in fatos if f.condicao_de_saude]
+            ids = sub.fatos_ids
+            if self.fatos_escolha == "chamada" and candidatos and self.llm is not None and self.reescrita_com_llm:
+                # Issue #225: uma chamada curta, só para os fatos desta Subpergunta (dados pessoais mascarados).
+                ids = escolher_fatos(mascarar_dados_pessoais(sub.texto), sub.area, candidatos_em_texto(candidatos),
+                                     self.llm)
+            fatos = escolhidos(ids, candidatos)
+            if self.restricao_sempre_nutricao and sub.area == AREA_NUTRICAO:
+                fatos = com_restricoes(fatos, candidatos)
             if fatos:
                 self.fatos.registrar_entregas(usuario_id, conversa_id, sub.area, fatos, self.relogio())
             # Pergunta de uma área só, sem Histórico desta Conversa: vai como o usuário escreveu, a mesma
             # busca medida como base no dev. Com continuação ou com mais de uma área, vai a Subpergunta.
-            pergunta = mensagem if not varias_areas and not historico_proprio else sub.texto
+            pergunta = pergunta_da_busca(mensagem, sub.texto, varias_areas, bool(historico_proprio))
             # Issue #138: a Subpergunta, quando a reescrita escreveu a pergunta de outro jeito (por exemplo,
             # com o nome do exercício em inglês), entra também, fundida por RRF com a frase da pessoa.
+            primeira = None
             if (pergunta == mensagem and self.subpergunta_na_busca.get(sub.area)
-                    and normalize_text(sub.texto) != normalize_text(mensagem) and sub.texto not in extras):
-                extras.insert(0, sub.texto)
+                    and normalize_text(sub.texto) != normalize_text(mensagem)):
+                primeira = sub.texto
+            # A ordem das extras está só em src/retrieval/busca_saude_fisica.py (issue #228), a mesma das
+            # avaliações. Nas outras áreas, só o HyDE geral (`hyde_na_busca`) e as extras daqui.
+            busca = self.busca_saude_fisica if sub.area == AREA_SAUDE_FISICA else BuscaSaudeFisica(hyde=False,
+                                                                                                    ingles=False)
+            if self.hyde_na_busca:
+                busca = replace(busca, hyde=True)
+            extras = busca.consultas_extras(
+                pergunta, sub.texto, reescrita.pergunta_completa, sub.trecho_hipotetico, self.llm,
+                # Condição de saúde só orienta a busca para a evidência da população certa.
+                de_outras_origens=[f"{sub.texto} {f.texto}" for f in fatos if f.condicao_de_saude],
+                primeira=primeira)
+            # Pergunta de tratamento (Saúde Física, com a consulta em inglês ligada): busca na linguagem de
+            # recomendação das diretrizes, junto das extras, e sem a pergunta em português.
+            recomendacao = (consulta_de_recomendacao(pergunta, self.llm)
+                            if busca.ingles and sub.area == AREA_SAUDE_FISICA else [])
+            if recomendacao:
+                extras = recomendacao + [c for c in extras if c not in recomendacao]
+            so_extras = SO_CONSULTAS_EXTRAS.set(bool(recomendacao))
             historico_da_area = [m for m in historico if m.e_da_area(sub.area)]
             contexto_area, campos_entregues = projetar_para_area(contexto, sub.area)
             agente = self.agentes[sub.area]
             aceita_contexto = "contexto_app" in inspect.signature(agente.responder).parameters
             inicio_area = time.perf_counter()
             with ocultar_contexto_app(contexto_area if aceita_contexto else {}):
-                if contexto_area and aceita_contexto:
-                    resposta = agente.responder(pergunta, top_k, extras, historico_da_area, fatos=fatos,
-                                                contexto_app=contexto_area)
-                else:
-                    resposta = agente.responder(pergunta, top_k, extras, historico_da_area, fatos=fatos)
+                com_contexto = {"contexto_app": contexto_area} if contexto_area and aceita_contexto else {}
+                resposta = agente.responder(pergunta, top_k, extras, historico_da_area, fatos=fatos, **com_contexto)
+                SO_CONSULTAS_EXTRAS.reset(so_extras)
+                # A reescrita pode misturar a pergunta anterior com a nova, e a busca da mistura não achar
+                # nada: antes do "não sei", tenta uma vez com a frase da pessoa.
+                if (e_nao_sei(resposta) and not varias_areas
+                        and normalize_text(pergunta) != normalize_text(mensagem)):
+                    condicoes = [f"{mensagem} {f.texto}" for f in fatos if f.condicao_de_saude]
+                    segunda = agente.responder(mensagem, top_k, condicoes, historico_da_area, fatos=fatos,
+                                               **com_contexto)
+                    if not e_nao_sei(segunda):
+                        resposta = segunda
             if not (contexto_area and aceita_contexto) or getattr(resposta, "abstencao", False) or getattr(
                 resposta, "guardrail_triggered", False
             ):
@@ -1008,7 +1097,20 @@ class ServicoDeChat:
 
         areas = list(respostas)
         self.historico.adicionar(usuario_id, conversa_id, chat, "usuario", mensagem, areas)
-        for area, resposta in respostas.items():
+        # A revisão da restrição roda antes do Histórico, para ele guardar o que foi exibido (#214).
+        # Verificação de segurança, fora do Projetor de contexto: os agentes seguem recebendo só os fatos
+        # escolhidos (RF-IA09); as restrições consentidas só vão à verificação, em pergunta de Nutrição.
+        declaradas = ([f for f in candidatos if f.categoria == CATEGORIA_RESTRICAO]
+                      if AREA_NUTRICAO in respostas else [])
+        restricoes = list(dict.fromkeys(f.texto for f in declaradas))
+        bloqueio = revisar_restricao(reescrita.pergunta_completa or mensagem, restricoes, self.llm)
+        if bloqueio:
+            self.historico.adicionar(usuario_id, conversa_id, chat, "assistente", bloqueio, list(areas))
+            # A entrega fica registrada quando o LLM decidiu o bloqueio com a restrição.
+            novas = [f for f in declaradas if f not in fatos_usados]
+            if novas and bloqueio != mensagem_fixa(restricoes):
+                self.fatos.registrar_entregas(usuario_id, conversa_id, AREA_NUTRICAO, novas, self.relogio())
+        for area, resposta in ({} if bloqueio else respostas).items():
             # O "não sei" e a lacuna são mensagens fixas: não servem de contexto à reescrita (#128).
             marcas = [area, MARCA_MENSAGEM_FIXA] if e_nao_sei(resposta) else [area]
             self.historico.adicionar(usuario_id, conversa_id, chat, "assistente", texto_da_resposta(resposta), marcas)
@@ -1079,6 +1181,8 @@ class ServicoDeChat:
         elif not final_fixo and (intencao == "pedido_individual_com_condicao" or (
                 intencao is not None and condicao_em_primeira_pessoa(mensagem))):
             texto = f"{texto}\n\n{ENCAMINHAMENTO_CONDICAO}"  # condição citada na mensagem (issue #129)
+        if bloqueio:
+            texto, citacoes, numeracao = bloqueio, [], {}  # a resposta dos agentes não é exibida
         com_marcadores = texto
         texto = em_notas(texto, numeracao)
         if redirecionamento:

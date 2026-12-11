@@ -1,7 +1,7 @@
 import sys
 import threading
 import time
-from typing import Optional
+from typing import Literal, Optional
 from typing import List
 
 from fastapi.middleware.cors import CORSMiddleware
@@ -15,7 +15,7 @@ from src.rag.corpus_loader import inventario_de_fontes
 from fastapi.responses import JSONResponse
 from src.agent.estado_ollama import ollama_no_ar_em_cache
 from src.agent.llm_client import IaIndisponivel
-from src.agent.groq_json import ClienteJsonGroq, externo_liberado
+from src.agent.groq_json import ClienteJsonGroq, externo_liberado, modelo_externo_escolhivel
 from src.agent.llm_json import ClienteJsonOllama
 from src.multimodal.pdf import extrair_paginas
 from src.multimodal.plano_alimentar import IaLocalIndisponivel, PlanoInvalido, estruturar as estruturar_plano
@@ -35,6 +35,7 @@ from src.chat.jwt_supabase import JwksIndisponivel, verificador_do_ambiente
 from src.chat.servico import CHATS, ConversaDeOutroUsuario, MemoriaNaoConsentida, RespostaDoChat, ServicoDeChat
 from src.orquestrador.contexto_app import ContextoDoApp
 from src.orquestrador.fatos import fato_seguro
+from src.orquestrador.resumo_semanal import PedidoResumoSemanal, RespostaResumoSemanal, gerar_resumo_semanal
 from src.multimodal.imagem import (MAX_BYTES_IMAGEM, MAX_FOTOS, ImagemInvalida, ler_rotulo, perguntar_fotos,
                                    resumir_fotos)
 from src.multimodal.pdf import MAX_BYTES, PDFInvalido, perguntar_pdf, resumir_pdf
@@ -157,6 +158,9 @@ class MensagemDoChat(BaseModel):
     top_k: int = Field(default=TOP_K_FINAL, ge=1, le=10)
     # O Usuário consentiu o envio ao Groq se o Ollama estiver fora (ADR 0003, adendo de 2026-12-06).
     permitir_externo: bool = False
+    # Modelo escolhido no App: "cultiva" (só o Ollama, nada sai) ou "externo" (vai direto ao provedor externo,
+    # e a escolha vale como consentimento). Sem o campo, vale `permitir_externo`.
+    modelo: Optional[Literal["cultiva", "externo"]] = None
     # O Usuário aceitou compartilhar o texto mascarado da conversa com a equipe, para melhorar o serviço
     # (traces do Langfuse, ADR 0003, decisão 8). Sem o aceite, os traces levam só metadados.
     compartilhar_texto: bool = False
@@ -227,7 +231,11 @@ def status_do_chat(_autenticado: Optional[str] = Depends(usuario_autenticado)) -
     """O Ollama está no ar? O App consulta de tempos em tempos para avisar a pessoa quando ele volta, depois de
     um período em que as respostas vieram do Groq (issue #207). Sem o limite por minuto do chat: o resultado
     fica em cache por alguns segundos."""
-    return {"ia_local": ollama_no_ar_em_cache(OLLAMA_BASE_URL)}
+    status = {"ia_local": ollama_no_ar_em_cache(OLLAMA_BASE_URL)}
+    if modelo_externo_escolhivel():
+        # O App só oferece a escolha do modelo quando o servidor diz qual provedor externo atende.
+        status["ia_externa"] = "deepseek"
+    return status
 
 
 @app.post("/chat/{chat}", response_model=RespostaDoChat)
@@ -241,6 +249,8 @@ def chat_endpoint(chat: str, pedido: MensagemDoChat,
         raise HTTPException(status_code=404, detail=f"Chat desconhecido. Use: {', '.join(CHATS)}.")
     try:
         extras = {"contexto": pedido.contexto} if pedido.contexto is not None else {}
+        if pedido.modelo is not None:
+            extras["modelo"] = pedido.modelo
         resposta = get_servico_de_chat().enviar(chat, usuario_id, pedido.conversa_id, pedido.mensagem,
                                                 top_k=pedido.top_k, permitir_externo=pedido.permitir_externo,
                                                 compartilhar_texto=pedido.compartilhar_texto, **extras)
@@ -365,6 +375,42 @@ def apagar_fato(usuario_id: str, fato_id: int, autenticado: Optional[str] = Depe
     """Apaga um Fato do Usuário (LGPD, art. 18); fato de outro Usuário não é apagado."""
     usuario_id = _usuario_do_pedido(autenticado, usuario_id)
     return {"apagados": get_servico_de_chat().apagar_fato(usuario_id, fato_id)}
+
+
+def _gerar_resumo_semanal_sync(pedido: PedidoResumoSemanal, usuario_id: str) -> RespostaResumoSemanal:
+    servico = get_servico_de_chat()
+    return gerar_resumo_semanal(
+        pedido=pedido,
+        usuario_id=usuario_id,
+        llm=servico.llm,
+        agentes=servico.agentes,
+        fatos_store=servico.fatos,
+        memoria_padrao=servico.memoria_padrao,
+        prazo_fatos_dias=servico.prazo_fatos_dias,
+        relogio=servico.relogio,
+        exigir_llm=True,
+    )
+
+
+@app.post("/resumo/semanal", response_model=RespostaResumoSemanal, dependencies=[Depends(limite_por_usuario)])
+async def resumo_semanal(
+    pedido: PedidoResumoSemanal,
+    autenticado: Optional[str] = Depends(usuario_autenticado),
+) -> RespostaResumoSemanal:
+    """Resumo semanal sincronizado entre as áreas consentidas (issue #181, adendo ao ADR 0005)."""
+    usuario_id = _usuario_do_pedido(autenticado, pedido.usuario_id)
+    try:
+        return await run_in_threadpool(_gerar_resumo_semanal_sync, pedido, usuario_id)
+    except IaIndisponivel as erro:
+        return JSONResponse(
+            status_code=503,
+            content={
+                "detail": "A IA não está disponível agora.",
+                "codigo": "ia_local_indisponivel",
+                "externo_disponivel": erro.externo_disponivel,
+                "limite_externo": erro.limite_externo,
+            },
+        )
 
 
 async def _ler_pdf(arquivo: UploadFile) -> bytes:

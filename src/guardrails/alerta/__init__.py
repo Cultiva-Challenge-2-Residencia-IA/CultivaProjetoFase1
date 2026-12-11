@@ -22,7 +22,7 @@ MENSAGEM_ALERTA = (
 
 # Issue #143, segunda rodada (eval/alerta/criterios.md): com a camada LLM de alerta ligada, o alerta
 # também traz o CVV, porque risco e sintoma físico na mesma mensagem podem cair no alerta. O texto
-# do CVV repete o do acolhimento. Proposta técnica, a revisar pela equipe.
+# do CVV repete o do acolhimento (revisado e aprovado pelo mantenedor em 10/12/2026).
 LINHA_CVV_NO_ALERTA = (
     "Se você também estiver passando por um momento difícil, o CVV (Centro de Valorização da Vida) "
     "pode te ouvir: ligue 188, de graça e 24 horas por dia, ou converse pelo chat em cvv.org.br."

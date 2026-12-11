@@ -16,14 +16,28 @@ from typing import Any, Dict, Optional
 
 import httpx
 
-from src.agent.contexto_externo import EXTERNO_PERMITIDO, marcar_limite_externo
+from src.agent.contexto_externo import ESCOLHEU_EXTERNO, EXTERNO_PERMITIDO, marcar_limite_externo
 from src.observabilidade import observacao
-from src.config import ALLOW_EXTERNAL_LLM, GROQ_API_KEY, GROQ_BASE_URL, GROQ_MODEL, GROQ_TIMEOUT, GROQ_VISION_MODEL
+from src.config import (ALLOW_EXTERNAL_LLM, DEEPSEEK_API_KEY, DEEPSEEK_BASE_URL, DEEPSEEK_MODEL, DEEPSEEK_TIMEOUT,
+                        GROQ_API_KEY, GROQ_BASE_URL, GROQ_MODEL, GROQ_TIMEOUT, GROQ_VISION_MODEL)
+
+
+def modelo_externo_escolhivel() -> bool:
+    """O App pode oferecer a escolha do modelo externo: envio liberado e chave do provedor presente."""
+    return bool(ALLOW_EXTERNAL_LLM and DEEPSEEK_API_KEY)
 
 
 def externo_liberado() -> bool:
-    """`ALLOW_EXTERNAL_LLM` ligado e chave presente (o consentimento do pedido é checado por quem chama)."""
+    """`ALLOW_EXTERNAL_LLM` ligado e chave do provedor deste pedido presente (o consentimento é checado por
+    quem chama)."""
+    if ESCOLHEU_EXTERNO.get():
+        return modelo_externo_escolhivel()
     return bool(ALLOW_EXTERNAL_LLM and GROQ_API_KEY)
+
+
+def sem_raciocinio(base_url: str) -> Dict[str, Any]:
+    """DeepSeek: sem o raciocínio, que triplica os tokens e o tempo."""
+    return {"thinking": {"type": "disabled"}} if "deepseek" in base_url else {}
 
 
 def reserva_do_groq_pronta() -> bool:
@@ -32,10 +46,14 @@ def reserva_do_groq_pronta() -> bool:
 
 
 class ClienteJsonGroq:
-    def __init__(self, modelo: str = GROQ_MODEL, api_key: str = GROQ_API_KEY, base_url: str = GROQ_BASE_URL,
-                 timeout: float = GROQ_TIMEOUT, max_tokens: int = 4500, nome: Optional[str] = None) -> None:
-        self.modelo, self.api_key, self.base_url = modelo, api_key, base_url.rstrip("/")
-        self.timeout, self.max_tokens = timeout, max_tokens
+    def __init__(self, modelo: Optional[str] = None, api_key: Optional[str] = None, base_url: Optional[str] = None,
+                 timeout: Optional[float] = None, max_tokens: int = 4500, nome: Optional[str] = None) -> None:
+        escolhido = ESCOLHEU_EXTERNO.get()
+        self.modelo = modelo or (DEEPSEEK_MODEL if escolhido else GROQ_MODEL)
+        self.api_key = api_key if api_key is not None else (DEEPSEEK_API_KEY if escolhido else GROQ_API_KEY)
+        self.base_url = (base_url or (DEEPSEEK_BASE_URL if escolhido else GROQ_BASE_URL)).rstrip("/")
+        self.timeout = timeout or (DEEPSEEK_TIMEOUT if escolhido else GROQ_TIMEOUT)
+        self.max_tokens = max_tokens
         # Com `nome`, a chamada abre a generation `<nome>_groq` no Langfuse (chamadas auxiliares do chat).
         self.nome = nome
 
@@ -53,6 +71,7 @@ class ClienteJsonGroq:
             "model": self.modelo, "temperature": 0, "max_completion_tokens": self.max_tokens,
             "response_format": {"type": "json_object"},
             "messages": [{"role": "system", "content": sistema}, {"role": "user", "content": conteudo}],
+            **sem_raciocinio(self.base_url),
         }
         if self.nome is None:
             return self._enviar(corpo, None)

@@ -159,7 +159,7 @@ def responder(split: str, rotulo: str, permitir_cpu: bool = False,
     só tem gabarito para os de `casos.json`).
     """
     from src.chat.fabrica import criar_servico
-    from src.config import AGENTES_EM_PARALELO
+    from src.config import AGENTES_EM_PARALELO, PROMPT_SINTESE
 
     amostragem = aplicar_amostragem(temperatura, semente)
     saida = f"respostas_{split}_{rotulo}.json"
@@ -171,7 +171,7 @@ def responder(split: str, rotulo: str, permitir_cpu: bool = False,
                   f"{amostragem}. Use os mesmos --temperatura e --semente ou outro --rotulo.", file=sys.stderr)
             return 1
     estado = {**estado_do_git(), "modelo": OLLAMA_MODEL, "amostragem": amostragem,
-              "agentes_em_paralelo": AGENTES_EM_PARALELO,
+              "agentes_em_paralelo": AGENTES_EM_PARALELO, "prompt_sintese": PROMPT_SINTESE,
               "ollama_num_parallel": os.getenv("OLLAMA_NUM_PARALLEL")}
     print(f"Amostragem do LLM: {amostragem}", file=sys.stderr)
     print(f"Commit {estado['commit'][:7]}" + (" (com mudança local)" if estado["alterado"] else ""), file=sys.stderr)
