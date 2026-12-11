@@ -114,7 +114,7 @@ def test_chamada_auxiliar_sem_reserva_continua_erro(monkeypatch, langfuse):
     assert langfuse.por_nome("guardrail_prescricao")[0].nivel() == "ERROR"
 
 
-def test_chamada_auxiliar_sem_consentimento_continua_erro_mesmo_com_o_groq_liberado(monkeypatch, langfuse):
+def test_chamada_auxiliar_sem_consentimento_continua_erro_mesmo_com_o_deepseek_liberado(monkeypatch, langfuse):
     monkeypatch.setattr(deepseek, "modelo_externo_escolhivel", lambda: True)
     _ollama_fora(monkeypatch)
     assert llm_json.ClienteJsonOllama("reescrita")("s", "u") is None

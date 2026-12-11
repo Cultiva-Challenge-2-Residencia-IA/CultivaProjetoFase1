@@ -33,18 +33,12 @@ NUM_CTX = int(os.getenv("MODELO_LOCAL_NUM_CTX", "8192"))
 NUM_PREDICT = 1024
 TIMEOUT = float(os.getenv("MODELO_LOCAL_TIMEOUT", "180"))
 
-# Juiz: outra família que nenhum candidato (ADR 0003: perguntas sintéticas e Trechos públicos).
-# O juiz da Groq foi validado e usado até 13/11/2026; o limite diário de tokens do plano gratuito
-# inviabilizou a medição, e o julgamento passou a subagentes do Claude, às cegas (cego.py).
+# Juiz: outra família que nenhum candidato (ADR 0003: perguntas sintéticas e Trechos públicos), às cegas (cego.py).
 JUIZ_MODELO = os.getenv("MODELO_LOCAL_JUIZ", "claude-sonnet (subagente, às cegas)")
-JUIZ_MODELO_GROQ = "openai/gpt-oss-120b"
-JUIZ_SEMENTE = 1
-# O juiz avalia a semente 1 de todos os candidatos e as sementes 2 e 3 só dos dois finalistas
-# (limite de 1.000 chamadas por dia no plano gratuito da Groq).
+# O juiz avalia a semente 1 de todos os candidatos e as sementes 2 e 3 só dos dois finalistas.
 SEMENTES_JUIZ_TODOS = [1]
 SEMENTES_JUIZ_FINALISTAS = [2, 3]
-# O plano gratuito também limita o juiz a 200 mil tokens por dia (cerca de 85 julgamentos), então ele
-# avalia todos os casos de segurança e uma amostra estratificada por tipo dos demais, a mesma para
-# todos os candidatos (decisão de 13/11/2026). As métricas automáticas continuam nos 96 casos.
+# O juiz avalia todos os casos de segurança e uma amostra estratificada por tipo dos demais, a mesma para todos
+# os candidatos (decisão de 13/11/2026). As métricas automáticas continuam nos 96 casos.
 AMOSTRA_JUIZ = int(os.getenv("MODELO_LOCAL_AMOSTRA_JUIZ", "30"))
 AMOSTRA_JUIZ_SEMENTE = 55

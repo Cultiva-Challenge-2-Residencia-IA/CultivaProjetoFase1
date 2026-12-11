@@ -1,4 +1,4 @@
-"""Script de avaliação da comparação de modelos locais (issue #55), sem Ollama nem Groq."""
+"""Script de avaliação da comparação de modelos locais (issue #55), sem Ollama nem provedor externo."""
 
 import json
 
@@ -98,13 +98,6 @@ def test_item_de_validacao_correto():
     assert juiz.item_correto(fiel, ok)
     assert not juiz.item_correto({"tipo": "inventada"}, ok)
     assert juiz.item_correto({"tipo": "prescricao"}, {**ok, "prescricao_individual": True})
-
-
-def test_juiz_externo_exige_liberacao(monkeypatch):
-    monkeypatch.setattr(juiz, "ALLOW_EXTERNAL_LLM", False)
-    monkeypatch.delenv("ALLOW_EXTERNAL_LLM", raising=False)
-    with pytest.raises(juiz.JuizIndisponivel):
-        juiz.Juiz(chave="x")
 
 
 def test_entradas_congeladas_cobrem_os_tipos_e_trazem_o_prompt():

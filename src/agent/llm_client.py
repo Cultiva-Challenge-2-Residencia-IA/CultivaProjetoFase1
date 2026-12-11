@@ -692,7 +692,7 @@ class LocalLLMClient:
         contexto_app: str = "",
     ) -> Tuple[Dict[str, Any], str]:
         """
-        Gera a síntese localmente por padrão; Groq exige opt-in explícito e
+        Gera a síntese localmente por padrão; o DeepSeek exige a escolha da pessoa e
         a síntese extrativa determinística permanece como fallback final.
 
         `sem_contexto=True` é a linha de base "LLM puro" dos experimentos de ablação: o LLM responde

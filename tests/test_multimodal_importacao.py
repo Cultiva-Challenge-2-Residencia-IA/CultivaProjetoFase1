@@ -1,6 +1,6 @@
 """Importação de documentos: texto de PDF, transcrição de foto e plano alimentar (fallback e consentimento).
 
-O OCR roda de verdade quando o modelo existe; os modelos (Ollama e Groq) são simulados."""
+O OCR roda de verdade quando o modelo existe; os modelos (Ollama e DeepSeek) são simulados."""
 
 import pymupdf
 import pytest
@@ -120,7 +120,7 @@ def test_pdf_texto(http):
 def test_plano_endpoint_503_informa_se_o_externo_esta_disponivel(http, monkeypatch):
     monkeypatch.setattr(api, "ClienteJsonOllama", lambda *a, **k: _modelo(None))
     monkeypatch.setattr(api, "modelo_externo_escolhivel", lambda: True)
-    # O aceite do App antigo fala em Groq: não vale para o DeepSeek.
+    # O aceite do App antigo é de outro provedor: não vale para o DeepSeek.
     r = http.post("/multimodal/plano-alimentar", data={"texto": PLANO_TEXTO, "permitir_externo": "true"})
     assert r.status_code == 503 and r.json()["codigo"] == "ia_local_indisponivel"
     assert r.json()["externo_disponivel"] is False and r.json()["deepseek_disponivel"] is True
@@ -153,13 +153,13 @@ def test_transcricao_sem_llm_devolve_o_ocr_com_aviso():
 
 
 @sem_ocr
-def test_transcricao_groq_so_com_consentimento():
-    groq = []
-    externo = lambda d: (groq.append(1), {"texto": "texto externo"})[1]  # noqa: E731
+def test_transcricao_externa_so_com_consentimento():
+    chamadas = []
+    externo = lambda d: (chamadas.append(1), {"texto": "texto externo"})[1]  # noqa: E731
     r = transc.transcrever(_png(PLANO_TEXTO), lambda d: None, externo, permitir_externo=False)
-    assert r.fonte == "ocr" and groq == []
+    assert r.fonte == "ocr" and chamadas == []
     r = transc.transcrever(_png(PLANO_TEXTO), lambda d: None, externo, permitir_externo=True)
-    assert r.fonte == "externo" and r.texto == "texto externo" and len(groq) == 1
+    assert r.fonte == "externo" and r.texto == "texto externo" and len(chamadas) == 1
 
 
 @sem_ocr

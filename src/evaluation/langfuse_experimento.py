@@ -108,7 +108,7 @@ CAMPOS_DEPENDENTES_DO_LLM = {"cobertura_termos", "cobertura_termos_llm", "sem_te
                              "tamanho_resposta_llm", "citacoes_validas"}
 # Em caracteres, não em proporção.
 METRICAS_ABSOLUTAS = {"tamanho_resposta", "tamanho_resposta_llm"}
-# Esperas (s) antes de cada nova tentativa quando o modelo fixado falha (ex.: limite do Groq).
+# Esperas (s) antes de cada nova tentativa quando o modelo fixado falha (ex.: limite de requisições).
 ESPERAS_ENTRE_TENTATIVAS = (20, 60)
 CAMPOS_DA_RESPOSTA = ("evidence_summary", "physiological_mechanism", "protocol_findings")
 
@@ -388,7 +388,7 @@ def executar(
         task=criar_tarefa(consultor, top_k, componentes, modelo_esperado),
         evaluators=[avaliador_do_caso],
         run_evaluators=[avaliador_da_execucao],
-        # Em série: o consultor é compartilhado e o Groq tem limite de requisições.
+        # Em série: o consultor é compartilhado e o provedor pode limitar requisições.
         max_concurrency=1,
         metadata={
             **configuracao_da_execucao(enable_llm, top_k, nome_config),

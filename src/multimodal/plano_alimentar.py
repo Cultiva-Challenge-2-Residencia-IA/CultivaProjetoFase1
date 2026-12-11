@@ -121,7 +121,7 @@ def validar(bruto: Optional[Dict[str, Any]]) -> Tuple[Optional[Plano], List[str]
 
 def estruturar(texto: str, modelos: Sequence[Tuple[str, Modelo]], externo: Optional[Tuple[str, Modelo]] = None,
                permitir_externo: bool = False) -> ResultadoPlano:
-    """`modelos`: pares (nome, chamada) locais, na ordem de tentativa. `externo`: o Groq, usado só se
+    """`modelos`: pares (nome, chamada) locais, na ordem de tentativa. `externo`: o DeepSeek, usado só se
     `permitir_externo`."""
     inicio = time.perf_counter()
     texto = texto.strip()
