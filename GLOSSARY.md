@@ -85,7 +85,7 @@ _Evitar_: fora do escopo, fora do domínio (quando se refere ao Chat geral)
 ## App e sincronização
 
 **Contexto do App**:
-Dados mínimos e efêmeros enviados pelo App a cada pedido ao chat (check-in do dia, plano alimentar, treino ativo, matérias e tarefas próximas de estudo, e tom da resposta — acolhedor ou direto), apenas das áreas com consentimento ativo. Não entra no Histórico, nos Fatos do Usuário, nos logs nem no Langfuse, não conta como fonte científica e chega a cada Agente de área filtrado pelo Projetor de contexto (o tom atua apenas no redator final).
+Dados mínimos e efêmeros enviados pelo App a cada pedido ao chat (check-in do dia com a agenda de hoje, plano alimentar, treino ativo, matérias e tarefas próximas de estudo, e tom da resposta — acolhedor ou direto), apenas das áreas com consentimento ativo. Não entra no Histórico, nos Fatos do Usuário, nos logs nem no Langfuse, não conta como fonte científica e chega a cada Agente de área filtrado pelo Projetor de contexto (o tom atua apenas no redator final).
 _Evitar_: memória do app, perfil (quando se refere ao estado do dia enviado no pedido)
 
 **Ação proposta**:

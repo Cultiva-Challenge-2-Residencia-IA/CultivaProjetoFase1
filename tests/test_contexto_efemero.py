@@ -12,8 +12,9 @@ from src.orquestrador.roteamento import AREA_NUTRICAO, AREA_SAUDE_FISICA
 
 
 class _AgenteEspiao:
-    def __init__(self, area: str) -> None:
+    def __init__(self, area: str, usa_contexto: bool = True) -> None:
         self.area = area
+        self.usa_contexto = usa_contexto
         self.recebidos = []
 
     def responder(self, pergunta, top_k, consultas_extras, historico, fatos=(), contexto_app=None):
@@ -24,7 +25,7 @@ class _AgenteEspiao:
             effective_query=pergunta,
             intent_category="educativa",
             evidence_grade="alta",
-            evidence_summary=f"Resposta {self.area} [T1].",
+            evidence_summary=f"Resposta {self.area} [T1]{'[CONTEXTO]' if self.usa_contexto else ''}.",
             physiological_mechanism="",
             protocol_findings="",
             practical_recommendations=[],
@@ -264,3 +265,22 @@ def test_prompt_sem_contexto_app_nao_muda_para_quem_tem_fatos():
     prompt = cliente._build_user_prompt("Qual a recomendação de fibras?", [], fatos="- vegetariano")
     assert "FATOS DO USUÁRIO (o que a própria pessoa contou; contexto da pessoa, nunca fonte):" in prompt
     assert "CONTEXTO DO APP" not in prompt
+
+
+def test_campos_entregues_so_aparecem_quando_a_resposta_usa_o_contexto(tmp_path):
+    """"Considerei do app" lista o que a resposta usou: sem [CONTEXTO] no texto, a lista fica vazia."""
+    contexto = ContextoDoApp(checkin={"energia": "2/5", "estresse": "4/5"}, treino={"treino_ativo": "Força A"})
+    resultados = {}
+    for usa in (True, False):
+        fisica = _AgenteEspiao(AREA_SAUDE_FISICA, usa_contexto=usa)
+        servico = ServicoDeChat(
+            agentes={AREA_SAUDE_FISICA: fisica},
+            historico=HistoricoSQLite(tmp_path / f"h{usa}.sqlite3"),
+            fatos=FatosSQLite(tmp_path / f"f{usa}.sqlite3"),
+            reescrita_com_llm=False,
+        )
+        resposta = servico.enviar("saude_fisica", "u1", "c1", "Exercício ajuda com estresse alto?", contexto=contexto)
+        assert len(fisica.recebidos) == 1  # o agente recebeu o contexto nos dois casos
+        resultados[usa] = resposta.contexto_campos_entregues
+    assert set(resultados[True][AREA_SAUDE_FISICA]) >= {"checkin.energia", "checkin.estresse"}
+    assert resultados[False] == {}

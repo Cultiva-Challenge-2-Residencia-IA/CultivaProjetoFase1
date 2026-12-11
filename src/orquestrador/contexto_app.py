@@ -35,6 +35,13 @@ class ContextoCheckin(BaseModel):
     agua: Optional[str] = Field(default=None, max_length=CONTEXTO_MAX_TEXTO)
     atividade: Optional[str] = Field(default=None, max_length=CONTEXTO_MAX_TEXTO)
     prioridade: Optional[str] = Field(default=None, max_length=CONTEXTO_MAX_TEXTO)
+    # Compromissos de hoje da Agenda do App, no consentimento do check-in (decisão de 11/12/2026).
+    agenda: List[str] = Field(default_factory=list, max_length=CONTEXTO_MAX_ITENS)
+
+    @field_validator("agenda")
+    @classmethod
+    def _validar_agenda(cls, valores: List[str]) -> List[str]:
+        return _validar_lista_de_textos(valores)
 
 
 class RefeicaoDoPlano(BaseModel):
@@ -95,9 +102,9 @@ BLOCO_POR_AREA: Dict[str, str] = {
 }
 
 CHECKIN_POR_AREA: Dict[str, Tuple[str, ...]] = {
-    AREA_NUTRICAO: ("humor", "energia", "estresse", "agua", "prioridade"),
-    AREA_SAUDE_FISICA: ("humor", "energia", "estresse", "agua", "atividade", "prioridade"),
-    AREA_ESTUDOS: ("humor", "energia", "estresse", "prioridade"),
+    AREA_NUTRICAO: ("humor", "energia", "estresse", "agua", "prioridade", "agenda"),
+    AREA_SAUDE_FISICA: ("humor", "energia", "estresse", "agua", "atividade", "prioridade", "agenda"),
+    AREA_ESTUDOS: ("humor", "energia", "estresse", "prioridade", "agenda"),
 }
 
 
@@ -144,7 +151,7 @@ def projetar_para_area(contexto: Optional[ContextoDoApp], area: str) -> Tuple[Di
             campos_entregues.append("data_local")
 
     if contexto.checkin is not None:
-        checkin_area: Dict[str, str] = {}
+        checkin_area: Dict[str, Any] = {}
         for campo in CHECKIN_POR_AREA.get(area, ()):
             valor = getattr(contexto.checkin, campo, None)
             limpo = _limpar_valor(valor) if valor is not None else None

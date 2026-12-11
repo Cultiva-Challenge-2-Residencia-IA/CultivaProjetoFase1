@@ -115,6 +115,15 @@ Com o App chamando a API diretamente com o JWT do Supabase (issue #167), os agen
 * **Groq como reserva do chat (decisão 7, revista em 08/12/2026 no PR #194):** quando o chat usa o Groq como reserva (`permitir_externo=true`), o Groq recebe o **mesmo prompt do Ollama**, com a máscara de dados pessoais: pergunta, Trechos, TACO, grafo, Histórico, Fatos e Contexto do App. A primeira versão desta decisão deixava o Contexto do App só no Ollama local e mandava à reserva apenas a pergunta e os Trechos; com isso, a resposta pela reserva perdia a TACO, o grafo e a personalização justamente quando o computador do Ollama está fora. Risco aceito: a máscara troca e-mail, CPF, telefone, CEP e nome declarado, mas não anonimiza texto livre de check-in, plano ou treino, que vai ao provedor externo. Por isso o envio continua exigindo o consentimento do Usuário no pedido (`permitir_externo=true`, depois do aviso no App) e `ALLOW_EXTERNAL_LLM=true` (ADR 0003).
 * **Langfuse (decisão 8):** mesmo quando o Usuário aceita compartilhar o texto da conversa (`compartilhar_texto=true`), o Contexto do App **nunca** vai em texto para o Langfuse (regra mais estrita que a decisão 8): os valores do contexto devem ser ocultados/removidos do `input` das observações antes do envio, registrando no máximo os nomes dos campos entregues como metadado.
 
+### Registros do App e agenda (adendo de 11/12/2026)
+
+Decisão do mantenedor, para aprovação da equipe no PR:
+
+* **Pergunta sobre os próprios registros** ("como está minha energia hoje?", "quantos copos bebi?"): o Contexto do App deixa de valer só junto de um Trecho nesse caso. Um LLM recebe o contexto projetado por área como única base e responde sem fonte científica; o código reprova número fora dos registros, conselho, comparação com meta e escolha de horário (`RN01` a `RN03`), e a frase fixa com os registros vale no lugar. Pedido de conselho, de quantidade ou de plano segue para os agentes de área, com as fontes (`RN04`).
+* **Agenda de hoje:** o App envia os compromissos de hoje em `checkin.agenda`, sob o consentimento do check-in, e todas as áreas a recebem no check-in projetado.
+* **"Considerei do app":** a API só devolve os campos entregues quando a resposta usou o contexto (marcador `[CONTEXTO]`).
+* **Histórico:** a resposta sobre registros fica no Histórico como uma frase neutra, e nunca com os valores (`RNF05`).
+
 ### Consequências do adendo
 
 * A implementação na API e no App será entregue em issues próprias a partir deste adendo (como a #179 para Contexto do App e perfil do onboarding, e as issues `#7` a `#10` no repositório `App`).
