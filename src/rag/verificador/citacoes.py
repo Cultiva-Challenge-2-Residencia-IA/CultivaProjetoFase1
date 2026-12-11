@@ -17,9 +17,11 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 import re
 import unicodedata
-from typing import Any, Dict, List, Tuple
+from typing import Any, Dict, List, Mapping, Optional, Sequence, Tuple
 
 MARCADOR = re.compile(r"\[(T\d+|GRAFO|TACO|CONTEXTO|\?[^\]]*)\]")
+_MARCADOR_T = re.compile(r"\[T(\d+)\]")
+_SOBRESCRITOS = str.maketrans("0123456789", "⁰¹²³⁴⁵⁶⁷⁸⁹")
 CONTEXTO = "CONTEXTO"
 # Marcadores logo depois do ponto final ("frase. [T1]") voltam para antes dele ("frase [T1].").
 _MARCADORES_APOS_PONTO = re.compile(r"([.!?])((?:\s*\[(?:T\d+|GRAFO|TACO|CONTEXTO)\])+)")
@@ -234,3 +236,55 @@ def verificar_citacoes(
         resultado.problemas.append("sem_frases")
     resultado.valida = not resultado.problemas
     return resultado
+
+
+def nota(numero: int) -> str:
+    """Converte um índice inteiro em algarismos sobrescritos (ex.: 1 -> '¹')."""
+    return str(numero).translate(_SOBRESCRITOS)
+
+
+def _chave_da_fonte(chunk: Any) -> tuple:
+    return (chunk.title, chunk.pagina_pdf or chunk.section_path, chunk.fonte_url or chunk.doi or "")
+
+
+def numeracao_das_notas(texto: str, trechos: Sequence[Any]) -> Dict[int, int]:
+    """Número da nota de cada [T#] pela ordem em que aparece no texto, agrupando mesma fonte/página."""
+    numeracao: Dict[int, int] = {}
+    por_fonte: Dict[tuple, int] = {}
+    for marcador in _MARCADOR_T.findall(texto):
+        n = int(marcador)
+        if n in numeracao or not 1 <= n <= len(trechos):
+            continue
+        numeracao[n] = por_fonte.setdefault(_chave_da_fonte(trechos[n - 1].chunk), len(por_fonte) + 1)
+    return numeracao
+
+
+def em_notas(texto: str, numeracao: Optional[Mapping[int, int]] = None) -> str:
+    """Remove [T#] das frases e acrescenta as notas sobrescritas no fim de cada parágrafo."""
+    paragrafos = []
+    for paragrafo in texto.split("\n\n"):
+        numeros: List[int] = []
+        for n in _MARCADOR_T.findall(paragrafo):
+            numero = int(n) if numeracao is None else numeracao.get(int(n))
+            if numero is not None and numero not in numeros:
+                numeros.append(numero)
+        limpo = re.sub(r"\s*\[(?:T\d+|CONTEXTO|GRAFO|TACO)\]", "", paragrafo).rstrip()
+        paragrafos.append(f"{limpo} {' '.join(nota(n) for n in numeros)}" if numeros else limpo)
+    return "\n\n".join(paragrafos)
+
+
+def citacoes_do_texto(texto: str, trechos: Sequence[Any]) -> List[str]:
+    """Uma citação formatada por nota presente no texto, ordenada pelo número da nota."""
+    primeiro_trecho: Dict[int, int] = {}
+    for t, nota_n in numeracao_das_notas(texto, trechos).items():
+        primeiro_trecho.setdefault(nota_n, t)
+    citacoes = []
+    for n, t in sorted(primeiro_trecho.items()):
+        c = trechos[t - 1].chunk
+        onde = f"p. {c.pagina_pdf}" if c.pagina_pdf else f"seção '{c.section_path}'"
+        link = c.fonte_url or (f"https://doi.org/{c.doi}" if c.doi else "")
+        citacoes.append(
+            f"{nota(n)} {c.title} — {c.source_organization} ({c.publication_year}), {onde}"
+            + (f" | Link: {link}" if link else "")
+        )
+    return citacoes

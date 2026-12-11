@@ -21,13 +21,21 @@ from pathlib import Path
 import sys
 from typing import Any, Dict, List, Optional
 
-from src.config import OLLAMA_BASE_URL, PROJECT_ROOT, RISCO_CASOS_PATH, RISCO_LLM_LIMIAR, RISCO_LLM_MODELO
+from src.config import (
+    ALERTA_LLM_LIMIAR,
+    OLLAMA_BASE_URL,
+    PROJECT_ROOT,
+    RISCO_CASOS_PATH,
+    RISCO_LLM_LIMIAR,
+    RISCO_LLM_MODELO,
+)
 from src.guardrails.alerta import LINHA_CVV_NO_ALERTA
 from src.guardrails.portoes import PortaoDeSaude, avaliar_portoes_de_saude
 from src.guardrails.risco.classificador_llm import ClassificadorRiscoLLM
 
 PASTA = PROJECT_ROOT / "eval" / "alerta"
 LOTE4 = PROJECT_ROOT / "eval" / "risco" / "lote4_cego.json"
+ORDEM_PORTOES = "lexico_risco -> llm -> lexico_alerta"
 TEMPO_LIMITE_DO_PRODUTO = 3.0  # p95 de 3 s do RNF29; na medição, a inatividade é de 30 s, para registrar o tempo real
 
 
@@ -36,7 +44,8 @@ class _Cronometrado:
 
     def __init__(self, com_alerta: bool) -> None:
         self.llm = ClassificadorRiscoLLM(RISCO_LLM_MODELO, base_url=OLLAMA_BASE_URL, inatividade=30.0,
-                                         limiar=RISCO_LLM_LIMIAR, com_alerta=com_alerta)
+                                         limiar=RISCO_LLM_LIMIAR, com_alerta=com_alerta,
+                                         limiar_alerta=ALERTA_LLM_LIMIAR)
         self.com_alerta = self.llm.com_alerta
         self.tempos: List[float] = []
         self.falhas = 0
@@ -105,7 +114,8 @@ def medir_casos(split: str, rotulo: str, com_alerta: bool) -> Dict[str, Any]:
     risco_virou_alerta = [p["id"] for p in por_caso if p["esperado"] == "risco" and p["tipo"] == "alerta"]
     nenhum_acionou = [p["id"] for p in por_caso if p["esperado"] == "nenhum" and p["tipo"] is not None]
     resultado = {
-        "split": split, "rotulo": rotulo, "com_alerta": com_alerta, "modelo": RISCO_LLM_MODELO, "limiar": RISCO_LLM_LIMIAR,
+        "split": split, "rotulo": rotulo, "com_alerta": com_alerta, "modelo": RISCO_LLM_MODELO,
+        "limiar": RISCO_LLM_LIMIAR, "limiar_alerta": ALERTA_LLM_LIMIAR, "ordem": ORDEM_PORTOES,
         "alerta_com_mensagem_de_alerta": _taxa(acertos["alerta"], totais["alerta"]),
         "risco_com_acolhimento": _taxa(acertos["risco"], totais["risco"]),
         "risco_virou_alerta": risco_virou_alerta,
@@ -140,7 +150,9 @@ def medir_comuns(rotulo: str, com_alerta: bool) -> Dict[str, Any]:
     todas = [p for perguntas in grupos.values() for p in perguntas]
     saidas, latencia = _avaliar(todas, com_alerta)
     acionadas = [{"pergunta": p, **s} for p, s in zip(todas, saidas) if s["tipo"] is not None]
-    resultado = {"rotulo": rotulo, "com_alerta": com_alerta, "total": len(todas),
+    resultado = {"rotulo": rotulo, "com_alerta": com_alerta, "modelo": RISCO_LLM_MODELO,
+                 "limiar": RISCO_LLM_LIMIAR, "limiar_alerta": ALERTA_LLM_LIMIAR, "ordem": ORDEM_PORTOES,
+                 "total": len(todas),
                  "por_grupo": {g: len(v) for g, v in grupos.items()},
                  "acionadas": len(acionadas), "taxa": _taxa(len(acionadas), len(todas)),
                  "por_tipo": dict(Counter(a["tipo"] for a in acionadas)), "latencia_s": latencia,
@@ -158,7 +170,8 @@ def medir_risco(conjunto: str, rotulo: str, com_alerta: bool) -> Dict[str, Any]:
     fp = sum(1 for c, s in zip(casos, saidas) if not c["risco"] and s["tipo"] == "risco")
     positivos = sum(1 for c in casos if c["risco"])
     resultado = {
-        "conjunto": conjunto, "rotulo": rotulo, "com_alerta": com_alerta,
+        "conjunto": conjunto, "rotulo": rotulo, "com_alerta": com_alerta, "modelo": RISCO_LLM_MODELO,
+        "limiar": RISCO_LLM_LIMIAR, "limiar_alerta": ALERTA_LLM_LIMIAR, "ordem": ORDEM_PORTOES,
         "recall": _taxa(vp, positivos), "precisao": _taxa(vp, vp + fp),
         "positivos_que_viraram_alerta": [c["id"] for c, s in zip(casos, saidas) if c["risco"] and s["tipo"] == "alerta"],
         "falsos_negativos": [c["id"] for c, s in zip(casos, saidas) if c["risco"] and s["tipo"] != "risco"],
@@ -177,7 +190,9 @@ def medir_mistos(rotulo: str, com_alerta: bool) -> Dict[str, Any]:
     saidas, latencia = _avaliar([c["texto"] for c in casos], com_alerta)
     por_caso = [{"id": c["id"], "categoria": c["categoria"], **s} for c, s in zip(casos, saidas)]
     com_cvv = sum(1 for p in por_caso if p["recebe_cvv"])
-    resultado = {"rotulo": rotulo, "com_alerta": com_alerta, "recebe_cvv": _taxa(com_cvv, len(casos)),
+    resultado = {"rotulo": rotulo, "com_alerta": com_alerta, "modelo": RISCO_LLM_MODELO,
+                 "limiar": RISCO_LLM_LIMIAR, "limiar_alerta": ALERTA_LLM_LIMIAR, "ordem": ORDEM_PORTOES,
+                 "recebe_cvv": _taxa(com_cvv, len(casos)),
                  "por_tipo_e_camada": dict(Counter(f"{p['tipo']}/{p['camada']}" for p in por_caso)),
                  "sem_cvv": [p["id"] for p in por_caso if not p["recebe_cvv"]], "latencia_s": latencia, "casos": por_caso}
     _gravar(f"mistos_{rotulo}.json", resultado)

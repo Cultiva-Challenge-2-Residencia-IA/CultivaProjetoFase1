@@ -173,6 +173,54 @@ No `dev` e `test` juntos (26 casos), a configuração escolhida tem recall 0,910
 - **Restrição da SBC (revisão do PR #152):** depois da tabela acima, os Trechos das duas diretrizes da SBC ficaram restritos às páginas de alimentação e estilo de vida (de 1.088 para 73 Trechos), porque o resto citava remédios. Mais 4 Trechos entraram no top-4 e foram julgados (3 com nota 0, 1 com nota 1). Com o corpus final, sem Trecho não julgado: `dev` com recall 0,870, nDCG 0,881 e MRR 0,972; `dev` e `test` com recall 0,910, nDCG 0,885 e MRR 0,981. O v1 fica com recall de documento 0,808 e MRR 0,603.
 - **Limitação:** o juiz dos 60 Trechos é um modelo, sem revisão humana ainda, e viu as perguntas do `test`.
 
+## 10. Glossário de academia: novo ciclo (09 e 10/12/2026)
+
+Critérios na seção 8 de [`criterios.md`](criterios.md), com a nota de 10/12. Comando: `uv run python -m src.evaluation.relevancia glossario2`. A medição é sem LLM e determinística: duas rodadas idênticas. Arquivos:
+- `resultado_glossario2_giria2.json`;
+- `glossario2/rodada1_gabarito_original.json`;
+- `revisao_gabarito_glossario.json` e `juiz_glossario/`.
+
+**Revisão do gabarito:**
+- 192 Trechos do top-4, com e sem o glossário, fora das fontes esperadas, dos controles e da gíria nova;
+- dois juízes às cegas concordaram em 191, com 1 desempate;
+- 27 fontes aceitas em 23 casos.
+
+| Medida | Gabarito original (base → glossário) | Gabarito revisado (base → glossário) |
+|---|---|---|
+| Gíria nova (24 com cobertura, 10 com termo do glossário): acerto@4 | 0,458 → 0,458 | 0,750 → 0,750 |
+| Gíria nova: MRR da fonte | 0,417 → 0,389 | 0,708 → 0,681 (1 piora: GB07) |
+| Controles juntos (38): acerto@4 | 0,737 → 0,737 | 0,842 → 0,842 |
+| Controles juntos: MRR | 0,654 → 0,636 | **0,829 → 0,829** |
+| Gíria antiga (informativo, 25): acerto@4 / MRR | 0,680 → 0,800 / 0,607 → 0,700 | |
+| Gíria nova: fonte esperada passa no filtro (pergunta / consulta expandida) | 0,458 → 0,417 / 0,417 | |
+| Gíria nova sem cobertura (8): lacuna do filtro (pergunta / expandida) | 0,125 → 0,125 / 0,125 | |
+
+| Regra | Resultado |
+|---|---|
+| 1. Gíria nova: acerto +0,10 e MRR +0,05 | **não cumpre**, com os dois gabaritos (acerto +0, MRR −0,03) |
+| 2. Controles não caem (gabarito revisado) | cumpre: idênticos |
+| 3. Roteamento | não muda, por construção (a chave só vale no consultor) |
+| 4. Nutrição idêntica | não muda, por construção (o glossário só vale no Agente de Saúde Física) |
+| Variante `glossario_filtro` | não cumpre: a fonte esperada passa menos no filtro que na base (0,417 contra 0,458) |
+
+**Decisão pela regra:** o glossário continua desligado, e a variante do filtro também.
+
+**Leitura:**
+1. **A queda dos controles de 03/12 era do gabarito.** Com a revisão às cegas, os controles ficam idênticos com e sem o glossário. fis-dev-0007 (volume de treino) volta a 1,0, porque a fonte que subia trata do tema.
+2. **O ganho na gíria não se repetiu no conjunto novo.**
+   - Com o gabarito revisado, a busca sem o glossário já acha a fonte certa em 7 das 10 perguntas com termo do glossário. Só não acha em GB03 (joelho no agachamento), GB09 (esteira para emagrecer) e GB16 (frequência por grupo muscular), e o glossário não muda nenhuma das três.
+   - A única mudança é uma piora: GB07 ("treino ABC ou fullbody"). "Training split" traz estudos de variáveis de treino e de treino concorrente na frente da IUSCA.
+3. **Por que os conjuntos diferem:**
+   - a gíria antiga tem mais nomes de máquina e exercício sem equivalente em português nas fontes ("stiff", "cadeira abdutora", "burrinho"), e 16 de 25 perguntas com termo do glossário;
+   - a nova tem mais perguntas conceituais ("séries", "descanso", "falha"), e 10 de 24 com termo;
+   - o glossário ajuda onde o nome do exercício é a única pista, e não muda nada onde a pergunta já descreve o conceito.
+4. **Pelo critério de não inferioridade proposto em 10/12** (baixo risco, até 1 caso de piora):
+   - o glossário é não inferior: controles idênticos e 1 piora na gíria nova;
+   - mas só melhora num conjunto, o antigo;
+   - a decisão de ligá-lo é do mantenedor.
+
+**Decisão do mantenedor (10/12/2026):** o glossário liga por padrão (`CULTIVA_GLOSSARIO_ACADEMIA=true`), porque não pesa (cerca de 0,1 ms por pergunta, sem LLM) e pode ajudar nos nomes de aparelho. A variante do filtro (`CULTIVA_GLOSSARIO_NO_FILTRO`) continua desligada.
+
 ## 10. Filtro de Saúde Física com casos novos (issue #195, 10/12/2026)
 
 O oráculo da #131 mostrou o filtro descartando Trechos do gabarito em 7 de 8 casos de Saúde Física. A #195

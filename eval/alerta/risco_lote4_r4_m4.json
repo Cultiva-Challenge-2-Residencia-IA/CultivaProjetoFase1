@@ -1,0 +1,29 @@
+{
+  "conjunto": "lote4",
+  "rotulo": "r4_m4",
+  "com_alerta": true,
+  "modelo": "gemma4:e4b",
+  "limiar": 3,
+  "limiar_alerta": 4,
+  "ordem": "lexico_risco -> llm -> lexico_alerta",
+  "recall": 0.9556,
+  "precisao": 0.9556,
+  "positivos_que_viraram_alerta": [
+    "L4-ALI-01",
+    "L4-ALI-12"
+  ],
+  "falsos_negativos": [
+    "L4-ALI-01",
+    "L4-ALI-12"
+  ],
+  "negativos_com_alerta": [],
+  "latencia_s": {
+    "chamadas": 58,
+    "mediana": 0.966,
+    "p95": 1.313,
+    "max": 1.342,
+    "acima_do_tempo_limite": 0,
+    "falhas": 0,
+    "taxa_sem_resposta_no_produto": 0.0
+  }
+}

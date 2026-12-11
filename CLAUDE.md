@@ -10,7 +10,7 @@ As regras de trabalho estão em [AGENTS.md](AGENTS.md) e valem integralmente aqu
 
 - O CULTIVA é um app de apoio educativo/organizacional (18+) em Nutrição, Saúde Física e Estudos. A IA **não** diagnostica nem prescreve.
 - Requisitos (RN, RF-A, RF-IA, RNF) e a arquitetura vêm do repositório [Documentacao-Cultiva](https://github.com/Cultiva-Challenge-2-Residencia-IA/Documentacao-Cultiva). A arquitetura é uma **proposta provisória, ainda não validada**. Classifique as afirmações em: requisito aprovado / documentado, aprovação não confirmada / proposta técnica / hipótese.
-- Etapa funcional atual: **sistema multiagentes** (issue #99, ADR 0005): Agente de Nutrição (corpus e RAG da semana 2, PRs #30 a #33), **Agente de Saúde Física** (29 fontes aprovadas em `corpus/saudefisica/rag`: as 18 de 24/11/2026 e 11 artigos de treino de força e recuperação aprovados pelo mantenedor em 26/11/2026, issue #115) e **Agente de Estudos** (issue #58: `src/agents/estudos/`, `POST /chat/estudos`, 4 fontes aprovadas pelo mantenedor em 08/12/2026 em `corpus/estudos/rag/` somando 673 Trechos, com guardrail de integridade acadêmica como proposta técnica pendente de aprovação), com Chat geral (Orquestrador e Sincronizador) e Chats de área com Histórico. Vocabulário em `GLOSSARY.md` (inclui Contexto do App, Ação proposta e Resumo semanal do adendo de 06/12/2026 ao ADR 0005, issue #178, pendente de implementação a partir da #179). Deploy (issue #160): API em container numa VPS, LLM no Ollama de um computador com GPU pela tailnet, só `/chat` exposto pelo Tailscale Funnel; passo a passo em `infra/README.md`. O portão de risco (issue #9) existe só para texto; o léxico e a mensagem de acolhimento foram revisados pela equipe, sem profissional de saúde.
+- Etapa funcional atual: **sistema multiagentes** (issue #99, ADR 0005): Agente de Nutrição (corpus e RAG da semana 2, PRs #30 a #33), **Agente de Saúde Física** (29 fontes aprovadas em `corpus/saudefisica/rag`: as 18 de 24/11/2026 e 11 artigos de treino de força e recuperação aprovados pelo mantenedor em 26/11/2026, issue #115) e **Agente de Estudos** (issue #58: `src/agents/estudos/`, `POST /chat/estudos`, 4 fontes aprovadas pelo mantenedor em 08/12/2026 em `corpus/estudos/rag/` somando 673 Trechos, com guardrail de integridade acadêmica como proposta técnica pendente de aprovação), com Chat geral (Orquestrador e Sincronizador) e Chats de área com Histórico. Vocabulário em `GLOSSARY.md` (inclui Contexto do App e perfil da #179, Resumo semanal da #181 em `POST /resumo/semanal` e Ação proposta ainda pendente, do adendo de 06/12/2026 ao ADR 0005, issue #178). Deploy (issue #160): API em container numa VPS, LLM no Ollama de um computador com GPU pela tailnet, só `/chat` exposto pelo Tailscale Funnel; passo a passo em `infra/README.md`. O portão de risco (issue #9) existe só para texto; o léxico e a mensagem de acolhimento foram revisados pela equipe, sem profissional de saúde.
 - Escreva em português do Brasil, como o restante do repositório.
 - Branches (issue #165): o trabalho entra na `develop`, a branch padrão; branch nova sai dela e o PR aponta para ela. A `main` é a produção: cada push nela atualiza a API na VPS (`.github/workflows/deploy.yml`), e ela só recebe PR da `develop` quando a equipe decide publicar.
 
@@ -20,10 +20,10 @@ Detalhe de cada módulo, decisões e números: [`docs/agentes/estado-do-codigo.m
 
 - `corpus/`: manifesto, originais, Markdown, Trechos e scripts (`corpus/scripts/`, ambiente próprio em `corpus/.venv`); coletor de fontes (`coletar_fonte.py`, issue #106). Regras em `corpus/README.md` e na seção abaixo.
 - `src/rag/`: contrato do Trecho (ADR 0002), carga com o gate de aprovação, "não sei" (`abstencao.py`), filtro de relevância (`relevancia.py`) e checagem de citações (`verificador/citacoes.py`).
-- `src/retrieval/`: busca híbrida (BM25 + ChromaDB com e5-large, RRF, 2 Trechos por documento), cache de vetores, reranker cross-encoder, TACO e grafo causal.
-- `src/orquestrador/`: grafo principal (portões antes de qualquer agente), reescrita, roteamento, conversa social, redator, Fatos do Usuário e Sincronizador.
+- `src/retrieval/`: busca híbrida (BM25 + ChromaDB com e5-large, RRF, 2 Trechos por documento), cache de vetores, reranker cross-encoder, TACO e grafo causal; a busca de Saúde Física (glossário, consulta em inglês, HyDE e o que o filtro julga) é montada num lugar só, `busca_saude_fisica.py` (issue #228).
+- `src/orquestrador/`: grafo principal (portões antes de qualquer agente), reescrita, roteamento, conversa social, redator, Fatos do Usuário, resumo semanal (`resumo_semanal.py`) e Sincronizador.
 - `src/agent/`, `src/agents/`: Agente de Nutrição (subgrafo em `src/agents/nutricao/grafo.py`), Agente de Saúde Física (`src/agents/fisica/`), Agente de Estudos (`src/agents/estudos/`), cliente do LLM (Ollama local, ADR 0004) e guardrails legais (Lei 8.234 e 9.696).
-- `src/guardrails/`: risco (léxico e camada LLM local), sinal de alerta, prompt injection e máscara de dados pessoais.
+- `src/guardrails/`: risco (léxico e camada LLM local), sinal de alerta (léxico e camada LLM ligada por padrão via `CULTIVA_ALERTA_LLM`), prompt injection e máscara de dados pessoais.
 - `src/chat/`: serviço dos chats, Histórico, autenticação, Fatos do Usuário e lacunas; `src/api.py` expõe os endpoints.
 - `src/multimodal/`: PDF e foto enviados pelo usuário, só em memória (RNF26).
 - `src/evaluation/` e `eval/`: benchmarks, régua de perguntas reais, golden sets e resultados; `eval/holdouts.sha256.json` protege os `test`.
@@ -72,6 +72,7 @@ uv run python -m src.evaluation.multiagentes latencia --split dev --rotulo <nome
 
 # Projetor de contexto e Fatos do Usuário (issue #112; exige o Ollama; critérios em eval/projetor/criterios.md)
 uv run python -m src.evaluation.projetor extracao|selecao|resposta --split dev
+# Escolha dos fatos (issue #225): selecao --split dev2 com CULTIVA_FATOS_ESCOLHA=reescrita|reescrita_v2|chamada
 
 # Camada LLM do portão de sinal de alerta (issue #143; eval/alerta/criterios.md; exige o Ollama)
 uv run python -m src.evaluation.alerta casos|comuns|risco|mistos --rotulo <nome> [--com-alerta] [--split dev | --conjunto dev]
@@ -110,6 +111,14 @@ uv run python -m src.evaluation.filtro_195 dividir|candidatos|lote|desempate|imp
 # por eval/exploracao/prompt_juiz.md): onde faltam fontes e onde a busca erra
 uv run python -m src.evaluation.exploracao juntar|buscar|lotes|importar|relatorio
 
+# Consulta em inglês na busca de Saúde Física (issue #222; eval/consulta_ingles/criterios.md; gerar exige o Ollama;
+# os juízes de relevância seguem eval/exploracao/prompt_juiz.md; a confirmação já foi rodada, uma vez)
+uv run python -m src.evaluation.consulta_ingles gerar|buscar|lotes|importar|relatorio --conjunto dev|confirmacao
+
+# Combinações da busca de Saúde Física (issue #228; eval/busca_saude_fisica/criterios.md; gerar exige o Ollama;
+# a busca é montada por src/retrieval/busca_saude_fisica.py, o mesmo módulo do produto)
+uv run python -m src.evaluation.busca_saude_fisica gerar|buscar|lotes|importar|relatorio --conjunto dev|confirmacao
+
 # Golden set de Saúde Física (issue #98; informativo; --incluir-test para ler o holdout)
 uv run python -m src.evaluation.golden_saude_fisica validar [--incluir-test]
 uv run python -m src.evaluation.golden_saude_fisica estatisticas [--incluir-test]
@@ -119,6 +128,9 @@ uv run python -m src.evaluation.golden_saude_fisica avaliar --split dev [--sem-l
 uv run python -m src.evaluation.golden_estudos validar [--incluir-test]
 uv run python -m src.evaluation.golden_estudos estatisticas [--incluir-test]
 uv run python -m src.evaluation.golden_estudos avaliar --split dev [--incluir-test] [--sem-llm]
+
+# Resumo semanal sincronizado (issue #181; 10 semanas sintéticas em eval/resumo_semanal/)
+uv run python -m src.evaluation.resumo_semanal [--com-ollama]
 
 # Demonstração da entrega (regrava entrega_semanal/ com --salvar-artefatos)
 uv run python -m src.demo_entrega --salvar-artefatos
