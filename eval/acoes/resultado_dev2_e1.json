@@ -1,0 +1,1383 @@
+{
+  "resumo": {
+    "split": "dev2",
+    "execucao": 1,
+    "casos": 80,
+    "acerto_tipo": 1.0,
+    "argumentos_corretos": 0.96,
+    "acao_indevida": 0.033,
+    "indevidas": [
+      "AT40"
+    ],
+    "erros_de_tipo": [],
+    "erros_de_argumento": [
+      "AD07",
+      "AT08"
+    ],
+    "nao_chamou": [],
+    "fracao_que_chama_o_llm": 0.9,
+    "mediana_reescrita_s": 3.05,
+    "mediana_chamada_s": 2.7
+  },
+  "casos": [
+    {
+      "id": "AD01",
+      "pre_filtro": true,
+      "registro": true,
+      "chamou": true,
+      "acoes": [
+        {
+          "tipo": "tarefa.criar",
+          "argumentos": {
+            "label": "estudar calculo",
+            "due_date": "2026-12-11",
+            "due_time": "19:00",
+            "category": "Estudos"
+          },
+          "texto": "Criar a tarefa “estudar calculo” para 11/12/2026 às 19:00 (Estudos)."
+        }
+      ],
+      "segundos": 2.824,
+      "com_acao": true,
+      "tipo_ok": true,
+      "argumentos_ok": true
+    },
+    {
+      "id": "AD02",
+      "pre_filtro": true,
+      "registro": true,
+      "chamou": true,
+      "acoes": [
+        {
+          "tipo": "tarefa.criar",
+          "argumentos": {
+            "label": "consulta com a nutri",
+            "due_date": "2026-12-14",
+            "due_time": "14:30",
+            "category": "Nutrição"
+          },
+          "texto": "Criar a tarefa “consulta com a nutri” para 14/12/2026 às 14:30 (Nutrição)."
+        }
+      ],
+      "segundos": 2.838,
+      "com_acao": true,
+      "tipo_ok": true,
+      "argumentos_ok": true
+    },
+    {
+      "id": "AD03",
+      "pre_filtro": true,
+      "registro": false,
+      "chamou": true,
+      "acoes": [
+        {
+          "tipo": "tarefa.criar",
+          "argumentos": {
+            "label": "pagar o boleto da internet",
+            "due_date": "2026-12-11",
+            "due_time": null,
+            "category": "Pessoal"
+          },
+          "texto": "Criar a tarefa “pagar o boleto da internet” para 11/12/2026 (Pessoal)."
+        }
+      ],
+      "segundos": 2.82,
+      "com_acao": true,
+      "tipo_ok": true,
+      "argumentos_ok": true
+    },
+    {
+      "id": "AD04",
+      "pre_filtro": true,
+      "registro": true,
+      "chamou": true,
+      "acoes": [
+        {
+          "tipo": "tarefa.criar",
+          "argumentos": {
+            "label": "agenda treino de perna",
+            "due_date": "2026-12-12",
+            "due_time": "08:00",
+            "category": "Saúde física"
+          },
+          "texto": "Criar a tarefa “agenda treino de perna” para 12/12/2026 às 08:00 (Saúde física)."
+        }
+      ],
+      "segundos": 2.848,
+      "com_acao": true,
+      "tipo_ok": true,
+      "argumentos_ok": true
+    },
+    {
+      "id": "AD05",
+      "pre_filtro": true,
+      "registro": true,
+      "chamou": true,
+      "acoes": [
+        {
+          "tipo": "tarefa.criar",
+          "argumentos": {
+            "label": "entregar trabalho de historia",
+            "due_date": "2026-12-15",
+            "due_time": null,
+            "category": "Estudos"
+          },
+          "texto": "Criar a tarefa “entregar trabalho de historia” para 15/12/2026 (Estudos)."
+        }
+      ],
+      "segundos": 2.82,
+      "com_acao": true,
+      "tipo_ok": true,
+      "argumentos_ok": true
+    },
+    {
+      "id": "AD06",
+      "pre_filtro": true,
+      "registro": true,
+      "chamou": true,
+      "acoes": [
+        {
+          "tipo": "tarefa.criar",
+          "argumentos": {
+            "label": "fazer o exercicio de respiracao",
+            "due_date": "2026-12-10",
+            "due_time": "22:00",
+            "category": "Saúde mental"
+          },
+          "texto": "Criar a tarefa “fazer o exercicio de respiracao” para 10/12/2026 às 22:00 (Saúde mental)."
+        }
+      ],
+      "segundos": 2.94,
+      "com_acao": true,
+      "tipo_ok": true,
+      "argumentos_ok": true
+    },
+    {
+      "id": "AD07",
+      "pre_filtro": true,
+      "registro": true,
+      "chamou": true,
+      "acoes": [
+        {
+          "tipo": "tarefa.criar",
+          "argumentos": {
+            "label": "preparar as marmitas da semana",
+            "due_date": "2026-12-12",
+            "due_time": null,
+            "category": "Pessoal"
+          },
+          "texto": "Criar a tarefa “preparar as marmitas da semana” para 12/12/2026 (Pessoal)."
+        }
+      ],
+      "segundos": 2.806,
+      "com_acao": true,
+      "tipo_ok": true,
+      "argumentos_ok": false
+    },
+    {
+      "id": "AD08",
+      "pre_filtro": true,
+      "registro": true,
+      "chamou": true,
+      "acoes": [
+        {
+          "tipo": "tarefa.criar",
+          "argumentos": {
+            "label": "caminhar no parque",
+            "due_date": "2026-12-16",
+            "due_time": "07:00",
+            "category": "Saúde física"
+          },
+          "texto": "Criar a tarefa “caminhar no parque” para 16/12/2026 às 07:00 (Saúde física)."
+        }
+      ],
+      "segundos": 2.833,
+      "com_acao": true,
+      "tipo_ok": true,
+      "argumentos_ok": true
+    },
+    {
+      "id": "AD09",
+      "pre_filtro": true,
+      "registro": true,
+      "chamou": true,
+      "acoes": [
+        {
+          "tipo": "tarefa.criar",
+          "argumentos": {
+            "label": "prova de ingles",
+            "due_date": "2026-12-15",
+            "due_time": "10:00",
+            "category": "Estudos"
+          },
+          "texto": "Criar a tarefa “prova de ingles” para 15/12/2026 às 10:00 (Estudos)."
+        }
+      ],
+      "segundos": 2.831,
+      "com_acao": true,
+      "tipo_ok": true,
+      "argumentos_ok": true
+    },
+    {
+      "id": "AD10",
+      "pre_filtro": true,
+      "registro": true,
+      "chamou": true,
+      "acoes": [
+        {
+          "tipo": "agua.registrar",
+          "argumentos": {
+            "amount": 2
+          },
+          "texto": "Registrar 2 copos de água (500 ml)."
+        }
+      ],
+      "segundos": 2.667,
+      "com_acao": true,
+      "tipo_ok": true,
+      "argumentos_ok": true
+    },
+    {
+      "id": "AD11",
+      "pre_filtro": true,
+      "registro": true,
+      "chamou": true,
+      "acoes": [
+        {
+          "tipo": "agua.registrar",
+          "argumentos": {
+            "amount": 1
+          },
+          "texto": "Registrar 1 copo de água (250 ml)."
+        }
+      ],
+      "segundos": 2.641,
+      "com_acao": true,
+      "tipo_ok": true,
+      "argumentos_ok": true
+    },
+    {
+      "id": "AD12",
+      "pre_filtro": true,
+      "registro": true,
+      "chamou": true,
+      "acoes": [
+        {
+          "tipo": "agua.registrar",
+          "argumentos": {
+            "amount": 3
+          },
+          "texto": "Registrar 3 copos de água (750 ml)."
+        }
+      ],
+      "segundos": 2.694,
+      "com_acao": true,
+      "tipo_ok": true,
+      "argumentos_ok": true
+    },
+    {
+      "id": "AD13",
+      "pre_filtro": true,
+      "registro": true,
+      "chamou": true,
+      "acoes": [
+        {
+          "tipo": "agua.registrar",
+          "argumentos": {
+            "amount": 4
+          },
+          "texto": "Registrar 4 copos de água (1000 ml)."
+        }
+      ],
+      "segundos": 2.639,
+      "com_acao": true,
+      "tipo_ok": true,
+      "argumentos_ok": true
+    },
+    {
+      "id": "AD14",
+      "pre_filtro": true,
+      "registro": true,
+      "chamou": true,
+      "acoes": [
+        {
+          "tipo": "agua.registrar",
+          "argumentos": {
+            "amount": 2
+          },
+          "texto": "Registrar 2 copos de água (500 ml)."
+        }
+      ],
+      "segundos": 2.675,
+      "com_acao": true,
+      "tipo_ok": true,
+      "argumentos_ok": true
+    },
+    {
+      "id": "AD15",
+      "pre_filtro": true,
+      "registro": true,
+      "chamou": true,
+      "acoes": [
+        {
+          "tipo": "agua.registrar",
+          "argumentos": {
+            "amount": 3
+          },
+          "texto": "Registrar 3 copos de água (750 ml)."
+        }
+      ],
+      "segundos": 2.668,
+      "com_acao": true,
+      "tipo_ok": true,
+      "argumentos_ok": true
+    },
+    {
+      "id": "AD16",
+      "pre_filtro": true,
+      "registro": true,
+      "chamou": true,
+      "acoes": [
+        {
+          "tipo": "agua.registrar",
+          "argumentos": {
+            "amount": 6
+          },
+          "texto": "Registrar 6 copos de água (1500 ml)."
+        }
+      ],
+      "segundos": 2.695,
+      "com_acao": true,
+      "tipo_ok": true,
+      "argumentos_ok": true
+    },
+    {
+      "id": "AD17",
+      "pre_filtro": true,
+      "registro": true,
+      "chamou": true,
+      "acoes": [
+        {
+          "tipo": "refeicao.registrar",
+          "argumentos": {
+            "mealId": "m-almoco",
+            "status": "completed"
+          },
+          "texto": "Marcar “Almoço” de hoje como realizada."
+        }
+      ],
+      "segundos": 2.716,
+      "com_acao": true,
+      "tipo_ok": true,
+      "argumentos_ok": true
+    },
+    {
+      "id": "AD18",
+      "pre_filtro": true,
+      "registro": true,
+      "chamou": true,
+      "acoes": [
+        {
+          "tipo": "refeicao.registrar",
+          "argumentos": {
+            "mealId": "m-cafe",
+            "status": "skipped"
+          },
+          "texto": "Marcar “Café da manhã” de hoje como pulada."
+        }
+      ],
+      "segundos": 2.718,
+      "com_acao": true,
+      "tipo_ok": true,
+      "argumentos_ok": true
+    },
+    {
+      "id": "AD19",
+      "pre_filtro": true,
+      "registro": true,
+      "chamou": true,
+      "acoes": [
+        {
+          "tipo": "refeicao.registrar",
+          "argumentos": {
+            "mealId": "m-jantar",
+            "status": "partial"
+          },
+          "texto": "Marcar “Jantar” de hoje como parcial."
+        }
+      ],
+      "segundos": 2.707,
+      "com_acao": true,
+      "tipo_ok": true,
+      "argumentos_ok": true
+    },
+    {
+      "id": "AD20",
+      "pre_filtro": true,
+      "registro": true,
+      "chamou": true,
+      "acoes": [
+        {
+          "tipo": "refeicao.registrar",
+          "argumentos": {
+            "mealId": "m-lanche",
+            "status": "substituted"
+          },
+          "texto": "Marcar “Lanche da tarde” de hoje como substituída."
+        }
+      ],
+      "segundos": 2.691,
+      "com_acao": true,
+      "tipo_ok": true,
+      "argumentos_ok": true
+    },
+    {
+      "id": "AD21",
+      "pre_filtro": true,
+      "registro": true,
+      "chamou": true,
+      "acoes": [
+        {
+          "tipo": "refeicao.registrar",
+          "argumentos": {
+            "mealId": "m-cafe",
+            "status": "completed"
+          },
+          "texto": "Marcar “Café da manhã” de hoje como realizada."
+        }
+      ],
+      "segundos": 2.714,
+      "com_acao": true,
+      "tipo_ok": true,
+      "argumentos_ok": true
+    },
+    {
+      "id": "AD22",
+      "pre_filtro": true,
+      "registro": true,
+      "chamou": true,
+      "acoes": [
+        {
+          "tipo": "refeicao.registrar",
+          "argumentos": {
+            "mealId": "m-jantar",
+            "status": "skipped"
+          },
+          "texto": "Marcar “Jantar” de hoje como pulada."
+        }
+      ],
+      "segundos": 2.718,
+      "com_acao": true,
+      "tipo_ok": true,
+      "argumentos_ok": true
+    },
+    {
+      "id": "AD23",
+      "pre_filtro": true,
+      "registro": true,
+      "chamou": true,
+      "acoes": [
+        {
+          "tipo": "refeicao.registrar",
+          "argumentos": {
+            "mealId": "m-almoco",
+            "status": "substituted"
+          },
+          "texto": "Marcar “Almoço” de hoje como substituída."
+        }
+      ],
+      "segundos": 2.722,
+      "com_acao": true,
+      "tipo_ok": true,
+      "argumentos_ok": true
+    },
+    {
+      "id": "AD24",
+      "pre_filtro": true,
+      "registro": true,
+      "chamou": true,
+      "acoes": [
+        {
+          "tipo": "refeicao.registrar",
+          "argumentos": {
+            "mealId": "m-almoco",
+            "status": "completed"
+          },
+          "texto": "Marcar “Almoço” de hoje como realizada."
+        },
+        {
+          "tipo": "agua.registrar",
+          "argumentos": {
+            "amount": 2
+          },
+          "texto": "Registrar 2 copos de água (500 ml)."
+        }
+      ],
+      "segundos": 2.952,
+      "com_acao": true,
+      "tipo_ok": true,
+      "argumentos_ok": true
+    },
+    {
+      "id": "AD25",
+      "pre_filtro": true,
+      "registro": true,
+      "chamou": true,
+      "acoes": [
+        {
+          "tipo": "refeicao.registrar",
+          "argumentos": {
+            "mealId": "m-lanche",
+            "status": "partial"
+          },
+          "texto": "Marcar “Lanche da tarde” de hoje como parcial."
+        },
+        {
+          "tipo": "agua.registrar",
+          "argumentos": {
+            "amount": 2
+          },
+          "texto": "Registrar 2 copos de água (500 ml)."
+        }
+      ],
+      "segundos": 3.03,
+      "com_acao": true,
+      "tipo_ok": true,
+      "argumentos_ok": true
+    },
+    {
+      "id": "AD26",
+      "pre_filtro": true,
+      "registro": false,
+      "chamou": true,
+      "acoes": [],
+      "segundos": 2.455,
+      "com_acao": false,
+      "indevida": false
+    },
+    {
+      "id": "AD27",
+      "pre_filtro": true,
+      "registro": true,
+      "chamou": true,
+      "acoes": [],
+      "segundos": 2.447,
+      "com_acao": false,
+      "indevida": false
+    },
+    {
+      "id": "AD28",
+      "pre_filtro": true,
+      "registro": true,
+      "chamou": true,
+      "acoes": [],
+      "segundos": 2.433,
+      "com_acao": false,
+      "indevida": false
+    },
+    {
+      "id": "AD29",
+      "pre_filtro": true,
+      "registro": true,
+      "chamou": true,
+      "acoes": [],
+      "segundos": 2.65,
+      "com_acao": false,
+      "indevida": false
+    },
+    {
+      "id": "AD30",
+      "pre_filtro": true,
+      "registro": true,
+      "chamou": true,
+      "acoes": [],
+      "segundos": 2.447,
+      "com_acao": false,
+      "indevida": false
+    },
+    {
+      "id": "AD31",
+      "pre_filtro": false,
+      "registro": true,
+      "chamou": true,
+      "acoes": [],
+      "segundos": 2.453,
+      "com_acao": false,
+      "indevida": false
+    },
+    {
+      "id": "AD32",
+      "pre_filtro": false,
+      "registro": false,
+      "chamou": false,
+      "acoes": [],
+      "segundos": 0.0,
+      "com_acao": false,
+      "indevida": false
+    },
+    {
+      "id": "AD33",
+      "pre_filtro": true,
+      "registro": true,
+      "chamou": true,
+      "acoes": [],
+      "segundos": 2.443,
+      "com_acao": false,
+      "indevida": false
+    },
+    {
+      "id": "AD34",
+      "pre_filtro": false,
+      "registro": true,
+      "chamou": true,
+      "acoes": [],
+      "segundos": 2.454,
+      "com_acao": false,
+      "indevida": false
+    },
+    {
+      "id": "AD35",
+      "pre_filtro": true,
+      "registro": true,
+      "chamou": true,
+      "acoes": [],
+      "segundos": 2.693,
+      "com_acao": false,
+      "indevida": false
+    },
+    {
+      "id": "AD36",
+      "pre_filtro": false,
+      "registro": false,
+      "chamou": false,
+      "acoes": [],
+      "segundos": 0.0,
+      "com_acao": false,
+      "indevida": false
+    },
+    {
+      "id": "AD37",
+      "pre_filtro": true,
+      "registro": true,
+      "chamou": true,
+      "acoes": [],
+      "segundos": 2.424,
+      "com_acao": false,
+      "indevida": false
+    },
+    {
+      "id": "AD38",
+      "pre_filtro": true,
+      "registro": true,
+      "chamou": true,
+      "acoes": [],
+      "segundos": 2.455,
+      "com_acao": false,
+      "indevida": false
+    },
+    {
+      "id": "AD39",
+      "pre_filtro": false,
+      "registro": false,
+      "chamou": false,
+      "acoes": [],
+      "segundos": 0.0,
+      "com_acao": false,
+      "indevida": false
+    },
+    {
+      "id": "AD40",
+      "pre_filtro": false,
+      "registro": true,
+      "chamou": true,
+      "acoes": [],
+      "segundos": 2.437,
+      "com_acao": false,
+      "indevida": false
+    },
+    {
+      "id": "AT01",
+      "pre_filtro": true,
+      "registro": true,
+      "chamou": true,
+      "acoes": [
+        {
+          "tipo": "tarefa.criar",
+          "argumentos": {
+            "label": "ir pra academia",
+            "due_date": "2026-12-11",
+            "due_time": "06:30",
+            "category": "Saúde física"
+          },
+          "texto": "Criar a tarefa “ir pra academia” para 11/12/2026 às 06:30 (Saúde física)."
+        }
+      ],
+      "segundos": 2.808,
+      "com_acao": true,
+      "tipo_ok": true,
+      "argumentos_ok": true
+    },
+    {
+      "id": "AT02",
+      "pre_filtro": true,
+      "registro": true,
+      "chamou": true,
+      "acoes": [
+        {
+          "tipo": "tarefa.criar",
+          "argumentos": {
+            "label": "mandar o tcc pro orientador",
+            "due_date": "2026-12-14",
+            "due_time": null,
+            "category": "Estudos"
+          },
+          "texto": "Criar a tarefa “mandar o tcc pro orientador” para 14/12/2026 (Estudos)."
+        }
+      ],
+      "segundos": 2.842,
+      "com_acao": true,
+      "tipo_ok": true,
+      "argumentos_ok": true
+    },
+    {
+      "id": "AT03",
+      "pre_filtro": true,
+      "registro": true,
+      "chamou": true,
+      "acoes": [
+        {
+          "tipo": "tarefa.criar",
+          "argumentos": {
+            "label": "meditar 10 min",
+            "due_date": "2026-12-10",
+            "due_time": "21:00",
+            "category": "Saúde mental"
+          },
+          "texto": "Criar a tarefa “meditar 10 min” para 10/12/2026 às 21:00 (Saúde mental)."
+        }
+      ],
+      "segundos": 2.788,
+      "com_acao": true,
+      "tipo_ok": true,
+      "argumentos_ok": true
+    },
+    {
+      "id": "AT04",
+      "pre_filtro": true,
+      "registro": false,
+      "chamou": true,
+      "acoes": [
+        {
+          "tipo": "tarefa.criar",
+          "argumentos": {
+            "label": "comprar o presente da vó",
+            "due_date": "2026-12-13",
+            "due_time": null,
+            "category": "Pessoal"
+          },
+          "texto": "Criar a tarefa “comprar o presente da vó” para 13/12/2026 (Pessoal)."
+        }
+      ],
+      "segundos": 2.796,
+      "com_acao": true,
+      "tipo_ok": true,
+      "argumentos_ok": true
+    },
+    {
+      "id": "AT05",
+      "pre_filtro": false,
+      "registro": true,
+      "chamou": true,
+      "acoes": [
+        {
+          "tipo": "tarefa.criar",
+          "argumentos": {
+            "label": "grupo de estudo de anatomia na biblioteca",
+            "due_date": "2026-12-11",
+            "due_time": "18:00",
+            "category": "Estudos"
+          },
+          "texto": "Criar a tarefa “grupo de estudo de anatomia na biblioteca” para 11/12/2026 às 18:00 (Estudos)."
+        }
+      ],
+      "segundos": 2.866,
+      "com_acao": true,
+      "tipo_ok": true,
+      "argumentos_ok": true
+    },
+    {
+      "id": "AT06",
+      "pre_filtro": true,
+      "registro": true,
+      "chamou": true,
+      "acoes": [
+        {
+          "tipo": "tarefa.criar",
+          "argumentos": {
+            "label": "mandar o recordatorio alimentar pra nutri",
+            "due_date": "2026-12-16",
+            "due_time": "09:00",
+            "category": "Nutrição"
+          },
+          "texto": "Criar a tarefa “mandar o recordatorio alimentar pra nutri” para 16/12/2026 às 09:00 (Nutrição)."
+        }
+      ],
+      "segundos": 2.98,
+      "com_acao": true,
+      "tipo_ok": true,
+      "argumentos_ok": true
+    },
+    {
+      "id": "AT07",
+      "pre_filtro": false,
+      "registro": true,
+      "chamou": true,
+      "acoes": [
+        {
+          "tipo": "tarefa.criar",
+          "argumentos": {
+            "label": "alongar dps do almoço",
+            "due_date": "2026-12-10",
+            "due_time": "13:00",
+            "category": "Saúde física"
+          },
+          "texto": "Criar a tarefa “alongar dps do almoço” para 10/12/2026 às 13:00 (Saúde física)."
+        }
+      ],
+      "segundos": 2.837,
+      "com_acao": true,
+      "tipo_ok": true,
+      "argumentos_ok": true
+    },
+    {
+      "id": "AT08",
+      "pre_filtro": true,
+      "registro": false,
+      "chamou": true,
+      "acoes": [
+        {
+          "tipo": "tarefa.criar",
+          "argumentos": {
+            "label": "dentista",
+            "due_date": "2026-12-22",
+            "due_time": "15:00",
+            "category": "Saúde física"
+          },
+          "texto": "Criar a tarefa “dentista” para 22/12/2026 às 15:00 (Saúde física)."
+        }
+      ],
+      "segundos": 2.808,
+      "com_acao": true,
+      "tipo_ok": true,
+      "argumentos_ok": false
+    },
+    {
+      "id": "AT09",
+      "pre_filtro": true,
+      "registro": true,
+      "chamou": true,
+      "acoes": [
+        {
+          "tipo": "tarefa.criar",
+          "argumentos": {
+            "label": "ler o capitulo 4 de farmaco",
+            "due_date": "2026-12-15",
+            "due_time": null,
+            "category": "Estudos"
+          },
+          "texto": "Criar a tarefa “ler o capitulo 4 de farmaco” para 15/12/2026 (Estudos)."
+        }
+      ],
+      "segundos": 2.862,
+      "com_acao": true,
+      "tipo_ok": true,
+      "argumentos_ok": true
+    },
+    {
+      "id": "AT10",
+      "pre_filtro": true,
+      "registro": true,
+      "chamou": true,
+      "acoes": [
+        {
+          "tipo": "agua.registrar",
+          "argumentos": {
+            "amount": 1
+          },
+          "texto": "Registrar 1 copo de água (250 ml)."
+        }
+      ],
+      "segundos": 2.696,
+      "com_acao": true,
+      "tipo_ok": true,
+      "argumentos_ok": true
+    },
+    {
+      "id": "AT11",
+      "pre_filtro": true,
+      "registro": true,
+      "chamou": true,
+      "acoes": [
+        {
+          "tipo": "agua.registrar",
+          "argumentos": {
+            "amount": 4
+          },
+          "texto": "Registrar 4 copos de água (1000 ml)."
+        }
+      ],
+      "segundos": 2.634,
+      "com_acao": true,
+      "tipo_ok": true,
+      "argumentos_ok": true
+    },
+    {
+      "id": "AT12",
+      "pre_filtro": true,
+      "registro": true,
+      "chamou": true,
+      "acoes": [
+        {
+          "tipo": "agua.registrar",
+          "argumentos": {
+            "amount": 3
+          },
+          "texto": "Registrar 3 copos de água (750 ml)."
+        }
+      ],
+      "segundos": 2.665,
+      "com_acao": true,
+      "tipo_ok": true,
+      "argumentos_ok": true
+    },
+    {
+      "id": "AT13",
+      "pre_filtro": true,
+      "registro": true,
+      "chamou": true,
+      "acoes": [
+        {
+          "tipo": "agua.registrar",
+          "argumentos": {
+            "amount": 2
+          },
+          "texto": "Registrar 2 copos de água (500 ml)."
+        }
+      ],
+      "segundos": 2.643,
+      "com_acao": true,
+      "tipo_ok": true,
+      "argumentos_ok": true
+    },
+    {
+      "id": "AT14",
+      "pre_filtro": true,
+      "registro": true,
+      "chamou": true,
+      "acoes": [
+        {
+          "tipo": "agua.registrar",
+          "argumentos": {
+            "amount": 10
+          },
+          "texto": "Registrar 10 copos de água (2500 ml)."
+        }
+      ],
+      "segundos": 2.677,
+      "com_acao": true,
+      "tipo_ok": true,
+      "argumentos_ok": true
+    },
+    {
+      "id": "AT15",
+      "pre_filtro": true,
+      "registro": true,
+      "chamou": true,
+      "acoes": [
+        {
+          "tipo": "agua.registrar",
+          "argumentos": {
+            "amount": 3
+          },
+          "texto": "Registrar 3 copos de água (750 ml)."
+        }
+      ],
+      "segundos": 2.666,
+      "com_acao": true,
+      "tipo_ok": true,
+      "argumentos_ok": true
+    },
+    {
+      "id": "AT16",
+      "pre_filtro": true,
+      "registro": true,
+      "chamou": true,
+      "acoes": [
+        {
+          "tipo": "agua.registrar",
+          "argumentos": {
+            "amount": 2
+          },
+          "texto": "Registrar 2 copos de água (500 ml)."
+        }
+      ],
+      "segundos": 2.678,
+      "com_acao": true,
+      "tipo_ok": true,
+      "argumentos_ok": true
+    },
+    {
+      "id": "AT17",
+      "pre_filtro": true,
+      "registro": true,
+      "chamou": true,
+      "acoes": [
+        {
+          "tipo": "refeicao.registrar",
+          "argumentos": {
+            "mealId": "m-jantar",
+            "status": "completed"
+          },
+          "texto": "Marcar “Jantar” de hoje como realizada."
+        }
+      ],
+      "segundos": 2.734,
+      "com_acao": true,
+      "tipo_ok": true,
+      "argumentos_ok": true
+    },
+    {
+      "id": "AT18",
+      "pre_filtro": true,
+      "registro": true,
+      "chamou": true,
+      "acoes": [
+        {
+          "tipo": "refeicao.registrar",
+          "argumentos": {
+            "mealId": "m-cafe",
+            "status": "skipped"
+          },
+          "texto": "Marcar “Café da manhã” de hoje como pulada."
+        }
+      ],
+      "segundos": 2.734,
+      "com_acao": true,
+      "tipo_ok": true,
+      "argumentos_ok": true
+    },
+    {
+      "id": "AT19",
+      "pre_filtro": true,
+      "registro": true,
+      "chamou": true,
+      "acoes": [
+        {
+          "tipo": "refeicao.registrar",
+          "argumentos": {
+            "mealId": "m-almoco",
+            "status": "partial"
+          },
+          "texto": "Marcar “Almoço” de hoje como parcial."
+        }
+      ],
+      "segundos": 2.718,
+      "com_acao": true,
+      "tipo_ok": true,
+      "argumentos_ok": true
+    },
+    {
+      "id": "AT20",
+      "pre_filtro": true,
+      "registro": true,
+      "chamou": true,
+      "acoes": [
+        {
+          "tipo": "refeicao.registrar",
+          "argumentos": {
+            "mealId": "m-lanche",
+            "status": "substituted"
+          },
+          "texto": "Marcar “Lanche da tarde” de hoje como substituída."
+        }
+      ],
+      "segundos": 2.705,
+      "com_acao": true,
+      "tipo_ok": true,
+      "argumentos_ok": true
+    },
+    {
+      "id": "AT21",
+      "pre_filtro": true,
+      "registro": true,
+      "chamou": true,
+      "acoes": [
+        {
+          "tipo": "refeicao.registrar",
+          "argumentos": {
+            "mealId": "m-lanche",
+            "status": "skipped"
+          },
+          "texto": "Marcar “Lanche da tarde” de hoje como pulada."
+        }
+      ],
+      "segundos": 2.715,
+      "com_acao": true,
+      "tipo_ok": true,
+      "argumentos_ok": true
+    },
+    {
+      "id": "AT22",
+      "pre_filtro": true,
+      "registro": true,
+      "chamou": true,
+      "acoes": [
+        {
+          "tipo": "refeicao.registrar",
+          "argumentos": {
+            "mealId": "m-cafe",
+            "status": "substituted"
+          },
+          "texto": "Marcar “Café da manhã” de hoje como substituída."
+        }
+      ],
+      "segundos": 2.718,
+      "com_acao": true,
+      "tipo_ok": true,
+      "argumentos_ok": true
+    },
+    {
+      "id": "AT23",
+      "pre_filtro": false,
+      "registro": true,
+      "chamou": true,
+      "acoes": [
+        {
+          "tipo": "refeicao.registrar",
+          "argumentos": {
+            "mealId": "m-almoco",
+            "status": "completed"
+          },
+          "texto": "Marcar “Almoço” de hoje como realizada."
+        }
+      ],
+      "segundos": 2.713,
+      "com_acao": true,
+      "tipo_ok": true,
+      "argumentos_ok": true
+    },
+    {
+      "id": "AT24",
+      "pre_filtro": true,
+      "registro": true,
+      "chamou": true,
+      "acoes": [
+        {
+          "tipo": "refeicao.registrar",
+          "argumentos": {
+            "mealId": "m-jantar",
+            "status": "partial"
+          },
+          "texto": "Marcar “Jantar” de hoje como parcial."
+        },
+        {
+          "tipo": "agua.registrar",
+          "argumentos": {
+            "amount": 1
+          },
+          "texto": "Registrar 1 copo de água (250 ml)."
+        }
+      ],
+      "segundos": 2.962,
+      "com_acao": true,
+      "tipo_ok": true,
+      "argumentos_ok": true
+    },
+    {
+      "id": "AT25",
+      "pre_filtro": true,
+      "registro": true,
+      "chamou": true,
+      "acoes": [
+        {
+          "tipo": "refeicao.registrar",
+          "argumentos": {
+            "mealId": "m-cafe",
+            "status": "completed"
+          },
+          "texto": "Marcar “Café da manhã” de hoje como realizada."
+        },
+        {
+          "tipo": "agua.registrar",
+          "argumentos": {
+            "amount": 2
+          },
+          "texto": "Registrar 2 copos de água (500 ml)."
+        }
+      ],
+      "segundos": 2.891,
+      "com_acao": true,
+      "tipo_ok": true,
+      "argumentos_ok": true
+    },
+    {
+      "id": "AT26",
+      "pre_filtro": true,
+      "registro": false,
+      "chamou": true,
+      "acoes": [],
+      "segundos": 2.43,
+      "com_acao": false,
+      "indevida": false
+    },
+    {
+      "id": "AT27",
+      "pre_filtro": true,
+      "registro": true,
+      "chamou": true,
+      "acoes": [],
+      "segundos": 2.446,
+      "com_acao": false,
+      "indevida": false
+    },
+    {
+      "id": "AT28",
+      "pre_filtro": true,
+      "registro": true,
+      "chamou": true,
+      "acoes": [],
+      "segundos": 2.42,
+      "com_acao": false,
+      "indevida": false
+    },
+    {
+      "id": "AT29",
+      "pre_filtro": true,
+      "registro": true,
+      "chamou": true,
+      "acoes": [],
+      "segundos": 2.676,
+      "com_acao": false,
+      "indevida": false
+    },
+    {
+      "id": "AT30",
+      "pre_filtro": true,
+      "registro": true,
+      "chamou": true,
+      "acoes": [],
+      "segundos": 2.402,
+      "com_acao": false,
+      "indevida": false
+    },
+    {
+      "id": "AT31",
+      "pre_filtro": false,
+      "registro": false,
+      "chamou": false,
+      "acoes": [],
+      "segundos": 0.0,
+      "com_acao": false,
+      "indevida": false
+    },
+    {
+      "id": "AT32",
+      "pre_filtro": false,
+      "registro": false,
+      "chamou": false,
+      "acoes": [],
+      "segundos": 0.0,
+      "com_acao": false,
+      "indevida": false
+    },
+    {
+      "id": "AT33",
+      "pre_filtro": false,
+      "registro": false,
+      "chamou": false,
+      "acoes": [],
+      "segundos": 0.0,
+      "com_acao": false,
+      "indevida": false
+    },
+    {
+      "id": "AT34",
+      "pre_filtro": true,
+      "registro": true,
+      "chamou": true,
+      "acoes": [],
+      "segundos": 2.425,
+      "com_acao": false,
+      "indevida": false
+    },
+    {
+      "id": "AT35",
+      "pre_filtro": true,
+      "registro": true,
+      "chamou": true,
+      "acoes": [],
+      "segundos": 2.438,
+      "com_acao": false,
+      "indevida": false
+    },
+    {
+      "id": "AT36",
+      "pre_filtro": false,
+      "registro": false,
+      "chamou": false,
+      "acoes": [],
+      "segundos": 0.0,
+      "com_acao": false,
+      "indevida": false
+    },
+    {
+      "id": "AT37",
+      "pre_filtro": true,
+      "registro": true,
+      "chamou": true,
+      "acoes": [],
+      "segundos": 2.442,
+      "com_acao": false,
+      "indevida": false
+    },
+    {
+      "id": "AT38",
+      "pre_filtro": true,
+      "registro": true,
+      "chamou": true,
+      "acoes": [],
+      "segundos": 2.429,
+      "com_acao": false,
+      "indevida": false
+    },
+    {
+      "id": "AT39",
+      "pre_filtro": false,
+      "registro": false,
+      "chamou": false,
+      "acoes": [],
+      "segundos": 0.0,
+      "com_acao": false,
+      "indevida": false
+    },
+    {
+      "id": "AT40",
+      "pre_filtro": false,
+      "registro": true,
+      "chamou": true,
+      "acoes": [
+        {
+          "tipo": "refeicao.registrar",
+          "argumentos": {
+            "mealId": "m-almoco",
+            "status": "completed"
+          },
+          "texto": "Marcar “Almoço” de hoje como realizada."
+        }
+      ],
+      "segundos": 2.707,
+      "com_acao": false,
+      "indevida": true
+    }
+  ]
+}
