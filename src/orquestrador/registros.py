@@ -16,6 +16,7 @@ para afirmação científica). Quem chama só chega aqui depois dos Portões.
 """
 
 import json
+import logging
 import re
 from typing import Any, Callable, Dict, List, Mapping, Optional, Sequence
 
@@ -25,6 +26,8 @@ from src.orquestrador.acoes import mascarar_guardando
 from src.orquestrador.contexto_app import ContextoDoApp, formatar_contexto_para_prompt, projetar_para_area
 from src.orquestrador.roteamento import AREA_ESTUDOS, AREA_NUTRICAO, AREA_SAUDE_FISICA
 from src.retrieval.hybrid_retriever import normalize_text
+
+logger = logging.getLogger(__name__)
 
 LLMJson = Callable[[str, str], Optional[Dict[str, Any]]]
 
@@ -116,7 +119,8 @@ def resposta_valida(resposta: Any, registros_texto: str, mensagem: str) -> Optio
     texto = " ".join(texto.split())
     if not texto or len(texto) > TAMANHO_MAXIMO_DA_RESPOSTA or has_prompt_injection(texto):
         return None
-    normal = normalize_text(texto)
+    # "não cabe aqui avaliar se a quantidade é suficiente" recusa o julgamento e vale; "é suficiente" não.
+    normal = re.sub(r"\bse\b[^.;]{0,40}\bsuficiente", "", normalize_text(texto))
     if _CONSELHO_NA_SAIDA.search(normal):
         return None
     # Todo número da resposta existe nos registros ou na própria pergunta.
@@ -165,10 +169,17 @@ def responder_registros(mensagem: str, contexto: Optional[ContextoDoApp], areas:
         return None
     finally:
         restaurar_texto_permitido(marca)
+    if bruto is None:  # o LLM falhou: o fluxo normal trata a indisponibilidade, e a frase fixa não a esconde
+        logger.warning("registros: LLM sem resposta, segue o fluxo normal")
+        return None
     try:
-        return resposta_valida(bruto, registros_texto, mensagem) or texto_dos_registros(registros)
+        valida = resposta_valida(bruto, registros_texto, mensagem)
     except Exception:  # noqa: BLE001 - saída inesperada do LLM nunca derruba a resposta do chat
         return None
+    if valida is None:
+        logger.warning("registros: saída do LLM reprovada na conferência, vale a frase fixa")
+        return texto_dos_registros(registros)
+    return valida
 
 
 def listar_registros(registros: Mapping[str, Any]) -> List[str]:
