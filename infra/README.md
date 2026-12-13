@@ -103,7 +103,18 @@ O workflow `.github/workflows/deploy.yml` roda a cada push na `main` (e manualme
 
 Na primeira vez com o GHCR, a imagem construída antes na VPS (`cultiva-api:local`) é guardada como a tag `pre-ghcr` e serve de destino do rollback.
 
-**Rollback à mão:** em Actions > Deploy > Run workflow, informe a tag anterior (o `TAG_ANTERIOR` da VPS, ou a lista de pacotes do repositório). Nesse modo a imagem não é construída e os vetores não são recalculados; o cache de vetores só cresce, então uma versão antiga do código o aproveita. Direto na VPS: `bash ~/cultiva/infra/atualizar.sh <tag>`.
+### Rollback
+
+Em Actions > Rollback > Run workflow (`.github/workflows/rollback.yml`), com a ref `main`:
+
+- **`anterior`** (padrão): reimplanta o `TAG_ANTERIOR` da VPS. Como o `atualizar.sh` troca `TAG_ATUAL` e `TAG_ANTERIOR` quando a tag sobe saudável, "anterior" alterna entre as duas últimas tags: rodar duas vezes volta para onde estava.
+- **`outra tag`**: reimplanta a tag do campo `tag` (os 12 primeiros caracteres do commit). O job "Versões publicadas" lista no resumo da execução as últimas 10 versões que o Deploy publicou no GHCR e subiu com sucesso (data, tag e PR), para copiar a tag; rodar com "anterior" também mostra essa lista.
+
+O job do rollback usa o ambiente `producao`, por isso só roda com a ref `main` (com outra ref, só a lista aparece). Ele entra na tailnet e na VPS como o Deploy e usa o mesmo grupo de concorrência (`deploy-producao`), então nunca corre junto com um deploy. Falha com mensagem clara se a tag estiver vazia, for inválida (a mesma regra do `atualizar.sh`) ou já estiver no ar, e escreve no resumo a tag de antes e a de depois. Não constrói imagem, não recalcula vetores e não envia `infra/`: a VPS segue com o `infra/` do último deploy, e o cache de vetores só cresce, então uma versão antiga do código o aproveita. Se a tag de destino não ficar saudável, o `atualizar.sh` volta sozinho para a que estava.
+
+**O `.env` da VPS não é revertido:** a troca de imagem volta o código, não a configuração. Se o deploy problemático exigiu variável nova ou mudou alguma, ajuste o `.env` à mão.
+
+Outras formas: Actions > Deploy > Run workflow com a tag (mesmo efeito, sem a lista nem as checagens) ou, direto na VPS, `bash ~/cultiva/infra/atualizar.sh <tag>`.
 
 Configuração, uma vez só:
 
@@ -137,7 +148,7 @@ Configuração, uma vez só:
 
 | Alerta | Causa provável | O que fazer |
 |---|---|---|
-| A API não respondeu em /health | Container caiu ou a VPS está sem memória | `docker compose -f infra/docker-compose.yml ps` e `logs --tail 100 api`; se o último deploy é o culpa, rollback (seção "Deploy automático") |
+| A API não respondeu em /health | Container caiu ou a VPS está sem memória | `docker compose -f infra/docker-compose.yml ps` e `logs --tail 100 api`; se o último deploy é o culpado, rollback (seção "Rollback") |
 | O Ollama está fora do ar | Computador com GPU desligado, placa ausente ou tailnet fora | Quem escolheu a IA do Cultiva recebe 503. Ligue o computador e rode `cultiva-gpu-ollama --status`; enquanto isso, quem escolheu a IA externa continua atendido |
 | Saldo baixo ou esgotado no DeepSeek | Consumo acima do previsto ou conta sem recarga | Recarregue em platform.deepseek.com; se o consumo está alto, veja o card "Tokens do LLM por dia" e a RN13 |
 | Disco ou memória da VPS | Coleções antigas do ChromaDB, logs, imagens antigas | `docker system df`; apague `chroma_db` antigo e recopie o índice (seção "Operação"); confirme a rotação dos logs |
