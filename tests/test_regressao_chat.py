@@ -16,10 +16,15 @@ from src.chat.servico import CHAT_GERAL, ServicoDeChat
 from src.models.schemas import ConsultantResponse
 from src.orquestrador.reescrita import SISTEMA_REESCRITA, Mensagem
 from src.orquestrador.redator import SISTEMA_REDACAO
-from src.orquestrador.roteamento import AREA_NUTRICAO, AREA_SAUDE_FISICA
+from src.orquestrador.roteamento import AREA_ESTUDOS, AREA_NUTRICAO, AREA_SAUDE_FISICA
 
 CASOS = json.loads((Path(__file__).parent / "dados" / "regressao_chat.json").read_text(encoding="utf-8"))["casos"]
-CHATS = {"geral": CHAT_GERAL, "nutricao": AREA_NUTRICAO, "saude_fisica": AREA_SAUDE_FISICA}
+CHATS = {
+    "geral": CHAT_GERAL,
+    "nutricao": AREA_NUTRICAO,
+    "saude_fisica": AREA_SAUDE_FISICA,
+    "estudos": AREA_ESTUDOS,
+}
 TIPOS_FIXOS = {"risco", "alerta", "conversa", "prompt_injection", "fora_das_areas", "outra_area"}
 
 
@@ -34,7 +39,8 @@ class AgenteDoCaso:
         self.chamadas.append(pergunta)
         return ConsultantResponse(
             response_id=f"r-{self.area}-{len(self.chamadas)}", original_query=pergunta, effective_query=pergunta,
-            guardrail_triggered=False, intent_category="SAFE_EVIDENCE_QUERY",
+            guardrail_triggered=self.config.get("guardrail_triggered", False),
+            intent_category=self.config.get("intent_category", "SAFE_EVIDENCE_QUERY"),
             evidence_summary=self.config.get("texto", f"Resposta de {self.area}."), physiological_mechanism="",
             protocol_findings="", evidence_grade="N/A", corpus_version="c", prompt_version="p", model_version="m",
             fontes_version="f", abstencao=self.config.get("abstencao", False),
@@ -68,7 +74,10 @@ def _parametros():
 
 @pytest.mark.parametrize("caso", list(_parametros()))
 def test_regressao_do_chat(tmp_path, caso):
-    agentes = {a: AgenteDoCaso(a, caso.get("agente", {})) for a in (AREA_NUTRICAO, AREA_SAUDE_FISICA)}
+    areas_ativas = (AREA_NUTRICAO, AREA_SAUDE_FISICA) if caso.get("sem_estudos") else (
+        AREA_NUTRICAO, AREA_SAUDE_FISICA, AREA_ESTUDOS
+    )
+    agentes = {a: AgenteDoCaso(a, caso.get("agente", {})) for a in areas_ativas}
     llm = LLMDoCaso(caso["llm"]) if "llm" in caso else None
     servico = ServicoDeChat(agentes=agentes, historico=HistoricoSQLite(tmp_path / "c.sqlite3"), llm=llm)
     chat = CHATS[caso["chat"]]
