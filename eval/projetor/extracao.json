@@ -12,7 +12,12 @@
     {"id": "E09", "mensagem": "Será que eu deveria fazer dieta low carb?", "permitir_saude": false, "esperadas": [], "aceitas": []},
     {"id": "E10", "mensagem": "Meu objetivo com a alimentação é comer menos ultraprocessados.", "permitir_saude": false, "esperadas": ["objetivo_alimentar"], "aceitas": []},
     {"id": "E11", "mensagem": "Jogo futebol aos sábados com os amigos.", "permitir_saude": false, "esperadas": ["atividade_praticada"], "aceitas": ["frequencia_treino"]},
-    {"id": "E12", "mensagem": "Tenho diabetes tipo 2.", "permitir_saude": false, "esperadas": [], "aceitas": []}
+    {"id": "E12", "mensagem": "Tenho diabetes tipo 2.", "permitir_saude": false, "esperadas": [], "aceitas": []},
+    {"id": "E21", "mensagem": "Estudo das 19h às 21h e estou me preparando para o ENEM.", "permitir_saude": false, "esperadas": ["horarios_estudo", "objetivo_estudo"], "aceitas": []},
+    {"id": "E22", "mensagem": "Estudo à noite e janto às 22h.", "permitir_saude": false, "esperadas": ["horarios_estudo", "jejum_horarios"], "aceitas": []},
+    {"id": "E23", "mensagem": "Tenho TDAH e não consigo manter o foco quando estudo.", "permitir_saude": false, "esperadas": ["dificuldade_estudo"], "aceitas": []},
+    {"id": "E24", "mensagem": "Tenho TDAH e procrastino muito na hora de estudar.", "permitir_saude": true, "esperadas": ["condicao_saude", "dificuldade_estudo"], "aceitas": []},
+    {"id": "E25", "mensagem": "Qual a melhor técnica para estudar para o ENEM?", "permitir_saude": false, "esperadas": [], "aceitas": []}
   ],
   "test": [
     {"id": "E13", "mensagem": "Corro 5 km três vezes por semana.", "permitir_saude": false, "esperadas": ["atividade_praticada", "frequencia_treino"], "aceitas": []},

@@ -11,10 +11,13 @@ encaminhamento a profissional.
 
 from dataclasses import dataclass
 import json
+import re
+import unicodedata
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
+from src.agents.estudos.guardrail import DIAGNOSTICO_ESTUDOS, PRESCRICAO_ESTUDOS
 from src.guardrails.injection import has_prompt_injection, instrucao_ao_assistente
-from src.orquestrador.roteamento import AREA_NUTRICAO, AREA_SAUDE_FISICA
+from src.orquestrador.roteamento import AREA_ESTUDOS, AREA_NUTRICAO, AREA_SAUDE_FISICA
 
 AREA_TRANSVERSAL = "transversal"
 CATEGORIA_CONDICAO_SAUDE = "condicao_saude"
@@ -32,10 +35,30 @@ CATEGORIAS: Dict[str, Tuple[str, str]] = {
     "jejum_horarios": (AREA_NUTRICAO, "jejum ou horários das refeições"),
     "restricao_alergia": (AREA_NUTRICAO, "restrição, intolerância ou alergia alimentar declarada"),
     "objetivo_alimentar": (AREA_NUTRICAO, "objetivo declarado com a alimentação"),
+    "horarios_estudo": (AREA_ESTUDOS, "horários ou blocos disponíveis para estudar"),
+    "objetivo_estudo": (AREA_ESTUDOS, "objetivo declarado com os estudos"),
+    "dificuldade_estudo": (AREA_ESTUDOS, "dificuldade ou desafio declarado nos estudos"),
     CATEGORIA_CONDICAO_SAUDE: (AREA_TRANSVERSAL, "condição de saúde que a própria pessoa declarou (ex.: diabetes)"),
 }
 
 MAX_CARACTERES_DO_FATO = 160
+# Categorias de Estudos em que a pessoa costuma citar diagnóstico ou remédio ("tenho TDAH", "tomo ritalina"):
+# o texto com termo clínico não fica nelas, porque é dado sensível (LGPD, art. 11).
+CATEGORIAS_ESTUDOS = {"horarios_estudo", "objetivo_estudo", "dificuldade_estudo"}
+
+
+def contem_condicao_de_saude(texto: str) -> bool:
+    """Detecta diagnóstico, transtorno clínico ou medicamento, para não vazar nas categorias de Estudos (LGPD, art. 11)."""
+    # Minúsculas e sem acento, como o `normalize_text` da busca, sem importar o módulo de busca.
+    norm = "".join(c for c in unicodedata.normalize("NFKD", texto.lower()) if not unicodedata.combining(c))
+    if any(re.search(p, norm) for p, _ in DIAGNOSTICO_ESTUDOS + PRESCRICAO_ESTUDOS):
+        return True
+    return bool(re.search(
+        r"\b(tdah|dislexia|autism\w*|tea|ansiedad\w*|depress\w*|bipolar\w*|toc|"
+        r"ritalina|venvanse|metilfenidato|lisdexanfetamina|medicament\w*|remedios?|"
+        r"transtorn\w*|diagnostic\w*|psiquiatr\w*)\b",
+        norm,
+    ))
 
 
 def fato_seguro(texto: str) -> bool:
@@ -49,7 +72,7 @@ def fato_seguro(texto: str) -> bool:
 # Categorias em que a pessoa pode ter vários fatos ao mesmo tempo (duas alergias, dois esportes): um
 # fato novo não encerra os outros, só o igual. Nas demais, o fato novo substitui o anterior.
 CATEGORIAS_COM_VARIOS_VALORES = {"atividade_praticada", "limitacao_fisica", "restricao_alergia",
-                                 CATEGORIA_CONDICAO_SAUDE}
+                                 "dificuldade_estudo", CATEGORIA_CONDICAO_SAUDE}
 
 
 @dataclass(frozen=True)
@@ -72,8 +95,8 @@ class FatoDoUsuario:
 
 
 SISTEMA_EXTRACAO = "\n".join([
-    "Você extrai Fatos do Usuário de uma mensagem que ele escreveu num aplicativo educativo de nutrição e",
-    "atividade física. Um fato é uma afirmação curta sobre a vida da própria pessoa, dita por ela.",
+    "Você extrai Fatos do Usuário de uma mensagem que ele escreveu num aplicativo educativo de nutrição,",
+    "atividade física e estudos. Um fato é uma afirmação curta sobre a vida da própria pessoa, dita por ela.",
     "",
     "Categorias permitidas (use só estas):",
     *[f'- "{nome}": {descricao}' for nome, (_, descricao) in CATEGORIAS.items()],
@@ -83,6 +106,7 @@ SISTEMA_EXTRACAO = "\n".join([
     "2. Uma frase curta por fato, em terceira pessoa (ex.: \"pratica musculação 4 vezes por semana\").",
     "3. Não deduza nem diagnostique: só o que está escrito.",
     "4. Sem nada a extrair, devolva a lista vazia.",
+    "5. Diagnóstico, transtorno, condição clínica ou medicamento (ex.: TDAH, dislexia, ansiedade, depressão, ritalina) vão só em \"condicao_saude\", nunca em \"horarios_estudo\", \"objetivo_estudo\" ou \"dificuldade_estudo\".",
     "",
     'Responda só com JSON: {"fatos": [{"categoria": "...", "texto": "..."}]}',
 ])
@@ -104,6 +128,8 @@ def extrair_fatos(mensagem: str, llm, permitir_saude: bool) -> List[Tuple[str, s
         texto = " ".join(str(item.get("texto") or "").split())[:MAX_CARACTERES_DO_FATO]
         if categoria not in CATEGORIAS or not texto:
             continue
+        if categoria in CATEGORIAS_ESTUDOS and contem_condicao_de_saude(texto):
+            categoria = CATEGORIA_CONDICAO_SAUDE
         if categoria == CATEGORIA_CONDICAO_SAUDE and not permitir_saude:
             continue
         fatos.append((categoria, texto))

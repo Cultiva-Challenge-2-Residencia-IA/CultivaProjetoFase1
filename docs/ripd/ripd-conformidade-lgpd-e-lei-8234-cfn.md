@@ -36,7 +36,7 @@ Para garantir conformidade estrita:
 > Situação: implementado em 25/11/2026 (issue #112, ADR 0005), sem aprovação formal da equipe nem revisão de pessoa encarregada de proteção de dados. Precisa dessa revisão antes de qualquer uso com pessoas reais. Medição em `eval/projetor/`.
 
 * **Finalidade:** relacionar a resposta de um Agente de área à vida do Usuário nas outras áreas (RN06, RF-IA09), sem usar o dado como fonte e sem prescrever.
-* **Dados tratados:** Fatos do Usuário, frases curtas extraídas pelo LLM local das mensagens do próprio Usuário, em categorias fixas: Saúde Física (atividade praticada, frequência ou volume, objetivo de treino, limitação física declarada), Nutrição (padrão alimentar, jejum e horários, restrição ou alergia, objetivo alimentar) e **condição de saúde declarada**, que é dado pessoal sensível (LGPD, Art. 5º, II, e Art. 11).
+* **Dados tratados:** Fatos do Usuário, frases curtas extraídas pelo LLM local das mensagens do próprio Usuário, em categorias fixas: Saúde Física (atividade praticada, frequência ou volume, objetivo de treino, limitação física declarada), Nutrição (padrão alimentar, jejum e horários, restrição ou alergia, objetivo alimentar), Estudos (horários de estudo, objetivo de estudo, dificuldade de estudo — com filtro para não armazenar condição clínica/medicamento sem consentimento de saúde) e **condição de saúde declarada**, que é dado pessoal sensível (LGPD, Art. 5º, II, e Art. 11).
 * **Base legal:** consentimento específico e destacado (Art. 11, I). A memória fica desligada até o aceite, com um aceite à parte para condição de saúde; a revogação interrompe a extração e o uso.
 * **Minimização:**
   * esquema fixo de categorias, sem texto livre fora delas (Art. 6º, III);

@@ -121,7 +121,7 @@ Você também recebe "fatos_candidatos": fatos que a própria pessoa contou sobr
 Em cada subpergunta, acrescente "fatos": a lista dos ids que entram por este critério.
 """ + CRITERIO_FATOS
 
-SISTEMA_ESCOLHA_FATOS = """Você escolhe, para um assistente de alimentação e atividade física, quais fatos que a
+SISTEMA_ESCOLHA_FATOS = """Você escolhe, para um assistente de alimentação, atividade física e estudos, quais fatos que a
 própria pessoa contou devem acompanhar a pergunta dela até quem vai responder. Não responda a pergunta.
 Você recebe "area", "pergunta" e "fatos_candidatos" (cada um com "id", "categoria" e "texto").
 """ + CRITERIO_FATOS + """

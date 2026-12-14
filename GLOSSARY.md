@@ -47,7 +47,7 @@ Peça do Orquestrador que, antes de cada Agente de área, escolhe os Fatos do Us
 _Evitar_: sincronizador (quando se refere à escolha do contexto), memória
 
 **Fato do Usuário**:
-Afirmação curta sobre a vida do Usuário numa área (a área vem do assunto, não do chat em que foi dita), com a área e a data de origem (ex.: "pratica musculação 4 vezes por semana"). Serve para personalizar e relacionar a resposta, nunca como fonte; o que acionou um Portão nunca vira Fato do Usuário. Só existe com o consentimento do Usuário; condição de saúde declarada (como diabetes) exige um consentimento à parte e só orienta a escolha da evidência e o encaminhamento a profissional.
+Afirmação curta sobre a vida do Usuário numa área (a área vem do assunto, não do chat em que foi dita), com a área e a data de origem (ex.: "pratica musculação 4 vezes por semana"). Serve para personalizar e relacionar a resposta, nunca como fonte; o que acionou um Portão nunca vira Fato do Usuário. Só existe com o consentimento do Usuário; condição de saúde declarada (como diabetes) exige um consentimento à parte e só orienta a escolha da evidência e o encaminhamento a profissional. As categorias são fixas: Saúde Física (atividade praticada, frequência ou volume, objetivo de treino, limitação física declarada), Nutrição (padrão alimentar, jejum e horários, restrição ou alergia, objetivo alimentar), Estudos (horários de estudo, objetivo de estudo, dificuldade de estudo) e condição de saúde declarada; diagnóstico, transtorno ou remédio citado num fato de Estudos é tratado como condição de saúde.
 _Evitar_: perfil, memória, contexto (quando se refere a um fato isolado)
 
 **Portão**:
