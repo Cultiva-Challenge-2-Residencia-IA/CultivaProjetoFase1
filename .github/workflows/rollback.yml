@@ -1,0 +1,192 @@
+# Rollback manual da API na VPS (passo a passo em infra/README.md, seção "Rollback").
+# Só roda à mão, em Actions > Rollback > Run workflow, com a ref main (o ambiente producao só aceita a main).
+# "anterior" reimplanta o TAG_ANTERIOR da VPS; como o atualizar.sh troca TAG_ATUAL e TAG_ANTERIOR quando a
+# tag sobe saudável, rodar "anterior" duas vezes volta para onde estava. "outra tag" usa a tag informada.
+# Não constrói imagem nem recalcula vetores, e não envia infra/: a VPS segue com o infra/ do último deploy.
+# O .env da VPS não é revertido pela troca de imagem.
+name: Rollback
+
+on:
+  workflow_dispatch:
+    inputs:
+      versao:
+        description: "Versão para reimplantar"
+        type: choice
+        options:
+          - anterior
+          - outra tag
+        default: anterior
+      tag:
+        description: "Tag da imagem (12 primeiros caracteres do commit), usada só com \"outra tag\""
+        type: string
+        required: false
+        default: ""
+
+permissions: {}
+
+env:
+  # A mesma regra de infra/atualizar.sh.
+  TAG_VALIDA: '^[A-Za-z0-9_.-]+$'
+
+jobs:
+  versoes:
+    name: Versões publicadas
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: read
+    steps:
+      # Execuções do Deploy com sucesso cujo job da imagem rodou: a tag (commit de 12 caracteres) está no GHCR
+      # e subiu saudável. Execuções que só reimplantaram uma tag pulam o job da imagem e ficam de fora.
+      - name: Listar as últimas versões no resumo
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REF: ${{ github.ref }}
+        run: |
+          set -euo pipefail
+          {
+            echo '### Últimas versões publicadas pelo Deploy'
+            echo
+            if [ "$REF" != refs/heads/main ]; then
+              echo "> Esta execução usou a ref \`$REF\`: o rollback só roda com a ref \`main\` (ambiente producao)."
+              echo
+            fi
+            echo '| Data (Brasília) | Tag | Commit ou PR |'
+            echo '| --- | --- | --- |'
+          } >> "$GITHUB_STEP_SUMMARY"
+          encontradas=0
+          execucoes=$(gh api -X GET "repos/$GITHUB_REPOSITORY/actions/workflows/deploy.yml/runs" \
+            -f branch=main -f status=success -F per_page=30 \
+            --jq '.workflow_runs[] | [.id, .created_at, .head_sha, (.head_commit.message // "")] | @json')
+          while IFS= read -r execucao; do
+            [ -n "$execucao" ] || continue
+            id=$(jq -r '.[0]' <<< "$execucao")
+            imagem=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id/jobs" \
+              --jq '[.jobs[] | select(.name == "Imagem no GHCR" and .conclusion == "success")] | length')
+            [ "$imagem" -gt 0 ] || continue
+            jq -r '
+              (.[3] | split("\n") | map(select(length > 0))) as $l
+              | (if ($l[0] // "" | startswith("Merge pull request"))
+                 then ((try ($l[0] | capture("(?<pr>#[0-9]+)").pr) catch "") + " " + ($l[1] // ""))
+                 else ($l[0] // "") end) as $titulo
+              | "| \(.[1] | fromdateiso8601 - 10800 | strftime("%d/%m/%Y %H:%M")) | `\(.[2][0:12])` | \($titulo | gsub("\\|"; "\\|")) |"
+            ' <<< "$execucao" >> "$GITHUB_STEP_SUMMARY"
+            encontradas=$((encontradas + 1))
+            [ "$encontradas" -lt 10 ] || break
+          done <<< "$execucoes"
+          {
+            echo
+            if [ "$encontradas" -eq 0 ]; then
+              echo 'Nenhuma versão publicada no GHCR foi encontrada nas últimas execuções do Deploy.'
+            else
+              echo 'A primeira linha é a versão mais recente publicada, não necessariamente a que está no ar: a tag em uso aparece no job do rollback.'
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  rollback:
+    name: Rollback na VPS
+    if: ${{ github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    environment: producao
+    # O mesmo grupo do Deploy: um rollback espera o deploy em andamento terminar, e vice-versa.
+    concurrency:
+      group: deploy-producao
+      cancel-in-progress: false
+    permissions:
+      packages: read
+    # O atualizar.sh espera até 15 min pela tag nova e, se ela falhar, até 10 min pela anterior.
+    timeout-minutes: 40
+    steps:
+      - name: Entrar na tailnet
+        uses: tailscale/github-action@v4
+        with:
+          oauth-client-id: ${{ secrets.TS_OAUTH_CLIENT_ID }}
+          oauth-secret: ${{ secrets.TS_OAUTH_SECRET }}
+          tags: tag:ci
+
+      - name: Configurar o SSH
+        env:
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$DEPLOY_SSH_KEY" > ~/.ssh/deploy && chmod 600 ~/.ssh/deploy
+          printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > ~/.ssh/known_hosts && chmod 644 ~/.ssh/known_hosts
+          printf 'Host vps\n  HostName %s\n  User %s\n  IdentityFile ~/.ssh/deploy\n  StrictHostKeyChecking yes\n' \
+            "${{ vars.DEPLOY_HOST }}" "${{ vars.DEPLOY_USER }}" > ~/.ssh/config
+
+      - name: Escolher a tag
+        id: escolha
+        env:
+          VERSAO: ${{ inputs.versao }}
+          TAG_INFORMADA: ${{ inputs.tag }}
+        run: |
+          set -euo pipefail
+          atual=$(ssh vps 'cat ~/cultiva/TAG_ATUAL 2>/dev/null || true' | tr -d '[:space:]')
+          if [ "$VERSAO" = "outra tag" ]; then
+            tag=$(printf '%s' "$TAG_INFORMADA" | tr -d '[:space:]')
+            if [ -z "$tag" ]; then
+              echo "::error::Com \"outra tag\", informe a tag no campo tag (12 primeiros caracteres do commit; veja a lista no resumo)."
+              exit 1
+            fi
+          else
+            if [ -n "$TAG_INFORMADA" ]; then
+              echo "::warning::O campo tag é ignorado com \"anterior\"."
+            fi
+            tag=$(ssh vps 'cat ~/cultiva/TAG_ANTERIOR 2>/dev/null || true' | tr -d '[:space:]')
+            if [ -z "$tag" ]; then
+              echo "::error::A VPS não tem TAG_ANTERIOR: ainda não houve uma troca de versão. Use \"outra tag\"."
+              exit 1
+            fi
+          fi
+          if ! [[ "$tag" =~ $TAG_VALIDA ]]; then
+            echo "::error::Tag inválida: use só letras, números, ponto, hífen e sublinhado."
+            exit 1
+          fi
+          if [ "$tag" = "$atual" ]; then
+            echo "::error::A tag $tag já é a que está no ar (TAG_ATUAL)."
+            exit 1
+          fi
+          echo "atual=$atual" >> "$GITHUB_OUTPUT"
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          echo "Versão no ar: ${atual:-(desconhecida)}. Destino: $tag."
+
+      # O pacote pode ser privado: o token do job vale só até o fim dele, e o logout roda no fim.
+      - name: Entrar no GHCR na VPS
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          USUARIO: ${{ github.actor }}
+        run: printf '%s' "$GH_TOKEN" | ssh vps "docker login ghcr.io -u '$USUARIO' --password-stdin"
+
+      - name: Reimplantar a tag (com rollback automático)
+        env:
+          TAG: ${{ steps.escolha.outputs.tag }}
+          IMAGEM_BASE: ghcr.io/${{ github.repository_owner }}/cultiva-api
+        run: |
+          imagem="${IMAGEM_BASE,,}"
+          ssh vps "bash ~/cultiva/infra/atualizar.sh '$TAG' '$imagem'"
+
+      - name: Sair do GHCR na VPS
+        if: always()
+        run: ssh vps 'docker logout ghcr.io' || true
+
+      - name: Resumo
+        if: ${{ always() && steps.escolha.outputs.tag != '' }}
+        env:
+          ANTES: ${{ steps.escolha.outputs.atual }}
+          DESTINO: ${{ steps.escolha.outputs.tag }}
+        run: |
+          depois=$(ssh vps 'cat ~/cultiva/TAG_ATUAL 2>/dev/null || true' | tr -d '[:space:]')
+          {
+            echo '### Rollback'
+            echo
+            echo "| Antes | Destino | Depois |"
+            echo "| --- | --- | --- |"
+            echo "| \`${ANTES:-desconhecida}\` | \`$DESTINO\` | \`${depois:-desconhecida}\` |"
+            echo
+            if [ "$depois" = "$DESTINO" ]; then
+              echo "A API está no ar com \`$DESTINO\`. Para desfazer, rode de novo com \"anterior\"."
+            else
+              echo "A tag \`$DESTINO\` não ficou no ar; veja o passo \"Reimplantar a tag\"."
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"

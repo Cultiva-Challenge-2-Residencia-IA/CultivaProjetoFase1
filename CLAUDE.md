@@ -164,7 +164,7 @@ uv run python -m src.operacao.vigia --teste                              # mensa
 # Deploy na VPS (issue #160; passo a passo, índice vetorial calculado fora da VPS e Funnel em infra/README.md).
 # Automático a cada push na main, que só recebe PR com o CI verde (issue #163, .github/workflows/deploy.yml): a imagem vai
 # para o GHCR e a VPS roda infra/atualizar.sh, que volta para a tag anterior se a nova não ficar saudável. À mão:
-bash ~/cultiva/infra/atualizar.sh <tag>                  # na VPS; rollback = tag anterior (TAG_ANTERIOR)
+bash ~/cultiva/infra/atualizar.sh <tag>                  # na VPS; rollback pelo GitHub: Actions > Rollback (ref main)
 docker compose -f infra/docker-compose.yml up -d --build  # desenvolvimento, construindo a imagem
 
 # Checagem por regras de que a frase decorre da citação (issue #135; fora do produto, sem LLM; eval/fundamentacao/entailment_criterios.md)
