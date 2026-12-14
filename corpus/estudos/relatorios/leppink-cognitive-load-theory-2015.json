@@ -1,0 +1,15 @@
+{
+  "source_id": "leppink-cognitive-load-theory-2015",
+  "source_sha256": "7f71b3b025e768c0dcd86099b2d1daf36b144efed9707b1f1601631ceb2244ff",
+  "markdown_sha256": "7dbb89138f2864ccbd96476c18d22e8bee431754ea7ea670f5c47b40beff173f",
+  "script_sha256": "92e49d4b03c27d313412979d8dfc1bee53973e2ba27496bfce37636c051265b3",
+  "converter": "xml.etree (JATS)",
+  "jats_secoes": 14,
+  "jats_tabelas": 0,
+  "jats_figuras": 0,
+  "limitations": [
+    "Tabelas viram linhas de texto; células mescladas e notas de rodapé de tabela podem perder estrutura.",
+    "Figuras não são copiadas; só a legenda é mantida.",
+    "Referências bibliográficas do <back> não são convertidas."
+  ]
+}

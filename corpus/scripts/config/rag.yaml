@@ -261,3 +261,25 @@ singer-rest-interval-2024:
 walsh-sleep-athlete-2021:
   skip_pages: [11, 12, 13]
   drop_paragraphs: *referencias_e_editorial
+boruchovitch-autorregulacao-aprendizagem-2014:
+  skip_pages: [1, 9, 10]
+  drop_paragraphs:
+    - '^Como citar este artigo'
+    - '^Psicologia Escolar e Educacional ISSN'
+joly-competencia-estudo-exatas-2015:
+  skip_pages: [1, 8]
+  drop_paragraphs:
+    - '^Como citar este artigo'
+    - '^Psicologia Escolar e Educacional ISSN'
+procrastinacao-academica-estudantes-universitarios-revisao-2018:
+  skip_pages: [6, 7]
+guia-tecnicas-gestao-tempo-estudos:
+  skip_pages: [12, 13]
+  drop_paragraphs:
+    - '^Como citar:'
+    - '^Psicologia: Ciência e Profissão'
+rapaport-como-estudar-guia-breve-pt:
+  skip_pages: [1, 3, 4]  # capa e sumário
+  drop_paragraphs:
+    - '^(-\s*)?6\.\s+Bauerlein'
+    - '^(-\s*)?Zacks, Jeffrey M\.'

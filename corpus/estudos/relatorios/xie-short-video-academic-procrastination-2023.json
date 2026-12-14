@@ -1,0 +1,15 @@
+{
+  "source_id": "xie-short-video-academic-procrastination-2023",
+  "source_sha256": "58ca03dea26e41b812cb1823a709d557e4a0a35294d75680b6162110f83f362e",
+  "markdown_sha256": "cc687139195aa050ab0be8ca5e75e02abf19ff7117efc5be5b91095778e9b921",
+  "script_sha256": "92e49d4b03c27d313412979d8dfc1bee53973e2ba27496bfce37636c051265b3",
+  "converter": "xml.etree (JATS)",
+  "jats_secoes": 34,
+  "jats_tabelas": 3,
+  "jats_figuras": 3,
+  "limitations": [
+    "Tabelas viram linhas de texto; células mescladas e notas de rodapé de tabela podem perder estrutura.",
+    "Figuras não são copiadas; só a legenda é mantida.",
+    "Referências bibliográficas do <back> não são convertidas."
+  ]
+}

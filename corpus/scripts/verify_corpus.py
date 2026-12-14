@@ -23,6 +23,13 @@ def verificar_registro_da_coleta(source: dict) -> None:
         raise ValueError(f"Registro da coleta não corresponde à fonte ou ao original: {source['id']}")
 
 
+def _jats_valido(original: Path) -> bool:
+    inicio = original.read_bytes().lstrip()[:2048].lower()
+    return (
+        inicio.startswith(b"<?xml") or inicio.startswith(b"<!doctype article") or inicio.startswith(b"<article")
+    ) and b"<article" in inicio
+
+
 def verify() -> None:
     manifest = read_yaml(ROOT / "corpus/manifest.yaml")
     for source in manifest["sources"]:
@@ -42,8 +49,7 @@ def verify() -> None:
                     raise ValueError(f"Original HTML inválido: {source['id']}")
             elif original.suffix.lower() == ".xml":
                 # JATS XML do Europe PMC ainda não aprovado (coletor da issue #106).
-                inicio = original.read_bytes().lstrip()[:2048]
-                if not ((inicio.startswith(b"<?xml") or inicio.startswith(b"<article")) and b"<article" in inicio):
+                if not _jats_valido(original):
                     raise ValueError(f"Original JATS inválido: {source['id']}")
             else:
                 raise ValueError(f"Formato original não reconhecido: {source['id']}")
@@ -111,8 +117,7 @@ def verify() -> None:
             original = repo_path(source["original_path"])
             markdown = repo_path(source["markdown_path"])
             report = json.loads(repo_path(source["report_path"]).read_text(encoding="utf-8"))
-            inicio = original.read_bytes().lstrip()[:200]
-            if not (inicio.startswith(b"<?xml") or inicio.startswith(b"<article")):
+            if not _jats_valido(original):
                 raise ValueError(f"Original JATS inválido: {source['id']}")
             if sha256(original) != source["sha256"] or report["source_sha256"] != source["sha256"]:
                 raise ValueError(f"Original divergente: {source['id']}")

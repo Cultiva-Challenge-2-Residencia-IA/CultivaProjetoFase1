@@ -1,0 +1,48 @@
+{
+  "id": "wiechmann-note-taking-comprehension-2022",
+  "modo": "coletar",
+  "script": "corpus/scripts/coletar_fonte.py",
+  "script_sha256": "9665a491b8a509e09797145ade549299bccbba3bbb7123cdcd7f61dfcf13aa29",
+  "lista_de_dominios": {
+    "caminho": "corpus\\fontes_confiaveis.yaml",
+    "version": 1,
+    "sha256": "c275cdb81bb087d74c23f0e09c7b0f1ebfe12851f6d3d3386ae95060067a6340"
+  },
+  "regra": {
+    "host": "www.ebi.ac.uk",
+    "instituicao": "Europe PMC (API REST)"
+  },
+  "url_solicitada": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9247713/fullTextXML",
+  "url_final": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9247713/fullTextXML",
+  "saltos": [
+    {
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9247713/fullTextXML",
+      "status": 200
+    }
+  ],
+  "cabecalhos": {
+    "content-type": "application/xml"
+  },
+  "obtido_em": "2026-12-11T20:00:48+00:00",
+  "formato": "jats",
+  "tamanho_bytes": 52708,
+  "sha256": "d1391399de0c572e52313800f2d4d6cb32d010f1d305bb65c18e13a0dace5ab5",
+  "metadados_da_api": {
+    "title": "No difference in factual or conceptual recall comprehension for tablet, laptop, and handwritten note-taking by medical students in the United States: a survey-based observational study",
+    "authors": [
+      "Wiechmann W",
+      "Edwards R",
+      "Low C",
+      "Wray A",
+      "Boysen-Osborn M",
+      "Toohey S"
+    ],
+    "journal": "Journal of educational evaluation for health professions",
+    "year": 2022,
+    "doi": "10.3352/jeehp.2022.19.8",
+    "pmcid": "PMC9247713",
+    "source": "https://europepmc.org/article/PMC/PMC9247713",
+    "license": "CC-BY"
+  },
+  "motivo": "Substitui educapes-oficina-estudando-textos-academicos (HTTP 200 0 bytes); cobre tomada de notas e compreensão conceitual em universitários (issue #244)."
+}

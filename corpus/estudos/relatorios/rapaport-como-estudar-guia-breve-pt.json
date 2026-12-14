@@ -4,7 +4,7 @@
   "pdf_pages": 39,
   "conversion_status": "concluida_com_ressalvas",
   "script_sha256": "24bf426a3bd7927fc21ad34252418d0d1b024ec5bc46da082ab4a3960caca55c",
-  "config_sha256": null,
+  "config_sha256": "e5243ecfa1b8c07c3e6120b35be2d111b5ae11eae210b99d5d747a7633e9385e",
   "versions": {
     "PyMuPDF": "2.1",
     "pymupdf4llm": "2.1",
@@ -34,6 +34,7 @@
       "tables_detected": 0,
       "warnings": [
         "OCR automático: conferir integralmente; pode haver fotografia ou página sem texto.",
+        "Conferida contra o PDF original (11/12/2026): capa/folha de rosto (\"Como estudar: Um guia breve\", William J. Rapaport, tradução Daniel Ribeiro Rodrigues); conteúdo íntegro.",
         "Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa."
       ],
       "adjustments": [],
@@ -57,7 +58,8 @@
       "method": "ocr_full_page",
       "tables_detected": 0,
       "warnings": [
-        "OCR automático: conferir integralmente; pode haver fotografia ou página sem texto."
+        "OCR automático: conferir integralmente; pode haver fotografia ou página sem texto.",
+        "Conferida contra o PDF original (11/12/2026): página em branco separadora de capítulo (0 caracteres nativos, 0 imagens)."
       ],
       "adjustments": [],
       "ocr": [
@@ -76,163 +78,1210 @@
       "native_characters": 2387,
       "method": "native",
       "tables_detected": 1,
-      "warnings": [],
-      "adjustments": [],
+      "warnings": [
+        "Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa."
+      ],
+      "adjustments": [
+        {
+          "page": 3,
+          "old": "c¸",
+          "new": "ç",
+          "count": 12
+        },
+        {
+          "page": 3,
+          "old": "´a",
+          "new": "á",
+          "count": 3
+        },
+        {
+          "page": 3,
+          "old": "´e",
+          "new": "é"
+        },
+        {
+          "page": 3,
+          "old": "´ı",
+          "new": "í"
+        },
+        {
+          "page": 3,
+          "old": "˜a",
+          "new": "ã",
+          "count": 9
+        },
+        {
+          "page": 3,
+          "old": "˜o",
+          "new": "õ",
+          "count": 3
+        }
+      ],
       "ocr": [],
-      "native_word_coverage": 0.98077,
+      "native_word_coverage": 0.80769,
       "missing_native_tokens": {
+        "a": 6,
+        "abreviac": 1,
+        "anotac": 1,
+        "ao": 9,
+        "apida": 1,
+        "ario": 1,
+        "arios": 1,
+        "coment": 1,
+        "dif": 1,
+        "dissertac": 1,
+        "erias": 1,
         "estude": 2,
+        "fac": 6,
         "gerencie": 1,
         "introduc": 1,
-        "tome": 1
+        "lic": 1,
+        "mat": 1,
+        "n": 6,
+        "oes": 3,
+        "organizac": 1,
+        "r": 1,
+        "sum": 1,
+        "tome": 1,
+        "ıceis": 1
       },
-      "markdown_characters": 2715
+      "markdown_characters": 2686
     },
     {
       "pdf_page": 4,
       "native_characters": 798,
       "method": "native",
       "tables_detected": 1,
-      "warnings": [],
-      "adjustments": [],
+      "warnings": [
+        "Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa."
+      ],
+      "adjustments": [
+        {
+          "page": 4,
+          "old": "c¸",
+          "new": "ç",
+          "count": 3
+        },
+        {
+          "page": 4,
+          "old": "´a",
+          "new": "á"
+        },
+        {
+          "page": 4,
+          "old": "´o",
+          "new": "ó"
+        },
+        {
+          "page": 4,
+          "old": "˜a",
+          "new": "ã"
+        }
+      ],
       "ocr": [],
-      "native_word_coverage": 0.9878,
+      "native_word_coverage": 0.84146,
       "missing_native_tokens": {
-        "existem": 1
+        "a": 1,
+        "ao": 1,
+        "ario": 1,
+        "d": 1,
+        "esboc": 2,
+        "existem": 1,
+        "fac": 1,
+        "o": 2,
+        "orios": 1,
+        "relat": 1,
+        "sum": 1
       },
-      "markdown_characters": 927
+      "markdown_characters": 921
     },
     {
       "pdf_page": 5,
       "native_characters": 1919,
       "method": "native",
       "tables_detected": 0,
-      "warnings": [],
-      "adjustments": [],
+      "warnings": [
+        "Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa."
+      ],
+      "adjustments": [
+        {
+          "page": 5,
+          "old": "c¸",
+          "new": "ç",
+          "count": 7
+        },
+        {
+          "page": 5,
+          "old": "´a",
+          "new": "á",
+          "count": 5
+        },
+        {
+          "page": 5,
+          "old": "´e",
+          "new": "é",
+          "count": 8
+        },
+        {
+          "page": 5,
+          "old": "´o",
+          "new": "ó",
+          "count": 4
+        },
+        {
+          "page": 5,
+          "old": "ˆe",
+          "new": "ê",
+          "count": 15
+        },
+        {
+          "page": 5,
+          "old": "˜a",
+          "new": "ã",
+          "count": 20
+        },
+        {
+          "page": 5,
+          "old": "˜o",
+          "new": "õ",
+          "count": 3
+        }
+      ],
       "ocr": [],
-      "native_word_coverage": 1.0,
-      "missing_native_tokens": {},
-      "markdown_characters": 2010
+      "native_word_coverage": 0.72537,
+      "missing_native_tokens": {
+        "a": 3,
+        "acil": 1,
+        "ao": 20,
+        "atica": 1,
+        "ciˆencia": 1,
+        "ciˆencias": 2,
+        "computac": 1,
+        "e": 3,
+        "edio": 1,
+        "em": 2,
+        "ent": 3,
+        "erias": 2,
+        "est": 2,
+        "evidˆencias": 1,
+        "existˆencia": 1,
+        "f": 1,
+        "graduac": 1,
+        "introduc": 1,
+        "lic": 3,
+        "m": 1,
+        "mat": 2,
+        "matem": 1,
+        "modificac": 1,
+        "n": 13,
+        "oes": 3,
+        "os": 4,
+        "p": 1,
+        "referˆencias": 1,
+        "s": 1,
+        "sugest": 2,
+        "tamb": 2,
+        "ver": 1,
+        "vocˆe": 9
+      },
+      "markdown_characters": 1948
     },
     {
       "pdf_page": 6,
       "native_characters": 300,
       "method": "native",
       "tables_detected": 0,
-      "warnings": [],
-      "adjustments": [],
+      "warnings": [
+        "Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa."
+      ],
+      "adjustments": [
+        {
+          "page": 6,
+          "old": "c¸",
+          "new": "ç",
+          "count": 3
+        },
+        {
+          "page": 6,
+          "old": "`a",
+          "new": "à"
+        },
+        {
+          "page": 6,
+          "old": "´ı",
+          "new": "í"
+        },
+        {
+          "page": 6,
+          "old": "ˆe",
+          "new": "ê"
+        },
+        {
+          "page": 6,
+          "old": "˜a",
+          "new": "ã",
+          "count": 2
+        },
+        {
+          "page": 6,
+          "old": "˜o",
+          "new": "õ",
+          "count": 2
+        }
+      ],
       "ocr": [],
-      "native_word_coverage": 1.0,
-      "missing_native_tokens": {},
-      "markdown_characters": 305
+      "native_word_coverage": 0.74545,
+      "missing_native_tokens": {
+        "a": 1,
+        "ao": 2,
+        "inclu": 1,
+        "introduc": 1,
+        "o": 1,
+        "oes": 2,
+        "pec": 1,
+        "sugest": 1,
+        "variac": 1,
+        "vers": 1,
+        "vocˆe": 1,
+        "ı": 1
+      },
+      "markdown_characters": 295
     },
     {
       "pdf_page": 7,
       "native_characters": 2684,
       "method": "native",
       "tables_detected": 0,
-      "warnings": [],
-      "adjustments": [],
+      "warnings": [
+        "Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa."
+      ],
+      "adjustments": [
+        {
+          "page": 7,
+          "old": "c¸",
+          "new": "ç",
+          "count": 3
+        },
+        {
+          "page": 7,
+          "old": "`a",
+          "new": "à",
+          "count": 3
+        },
+        {
+          "page": 7,
+          "old": "´a",
+          "new": "á",
+          "count": 5
+        },
+        {
+          "page": 7,
+          "old": "´e",
+          "new": "é",
+          "count": 17
+        },
+        {
+          "page": 7,
+          "old": "´o",
+          "new": "ó"
+        },
+        {
+          "page": 7,
+          "old": "´u",
+          "new": "ú"
+        },
+        {
+          "page": 7,
+          "old": "´ı",
+          "new": "í",
+          "count": 3
+        },
+        {
+          "page": 7,
+          "old": "ˆe",
+          "new": "ê",
+          "count": 20
+        },
+        {
+          "page": 7,
+          "old": "˜a",
+          "new": "ã",
+          "count": 17
+        },
+        {
+          "page": 7,
+          "old": "˜o",
+          "new": "õ"
+        }
+      ],
       "ocr": [],
-      "native_word_coverage": 1.0,
-      "missing_native_tokens": {},
-      "markdown_characters": 2709
+      "native_word_coverage": 0.79134,
+      "missing_native_tokens": {
+        "a": 5,
+        "abado": 1,
+        "abados": 2,
+        "acadˆemico": 1,
+        "ao": 17,
+        "at": 1,
+        "cr": 5,
+        "e": 8,
+        "edito": 1,
+        "editos": 4,
+        "educac": 2,
+        "em": 1,
+        "ent": 8,
+        "eria": 1,
+        "erias": 2,
+        "espalh": 1,
+        "est": 1,
+        "limitac": 1,
+        "mat": 3,
+        "n": 6,
+        "o": 1,
+        "oes": 1,
+        "per": 2,
+        "s": 5,
+        "ser": 1,
+        "t": 1,
+        "tamb": 1,
+        "trˆes": 1,
+        "umero": 1,
+        "vocˆe": 18,
+        "ıodo": 2,
+        "ıpica": 1
+      },
+      "markdown_characters": 2638
     },
     {
       "pdf_page": 8,
       "native_characters": 1361,
       "method": "native",
       "tables_detected": 0,
-      "warnings": [],
-      "adjustments": [],
+      "warnings": [
+        "Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa."
+      ],
+      "adjustments": [
+        {
+          "page": 8,
+          "old": "c¸",
+          "new": "ç",
+          "count": 2
+        },
+        {
+          "page": 8,
+          "old": "´a",
+          "new": "á",
+          "count": 2
+        },
+        {
+          "page": 8,
+          "old": "´e",
+          "new": "é",
+          "count": 8
+        },
+        {
+          "page": 8,
+          "old": "´o",
+          "new": "ó"
+        },
+        {
+          "page": 8,
+          "old": "´ı",
+          "new": "í",
+          "count": 3
+        },
+        {
+          "page": 8,
+          "old": "ˆe",
+          "new": "ê",
+          "count": 6
+        },
+        {
+          "page": 8,
+          "old": "˜a",
+          "new": "ã",
+          "count": 5
+        }
+      ],
       "ocr": [],
-      "native_word_coverage": 1.0,
-      "missing_native_tokens": {},
-      "markdown_characters": 1378
+      "native_word_coverage": 0.80165,
+      "missing_native_tokens": {
+        "a": 2,
+        "ao": 5,
+        "arios": 2,
+        "calend": 1,
+        "diferenc": 1,
+        "dˆe": 1,
+        "edio": 3,
+        "ent": 1,
+        "eria": 3,
+        "erias": 2,
+        "fac": 1,
+        "m": 3,
+        "mat": 5,
+        "n": 3,
+        "oprio": 1,
+        "per": 1,
+        "pr": 1,
+        "s": 1,
+        "t": 2,
+        "v": 1,
+        "vocˆe": 5,
+        "ıodo": 1,
+        "ıpica": 2
+      },
+      "markdown_characters": 1351
     },
     {
       "pdf_page": 9,
       "native_characters": 1761,
       "method": "native",
       "tables_detected": 0,
-      "warnings": [],
-      "adjustments": [],
+      "warnings": [
+        "Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa."
+      ],
+      "adjustments": [
+        {
+          "page": 9,
+          "old": "c¸",
+          "new": "ç",
+          "count": 13
+        },
+        {
+          "page": 9,
+          "old": "´a",
+          "new": "á",
+          "count": 3
+        },
+        {
+          "page": 9,
+          "old": "´e",
+          "new": "é"
+        },
+        {
+          "page": 9,
+          "old": "´o",
+          "new": "ó",
+          "count": 2
+        },
+        {
+          "page": 9,
+          "old": "´u",
+          "new": "ú"
+        },
+        {
+          "page": 9,
+          "old": "´ı",
+          "new": "í",
+          "count": 3
+        },
+        {
+          "page": 9,
+          "old": "ˆe",
+          "new": "ê",
+          "count": 9
+        },
+        {
+          "page": 9,
+          "old": "˜a",
+          "new": "ã",
+          "count": 7
+        },
+        {
+          "page": 9,
+          "old": "˜o",
+          "new": "õ",
+          "count": 13
+        }
+      ],
       "ocr": [],
-      "native_word_coverage": 1.0,
-      "missing_native_tokens": {},
-      "markdown_characters": 1803
+      "native_word_coverage": 0.76873,
+      "missing_native_tokens": {
+        "a": 3,
+        "abreviac": 4,
+        "anotac": 5,
+        "ao": 7,
+        "ar": 1,
+        "atenc": 1,
+        "aximo": 1,
+        "comec": 1,
+        "consequˆencia": 1,
+        "dif": 1,
+        "discuss": 1,
+        "e": 1,
+        "ent": 1,
+        "est": 3,
+        "exigir": 1,
+        "forc": 1,
+        "laborat": 1,
+        "m": 1,
+        "n": 1,
+        "oes": 13,
+        "oricos": 1,
+        "orio": 1,
+        "poss": 2,
+        "raz": 1,
+        "s": 2,
+        "situac": 1,
+        "sugest": 1,
+        "te": 1,
+        "tˆem": 1,
+        "ultimos": 1,
+        "vocˆe": 7,
+        "ıcil": 1,
+        "ıvel": 2
+      },
+      "markdown_characters": 1751
     },
     {
       "pdf_page": 10,
       "native_characters": 844,
       "method": "native",
       "tables_detected": 0,
-      "warnings": [],
-      "adjustments": [],
+      "warnings": [
+        "Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa."
+      ],
+      "adjustments": [
+        {
+          "page": 10,
+          "old": "ABREVIAC¸AO**<sup>**˜**</sup>",
+          "new": "ABREVIAÇÃO**"
+        },
+        {
+          "page": 10,
+          "old": "c¸",
+          "new": "ç",
+          "count": 8
+        },
+        {
+          "page": 10,
+          "old": "`a",
+          "new": "à",
+          "count": 2
+        },
+        {
+          "page": 10,
+          "old": "´a",
+          "new": "á",
+          "count": 2
+        },
+        {
+          "page": 10,
+          "old": "´o",
+          "new": "ó",
+          "count": 6
+        },
+        {
+          "page": 10,
+          "old": "´ı",
+          "new": "í",
+          "count": 9
+        },
+        {
+          "page": 10,
+          "old": "˜a",
+          "new": "ã",
+          "count": 9
+        }
+      ],
       "ocr": [],
-      "native_word_coverage": 1.0,
-      "missing_native_tokens": {},
-      "markdown_characters": 885
+      "native_word_coverage": 0.61905,
+      "missing_native_tokens": {
+        "a": 1,
+        "abreviac": 2,
+        "afirmac": 1,
+        "ao": 10,
+        "ario": 1,
+        "as": 2,
+        "computac": 1,
+        "descric": 1,
+        "func": 1,
+        "h": 1,
+        "l": 8,
+        "n": 1,
+        "necess": 1,
+        "negac": 1,
+        "ogico": 6,
+        "poss": 1,
+        "proposic": 1,
+        "relac": 1,
+        "s": 6,
+        "ımbolo": 6,
+        "ıng": 1,
+        "ıngua": 1,
+        "ıvel": 1
+      },
+      "markdown_characters": 832
     },
     {
       "pdf_page": 11,
       "native_characters": 2751,
       "method": "native",
       "tables_detected": 0,
-      "warnings": [],
-      "adjustments": [],
+      "warnings": [
+        "Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa."
+      ],
+      "adjustments": [
+        {
+          "page": 11,
+          "old": "E muito f´acil<sup>´</sup>",
+          "new": "É muito f´acil"
+        },
+        {
+          "page": 11,
+          "old": "c¸",
+          "new": "ç",
+          "count": 15
+        },
+        {
+          "page": 11,
+          "old": "`a",
+          "new": "à"
+        },
+        {
+          "page": 11,
+          "old": "´a",
+          "new": "á",
+          "count": 16
+        },
+        {
+          "page": 11,
+          "old": "´e",
+          "new": "é",
+          "count": 13
+        },
+        {
+          "page": 11,
+          "old": "´o",
+          "new": "ó",
+          "count": 3
+        },
+        {
+          "page": 11,
+          "old": "´u",
+          "new": "ú",
+          "count": 2
+        },
+        {
+          "page": 11,
+          "old": "´ı",
+          "new": "í",
+          "count": 6
+        },
+        {
+          "page": 11,
+          "old": "ˆe",
+          "new": "ê",
+          "count": 20
+        },
+        {
+          "page": 11,
+          "old": "ˆo",
+          "new": "ô"
+        },
+        {
+          "page": 11,
+          "old": "˜a",
+          "new": "ã",
+          "count": 17
+        },
+        {
+          "page": 11,
+          "old": "˜o",
+          "new": "õ",
+          "count": 7
+        }
+      ],
       "ocr": [],
-      "native_word_coverage": 1.0,
-      "missing_native_tokens": {},
-      "markdown_characters": 2834
+      "native_word_coverage": 0.72,
+      "missing_native_tokens": {
+        "a": 11,
+        "abio": 1,
+        "abreviac": 3,
+        "acil": 1,
+        "al": 1,
+        "am": 1,
+        "an": 1,
+        "anotac": 4,
+        "ao": 17,
+        "ario": 3,
+        "arios": 2,
+        "at": 1,
+        "aximo": 1,
+        "coloc": 1,
+        "coment": 5,
+        "delimit": 1,
+        "discuss": 1,
+        "e": 11,
+        "ecnica": 1,
+        "em": 2,
+        "esquecer": 1,
+        "est": 1,
+        "explicac": 1,
+        "f": 1,
+        "fac": 3,
+        "fazˆe": 2,
+        "ficar": 2,
+        "haver": 1,
+        "ileg": 2,
+        "inaud": 1,
+        "inglˆes": 1,
+        "leg": 1,
+        "lˆe": 2,
+        "m": 1,
+        "metrˆo": 1,
+        "n": 7,
+        "o": 1,
+        "oes": 7,
+        "opc": 1,
+        "oprias": 1,
+        "organizac": 2,
+        "osito": 1,
+        "poder": 1,
+        "poss": 1,
+        "pr": 1,
+        "prop": 1,
+        "raz": 3,
+        "s": 2,
+        "sec": 1,
+        "t": 2,
+        "tamb": 1,
+        "ultima": 1,
+        "uncios": 1,
+        "ver": 1,
+        "vocˆe": 15,
+        "ıtulo": 1,
+        "ıveis": 1,
+        "ıvel": 4
+      },
+      "markdown_characters": 2721
     },
     {
       "pdf_page": 12,
       "native_characters": 2170,
       "method": "native",
       "tables_detected": 0,
-      "warnings": [],
-      "adjustments": [],
+      "warnings": [
+        "Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa."
+      ],
+      "adjustments": [
+        {
+          "page": 12,
+          "old": "c¸",
+          "new": "ç",
+          "count": 9
+        },
+        {
+          "page": 12,
+          "old": "´a",
+          "new": "á",
+          "count": 8
+        },
+        {
+          "page": 12,
+          "old": "´e",
+          "new": "é",
+          "count": 6
+        },
+        {
+          "page": 12,
+          "old": "´o",
+          "new": "ó",
+          "count": 8
+        },
+        {
+          "page": 12,
+          "old": "´u",
+          "new": "ú"
+        },
+        {
+          "page": 12,
+          "old": "´ı",
+          "new": "í",
+          "count": 4
+        },
+        {
+          "page": 12,
+          "old": "ˆe",
+          "new": "ê",
+          "count": 11
+        },
+        {
+          "page": 12,
+          "old": "˜a",
+          "new": "ã",
+          "count": 9
+        },
+        {
+          "page": 12,
+          "old": "˜o",
+          "new": "õ",
+          "count": 9
+        }
+      ],
       "ocr": [],
-      "native_word_coverage": 1.0,
-      "missing_native_tokens": {},
-      "markdown_characters": 2214
+      "native_word_coverage": 0.75567,
+      "missing_native_tokens": {
+        "a": 4,
+        "al": 1,
+        "alas": 1,
+        "anotac": 8,
+        "ao": 9,
+        "apido": 1,
+        "as": 1,
+        "at": 1,
+        "aveis": 1,
+        "contˆem": 1,
+        "copi": 1,
+        "d": 1,
+        "deix": 1,
+        "destac": 1,
+        "e": 4,
+        "em": 1,
+        "encontrar": 1,
+        "ent": 2,
+        "eria": 1,
+        "est": 1,
+        "estud": 1,
+        "incompreens": 1,
+        "l": 1,
+        "leg": 2,
+        "mat": 1,
+        "mem": 1,
+        "n": 4,
+        "oes": 9,
+        "ogica": 1,
+        "opicos": 3,
+        "oria": 1,
+        "otimo": 1,
+        "oxima": 2,
+        "perdˆe": 1,
+        "poss": 1,
+        "pr": 2,
+        "preferˆencia": 1,
+        "r": 1,
+        "s": 2,
+        "separ": 1,
+        "subsec": 1,
+        "t": 3,
+        "tr": 1,
+        "uvidas": 1,
+        "vocˆe": 8,
+        "ıveis": 3,
+        "ıvel": 1
+      },
+      "markdown_characters": 2149
     },
     {
       "pdf_page": 13,
       "native_characters": 2893,
       "method": "native",
       "tables_detected": 0,
-      "warnings": [],
-      "adjustments": [],
+      "warnings": [
+        "Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa."
+      ],
+      "adjustments": [
+        {
+          "page": 13,
+          "old": "c¸",
+          "new": "ç",
+          "count": 7
+        },
+        {
+          "page": 13,
+          "old": "´a",
+          "new": "á",
+          "count": 6
+        },
+        {
+          "page": 13,
+          "old": "´e",
+          "new": "é",
+          "count": 4
+        },
+        {
+          "page": 13,
+          "old": "´o",
+          "new": "ó",
+          "count": 2
+        },
+        {
+          "page": 13,
+          "old": "´ı",
+          "new": "í"
+        },
+        {
+          "page": 13,
+          "old": "ˆe",
+          "new": "ê",
+          "count": 6
+        },
+        {
+          "page": 13,
+          "old": "˜a",
+          "new": "ã",
+          "count": 13
+        },
+        {
+          "page": 13,
+          "old": "˜o",
+          "new": "õ",
+          "count": 4
+        }
+      ],
       "ocr": [],
-      "native_word_coverage": 1.0,
-      "missing_native_tokens": {},
-      "markdown_characters": 2956
+      "native_word_coverage": 0.86573,
+      "missing_native_tokens": {
+        "a": 8,
+        "al": 1,
+        "anotac": 3,
+        "ao": 13,
+        "at": 1,
+        "coloc": 1,
+        "compreens": 1,
+        "distra": 1,
+        "dobr": 1,
+        "e": 3,
+        "em": 1,
+        "ent": 1,
+        "fac": 1,
+        "forc": 1,
+        "informac": 1,
+        "m": 1,
+        "n": 6,
+        "oes": 4,
+        "olh": 1,
+        "osito": 1,
+        "otimos": 1,
+        "procur": 1,
+        "prop": 1,
+        "raz": 1,
+        "recomendac": 1,
+        "s": 1,
+        "segur": 1,
+        "servir": 1,
+        "t": 1,
+        "vocˆe": 6,
+        "ı": 1
+      },
+      "markdown_characters": 2913
     },
     {
       "pdf_page": 14,
       "native_characters": 1399,
       "method": "native",
       "tables_detected": 0,
-      "warnings": [],
-      "adjustments": [],
+      "warnings": [
+        "Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa."
+      ],
+      "adjustments": [
+        {
+          "page": 14,
+          "old": "c¸",
+          "new": "ç",
+          "count": 2
+        },
+        {
+          "page": 14,
+          "old": "`a",
+          "new": "à",
+          "count": 3
+        },
+        {
+          "page": 14,
+          "old": "´a",
+          "new": "á",
+          "count": 4
+        },
+        {
+          "page": 14,
+          "old": "´e",
+          "new": "é",
+          "count": 2
+        },
+        {
+          "page": 14,
+          "old": "´o",
+          "new": "ó",
+          "count": 2
+        },
+        {
+          "page": 14,
+          "old": "´u",
+          "new": "ú",
+          "count": 2
+        },
+        {
+          "page": 14,
+          "old": "´ı",
+          "new": "í"
+        },
+        {
+          "page": 14,
+          "old": "ˆe",
+          "new": "ê",
+          "count": 7
+        },
+        {
+          "page": 14,
+          "old": "˜a",
+          "new": "ã",
+          "count": 7
+        },
+        {
+          "page": 14,
+          "old": "˜o",
+          "new": "õ",
+          "count": 2
+        }
+      ],
       "ocr": [],
-      "native_word_coverage": 1.0,
-      "missing_native_tokens": {},
-      "markdown_characters": 1449
+      "native_word_coverage": 0.80645,
+      "missing_native_tokens": {
+        "a": 5,
+        "ag": 1,
+        "anotac": 2,
+        "ao": 7,
+        "as": 1,
+        "dispon": 1,
+        "e": 1,
+        "egias": 1,
+        "est": 1,
+        "estrat": 1,
+        "in": 1,
+        "lˆe": 1,
+        "m": 2,
+        "n": 4,
+        "oes": 2,
+        "oprias": 2,
+        "p": 1,
+        "pr": 2,
+        "salv": 1,
+        "ser": 1,
+        "trat": 1,
+        "uteis": 2,
+        "vocˆe": 6,
+        "ıveis": 1
+      },
+      "markdown_characters": 1417
     },
     {
       "pdf_page": 15,
       "native_characters": 1802,
       "method": "native",
       "tables_detected": 0,
-      "warnings": [],
-      "adjustments": [],
+      "warnings": [
+        "Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa."
+      ],
+      "adjustments": [
+        {
+          "page": 15,
+          "old": "E tentador deixar para fazer a lic¸˜ao<sup>´</sup>",
+          "new": "É tentador deixar para fazer a lic¸˜ao"
+        },
+        {
+          "page": 15,
+          "old": "1. E melhor terminar logo, e ter tempo para fazer tudo. Se vocˆe adiar, pode descobrir que<sup>´</sup>",
+          "new": "1. É melhor terminar logo, e ter tempo para fazer tudo. Se vocˆe adiar, pode descobrir que"
+        },
+        {
+          "page": 15,
+          "old": "Qando",
+          "new": "Quando"
+        },
+        {
+          "page": 15,
+          "old": "c¸",
+          "new": "ç",
+          "count": 8
+        },
+        {
+          "page": 15,
+          "old": "´a",
+          "new": "á",
+          "count": 7
+        },
+        {
+          "page": 15,
+          "old": "´e",
+          "new": "é",
+          "count": 11
+        },
+        {
+          "page": 15,
+          "old": "´u",
+          "new": "ú",
+          "count": 2
+        },
+        {
+          "page": 15,
+          "old": "´ı",
+          "new": "í",
+          "count": 7
+        },
+        {
+          "page": 15,
+          "old": "ˆe",
+          "new": "ê",
+          "count": 8
+        },
+        {
+          "page": 15,
+          "old": "˜a",
+          "new": "ã",
+          "count": 14
+        },
+        {
+          "page": 15,
+          "old": "˜o",
+          "new": "õ",
+          "count": 4
+        }
+      ],
       "ocr": [],
-      "native_word_coverage": 1.0,
-      "missing_native_tokens": {},
-      "markdown_characters": 1866
+      "native_word_coverage": 0.71347,
+      "missing_native_tokens": {
+        "a": 7,
+        "aceis": 1,
+        "ao": 14,
+        "apido": 1,
+        "at": 2,
+        "comec": 1,
+        "dif": 4,
+        "distrac": 1,
+        "e": 8,
+        "en": 1,
+        "ergico": 1,
+        "erias": 4,
+        "est": 1,
+        "f": 1,
+        "h": 1,
+        "imposs": 2,
+        "j": 1,
+        "lic": 5,
+        "m": 1,
+        "mat": 4,
+        "n": 5,
+        "oes": 4,
+        "ouc": 1,
+        "poss": 1,
+        "precisar": 1,
+        "qando": 1,
+        "quest": 2,
+        "r": 1,
+        "raz": 2,
+        "sen": 1,
+        "ter": 1,
+        "ultimo": 1,
+        "usica": 1,
+        "v": 1,
+        "ver": 1,
+        "vocˆe": 8,
+        "ıceis": 3,
+        "ıcil": 1,
+        "ıvel": 3
+      },
+      "markdown_characters": 1782
     },
     {
       "pdf_page": 16,
@@ -240,7 +1289,8 @@
       "method": "ocr_full_page",
       "tables_detected": 0,
       "warnings": [
-        "OCR automático: conferir integralmente; pode haver fotografia ou página sem texto."
+        "OCR automático: conferir integralmente; pode haver fotografia ou página sem texto.",
+        "Conferida contra o PDF original (11/12/2026): página em branco separadora de capítulo (0 caracteres nativos, 0 imagens)."
       ],
       "adjustments": [],
       "ocr": [
@@ -260,96 +1310,536 @@
       "method": "native",
       "tables_detected": 0,
       "warnings": [
+        "Conferida contra o PDF original (11/12/2026): texto nativo sem imagens. O algoritmo de leitura em bloco de código vem do PDF com as palavras coladas e acentos soltos (ex.: IFvoc^eaindan~aoaentende,THEN); foi transcrito em `replacements` com espaços e acentos, sem acrescentar palavras.",
         "Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa."
       ],
-      "adjustments": [],
+      "adjustments": [
+        {
+          "page": 17,
+          "old": "```\nWHILErestarumafraseparaler,DO:\n```\n\n```\nBEGIN{while}\nLeia-a,LENTAMENTE;\nCasovoc^en~aoaentenda,THEN\nBEGIN{if}\n```\n\n```\nreleiaomaterialqueprecedeafrase,LENTAMENTE;\n```\n\n```\nreleiaafraseincompreens´ıvel,LENTAMENTE;\n```\n\n```\nIFvoc^eaindan~aoaentende,THEN\n```\n\n```\npe¸caumamigoparalheexplicar;\n```\n\n```\nIFvoc^eaindan~aoaentende,THEN\n```\n\n```\npe¸caaomonitordadisciplinaparalheexplicar;\n```\n\n```\nIFvoc^eaindan~aoaentende,THEN\n```\n\n```\npe¸caaoprofessorparalheexplicar;\n```\n\n- `IF voc^e estiver num curso de p´os gradua¸c~ao e ainda n~ao entender, THEN escreva um artigo sobre o tema (!)` \n\n- `END { if }` \n\n```\nEND;{while}\n```",
+          "new": "```\nWHILE restar uma frase para ler, DO:\nBEGIN {while}\n    Leia-a, LENTAMENTE;\n    Caso você não a entenda, THEN\n    BEGIN {if}\n        releia o material que precede a frase, LENTAMENTE;\n        releia a frase incompreensível, LENTAMENTE;\n        IF você ainda não a entende, THEN\n            peça um amigo para lhe explicar;\n        IF você ainda não a entende, THEN\n            peça ao monitor da disciplina para lhe explicar;\n        IF você ainda não a entende, THEN\n            peça ao professor para lhe explicar;\n        IF você estiver num curso de pós graduação e ainda não entender, THEN escreva um artigo sobre o tema (!)\n    END {if}\nEND {while}\n```"
+        },
+        {
+          "page": 17,
+          "old": "Qando",
+          "new": "Quando"
+        },
+        {
+          "page": 17,
+          "old": "c¸",
+          "new": "ç",
+          "count": 3
+        },
+        {
+          "page": 17,
+          "old": "´a",
+          "new": "á",
+          "count": 3
+        },
+        {
+          "page": 17,
+          "old": "´e",
+          "new": "é",
+          "count": 4
+        },
+        {
+          "page": 17,
+          "old": "ˆe",
+          "new": "ê",
+          "count": 7
+        },
+        {
+          "page": 17,
+          "old": "˜a",
+          "new": "ã",
+          "count": 9
+        }
+      ],
       "ocr": [],
-      "native_word_coverage": 0.79762,
+      "native_word_coverage": 0.79167,
       "missing_native_tokens": {
-        "a": 6,
-        "ainda": 3,
-        "amigo": 1,
-        "ao": 6,
+        "a": 1,
+        "ao": 15,
+        "at": 1,
+        "atico": 1,
+        "avel": 1,
+        "c": 1,
         "ca": 3,
-        "caso": 1,
-        "da": 1,
-        "disciplina": 1,
-        "e": 4,
-        "entenda": 1,
-        "entende": 3,
-        "explicar": 3,
-        "frase": 3,
-        "if": 3,
+        "did": 1,
+        "e": 9,
+        "ent": 1,
+        "est": 1,
+        "excec": 1,
+        "ficc": 1,
+        "gradua": 1,
         "incompreens": 1,
-        "ler": 1,
-        "lhe": 3,
-        "material": 1,
-        "monitor": 1,
-        "n": 4,
-        "o": 1,
-        "para": 4,
-        "precede": 1,
-        "professor": 1,
-        "que": 1,
-        "releia": 2,
-        "restar": 1,
-        "um": 1,
-        "uma": 1,
-        "voc": 4,
-        "while": 1
+        "ineg": 1,
+        "jarg": 1,
+        "n": 8,
+        "os": 1,
+        "p": 1,
+        "pe": 3,
+        "qando": 1,
+        "redac": 1,
+        "vis": 1,
+        "voc": 5,
+        "vocˆe": 7,
+        "ıvel": 1
       },
-      "markdown_characters": 1876
+      "markdown_characters": 1892
     },
     {
       "pdf_page": 18,
       "native_characters": 2720,
       "method": "native",
       "tables_detected": 0,
-      "warnings": [],
-      "adjustments": [],
+      "warnings": [
+        "Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa."
+      ],
+      "adjustments": [
+        {
+          "page": 18,
+          "old": "E sempre muito melhor mostrar ao professor o que vocˆe<sup>´</sup>",
+          "new": "É sempre muito melhor mostrar ao professor o que vocˆe"
+        },
+        {
+          "page": 18,
+          "old": "c¸",
+          "new": "ç",
+          "count": 8
+        },
+        {
+          "page": 18,
+          "old": "´a",
+          "new": "á",
+          "count": 11
+        },
+        {
+          "page": 18,
+          "old": "´e",
+          "new": "é",
+          "count": 6
+        },
+        {
+          "page": 18,
+          "old": "´o",
+          "new": "ó",
+          "count": 3
+        },
+        {
+          "page": 18,
+          "old": "´ı",
+          "new": "í"
+        },
+        {
+          "page": 18,
+          "old": "ˆe",
+          "new": "ê",
+          "count": 16
+        },
+        {
+          "page": 18,
+          "old": "˜a",
+          "new": "ã",
+          "count": 20
+        },
+        {
+          "page": 18,
+          "old": "˜o",
+          "new": "õ",
+          "count": 2
+        }
+      ],
       "ocr": [],
-      "native_word_coverage": 1.0,
-      "missing_native_tokens": {},
-      "markdown_characters": 2767
+      "native_word_coverage": 0.79046,
+      "missing_native_tokens": {
+        "a": 9,
+        "acil": 1,
+        "ajud": 1,
+        "ao": 20,
+        "arios": 1,
+        "at": 1,
+        "aticas": 1,
+        "chegar": 1,
+        "cient": 1,
+        "coment": 1,
+        "d": 1,
+        "declarac": 3,
+        "e": 6,
+        "em": 1,
+        "ent": 4,
+        "explicac": 1,
+        "f": 1,
+        "forc": 1,
+        "h": 2,
+        "haver": 1,
+        "informac": 1,
+        "ir": 1,
+        "j": 1,
+        "lˆe": 2,
+        "matem": 1,
+        "mostr": 1,
+        "n": 8,
+        "notac": 1,
+        "oes": 2,
+        "oxima": 3,
+        "pr": 3,
+        "quˆe": 1,
+        "s": 2,
+        "sec": 1,
+        "tamb": 1,
+        "trˆes": 1,
+        "vocˆe": 12,
+        "ıficas": 1
+      },
+      "markdown_characters": 2688
     },
     {
       "pdf_page": 19,
       "native_characters": 2796,
       "method": "native",
       "tables_detected": 0,
-      "warnings": [],
-      "adjustments": [],
+      "warnings": [
+        "Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa."
+      ],
+      "adjustments": [
+        {
+          "page": 19,
+          "old": "As vezes,<sup>`</sup>",
+          "new": "Às vezes,"
+        },
+        {
+          "page": 19,
+          "old": "c¸",
+          "new": "ç",
+          "count": 3
+        },
+        {
+          "page": 19,
+          "old": "´a",
+          "new": "á",
+          "count": 9
+        },
+        {
+          "page": 19,
+          "old": "´e",
+          "new": "é",
+          "count": 15
+        },
+        {
+          "page": 19,
+          "old": "´o",
+          "new": "ó",
+          "count": 2
+        },
+        {
+          "page": 19,
+          "old": "´u",
+          "new": "ú",
+          "count": 2
+        },
+        {
+          "page": 19,
+          "old": "ˆa",
+          "new": "â"
+        },
+        {
+          "page": 19,
+          "old": "ˆe",
+          "new": "ê",
+          "count": 8
+        },
+        {
+          "page": 19,
+          "old": "˜a",
+          "new": "ã",
+          "count": 6
+        }
+      ],
       "ocr": [],
-      "native_word_coverage": 1.0,
-      "missing_native_tokens": {},
-      "markdown_characters": 2892
+      "native_word_coverage": 0.84504,
+      "missing_native_tokens": {
+        "a": 4,
+        "adas": 1,
+        "agina": 3,
+        "aginas": 1,
+        "al": 2,
+        "ao": 6,
+        "apis": 1,
+        "arias": 1,
+        "as": 1,
+        "atenc": 1,
+        "bagunc": 1,
+        "comec": 1,
+        "dinˆamica": 1,
+        "e": 7,
+        "ecnica": 4,
+        "em": 4,
+        "ent": 1,
+        "est": 1,
+        "in": 1,
+        "l": 1,
+        "n": 4,
+        "o": 1,
+        "osito": 1,
+        "p": 4,
+        "prop": 1,
+        "ren": 1,
+        "s": 1,
+        "super": 1,
+        "t": 4,
+        "tamb": 2,
+        "tender": 1,
+        "umidas": 1,
+        "util": 1,
+        "v": 1,
+        "vocˆe": 8
+      },
+      "markdown_characters": 2834
     },
     {
       "pdf_page": 20,
       "native_characters": 2747,
       "method": "native",
       "tables_detected": 0,
-      "warnings": [],
-      "adjustments": [],
+      "warnings": [
+        "Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa."
+      ],
+      "adjustments": [
+        {
+          "page": 20,
+          "old": "( As<sup>`</sup> vezes",
+          "new": "( Às vezes"
+        },
+        {
+          "page": 20,
+          "old": "c¸",
+          "new": "ç",
+          "count": 9
+        },
+        {
+          "page": 20,
+          "old": "`a",
+          "new": "à"
+        },
+        {
+          "page": 20,
+          "old": "´a",
+          "new": "á",
+          "count": 23
+        },
+        {
+          "page": 20,
+          "old": "´e",
+          "new": "é",
+          "count": 9
+        },
+        {
+          "page": 20,
+          "old": "´o",
+          "new": "ó",
+          "count": 2
+        },
+        {
+          "page": 20,
+          "old": "´u",
+          "new": "ú",
+          "count": 3
+        },
+        {
+          "page": 20,
+          "old": "´ı",
+          "new": "í",
+          "count": 4
+        },
+        {
+          "page": 20,
+          "old": "ˆe",
+          "new": "ê",
+          "count": 12
+        },
+        {
+          "page": 20,
+          "old": "˜a",
+          "new": "ã",
+          "count": 7
+        },
+        {
+          "page": 20,
+          "old": "˜o",
+          "new": "õ",
+          "count": 2
+        }
+      ],
       "ocr": [],
-      "native_word_coverage": 1.0,
-      "missing_native_tokens": {},
-      "markdown_characters": 2798
+      "native_word_coverage": 0.78378,
+      "missing_native_tokens": {
+        "a": 9,
+        "abico": 1,
+        "agina": 4,
+        "al": 1,
+        "anotac": 2,
+        "ao": 7,
+        "apida": 1,
+        "apis": 1,
+        "ar": 2,
+        "aria": 1,
+        "ario": 7,
+        "arios": 2,
+        "as": 1,
+        "at": 1,
+        "citac": 2,
+        "comec": 1,
+        "coment": 8,
+        "consciˆencia": 2,
+        "e": 5,
+        "ecnica": 1,
+        "em": 2,
+        "encontr": 2,
+        "ent": 2,
+        "espac": 1,
+        "etodo": 1,
+        "excec": 1,
+        "fac": 1,
+        "h": 1,
+        "hist": 1,
+        "l": 1,
+        "lev": 1,
+        "liter": 1,
+        "m": 1,
+        "n": 2,
+        "necess": 1,
+        "o": 1,
+        "oes": 2,
+        "oria": 1,
+        "orio": 1,
+        "p": 4,
+        "pec": 1,
+        "permitir": 1,
+        "r": 1,
+        "raz": 1,
+        "referˆencias": 1,
+        "relat": 1,
+        "t": 1,
+        "tamb": 1,
+        "tˆem": 1,
+        "umero": 1,
+        "us": 1,
+        "util": 2,
+        "vocˆe": 8,
+        "ındice": 4
+      },
+      "markdown_characters": 2714
     },
     {
       "pdf_page": 21,
       "native_characters": 1852,
       "method": "native",
       "tables_detected": 0,
-      "warnings": [],
-      "adjustments": [],
+      "warnings": [
+        "Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa."
+      ],
+      "adjustments": [
+        {
+          "page": 21,
+          "old": "metodo lento e ativo´ .</u>",
+          "new": "método lento e ativo.</u>"
+        },
+        {
+          "page": 21,
+          "old": "c¸",
+          "new": "ç",
+          "count": 9
+        },
+        {
+          "page": 21,
+          "old": "´a",
+          "new": "á",
+          "count": 10
+        },
+        {
+          "page": 21,
+          "old": "´e",
+          "new": "é",
+          "count": 5
+        },
+        {
+          "page": 21,
+          "old": "´u",
+          "new": "ú",
+          "count": 5
+        },
+        {
+          "page": 21,
+          "old": "´ı",
+          "new": "í"
+        },
+        {
+          "page": 21,
+          "old": "ˆe",
+          "new": "ê",
+          "count": 11
+        },
+        {
+          "page": 21,
+          "old": "˜a",
+          "new": "ã",
+          "count": 15
+        },
+        {
+          "page": 21,
+          "old": "˜o",
+          "new": "õ",
+          "count": 3
+        }
+      ],
       "ocr": [],
-      "native_word_coverage": 0.99432,
+      "native_word_coverage": 0.75568,
       "missing_native_tokens": {
+        "a": 5,
+        "adaptac": 3,
+        "aficas": 1,
+        "ajud": 1,
+        "al": 2,
+        "ao": 15,
+        "apreci": 1,
+        "aria": 1,
+        "as": 1,
+        "atenc": 1,
+        "atica": 1,
+        "audio": 2,
+        "cinematogr": 2,
+        "conte": 1,
+        "divers": 1,
+        "e": 1,
+        "ecnicas": 2,
+        "em": 2,
+        "ent": 2,
+        "est": 1,
         "etodo": 1,
-        "m": 1
+        "excec": 1,
+        "ficc": 1,
+        "interrupc": 1,
+        "j": 1,
+        "liter": 1,
+        "lˆe": 2,
+        "m": 1,
+        "n": 4,
+        "noc": 1,
+        "oes": 3,
+        "pec": 1,
+        "s": 2,
+        "ser": 1,
+        "t": 2,
+        "udo": 1,
+        "uteis": 1,
+        "util": 3,
+        "v": 1,
+        "vers": 1,
+        "vocˆe": 9,
+        "ıdeo": 1
       },
-      "markdown_characters": 1888
+      "markdown_characters": 1827
     },
     {
       "pdf_page": 22,
@@ -357,7 +1847,8 @@
       "method": "ocr_full_page",
       "tables_detected": 0,
       "warnings": [
-        "OCR automático: conferir integralmente; pode haver fotografia ou página sem texto."
+        "OCR automático: conferir integralmente; pode haver fotografia ou página sem texto.",
+        "Conferida contra o PDF original (11/12/2026): página em branco separadora de capítulo (0 caracteres nativos, 0 imagens)."
       ],
       "adjustments": [],
       "ocr": [
@@ -376,12 +1867,90 @@
       "native_characters": 1006,
       "method": "native",
       "tables_detected": 0,
-      "warnings": [],
-      "adjustments": [],
+      "warnings": [
+        "Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa."
+      ],
+      "adjustments": [
+        {
+          "page": 23,
+          "old": "c¸",
+          "new": "ç",
+          "count": 6
+        },
+        {
+          "page": 23,
+          "old": "´a",
+          "new": "á",
+          "count": 2
+        },
+        {
+          "page": 23,
+          "old": "´e",
+          "new": "é",
+          "count": 3
+        },
+        {
+          "page": 23,
+          "old": "´o",
+          "new": "ó",
+          "count": 2
+        },
+        {
+          "page": 23,
+          "old": "´ı",
+          "new": "í",
+          "count": 3
+        },
+        {
+          "page": 23,
+          "old": "ˆa",
+          "new": "â"
+        },
+        {
+          "page": 23,
+          "old": "ˆe",
+          "new": "ê",
+          "count": 8
+        },
+        {
+          "page": 23,
+          "old": "˜a",
+          "new": "ã",
+          "count": 8
+        }
+      ],
       "ocr": [],
-      "native_word_coverage": 1.0,
-      "missing_native_tokens": {},
-      "markdown_characters": 1025
+      "native_word_coverage": 0.74737,
+      "missing_native_tokens": {
+        "a": 2,
+        "al": 1,
+        "ao": 8,
+        "at": 1,
+        "atica": 1,
+        "avel": 1,
+        "c": 2,
+        "circunstˆancias": 1,
+        "ciˆencias": 1,
+        "e": 2,
+        "em": 1,
+        "ent": 1,
+        "exerc": 2,
+        "fac": 2,
+        "fazˆe": 1,
+        "improv": 1,
+        "l": 1,
+        "lic": 3,
+        "matem": 1,
+        "n": 3,
+        "opia": 1,
+        "opias": 1,
+        "perdˆe": 1,
+        "soluc": 1,
+        "vocˆe": 5,
+        "ıcios": 2,
+        "ınguas": 1
+      },
+      "markdown_characters": 992
     },
     {
       "pdf_page": 24,
@@ -389,7 +1958,8 @@
       "method": "ocr_full_page",
       "tables_detected": 0,
       "warnings": [
-        "OCR automático: conferir integralmente; pode haver fotografia ou página sem texto."
+        "OCR automático: conferir integralmente; pode haver fotografia ou página sem texto.",
+        "Conferida contra o PDF original (11/12/2026): página em branco separadora de capítulo (0 caracteres nativos, 0 imagens)."
       ],
       "adjustments": [],
       "ocr": [
@@ -408,12 +1978,92 @@
       "native_characters": 2128,
       "method": "native",
       "tables_detected": 0,
-      "warnings": [],
-      "adjustments": [],
+      "warnings": [
+        "Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa."
+      ],
+      "adjustments": [
+        {
+          "page": 25,
+          "old": "Qando",
+          "new": "Quando"
+        },
+        {
+          "page": 25,
+          "old": "c¸",
+          "new": "ç"
+        },
+        {
+          "page": 25,
+          "old": "´E",
+          "new": "É"
+        },
+        {
+          "page": 25,
+          "old": "´a",
+          "new": "á",
+          "count": 2
+        },
+        {
+          "page": 25,
+          "old": "´e",
+          "new": "é",
+          "count": 3
+        },
+        {
+          "page": 25,
+          "old": "´u",
+          "new": "ú"
+        },
+        {
+          "page": 25,
+          "old": "´ı",
+          "new": "í"
+        },
+        {
+          "page": 25,
+          "old": "ˆe",
+          "new": "ê",
+          "count": 14
+        },
+        {
+          "page": 25,
+          "old": "˜a",
+          "new": "ã",
+          "count": 11
+        },
+        {
+          "page": 25,
+          "old": "˜o",
+          "new": "õ"
+        }
+      ],
       "ocr": [],
-      "native_word_coverage": 1.0,
-      "missing_native_tokens": {},
-      "markdown_characters": 2193
+      "native_word_coverage": 0.86683,
+      "missing_native_tokens": {
+        "a": 3,
+        "al": 1,
+        "ao": 10,
+        "aximo": 1,
+        "e": 3,
+        "em": 1,
+        "ent": 4,
+        "fac": 1,
+        "m": 1,
+        "manh": 1,
+        "n": 5,
+        "oes": 1,
+        "poss": 1,
+        "qando": 1,
+        "quˆe": 1,
+        "sugest": 1,
+        "ter": 1,
+        "trˆes": 1,
+        "ultima": 1,
+        "v": 1,
+        "vocˆe": 12,
+        "ıvel": 1
+      },
+      "markdown_characters": 2159
     },
     {
       "pdf_page": 26,
@@ -421,61 +2071,400 @@
       "method": "native",
       "tables_detected": 1,
       "warnings": [
+        "Conferida contra o PDF original (11/12/2026): tabela/texto nativo sem imagens; aviso de cobertura lexical decorre de marcações ordinais LaTeX (1ª, 2ª, 3ª).",
         "Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa."
       ],
-      "adjustments": [],
+      "adjustments": [
+        {
+          "page": 26,
+          "old": "c¸",
+          "new": "ç"
+        },
+        {
+          "page": 26,
+          "old": "`a",
+          "new": "à"
+        },
+        {
+          "page": 26,
+          "old": "´a",
+          "new": "á",
+          "count": 7
+        },
+        {
+          "page": 26,
+          "old": "´e",
+          "new": "é",
+          "count": 9
+        },
+        {
+          "page": 26,
+          "old": "´o",
+          "new": "ó"
+        },
+        {
+          "page": 26,
+          "old": "´u",
+          "new": "ú"
+        },
+        {
+          "page": 26,
+          "old": "´ı",
+          "new": "í"
+        },
+        {
+          "page": 26,
+          "old": "ˆe",
+          "new": "ê",
+          "count": 8
+        },
+        {
+          "page": 26,
+          "old": "˜a",
+          "new": "ã",
+          "count": 16
+        }
+      ],
       "ocr": [],
-      "native_word_coverage": 0.94787,
+      "native_word_coverage": 0.77014,
       "missing_native_tokens": {
         "1a": 1,
         "2a": 1,
         "3a": 3,
+        "a": 8,
+        "al": 1,
+        "ao": 11,
+        "apido": 2,
+        "at": 1,
+        "atica": 2,
+        "atico": 1,
+        "benef": 1,
+        "competˆencia": 1,
+        "conte": 1,
+        "did": 1,
+        "e": 5,
+        "em": 2,
+        "ent": 2,
+        "est": 1,
         "estudar": 5,
-        "o": 1,
+        "etodo": 2,
+        "ilus": 1,
+        "junt": 1,
+        "m": 2,
+        "manh": 5,
+        "n": 6,
+        "o": 2,
         "para": 5,
+        "pr": 2,
         "prova": 5,
-        "que": 1
+        "que": 1,
+        "r": 2,
+        "retenc": 1,
+        "s": 1,
+        "t": 1,
+        "tamb": 1,
+        "tˆem": 1,
+        "udo": 1,
+        "vocˆe": 6,
+        "ıcio": 1
       },
-      "markdown_characters": 2364
+      "markdown_characters": 2319
     },
     {
       "pdf_page": 27,
       "native_characters": 2964,
       "method": "native",
       "tables_detected": 0,
-      "warnings": [],
-      "adjustments": [],
+      "warnings": [
+        "Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa."
+      ],
+      "adjustments": [
+        {
+          "page": 27,
+          "old": "A esquerda,<sup>`</sup>",
+          "new": "À esquerda,"
+        },
+        {
+          "page": 27,
+          "old": "c¸",
+          "new": "ç",
+          "count": 14
+        },
+        {
+          "page": 27,
+          "old": "´a",
+          "new": "á",
+          "count": 14
+        },
+        {
+          "page": 27,
+          "old": "´e",
+          "new": "é",
+          "count": 7
+        },
+        {
+          "page": 27,
+          "old": "´o",
+          "new": "ó",
+          "count": 2
+        },
+        {
+          "page": 27,
+          "old": "´u",
+          "new": "ú"
+        },
+        {
+          "page": 27,
+          "old": "´ı",
+          "new": "í",
+          "count": 4
+        },
+        {
+          "page": 27,
+          "old": "ˆe",
+          "new": "ê",
+          "count": 9
+        },
+        {
+          "page": 27,
+          "old": "˜a",
+          "new": "ã",
+          "count": 17
+        },
+        {
+          "page": 27,
+          "old": "˜o",
+          "new": "õ",
+          "count": 13
+        }
+      ],
       "ocr": [],
-      "native_word_coverage": 0.99623,
+      "native_word_coverage": 0.7533,
       "missing_native_tokens": {
         "1n": 1,
-        "comum1": 1
+        "a": 14,
+        "agina": 1,
+        "ao": 17,
+        "arias": 1,
+        "ario": 1,
+        "asicas": 1,
+        "at": 1,
+        "aximo": 1,
+        "b": 1,
+        "c": 1,
+        "canad": 1,
+        "comum1": 1,
+        "contr": 1,
+        "d": 1,
+        "dar": 1,
+        "descobrir": 1,
+        "dimens": 1,
+        "dissertac": 4,
+        "e": 5,
+        "ent": 3,
+        "erie": 1,
+        "espec": 1,
+        "est": 2,
+        "estar": 1,
+        "exerc": 1,
+        "exico": 1,
+        "fac": 4,
+        "informac": 2,
+        "j": 2,
+        "m": 2,
+        "n": 3,
+        "oes": 13,
+        "opias": 1,
+        "oximas": 1,
+        "p": 1,
+        "padr": 1,
+        "plaus": 1,
+        "posic": 1,
+        "poss": 1,
+        "pr": 1,
+        "precisar": 1,
+        "preparac": 1,
+        "quest": 4,
+        "resum": 1,
+        "s": 3,
+        "saber": 1,
+        "sec": 2,
+        "sugest": 1,
+        "ter": 2,
+        "uvida": 1,
+        "v": 1,
+        "vocˆe": 9,
+        "ıcios": 1,
+        "ıfica": 1,
+        "ıveis": 1,
+        "ıvel": 1
       },
-      "markdown_characters": 3056
+      "markdown_characters": 2963
     },
     {
       "pdf_page": 28,
       "native_characters": 2126,
       "method": "native",
       "tables_detected": 0,
-      "warnings": [],
-      "adjustments": [],
+      "warnings": [
+        "Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa."
+      ],
+      "adjustments": [
+        {
+          "page": 28,
+          "old": "A direita, escreva a resposta, ex.,<sup>`</sup>",
+          "new": "À direita, escreva a resposta, ex.,"
+        },
+        {
+          "page": 28,
+          "old": "Qando",
+          "new": "Quando"
+        },
+        {
+          "page": 28,
+          "old": "c¸",
+          "new": "ç",
+          "count": 3
+        },
+        {
+          "page": 28,
+          "old": "`a",
+          "new": "à",
+          "count": 2
+        },
+        {
+          "page": 28,
+          "old": "´a",
+          "new": "á",
+          "count": 5
+        },
+        {
+          "page": 28,
+          "old": "´e",
+          "new": "é",
+          "count": 7
+        },
+        {
+          "page": 28,
+          "old": "´o",
+          "new": "ó",
+          "count": 2
+        },
+        {
+          "page": 28,
+          "old": "´u",
+          "new": "ú"
+        },
+        {
+          "page": 28,
+          "old": "ˆe",
+          "new": "ê",
+          "count": 11
+        },
+        {
+          "page": 28,
+          "old": "˜a",
+          "new": "ã",
+          "count": 10
+        }
+      ],
       "ocr": [],
-      "native_word_coverage": 1.0,
-      "missing_native_tokens": {},
-      "markdown_characters": 2188
+      "native_word_coverage": 0.8377,
+      "missing_native_tokens": {
+        "a": 6,
+        "afirmac": 2,
+        "agina": 1,
+        "al": 1,
+        "ao": 10,
+        "at": 2,
+        "aticos": 1,
+        "conte": 1,
+        "definic": 1,
+        "e": 5,
+        "ecnica": 1,
+        "em": 1,
+        "ent": 2,
+        "escrevˆe": 1,
+        "evidˆencia": 1,
+        "evidˆencias": 1,
+        "h": 1,
+        "j": 1,
+        "mem": 1,
+        "n": 5,
+        "ogicas": 1,
+        "oria": 1,
+        "p": 1,
+        "pr": 1,
+        "psicol": 1,
+        "qando": 1,
+        "t": 1,
+        "ter": 1,
+        "udo": 1,
+        "vocˆe": 8
+      },
+      "markdown_characters": 2136
     },
     {
       "pdf_page": 29,
       "native_characters": 624,
       "method": "native",
       "tables_detected": 0,
-      "warnings": [],
-      "adjustments": [],
+      "warnings": [
+        "Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa."
+      ],
+      "adjustments": [
+        {
+          "page": 29,
+          "old": "Qando",
+          "new": "Quando"
+        },
+        {
+          "page": 29,
+          "old": "c¸",
+          "new": "ç",
+          "count": 4
+        },
+        {
+          "page": 29,
+          "old": "´a",
+          "new": "á"
+        },
+        {
+          "page": 29,
+          "old": "´o",
+          "new": "ó"
+        },
+        {
+          "page": 29,
+          "old": "ˆe",
+          "new": "ê",
+          "count": 2
+        },
+        {
+          "page": 29,
+          "old": "˜a",
+          "new": "ã",
+          "count": 3
+        }
+      ],
       "ocr": [],
-      "native_word_coverage": 1.0,
-      "missing_native_tokens": {},
-      "markdown_characters": 634
+      "native_word_coverage": 0.80734,
+      "missing_native_tokens": {
+        "a": 3,
+        "aceis": 1,
+        "ao": 3,
+        "ent": 2,
+        "esboc": 1,
+        "f": 1,
+        "fac": 3,
+        "mem": 1,
+        "o": 1,
+        "oria": 1,
+        "qando": 1,
+        "quest": 1,
+        "vocˆe": 2
+      },
+      "markdown_characters": 624
     },
     {
       "pdf_page": 30,
@@ -483,7 +2472,8 @@
       "method": "ocr_full_page",
       "tables_detected": 0,
       "warnings": [
-        "OCR automático: conferir integralmente; pode haver fotografia ou página sem texto."
+        "OCR automático: conferir integralmente; pode haver fotografia ou página sem texto.",
+        "Conferida contra o PDF original (11/12/2026): página em branco separadora de capítulo (0 caracteres nativos, 0 imagens)."
       ],
       "adjustments": [],
       "ocr": [
@@ -502,41 +2492,261 @@
       "native_characters": 1992,
       "method": "native",
       "tables_detected": 0,
-      "warnings": [],
-      "adjustments": [],
+      "warnings": [
+        "Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa."
+      ],
+      "adjustments": [
+        {
+          "page": 31,
+          "old": "c¸",
+          "new": "ç",
+          "count": 15
+        },
+        {
+          "page": 31,
+          "old": "`a",
+          "new": "à"
+        },
+        {
+          "page": 31,
+          "old": "´a",
+          "new": "á",
+          "count": 4
+        },
+        {
+          "page": 31,
+          "old": "´e",
+          "new": "é",
+          "count": 2
+        },
+        {
+          "page": 31,
+          "old": "´o",
+          "new": "ó",
+          "count": 7
+        },
+        {
+          "page": 31,
+          "old": "´u",
+          "new": "ú"
+        },
+        {
+          "page": 31,
+          "old": "´ı",
+          "new": "í"
+        },
+        {
+          "page": 31,
+          "old": "ˆe",
+          "new": "ê",
+          "count": 12
+        },
+        {
+          "page": 31,
+          "old": "˜a",
+          "new": "ã",
+          "count": 13
+        },
+        {
+          "page": 31,
+          "old": "˜o",
+          "new": "õ",
+          "count": 5
+        }
+      ],
       "ocr": [],
-      "native_word_coverage": 1.0,
-      "missing_native_tokens": {},
-      "markdown_characters": 2032
+      "native_word_coverage": 0.74728,
+      "missing_native_tokens": {
+        "a": 2,
+        "acil": 1,
+        "aginas": 1,
+        "agio": 1,
+        "alho": 1,
+        "ao": 13,
+        "as": 1,
+        "cabec": 1,
+        "citac": 1,
+        "e": 2,
+        "ent": 2,
+        "esboc": 6,
+        "est": 1,
+        "excec": 1,
+        "f": 1,
+        "fac": 1,
+        "inclu": 1,
+        "informac": 2,
+        "iterac": 1,
+        "n": 5,
+        "o": 6,
+        "oes": 5,
+        "opico": 5,
+        "orio": 1,
+        "orios": 1,
+        "p": 1,
+        "relat": 2,
+        "sec": 2,
+        "ser": 2,
+        "sugest": 2,
+        "t": 7,
+        "umero": 1,
+        "vocˆe": 12,
+        "ı": 1
+      },
+      "markdown_characters": 1971
     },
     {
       "pdf_page": 32,
       "native_characters": 2291,
       "method": "native",
       "tables_detected": 0,
-      "warnings": [],
-      "adjustments": [],
+      "warnings": [
+        "Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa."
+      ],
+      "adjustments": [
+        {
+          "page": 32,
+          "old": "<u>conclusao˜</u>",
+          "new": "<u>conclusão</u>"
+        },
+        {
+          "page": 32,
+          "old": "metodo de leitura lenta e ativa´ ,",
+          "new": "método de leitura lenta e ativa,"
+        },
+        {
+          "page": 32,
+          "old": "c¸",
+          "new": "ç",
+          "count": 20
+        },
+        {
+          "page": 32,
+          "old": "´a",
+          "new": "á",
+          "count": 4
+        },
+        {
+          "page": 32,
+          "old": "´e",
+          "new": "é",
+          "count": 5
+        },
+        {
+          "page": 32,
+          "old": "´o",
+          "new": "ó",
+          "count": 7
+        },
+        {
+          "page": 32,
+          "old": "´u",
+          "new": "ú",
+          "count": 2
+        },
+        {
+          "page": 32,
+          "old": "´ı",
+          "new": "í"
+        },
+        {
+          "page": 32,
+          "old": "ˆe",
+          "new": "ê",
+          "count": 10
+        },
+        {
+          "page": 32,
+          "old": "˜a",
+          "new": "ã",
+          "count": 20
+        },
+        {
+          "page": 32,
+          "old": "˜o",
+          "new": "õ",
+          "count": 3
+        }
+      ],
       "ocr": [],
-      "native_word_coverage": 0.99054,
+      "native_word_coverage": 0.74232,
       "missing_native_tokens": {
-        "ao": 1,
+        "a": 5,
+        "agio": 1,
+        "al": 1,
+        "ao": 21,
+        "at": 1,
         "conclus": 1,
+        "e": 3,
+        "ecnica": 1,
+        "em": 1,
+        "ent": 2,
+        "esboc": 5,
+        "est": 2,
         "etodo": 1,
-        "m": 1
+        "fac": 1,
+        "identificac": 1,
+        "in": 1,
+        "introduc": 1,
+        "introdut": 1,
+        "m": 1,
+        "n": 5,
+        "o": 6,
+        "oes": 3,
+        "opico1": 1,
+        "opico2": 1,
+        "opico3": 1,
+        "opini": 1,
+        "oria": 1,
+        "orios": 1,
+        "osito": 1,
+        "pec": 1,
+        "precisar": 1,
+        "procrastinac": 2,
+        "prop": 1,
+        "relat": 1,
+        "s": 1,
+        "sec": 4,
+        "ser": 2,
+        "subsec": 5,
+        "t": 4,
+        "umeros": 1,
+        "util": 1,
+        "v": 1,
+        "vers": 1,
+        "vocˆe": 10,
+        "ıcio": 1
       },
-      "markdown_characters": 2356
+      "markdown_characters": 2281
     },
     {
       "pdf_page": 33,
       "native_characters": 521,
       "method": "native",
       "tables_detected": 0,
-      "warnings": [],
-      "adjustments": [],
+      "warnings": [
+        "Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa."
+      ],
+      "adjustments": [
+        {
+          "page": 33,
+          "old": "ˆe",
+          "new": "ê",
+          "count": 2
+        },
+        {
+          "page": 33,
+          "old": "˜a",
+          "new": "ã"
+        }
+      ],
       "ocr": [],
-      "native_word_coverage": 1.0,
-      "missing_native_tokens": {},
-      "markdown_characters": 565
+      "native_word_coverage": 0.95238,
+      "missing_native_tokens": {
+        "ao": 1,
+        "n": 1,
+        "vocˆe": 2
+      },
+      "markdown_characters": 562
     },
     {
       "pdf_page": 34,
@@ -544,7 +2754,8 @@
       "method": "ocr_full_page",
       "tables_detected": 0,
       "warnings": [
-        "OCR automático: conferir integralmente; pode haver fotografia ou página sem texto."
+        "OCR automático: conferir integralmente; pode haver fotografia ou página sem texto.",
+        "Conferida contra o PDF original (11/12/2026): página em branco separadora de capítulo (0 caracteres nativos, 0 imagens)."
       ],
       "adjustments": [],
       "ocr": [
@@ -563,36 +2774,251 @@
       "native_characters": 2462,
       "method": "native",
       "tables_detected": 0,
-      "warnings": [],
-      "adjustments": [],
+      "warnings": [
+        "Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa."
+      ],
+      "adjustments": [
+        {
+          "page": 35,
+          "old": "c¸",
+          "new": "ç",
+          "count": 3
+        },
+        {
+          "page": 35,
+          "old": "`a",
+          "new": "à"
+        },
+        {
+          "page": 35,
+          "old": "´a",
+          "new": "á",
+          "count": 10
+        },
+        {
+          "page": 35,
+          "old": "´e",
+          "new": "é",
+          "count": 9
+        },
+        {
+          "page": 35,
+          "old": "´o",
+          "new": "ó",
+          "count": 4
+        },
+        {
+          "page": 35,
+          "old": "´u",
+          "new": "ú",
+          "count": 2
+        },
+        {
+          "page": 35,
+          "old": "ˆa",
+          "new": "â"
+        },
+        {
+          "page": 35,
+          "old": "ˆe",
+          "new": "ê",
+          "count": 10
+        },
+        {
+          "page": 35,
+          "old": "˜a",
+          "new": "ã",
+          "count": 10
+        },
+        {
+          "page": 35,
+          "old": "˜o",
+          "new": "õ",
+          "count": 3
+        }
+      ],
       "ocr": [],
-      "native_word_coverage": 1.0,
-      "missing_native_tokens": {},
-      "markdown_characters": 2483
+      "native_word_coverage": 0.81432,
+      "missing_native_tokens": {
+        "a": 6,
+        "acil": 1,
+        "anotac": 1,
+        "ao": 10,
+        "apido": 1,
+        "arias": 1,
+        "arios": 1,
+        "as": 2,
+        "atr": 1,
+        "circunstˆancias": 1,
+        "coment": 1,
+        "discuss": 1,
+        "e": 4,
+        "ecnica": 1,
+        "edia": 1,
+        "edio": 1,
+        "ent": 1,
+        "erie": 1,
+        "est": 3,
+        "etodos": 1,
+        "f": 1,
+        "j": 2,
+        "l": 1,
+        "m": 3,
+        "mudanc": 1,
+        "n": 5,
+        "o": 1,
+        "oes": 3,
+        "ogicas": 1,
+        "oprio": 1,
+        "otimas": 1,
+        "pr": 1,
+        "r": 1,
+        "s": 2,
+        "sugest": 2,
+        "t": 2,
+        "torn": 1,
+        "ultima": 1,
+        "uteis": 1,
+        "v": 1,
+        "variac": 1,
+        "vocˆe": 10
+      },
+      "markdown_characters": 2430
     },
     {
       "pdf_page": 36,
       "native_characters": 2547,
       "method": "native",
       "tables_detected": 0,
-      "warnings": [],
-      "adjustments": [],
+      "warnings": [
+        "Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa."
+      ],
+      "adjustments": [
+        {
+          "page": 36,
+          "old": "c¸",
+          "new": "ç",
+          "count": 7
+        },
+        {
+          "page": 36,
+          "old": "´a",
+          "new": "á",
+          "count": 5
+        },
+        {
+          "page": 36,
+          "old": "´e",
+          "new": "é",
+          "count": 13
+        },
+        {
+          "page": 36,
+          "old": "´o",
+          "new": "ó",
+          "count": 3
+        },
+        {
+          "page": 36,
+          "old": "´ı",
+          "new": "í",
+          "count": 3
+        },
+        {
+          "page": 36,
+          "old": "ˆe",
+          "new": "ê",
+          "count": 3
+        },
+        {
+          "page": 36,
+          "old": "˜a",
+          "new": "ã",
+          "count": 10
+        }
+      ],
       "ocr": [],
-      "native_word_coverage": 1.0,
-      "missing_native_tokens": {},
-      "markdown_characters": 2551
+      "native_word_coverage": 0.84807,
+      "missing_native_tokens": {
+        "acil": 1,
+        "andez": 2,
+        "ao": 10,
+        "asico": 2,
+        "atrav": 1,
+        "b": 2,
+        "compreens": 1,
+        "computac": 1,
+        "condic": 2,
+        "e": 4,
+        "ecnica": 1,
+        "ecnicas": 1,
+        "edio": 2,
+        "em": 4,
+        "es": 1,
+        "esforc": 1,
+        "f": 2,
+        "fern": 2,
+        "fundac": 1,
+        "introdut": 1,
+        "m": 2,
+        "n": 3,
+        "o": 1,
+        "opini": 1,
+        "orientac": 1,
+        "orios": 1,
+        "otimas": 1,
+        "otimo": 1,
+        "s": 1,
+        "sec": 1,
+        "t": 2,
+        "tamb": 4,
+        "tˆe": 1,
+        "tˆem": 1,
+        "vocˆe": 1,
+        "ısica": 1,
+        "ıvel": 2
+      },
+      "markdown_characters": 2507
     },
     {
       "pdf_page": 37,
       "native_characters": 808,
       "method": "native",
       "tables_detected": 0,
-      "warnings": [],
-      "adjustments": [],
+      "warnings": [
+        "Cobertura lexical inferior a 98%: conferir perdas, palavras partidas ou texto não visível na camada nativa."
+      ],
+      "adjustments": [
+        {
+          "page": 37,
+          "old": "´ı",
+          "new": "í"
+        },
+        {
+          "page": 37,
+          "old": "ˆe",
+          "new": "ê",
+          "count": 2
+        },
+        {
+          "page": 37,
+          "old": "˜a",
+          "new": "ã",
+          "count": 2
+        }
+      ],
       "ocr": [],
-      "native_word_coverage": 1.0,
-      "missing_native_tokens": {},
-      "markdown_characters": 850
+      "native_word_coverage": 0.93846,
+      "missing_native_tokens": {
+        "ao": 2,
+        "d": 1,
+        "est": 1,
+        "extra": 1,
+        "tˆem": 1,
+        "vocˆe": 1,
+        "ıdo": 1
+      },
+      "markdown_characters": 845
     },
     {
       "pdf_page": 38,
@@ -600,7 +3026,8 @@
       "method": "ocr_full_page",
       "tables_detected": 0,
       "warnings": [
-        "OCR automático: conferir integralmente; pode haver fotografia ou página sem texto."
+        "OCR automático: conferir integralmente; pode haver fotografia ou página sem texto.",
+        "Conferida contra o PDF original (11/12/2026): página em branco separadora de capítulo (0 caracteres nativos, 0 imagens)."
       ],
       "adjustments": [],
       "ocr": [
@@ -620,14 +3047,30 @@
       "method": "native",
       "tables_detected": 0,
       "warnings": [],
-      "adjustments": [],
+      "adjustments": [
+        {
+          "page": 39,
+          "old": "´e",
+          "new": "é",
+          "count": 2
+        },
+        {
+          "page": 39,
+          "old": "ˆe",
+          "new": "ê"
+        }
+      ],
       "ocr": [],
-      "native_word_coverage": 1.0,
-      "missing_native_tokens": {},
-      "markdown_characters": 2305
+      "native_word_coverage": 0.98494,
+      "missing_native_tokens": {
+        "em": 2,
+        "referˆencias": 1,
+        "tamb": 2
+      },
+      "markdown_characters": 2302
     }
   ],
-  "markdown_sha256": "9a81bedb265cde2ea99c8608b9c7a5d027551378f066a7a6bdc8f58ba4f9a16e",
+  "markdown_sha256": "34d8314080a1eb9abbd16b1a32349d83bf70d32bacac5048abfcedd0e1942dc0",
   "summary": {
     "pages_converted": 39,
     "sparse_pages": [
@@ -658,15 +3101,75 @@
     "pages_with_warnings": [
       1,
       2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
       16,
       17,
+      18,
+      19,
+      20,
+      21,
       22,
+      23,
       24,
+      25,
       26,
+      27,
+      28,
+      29,
       30,
+      31,
+      32,
+      33,
       34,
+      35,
+      36,
+      37,
       38
     ],
-    "pages_with_adjustments": []
+    "pages_with_adjustments": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      17,
+      18,
+      19,
+      20,
+      21,
+      23,
+      25,
+      26,
+      27,
+      28,
+      29,
+      31,
+      32,
+      33,
+      35,
+      36,
+      37,
+      39
+    ]
   }
 }
