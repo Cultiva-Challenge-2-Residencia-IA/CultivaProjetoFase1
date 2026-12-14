@@ -102,6 +102,10 @@ CONTEXTO_MAX_TEXTO = int(os.getenv("CULTIVA_CONTEXTO_MAX_TEXTO", "200"))
 CONTEXTO_MAX_ITENS = int(os.getenv("CULTIVA_CONTEXTO_MAX_ITENS", "20"))
 # Compromissos dos próximos 30 dias que o App envia para o planejamento (agenda do mês).
 CONTEXTO_MAX_AGENDA = int(os.getenv("CULTIVA_CONTEXTO_MAX_AGENDA", "60"))
+
+# Áudio (issue #155): modelo do faster-whisper local, na CPU. "medium" escolhido no dev do CORAA (eval/multimodal/criterios_audio.md).
+AUDIO_MODELO = os.getenv("CULTIVA_AUDIO_MODELO", "medium").strip() or "medium"
+
 # Limites do Resumo semanal (issue #181, adendo ao ADR 0005).
 RESUMO_MIN_DIAS_PADRAO = int(os.getenv("CULTIVA_RESUMO_MIN_DIAS", "3"))
 RESUMO_MAX_SUGESTOES = int(os.getenv("CULTIVA_RESUMO_MAX_SUGESTOES", "3"))

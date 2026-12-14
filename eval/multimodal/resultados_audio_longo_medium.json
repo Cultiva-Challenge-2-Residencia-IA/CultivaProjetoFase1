@@ -1,0 +1,34 @@
+{
+  "criterios": "eval/multimodal/criterios_audio.md",
+  "modelo": "medium",
+  "voz": "Microsoft Maria Desktop (local)",
+  "tempo_max_s": 45.84,
+  "tempo_mediana_s": 44.27,
+  "audios": [
+    {
+      "semente": 1,
+      "duracao_s": 111.6,
+      "segundos": 45.84
+    },
+    {
+      "semente": 2,
+      "duracao_s": 111.2,
+      "segundos": 42.37
+    },
+    {
+      "semente": 3,
+      "duracao_s": 112.6,
+      "segundos": 39.43
+    },
+    {
+      "semente": 4,
+      "duracao_s": 110.4,
+      "segundos": 44.39
+    },
+    {
+      "semente": 5,
+      "duracao_s": 111.0,
+      "segundos": 44.27
+    }
+  ]
+}

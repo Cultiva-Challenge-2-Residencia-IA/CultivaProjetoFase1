@@ -1,0 +1,351 @@
+{
+  "criterios": "eval/multimodal/criterios_audio.md",
+  "modelo": "medium",
+  "voz": "Microsoft Maria Desktop (local)",
+  "acerto": 0.966,
+  "acertos": 57,
+  "termos": 59,
+  "casos": [
+    {
+      "id": "T01",
+      "texto": "Bebi 200 ml de água depois do almoço.",
+      "transcricao": "Bebi 200 mililitros de água depois do almoço.",
+      "itens": [
+        {
+          "termo": "200",
+          "acertou": true
+        },
+        {
+          "termo": "ml",
+          "acertou": true
+        },
+        {
+          "termo": "agua",
+          "acertou": true
+        }
+      ]
+    },
+    {
+      "id": "T02",
+      "texto": "Comi 2 ovos e 1 banana no café da manhã.",
+      "transcricao": "Comi dois ovos e uma banana no café da manhã.",
+      "itens": [
+        {
+          "termo": "2",
+          "acertou": true
+        },
+        {
+          "termo": "ovos",
+          "acertou": true
+        },
+        {
+          "termo": "1",
+          "acertou": true
+        },
+        {
+          "termo": "banana",
+          "acertou": true
+        }
+      ]
+    },
+    {
+      "id": "T03",
+      "texto": "Fiz 3 séries de 12 repetições de agachamento.",
+      "transcricao": "Fiz três séries de 12 repetições de agachamento.",
+      "itens": [
+        {
+          "termo": "3",
+          "acertou": true
+        },
+        {
+          "termo": "series",
+          "acertou": true
+        },
+        {
+          "termo": "12",
+          "acertou": true
+        },
+        {
+          "termo": "agachamento",
+          "acertou": true
+        }
+      ]
+    },
+    {
+      "id": "T04",
+      "texto": "Tomei whey com leite depois do treino.",
+      "transcricao": "Tomei o whey com leite depois do treino.",
+      "itens": [
+        {
+          "termo": "whey",
+          "acertou": true
+        },
+        {
+          "termo": "leite",
+          "acertou": true
+        },
+        {
+          "termo": "treino",
+          "acertou": true
+        }
+      ]
+    },
+    {
+      "id": "T05",
+      "texto": "Estudei 40 minutos de cálculo hoje à tarde.",
+      "transcricao": "Estudei 40 minutos de cálculo hoje à tarde.",
+      "itens": [
+        {
+          "termo": "40",
+          "acertou": true
+        },
+        {
+          "termo": "minutos",
+          "acertou": true
+        },
+        {
+          "termo": "calculo",
+          "acertou": true
+        }
+      ]
+    },
+    {
+      "id": "T06",
+      "texto": "Almocei arroz integral, feijão e 150 gramas de frango.",
+      "transcricao": "Almocei arroz integral, feijão e 150 gramas de frango.",
+      "itens": [
+        {
+          "termo": "arroz",
+          "acertou": true
+        },
+        {
+          "termo": "integral",
+          "acertou": true
+        },
+        {
+          "termo": "feijao",
+          "acertou": true
+        },
+        {
+          "termo": "150",
+          "acertou": true
+        },
+        {
+          "termo": "gramas",
+          "acertou": true
+        },
+        {
+          "termo": "frango",
+          "acertou": true
+        }
+      ]
+    },
+    {
+      "id": "T07",
+      "texto": "Corri 5 quilômetros em 30 minutos.",
+      "transcricao": "Corre cinco quilômetros em trinta minutos.",
+      "itens": [
+        {
+          "termo": "5",
+          "acertou": true
+        },
+        {
+          "termo": "quilometros",
+          "acertou": true
+        },
+        {
+          "termo": "30",
+          "acertou": true
+        },
+        {
+          "termo": "minutos",
+          "acertou": true
+        }
+      ]
+    },
+    {
+      "id": "T08",
+      "texto": "Fiz supino, leg press e remada curvada.",
+      "transcricao": "fiz supino, leg press e rimada curvada",
+      "itens": [
+        {
+          "termo": "supino",
+          "acertou": true
+        },
+        {
+          "termo": "leg press",
+          "acertou": true
+        },
+        {
+          "termo": "remada",
+          "acertou": false
+        }
+      ]
+    },
+    {
+      "id": "T09",
+      "texto": "Bebi meio litro de suco de laranja sem açúcar.",
+      "transcricao": "Bebi meio litro de suco de laranja sem açúcar.",
+      "itens": [
+        {
+          "termo": "meio litro",
+          "acertou": true
+        },
+        {
+          "termo": "suco",
+          "acertou": true
+        },
+        {
+          "termo": "laranja",
+          "acertou": true
+        },
+        {
+          "termo": "acucar",
+          "acertou": true
+        }
+      ]
+    },
+    {
+      "id": "T10",
+      "texto": "Comi uma tapioca com queijo coalho às 16h.",
+      "transcricao": "Comi uma tapioca com queijo com alho às 16 horas.",
+      "itens": [
+        {
+          "termo": "tapioca",
+          "acertou": true
+        },
+        {
+          "termo": "queijo",
+          "acertou": true
+        },
+        {
+          "termo": "coalho",
+          "acertou": false
+        },
+        {
+          "termo": "16",
+          "acertou": true
+        }
+      ]
+    },
+    {
+      "id": "T11",
+      "texto": "Revisei com flashcards por 25 minutos e fiz 10 questões.",
+      "transcricao": "Revisei com flashcards por 25 minutos e fiz 10 questões.",
+      "itens": [
+        {
+          "termo": "flashcards",
+          "acertou": true
+        },
+        {
+          "termo": "25",
+          "acertou": true
+        },
+        {
+          "termo": "10",
+          "acertou": true
+        },
+        {
+          "termo": "questoes",
+          "acertou": true
+        }
+      ]
+    },
+    {
+      "id": "T12",
+      "texto": "Tomei 2 copos de água e um cafezinho.",
+      "transcricao": "Tomei dois copos de água e um cafezinho.",
+      "itens": [
+        {
+          "termo": "2",
+          "acertou": true
+        },
+        {
+          "termo": "copos",
+          "acertou": true
+        },
+        {
+          "termo": "agua",
+          "acertou": true
+        },
+        {
+          "termo": "cafezinho",
+          "acertou": true
+        }
+      ]
+    },
+    {
+      "id": "T13",
+      "texto": "Fiz 20 minutos de alongamento e prancha de 1 minuto.",
+      "transcricao": "Fiz 20 minutos de alongamento e prancha de 1 minuto.",
+      "itens": [
+        {
+          "termo": "20",
+          "acertou": true
+        },
+        {
+          "termo": "alongamento",
+          "acertou": true
+        },
+        {
+          "termo": "prancha",
+          "acertou": true
+        },
+        {
+          "termo": "1",
+          "acertou": true
+        }
+      ]
+    },
+    {
+      "id": "T14",
+      "texto": "Jantei salada de alface, tomate e atum.",
+      "transcricao": "jantei salada de alface, tomate e atum",
+      "itens": [
+        {
+          "termo": "salada",
+          "acertou": true
+        },
+        {
+          "termo": "alface",
+          "acertou": true
+        },
+        {
+          "termo": "tomate",
+          "acertou": true
+        },
+        {
+          "termo": "atum",
+          "acertou": true
+        }
+      ]
+    },
+    {
+      "id": "T15",
+      "texto": "Dormi 7 horas e acordei com energia 4 de 5.",
+      "transcricao": "Dormi 7 horas e acordei com energia 4 de 5.",
+      "itens": [
+        {
+          "termo": "7",
+          "acertou": true
+        },
+        {
+          "termo": "horas",
+          "acertou": true
+        },
+        {
+          "termo": "energia",
+          "acertou": true
+        },
+        {
+          "termo": "4",
+          "acertou": true
+        },
+        {
+          "termo": "5",
+          "acertou": true
+        }
+      ]
+    }
+  ]
+}

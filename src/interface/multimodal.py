@@ -1,4 +1,4 @@
-"""Abas multimodais da interface de teste (issues #95 e #96): PDF, rótulo nutricional e foto de documento.
+"""Abas multimodais da interface de teste (issues #95, #96 e #155): PDF, rótulo, foto de documento e áudio.
 
 Chama as funções de `src/multimodal/` em processo, como as abas de chat chamam o serviço. O arquivo
 enviado é lido só em memória (RNF26). A formatação fica aqui, sem depender do Gradio, para ser testada.
@@ -7,12 +7,13 @@ enviado é lido só em memória (RNF26). A formatação fica aqui, sem depender 
 from pathlib import Path
 from typing import Any, Callable, List, Optional, Sequence
 
+from src.multimodal import audio as _audio
 from src.multimodal.imagem import (MAX_BYTES_IMAGEM, MAX_FOTOS, ImagemInvalida, ler_rotulo, perguntar_fotos,
                                    resumir_fotos)
 from src.multimodal.pdf import MAX_BYTES, PDFInvalido, perguntar_pdf, resumir_pdf
 from src.orquestrador.roteamento import AREA_NUTRICAO, rotear_por_regras
 
-ERROS = (PDFInvalido, ImagemInvalida)
+ERROS = (PDFInvalido, ImagemInvalida, _audio.AudioInvalido, _audio.TranscricaoIndisponivel)
 Buscar = Callable[[str], list]
 
 
@@ -133,6 +134,30 @@ def pergunta_fotos(caminhos: Optional[List[str]], pergunta: str, servico: Any) -
     return _seguro(rodar)
 
 
+def transcrever_audio(caminho: Optional[str], servico: Any, transcritor: Optional[_audio.Transcritor] = None):
+    """(texto para a caixa editável, mensagem). Com portão, a caixa fica vazia e só vale a mensagem fixa."""
+    try:
+        dados = _ler(caminho, _audio.MAX_BYTES, "um áudio")
+        resultado = _audio.transcrever_audio(dados, transcritor or _audio.transcritor_whisper(),
+                                             getattr(servico, "risco_llm", None))
+    except (ValueError, *ERROS) as erro:
+        return "", f"Erro: {erro}"
+    if resultado.resposta_fixa:
+        return "", resultado.resposta_fixa
+    return resultado.transcricao, (f"*{resultado.avisos[0]}*\n\n{resultado.duracao_segundos:.0f} s de áudio, "
+                                   f"modelo `{resultado.modelo}`, {resultado.segundos:.1f} s.")
+
+
+def confirmar_audio(texto: str, servico: Any) -> str:
+    try:
+        resposta = _audio.confirmar_texto(texto, getattr(servico, "risco_llm", None))
+    except _audio.AudioInvalido as erro:
+        return f"Erro: {erro}"
+    if not resposta["confirmado"]:
+        return resposta["resposta_fixa"]
+    return f"Confirmado (nada foi salvo; no App, o registro seria gravado agora):\n\n> {resposta['texto']}"
+
+
 def montar_abas(gr: Any, servico: Any) -> None:
     """Cria as abas dentro de um `gr.Blocks` aberto."""
     with gr.Tab("PDF"):
@@ -161,3 +186,14 @@ def montar_abas(gr: Any, servico: Any) -> None:
         def documento(caminhos, texto):
             return pergunta_fotos(caminhos, texto, servico) if (texto or "").strip() else resumo_fotos(caminhos)
         gr.Button("Enviar").click(documento, [fotos, pergunta_foto], saida_foto)
+    with gr.Tab("Áudio"):
+        gr.Markdown(f"Só para depuração (a interface real é o App). Até {_audio.MAX_SEGUNDOS // 60} minutos, "
+                    "transcrito localmente; nada é salvo. Corrija o texto e confirme, ou descarte.")
+        entrada = gr.Audio(label="Microfone ou arquivo", sources=["microphone", "upload"], type="filepath")
+        caixa = gr.Textbox(label="Transcrição (editável)", lines=4)
+        saida_audio = gr.Markdown()
+        gr.Button("Transcrever").click(lambda caminho: transcrever_audio(caminho, servico), entrada,
+                                       [caixa, saida_audio])
+        with gr.Row():
+            gr.Button("Confirmar").click(lambda texto: confirmar_audio(texto, servico), caixa, saida_audio)
+            gr.Button("Descartar").click(lambda: ("", "Transcrição descartada."), None, [caixa, saida_audio])
