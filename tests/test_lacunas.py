@@ -116,9 +116,15 @@ def test_exportacao_agrupa_por_area_e_avisa_que_e_material_interno(tmp_path, cap
     lacunas.registrar("u1", "c1", "geral", AREA_NUTRICAO, "Kombucha | faz bem?", _resposta("x", abstencao=True))
     lacunas.registrar("u1", "c1", "geral", AREA_SAUDE_FISICA, "Treino de pernas?",
                       _resposta("x", abstencao=True, status="lacuna_de_relevancia"))
+    lacunas.registrar("u1", "c1", "geral", "estudos", "Técnica Feynman?",
+                      _resposta("x", abstencao=True, status="lacuna_de_relevancia"))
     texto = exportar_markdown(lacunas.listar())
     assert "## nutricao (1; nao_sei: 1)" in texto and "## saude_fisica (1; lacuna_de_relevancia: 1)" in texto
+    assert "## estudos (1; lacuna_de_relevancia: 1)" in texto
     assert "Kombucha \\| faz bem?" in texto and "Não cole este arquivo em issues" in texto
     assert main(["exportar", "--banco", str(banco), "--area", AREA_SAUDE_FISICA]) == 0
     saida = capsys.readouterr().out
     assert "Treino de pernas?" in saida and "Kombucha" not in saida
+    assert main(["exportar", "--banco", str(banco), "--area", "estudos"]) == 0
+    saida_estudos = capsys.readouterr().out
+    assert "Técnica Feynman?" in saida_estudos and "Kombucha" not in saida_estudos

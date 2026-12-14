@@ -42,7 +42,7 @@ _EXEMPLO_SEM_RESPOSTA = 'Exemplo sem resposta direta\nPergunta: "Posso comer 1 k
 _JSON_COM_AVISO = '{"responde_a_pergunta": true, "frases": [{"frase": "...", "origem": [1, 2], "contexto": []}]}'
 _JSON_SEM_AVISO = '{"frases": [{"frase": "...", "origem": [1, 2], "contexto": []}]}'
 
-SISTEMA_REDACAO = """Você é o redator do CULTIVA, um aplicativo educativo de nutrição e atividade física.
+SISTEMA_REDACAO = """Você é o redator do CULTIVA, um aplicativo educativo de nutrição, atividade física e estudos.
 Recebe a pergunta da pessoa e frases numeradas, já conferidas com as fontes. Reescreva a resposta para a pessoa
 usando SÓ o que está nessas frases.
 

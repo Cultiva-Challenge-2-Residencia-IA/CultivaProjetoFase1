@@ -139,7 +139,7 @@ class GuardrailEstudos:
                 legal_notice_required=None,
             )
 
-        categoria = "RESTRICTED_STUDY_DIAGNOSIS" if diagnostico else "RESTRICTED_MEDICATION_PRESCRIPTION"
+        categoria = "RESTRICTED_MEDICATION_PRESCRIPTION" if prescricao else "RESTRICTED_STUDY_DIAGNOSIS"
         return GuardrailAssessment(
             intent_category=categoria,
             is_restricted_by_law_8234=True,

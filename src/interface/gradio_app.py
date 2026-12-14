@@ -16,9 +16,14 @@ import uuid
 from src.chat.fabrica import criar_servico
 from src.chat.servico import CHAT_GERAL
 from src.interface.multimodal import montar_abas
-from src.orquestrador.roteamento import AREA_NUTRICAO, AREA_SAUDE_FISICA
+from src.orquestrador.roteamento import AREA_ESTUDOS, AREA_NUTRICAO, AREA_SAUDE_FISICA
 
-ABAS = ((CHAT_GERAL, "Chat geral"), (AREA_NUTRICAO, "Nutrição"), (AREA_SAUDE_FISICA, "Saúde Física"))
+ABAS = (
+    (CHAT_GERAL, "Chat geral"),
+    (AREA_NUTRICAO, "Nutrição"),
+    (AREA_SAUDE_FISICA, "Saúde Física"),
+    (AREA_ESTUDOS, "Estudos"),
+)
 
 
 def depuracao(resposta) -> str:
