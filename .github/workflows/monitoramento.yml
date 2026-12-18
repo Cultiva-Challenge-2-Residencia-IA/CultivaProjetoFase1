@@ -31,7 +31,7 @@ jobs:
       - run: pip install "httpx>=0.27.0"
       # O estado (o que já foi avisado) passa de uma execução para a seguinte pelo cache.
       - name: Restaurar o estado dos alertas
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           path: .estado/limites.json
           key: alertas-limites-${{ github.run_id }}
@@ -52,7 +52,7 @@ jobs:
           python -m src.operacao.limites --estado .estado/limites.json
       - name: Salvar o estado dos alertas
         if: always()
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v6
         with:
           path: .estado/limites.json
           key: alertas-limites-${{ github.run_id }}-${{ github.run_attempt }}
